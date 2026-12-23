@@ -477,6 +477,15 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(v.depth.map(t => t.lit).join(''), v.lit);
     assert.ok(v.depth.filter(t => t.lit).length >= 2 && v.depth.every(t => !t.lit || t.body));
   });
+  test('day and night: dawn and sunset follow Melbourne through the year, daylight saving included', () => {
+    const { sunTimes, light } = Mp, near = (m, hh, mm) => Math.abs(m - (hh * 60 + mm)) <= 4;
+    const dec = sunTimes(new Date(2026, 11, 21)), jun = sunTimes(new Date(2027, 5, 21)), mar = sunTimes(new Date(2027, 2, 20)), sep = sunTimes(new Date(2027, 8, 22));
+    assert.ok(near(dec.rise, 5, 54) && near(dec.set, 20, 42) && near(jun.rise, 7, 35) && near(jun.set, 17, 8), JSON.stringify([dec, jun]));
+    assert.ok(near(mar.set, 19, 32) && near(sep.set, 18, 13), JSON.stringify([mar, sep]));
+    const before = sunTimes(new Date(2027, 3, 3)), after = sunTimes(new Date(2027, 3, 4)); // clocks go back on the first Sunday of April
+    assert.ok(Math.abs(before.set - after.set - 60) <= 3);
+    assert.deepStrictEqual([light(19 * 60 + 30, dec).phase, light(19 * 60 + 30, jun).phase, light(20 * 60 + 40, dec).phase, light(6 * 60, jun).phase], ['day', 'night', 'sunset', 'night']);
+  });
   test('store: autoplay setting defaults on, and old saves without it get the default', () => {
     assert.strictEqual(store.blank().auto, true);
     const old = store.blank(); delete old.auto; old.xp = 7;

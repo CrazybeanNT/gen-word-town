@@ -136,9 +136,9 @@ var SPECIAL = {
     for (var i = 0; i < 4; i++) {
       if (g.w > 3) break;
       if (g.w === 2 && !i) { ln(g, [hx, hy, hx + 13, hy + 7]); continue; } // one sail has snapped off
-      var a = 0.5 + i * Math.PI / 2, dx = Math.cos(a), dy = Math.sin(a), px = -dy * 8, py = dx * 8;
-      add(g, PAPER, pg(g, [hx + dx * 9, hy + dy * 9, hx + dx * 32, hy + dy * 32, hx + dx * 32 + px, hy + dy * 32 + py, hx + dx * 9 + px, hy + dy * 9 + py]));
-      ln(g, [hx, hy, hx + dx * 32, hy + dy * 32]); ln(g, [hx + dx * 20 + px, hy + dy * 20 + py, hx + dx * 20, hy + dy * 20]);
+      var a = 0.5 + Math.PI / 4 + i * Math.PI / 2, dx = Math.cos(a), dy = Math.sin(a), px = -dy * 8, py = dx * 8, L = 26; // sails turned and short enough to keep clear of the barn behind
+      add(g, PAPER, pg(g, [hx + dx * 9, hy + dy * 9, hx + dx * L, hy + dy * L, hx + dx * L + px, hy + dy * L + py, hx + dx * 9 + px, hy + dy * 9 + py]));
+      ln(g, [hx, hy, hx + dx * L, hy + dy * L]); ln(g, [hx + dx * (L * 0.62) + px, hy + dy * (L * 0.62) + py, hx + dx * (L * 0.62), hy + dy * (L * 0.62)]);
     }
     if (g.w < 4) add(g, 'k', el(g, hx, hy, 2.5, 2.5));
     if (g.w > 1) { g.q = 1; add(g, PAPER, pg(g, [-34, 6, -14, 13, -17, 19, -37, 12])); ln(g, [-27, 8.5, -30, 14.5]); ln(g, [-20.5, 11, -23.5, 17]); } // and lies on the grass

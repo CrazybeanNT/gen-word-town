@@ -75,16 +75,28 @@ export function groupLabel(data, gid) {
 }
 export const bname = (data, a, k) => BNAME[data.areas[a][k]] || KIND[AREAS[a].plots[k].type] || HOME[AREAS[a].sec];
 export function areaWords(data, a) { return data.areas[a].reduce((n, g) => n + (data.byGroup[g] || []).length, 0); }
-// the town's light by the phone's clock. Each key: [minute, phase, wash at the top, wash at the bottom, sun glow, glow strength, lamps, stars];
+// Melbourne's sunrise and sunset for a date, in minutes on its own clock (daylight saving from the first Sunday of
+// October to the first Sunday of April): the NOAA approximation, close to a minute or two
+const LAT = -37.81, LON = 144.96, RAD = Math.PI / 180;
+const firstSunday = (y, m) => { const d = new Date(y, m, 1); return 1 + (7 - d.getDay()) % 7; };
+export function sunTimes(d = new Date()) {
+  const y = d.getFullYear(), m = d.getMonth(), day = d.getDate(), n = Math.round((new Date(y, m, day) - new Date(y, 0, 1)) / 864e5);
+  const g = 2 * Math.PI / 365 * n, eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const ha = Math.acos(Math.cos(90.833 * RAD) / (Math.cos(LAT * RAD) * Math.cos(dec)) - Math.tan(LAT * RAD) * Math.tan(dec)) / RAD;
+  const dst = m > 9 || m < 3 || (m === 9 && day >= firstSunday(y, 9)) || (m === 3 && day < firstSunday(y, 3));
+  const clock = 600 + (dst ? 60 : 0) - eq + 720 - 4 * LON;
+  return { rise: Math.round(clock - 4 * ha), set: Math.round(clock + 4 * ha) };
+}
+// the town's light by the phone's clock. Each key: [minutes from sunrise or sunset, phase, wash at the top, wash at the bottom, sun glow, glow strength, lamps, stars];
 // the wash multiplies, so white leaves the day exactly as drawn and every environment keeps its own colours
-const SKY = [[0, 'night', '#5A56BE', '#6C68D2', '#000000', 0, 1, 1], [330, 'night', '#5A56BE', '#6C68D2', '#000000', 0, 1, 1],
-  [390, 'dawn', '#C2D2FF', '#F4C4E4', '#FFC6DC', 0.4, 0.35, 0.25], [480, 'day', '#FFFFFF', '#FFFFFF', '#FFFFFF', 0, 0, 0],
-  [1050, 'day', '#FFFFFF', '#FFFFFF', '#FFFFFF', 0, 0, 0], [1110, 'sunset', '#EC94CE', '#FFB06A', '#FF8A2A', 0.6, 0.75, 0],
-  [1170, 'night', '#5A56BE', '#6C68D2', '#000000', 0, 1, 1], [1440, 'night', '#5A56BE', '#6C68D2', '#000000', 0, 1, 1]];
-const UP = 360, DOWN = 1140; // the sun's arc; the moon has the rest
+const NIGHT = ['night', '#5A56BE', '#6C68D2', '#000000', 0, 1, 1], DAY = ['day', '#FFFFFF', '#FFFFFF', '#FFFFFF', 0, 0, 0];
+const sky = ({ rise, set }) => [[0, ...NIGHT], [rise - 30, ...NIGHT], [rise + 30, 'dawn', '#C2D2FF', '#F4C4E4', '#FFC6DC', 0.4, 0.35, 0.25], [rise + 120, ...DAY],
+  [set - 60, ...DAY], [set, 'sunset', '#EC94CE', '#FFE2B8', '#FF9A30', 0.45, 0.75, 0], [set + 60, ...NIGHT], [1440, ...NIGHT]];
 const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
 export const clockMin = (d = new Date()) => d.getHours() * 60 + d.getMinutes();
-export function light(min) {
+export function light(min, sun0 = { rise: 360, set: 1110 }) {
+  const SKY = sky(sun0), UP = sun0.rise, DOWN = sun0.set + 30; // the sun's arc; the moon has the rest
   let i = 0; while (SKY[i + 1][0] <= min && i < SKY.length - 2) i++;
   const a = SKY[i], b = SKY[i + 1], f = (min - a[0]) / (b[0] - a[0]), t = f * f * (3 - 2 * f), n = k => +(a[k] + (b[k] - a[k]) * t).toFixed(3);
   const sun = min >= UP && min < DOWN, arc = sun ? (min - UP) / (DOWN - UP) : ((min - DOWN + 1440) % 1440) / (1440 - DOWN + UP), alt = +Math.sin(Math.PI * arc).toFixed(3);

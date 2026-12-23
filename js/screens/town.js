@@ -1,5 +1,5 @@
 import { esc, ic, nav } from '../ui.js';
-import { scene, bname, groupLabel, light, clockMin, AREAS } from '../map.js';
+import { scene, bname, groupLabel, light, clockMin, sunTimes, AREAS } from '../map.js';
 import { status, repairable } from '../scheduler.js';
 import { unlock } from '../audio.js';
 import { W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED } from '../art.js';
@@ -43,13 +43,13 @@ export function mount(ctx) {
 }
 const SUN = c => `<circle cx="16" cy="16" r="7" fill="${c}"/><path d="M16 2.5v3.5M16 26v3.5M2.5 16H6M26 16h3.5M6.5 6.5L9 9M23 23l2.5 2.5M6.5 25.5L9 23M23 9l2.5-2.5"/>`;
 const MOON = `<path d="M19 4.5A11.5 11.5 0 1 0 27.5 21A9.5 9.5 0 0 1 19 4.5z" fill="${PAPER}"/>`;
-const look = () => light(ui.night === null ? clockMin() : ui.night ? 0 : 720);
+const look = () => light(ui.night === null ? clockMin() : ui.night ? 0 : 720, sunTimes());
 function sky(VW = 0, VH = 0) {
   const map = document.getElementById('map'); if (!map) return null;
   const L = look(), body = document.getElementById('sky'), [wash, glow] = map.querySelectorAll('.wash');
   VW = VW || map.clientWidth; VH = VH || map.clientHeight;
   const x = Math.round(VW * (0.1 + 0.8 * L.arc)), y = Math.round(50 + Math.min(76, VH * 0.18) * (1 - L.alt)), low = 1 - L.alt;
-  wash.style.background = `linear-gradient(${L.top}, ${L.bottom})`;
+  wash.style.background = `linear-gradient(${L.top}, ${L.bottom} 40%)`; // the top colour stays in the sky, so the ground keeps its own colour
   glow.style.background = L.ga ? `radial-gradient(circle at ${x}px ${y}px, ${L.glow}${Math.round(L.ga * 255).toString(16).padStart(2, '0')}, ${L.glow}00 80%)` : 'none';
   map.querySelector('.nightimg').style.opacity = L.lamps;
   document.getElementById('stars').style.opacity = L.stars;
@@ -154,7 +154,7 @@ export function roots(name) {
 }
 export const act = {
   view: (ctx, d) => { ui.view = d.v; update(ctx); },
-  night: ctx => { ui.night = ui.night === null ? light(clockMin()).phase !== 'night' : null; update(ctx); }, // flip to the other look, then back to the clock
+  night: ctx => { ui.night = ui.night === null ? look().phase !== 'night' : null; update(ctx); }, // flip to the other look, then back to the clock
   area: (ctx, d) => { ui.area = +d.a; ui.sel = ''; update(ctx); },
   repair: (ctx, d) => { unlock(); ctx.startSession(false, d.g); },
   plot: (ctx, d) => { ui.sel = d.id; ui.area = +d.id.replace('s', '').split('-')[0]; update(ctx); }
