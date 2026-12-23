@@ -75,7 +75,7 @@ export function groupLabel(data, gid) {
 }
 export const bname = (data, a, k) => BNAME[data.areas[a][k]] || KIND[AREAS[a].plots[k].type] || HOME[AREAS[a].sec];
 export function badge(b) {
-  const [state, bg, color] = b.worn > b.scaf ? ['Damaged', RED, PAPER] : b.scaf ? ['Being repaired · one more right answer mends it', YELLOW, INK]
+  const [state, bg, color] = b.worn > b.scaf ? ['Damaged', RED, PAPER] : b.scaf ? ['Being repaired', YELLOW, INK]
     : b.mastered >= b.size ? ['Complete', BLUE, PAPER] : b.level ? ['Growing', INK, YELLOW] : ['Not started', PAPER, INK];
   return { text: b.mastered + '/' + b.size, state, bg, color };
 }
