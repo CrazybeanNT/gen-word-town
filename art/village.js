@@ -1,7 +1,7 @@
 // Each mastered word is a building level (20 levels); only a complete area lifts the next fog.
 var W = 865, H = 1100, CX = 355, CY = 630, DX = 62, DY = 34, K = DY / DX, Z = 0.92;
 var INK = '#17153B', PAPER = '#FFF9E8', YELLOW = '#FFC72C', BLUE = '#2A3FDB', RED = '#C2361B', MUTED = '#4A4770';
-var GOLD = 'gd', GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084', WATER = '#5DB8EA';
+var GOLD = 'gd', SHEEN = 'gs', GLINT = 'gg', GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084', WATER = '#5DB8EA';
 function n1(v) { return Math.round(v * 10) / 10; }
 function gp(u, v) { return [CX + (u - v) * DX, CY + (u + v) * DY]; }
 function hash(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
@@ -178,7 +178,7 @@ var SPECIAL = {
   crane: function (g, T, R) { // wright, maker: a shipyard
     var hh = 40 + 8 * T, jy = -hh + 2;
     if (T < 4) top(g, 0, 0, 28, 20, 0, DIRT);
-    add(g, BLUE, pg(g, [-32, 2, 4, 2, -2, 14, -25, 14])); add(g, PAPER, pg(g, [-34, -2, 6, -2, 4, 3, -32, 3])); // a boat on the slip
+    g.q = 1; add(g, BLUE, pg(g, [-32, 2, 4, 2, -2, 14, -25, 14])); add(g, PAPER, pg(g, [-34, -2, 6, -2, 4, 3, -32, 3])); g.q = 0; // a boat on the slip
     box(g, 18, -2, 2.5, 2.5, hh, DIRT); top(g, 18, -2, 2.5, 2.5, hh, DIRT);
     box(g, 18, 0, 7, 7, 11, PAPER); wl(g, [18, 0, 7, 7], 0.5, 3, 5, 5); top(g, 18, 0, 8, 8, 11, R);
     ln(g, [18, jy + 18, 2, jy + 9]); ln(g, [-14, jy + 13, -14, -23]);
@@ -202,7 +202,7 @@ var SPECIAL = {
 };
 function hall(g, lit) {
   var b = [0, -6, 34, 34], c = cor(0, -6, 34, 34), i;
-  box(g, 0, 0, 44, 44, 6, DIRT); top(g, 0, 0, 44, 44, 6, DIRT);
+  g.q = 1; box(g, 0, 0, 44, 44, 6, DIRT); top(g, 0, 0, 44, 44, 6, DIRT); g.q = 0;
   box(g, 0, -6, 34, 34, 30, PAPER);
   for (i = 1; i < 9; i++) if (i !== 4 && i !== 5) ln(g, [c.Lx + i * 7.5, c.Ly + i * 7.5 * K, c.Lx + i * 7.5, c.Ly + i * 7.5 * K - 30]);
   add(g, 'k', 'M' + X(g, c.Lx + 29) + ' ' + Y(g, c.Ly + 29 * K) + 'L' + X(g, c.Lx + 29) + ' ' + Y(g, c.Ly + 29 * K - 14) + 'Q' + X(g, c.Lx + 34) + ' ' + Y(g, c.Ly + 34 * K - 24) + ' ' + X(g, c.Lx + 39) + ' ' + Y(g, c.Ly + 39 * K - 14) + 'L' + X(g, c.Lx + 39) + ' ' + Y(g, c.Ly + 39 * K) + 'z');
@@ -345,6 +345,22 @@ function damage(g, body, worn, scaf, gold, how) {
     after[holeAt] = [wear ? sil : { st: 'clip', d: [body[f.i].d] }, { st: body[f.i].st === MUTED && !wear ? 'p' : 'k', d: P2(pts) + 'z' },
       { st: body[f.i].st === MUTED && !wear ? 'k' : 'p', d: P2([hx - rx * 0.9, hy - ry * 0.2, hx - rx * 0.1, hy + ry * 0.3, hx - rx * 0.2, hy + ry * 0.5, hx - rx * 0.95, hy + ry * 0.05]) + 'z' }, { st: 'end' }].concat(after[holeAt] || []);
   }
+  if (gold) { // each word won back turns one more stretch of the outline gold, for good; it glows at night
+    var es = goldEdges(v, body, gold, gone, yc), band = function (from, to, cut, cap) { // a ribbon along each stretch, from and to either side of the line
+      return es.map(function (e) {
+        var p = e.p.slice(cut ? Math.round(e.p.length * 0.12) : 0, cut ? Math.max(3, Math.round(e.p.length * cut)) : e.p.length), up = p[0][3] < 0 || !p[0][3] && p[0][2] < 0 ? 1 / 1.6 : -1 / 1.6;
+        if (p.length > 2 && Math.hypot(p[0][2] - p[p.length - 1][2], p[0][3] - p[p.length - 1][3]) < 0.01) p = [p[0], p[p.length - 1]];
+        if (cap) p = p.map(function (r, i) { var t = i === 0 ? -cap : i === p.length - 1 ? cap : 0; return [r[0] + r[3] / 1.6 * t, r[1] - r[2] / 1.6 * t, r[2], r[3]]; }); // the ink closes the ends too
+        function side(d) { return function (r) { return [r[0] + r[2] * d * up, r[1] + r[3] * d * up]; }; }
+        return P2([].concat.apply([], p.map(side(from)).concat(p.map(side(to)).reverse()))) + 'z';
+      }).join('');
+    };
+    if (es.length) {
+      var h = { ops: over }, w = Math.max(0.62, Math.min(1, b.w / 60)), q = es[0].p[Math.round((es[0].p.length - 1) * 0.72)];
+      add(h, 'k', band(-3.1 * w, 3.1 * w, 0, w)); add(h, GOLD, band(-2.1 * w, 2.1 * w)); add(h, SHEEN, band(0.4 * w, 1.5 * w, 0.6)); g.lit += band(-1.7 * w, 1.7 * w);
+      add(h, GLINT, P2([0, -7, 1.4, -1.4, 6, 0, 1.4, 1.4, 0, 7, -1.4, 1.4, -6, 0, -1.4, -1.4].map(function (d, i) { return d * w + q[i % 2]; })) + 'z'); // light catching it
+    }
+  }
   var open = false; // the building and its trimmings are cut, the scenery round it is not
   body.forEach(function (o, j) {
     var fell = !!cut && (v.main.indexOf(j) >= 0 || !o.q && !WET[o.st]);
@@ -377,32 +393,41 @@ function damage(g, body, worn, scaf, gold, how) {
     }
   });
   if (open) g.ops.push({ st: 'end' });
-  if (gold) { // each word won back turns one more stretch of the outline gold, for good; it glows at night
-    var es = goldEdges(body, gold, yc(mid)), band = function (hw) {
-      return es.map(function (e) {
-        var dx = e.b[0] - e.a[0], dy = e.b[1] - e.a[1], m = hw / e.len, nx = -dy * m, ny = dx * m;
-        return P2([e.a[0] + nx, e.a[1] + ny, e.b[0] + nx, e.b[1] + ny, e.b[0] - nx, e.b[1] - ny, e.a[0] - nx, e.a[1] - ny]) + 'z';
-      }).join('');
-    };
-    if (es.length) { add(g, 'k', band(2.6)); add(g, GOLD, band(1.5)); g.lit += band(1.7); } // ink either side keeps it clear of yellow roofs
-  }
 }
-// later-drawn edges are more likely on top; never more than a quarter of the outline
-function goldEdges(body, n, cutY) {
-  var all = [], out = [];
-  body.forEach(function (o, k) {
-    if (o.st === 'sh' || o.st === 'k' || o.st === 'p' || o.st === GOLD || o.st === 'ln' || o.st === 'lb') return;
-    o.d.split('M').forEach(function (sp) {
-      if (!sp || /[^\d\s.,Lz-]/.test(sp)) return; // straight-sided shapes only
-      var p = sp.replace('z', '').split('L').map(function (q) { return q.trim().split(/[ ,]+/).map(Number); }), m = sp.indexOf('z') >= 0 ? p.length : p.length - 1;
-      for (var i = 0; i < m; i++) { var a = p[i], b = p[(i + 1) % p.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]); if (len > 6 && Math.min(a[1], b[1]) > cutY) all.push({ a: a, b: b, len: len, sc: len * (1 + k / body.length) }); }
+// n stretches of the building's own outline, best first: long, in plain sight, high up, off the yellow. Each is a line of points
+function goldEdges(v, body, n, gone, cutY) {
+  var all = [], out = [], total = 0;
+  function at(x, y) { for (var j = v.polys.length - 1; j >= 0; j--) if (body[j].st !== 'k' && v.polys[j].some(function (s) { return inside(s.p, x, y); })) return j; return -1; }
+  function shown(k, x, y, nx, ny) { // the line is hidden where one later part lies on both sides of it
+    for (var j = k + 1; j < v.polys.length; j++) if (!gone[j] && v.polys[j].some(function (s) { return inside(s.p, x + nx, y + ny) && inside(s.p, x - nx, y - ny); })) return false;
+    return y > cutY(x) + 3;
+  }
+  v.main.forEach(function (k) {
+    if (gone[k]) return;
+    v.polys[k].forEach(function (s) {
+      var i = 0, m = s.z ? s.p.length : s.p.length - 1;
+      while (i < m) {
+        var run = [], best = [], bl = 0, len = 0, step = 0, from = i;
+        do { // one straight edge, or one curve
+          var a = s.p[i], c = s.p[(i + 1) % s.p.length], L = Math.hypot(c[0] - a[0], c[1] - a[1]), N = Math.max(1, Math.round(L / 2)), straight = s.line[i] !== false;
+          for (var t = 0; L && t <= N; t++) {
+            var x = a[0] + (c[0] - a[0]) * t / N, y = a[1] + (c[1] - a[1]) * t / N, nx = -(c[1] - a[1]) / L * 1.6, ny = (c[0] - a[0]) / L * 1.6;
+            if (shown(k, x, y, nx, ny)) { if (run.length && t) len += L / N; run.push([x, y, nx, ny]); if (len > bl) { bl = len; best = run; } } else { run = []; len = 0; }
+          }
+          i++;
+        } while (!straight && i < m && s.line[i] === false && i - from < 10);
+        if (bl < 7) continue;
+        var q = best[best.length >> 1], one = at(q[0] + q[2] * 1.5, q[1] + q[3] * 1.5), two = at(q[0] - q[2] * 1.5, q[1] - q[3] * 1.5), rim = [one, two].some(function (j) { return j < 0 || body[j].q; });
+        var front = [one, two].every(function (j) { return j < 0 || body[j].q === 1; }); // the rim of the scenery in front, not of the building: only when there is nothing else
+        var yellow = [one, two].some(function (j) { return j >= 0 && body[j].st === YELLOW; }), base = rim && at(q[0], q[1] + 4) !== k && at(q[0], q[1] - 4) >= 0 && Math.abs(q[3]) > 0.6 && q[1] > v.b.y1 - v.b.h * 0.45; // along the ground
+        total += bl; all.push({ p: best, len: bl, sc: Math.min(bl, v.b.w * 0.8) * (rim ? 1.25 : 1) * (yellow ? 0.65 : 1) * (base ? 0.3 : 1) * (front ? 0.1 : 1) * (1 + 0.4 * (v.b.y1 - q[1]) / v.b.h) });
+      }
     });
   });
   all.sort(function (x, y) { return y.sc - x.sc; });
-  n = Math.min(n, Math.max(1, Math.floor(all.length / 4)));
-  all.forEach(function (e) {
-    var mx = (e.a[0] + e.b[0]) / 2, my = (e.a[1] + e.b[1]) / 2;
-    if (out.length < n && !out.some(function (f) { return Math.hypot((f.a[0] + f.b[0]) / 2 - mx, (f.a[1] + f.b[1]) / 2 - my) < 8; })) out.push(e);
+  all.forEach(function (e) { // never more than about a quarter of the outline, but several always beat one
+    var q = e.p[e.p.length >> 1], got = out.reduce(function (t, f) { return t + f.len; }, 0);
+    if (out.length < n && (out.length < 3 || got + e.len < total * 0.3) && !out.some(function (f) { return f.p.some(function (r) { return Math.hypot(r[0] - q[0], r[1] - q[1]) < 7; }); })) out.push(e);
   });
   return out;
 }
@@ -556,7 +581,8 @@ function sty(st) {
   if (st === 'lb') return ['none', 1, BLUE];
   if (st === 'k') return [INK, 1, 'none'];
   if (st === 'p') return [PAPER, 1, 'none'];
-  if (st === GOLD) return [YELLOW, 1, 'none'];
+  if (st === GOLD) return ['#F2A100', 1, 'none']; // deeper than the yellow roofs, so it shows on them
+  if (st === SHEEN) return ['#FFF0A3', 1, 'none']; if (st === GLINT) return ['#FFFFFF', 1, 'none'];
   return [st, 1, INK];
 }
 // the paint list cut into groups of SLOTS steps, one <svg> each in the artboards

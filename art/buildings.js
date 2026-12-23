@@ -183,7 +183,7 @@ var BUILD = {}, BNAME = {};
     if (house) { var w = r * 0.13; add(g, 'k', pg(g, [x - w, y + r * 0.42 * K, x + w, y + r * 0.42 * K, x + w, y + r * 0.42 * K - h * 0.55, x - w, y + r * 0.42 * K - h * 0.55])); if (h > 20) cwin(g, x, y, r * 0.4, h * 0.65, 2, 3, 4, lit); }
     var t = y - h;
     add(g, RED, P(g, ['M', x - r, t + 2, 'Q', x - r, t - r * 0.95, x, t - r * 0.95, 'Q', x + r, t - r * 0.95, x + r, t + 2, 'Q', x, t + 2 + r * 0.4, x - r, t + 2, 'z'])); kind(g, 'r');
-    add(g, PAPER, el(g, x - r * 0.5, t - r * 0.25, r * 0.17, r * 0.12) + el(g, x + r * 0.15, t - r * 0.55, r * 0.2, r * 0.14) + el(g, x + r * 0.6, t - r * 0.1, r * 0.13, r * 0.1) + el(g, x - r * 0.1, t - r * 0.05, r * 0.12, r * 0.09));
+    var o = g.q; g.q = o || 2; add(g, PAPER, el(g, x - r * 0.5, t - r * 0.25, r * 0.17, r * 0.12) + el(g, x + r * 0.15, t - r * 0.55, r * 0.2, r * 0.14) + el(g, x + r * 0.6, t - r * 0.1, r * 0.13, r * 0.1) + el(g, x - r * 0.1, t - r * 0.05, r * 0.12, r * 0.09)); g.q = o;
   }
   def('noc', 'toadstool house', function (g, T, R, lit) {
     var r = [12, 16, 19, 23][T - 1], h = [9, 16, 26, 38][T - 1];
@@ -268,7 +268,7 @@ var BUILD = {}, BNAME = {};
     if (T === 1) { cab(g, 0, 2, 9, 8, 12, R, lit); scales(g, 0, -20, 0.6); return; }
     var au = [0, 15, 18, 19][T - 1], av = [0, 11, 12, 14][T - 1], h = [0, 18, 22, 26][T - 1], b = [0, 0, au, av], c = cor(0, 0, au, av), d = '', i;
     if (T > 3) { plinth(g, 22, 3); plinth(g, 21, 3); }
-    if (T > 2) { box(g, 0, 0, au + 3, av + 3, 3, DIRT); top(g, 0, 0, au + 3, av + 3, 3, DIRT); lift(g, -3); }
+    if (T > 2) { g.q = 1; box(g, 0, 0, au + 3, av + 3, 3, DIRT); top(g, 0, 0, au + 3, av + 3, 3, DIRT); g.q = 0; lift(g, -3); }
     box(g, 0, 0, au, av, h, PAPER); add(g, 'sh', lq(g, c, 2, 2 * au - 2, 0, h - 3));
     for (i = 1; i < 2 * au / 5; i++) d += lq(g, c, i * 5 - 1, i * 5 + 1, 0, h - 3); add(g, PAPER, d);
     archL(g, c, au - 3, au + 3, 10); wr(g, b, 0.5, h * 0.45, 5, 7, lit);
@@ -364,15 +364,16 @@ var BUILD = {}, BNAME = {};
     add(g, R === RED ? BLUE : RED, d);
   }
   function bust(g, x, y, s, gold) {
-    add(g, PAPER, P(g, ['M', x - 11 * s, y, 'Q', x - 11 * s, y - 9 * s, x - 4 * s, y - 10 * s, 'L', x + 4 * s, y - 10 * s, 'Q', x + 11 * s, y - 9 * s, x + 11 * s, y, 'z']) + el(g, x, y - 19.5 * s, 7.5 * s, 9.5 * s));
+    add(g, PAPER, P(g, ['M', x - 11 * s, y, 'Q', x - 11 * s, y - 9 * s, x - 4 * s, y - 10 * s, 'L', x + 4 * s, y - 10 * s, 'Q', x + 11 * s, y - 9 * s, x + 11 * s, y, 'z']));
+    g.q = 2; add(g, PAPER, el(g, x, y - 19.5 * s, 7.5 * s, 9.5 * s));
     add(g, 'k', el(g, x - 2.8 * s, y - 21 * s, 1 * s, 1.3 * s) + el(g, x + 2.8 * s, y - 21 * s, 1 * s, 1.3 * s));
     ln(g, [x, y - 20 * s, x + 1.4 * s, y - 16.5 * s, x, y - 16 * s]); ln(g, [x - 2 * s, y - 13.5 * s, x + 2 * s, y - 13.5 * s]);
-    var d = '', i; for (i = 0; i < 7; i++) { var t = Math.PI * (1.05 + i * 0.15); d += el(g, x + Math.cos(t) * 7.5 * s, y - 21 * s + Math.sin(t) * 8.5 * s, 2.2 * s, 1.4 * s); } add(g, gold ? YELLOW : TREE, d);
+    var d = '', i; for (i = 0; i < 7; i++) { var t = Math.PI * (1.05 + i * 0.15); d += el(g, x + Math.cos(t) * 7.5 * s, y - 21 * s + Math.sin(t) * 8.5 * s, 2.2 * s, 1.4 * s); } add(g, gold ? YELLOW : TREE, d); g.q = 0;
   }
   def('caput', 'giant head', function (g, T, R, lit) {
     var s = [0.5, 0.75, 1.1, 1.6][T - 1], a = [6, 7, 9, 11][T - 1], h = [10, 13, 14, 16][T - 1];
     if (T > 3) { plinth(g, 22, 3); plinth(g, 19, 3); }
-    if (T === 3) { box(g, 0, 0, 16, 16, 3, DIRT); top(g, 0, 0, 16, 16, 3, DIRT); lift(g, -3); }
+    if (T === 3) { g.q = 1; box(g, 0, 0, 16, 16, 3, DIRT); top(g, 0, 0, 16, 16, 3, DIRT); g.q = 0; lift(g, -3); }
     box(g, 0, 0, a, a, h, PAPER); top(g, 0, 0, a, a, h, DIRT);
     bust(g, 0, -h - 2, s, T > 3);
   });
@@ -546,11 +547,11 @@ var BUILD = {}, BNAME = {};
     var d = pg(g, [x - 5 * s * sp, y, x - 2.5 * s * sp, y, x - 0.5 * s, y - 14 * s, x - 3.8 * s, y - 14 * s]) + pg(g, [x + 5 * s * sp, y, x + 2.5 * s * sp, y, x + 0.5 * s, y - 14 * s, x + 3.8 * s, y - 14 * s])
       + pg(g, [x - 4.5 * s, y - 13 * s, x + 4.5 * s, y - 13 * s, x + 5 * s, y - 25 * s, x - 5 * s, y - 25 * s])
       + pg(g, [x + 4.5 * s, y - 25 * s, x + 11 * s, y - 34 * s, x + 9 * s, y - 36 * s, x + 3.5 * s, y - 22 * s])
-      + pg(g, [x - 5 * s, y - 25 * s, x - 8 * s, y - 15 * s, x - 6 * s, y - 15 * s, x - 3.5 * s, y - 22 * s]) + el(g, x, y - 29 * s, 3.3 * s, 3.8 * s);
-    add(g, col, d); ln(g, [x + 10 * s, y - 35 * s, x + 12 * s, y - 47 * s]); flame(g, x + 12 * s, y - 46 * s, 0.35 * s);
+      + pg(g, [x - 5 * s, y - 25 * s, x - 8 * s, y - 15 * s, x - 6 * s, y - 15 * s, x - 3.5 * s, y - 22 * s]);
+    add(g, col, d); g.q = 2; add(g, col, el(g, x, y - 29 * s, 3.3 * s, 3.8 * s)); g.q = 0; ln(g, [x + 10 * s, y - 35 * s, x + 12 * s, y - 47 * s]); flame(g, x + 12 * s, y - 46 * s, 0.35 * s);
   }
   def('anthrop', 'colossus', function (g, T, R, lit) {
-    if (T < 4) { var a = [5, 6, 8][T - 1], h = [8, 12, 16][T - 1]; if (T > 2) { box(g, 0, 0, 13, 13, 3, DIRT); top(g, 0, 0, 13, 13, 3, DIRT); lift(g, -3); } box(g, 0, 0, a, a, h, PAPER); top(g, 0, 0, a, a, h, DIRT); figure(g, 0, -h, [0.5, 0.75, 1.05][T - 1], PAPER); return; }
+    if (T < 4) { var a = [5, 6, 8][T - 1], h = [8, 12, 16][T - 1]; if (T > 2) { g.q = 1; box(g, 0, 0, 13, 13, 3, DIRT); top(g, 0, 0, 13, 13, 3, DIRT); g.q = 0; lift(g, -3); } box(g, 0, 0, a, a, h, PAPER); top(g, 0, 0, a, a, h, DIRT); figure(g, 0, -h, [0.5, 0.75, 1.05][T - 1], PAPER); return; }
     add(g, WATER, el(g, 0, 10, 16, 8));
     box(g, -22, 0, 5, 5, 20, PAPER); top(g, -22, 0, 5, 5, 20, DIRT); box(g, 22, 0, 5, 5, 20, PAPER); top(g, 22, 0, 5, 5, 20, DIRT);
     figure(g, 0, -20, 1.6, PAPER, 2.75);
@@ -1221,7 +1222,7 @@ var BUILD = {}, BNAME = {};
     add(g, 'k', P(g, ['M', -12, 20, 'Q', -12, 2, -2, 0, 'Q', 8, 2, 8, 20, 'z']));
     var e = el(g, -5, 10, 1.4, 1) + el(g, 1, 10, 1.4, 1); add(g, YELLOW, e); g.lit += e;
     if (T > 1) lion(g, 18, 18, 0.9);
-    if (T > 2) { add(g, TREE, el(g, -22, -6, 7, 6) + el(g, 20, -14, 6, 5)); }
+    if (T > 2) { g.q = 1; add(g, TREE, el(g, -22, -6, 7, 6) + el(g, 20, -14, 6, 5)); g.q = 0; }
     if (T > 3) at(g, -24, 22, 0.8, function (g) { lion(g, 0, 0, 0.9); });
   }));
 })();
