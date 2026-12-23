@@ -90,7 +90,7 @@ export const titles = {
 function mapBox(s, a, h, cy, jump, added = {}) {
   const v = s.v, A = v.areas[a], mine = v.plots.filter(p => p.a === a);
   const badges = mine.map(p => { const bd = badge(s.vs.b[p.a][p.k]), k = added[p.id];
-    return `<div class="badge${k || !p.built ? ' drop' : ''}" style="left:${p.x}px;top:${p.y + 4}px;background:${k ? BLUE : bd.bg};color:${k ? PAPER : bd.color}">${k ? '+' + k : bd.text}</div>`; }).join('');
+    return `<div class="badge${k || !p.built ? ' drop' : ''}" style="left:${p.badge.x}px;top:${p.badge.y - 9}px;background:${k ? BLUE : bd.bg};color:${k ? PAPER : bd.color}">${k ? '+' + k : bd.text}</div>`; }).join('');
   const hot = (!s.lift && mine.find(p => p.id === jump)) || A, origin = hot.x + 'px ' + (hot.y + 6) + 'px';
   return `<div style="position:relative;height:${h}px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#5DB8EA">
     <div class="world" style="left:50%;top:${cy}px;transform:translate(${-A.x}px, ${-A.y}px);transition:none"><img src="${s.base}" alt="">

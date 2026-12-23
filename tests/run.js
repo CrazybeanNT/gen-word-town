@@ -486,6 +486,12 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(Math.abs(before.set - after.set - 60) <= 3);
     assert.deepStrictEqual([light(19 * 60 + 30, dec).phase, light(19 * 60 + 30, jun).phase, light(20 * 60 + 40, dec).phase, light(6 * 60, jun).phase], ['day', 'night', 'sunset', 'night']);
   });
+  test('village badges: each stands by its own plot, and the back plot\'s badge stays off the windmill in front of it', () => {
+    const v = Art.hamlet({ done: 0, cur: [10, 8, 20, 12, 10] }), mine = v.plots.filter(p => p.a === 0);
+    for (const p of v.plots) assert.ok(Math.abs(p.badge.x - p.x) <= 60 && p.badge.y - p.y >= -110 && p.badge.y - p.y <= 40, p.id);
+    const back = mine[0], mill = mine[2];
+    assert.ok(Math.abs(back.badge.x - mill.x) >= 45 || back.badge.y < mill.y - 110, 'back badge at ' + back.badge.x);
+  });
   test('answer card: every building at every level fits inside the card', () => {
     const out = [];
     for (const g of data.groups) for (let lv = 1; lv <= 20; lv++) for (const worn of [0, 2, 5]) {

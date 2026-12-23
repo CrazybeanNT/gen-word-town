@@ -528,6 +528,41 @@ var LAND = {
   harbour: [tree, rock, null, function (g) { pier(g); g.ox += 22; g.oy += 6; boat(g); }],
   cliffs: [function (g) { g.s *= 1.5; rock(g); }, function (g) { g.s *= 1.8; rock(g); }, function (g) { tree(g, true); }, rock]
 };
+// a building's paint as a 3px grid of covered points, for placing badges off its neighbours
+function paintGrid(ops) {
+  var sh = [], b = opsBox(ops), S = 3, r, i, j;
+  ops.forEach(function (o) { if (typeof o.d === 'string' && SOLID(o.st)) shapes(o.d).forEach(function (s) { sh.push({ p: s.p, b: spread([s]) }); }); });
+  r = { x0: b.x0, y0: b.y0, w: Math.max(0, Math.ceil((b.x1 - b.x0) / S) + 1), h: Math.max(0, Math.ceil((b.y1 - b.y0) / S) + 1), S: S, top: b.y0 };
+  r.bits = new Uint8Array(r.w * r.h);
+  for (j = 0; j < r.h; j++) for (i = 0; i < r.w; i++) {
+    var x = b.x0 + i * S, y = b.y0 + j * S;
+    r.bits[j * r.w + i] = sh.some(function (s) { return x >= s.b.x0 && x <= s.b.x1 && y >= s.b.y0 && y <= s.b.y1 && inside(s.p, x, y); }) ? 1 : 0;
+  }
+  return r;
+}
+// points of a 50 x 22 badge centred at x, y, widened by m, that lie on a building's paint
+function onPaint(r, x, y, m) {
+  if (!r) return 0;
+  var n = 0, i, j, gx, gy;
+  for (j = -10 - m; j <= 10 + m; j += 3) for (i = -24 - m; i <= 24 + m; i += 3) {
+    gx = Math.round((x + i - r.x0) / r.S); gy = Math.round((y + j - r.y0) / r.S);
+    if (gx >= 0 && gy >= 0 && gx < r.w && gy < r.h && r.bits[gy * r.w + gx]) n++;
+  }
+  return n;
+}
+// a plot's number badge: close under its own building, on its neighbours' paint as little as can be and never more than on its own
+var SPOTS = []; (function () { for (var dx = -60; dx <= 60; dx += 10) for (var dy = -110; dy <= 40; dy += 10) SPOTS.push([dx, dy, Math.abs(dx) + Math.abs(dy - 10)]); SPOTS.sort(function (a, b) { return a[2] - b[2]; }); })();
+function badgeSpot(p, others) {
+  var best = null, i, k;
+  others = others.filter(function (o) { return o.paint && Math.abs(o.x - p.x) < 150 && Math.abs(o.y - p.y) < 150; });
+  for (i = 0; i < SPOTS.length && !(best && SPOTS[i][2] - 30 >= best.sc); i++) {
+    var x = p.x + SPOTS[i][0], y = p.y + SPOTS[i][1], o = 0, own = onPaint(p.paint, x, y, 0);
+    for (k = 0; k < others.length; k++) o = Math.max(o, onPaint(others[k].paint, x, y, 4)); // wider: the grid is coarse
+    var sc = (o && own < o + 4 ? 1e4 + o - own : 0) + o * 40 + SPOTS[i][2] - Math.min(own, 30);
+    if (!best || sc < best.sc) best = { x: x, y: y, sc: sc };
+  }
+  return { x: best.x, y: best.y };
+}
 // st: { done: areas complete, cur: [levels of the 5 buildings in the area being built], fresh: {k: 1}, jump: k, worn/scaf/gold: {id: n}, alive, lift }
 function hamlet(st) {
   function gid(a, k) { var t = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : st.groups; return t ? t[a][k] : ''; }
@@ -561,6 +596,7 @@ function hamlet(st) {
       var scaf = (st.scaf && st.scaf[id]) || 0, gold = (st.gold && st.gold[id]) || 0;
       function draw(g) { drawPlot(g, P.type, A.sec, lv, isLit, worn, gid(a, k), scaf, gold); }
       sum += lv;
+      var tk = things.length, r0 = rise.length;
       if (lv > 0) {
         if (st.jump === id || (a === done && st.jump === k)) { var rg = pen(q[0], q[1], 1, rise); draw(rg); lit += rg.lit; } else thing(q[0], q[1], draw);
         shadow += 'M' + n1(q[0] - 34) + ' ' + n1(q[1] + 4) + 'a40 22 0 1 0 80 0a40 22 0 1 0 -80 0z';
@@ -572,6 +608,7 @@ function hamlet(st) {
       var group = gid(a, k), kind = KIND[P.type] || P.roots[0][0] + ' ' + HOME[A.sec];
       plots.push({ id: id, group: group, a: a, k: k, name: kind.charAt(0).toUpperCase() + kind.slice(1), type: P.type, roots: P.roots, n: lv, stage: stageOf(lv), built: lv > 0, done: lv >= 20,
         lit: isLit, worn: worn, fresh: fresh, x: Math.round(q[0]), y: Math.round(q[1]), area: A.name });
+      if (things.length > tk) things[tk].own = plots[plots.length - 1]; else plots[plots.length - 1].paint = paintGrid(rise.slice(r0));
     });
     (LAND[A.land] || LAND.plain).forEach(function (deco, k) {
       var q = gp(cu + DECO[k][0], cv + DECO[k][1]);
@@ -596,10 +633,13 @@ function hamlet(st) {
   things.forEach(function (t) {
     var n0 = ops.length, last = ops[n0 - 1], l0 = last && typeof last.d === 'string' ? last.d.length : 0, g = pen(t.x, t.y, 1, ops), body = '';
     t.draw(g); lit += g.lit;
+    if (t.own) { var mine = ops.slice(n0).concat(last && last.d.length > l0 ? [{ st: last.st, d: last.d.slice(l0) }] : []); t.own.paint = paintGrid(mine); }
     if (last && l0 && last.d.length > l0 && SOLID(last.st)) body += last.d.slice(l0);
     for (var j = n0; j < ops.length; j++) if (SOLID(ops[j].st)) body += ops[j].d;
     depth.push({ x: t.x, y: t.y, lit: g.lit, body: body });
   });
+  plots.forEach(function (p) { p.badge = badgeSpot(p, plots.filter(function (o) { return o !== p; })); });
+  plots.forEach(function (p) { delete p.paint; });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= AREAS.length;
   function nz(s) { return s || 'M0 0'; }
   return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, lit: nz(lit), lamps: nz(lamps), shadow: nz(shadow), marks: nz(marks), road: nz(road), land: land, ripple: ripple,

@@ -69,8 +69,8 @@ function update(ctx) {
   const secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found && x.a === shown);
   const sel = mine.find(p => p.id === ui.sel) || mine.find(p => p.n < C.LEVELS) || mine[0];
   const short = g => groupLabel(data, g);
-  const hit = (x, y, w, h, on, mark, fs, lh, aria, bg, color, data) =>
-    `<button class="hit" ${data} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" aria-label="${esc(aria)}" aria-pressed="${on}"><span style="background:${bg};color:${color};font-size:${fs}px;line-height:${lh}px">${esc(mark)}</span></button>`;
+  const hit = (x, y, w, h, on, mark, fs, lh, aria, bg, color, data, at) =>
+    `<button class="hit" ${data} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" aria-label="${esc(aria)}" aria-pressed="${on}"><span style="background:${bg};color:${color};font-size:${fs}px;line-height:${lh}px${at ? `;position:absolute;left:${at.x - x}px;top:${at.y - y}px;translate:-50% -50%` : ''}">${esc(mark)}</span></button>`;
   let hits, info;
   if (island) {
     hits = v.areas.map(a => {
@@ -88,7 +88,7 @@ function update(ctx) {
     hits = v.plots.map(p => {
       const b = vs.b[p.a][p.k], bd = badge(b);
       return hit(p.x - 28, p.y - 48, 56, 68, p === sel && !secret, bd.text, 12, 18,
-        bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`);
+        bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`, p.badge);
     }).join('') + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, x === secret, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('');
     if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[shown].name, words: 'Something stands here once the area is complete', note: '' };
     else {
@@ -115,8 +115,10 @@ function update(ctx) {
   const keepIn = () => {
     const lab = map.querySelector('.hit[aria-pressed="true"] span'); if (!lab) return;
     lab.style.transform = '';
-    const m = map.getBoundingClientRect(), r = lab.getBoundingClientRect(), pad = 6;
-    const dx = r.left < m.left + pad ? m.left + pad - r.left : r.right > m.right - pad ? m.right - pad - r.right : 0;
+    // measured where the world is heading, not where its transition has got to
+    const m = map.getBoundingClientRect(), r = lab.getBoundingClientRect(), w = document.getElementById('world').getBoundingClientRect(), k = sc * W / w.width, pad = 6;
+    const left = m.left + tx + (r.left - w.left) * k, right = left + r.width * k;
+    const dx = left < m.left + pad ? m.left + pad - left : right > m.right - pad ? m.right - pad - right : 0;
     if (dx) lab.style.transform = `translateX(${dx / sc}px)`;
   };
   keepIn(); if (document.fonts) document.fonts.ready.then(keepIn);
