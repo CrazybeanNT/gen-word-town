@@ -7,9 +7,11 @@ function gp(u, v) { return [CX + (u - v) * DX, CY + (u + v) * DY]; }
 function hash(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
 function CI(cx, cy, r) { return 'M' + n1(cx - r) + ' ' + n1(cy) + 'a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0z'; }
 
+// fills from separate calls stay separate paths: in one path a part's outline shows through whatever stands in front of it
+var THIN = { sh: 1, ln: 1, lb: 1, k: 1, p: 1 };
 // pen: local building units -> map pixels
 function pen(ox, oy, s, out) { return { ox: ox, oy: oy, s: s * Z, ops: out || [], lit: '' }; }
-function add(g, st, d) { var l = g.ops[g.ops.length - 1]; if (l && l.st === st) l.d += d; else g.ops.push({ st: st, d: d }); }
+function add(g, st, d) { var l = g.ops[g.ops.length - 1]; if (l && l.st === st && THIN[st]) l.d += d; else g.ops.push({ st: st, d: d }); }
 function X(g, x) { return n1(g.ox + x * g.s); }
 function Y(g, y) { return n1(g.oy + y * g.s); }
 function pl(g, a) { var s = 'M' + X(g, a[0]) + ' ' + Y(g, a[1]); for (var i = 2; i < a.length; i += 2) s += 'L' + X(g, a[i]) + ' ' + Y(g, a[i + 1]); return s; }
@@ -112,7 +114,7 @@ var SPECIAL = {
     var hh = 34 + 12 * T, b = [0, -9, 13, 13];
     box(g, 0, 0, 20, 20, 9, DIRT); top(g, 0, 0, 20, 20, 9, DIRT);
     box(g, 0, -9, 13, 13, hh, PAPER); wl(g, b, 0.5, 0, 8, 12); wr(g, b, 0.5, hh * 0.4, 5, 8, lit);
-    add(g, PAPER, el(g, -6.5, -9 - hh + 12 + 6.5 * K, 7.5, 8)); ln(g, [-6.5, -hh + 1, -6.5, -hh + 7, -3, -hh + 10]);
+    add(g, PAPER, el(g, -6.5, -hh + 17, 5.8, 6.4)); ln(g, [-6.5, -hh + 13, -6.5, -hh + 17, -4, -hh + 19]);
     hip(g, 0, -9, 13, 13, hh, 18, R, 3);
   },
   aqueduct: function (g, T, R) { // aqua, water
@@ -166,12 +168,14 @@ var SPECIAL = {
     hip(g, 0, 0, 12, 12, hh + 20, 15, R, 3);
   },
   crane: function (g, T, R) { // wright, maker: a shipyard
-    var hh = 40 + 8 * T;
-    top(g, 0, 0, 28, 20, 0, DIRT);
-    add(g, PAPER, 'M' + X(g, -24) + ' ' + Y(g, -10) + 'L' + X(g, 8) + ' ' + Y(g, 8) + 'L' + X(g, 4) + ' ' + Y(g, 16) + 'Q' + X(g, -18) + ' ' + Y(g, 10) + ' ' + X(g, -24) + ' ' + Y(g, -10) + 'z');
-    ln(g, [-16, -4, -13, 6]); ln(g, [-8, 0, -6, 11]); ln(g, [0, 4, 0, 14]);
-    box(g, 18, -2, 6, 6, 10, R); ln(g, [18, -12, 18, -hh]); ln(g, [24, -hh + 6, 18, -hh, -14, -hh + 12]); ln(g, [18, -hh + 16, 4, -hh + 5]); ln(g, [-14, -hh + 12, -14, -22]);
-    add(g, 'k', el(g, -14, -20, 2.5, 2.5));
+    var hh = 40 + 8 * T, jy = -hh + 2;
+    if (T < 4) top(g, 0, 0, 28, 20, 0, DIRT);
+    add(g, BLUE, pg(g, [-32, 2, 4, 2, -2, 14, -25, 14])); add(g, PAPER, pg(g, [-34, -2, 6, -2, 4, 3, -32, 3])); // a boat on the slip
+    box(g, 18, -2, 2.5, 2.5, hh, DIRT); top(g, 18, -2, 2.5, 2.5, hh, DIRT);
+    box(g, 18, 0, 7, 7, 11, PAPER); wl(g, [18, 0, 7, 7], 0.5, 3, 5, 5); top(g, 18, 0, 8, 8, 11, R);
+    ln(g, [18, jy + 18, 2, jy + 9]); ln(g, [-14, jy + 13, -14, -23]);
+    add(g, R, pg(g, [28, jy - 8, 28, jy - 4, -18, jy + 17, -18, jy + 13])); box(g, 27, jy - 1, 3, 3, 7, MUTED); top(g, 27, jy - 1, 3, 3, 7, MUTED);
+    box(g, -14, -14, 4.5, 4.5, 7, DIRT); top(g, -14, -14, 4.5, 4.5, 7, DIRT); // what it has seized
   },
   ship: function (g, T, R) { // fare, to travel: a slipway with a ship on it
     var m = 40 + 8 * T;
@@ -196,7 +200,7 @@ function hall(g, lit) {
   add(g, 'k', 'M' + X(g, c.Lx + 29) + ' ' + Y(g, c.Ly + 29 * K) + 'L' + X(g, c.Lx + 29) + ' ' + Y(g, c.Ly + 29 * K - 14) + 'Q' + X(g, c.Lx + 34) + ' ' + Y(g, c.Ly + 34 * K - 24) + ' ' + X(g, c.Lx + 39) + ' ' + Y(g, c.Ly + 39 * K - 14) + 'L' + X(g, c.Lx + 39) + ' ' + Y(g, c.Ly + 39 * K) + 'z');
   wr(g, b, 0.25, 10, 7, 10, lit); wr(g, b, 0.5, 10, 7, 10, lit); wr(g, b, 0.75, 10, 7, 10, lit);
   hip(g, 0, -6, 34, 34, 30, 20, YELLOW, 4);
-  box(g, 0, -46, 11, 11, 30, PAPER); add(g, PAPER, el(g, -5.5, -64 + 5.5 * K, 6.5, 7)); ln(g, [-5.5, -66 + 5.5 * K, -5.5, -61 + 5.5 * K, -2.5, -59 + 5.5 * K]);
+  box(g, 0, -46, 11, 11, 30, PAPER); add(g, PAPER, el(g, -5.5, -55, 5, 5.6)); ln(g, [-5.5, -58.5, -5.5, -55, -3, -53.5]);
   hip(g, 0, -46, 11, 11, 30, 20, BLUE, 3); ln(g, [0, -96, 0, -116]); add(g, RED, pg(g, [0, -116, 14, -112, 0, -108]));
 }
 // worn = words broken now: 1 cracks, 2-3 a hole in the roof, 4+ half fallen. scaf = a repair is half done. gold = words mended.
@@ -320,6 +324,8 @@ function puffs(cu, cv) {
   }); });
   return out;
 }
+// a landmark's flag stands on the plot's left corner, clear of the door, unless something already stands there
+var FLAGS = { grex: [-27, 6], pend: [-16, 15], frmanner: [40, 2] };
 // groupId picks the family's own building (buildings.js), which sizes its own landmark; without one, type picks a kit shape
 function drawPlot(g, type, sec, lv, lit, worn, groupId, scaf, gold) {
   var T = lv >= 10 ? 3 : lv >= 5 ? 2 : 1, s0 = g.s, s1 = lv >= 15 ? s0 * 1.14 : s0, ox = g.ox, oy = g.oy, out = g.ops;
@@ -328,7 +334,7 @@ function drawPlot(g, type, sec, lv, lit, worn, groupId, scaf, gold) {
   else if (type === 'hall') { g.s = s1 * (0.4 + 0.08 * T); hall(g, lit); }
   else if (SPECIAL[type]) { g.s = s1 * [0.88, 1, 1.1][T - 1]; SPECIAL[type](g, T, ROOF[sec], lit); }
   else { g.s = s1; house(g, sec, T, lit); }
-  g.s = s1; if (lv >= 15) flag(g, -27, 6);
+  g.s = s1; if (lv >= 15) { var fl = FLAGS[groupId] || [-40, 2]; flag(g, fl[0], fl[1]); }
   if (g.ops !== out) { var body = g.ops; g.ops = out; damage(g, body, worn, scaf, gold); }
   g.s = s0;
 }

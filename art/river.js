@@ -135,7 +135,7 @@ var RIVER = (function () {
       var lh = [0, 22, 28, 32][T - 1], tr = [0, 7, 8, 9][T - 1], lx = 12, ly = -8, d = '';
       [[-tr, 0], [tr, 0], [-tr * 0.4, tr * K], [tr * 0.6, -tr * K * 0.6]].forEach(function (o) { d += pl(g, [lx + o[0], ly + o[1], lx + o[0] * 0.7, ly + o[1] - lh]); });
       add(g, 'ln', d + pl(g, [lx - tr * 0.85, ly - lh * 0.45, lx + tr * 0.85, ly - lh * 0.45]));
-      cyl(g, lx, ly - lh, tr, tr, 12, PAPER); cone(g, lx, ly - lh, tr + 1.5, 12, 7, R);
+      cyl(g, lx, ly - lh, tr, tr, 12, PAPER); cone(g, lx, ly - lh, tr + 1.5, 12, tr + 1, R);
       ln(g, [lx - tr, ly - lh + 4, tx + 2, ty - h - 12, tx + 2, ty - h - 5]);
       add(g, FOAM, pg(g, [tx, ty - h - 5, tx + 4, ty - h - 5, tx + 5, ty - h + 1, tx - 1, ty - h + 1]));
     }
@@ -148,7 +148,7 @@ var RIVER = (function () {
   var FALL = SHINE;
   function boulder(g, x, y, r) { add(g, SLATE, 'M' + X(g, x - r) + ' ' + Y(g, y) + 'Q' + X(g, x - r) + ' ' + Y(g, y - r * 1.2) + ' ' + X(g, x) + ' ' + Y(g, y - r * 1.1) + 'Q' + X(g, x + r) + ' ' + Y(g, y - r) + ' ' + X(g, x + r) + ' ' + Y(g, y) + 'z'); add(g, 'p', el(g, x - r * 0.35, y - r * 0.75, r * 0.25, r * 0.15)); }
   function falls(g, T, R, lit) { // a cascade across the river: each step drops toward the front (downstream)
-    var n = [1, 2, 3, 3][T - 1], au = [17, 18, 19, 20][T - 1], av = 4, sh = [8, 7, 7, 8][T - 1], i;
+    var n = [1, 2, 3, 4][T - 1], au = [17, 18, 19, 20][T - 1], av = 4, sh = [8, 7, 7, 8][T - 1], i;
     var rk = cor(0, 0, au + 1, n * av + 1);
     boulder(g, rk.Lx - 2, rk.Ly - 2, 7); boulder(g, rk.Bx + 4, rk.By + 2, 6);
     for (i = 0; i < n; i++) {
