@@ -51,7 +51,7 @@ export function render(ctx) {
       <span style="flex-grow:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start">
         <span style="font-size:17px;line-height:22px;font-weight:800">Word Town</span>
         <span style="font-size:13px;line-height:18px;font-weight:700" class="muted">${esc(where)}</span>
-        <span class="chip">Title ${t} · ${esc(titleName(t))}</span></span></button></div>
+        <span class="chip">Title · ${esc(titleName(t))}</span></span></button></div>
   </div>${nav('home')}`;
 }
 export const act = { start: ctx => { unlock(); ctx.startSession(); }, bank: (ctx, d) => { openTab(d.t); ctx.go('bank'); }, export: async ctx => { await exportSave(ctx); ctx.render(); } };

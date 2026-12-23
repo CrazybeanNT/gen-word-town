@@ -79,6 +79,15 @@ function update(ctx) {
   const world = document.getElementById('world');
   world.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`;
   document.getElementById('hits').innerHTML = hits;
+  // a long picked label can spill past the map edge; nudge it back in, again once the font has loaded and widened it
+  const keepIn = () => {
+    const lab = map.querySelector('.hit[aria-pressed="true"] span'); if (!lab) return;
+    lab.style.transform = '';
+    const m = map.getBoundingClientRect(), r = lab.getBoundingClientRect(), pad = 6;
+    const dx = r.left < m.left + pad ? m.left + pad - r.left : r.right > m.right - pad ? m.right - pad - r.right : 0;
+    if (dx) lab.style.transform = `translateX(${dx / sc}px)`;
+  };
+  keepIn(); if (document.fonts) document.fonts.ready.then(keepIn);
   world.querySelector('.nightimg').hidden = !night;
   map.querySelector('.dim').hidden = !night;
   const pin = document.getElementById('pin'), at = secret || sel;
