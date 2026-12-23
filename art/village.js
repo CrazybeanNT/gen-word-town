@@ -10,8 +10,11 @@ function CI(cx, cy, r) { return 'M' + n1(cx - r) + ' ' + n1(cy) + 'a' + r + ' ' 
 // fills from separate calls stay separate paths: in one path a part's outline shows through whatever stands in front of it
 var THIN = { sh: 1, ln: 1, lb: 1, k: 1, p: 1 };
 // pen: local building units -> map pixels
-function pen(ox, oy, s, out) { return { ox: ox, oy: oy, s: s * Z, ops: out || [], lit: '' }; }
-function add(g, st, d) { var l = g.ops[g.ops.length - 1]; if (l && l.st === st && THIN[st]) l.d += d; else g.ops.push({ st: st, d: d }); }
+// a part's q says what damage does to it: 0 the building itself, 1 scenery that stays as it is, 2 trimmings that fall with the building but never crack or turn gold
+function pen(ox, oy, s, out) { return { ox: ox, oy: oy, s: s * Z, ops: out || [], lit: '', q: 0, w: 0 }; }
+function add(g, st, d) { var l = g.ops[g.ops.length - 1]; if (l && l.st === st && l.q === g.q && THIN[st]) l.d += d; else g.ops.push({ st: st, d: d, q: g.q }); }
+function tagged(q, fn) { return function (g) { var o = g.q; g.q = o || q; fn.apply(null, arguments); g.q = o; }; }
+function kind(g, k) { g.ops[g.ops.length - 1].k = k; } // 'w' a wall, 'r' a pitched roof, 't' a flat top: where cracks and holes go
 function X(g, x) { return n1(g.ox + x * g.s); }
 function Y(g, y) { return n1(g.oy + y * g.s); }
 function pl(g, a) { var s = 'M' + X(g, a[0]) + ' ' + Y(g, a[1]); for (var i = 2; i < a.length; i += 2) s += 'L' + X(g, a[i]) + ' ' + Y(g, a[i + 1]); return s; }
@@ -22,31 +25,31 @@ function ln(g, a) { add(g, 'ln', pl(g, a)); }
 function cor(cx, cy, au, av) { return { Lx: cx - au - av, Ly: cy + K * (av - au), Fx: cx + au - av, Fy: cy + K * (au + av), Rx: cx + au + av, Ry: cy + K * (au - av), Bx: cx - au + av, By: cy - K * (au + av) }; }
 function box(g, cx, cy, au, av, h, col) {
   var c = cor(cx, cy, au, av), r = pg(g, [c.Fx, c.Fy, c.Rx, c.Ry, c.Rx, c.Ry - h, c.Fx, c.Fy - h]);
-  add(g, col, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, c.Fx, c.Fy - h, c.Lx, c.Ly - h]) + r); add(g, 'sh', r);
+  add(g, col, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, c.Fx, c.Fy - h, c.Lx, c.Ly - h]) + r); kind(g, 'w'); add(g, 'sh', r);
 }
-function top(g, cx, cy, au, av, h, col) { var c = cor(cx, cy - h, au, av); add(g, col, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, c.Rx, c.Ry, c.Bx, c.By])); }
+function top(g, cx, cy, au, av, h, col) { var c = cor(cx, cy - h, au, av), q = g.q; if (!h) g.q = 1; add(g, col, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, c.Rx, c.Ry, c.Bx, c.By])); kind(g, 't'); g.q = q; }
 function hip(g, cx, cy, au, av, h, rh, col, o) {
   var c = cor(cx, cy - h, au + o, av + o), ay = cy - h - rh, r = pg(g, [c.Fx, c.Fy, c.Rx, c.Ry, cx, ay]);
-  add(g, col, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, cx, ay]) + r); add(g, 'sh', r);
+  add(g, col, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, cx, ay]) + r); kind(g, 'r'); add(g, 'sh', r);
 }
 function gable(g, cx, cy, au, av, h, rh, col, wall, o) {
   var c = cor(cx, cy - h, au, av), t = pg(g, [c.Fx, c.Fy, c.Rx, c.Ry, cx + au, cy + K * au - h - rh]);
-  add(g, wall, t); add(g, 'sh', t);
+  add(g, wall, t); kind(g, 'w'); add(g, 'sh', t);
   var e = cor(cx, cy - h, au + o, av + o), a2 = au + o;
-  add(g, col, pg(g, [e.Lx, e.Ly, e.Fx, e.Fy, cx + a2, cy + K * a2 - h - rh, cx - a2, cy - K * a2 - h - rh]));
+  add(g, col, pg(g, [e.Lx, e.Ly, e.Fx, e.Fy, cx + a2, cy + K * a2 - h - rh, cx - a2, cy - K * a2 - h - rh])); kind(g, 'r');
 }
 function mansard(g, cx, cy, au, av, h, rh, col, o) {
   var c = cor(cx, cy - h, au + o, av + o), u = cor(cx, cy - h - rh, au * 0.55, av * 0.55), r = pg(g, [c.Fx, c.Fy, c.Rx, c.Ry, u.Rx, u.Ry, u.Fx, u.Fy]);
-  add(g, col, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, u.Fx, u.Fy, u.Lx, u.Ly]) + r); add(g, 'sh', r);
+  add(g, col, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, u.Fx, u.Fy, u.Lx, u.Ly]) + r); kind(g, 'r'); add(g, 'sh', r);
   add(g, col, pg(g, [u.Lx, u.Ly, u.Fx, u.Fy, u.Rx, u.Ry, u.Bx, u.By]));
 }
 function arcTo(g, r, sweep, x, y) { return 'A' + n1(r * g.s) + ' ' + n1(r * K * g.s) + ' 0 0 ' + sweep + ' ' + X(g, x) + ' ' + Y(g, y); }
 function cyl(g, cx, cy, r, r2, h, col) {
-  add(g, col, 'M' + X(g, cx - r) + ' ' + Y(g, cy) + 'L' + X(g, cx - r2) + ' ' + Y(g, cy - h) + arcTo(g, r2, 1, cx + r2, cy - h) + 'L' + X(g, cx + r) + ' ' + Y(g, cy) + arcTo(g, r, 1, cx - r, cy) + 'z');
+  add(g, col, 'M' + X(g, cx - r) + ' ' + Y(g, cy) + 'L' + X(g, cx - r2) + ' ' + Y(g, cy - h) + arcTo(g, r2, 1, cx + r2, cy - h) + 'L' + X(g, cx + r) + ' ' + Y(g, cy) + arcTo(g, r, 1, cx - r, cy) + 'z'); kind(g, 'w');
   add(g, 'sh', 'M' + X(g, cx + 1) + ' ' + Y(g, cy - h - r2 * K) + 'L' + X(g, cx + r2) + ' ' + Y(g, cy - h) + 'L' + X(g, cx + r) + ' ' + Y(g, cy) + arcTo(g, r, 1, cx + 1, cy + r * K) + 'z');
 }
 function cone(g, cx, cy, r, h, rh, col) {
-  add(g, col, 'M' + X(g, cx - r) + ' ' + Y(g, cy - h) + arcTo(g, r, 0, cx + r, cy - h) + 'L' + X(g, cx) + ' ' + Y(g, cy - h - rh) + 'z');
+  add(g, col, 'M' + X(g, cx - r) + ' ' + Y(g, cy - h) + arcTo(g, r, 0, cx + r, cy - h) + 'L' + X(g, cx) + ' ' + Y(g, cy - h - rh) + 'z'); kind(g, 'r');
   add(g, 'sh', 'M' + X(g, cx + 1) + ' ' + Y(g, cy - h + r * K) + arcTo(g, r, 0, cx + r, cy - h) + 'L' + X(g, cx) + ' ' + Y(g, cy - h - rh) + 'z');
 }
 // windows and doors sit on the left wall (t = 0..1 along it, z = height of the sill) or the right wall
@@ -59,7 +62,7 @@ function wr(g, b, t, z, w, h, lit) {
   var d = pg(g, [x, y, x + w, y - w * K, x + w, y - w * K - h, x, y - h]); add(g, 'k', d); if (lit) g.lit += d;
 }
 function rows(g, b, z0, n, lit) { for (var i = 0; i < n; i++) { wl(g, b, 0.25, z0 + i * 13, 6, 8, lit); wl(g, b, 0.6, z0 + i * 13, 6, 8, lit); wr(g, b, 0.5, z0 + i * 13, 6, 8, lit); } }
-function flag(g, x, y) { ln(g, [x, y, x, y - 22]); add(g, BLUE, pg(g, [x, y - 22, x + 12, y - 18.5, x, y - 15])); }
+var flag = tagged(1, function (g, x, y) { ln(g, [x, y, x, y - 22]); add(g, BLUE, pg(g, [x, y - 22, x + 12, y - 18.5, x, y - 15])); });
 function chimney(g, x, y, z, h) { box(g, x, y - z, 3, 3, h, PAPER); top(g, x, y - z, 3, 3, h, INK); }
 
 var ROOF = [RED, BLUE, YELLOW, TREE, YELLOW];
@@ -129,17 +132,22 @@ var SPECIAL = {
   windmill: function (g, T, R, lit) { // vert, to turn
     var hh = 34 + 8 * T, hx = -5, hy = -hh + 4;
     cyl(g, 0, 0, 16, 10, hh, PAPER); add(g, 'k', pg(g, [-3, 8, 4, 8.5, 4, -4, -3, -4.5])); cone(g, 0, 0, 12, hh, 14, R);
+    if (g.w) g.q = 2;
     for (var i = 0; i < 4; i++) {
+      if (g.w > 3) break;
+      if (g.w === 2 && !i) { ln(g, [hx, hy, hx + 13, hy + 7]); continue; } // one sail has snapped off
       var a = 0.5 + i * Math.PI / 2, dx = Math.cos(a), dy = Math.sin(a), px = -dy * 8, py = dx * 8;
       add(g, PAPER, pg(g, [hx + dx * 9, hy + dy * 9, hx + dx * 32, hy + dy * 32, hx + dx * 32 + px, hy + dy * 32 + py, hx + dx * 9 + px, hy + dy * 9 + py]));
       ln(g, [hx, hy, hx + dx * 32, hy + dy * 32]); ln(g, [hx + dx * 20 + px, hy + dy * 20 + py, hx + dx * 20, hy + dy * 20]);
     }
-    add(g, 'k', el(g, hx, hy, 2.5, 2.5));
+    if (g.w < 4) add(g, 'k', el(g, hx, hy, 2.5, 2.5));
+    if (g.w > 1) { g.q = 1; add(g, PAPER, pg(g, [-34, 6, -14, 13, -17, 19, -37, 12])); ln(g, [-27, 8.5, -30, 14.5]); ln(g, [-20.5, 11, -23.5, 17]); } // and lies on the grass
+    g.q = 0;
   },
   observatory: function (g, T, R, lit) { // astro, star
     var hh = 16 + 5 * T, r = 16 + 2 * T;
     cyl(g, 0, 0, r, r, hh, PAPER); add(g, 'k', pg(g, [-4, r * K, 4, r * K, 4, r * K - 12, -4, r * K - 12]));
-    add(g, BLUE, 'M' + X(g, -r) + ' ' + Y(g, -hh) + 'A' + n1(r * g.s) + ' ' + n1(r * g.s) + ' 0 0 1 ' + X(g, r) + ' ' + Y(g, -hh) + arcTo(g, r, 1, -r, -hh) + 'z');
+    add(g, BLUE, 'M' + X(g, -r) + ' ' + Y(g, -hh) + 'A' + n1(r * g.s) + ' ' + n1(r * g.s) + ' 0 0 1 ' + X(g, r) + ' ' + Y(g, -hh) + arcTo(g, r, 1, -r, -hh) + 'z'); kind(g, 'r');
     add(g, PAPER, pg(g, [-5, -hh - r + 2, 1, -hh - r + 0.5, 4, -hh - 4, -3, -hh - 2])); ln(g, [-1, -hh - r * 0.6, 14, -hh - r - 9]);
     add(g, YELLOW, el(g, 14, -hh - r - 9, 3, 3));
   },
@@ -203,15 +211,67 @@ function hall(g, lit) {
   box(g, 0, -46, 11, 11, 30, PAPER); add(g, PAPER, el(g, -5.5, -55, 5, 5.6)); ln(g, [-5.5, -58.5, -5.5, -55, -3, -53.5]);
   hip(g, 0, -46, 11, 11, 30, 20, BLUE, 3); ln(g, [0, -96, 0, -116]); add(g, RED, pg(g, [0, -116, 14, -112, 0, -108]));
 }
-// worn = words broken now: 1 cracks, 2-3 a hole in the roof, 4+ half fallen. scaf = a repair is half done. gold = words mended.
-function bounds(ops) {
+// a path as polygons: [{ p: [[x, y]...], line: [segment i is straight], z: closed }]
+function shapes(d) {
+  var t = d.match(/[A-Za-z]|-?[\d.]+/g) || [], i = 0, out = [], cur, x = 0, y = 0;
+  function n() { return +t[i++]; }
+  function to(nx, ny, straight) { cur.p.push([nx, ny]); cur.line.push(straight); x = nx; y = ny; }
+  while (i < t.length) {
+    var c = t[i++], k, u;
+    if (c === 'M') { x = n(); y = n(); out.push(cur = { p: [[x, y]], line: [], z: false }); } else if (c === 'L') to(n(), n(), true); else if (c === 'z') cur.z = true;
+    else if (c === 'Q') { var qx = n(), qy = n(), ex = n(), ey = n(), sx = x, sy = y; for (k = 1; k <= 8; k++) { u = k / 8; to((1 - u) * (1 - u) * sx + 2 * u * (1 - u) * qx + u * u * ex, (1 - u) * (1 - u) * sy + 2 * u * (1 - u) * qy + u * u * ey, false); } }
+    else if (c === 'A' || c === 'a') {
+      var rx = n(), ry = n(), big = (n(), n()), sw = n(), ax = n() + (c === 'a' ? x : 0), ay = n() + (c === 'a' ? y : 0);
+      if (!rx || !ry) { to(ax, ay, true); continue; }
+      var hx = (x - ax) / 2 / rx, hy = (y - ay) / 2 / ry, l2 = hx * hx + hy * hy, f = l2 < 1 ? Math.sqrt((1 - l2) / l2) * (big === sw ? -1 : 1) : 0, m = Math.max(1, Math.sqrt(l2));
+      var cx = (x + ax) / 2 + f * hy * rx, cy = (y + ay) / 2 - f * hx * ry, a0 = Math.atan2((y - cy) / ry, (x - cx) / rx), a1 = Math.atan2((ay - cy) / ry, (ax - cx) / rx);
+      if (sw && a1 <= a0) a1 += 2 * Math.PI; if (!sw && a1 >= a0) a1 -= 2 * Math.PI;
+      for (k = 1; k <= 10; k++) { u = a0 + (a1 - a0) * k / 10; to(cx + Math.cos(u) * rx * m, cy + Math.sin(u) * ry * m, false); }
+    }
+  }
+  return out;
+}
+function inside(p, x, y) { for (var c = false, i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > y !== p[j][1] > y && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; }
+function spread(polys) {
   var b = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 };
-  ops.forEach(function (o) {
-    if (o.st === 'sh' || o.st === 'ln' || o.st === 'lb') return;
-    o.d.replace(/[ML](-?[\d.]+)[ ,](-?[\d.]+)/g, function (m, x, y) { x = +x; y = +y; if (x < b.x0) b.x0 = x; if (x > b.x1) b.x1 = x; if (y < b.y0) b.y0 = y; if (y > b.y1) b.y1 = y; return m; });
-  });
+  polys.forEach(function (s) { s.p.forEach(function (q) { b.x0 = Math.min(b.x0, q[0]); b.x1 = Math.max(b.x1, q[0]); b.y0 = Math.min(b.y0, q[1]); b.y1 = Math.max(b.y1, q[1]); }); });
   b.w = b.x1 - b.x0; b.h = b.y1 - b.y0; return b;
 }
+var SOFT = { sh: 1, ln: 1, lb: 1 }, WET = {}; WET[WATER] = WET['#00B2D6'] = WET['#E6FBFF'] = 1;
+// the drawn parts as polygons, and which of them are the building itself
+function survey(body) {
+  var v = { polys: body.map(function (o) { return SOFT[o.st] ? [] : shapes(o.d); }), main: [] }, all;
+  function pick(q) { body.forEach(function (o, i) { if (!SOFT[o.st] && o.st !== 'k' && o.st !== 'p' && (!WET[o.st] || o.k) && (q > 2 || o.q !== 1 && (o.q || 0) <= q)) v.main.push(i); }); v.own = [].concat.apply([], v.main.map(function (i) { return v.polys[i]; })); return spread(v.own); }
+  v.b = pick(0); var some = v.main; v.main = []; all = pick(2); if (!v.main.length) all = pick(3);
+  if (some.length && v.b.w * v.b.h > all.w * all.h * 0.25) { v.main = []; pick(0); } else v.b = all; // a bench beside a big mirror is not the building
+  v.last = v.main[v.main.length - 1];
+  while (body[v.last + 1] && !body[v.last + 1].q && v.last + 1 < body.length) v.last++; // with its shading, doors and lines
+  v.seen = function (x, y, k) { for (var j = k + 1; j < v.polys.length; j++) if (v.polys[j].some(function (s) { return inside(s.p, x, y); })) return false; return true; };
+  v.foot = function (x, polys) { var y = -1e9; (polys || v.own).forEach(function (s) { for (var i = 0, j = s.p.length - 1; i < s.p.length; j = i++) { var a = s.p[i], c = s.p[j]; if (a[0] <= x !== c[0] <= x) y = Math.max(y, a[1] + (c[1] - a[1]) * (x - a[0]) / (c[0] - a[0])); } }); return y; };
+  v.ground = 0; body.forEach(function (o) { if (o.st === 'ln' && !o.q) v.ground = Math.max(v.ground, spread(shapes(o.d)).y1); }); if (v.ground < v.b.y1 + v.b.h * 0.2) v.ground = 0; // only for what stands on legs or poles
+  // faces you can see, biggest first: cols = for each column [x, foot, height] of its longest clear run
+  v.faces = [];
+  v.main.forEach(function (i) {
+    v.polys[i].forEach(function (s) {
+      var b = spread([s]), N = 11, step = b.h / 14, f = { i: i, s: s.p, k: body[i].k, b: b, area: 0, pts: [], cols: [] };
+      for (var c = 0; c < N; c++) {
+        var x = b.x0 + b.w * (c + 0.5) / N, best = [x, 0, 0], y0 = 0, run = 0;
+        for (var r = 0; r < 14; r++) {
+          var y = b.y1 - step * (r + 0.5);
+          if (!inside(s.p, x, y) || !v.seen(x, y, i)) { run = 0; continue; }
+          f.pts.push([x, y]); if (!run) y0 = y + step / 2; run += step;
+          if (run > best[2]) best = [x, y0, run];
+        }
+        if (best[2]) f.cols.push(best);
+      }
+      f.area = f.pts.length * b.w / N * step; if (f.area > 0) v.faces.push(f);
+    });
+  });
+  v.faces.sort(function (x, y) { return y.area - x.area; });
+  return v;
+}
+// buildings whose damage sits by hand: fractions of the whole picture's box. The barn's look is the one the rest follow
+var WEAR = { grex: { cracks: [[0.36, 0.84], [0.72, 0.76]], hole: [0.45, 0.36] }, pend: { tilt: 0.42 }, vert: { wall: 1 }, frmanner: { wall: 1 }, norse: { cut: 0.3 }, morph: { cut: 0.4 }, ten: { cut: 0.42 }, frplace: { wall: 1 }, mythb: { wall: 1 }, caput: { wall: 1 } };
 function P2(a) { var s = 'M' + n1(a[0]) + ' ' + n1(a[1]); for (var i = 2; i < a.length; i += 2) s += 'L' + n1(a[i]) + ' ' + n1(a[i + 1]); return s; }
 function crack(x, y, len, wd, seed) {
   var l = [], r = [], i, n = 4;
@@ -221,43 +281,110 @@ function crack(x, y, len, wd, seed) {
   }
   return P2(l.concat(r)) + 'z';
 }
-function damage(g, body, worn, scaf, gold) {
-  var b = bounds(body), s = g.s, sil = [], i, c = '';
-  body.forEach(function (o) { if (o.st !== 'ln' && o.st !== 'lb') sil.push(o.d); });
-  if (worn >= 4) { // the top half has come down: cut along a broken line
-    var yc = b.y0 + b.h * 0.5, edge = [], cut;
-    for (i = 0; i <= 6; i++) edge.push(b.x0 - 4 + (b.w + 8) * i / 6, yc + (i % 2 ? -1 : 1) * b.h * 0.06 + (hash(7, i) - 0.5) * b.h * 0.08);
-    cut = P2(edge.concat([b.x1 + 4, b.y1 + 30, b.x0 - 4, b.y1 + 30])) + 'z';
-    g.ops.push({ st: 'clip', d: [cut] }); Array.prototype.push.apply(g.ops, body); g.ops.push({ st: 'end' });
-    g.ops.push({ st: 'clip', d: sil }); g.ops.push({ st: 'ln', d: P2(edge) });
-  } else { Array.prototype.push.apply(g.ops, body); if (worn) g.ops.push({ st: 'clip', d: sil }); }
-  if (worn >= 2 && worn < 4) { // a hole through the roof, with broken rafters
-    var hx = b.x0 + b.w * 0.45, hy = b.y0 + b.h * 0.36, rx = Math.max(7 * s, b.w * 0.17), ry = Math.max(6 * s, b.h * 0.12), hole = [];
-    for (i = 0; i < 9; i++) { var a = i / 9 * Math.PI * 2, k = i % 2 ? 0.6 : 1; hole.push(hx + Math.cos(a) * rx * k, hy + Math.sin(a) * ry * k); }
-    add(g, 'k', P2(hole) + 'z');
-    add(g, 'p', P2([hx - rx * 0.9, hy - ry * 0.2, hx - rx * 0.1, hy + ry * 0.3, hx - rx * 0.2, hy + ry * 0.5, hx - rx * 0.95, hy + ry * 0.05]) + 'z');
-  }
-  if (worn) for (i = 0; i < 2; i++) c += crack(b.x0 + b.w * [0.36, 0.72][i], b.y0 + b.h * [0.84, 0.76][i], b.h * 0.38, 4.6 * s, i + 3);
-  if (c) add(g, 'k', c);
-  if (worn) g.ops.push({ st: 'end' });
-  if (worn >= 4) [[0.15, 1, 1.3], [0.85, 0.96, 1.1], [0.5, 1.04, 0.9]].forEach(function (q, j) { // rubble at its feet
-    var x = b.x0 + b.w * q[0], y = b.y1 - b.h * 0.06 * q[1], r = 7 * s * q[2], d = P2([x - r, y, x - r * 0.6, y - r * 0.9, x + r * 0.3, y - r, x + r, y - r * 0.3, x + r * 0.8, y + r * 0.2]) + 'z';
-    add(g, j % 2 ? DIRT : PAPER, d);
+// up to two cracks, each rising from the foot of a wall where nothing stands in front
+function crackSpots(v) {
+  var walls = v.faces.filter(function (f) { return f.k === 'w'; }), out = [];
+  if (!v.faces.length) return out;
+  function run(f) { return Math.max.apply(null, f.cols.map(function (c) { return c[2]; }).concat(0)); }
+  if (!walls.length || run(walls[0]) < v.b.h * 0.18 || walls[0].area < v.faces[0].area * 0.15) walls = v.faces; // walls too low to show a crack
+  var two = walls[1] && walls[1].area > walls[0].area * 0.3 ? [walls[0], walls[1]] : [walls[0], walls[0]];
+  two.forEach(function (f, j) {
+    var best, top = 0;
+    f.cols.forEach(function (c) {
+      var t = (c[0] - f.b.x0) / f.b.w, sc = c[2] * (1 - Math.abs(t - (two[0] === two[1] ? [0.3, 0.72][j] : 0.4)));
+      if (out[0] && Math.abs(out[0].x - c[0]) < v.b.w * 0.22) sc = 0;
+      if (sc > top) { top = sc; best = c; }
+    });
+    if (best) out.push({ f: f, across: best[2] < v.b.h * 0.18, x: best[0], y: best[1], len: Math.max(v.b.h * 0.28, Math.min(best[2] * 1.2, v.b.h * 0.5)) });
   });
+  return out;
+}
+// worn = words broken now: 1 cracks, 2-3 a hole in the roof, 4+ half fallen. scaf = a repair is half done. gold = words mended.
+function damage(g, body, worn, scaf, gold, how) {
+  how = how || {}; var wear = how.cracks && how;
+  var v = survey(body), s = g.s, b = wear ? spread([].concat.apply([], v.polys)) : v.b, over = [], after = {}, i, cut, sil, left = v.own, gone = [], mid = b.x0 + b.w / 2, base = 0;
+  for (i = 0; i < 9; i++) base += Math.max(b.y0 + b.h * 0.7, v.foot(b.x0 + b.w * (i + 0.5) / 9)) / 9; // where it stands, on average: low things out in front do not count
+  if (wear) base = b.y1;
+  function yc(x) { return worn >= 4 ? b.y0 + (base - b.y0) * (how.cut || 0.5) + (x - mid) * (how.tilt || 0) : -1e9; }
+  if (worn >= 4) { // the top half has come down: cut along a broken line
+    var edge = [], m = wear ? 4 * s : 9;
+    for (i = 0; i <= 6; i++) { var ex = b.x0 - m + (b.w + 2 * m) * i / 6; edge.push(ex, yc(ex) + (i % 2 ? -1 : 1) * b.h * 0.06 + (hash(7, i) - 0.5) * b.h * 0.08); }
+    cut = { st: 'clip', d: [P2(edge.concat([b.x1 + 40, b.y1 + 40, b.x0 - 40, b.y1 + 40])) + 'z'] };
+    body.forEach(function (o, k) { // nothing is left hanging: a part that stood mostly above the break goes with it
+      if (o.q === 1 && v.main.indexOf(k) < 0 || wear) return;
+      var e = spread(shapes(o.d)), y = yc(Math.max(b.x0, Math.min(b.x1, (e.x0 + e.x1) / 2)));
+      gone[k] = o.q === 2 && v.main.indexOf(k) < 0 ? (e.y0 + e.y1 * 0.6) / 1.6 < y : e.y1 < y + b.h * 0.1;
+    });
+    left = [].concat.apply([], v.main.map(function (k) { return gone[k] ? [] : v.polys[k]; })); if (!left.length) { left = v.own; gone = []; }
+  }
+  if (worn) {
+    sil = { st: 'clip', d: v.main.filter(function (k) { return !gone[k]; }).map(function (k) { return body[k].d; }) };
+    over.push(sil); if (cut) over.push({ st: 'ln', d: P2(edge) });
+    var spots = wear ? wear.cracks.map(function (c) { return { x: b.x0 + b.w * c[0], y: b.y0 + b.h * c[1], len: b.h * 0.38 }; }) : crackSpots(v), c = '';
+    spots.forEach(function (q, j) {
+      var d = crack(q.x, q.y, q.len, wear ? 4.6 * s : Math.max(2.6, Math.min(4.6 * s, q.len * 0.16)), j + 3), k;
+      if (wear || q.across) { c += d; return; } // small faces: one crack runs across them all
+      for (k = q.f.i; k + 1 < body.length && !body[k + 1].q && v.main.indexOf(k + 1) < 0;) k++; // on its own wall, so whatever stands in front stays in front
+      after[k] = (after[k] || []).concat({ st: 'clip', d: [body[q.f.i].d] }, { st: body[q.f.i].st === MUTED ? 'p' : 'k', d: d }, { st: 'end' });
+    });
+    if (c) over.push({ st: 'k', d: c }); over.push({ st: 'end' });
+  }
+  if (worn >= 2 && worn < 4 && v.faces[0]) { // a hole through the roof, with broken rafters; through a wall when there is no roof to speak of
+    var big = v.faces[0].area, roof = function (k, m) { return v.faces.filter(function (q) { return q.k === k && q.area > big * m; })[0]; }, f = !how.wall && (roof('r', 0.12) || roof('t', 0.35)) || v.faces.filter(function (q) { return q.k !== 't'; })[0] || v.faces[0], hx, hy, rx, ry, pts = [], holeAt;
+    if (wear) { hx = b.x0 + b.w * wear.hole[0]; hy = b.y0 + b.h * wear.hole[1]; rx = Math.max(7 * s, b.w * 0.17); ry = Math.max(6 * s, b.h * 0.12); holeAt = v.last; }
+    else {
+      var sp = spread([{ p: f.pts }]), far = -9;
+      f.pts.forEach(function (q) { // the spot with the most clear roof round it
+        var d = Math.min((q[0] - sp.x0) / sp.w, (sp.x1 - q[0]) / sp.w, (q[1] - sp.y0) / sp.h, (sp.y1 - q[1]) / sp.h);
+        for (var t = 0; t < 12; t++) for (var u = 0.1; u < d; u += 0.08) if (!inside(f.s, q[0] + Math.cos(t * Math.PI / 6) * u * sp.w, q[1] + Math.sin(t * Math.PI / 6) * u * sp.h) || !v.seen(q[0] + Math.cos(t * Math.PI / 6) * u * sp.w, q[1] + Math.sin(t * Math.PI / 6) * u * sp.h, f.i)) d = u;
+        d -= 0.35 * Math.hypot((q[0] - sp.x0) / sp.w - 0.5, (q[1] - sp.y0) / sp.h - 0.5); if (d > far) { far = d; hx = q[0]; hy = q[1]; }
+      });
+      rx = Math.max(4.5, Math.min(12 * s, sp.w * 0.32)); ry = Math.max(4, Math.min(9 * s, sp.h * 0.3)); holeAt = f.i; while (body[holeAt + 1] && body[holeAt + 1].st === 'sh') holeAt++;
+    }
+    for (i = 0; i < 9; i++) { var a = i / 9 * Math.PI * 2, k = i % 2 ? 0.6 : 1; pts.push(hx + Math.cos(a) * rx * k, hy + Math.sin(a) * ry * k); }
+    after[holeAt] = [wear ? sil : { st: 'clip', d: [body[f.i].d] }, { st: body[f.i].st === MUTED && !wear ? 'p' : 'k', d: P2(pts) + 'z' },
+      { st: body[f.i].st === MUTED && !wear ? 'k' : 'p', d: P2([hx - rx * 0.9, hy - ry * 0.2, hx - rx * 0.1, hy + ry * 0.3, hx - rx * 0.2, hy + ry * 0.5, hx - rx * 0.95, hy + ry * 0.05]) + 'z' }, { st: 'end' }].concat(after[holeAt] || []);
+  }
+  var open = false; // the building and its trimmings are cut, the scenery round it is not
+  body.forEach(function (o, j) {
+    var fell = !!cut && (v.main.indexOf(j) >= 0 || !o.q && !WET[o.st]);
+    if (fell !== open) { g.ops.push(fell ? cut : { st: 'end' }); open = fell; }
+    if (!gone[j]) g.ops.push(o);
+    if (after[j] && !(gone[j] && o.q !== 1)) Array.prototype.push.apply(g.ops, after[j]);
+    if (j !== v.last) return;
+    Array.prototype.push.apply(g.ops, over); if (open) { g.ops.push({ st: 'end' }); open = false; }
+    if (worn >= 4) { // rubble at its feet
+      var e = wear ? b : spread(left);
+      (wear ? [[0.15, 1.3, 1], [0.85, 1.1, 0.96], [0.5, 0.9, 1.04]] : [[0.12, 1.2], [0.88, 1], [0.5, 0.85]]).forEach(function (q, n) {
+        var x = e.x0 + e.w * q[0], r = (wear ? 7 * s : Math.min(7 * s, Math.max(3.4, e.w * 0.11))) * q[1], y = v.foot(x, left);
+        if (wear) y = b.y1 - b.h * 0.06 * q[2]; else if (y < e.y0 + e.h * 0.35) return; else y = v.ground || y + r * 0.45;
+        add(g, n % 2 ? DIRT : PAPER, P2([x - r, y, x - r * 0.6, y - r * 0.9, x + r * 0.3, y - r, x + r, y - r * 0.3, x + r * 0.8, y + r * 0.2]) + 'z');
+      });
+    }
+    if (scaf) { // a repair half done: poles and planks up the front of the biggest wall
+      var x0 = b.x0 + b.w * 0.16, sw = b.w * 0.42, top = b.y0 + b.h * 0.42, np = 4, pd = '', low = b.y1 - b.h * 0.04, up = 1, w = v.faces.filter(function (f) { return f.k === 'w' && f.area > v.faces[0].area * 0.15; }).slice(0, 2).sort(function (p, q) { return p.b.x0 - q.b.x0; })[0] || v.faces[0];
+      if (!wear) {
+        if (w) { sw = Math.max(9, Math.min(sw, w.b.w * 1.1)); x0 = w.b.x0 + (w.b.w - sw) / 2; top = Math.min(w.b.y1 - w.b.h * 0.6, Math.max(top, w.b.y0 + w.b.h * 0.1)); if (w.cols[0][1] > w.cols[w.cols.length - 1][1] + w.b.w * 0.2) up = -1; }
+        np = Math.max(2, Math.min(4, Math.round(sw / 7))); low = -1e9;
+      }
+      for (i = 0; i < np; i++) {
+        var px = x0 + sw * i / (np - 1), dy = (px - x0) * K * 0.3 * up, fy = low + dy;
+        if (!wear) { fy = v.foot(px) + 2 * s; if (w && Math.abs(fy - w.b.y1) > w.b.h * 0.4) fy = w.b.y1; fy = v.ground || fy; low = Math.max(low, fy); }
+        pd += P2([px, fy, px, top + dy]);
+      }
+      add(g, 'ln', pd);
+      [0.33, 0.7].forEach(function (f) { var y = top + (low - top) * f, th = Math.min(3.5 * s, (low - top) * 0.16); add(g, DIRT, P2([x0 - 3 * s, y, x0 + sw + 3 * s, y + sw * K * 0.3 * up, x0 + sw + 3 * s, y + sw * K * 0.3 * up + th, x0 - 3 * s, y + th]) + 'z'); });
+    }
+  });
+  if (open) g.ops.push({ st: 'end' });
   if (gold) { // each word won back turns one more stretch of the outline gold, for good; it glows at night
-    var es = goldEdges(body, gold, worn >= 4 ? yc : -1e9), band = function (hw) {
+    var es = goldEdges(body, gold, yc(mid)), band = function (hw) {
       return es.map(function (e) {
         var dx = e.b[0] - e.a[0], dy = e.b[1] - e.a[1], m = hw / e.len, nx = -dy * m, ny = dx * m;
         return P2([e.a[0] + nx, e.a[1] + ny, e.b[0] + nx, e.b[1] + ny, e.b[0] - nx, e.b[1] - ny, e.a[0] - nx, e.a[1] - ny]) + 'z';
       }).join('');
     };
     if (es.length) { add(g, 'k', band(2.6)); add(g, GOLD, band(1.5)); g.lit += band(1.7); } // ink either side keeps it clear of yellow roofs
-  }
-  if (scaf) { // a repair half done: poles and planks up the front
-    var sx = b.x0 + b.w * 0.16, sw = b.w * 0.42, top = b.y0 + b.h * 0.42, foot = b.y1 - b.h * 0.04, pd = '';
-    for (i = 0; i < 4; i++) pd += P2([sx + sw * i / 3, foot + sw * i / 3 * K * 0.3, sx + sw * i / 3, top + sw * i / 3 * K * 0.3]);
-    add(g, 'ln', pd);
-    [0.35, 0.7].forEach(function (f) { var y = top + (foot - top) * f; add(g, DIRT, P2([sx - 3 * s, y, sx + sw + 3 * s, y + sw * K * 0.3, sx + sw + 3 * s, y + sw * K * 0.3 + 3.5 * s, sx - 3 * s, y + 3.5 * s]) + 'z'); });
   }
 }
 // later-drawn edges are more likely on top; never more than a quarter of the outline
@@ -281,9 +408,10 @@ function goldEdges(body, n, cutY) {
 }
 var CLIPS = 0;
 function opsSvg(ops) {
+  var seen = [], ids = [];
   return ops.map(function (o) {
     if (o.st === 'end') return '</g>';
-    if (o.st === 'clip') { var id = 'wtc' + (++CLIPS); return '<clipPath id="' + id + '">' + o.d.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</clipPath><g clip-path="url(#' + id + ')">'; }
+    if (o.st === 'clip') { var n = seen.indexOf(o), id = n < 0 ? 'wtc' + (++CLIPS) : ids[n]; if (n >= 0) return '<g clip-path="url(#' + id + ')">'; seen.push(o); ids.push(id); return '<clipPath id="' + id + '">' + o.d.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</clipPath><g clip-path="url(#' + id + ')">'; }
     var t = sty(o.st); return '<path d="' + o.d + '" fill="' + t[0] + '"' + (t[1] !== 1 ? ' fill-opacity="' + t[1] + '"' : '') + ' stroke="' + t[2] + '"/>';
   }).join('');
 }
@@ -302,6 +430,7 @@ function tent(g) {
 }
 function sign(g) { ln(g, [0, 2, 0, -13]); add(g, PAPER, pg(g, [-9, -22, 9, -22, 9, -12, -9, -12])); }
 
+tree = tagged(1, tree); rock = tagged(1, rock); person = tagged(1, person); boat = tagged(1, boat); mound = tagged(1, mound);
 var KIND = { radio: 'radio mast', clock: 'clock tower', bell: 'bell tower', observatory: 'observatory', aqueduct: 'aqueduct', printing: 'printing house',
   greenhouse: 'greenhouse', windmill: 'windmill', crane: 'shipyard', ship: 'slipway', hall: 'town hall' };
 var HOME = ['villa', 'townhouse', 'cottage', 'longhouse', 'temple'];
@@ -329,13 +458,13 @@ var FLAGS = { grex: [-27, 6], pend: [-16, 15], frmanner: [40, 2] };
 // groupId picks the family's own building (buildings.js), which sizes its own landmark; without one, type picks a kit shape
 function drawPlot(g, type, sec, lv, lit, worn, groupId, scaf, gold) {
   var T = lv >= 10 ? 3 : lv >= 5 ? 2 : 1, s0 = g.s, s1 = lv >= 15 ? s0 * 1.14 : s0, ox = g.ox, oy = g.oy, out = g.ops;
-  if (worn || gold) { g.ops = []; if (worn >= 4) lit = false; }
+  if (worn || gold) { g.ops = []; g.w = worn >= 4 ? 4 : worn > 1 ? 2 : worn; if (worn >= 4) lit = false; }
   if (BUILD[groupId]) { BUILD[groupId](g, lv >= 15 ? 4 : T, ROOF[sec], lit); g.ox = ox; g.oy = oy; s1 = s0; }
   else if (type === 'hall') { g.s = s1 * (0.4 + 0.08 * T); hall(g, lit); }
   else if (SPECIAL[type]) { g.s = s1 * [0.88, 1, 1.1][T - 1]; SPECIAL[type](g, T, ROOF[sec], lit); }
   else { g.s = s1; house(g, sec, T, lit); }
   g.s = s1; if (lv >= 15) { var fl = FLAGS[groupId] || [-40, 2]; flag(g, fl[0], fl[1]); }
-  if (g.ops !== out) { var body = g.ops; g.ops = out; damage(g, body, worn, scaf, gold); }
+  if (g.ops !== out) { var body = g.ops; g.ops = out; damage(g, body, worn, scaf, gold, (T > 1 || groupId !== 'grex') && WEAR[groupId]); g.w = 0; }
   g.s = s0;
 }
 function familyLandmarkPicture(gid, d) {

@@ -120,7 +120,7 @@ var RIVER = (function () {
   }
   function mill(g, T, R, lit) {
     var au = [10, 13, 15, 16][T - 1], av = [9, 11, 12, 13][T - 1], h = [12, 16, 20, 24][T - 1], b = [-6, -2, au, av], c = cor(-6, -2, au, av), r = [9, 12, 14, 16][T - 1];
-    if (T > 3) { box(g, -6, -2, au + 4, av + 4, 4, SLATE); top(g, -6, -2, au + 4, av + 4, 4, SLATE); g.oy -= 4 * g.s; }
+    if (T > 3) { g.q = 1; box(g, -6, -2, au + 4, av + 4, 4, SLATE); top(g, -6, -2, au + 4, av + 4, 4, SLATE); g.q = 0; g.oy -= 4 * g.s; }
     box(g, -6, -2, au, av, h, PAPER); wl(g, b, 0.7, 0, 7, 11); wl(g, b, 0.3, h * 0.5, 5, 7, lit); if (T > 2) wl(g, b, 0.3, h * 0.5 - 13, 5, 7, lit);
     gable(g, -6, -2, au, av, h, 9 + au * 0.3, R, PAPER, 2); if (T > 1) chimney(g, -12, -6, h + 8, 12);
     var wx = (c.Fx + c.Rx) / 2 + 6, wy = (c.Fy + c.Ry) / 2 - r * 0.55;
@@ -130,7 +130,7 @@ var RIVER = (function () {
   }
   function cistern(g, T, R, lit) {
     var r = [9, 12, 14, 15][T - 1], h = [8, 10, 12, 13][T - 1], tx = -10, ty = 6, i;
-    if (T > 3) { box(g, 0, 0, 22, 22, 4, SLATE); top(g, 0, 0, 22, 22, 4, SLATE); g.oy -= 4 * g.s; }
+    if (T > 3) { g.q = 1; box(g, 0, 0, 22, 22, 4, SLATE); top(g, 0, 0, 22, 22, 4, SLATE); g.q = 0; g.oy -= 4 * g.s; }
     if (T > 1) { // a water tower on legs, piping into the tank
       var lh = [0, 22, 28, 32][T - 1], tr = [0, 7, 8, 9][T - 1], lx = 12, ly = -8, d = '';
       [[-tr, 0], [tr, 0], [-tr * 0.4, tr * K], [tr * 0.6, -tr * K * 0.6]].forEach(function (o) { d += pl(g, [lx + o[0], ly + o[1], lx + o[0] * 0.7, ly + o[1] - lh]); });
@@ -146,6 +146,7 @@ var RIVER = (function () {
     if (T === 1) { ln(g, [8, 6, 8, -14]); add(g, YELLOW, el(g, 8, -16, 3, 3)); }
   }
   var FALL = SHINE;
+  boulder = tagged(1, boulder);
   function boulder(g, x, y, r) { add(g, SLATE, 'M' + X(g, x - r) + ' ' + Y(g, y) + 'Q' + X(g, x - r) + ' ' + Y(g, y - r * 1.2) + ' ' + X(g, x) + ' ' + Y(g, y - r * 1.1) + 'Q' + X(g, x + r) + ' ' + Y(g, y - r) + ' ' + X(g, x + r) + ' ' + Y(g, y) + 'z'); add(g, 'p', el(g, x - r * 0.35, y - r * 0.75, r * 0.25, r * 0.15)); }
   function falls(g, T, R, lit) { // a cascade across the river: each step drops toward the front (downstream)
     var n = [1, 2, 3, 4][T - 1], au = [17, 18, 19, 20][T - 1], av = 4, sh = [8, 7, 7, 8][T - 1], i;
@@ -169,13 +170,13 @@ var RIVER = (function () {
   }
   function boathouse(g, T, R, lit) {
     var au = [9, 13, 15, 16][T - 1], av = [10, 12, 14, 15][T - 1], h = [10, 14, 17, 20][T - 1], b = [-4, -4, au, av], c = cor(-4, -4, au, av);
-    if (T > 3) { box(g, 0, 0, 22, 22, 4, DIRT); top(g, 0, 0, 22, 22, 4, DIRT); g.oy -= 4 * g.s; }
+    if (T > 3) { g.q = 1; box(g, 0, 0, 22, 22, 4, DIRT); top(g, 0, 0, 22, 22, 4, DIRT); g.q = 0; g.oy -= 4 * g.s; }
     box(g, -4, -4, au, av, h, PAPER);
     add(g, 'k', 'M' + X(g, c.Lx + au - 6) + ' ' + Y(g, c.Ly + (au - 6) * K) + 'L' + X(g, c.Lx + au - 6) + ' ' + Y(g, c.Ly + (au - 6) * K - h + 4) + 'L' + X(g, c.Lx + au + 6) + ' ' + Y(g, c.Ly + (au + 6) * K - h + 4) + 'L' + X(g, c.Lx + au + 6) + ' ' + Y(g, c.Ly + (au + 6) * K) + 'z');
     wr(g, b, 0.5, h * 0.4, 5, 7, lit);
     gable(g, -4, -4, au, av, h, 10 + au * 0.3, R, PAPER, 2);
-    skiff(g, 6, 16, [10, 14, 16, 18][T - 1], BLUE);
-    if (T > 2) skiff(g, -16, 14, 12, YELLOW);
+    g.q = 1; skiff(g, 6, 16, [10, 14, 16, 18][T - 1], BLUE);
+    if (T > 2) skiff(g, -16, 14, 12, YELLOW); g.q = 0;
     if (T > 1) { ln(g, [c.Rx + 4, c.Ry + 2, c.Rx + 4, c.Ry - h - 16]); add(g, RED, pg(g, [c.Rx + 4, c.Ry - h - 16, c.Rx + 16, c.Ry - h - 12.5, c.Rx + 4, c.Ry - h - 9])); }
   }
   [['flu', 'watermill', mill], ['plen', 'cistern', cistern], ['cad', 'waterfall', falls], ['curr', 'boathouse', boathouse]].forEach(function (b) { BUILD[b[0]] = b[2]; BNAME[b[0]] = b[1]; });

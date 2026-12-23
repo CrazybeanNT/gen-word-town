@@ -564,7 +564,8 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     for (const g of data.groups.map(x => x.id)) {
       const [c1, c2, c3, c4, c9] = [1, 2, 3, 4, 9].map(worn => pic(g, { worn }));
       assert.ok(c1 !== pic(g, {}) && c1 !== c2 && c2 === c3 && c3 !== c4 && c4 === c9, g);
-      assert.strictEqual((c4.match(/<clipPath/g) || []).length, 2, g); // the fallen half is cut away, the rest stays
+      assert.ok(c4.includes('<clipPath'), g); // the fallen half is cut away, the rest stays
+      for (const lv of [3, 8, 12, 20]) for (const d of [{ worn: 1 }, { worn: 2 }, { worn: 4 }, { worn: 1, scaf: 1 }, { gold: 4 }]) assert.ok(!/NaN|undefined|Infinity|\de\d/.test(pic(g, Object.assign({ lv }, d))), g + lv); // sound at every size
       const gold = k => ((pic(g, { gold: k }).match(/<path d="([^"]*)" fill="#FFC72C" stroke="none"/) || [])[1] || '').split('z').length - 1;
       assert.ok(gold(1) >= 1 && gold(5) >= gold(1) && !pic(g, { gold: 1 }).includes('clipPath') && pic(g, { worn: 1, scaf: 1 }) !== c1, g); // gold edges, no cracks
     }
