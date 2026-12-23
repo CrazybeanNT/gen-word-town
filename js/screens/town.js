@@ -1,11 +1,12 @@
 import { esc, ic, nav } from '../ui.js';
-import { scene, bname, groupLabel, isNight, AREAS } from '../map.js';
+import { scene, bname, groupLabel, light, clockMin, AREAS } from '../map.js';
 import { status, repairable } from '../scheduler.js';
 import { unlock } from '../audio.js';
 import { W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED } from '../art.js';
 import { C } from '../constants.js';
-const ui = { view: 'area', area: -1, sel: '', night: null };
-let RAIN = '';
+const ui = { view: 'area', area: -1, sel: '', night: null, phase: '' };
+let RAIN = '', tick;
+const STARS = [[18, 52, 1.6], [31, 96, 1.2], [44, 44, 1.2], [57, 80, 1.8], [69, 40, 1.2], [80, 112, 1.4], [92, 62, 1.6], [8, 128, 1.2], [63, 132, 1.2]].map(([x, y, r]) => `<circle cx="${x}%" cy="${y}" r="${r}"/>`).join('');
 for (let y = 16; y < 1400; y += 44) for (let x = 20 + (y % 88 ? 26 : 0); x < 600; x += 52) RAIN += 'M' + x + ' ' + y + 'l-5 12';
 
 export function render(ctx) {
@@ -17,8 +18,11 @@ export function render(ctx) {
       <button class="btn sq" data-act="night" aria-label="Night view" aria-pressed="false">${ic('moon')}</button>
     </div>
     <div class="map" id="map">
-      <div class="dim" hidden></div>
-      <div class="world" id="world"><img src="${s.base}" alt=""><img class="nightimg" src="${s.night}" alt="" hidden><div id="hits"></div></div>
+      <div class="world"><img src="${s.base}" alt=""></div>
+      <div class="wash"></div><div class="wash glow"></div>
+      <svg id="stars" width="100%" height="150" fill="${PAPER}" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none">${STARS}</svg>
+      <svg id="sky" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;pointer-events:none;overflow:visible"></svg>
+      <div class="world" id="world"><img class="nightimg" src="${s.night}" alt=""><div id="hits"></div></div>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
       <div id="pin" style="position:absolute;transform:translate(-50%,-100%);padding:0 10px;border:2px solid var(--paper);border-radius:14px;background:var(--ink);color:var(--g);font-size:13px;line-height:22px;font-weight:800;white-space:nowrap;pointer-events:none"></div>
       <div id="banner" style="position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);padding:0 10px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);font-size:12px;line-height:20px;font-weight:800;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
@@ -34,15 +38,32 @@ export function mount(ctx) {
   const map = document.getElementById('map');
   map.addEventListener('scroll', () => { map.scrollLeft = 0; map.scrollTop = 0; }); // a focused hit target must not scroll the clipped map
   update(ctx);
+  clearInterval(tick); // a minute timer, not animation frames: the light moves slowly and the battery lasts
+  tick = setInterval(() => { const L = sky(); if (!L) clearInterval(tick); else if (L.phase !== ui.phase) update(ctx); }, 60000);
+}
+const SUN = c => `<circle cx="16" cy="16" r="7" fill="${c}"/><path d="M16 2.5v3.5M16 26v3.5M2.5 16H6M26 16h3.5M6.5 6.5L9 9M23 23l2.5 2.5M6.5 25.5L9 23M23 9l2.5-2.5"/>`;
+const MOON = `<path d="M19 4.5A11.5 11.5 0 1 0 27.5 21A9.5 9.5 0 0 1 19 4.5z" fill="${PAPER}"/>`;
+function sky() {
+  const map = document.getElementById('map'); if (!map) return null;
+  const L = light(ui.night === null ? clockMin() : ui.night ? 0 : 720), body = document.getElementById('sky'), [wash, glow] = map.querySelectorAll('.wash');
+  const x = Math.round(map.clientWidth * (0.1 + 0.8 * L.arc)), y = Math.round(50 + Math.min(76, map.clientHeight * 0.18) * (1 - L.alt)), low = 1 - L.alt;
+  wash.style.background = `linear-gradient(${L.top}, ${L.bottom})`;
+  glow.style.background = L.ga ? `radial-gradient(circle at ${x}px ${y}px, ${L.glow}${Math.round(L.ga * 255).toString(16).padStart(2, '0')}, ${L.glow}00 80%)` : 'none';
+  map.querySelector('.nightimg').style.opacity = L.lamps;
+  document.getElementById('stars').style.opacity = L.stars;
+  body.innerHTML = L.body === 'sun' ? SUN(L.color) : MOON;
+  body.style.left = x - 16 + 'px'; body.style.top = y - 16 + 'px';
+  body.style.transform = L.body === 'sun' ? `scale(${(1 + 0.5 * low).toFixed(2)})` : '';
+  body.style.filter = `drop-shadow(0 0 ${Math.round(L.body === 'sun' ? 3 + 9 * low : 6)}px ${L.color})`;
+  return L;
 }
 
 function update(ctx) {
   const { state, data, today } = ctx, s = scene(state, data, today), v = s.v, vs = s.vs, map = document.getElementById('map');
   if (!map) return;
-  const VW = map.clientWidth, VH = map.clientHeight, island = ui.view === 'island', night = ui.night === null ? isNight() : ui.night;
+  const island = ui.view === 'island', L = sky(), night = L.phase === 'night';
+  ui.phase = L.phase;
   const picked = v.areas[ui.area] ? ui.area : v.cur, shown = v.areas[picked].state === 'fog' ? v.cur : picked, A = v.areas[shown];
-  const sc = island ? Math.min(VW / W, VH / H) : 1;
-  const tx = island ? Math.round((VW - W * sc) / 2) : Math.round(VW / 2 - A.x), ty = island ? Math.round((VH - H * sc) / 2) : Math.round(VH * 0.52 - A.y);
   const mine = v.plots.filter(p => p.a === shown);
   const secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found && x.a === shown);
   const sel = mine.find(p => p.id === ui.sel) || mine.find(p => p.n < C.LEVELS) || mine[0];
@@ -66,7 +87,7 @@ function update(ctx) {
     hits = v.plots.map(p => {
       const b = vs.b[p.a][p.k], bg = !p.built ? PAPER : b.worn ? RED : p.done ? BLUE : INK, color = !p.built ? INK : b.worn || p.done ? PAPER : YELLOW;
       return hit(p.x - 28, p.y - 48, 56, 68, p === sel && !secret, !p.built ? '+' : b.worn ? '!' : b.mastered + '/' + b.size, 12, 18,
-        bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered', bg, color, `data-act="plot" data-id="${p.id}"`);
+        bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered', bg, color, `data-act="plot" data-id="${p.id}"${b.worn ? ' data-worn' : ''}`);
     }).join('') + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, x === secret, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('');
     if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[shown].name, words: 'Something stands here once the area is complete', note: '' };
     else {
@@ -77,8 +98,16 @@ function update(ctx) {
         roots: roots(g.name), words, fix: fixHtml(state, data, sel.group, today) };
     }
   }
-  const world = document.getElementById('world');
-  world.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`;
+  document.getElementById('info').innerHTML = `<div class="between" style="align-items:center"><div style="min-width:0;font-size:19px;line-height:24px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(info.title)}</div><div class="chip" style="background:${info.chipBg};color:${info.chipColor}">${esc(info.chip)}</div></div>
+    ${info.fix || ''}
+    ${info.sub ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.sub)}</div>` : ''}
+    ${info.roots ? `<div style="font-size:13px;line-height:17px;font-weight:500;white-space:nowrap">${info.roots}</div>` : ''}
+    <div style="font-size:14px;line-height:19px;font-weight:500">${info.words}</div>
+    ${info.note ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.note)}</div>` : ''}`;
+  // measure after #info is filled: a tall card shrinks the map
+  const VW = map.clientWidth, VH = map.clientHeight, sc = island ? Math.min(VW / W, VH / H) : 1;
+  const tx = island ? Math.round((VW - W * sc) / 2) : Math.round(VW / 2 - A.x), ty = island ? Math.round((VH - H * sc) / 2) : Math.round(VH * 0.52 - A.y);
+  map.querySelectorAll('.world').forEach(w => { w.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`; });
   document.getElementById('hits').innerHTML = hits;
   // a long picked label can spill past the map edge; nudge it back in, again once the font has loaded and widened it
   const keepIn = () => {
@@ -89,8 +118,6 @@ function update(ctx) {
     if (dx) lab.style.transform = `translateX(${dx / sc}px)`;
   };
   keepIn(); if (document.fonts) document.fonts.ready.then(keepIn);
-  world.querySelector('.nightimg').hidden = !night;
-  map.querySelector('.dim').hidden = !night;
   const pin = document.getElementById('pin'), at = secret || sel;
   pin.hidden = island || !at;
   if (at && !island) {
@@ -104,12 +131,6 @@ function update(ctx) {
   map.querySelectorAll('[data-act=view]').forEach(b => { const on = b.dataset.v === ui.view; b.classList.toggle('on', on); b.classList.toggle('blue', on); b.setAttribute('aria-pressed', on); });
   const nb = document.querySelector('[data-act=night]');
   nb.classList.toggle('on', night); nb.classList.toggle('blue', night); nb.setAttribute('aria-pressed', night);
-  document.getElementById('info').innerHTML = `<div class="between" style="align-items:center"><div style="min-width:0;font-size:19px;line-height:24px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(info.title)}</div><div class="chip" style="background:${info.chipBg};color:${info.chipColor}">${esc(info.chip)}</div></div>
-    ${info.fix || ''}
-    ${info.sub ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.sub)}</div>` : ''}
-    ${info.roots ? `<div style="font-size:13px;line-height:17px;font-weight:500;white-space:nowrap">${info.roots}</div>` : ''}
-    <div style="font-size:14px;line-height:19px;font-weight:500">${info.words}</div>
-    ${info.note ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.note)}</div>` : ''}`;
 }
 export function fixHtml(state, data, gid, today) {
   const ws = data.byGroup[gid] || [], rec = w => state.words[w.w], list = a => esc(a.map(w => w.w).join(' · '));
@@ -130,7 +151,7 @@ export function roots(name) {
 }
 export const act = {
   view: (ctx, d) => { ui.view = d.v; update(ctx); },
-  night: ctx => { ui.night = !(ui.night === null ? isNight() : ui.night); update(ctx); },
+  night: ctx => { ui.night = ui.night === null ? light(clockMin()).phase !== 'night' : null; update(ctx); }, // flip to the other look, then back to the clock
   area: (ctx, d) => { ui.area = +d.a; ui.sel = ''; update(ctx); },
   repair: (ctx, d) => { unlock(); ctx.startSession(false, d.g); },
   plot: (ctx, d) => { ui.sel = d.id; ui.area = +d.id.replace('s', '').split('-')[0]; update(ctx); }

@@ -16,7 +16,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   const P = await R('placement.js');
   const K = await R('streak.js');
   const Bs = await R('boss.js'), D = await R('days.js');
-  const Art = await R('art.js');
+  const Art = await R('art.js'), Mp = await R('map.js');
   const read = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', f), 'utf8'));
   const data = index(read('words.json'), read('groups.json')), data0 = data;
   const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -458,6 +458,18 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(strip(Tn.roots('fides · faith, trust')), 'fides faith, trust');
     assert.strictEqual(strip(Tn.roots('lux · lumen · light')), 'lux · lumen · light');
     assert.strictEqual(strip(Tn.roots('Greek theatre')), 'Greek theatre');
+  });
+  test('day and night: the light follows the clock through dawn, day, sunset and night, a little each minute', () => {
+    const { light, clockMin } = Mp, at = (h, m = 0) => light(h * 60 + m);
+    assert.deepStrictEqual([at(6, 30).phase, at(12).phase, at(18, 30).phase, at(23).phase, at(3).phase], ['dawn', 'day', 'sunset', 'night', 'night']);
+    const noon = at(12), night = at(23);
+    assert.deepStrictEqual([noon.top, noon.bottom, noon.ga, noon.lamps, noon.stars, noon.body], ['#ffffff', '#ffffff', 0, 0, 0, 'sun']); // the day as drawn
+    assert.ok(noon.alt > 0.95);
+    assert.deepStrictEqual([night.lamps, night.stars, night.body], [1, 1, 'moon']);
+    assert.ok(at(19, 0).lamps > 0.5 && at(7).lamps > 0 && at(7).lamps < 1); // lamps on by dusk, going out at dawn
+    assert.ok(at(6, 30).arc < 0.2 && at(18, 30).arc > 0.8 && at(6, 30).alt < 0.5 && at(6, 30).color !== noon.color); // low and orange at either end of its arc
+    for (let m = 1; m < 1440; m++) { const a = light(m - 1), b = light(m); assert.ok(Math.abs(a.ga - b.ga) < 0.03 && Math.abs(a.lamps - b.lamps) < 0.04 && b.alt >= 0 && b.alt <= 1, 'jump at minute ' + m); }
+    assert.strictEqual(clockMin(new Date(2026, 0, 1, 18, 45)), 1125);
   });
   test('store: autoplay setting defaults on, and old saves without it get the default', () => {
     assert.strictEqual(store.blank().auto, true);

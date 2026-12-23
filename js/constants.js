@@ -10,7 +10,6 @@ export const C = {
   MASTER_STABILITY: 7, // days of FSRS stability, plus a passed Fill-the-gap, = mastered
   RETENTION: 0.9,
   ROLLOVER_HOUR: 4, // a new day starts at 4am local
-  NIGHT_HOUR: 19, // village night look from 7pm (until 5am)
   LEVELS: 20, // building levels; a new look every 5
   XP: { correct: 5, combo: 2, comboFrom: 3, streakMax: 30 },
   FREEZE_EVERY_XP: 250, FREEZE_MAX: 2,
