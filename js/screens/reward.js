@@ -29,12 +29,11 @@ export const bossEnd = {
 export const epicEnd = {
   render(ctx) {
     const { state, data, today, reward: { epic: e } } = ctx, a = e.a;
-    const label = 'Epic round · ' + e.correct + ' of ' + e.n + ' right';
-    if (!e.won) return `<div class="scr g14">${head(label, 'Not this time', 34)}
+    const label = (e.won ? 'Epic built · ' : 'Mystery plot · ') + AREAS[a].name;
+    if (!e.won) return `<div class="scr g14">${head(label, e.steps ? 'The plot stirs' : 'Not this time', 34)}
       <div class="card pad" style="flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
-        <div class="stamp y" style="font-size:64px;line-height:76px">${e.correct}/${e.n}</div>
-        <div style="font-size:17px;line-height:22px;font-weight:800">${C.EPIC.win} right builds it</div>
-        <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">Nothing was damaged · try again tomorrow</div></div>
+        <div class="stamp y" style="font-size:${e.steps ? 40 : 64}px;line-height:76px">${e.steps || '?'}</div>
+        <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${e.steps ? 'Come back tomorrow' : 'Nothing was damaged · try again tomorrow'}</div></div>
       <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
     const s = scene(state, data, today, { epicRise: a });
     return `<div class="scr g14 scroll">${head(label, epicName(state, a), 34)}

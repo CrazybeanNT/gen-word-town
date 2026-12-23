@@ -1,6 +1,6 @@
 import { esc, nav } from '../ui.js';
 import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, epicName, AREAS } from '../map.js';
-import { epicState, epicProgress } from '../epic.js';
+import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js';
 import { status, repairable } from '../scheduler.js';
 import { unlock } from '../audio.js';
 import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js';
@@ -141,11 +141,11 @@ export function epicInfo(state, data, a, today, dark) {
   if (st === 'built') return { title: epicName(state, a), chip: dark ? 'Dark' : 'Epic', chipBg: dark ? MUTED : BLUE, chipColor: PAPER, sub,
     words: esc(dark ? 'Dark until every building here is repaired' : EPICS[a].line) };
   const p = epicProgress(state, data, a);
-  return { title: 'Mystery plot', chip: st === 'ready' ? 'Ready' : '?', chipBg: INK, chipColor: YELLOW, sub,
-    words: st === 'ready' ? `Epic round · ${C.EPIC.size} words from across this area · ${C.EPIC.win} right to win`
-      : st === 'wait' ? 'Not this time · try the epic round again tomorrow' : `Master all ${p.n} words here, with no building damaged, to open it`,
-    note: st === 'locked' ? p.mastered + ' of ' + p.n + ' mastered' : '',
-    act: st === 'ready' ? `<button class="btn mid blue" data-act="epic" data-a="${a}" style="padding:0 14px;align-self:flex-start">Start epic round</button>` : '' };
+  if (st === 'locked') return { title: 'Mystery plot', chip: '?', chipBg: INK, chipColor: YELLOW, sub,
+    words: `Master all ${p.n} words here, with no building damaged, to open it`, note: p.mastered + ' of ' + p.n + ' mastered' };
+  return { title: 'Mystery plot', chip: 'Riddle', chipBg: INK, chipColor: YELLOW, sub, words: '“' + esc(riddle(state, a, today)) + '”',
+    note: [steps(state, a), st === 'wait' ? 'Tried today · again the next game day' : ''].filter(Boolean).join(' · '),
+    act: st === 'ready' && isRound(a) ? `<button class="btn mid blue" data-act="epic" data-a="${a}" style="padding:0 14px;align-self:flex-start">Try</button>` : '' };
 }
 export function fixHtml(state, data, gid, today) {
   const ws = data.byGroup[gid] || [], rec = w => state.words[w.w], list = a => esc(a.map(w => w.w).join(' · '));

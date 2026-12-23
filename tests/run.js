@@ -696,12 +696,39 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   });
 
   const Ep = await R('epic.js'), Hm = await R('screens/home.js');
-  const a0 = areaWords(0), epicReady = () => { const st = store.blank(); st.placement = { level: 2 }; masterAll(st, a0); V.updateAreas(st, data, T); return st; };
-  const playEpic = (st, rights, day = T) => {
-    const run = Ep.startEpic(st, data, 0, day, seeded(5));
-    run.items.slice().forEach((it, i) => { S.answerItem(run, st, i < rights); run.i++; });
-    return { run, r: S.finish(run, st, data, day) };
+  // plays a challenge round as the UI does: decide(run, i) says whether answer i is right. cut: close the app after that many answers and resume from the saved copies
+  const reload = st => store.migrate(store.parseSave(JSON.stringify(st)));
+  const round = (st, a, day, decide = () => true, cut = -1, seed = 5) => {
+    let run = Ep.startEpic(st, data, a, day, seeded(seed));
+    while (run.i < run.items.length) {
+      if (run.answers.length === cut) { const saved = JSON.stringify(run); st = reload(st); run = JSON.parse(saved); }
+      const ok = decide(run, run.answers.length), it = run.items[run.i];
+      S.answerItem(run, st, ok, it.type === 'pick' ? (ok ? sch.Grade.GOOD : sch.Grade.AGAIN) : undefined); run.i++;
+    }
+    S.finish(run, st, data, day);
+    return { st, run, e: Ep.settle(run, st, data, day) };
   };
+  const normal = (st, day, ok = true, cut = -1) => { // a normal day's session, every answer right (or wrong)
+    let run = S.startRun(st, data, day, seeded(day)); run.ready = Ep.readyAreas(st, data, day);
+    while (run.i < run.items.length) {
+      if (run.answers.length === cut) { const saved = JSON.stringify(run); st = reload(st); run = JSON.parse(saved); }
+      S.answerItem(run, st, ok); run.i++;
+    }
+    S.finish(run, st, data, day);
+    return { st, run, e: Ep.settle(run, st, data, day) };
+  };
+  const readyAt = a => { const st = store.blank(); st.placement = { level: 2 }; for (let i = 0; i <= a; i++) masterAll(st, areaWords(i)); V.updateAreas(st, data, T); for (let i = 0; i < a; i++) st.epics[i] = { won: true }; return st; }; // the ones before it already built
+  const a0 = areaWords(0), epicReady = () => readyAt(0);
+  // how each challenge is won, by number from 1: the wins below are the only way the tests know the rules
+  const WIN = {
+    6: (st, a, day, cut) => normal(st, day, true, cut),
+    7: (st, a, day, cut) => { let r; for (let d = 0; d < 3; d++) { r = round(st, a, day + d, undefined, d === 1 ? cut : -1); st = r.st; } return r; },
+    10: (st, a, day, cut) => round(st, a, day, (run, i) => i % 2 === 0, cut),
+    12: (st, a, day, cut) => { let r; for (let d = 0; d < 4; d++) { r = normal(st, day + d, d % 2 === 0, d === 2 ? cut : -1); st = r.st; } return r; },
+    15: (st, a, day, cut) => { let r; for (let d = 0; d < 3; d++) { r = normal(st, day, d !== 1, d === 1 ? cut : -1); st = r.st; } return r; },
+    19: (st, a, day, cut) => round(st, a, day, () => false, cut)
+  };
+  const win = (st, a, day = T, cut = -1) => (WIN[a + 1] || ((s, x, d, c) => round(s, x, d, undefined, c)))(st, a, day, cut);
   test('epics: the "?" plot opens only once every word in the area is mastered, not at the fog line, and never while a building is damaged', () => {
     const st = store.blank(); masterAll(st, a0.slice(0, 25)); V.updateAreas(st, data, T);
     assert.strictEqual(st.areasDone, 1); // the fog lifted at half
@@ -713,31 +740,62 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     for (let a = 2; a < 20; a++) assert.strictEqual(Ep.epicState(st, data, a, T), '', 'area ' + (a + 1) + ' is still in the fog');
     assert.strictEqual(Ep.epicState(st, data, 1, T), 'locked');
   });
-  test('epics: the round is 10 words, the same number from each family, no retries, and 9 right builds it', () => {
-    const st = epicReady(), before = JSON.stringify(st.words), run = Ep.startEpic(st, data, 0, T, seeded(9));
-    assert.strictEqual(run.items.length, C.EPIC.size);
-    data.areas[0].forEach(g => assert.strictEqual(run.items.filter(it => data.byW[it.w].group === g).length, 2));
-    const { run: r1, r } = playEpic(st, 9);
-    assert.strictEqual(r1.items.length, 10); // a miss does not come back
-    assert.deepStrictEqual([r.epic.won, r.epic.correct, r.epic.n], [true, 9, 10]);
-    assert.strictEqual(JSON.stringify(st.words), before);
-    assert.strictEqual(Ep.epicState(st, data, 0, T), 'built');
-    assert.strictEqual(Ep.epicState(st, data, 0, T + 400), 'built');
+  test('epics: 20 challenges, each with its own riddle in three tiers, and no two built the same way', () => {
+    assert.strictEqual(Ep.CHALLENGES.length, 20);
+    const all = Ep.CHALLENGES.flatMap(c => c.riddle);
+    assert.strictEqual(new Set(all).size, 60);
+    Ep.CHALLENGES.forEach((c, a) => { assert.ok(!!c.items !== !!c.watch, 'challenge ' + (a + 1)); assert.ok(c.riddle.every(t => t && !t.includes(Art.EPICS[a].name))); });
+    const rounds = Ep.CHALLENGES.map((c, a) => c.items && Ep.startEpic(readyAt(a), data, a, T, seeded(3))).filter(Boolean);
+    rounds.forEach(run => assert.ok(run.items.length >= 4 && run.items.every(it => it.type !== 'intro' && (data.byW[it.w] || it.type === 'realfake'))));
   });
-  test('epics: a loss cracks nothing, counts as the day\'s play, and the round opens again the next game day', () => {
-    const st = epicReady(), before = JSON.stringify(st.words), acc = st.lastAcc;
-    const { r } = playEpic(st, 8);
-    assert.strictEqual(r.epic.won, false);
-    assert.strictEqual(JSON.stringify(st.words), before);
-    assert.ok(data.areas[0].every(g => !V.buildingInfo(st, data, g, T).worn));
-    assert.strictEqual(st.lastAcc, acc);
-    assert.strictEqual(st.days[T].sessions, 1);
-    assert.strictEqual(Ep.epicState(st, data, 0, T), 'wait');
-    assert.strictEqual(Ep.epicState(st, data, 0, T + 1), 'ready');
-    assert.ok(/tomorrow/.test(Tn.epicInfo(st, data, 0, T).words));
+  test('epics: the riddle gets clearer after 3 and 7 days open, counted from the first day the plot opened', () => {
+    const st = readyAt(5); delete st.epics[5]; normal(st, T, false);
+    assert.strictEqual(st.epics[5].o, T);
+    const R = Ep.CHALLENGES[5].riddle;
+    assert.deepStrictEqual([0, 2, 3, 6, 7, 40].map(d => Ep.riddle(st, 5, T + d)), [R[0], R[0], R[1], R[1], R[2], R[2]]);
+    assert.ok(Tn.epicInfo(st, data, 5, T + 7).words.includes(R[2].replace(/’/g, '&#39;').slice(0, 20)) || Tn.epicInfo(st, data, 5, T + 7).words.includes(R[2].slice(0, 20)));
+  });
+  for (let a = 0; a < 20; a++) test(`epics: challenge ${a + 1}: winnable from a normal save, not before its area is finished, survives closing midway, old saves load`, () => {
+    const { st: s1, e } = win(readyAt(a), a);
+    assert.ok(e && e.won && Ep.epicState(s1, data, a, T + 9) === 'built', 'winnable');
+    const built = Object.keys(s1.epics).filter(k => s1.epics[k].won);
+    assert.deepStrictEqual(built.map(Number), [...Array(a + 1).keys()], 'builds only its own epic');
+    const early = readyAt(a); delete early.words[areaWords(a)[11].w];
+    assert.strictEqual(Ep.epicState(early, data, a, T), 'locked');
+    if (Ep.isRound(a)) assert.strictEqual(round(early, a, T).e, null, 'a round on a locked plot counts for nothing');
+    else { const { st: s2 } = win(early, a); assert.ok(!(s2.epics[a] || {}).won, 'not by accident before the area is finished'); }
+    const { st: s3, e: e3 } = win(readyAt(a), a, T, 3);
+    assert.ok(e3 && e3.won && Ep.epicState(s3, data, a, T + 9) === 'built', 'survives closing midway');
+    const old = readyAt(a); delete old.epics; delete old.v;
+    const s4 = reload(old); assert.strictEqual(Ep.epicState(s4, data, a, T), 'ready');
+    const old2 = reload(Object.assign(readyAt(a), { epics: { [a]: { t: T - 1, won: false } } }));
+    assert.ok(win(old2, a).e.won, 'an old-shape record still wins');
+  });
+  test('epics: a lost round cracks nothing, leaves every word record alone, keeps the streak day, and opens again the next game day', () => {
+    Ep.CHALLENGES.forEach((c, a) => {
+      if (!c.items) return;
+      const st = readyAt(a), before = JSON.stringify(st.words), acc = st.lastAcc;
+      const { st: s, e } = round(st, a, T, a === 18 ? () => true : () => false);
+      assert.strictEqual(e.won, false, 'challenge ' + (a + 1));
+      assert.strictEqual(JSON.stringify(s.words), before);
+      assert.ok(data.areas[a].every(g => !V.buildingInfo(s, data, g, T).worn));
+      assert.strictEqual(s.lastAcc, acc);
+      assert.strictEqual(s.days[T].sessions, 1);
+      assert.strictEqual(Ep.epicState(s, data, a, T), 'wait');
+      assert.strictEqual(Ep.epicState(s, data, a, T + 1), 'ready');
+      assert.ok(/again the next game day/.test(Tn.epicInfo(s, data, a, T).note));
+    });
+  });
+  test('epics: a challenge done in normal play counts only for plots open when the session began', () => {
+    const st = readyAt(5); st.epics[5] = { won: false };
+    const { st: s } = normal(st, T, true);
+    assert.ok(s.epics[5].won);
+    const st2 = readyAt(5); const run = S.startRun(st2, data, T, seeded(2)); run.ready = [];
+    run.items.forEach(() => { S.answerItem(run, st2, true); run.i++; }); S.finish(run, st2, data, T);
+    assert.strictEqual(Ep.settle(run, st2, data, T), null);
   });
   test('epics: a damaged building darkens the built epic (no lights, no motion) until it is mended; it is never lost', () => {
-    const st = epicReady(); playEpic(st, 10);
+    const { st } = win(epicReady(), 0);
     const lit = Mp.scene(st, data, T).v;
     assert.deepStrictEqual([lit.epics[0].built, lit.epics[0].dark], [true, false]);
     assert.ok(/class="ep0f"/.test(Art.opsSvg(lit.ops)));
@@ -760,26 +818,17 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(info.title, 'Mystery plot');
     const home = Hm.render({ state: st, data, today: T });
     for (const txt of [JSON.stringify(info), home]) assert.ok(!txt.includes(E0.name) && !txt.includes(E0.line));
-    assert.ok(/Epic round · Gloaming Green/.test(home));
-    playEpic(st, 9);
-    assert.strictEqual(Tn.epicInfo(st, data, 0, T).title, E0.name);
-    assert.ok(!/Epic round ·/.test(Hm.render({ state: st, data, today: T + 1 })));
+    assert.ok(/Mystery plot · Gloaming Green/.test(home));
+    const { st: s } = win(st, 0);
+    assert.strictEqual(Tn.epicInfo(s, data, 0, T).title, E0.name);
+    assert.ok(!/Mystery plot ·/.test(Hm.render({ state: s, data, today: T + 1 })));
   });
   test('epics: the win screen raises the epic on its own layer; the map draws it in place', () => {
-    const st = epicReady(); playEpic(st, 9);
+    const { st } = win(epicReady(), 0);
     const up = Mp.scene(st, data, T, { epicRise: 0 }).v;
     assert.ok(/ep0f/.test(Art.opsSvg(up.rise)) && !/ep0f/.test(Art.opsSvg(up.ops)));
     assert.ok(/ep0f/.test(Art.opsSvg(Mp.scene(st, data, T).v.ops)));
   });
-  test('epics: old saves load with no epics, and a built epic survives an export round trip', () => {
-    const old = store.blank(); delete old.epics; masterAll(old, a0);
-    const st = store.migrate(store.parseSave(JSON.stringify(old)));
-    assert.deepStrictEqual(st.epics, {});
-    assert.strictEqual(Ep.epicState(st, data, 0, T), 'ready');
-    playEpic(st, 9);
-    assert.strictEqual(Ep.epicState(store.migrate(store.parseSave(JSON.stringify(st))), data, 0, T + 5), 'built');
-  });
-
   await test('epics: every epic stands clear: no fog cloud is drawn over it, even with every later area still in fog', () => {
     const cell = b => [(Art.CELLS[b][0] + Art.CELLS[b][1]) / 2 * Art.STEP, (Art.CELLS[b][1] - Art.CELLS[b][0]) / 2 * Art.STEP];
     assert.strictEqual(Art.EPICS.length, 20);

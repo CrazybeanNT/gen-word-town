@@ -1,22 +1,150 @@
-import { C } from './constants.js';
-import { status, typeFor } from './scheduler.js';
-import { startRun, shuffle } from './session.js';
+import { status, typeFor, canPick, Grade } from './scheduler.js';
+import { startRun, shuffle, banned } from './session.js';
 import { epicBuilt } from './map.js';
 import { EPICS } from './art.js';
+// Each area's "?" plot asks a riddle; working out what it wants and doing it builds the epic.
+// A round challenge is played from the plot, once per game day. A watch challenge is done in normal play.
+// Challenge play never grades words, so a miss there cracks nothing. state.epics[a] = { won, t: day of the last try, o: first day open, p: progress }
 const areaWords = (data, a) => data.areas[a].flatMap(g => data.byGroup[g] || []);
-// '' (no epic here, or the area is still in the fog), 'locked', 'ready', 'wait' (lost today: again the next game day) or 'built'
+const openWords = (state, data, a) => data.areas.slice(0, a + 1).flatMap((x, i) => areaWords(data, i));
+const pickOne = (xs, rnd) => xs[Math.floor(rnd() * xs.length)];
+const misses = run => run.answers.filter(x => !x.ok).length;
+const done = run => run.answers.length === run.items.length;
+const item = (state, w, rnd) => { const t = typeFor(state.words[w.w], w, rnd); return { w: w.w, type: t === 'intro' ? 'gap' : t }; }; // a word not met yet is asked, not taught
+const as = type => w => ({ w: w.w, type });
+const fake = (data, rnd) => ({ w: pickOne(data.fakes, rnd), type: 'realfake', real: false });
+const real = w => ({ w: w.w, type: 'realfake', real: true });
+function same(w, data, rnd) { // "same or opposite": a synonym or an antonym, half each
+  const ants = w.ant.filter(x => !banned(w, data).has(x.w));
+  const p = rnd() < 0.5 || !ants.length ? pickOne(w.syn, rnd) : pickOne(ants, rnd), s = w.syn.includes(p);
+  return { w: w.w, type: 'quickfire', q: { b: p.w, bm: p.m, same: s, rel: s ? 'syn' : 'ant' } };
+}
+function means(w, data, rnd) {
+  const ban = banned(w, data), pool = data.words.filter(o => o.group !== w.group && !ban.has(o.w)), other = pickOne(pool.filter(o => o.pos === w.pos), rnd) || pickOne(pool, rnd);
+  const s = rnd() < 0.5;
+  return { w: w.w, type: 'quickfire', q: { b: s ? w.m : other.m, same: s, rel: 'def' } };
+}
+function family(w, data, rnd) { // which of these comes from this root
+  const ban = banned(w, data), a = data.areaOf[w.group];
+  const others = shuffle(areaWords(data, a).filter(o => o.group !== w.group && !ban.has(o.w)), rnd).slice(0, 3);
+  return { w: w.w, type: 'gap', q: { opts: shuffle([w, ...others].map(o => ({ w: o.w, m: o.m, ok: o === w })), rnd), before: data.groupById[w.group].name + ' · ', after: '' } };
+}
+const quizzable = w => w.syn.length > 0;
+function cycle(state, data, ws, rnd, kinds) {
+  return ws.map((w, i) => {
+    const k = kinds[i % kinds.length];
+    return k === 'realfake' ? (i % 2 ? fake(data, rnd) : real(w)) : k === 'pick' && !canPick(w) ? as('gap')(w) : k === 'same' ? same(w, data, rnd) : k === 'means' ? means(w, data, rnd) : k === 'family' ? family(w, data, rnd) : as(k)(w);
+  });
+}
+const hard = (ws, rnd) => shuffle(ws, rnd).sort((x, y) => y.lvl - x.lvl);
+const tally = (n, of) => '●'.repeat(n) + '○'.repeat(of - n);
+// days in a row, or plays in one day: p = { d: last day counted, n }
+const counter = (state, a, today, chain) => {
+  const e = state.epics[a], p = e.p || { d: -1, n: 0 };
+  e.p = { d: today, n: p.d === today ? (chain ? p.n : p.n + 1) : chain && p.d === today - 1 ? p.n + 1 : 1 };
+  return e.p.n;
+};
+
+// round: items(state, data, a, today, rnd) gives the round, plus run rules (lives: misses allowed before it ends; again: a miss comes back last; row: ends once this many in a row)
+// judge(run) is 'won', 'step' (progress, again the next day) or 'lost'. watch(run, state, a, today) is true once a normal session completes it.
+// riddle: what the plot says, then clearer after 3 and 7 days open. of: steps, shown as a tally.
+export const CHALLENGES = [
+  { riddle: ['One root, one ride: go round without a stumble', 'Ride with one family, round and round, and never fall off', 'Get every word right in a round from a single family'],
+    items: (state, data, a, today, rnd) => ({ items: shuffle(data.byGroup[pickOne(data.areas[a], rnd)], rnd).slice(0, 6).map(w => item(state, w, rnd)) }),
+    judge: run => done(run) && !misses(run) ? 'won' : 'lost' },
+  { riddle: ['Weigh every word: leave nothing on the pan that does not belong, and nothing off it that does', 'Each pan must hold all its true matches and no stranger', 'Find every match in every pick, with no wrong tap'],
+    items: (state, data, a, today, rnd) => ({ items: shuffle(areaWords(data, a).filter(canPick), rnd).slice(0, 4).map(as('pick')) }),
+    judge: run => done(run) && run.answers.every(x => x.ok && x.g === Grade.GOOD) ? 'won' : 'lost' },
+  { riddle: ['Only true words carry; hollow ones fall silent', 'Tell the spoken from the made-up', 'Spot every real word and every fake one'],
+    items: (state, data, a, today, rnd) => ({ items: shuffle(shuffle(areaWords(data, a), rnd).slice(0, 4).map(real).concat([0, 1, 2, 3].map(() => fake(data, rnd))), rnd) }),
+    judge: run => done(run) && !misses(run) ? 'won' : 'lost' },
+  { riddle: ['Fill every bowl without a drop spilled, eight falls deep', 'The water must run unbroken, eight times over', 'Eight right in a row'],
+    items: (state, data, a, today, rnd) => ({ items: shuffle(areaWords(data, a), rnd).slice(0, 14).map(w => item(state, w, rnd)), row: 8 }),
+    judge: run => run.combo >= 8 ? 'won' : 'lost' },
+  { riddle: ['Twist the gear: every word meets its match or its mirror', 'Know a friend from its opposite, every time', 'Same or opposite? Answer every one right'],
+    items: (state, data, a, today, rnd) => ({ items: shuffle(areaWords(data, a).filter(w => w.ant.length && w.syn.length), rnd).slice(0, 8).map(w => same(w, data, rnd)) }),
+    judge: run => done(run) && !misses(run) ? 'won' : 'lost' },
+  { riddle: ['It lights only for a day with no shadow in it', 'Play your day’s words without a single slip', 'Finish a normal session with every answer right'],
+    watch: run => run.answers.length >= 10 && !misses(run) },
+  { riddle: ['No road is walked in one day', 'Three short walks, on three different days, without a stumble', 'Clear a short round on three different days'], of: 3,
+    items: (state, data, a, today, rnd) => ({ items: shuffle(areaWords(data, a), rnd).slice(0, 4).map(w => item(state, w, rnd)) }),
+    judge: (run, e) => !done(run) || misses(run) ? 'lost' : (e.p ? e.p.n : 0) + 1 >= 3 ? 'won' : 'step' },
+  { riddle: ['Every word was born under a name: call each by its family', 'Which family does each word come from?', 'Match every word to its root'],
+    items: (state, data, a, today, rnd) => ({ items: shuffle(areaWords(data, a), rnd).slice(0, 6).map(w => family(w, data, rnd)) }),
+    judge: run => done(run) && !misses(run) ? 'won' : 'lost' },
+  { riddle: ['It hangs over the words that have hurt you most', 'Face the words you have missed most, and miss none', 'Get your most-missed words all right'],
+    items: (state, data, a, today, rnd) => ({ items: shuffle(openWords(state, data, a), rnd).sort((x, y) => ((state.words[y.w] || {}).wr || 0) - ((state.words[x.w] || {}).wr || 0) || y.lvl - x.lvl).slice(0, 8).map(w => item(state, w, rnd)) }),
+    judge: run => done(run) && !misses(run) ? 'won' : 'lost' },
+  { riddle: ['First a laugh, then a tear, then a laugh again', 'Right, then wrong, then right: let the masks take turns', 'Alternate a right answer and a wrong one, all the way through'],
+    items: (state, data, a, today, rnd) => ({ items: cycle(state, data, shuffle(areaWords(data, a).filter(quizzable), rnd).slice(0, 8), rnd, ['quickfire', 'gap', 'realfake', 'gap']) }),
+    judge: run => done(run) && run.answers.every((x, i) => x.ok === (i % 2 === 0)) ? 'won' : 'lost' },
+  { riddle: ['Climb from the lowest shoulders to the highest; one slip and down you come', 'From easiest to hardest, without a fall', 'Get every word right as they get harder; one miss ends the climb'],
+    items: (state, data, a, today, rnd) => ({ items: shuffle(areaWords(data, a), rnd).slice(0, 12).sort((x, y) => x.lvl - y.lvl).map(w => item(state, w, rnd)), lives: 0 }),
+    judge: run => done(run) && !misses(run) ? 'won' : 'lost' },
+  { riddle: ['Faith is kept day after day', 'Come back, and keep coming back, four days running', 'Play a session on four days in a row'], of: 4,
+    watch: (run, state, a, today) => counter(state, a, today, true) >= 4 },
+  { riddle: ['The hardest foes of every land, and one wound to spare', 'The toughest words from everywhere; a second miss ends the fight', 'Get through the hardest words with one miss at most'],
+    items: (state, data, a, today, rnd) => ({ items: hard(openWords(state, data, a), rnd).slice(0, 16).map(w => item(state, w, rnd)), lives: 1 }),
+    judge: run => done(run) && misses(run) <= 1 ? 'won' : 'lost' },
+  { riddle: ['Look past each word to what it truly means', 'Is that what it means? Know it, nearly every time', 'Judge each meaning, with one miss at most'],
+    items: (state, data, a, today, rnd) => ({ items: shuffle(areaWords(data, a), rnd).slice(0, 12).map(w => means(w, data, rnd)), lives: 1 }),
+    judge: run => done(run) && misses(run) <= 1 ? 'won' : 'lost' },
+  { riddle: ['A feast needs three sittings at one table', 'Sit down to play three times in one day', 'Play three sessions in one game day'], of: 3,
+    watch: (run, state, a, today) => counter(state, a, today, false) >= 3 },
+  { riddle: ['Whoever falls must rise again, but the keep has only so much patience', 'Missed words come back; clear them all before the gate shuts', 'Clear every word, with three misses at most on the way'],
+    items: (state, data, a, today, rnd) => ({ items: shuffle(areaWords(data, a).filter(quizzable), rnd).slice(0, 8).map(as('gap')), again: true, lives: 3 }),
+    judge: run => done(run) && misses(run) <= 3 ? 'won' : 'lost' },
+  { riddle: ['Fly over every land you have opened, landing once in each', 'One word from every area, in order, none missed', 'Get one word from each area right, from the first area on'],
+    items: (state, data, a, today, rnd) => ({ items: data.areas.slice(0, a + 1).map((x, i) => item(state, pickOne(areaWords(data, i), rnd), rnd)), lives: 0 }),
+    judge: run => done(run) && !misses(run) ? 'won' : 'lost' },
+  { riddle: ['Every style on one column: each kind of question, round and round', 'Get through every kind of question, more than once, without a miss', 'Answer each kind of question right, round after round'],
+    items: (state, data, a, today, rnd) => ({ items: cycle(state, data, shuffle(areaWords(data, a).filter(quizzable), rnd).slice(0, 12), rnd, ['quickfire', 'pick', 'gap', 'realfake']) }),
+    judge: run => done(run) && !misses(run) ? 'won' : 'lost' },
+  { riddle: ['On the far side of the gate, every answer is turned around', 'To pass, be wrong on purpose', 'Answer every question wrong'],
+    items: (state, data, a, today, rnd) => ({ items: cycle(state, data, shuffle(areaWords(data, a).filter(quizzable), rnd).slice(0, 10), rnd, ['quickfire', 'gap', 'means', 'realfake', 'same']) }),
+    judge: run => done(run) && run.answers.every(x => !x.ok) ? 'won' : 'lost' },
+  { riddle: ['Every tale on the island lives somewhere in its branches', 'Words from every area, in every kind of question', 'A long round from all twenty areas, with two misses at most'],
+    items: (state, data, a, today, rnd) => ({ items: cycle(state, data, data.areas.flatMap((x, i) => shuffle(areaWords(data, i).filter(quizzable), rnd).slice(0, i % 2 ? 1 : 2)), rnd, ['gap', 'same', 'pick', 'means', 'family', 'realfake']), lives: 2 }),
+    judge: run => done(run) && misses(run) <= 2 ? 'won' : 'lost' }
+];
+
+// '' (no epic here, or the area is still in the fog), 'locked', 'ready', 'wait' (tried today: again the next game day) or 'built'
 export function epicState(state, data, a, today) {
   if (!EPICS[a] || a > state.areasDone) return '';
   if (epicBuilt(state, a)) return 'built';
   // a broken word is not mastered, so this also means no building in the area is damaged
   if (!areaWords(data, a).every(w => status(state.words[w.w]) === 'mastered')) return 'locked';
   const e = state.epics[a];
-  return e && e.t >= today ? 'wait' : 'ready';
+  return CHALLENGES[a].items && e && e.t >= today ? 'wait' : 'ready';
 }
 export const epicProgress = (state, data, a) => { const ws = areaWords(data, a); return { n: ws.length, mastered: ws.filter(w => status(state.words[w.w]) === 'mastered').length }; };
-// the same number from every family, so the round spans the whole area
+const ago = (state, a, today) => today - ((state.epics[a] || {}).o ?? today);
+export const riddle = (state, a, today) => { const d = ago(state, a, today); return CHALLENGES[a].riddle[d >= 7 ? 2 : d >= 3 ? 1 : 0]; };
+export const isRound = a => !!CHALLENGES[a].items;
+export const steps = (state, a) => { const C = CHALLENGES[a], p = (state.epics[a] || {}).p; return C.of ? tally(Math.min(C.of, p ? p.n : 0), C.of) : ''; };
+export const readyAreas = (state, data, today) => data.areas.map((x, a) => a).filter(a => epicState(state, data, a, today) === 'ready');
 export function startEpic(state, data, a, today, rnd = Math.random) {
-  const per = C.EPIC.size / data.areas[a].length;
-  const ws = shuffle(data.areas[a].flatMap(g => shuffle(data.byGroup[g] || [], rnd).slice(0, per)), rnd);
-  return Object.assign(startRun(state, data, today, rnd, ws.map(w => ({ w: w.w, type: typeFor(state.words[w.w], w, rnd) }))), { epic: a });
+  const { items, ...rules } = CHALLENGES[a].items(state, data, a, today, rnd);
+  return Object.assign(startRun(state, data, today, rnd, items), rules, { epic: a });
+}
+// after finish(): a round's result, or what a normal session did for the watch challenges open when it started. Gives { a, won, steps } or null.
+export function settle(run, state, data, today) {
+  let out = null;
+  const rec = a => (state.epics[a] = state.epics[a] || { won: false });
+  if (run.epic != null) {
+    const a = run.epic;
+    if (epicState(state, data, a, today) === 'ready') { // only an open plot's round counts
+      const e = rec(a), r = CHALLENGES[a].judge(run, e);
+      e.t = today; e.won = r === 'won';
+      if (r === 'step') e.p = { d: today, n: (e.p ? e.p.n : 0) + 1 };
+      out = { a, won: e.won, steps: r === 'step' ? steps(state, a) : '' };
+    }
+  } else if (!run.boss && !run.repair) for (const a of run.ready || []) {
+    const C = CHALLENGES[a];
+    if (!C.watch || epicState(state, data, a, today) !== 'ready') continue;
+    rec(a);
+    if (C.watch(run, state, a, today)) { state.epics[a].won = true; out = out || { a, won: true, steps: '' }; }
+  }
+  data.areas.forEach((x, a) => { const s = epicState(state, data, a, today); if ((s === 'ready' || s === 'wait') && rec(a).o == null) state.epics[a].o = today; });
+  return out;
 }

@@ -7,7 +7,7 @@ import { streak } from '../streak.js';
 import { weekday } from '../days.js';
 import { titleAt, titleName } from '../xp.js';
 import { scene, AREAS } from '../map.js';
-import { epicState } from '../epic.js';
+import { epicState, riddle, isRound } from '../epic.js';
 import { backupDue } from '../store.js';
 import { exportSave } from './stats.js';
 import { openTab } from './bank.js';
@@ -40,7 +40,7 @@ export function render(ctx) {
       </div>
       <div class="pb4"><button class="btn huge blue" data-act="start" style="height:72px;font-size:24px">${ic('bolt', 24)}Start</button></div>
     </div>
-    ${epicCard(data.areas.findIndex((g, a) => epicState(state, data, a, today) === 'ready'))}
+    ${epicCard(state, data.areas.findIndex((g, a) => epicState(state, data, a, today) === 'ready'), today)}
     ${bossOpen(state, today) ? bossCard(bossWords(state, data, today).length) : ''}
     <div class="grid2" style="gap:10px">
       <button class="card" data-act="bank" data-t="mastered" style="padding:10px 14px;display:flex;align-items:baseline;gap:8px"><span style="font-size:30px;line-height:34px;font-weight:800">${c.mastered}</span><span style="font-size:14px;line-height:18px;font-weight:700" class="muted">mastered</span></button>
@@ -62,8 +62,8 @@ export function render(ctx) {
         <span class="chip">Title · ${esc(titleName(t))}</span></span></button></div>
   </div>${nav('home')}${ui.quill ? quillSheet(state, q, n) : ''}`;
 }
-const epicCard = a => a < 0 ? '' : `<div class="card pad row"><div class="grow" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">Epic round · ${esc(AREAS[a].name)}</div>
-      <div class="muted" style="font-size:13px;line-height:17px;font-weight:600">${C.EPIC.size} words · ${C.EPIC.win} right to win</div></div><button class="btn mid blue" data-act="epic" data-a="${a}" style="padding:0 14px">Play</button></div>`;
+const epicCard = (state, a, today) => a < 0 ? '' : `<div class="card pad row"><div class="grow" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">Mystery plot · ${esc(AREAS[a].name)}</div>
+      <div class="muted" style="font-size:13px;line-height:17px;font-weight:600">“${esc(riddle(state, a, today))}”</div></div>${isRound(a) ? `<button class="btn mid blue" data-act="epic" data-a="${a}" style="padding:0 14px">Try</button>` : ''}</div>`;
 const bossCard = n => n ? `<div class="card pad row"><div class="grow" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">Weekly boss · ${n} tough words</div>
       <div class="muted" style="font-size:13px;line-height:17px;font-weight:600">Win: +${C.BOSS.xp} XP</div></div><button class="btn mid" data-act="boss" style="padding:0 14px;background:var(--wrong);color:var(--paper)">Fight</button></div>`
   : `<div class="card pad" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">Weekly boss · resting</div>

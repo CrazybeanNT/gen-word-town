@@ -1,5 +1,6 @@
 import { esc, ic, bar, hear, sheet, fit, autoBtn } from '../ui.js';
 import { buildQuestion, answerItem, finish } from '../session.js';
+import { settle } from '../epic.js';
 import { Grade } from '../scheduler.js';
 import { prefetch, play, stop } from '../audio.js';
 import { familyLandmarkPicture } from '../art.js';
@@ -9,8 +10,8 @@ import { rootParts } from '../seals.js';
 const WAVE = '<svg width="36" height="22" viewBox="0 0 32 20" fill="none" stroke="#17153B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7c4-4 8 4 12 0s8-4 12 0M4 15c4-4 8 4 12 0s8-4 12 0"></path></svg>';
 function item(ctx) {
   const run = ctx.run, it = run.items[run.i];
-  if (!it.q) {
-    it.q = buildQuestion(it, ctx.data);
+  if (!it.phase) { // a challenge round can bring its own question
+    it.q = it.q || buildQuestion(it, ctx.data);
     it.phase = it.type === 'intro' ? 'intro' : 'ask';
     it.sel = {};
     if (ctx.data.byW[it.w]) prefetch(it.w);
@@ -120,6 +121,7 @@ export function end(ctx) {
   ctx.run = null;
   if (!run.answers.length) { ctx.save(); return ctx.go('home'); }
   ctx.reward = finish(run, ctx.state, ctx.data, run.today);
+  ctx.reward.epic = settle(run, ctx.state, ctx.data, run.today);
   ctx.save();
   ctx.go(ctx.reward.boss ? 'bossEnd' : ctx.reward.epic ? 'epicEnd' : ctx.reward.quill ? 'quillUp' : 'titles');
 }

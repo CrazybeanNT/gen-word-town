@@ -14,7 +14,6 @@ export const C = {
   XP: { correct: 5, combo: 2, comboFrom: 3, streakMax: 30 },
   FREEZE_EVERY_XP: 250, FREEZE_MAX: 2,
   BOSS: { size: 10, min: 8, winAcc: 0.8, xp: 100 }, // weekly boss: round size, fewest words to run it, share right to win, XP for a win
-  EPIC: { size: 10, win: 9 }, // an area's epic round: words from across the area, right answers to build it
   SEAL_XP: 50, // one-time bonus for a root seal (every word in a family mastered)
   QUILL_KEEP_BEST: false, // false: the streak quill drops back when the streak resets; true: it keeps the best level reached
   BACKUP_EVERY_DAYS: 7, // Home nudges an export once the last one (or the first day) is older than this
