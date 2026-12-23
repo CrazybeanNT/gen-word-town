@@ -7,7 +7,7 @@ export const intro = {
     <div class="head" style="margin-top:auto"><div class="lbl">Word Town</div><h1 class="stamp" style="font-size:38px;line-height:46px">Find your level</h1></div>
     <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px">
       <div style="font-size:22px;line-height:28px;font-weight:800">${C.PLACEMENT.items} quick questions</div>
-      <div style="font-size:15px;line-height:21px;font-weight:600" class="muted">Yes or no · words you know skip ahead</div></div>
+      <div style="font-size:15px;line-height:21px;font-weight:600" class="muted">Yes or no · it gets harder as you get them right</div></div>
     <div class="grid2 pb4" style="margin-top:auto"><button class="btn huge" data-act="skip">Skip</button><button class="btn huge blue" data-act="go">Start</button></div></div>`,
   act: {
     go: ctx => { ctx.place = { p: createPlacement() }; ctx.place.item = nextItem(ctx.place.p, ctx.data); ctx.go('place'); },
