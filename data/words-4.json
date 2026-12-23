@@ -211,68 +211,94 @@
    ]
   },
   {
-   "w": "catabolic",
+   "w": "parlance",
+   "group": "ballein",
+   "lvl": 4,
+   "pos": "noun",
+   "say": "PAR-lunss",
+   "m": "a particular group's way of speaking",
+   "ex": "In sailing parlance, the left side of a boat is 'port'.",
+   "gap": "In legal ___, a 'party' means a person in a lawsuit, not a celebration.",
+   "syn": [
+    {
+     "w": "jargon",
+     "m": "special words of a group"
+    },
+    {
+     "w": "idiom",
+     "m": "a group's way of speaking"
+    },
+    {
+     "w": "lingo",
+     "m": "informal jargon"
+    }
+   ],
+   "ant": [],
+   "near": [
+    {
+     "w": "parley",
+     "m": "a talk between enemies"
+    }
+   ]
+  },
+  {
+   "w": "metabolism",
+   "group": "ballein",
+   "lvl": 2,
+   "pos": "noun",
+   "say": "muh-TAB-uh-liz-um",
+   "m": "the body's chemical processes that burn energy",
+   "ex": "She envies her brother's metabolism: he eats cake daily and never gains weight.",
+   "gap": "Cold-blooded reptiles have a slow ___, so one big meal can keep them going for weeks.",
+   "syn": [
+    {
+     "w": "metabolic rate",
+     "m": "speed the body burns energy"
+    },
+    {
+     "w": "body chemistry",
+     "m": "the body's chemical workings"
+    }
+   ],
+   "ant": [],
+   "near": [
+    {
+     "w": "metamorphosis",
+     "m": "a complete change of form"
+    }
+   ]
+  },
+  {
+   "w": "ballistic",
    "group": "ballein",
    "lvl": 3,
    "pos": "adj",
-   "say": "kat-uh-BOL-ik",
-   "m": "breaking down molecules to release energy",
-   "ex": "Starvation pushes the body into a catabolic state that burns muscle.",
-   "gap": "During a long fast the body turns ___, breaking down its own muscle for fuel.",
-   "syn": [],
+   "say": "buh-LIS-tik",
+   "m": "about flying projectiles; or (informal) furious",
+   "ex": "When he saw the dent in his new car, he went completely ballistic.",
+   "gap": "Experts matched the bullet to the rifle using ___ tests on the grooves the barrel left.",
+   "syn": [
+    {
+     "w": "furious",
+     "m": "extremely angry"
+    },
+    {
+     "w": "livid",
+     "m": "very angry"
+    }
+   ],
    "ant": [
     {
-     "w": "anabolic",
-     "m": "building up tissue"
+     "w": "calm",
+     "m": "not angry or upset"
     }
    ],
    "near": [
     {
-     "w": "catalytic",
-     "m": "speeding up a reaction"
+     "w": "balletic",
+     "m": "graceful, like ballet"
     }
    ]
-  },
-  {
-   "w": "amphibology",
-   "group": "ballein",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "am-fih-BOL-uh-jee",
-   "m": "a sentence with two grammatical readings",
-   "ex": "'Flying planes can be dangerous' is an amphibology: the planes, or the flying?",
-   "gap": "'I saw the man with the telescope' is a textbook ___: whose telescope is it, mine or his?",
-   "syn": [
-    {
-     "w": "amphiboly",
-     "m": "a grammatically ambiguous phrase"
-    }
-   ],
-   "ant": [],
-   "near": [
-    {
-     "w": "amphibian",
-     "m": "animal of land and water"
-    }
-   ]
-  },
-  {
-   "w": "bolide",
-   "group": "ballein",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "BOH-lyde",
-   "m": "a large, brilliant exploding meteor",
-   "ex": "A bolide lit up the desert sky, then burst into glowing fragments.",
-   "gap": "The fireball streaked overhead and exploded with a boom: a ___, the brightest kind of meteor.",
-   "syn": [
-    {
-     "w": "fireball",
-     "m": "a very bright meteor"
-    }
-   ],
-   "ant": [],
-   "near": []
   },
   {
    "w": "epiphany",
@@ -336,20 +362,33 @@
    "near": []
   },
   {
-   "w": "phosphene",
+   "w": "phenomenon",
    "group": "phanein",
-   "lvl": 5,
+   "lvl": 2,
    "pos": "noun",
-   "say": "FOS-feen",
-   "m": "light you see when pressing shut eyes",
-   "ex": "Rubbing his tired eyes, he saw swirling phosphenes of purple and green.",
-   "gap": "Press gently on your closed eyelids and you'll see a ___, a glowing ring with no real light behind it.",
-   "syn": [],
+   "say": "fuh-NOM-uh-non",
+   "m": "an observable fact or event; or a marvel",
+   "ex": "The northern lights are a natural phenomenon caused by the solar wind.",
+   "gap": "Rainbows appear when sunlight bends through raindrops, an optical ___ explained centuries ago.",
+   "syn": [
+    {
+     "w": "occurrence",
+     "m": "something that happens"
+    },
+    {
+     "w": "marvel",
+     "m": "a wonderful thing"
+    },
+    {
+     "w": "sensation",
+     "m": "a cause of great excitement"
+    }
+   ],
    "ant": [],
    "near": [
     {
-     "w": "phosphate",
-     "m": "a salt of phosphoric acid"
+     "w": "phenomenal",
+     "m": "remarkable, extraordinary"
     }
    ]
   },
@@ -419,18 +458,26 @@
    "near": []
   },
   {
-   "w": "hierophant",
+   "w": "phantom",
    "group": "phanein",
-   "lvl": 5,
+   "lvl": 2,
    "pos": "noun",
-   "say": "HY-ruh-fant",
-   "m": "a priest who explains sacred mysteries",
-   "ex": "The hierophant led the initiates into the temple at midnight.",
-   "gap": "At Eleusis the high priest, or ___, revealed the secret rites to each new initiate.",
+   "say": "FAN-tum",
+   "m": "a ghost, or something seen that isn't real",
+   "ex": "Sailors swore a phantom ship glided past them in the fog.",
+   "gap": "Long after losing his arm, he still felt ___ pains in fingers that were no longer there.",
    "syn": [
     {
-     "w": "mystagogue",
-     "m": "teacher of sacred mysteries"
+     "w": "ghost",
+     "m": "spirit of the dead"
+    },
+    {
+     "w": "apparition",
+     "m": "a ghostly figure"
+    },
+    {
+     "w": "spectre",
+     "m": "a ghost"
     }
    ],
    "ant": [],
@@ -473,20 +520,42 @@
    "near": []
   },
   {
-   "w": "phenomenology",
+   "w": "fanciful",
    "group": "phanein",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "fuh-nom-uh-NOL-uh-jee",
-   "m": "philosophy of how things appear to the mind",
-   "ex": "Husserl's phenomenology asks how the world shows up in conscious experience.",
-   "gap": "Rather than ask what a cup really is, ___ asks how the cup appears in our experience of it.",
-   "syn": [],
-   "ant": [],
+   "lvl": 4,
+   "pos": "adj",
+   "say": "FAN-sih-ful",
+   "m": "imaginative but unrealistic",
+   "ex": "His fanciful plan to retire at thirty on poetry royalties amused his parents.",
+   "gap": "Scientists dismissed the idea of a secret moon base as ___, more fairy tale than fact.",
+   "syn": [
+    {
+     "w": "whimsical",
+     "m": "playfully odd"
+    },
+    {
+     "w": "far-fetched",
+     "m": "hard to believe"
+    },
+    {
+     "w": "fantastical",
+     "m": "strange and imaginative"
+    }
+   ],
+   "ant": [
+    {
+     "w": "realistic",
+     "m": "sensible and achievable"
+    },
+    {
+     "w": "practical",
+     "m": "grounded in real use"
+    }
+   ],
    "near": [
     {
-     "w": "phrenology",
-     "m": "reading character from the skull"
+     "w": "fantasia",
+     "m": "a free-form musical piece"
     }
    ]
   },
@@ -602,53 +671,94 @@
    ]
   },
   {
-   "w": "toponym",
+   "w": "misnomer",
    "group": "onym",
    "lvl": 4,
    "pos": "noun",
-   "say": "TOP-uh-nim",
-   "m": "a place-name",
-   "ex": "'Wagga Wagga' is a Wiradjuri toponym meaning 'place of many crows'.",
-   "gap": "Woolloomooloo, Parramatta and Wagga Wagga each carry an Aboriginal ___ on the map.",
+   "say": "mis-NOH-mer",
+   "m": "a wrong or misleading name",
+   "ex": "The guinea pig is a misnomer: it is neither from Guinea nor a pig.",
+   "gap": "The 'Hundred Years' War' is a ___, since the fighting actually lasted 116 years.",
    "syn": [
     {
-     "w": "place-name",
-     "m": "the name of a place"
+     "w": "wrong name",
+     "m": "an incorrect label"
+    },
+    {
+     "w": "misnaming",
+     "m": "calling by the wrong name"
     }
    ],
    "ant": [],
-   "near": []
-  },
-  {
-   "w": "metonymy",
-   "group": "onym",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "meh-TON-uh-mee",
-   "m": "naming a thing by something linked to it",
-   "ex": "Calling the monarchy 'the Crown' is metonymy: the object names the institution.",
-   "gap": "When reporters say 'Canberra announced new rules', they use ___: the city stands in for the government.",
-   "syn": [],
-   "ant": [],
    "near": [
     {
-     "w": "monotony",
-     "m": "dull sameness"
+     "w": "malapropism",
+     "m": "wrong word that sounds alike"
     }
    ]
   },
   {
-   "w": "retronym",
+   "w": "nomenclature",
    "group": "onym",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "noun",
-   "say": "RET-roh-nim",
-   "m": "a new name that sets an old thing apart",
-   "ex": "'Acoustic guitar' is a retronym, coined once electric guitars appeared.",
-   "gap": "Once mobiles arrived, the plain old phone needed the ___ 'landline' to tell it apart.",
-   "syn": [],
+   "say": "NOH-mun-klay-cher",
+   "m": "a system of names used in a field",
+   "ex": "Botanical nomenclature gives every plant a two-part Latin name.",
+   "gap": "Chemists follow a strict ___, so the same compound gets the same name in every lab.",
+   "syn": [
+    {
+     "w": "terminology",
+     "m": "special terms of a field"
+    },
+    {
+     "w": "naming system",
+     "m": "rules for giving names"
+    }
+   ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "taxonomy",
+     "m": "system for classifying things"
+    }
+   ]
+  },
+  {
+   "w": "anonymity",
+   "group": "onym",
+   "lvl": 3,
+   "pos": "noun",
+   "say": "an-uh-NIM-ih-tee",
+   "m": "being unnamed or unknown",
+   "ex": "The donor gave a million dollars on condition of complete anonymity.",
+   "gap": "The whistleblower agreed to talk only if the paper protected her ___ and never printed her name.",
+   "syn": [
+    {
+     "w": "namelessness",
+     "m": "having no known name"
+    },
+    {
+     "w": "facelessness",
+     "m": "lack of identity"
+    }
+   ],
+   "ant": [
+    {
+     "w": "fame",
+     "m": "being widely known"
+    },
+    {
+     "w": "renown",
+     "m": "wide recognition"
+    }
+   ],
+   "near": [
+    {
+     "w": "unanimity",
+     "m": "complete agreement"
+    }
+   ]
   },
   {
    "w": "onomatopoeia",
@@ -669,48 +779,45 @@
    "near": []
   },
   {
-   "w": "onomastics",
+   "w": "homonym",
    "group": "onym",
-   "lvl": 5,
+   "lvl": 4,
    "pos": "noun",
-   "say": "on-uh-MAS-tiks",
-   "m": "the study of names and their origins",
-   "ex": "Her love of onomastics began when she asked why so many towns end in '-ton'.",
-   "gap": "Why are so many English surnames jobs, like Smith and Baker? Scholars of ___ can tell you.",
-   "syn": [
-    {
-     "w": "onomatology",
-     "m": "the study of names"
-    }
-   ],
+   "say": "HOM-uh-nim",
+   "m": "a word spelt or said like another, with another meaning",
+   "ex": "'Bat' is a homonym: a flying mammal or a club for hitting balls.",
+   "gap": "'Bear' the animal and 'bear' meaning to carry are a classic ___: one spelling, two meanings.",
+   "syn": [],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "homophone",
+     "m": "word that sounds like another"
+    }
+   ]
   },
   {
-   "w": "paronomasia",
+   "w": "acronym",
    "group": "onym",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "noun",
-   "say": "pa-ruh-nuh-MAY-zhuh",
-   "m": "a pun; play on similar-sounding words",
-   "ex": "The headline's paronomasia, 'Lettuce Rejoice', made us all groan.",
-   "gap": "'A bicycle can't stand on its own because it's two tired' is ___, a joke built on sound.",
+   "say": "AK-ruh-nim",
+   "m": "a word formed from the first letters of others",
+   "ex": "NASA is an acronym for National Aeronautics and Space Administration.",
+   "gap": "'Scuba' began life as an ___ for self-contained underwater breathing apparatus.",
    "syn": [
     {
-     "w": "pun",
-     "m": "a joke on two meanings"
-    },
-    {
-     "w": "wordplay",
-     "m": "clever use of words"
-    },
-    {
-     "w": "punning",
-     "m": "making puns"
+     "w": "abbreviation",
+     "m": "shortened form of a word"
     }
    ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "initialism",
+     "m": "initials said letter by letter"
+    }
+   ]
   },
   {
    "w": "synonymous",
@@ -897,101 +1004,106 @@
    ]
   },
   {
-   "w": "anatomise",
+   "w": "vasectomy",
    "group": "tome",
-   "lvl": 3,
+   "lvl": 4,
+   "pos": "noun",
+   "say": "vuh-SEK-tuh-mee",
+   "m": "surgery cutting the tubes that carry sperm",
+   "ex": "After their third child, he finally booked a vasectomy.",
+   "gap": "Done in twenty minutes under local anaesthetic, a ___ is a simple form of male sterilisation.",
+   "syn": [
+    {
+     "w": "male sterilisation",
+     "m": "op that stops fathering children"
+    }
+   ],
+   "ant": [],
+   "near": [
+    {
+     "w": "hysterectomy",
+     "m": "surgical removal of the womb"
+    }
+   ]
+  },
+  {
+   "w": "mastectomy",
+   "group": "tome",
+   "lvl": 4,
+   "pos": "noun",
+   "say": "ma-STEK-tuh-mee",
+   "m": "surgical removal of a breast",
+   "ex": "After the diagnosis, she chose a double mastectomy and reconstruction.",
+   "gap": "Her breast tumour was too large for a lumpectomy, so surgeons advised a full ___.",
+   "syn": [
+    {
+     "w": "breast removal",
+     "m": "surgery to remove a breast"
+    }
+   ],
+   "ant": [],
+   "near": [
+    {
+     "w": "lumpectomy",
+     "m": "removing only a breast lump"
+    }
+   ]
+  },
+  {
+   "w": "atomise",
+   "group": "tome",
+   "lvl": 4,
    "pos": "verb",
-   "say": "uh-NAT-uh-myz",
-   "m": "dissect; or analyse in minute detail",
-   "ex": "The critic anatomised the novel chapter by chapter.",
-   "gap": "Her essay set out to ___ the failed campaign, examining every decision step by step.",
+   "say": "AT-uh-myze",
+   "m": "to break into tiny particles or a fine spray",
+   "ex": "The nozzle atomises the perfume into a fragrant mist.",
+   "gap": "The injector must ___ the fuel into a fine mist before it can ignite cleanly.",
    "syn": [
     {
-     "w": "dissect",
-     "m": "cut apart to study; analyse"
+     "w": "pulverise",
+     "m": "crush to dust"
     },
     {
-     "w": "analyse",
-     "m": "examine in detail"
+     "w": "fragment",
+     "m": "break into pieces"
+    }
+   ],
+   "ant": [
+    {
+     "w": "consolidate",
+     "m": "combine into a whole"
     },
     {
-     "w": "scrutinise",
-     "m": "examine closely"
+     "w": "unite",
+     "m": "join together"
+    }
+   ],
+   "near": []
+  },
+  {
+   "w": "anatomy",
+   "group": "tome",
+   "lvl": 2,
+   "pos": "noun",
+   "say": "uh-NAT-uh-mee",
+   "m": "the body's structure, or the study of it",
+   "ex": "Medical students spend their first year memorising every bone in human anatomy.",
+   "gap": "Before painting the figure, the artist studied ___ so the muscles under the skin looked right.",
+   "syn": [
+    {
+     "w": "structure",
+     "m": "how parts are arranged"
+    },
+    {
+     "w": "morphology",
+     "m": "study of form and structure"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "atomise",
-     "m": "break into tiny particles"
-    }
-   ]
-  },
-  {
-   "w": "phlebotomy",
-   "group": "tome",
-   "lvl": 4,
-   "pos": "noun",
-   "say": "fluh-BOT-uh-mee",
-   "m": "drawing blood from a vein",
-   "ex": "The phlebotomy nurse found a vein on the first try.",
-   "gap": "Before the blood test, a nurse trained in ___ will take three small vials from your arm.",
-   "syn": [
-    {
-     "w": "venesection",
-     "m": "opening a vein to draw blood"
-    },
-    {
-     "w": "bloodletting",
-     "m": "drawing blood as treatment"
-    }
-   ],
-   "ant": [],
-   "near": [
-    {
-     "w": "lobotomy",
-     "m": "brain-cutting surgery"
-    }
-   ]
-  },
-  {
-   "w": "trichotomy",
-   "group": "tome",
-   "lvl": 4,
-   "pos": "noun",
-   "say": "try-KOT-uh-mee",
-   "m": "a division into three parts",
-   "ex": "Plato's trichotomy split the soul into reason, spirit and appetite.",
-   "gap": "Not two camps but three: the debate became a ___ of left, right and centre.",
-   "syn": [
-    {
-     "w": "tripartition",
-     "m": "division into three parts"
-    }
-   ],
-   "ant": [],
-   "near": [
-    {
-     "w": "dichotomy",
-     "m": "a split into two"
-    }
-   ]
-  },
-  {
-   "w": "tmesis",
-   "group": "tome",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "TMEE-sis",
-   "m": "splitting a word by putting another inside",
-   "ex": "'Abso-bloody-lutely' is a famous case of tmesis.",
-   "gap": "Wedging a swearword inside 'fantastic' to make 'fan-flaming-tastic' is called ___.",
-   "syn": [],
-   "ant": [],
-   "near": [
-    {
-     "w": "thesis",
-     "m": "a proposition or long essay"
+     "w": "physiology",
+     "m": "how the body works"
     }
    ]
   },
@@ -1205,38 +1317,61 @@
    "near": []
   },
   {
-   "w": "cryptogam",
+   "w": "cryptocurrency",
    "group": "krypt",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "noun",
-   "say": "KRIP-toh-gam",
-   "m": "a plant that breeds by spores, eg a fern",
-   "ex": "Ferns, mosses and lichens are all cryptogams: none of them flowers.",
-   "gap": "With no flowers or seeds, the moss is a ___, spreading itself by spores instead.",
-   "syn": [],
-   "ant": [],
-   "near": []
-  },
-  {
-   "w": "cryptonym",
-   "group": "krypt",
-   "lvl": 4,
-   "pos": "noun",
-   "say": "KRIP-tuh-nim",
-   "m": "a secret code name",
-   "ex": "In CIA files the operation appears only by its cryptonym.",
-   "gap": "In the spy's file, the double agent appeared only as 'Nightjar', his ___.",
+   "say": "KRIP-toh-kur-un-see",
+   "m": "digital money secured by code, with no central bank",
+   "ex": "He lost his life savings when the cryptocurrency crashed overnight.",
+   "gap": "Bitcoin was the first ___, a digital coin traded with no bank in the middle.",
    "syn": [
     {
-     "w": "codename",
-     "m": "a secret name for something"
+     "w": "crypto",
+     "m": "short for cryptocurrency"
+    },
+    {
+     "w": "digital currency",
+     "m": "money that exists only online"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "pseudonym",
-     "m": "an author's false name"
+     "w": "blockchain",
+     "m": "a shared digital ledger"
+    }
+   ]
+  },
+  {
+   "w": "encryption",
+   "group": "krypt",
+   "lvl": 3,
+   "pos": "noun",
+   "say": "en-KRIP-shun",
+   "m": "scrambling data into code to keep it secret",
+   "ex": "End-to-end encryption means not even the app maker can read your messages.",
+   "gap": "Without the key, files locked by strong ___ look like random gibberish.",
+   "syn": [
+    {
+     "w": "encoding",
+     "m": "converting into code"
+    },
+    {
+     "w": "enciphering",
+     "m": "putting into cipher"
+    }
+   ],
+   "ant": [
+    {
+     "w": "decryption",
+     "m": "turning code back to plain text"
+    }
+   ],
+   "near": [
+    {
+     "w": "cryptography",
+     "m": "the science of codes"
     }
    ]
   },
@@ -1355,69 +1490,87 @@
    "near": []
   },
   {
-   "w": "peripeteia",
+   "w": "proscenium",
    "group": "theatre",
    "lvl": 4,
    "pos": "noun",
-   "say": "pe-rih-puh-TY-uh",
-   "m": "a sudden reversal of fortune in a story",
-   "ex": "Oedipus's peripeteia comes when he learns who his father was.",
-   "gap": "The plot's ___ arrives in act three, when the rich, happy hero suddenly loses everything.",
+   "say": "proh-SEE-nee-um",
+   "m": "the stage front and the arch framing it",
+   "ex": "The red curtain dropped from the gilded proscenium.",
+   "gap": "Old theatres frame the stage with a grand ___ arch, like a picture frame round the play.",
    "syn": [
     {
-     "w": "reversal",
-     "m": "a change to the opposite"
+     "w": "forestage",
+     "m": "stage area before the curtain"
     },
     {
-     "w": "turnabout",
-     "m": "a sudden complete change"
+     "w": "apron",
+     "m": "stage edge before the curtain"
+    }
+   ],
+   "ant": [],
+   "near": [
+    {
+     "w": "auditorium",
+     "m": "where the audience sits"
+    }
+   ]
+  },
+  {
+   "w": "thespian",
+   "group": "theatre",
+   "lvl": 4,
+   "pos": "noun",
+   "say": "THES-pee-un",
+   "m": "an actor, especially on the stage",
+   "ex": "The veteran thespian could still fill a theatre at eighty.",
+   "gap": "A born ___, he recited Shakespeare at every family dinner, complete with sweeping bows.",
+   "syn": [
+    {
+     "w": "actor",
+     "m": "one who performs roles"
     },
     {
-     "w": "volte-face",
-     "m": "an about-turn"
+     "w": "performer",
+     "m": "one who entertains"
+    },
+    {
+     "w": "player",
+     "m": "an actor"
     }
    ],
    "ant": [],
    "near": []
   },
   {
-   "w": "hamartia",
+   "w": "protagonist",
    "group": "theatre",
-   "lvl": 4,
+   "lvl": 2,
    "pos": "noun",
-   "say": "hah-mar-TEE-uh",
-   "m": "a tragic hero's fatal flaw",
-   "ex": "Macbeth's hamartia is his unchecked ambition.",
-   "gap": "Othello's jealousy is his ___, the single weakness that drags him to ruin.",
+   "say": "proh-TAG-uh-nist",
+   "m": "the main character in a story",
+   "ex": "The protagonist spends the whole novel searching for her lost brother.",
+   "gap": "In most stories the hero is the ___, and the villain who opposes them is the antagonist.",
    "syn": [
     {
-     "w": "flaw",
-     "m": "a fault or weakness"
+     "w": "main character",
+     "m": "central figure of a story"
     },
     {
-     "w": "failing",
-     "m": "a weakness in character"
+     "w": "hero",
+     "m": "a story's central figure"
+    },
+    {
+     "w": "lead",
+     "m": "the main role"
     }
    ],
-   "ant": [],
-   "near": [
+   "ant": [
     {
-     "w": "hubris",
-     "m": "excessive pride"
+     "w": "antagonist",
+     "m": "character opposing the hero"
     }
-   ]
-  },
-  {
-   "w": "deuteragonist",
-   "group": "theatre",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "dyoo-tuh-RAG-uh-nist",
-   "m": "the second most important character",
-   "ex": "In Don Quixote, the loyal squire Sancho Panza is the deuteragonist.",
-   "gap": "Watson is the ___ of the Sherlock stories, second in importance only to Holmes himself.",
-   "syn": [],
-   "ant": [],
+   ],
    "near": []
   },
   {
@@ -1444,98 +1597,134 @@
    ]
   },
   {
-   "w": "mimesis",
+   "w": "histrionic",
    "group": "theatre",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "mih-MEE-sis",
-   "m": "art's imitation of the real world",
-   "ex": "Aristotle saw tragedy as mimesis, an imitation of action.",
-   "gap": "For Aristotle, all art is ___: the painter and the poet both imitate reality.",
+   "lvl": 4,
+   "pos": "adj",
+   "say": "his-tree-ON-ik",
+   "m": "overly dramatic and theatrical",
+   "ex": "Her histrionic sobbing over a lost earring embarrassed everyone.",
+   "gap": "He threw himself on the floor and wailed about injustice, a ___ display over a parking ticket.",
    "syn": [
     {
-     "w": "imitation",
-     "m": "copying something"
+     "w": "melodramatic",
+     "m": "exaggeratedly emotional"
     },
     {
-     "w": "representation",
-     "m": "depiction of something"
-    }
-   ],
-   "ant": [],
-   "near": [
-    {
-     "w": "mimicry",
-     "m": "copying, often to mock"
-    }
-   ]
-  },
-  {
-   "w": "agon",
-   "group": "theatre",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "AG-on",
-   "m": "the central conflict or contest in a drama",
-   "ex": "The play's agon pits the old king against his rebel son.",
-   "gap": "In Greek comedy the ___ is the formal debate where two characters battle it out.",
-   "syn": [
-    {
-     "w": "conflict",
-     "m": "a struggle or clash"
+     "w": "theatrical",
+     "m": "showy, staged"
     },
     {
-     "w": "contest",
-     "m": "a competition or struggle"
-    }
-   ],
-   "ant": [],
-   "near": [
-    {
-     "w": "agony",
-     "m": "great pain"
-    }
-   ]
-  },
-  {
-   "w": "stichomythia",
-   "group": "theatre",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "stik-oh-MITH-ee-uh",
-   "m": "dialogue in rapid alternating single lines",
-   "ex": "The scene's stichomythia, line traded for line, crackles like a sword fight.",
-   "gap": "The two rivals swap single lines back and forth at speed, a classic burst of ___.",
-   "syn": [],
-   "ant": [],
-   "near": []
-  },
-  {
-   "w": "litotes",
-   "group": "rhetoric",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "ly-TOH-teez",
-   "m": "understatement by denying the opposite",
-   "ex": "'Not bad at all' is litotes for 'very good'.",
-   "gap": "Calling a 100-metre cliff 'not exactly small' is ___, praise made by denying the opposite.",
-   "syn": [
-    {
-     "w": "understatement",
-     "m": "saying less than is true"
-    },
-    {
-     "w": "meiosis",
-     "m": "deliberate understatement"
+     "w": "overdramatic",
+     "m": "making too much fuss"
     }
    ],
    "ant": [
     {
-     "w": "hyperbole",
-     "m": "deliberate exaggeration"
+     "w": "restrained",
+     "m": "calm and controlled"
+    },
+    {
+     "w": "understated",
+     "m": "subtle, not showy"
     }
    ],
-   "near": []
+   "near": [
+    {
+     "w": "historic",
+     "m": "famous in history"
+    }
+   ]
+  },
+  {
+   "w": "deus-ex-machina",
+   "group": "theatre",
+   "lvl": 4,
+   "pos": "noun",
+   "say": "DAY-us eks MAK-ih-nuh",
+   "m": "an unlikely event that suddenly solves a plot",
+   "ex": "The film ended with a deus ex machina: a rich uncle nobody had mentioned.",
+   "gap": "With the heroes trapped, a lucky earthquake freed them, a lazy ___ that made critics groan.",
+   "syn": [
+    {
+     "w": "contrivance",
+     "m": "a forced plot device"
+    }
+   ],
+   "ant": [],
+   "near": [
+    {
+     "w": "red herring",
+     "m": "a misleading clue"
+    }
+   ]
+  },
+  {
+   "w": "antagonist",
+   "group": "theatre",
+   "lvl": 3,
+   "pos": "noun",
+   "say": "an-TAG-uh-nist",
+   "m": "an opponent; the character who opposes the hero",
+   "ex": "In the film, the antagonist is a charming banker with a dark secret.",
+   "gap": "Every hero needs an ___, a rival whose schemes keep getting in the way.",
+   "syn": [
+    {
+     "w": "adversary",
+     "m": "an opponent"
+    },
+    {
+     "w": "opponent",
+     "m": "one who opposes"
+    },
+    {
+     "w": "foe",
+     "m": "an enemy"
+    }
+   ],
+   "ant": [
+    {
+     "w": "protagonist",
+     "m": "the main character"
+    },
+    {
+     "w": "ally",
+     "m": "a supporter"
+    }
+   ],
+   "near": [
+    {
+     "w": "antagonise",
+     "m": "to make someone hostile"
+    }
+   ]
+  },
+  {
+   "w": "paradox",
+   "group": "rhetoric",
+   "lvl": 2,
+   "pos": "noun",
+   "say": "PA-ruh-doks",
+   "m": "a statement that seems to contradict itself",
+   "ex": "'Less is more' is a paradox that designers live by.",
+   "gap": "'This sentence is false' is a famous ___: if it's true it's false, and if false, true.",
+   "syn": [
+    {
+     "w": "contradiction",
+     "m": "statements that clash"
+    },
+    {
+     "w": "self-contradiction",
+     "m": "a claim that undoes itself"
+    }
+   ],
+   "ant": [],
+   "near": [
+    {
+     "w": "oxymoron",
+     "m": "two opposite words together"
+    }
+   ]
   },
   {
    "w": "antithesis",
@@ -1569,34 +1758,29 @@
    ]
   },
   {
-   "w": "periphrasis",
+   "w": "allegory",
    "group": "rhetoric",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "noun",
-   "say": "puh-RIF-ruh-sis",
-   "m": "saying something in a roundabout way",
-   "ex": "'The end of life's journey' is periphrasis for death.",
-   "gap": "Instead of saying 'he died', the vicar used gentle ___: 'he has gone to his eternal rest'.",
+   "say": "AL-uh-gor-ee",
+   "m": "a story whose characters stand for deeper ideas",
+   "ex": "Animal Farm is an allegory of the Russian Revolution.",
+   "gap": "In the novel, each farm animal stands for a real political figure, making the whole book an ___.",
    "syn": [
     {
-     "w": "circumlocution",
-     "m": "using many words to say little"
-    }
-   ],
-   "ant": [
-    {
-     "w": "directness",
-     "m": "saying things plainly"
+     "w": "parable",
+     "m": "story teaching a lesson"
     },
     {
-     "w": "bluntness",
-     "m": "speaking without softening"
+     "w": "fable",
+     "m": "tale with a moral"
     }
    ],
+   "ant": [],
    "near": [
     {
-     "w": "paraphrase",
-     "m": "restate in other words"
+     "w": "analogy",
+     "m": "a comparison of two things"
     }
    ]
   },
@@ -1614,20 +1798,33 @@
    "near": []
   },
   {
-   "w": "anaphora",
+   "w": "anecdote",
    "group": "rhetoric",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "noun",
-   "say": "uh-NAF-uh-ruh",
-   "m": "repeating words at the start of lines",
-   "ex": "Churchill's 'we shall fight on the beaches... we shall fight' is anaphora.",
-   "gap": "Each line of King's speech opens with 'I have a dream': a stirring use of ___.",
-   "syn": [],
+   "say": "AN-ik-doht",
+   "m": "a short, amusing true story",
+   "ex": "Grandpa's anecdote about the runaway goat had us crying with laughter.",
+   "gap": "The speech opened with a funny personal ___ about getting lost on her first day at work.",
+   "syn": [
+    {
+     "w": "story",
+     "m": "an account of events"
+    },
+    {
+     "w": "tale",
+     "m": "a told narrative"
+    },
+    {
+     "w": "yarn",
+     "m": "a rambling story"
+    }
+   ],
    "ant": [],
    "near": [
     {
-     "w": "amphora",
-     "m": "a two-handled ancient jar"
+     "w": "antidote",
+     "m": "a cure for poison"
     }
    ]
   },
@@ -1650,88 +1847,120 @@
    ]
   },
   {
-   "w": "pleonasm",
+   "w": "epithet",
    "group": "rhetoric",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "noun",
-   "say": "PLEE-uh-naz-um",
-   "m": "using more words than needed",
-   "ex": "'Free gift' is a pleonasm: gifts are free by definition.",
-   "gap": "Saying 'I saw it with my own eyes' is a ___, since there's no other way to see it.",
+   "say": "EP-ih-thet",
+   "m": "a descriptive nickname; or an insulting word",
+   "ex": "Richard the Lionheart earned his epithet on the battlefield.",
+   "gap": "'The Terrible' in Ivan the Terrible is an ___ added to the ruler's name.",
    "syn": [
     {
-     "w": "redundancy",
-     "m": "needless repetition"
+     "w": "nickname",
+     "m": "informal extra name"
     },
     {
-     "w": "tautology",
-     "m": "saying the same thing twice"
-    }
-   ],
-   "ant": [
-    {
-     "w": "conciseness",
-     "m": "using few words"
+     "w": "sobriquet",
+     "m": "a nickname"
     },
     {
-     "w": "brevity",
-     "m": "shortness of speech"
-    }
-   ],
-   "near": []
-  },
-  {
-   "w": "catachresis",
-   "group": "rhetoric",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "kat-uh-KREE-sis",
-   "m": "misuse of a word, eg a mixed metaphor",
-   "ex": "Using 'literally' to mean 'figuratively' is a modern catachresis.",
-   "gap": "Using 'disinterested' to mean 'bored' is a common ___, a word applied in the wrong sense.",
-   "syn": [
-    {
-     "w": "misuse",
-     "m": "wrong use"
-    },
-    {
-     "w": "misapplication",
-     "m": "using in the wrong way"
+     "w": "byname",
+     "m": "a descriptive extra name"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "malapropism",
-     "m": "comic mix-up of similar words"
+     "w": "epitaph",
+     "m": "words written on a tomb"
     }
    ]
   },
   {
-   "w": "chiasmus",
+   "w": "trope",
    "group": "rhetoric",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "noun",
-   "say": "ky-AZ-mus",
-   "m": "a phrase repeated with its parts reversed",
-   "ex": "JFK's 'ask not what your country can do for you' line is a famous chiasmus.",
-   "gap": "'Never let a fool kiss you or a kiss fool you' is a ___: the second half flips the first.",
-   "syn": [],
+   "say": "TROHP",
+   "m": "a familiar theme or device; a figure of speech",
+   "ex": "The wise old mentor who dies halfway through is a tired fantasy trope.",
+   "gap": "The farm boy who turns out to be the 'chosen one' is such a worn ___ that readers groan.",
+   "syn": [
+    {
+     "w": "cliché",
+     "m": "an overused idea"
+    },
+    {
+     "w": "motif",
+     "m": "a recurring theme"
+    },
+    {
+     "w": "convention",
+     "m": "a customary device"
+    }
+   ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "troupe",
+     "m": "a group of performers"
+    }
+   ]
   },
   {
-   "w": "zeugma",
+   "w": "rhetorical",
    "group": "rhetoric",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "ZYOOG-muh",
-   "m": "one word serving two others in two senses",
-   "ex": "'She lost her keys and her temper' is a zeugma.",
-   "gap": "'He caught the train and a nasty cold' is a ___: one verb does two quite different jobs.",
-   "syn": [],
+   "lvl": 3,
+   "pos": "adj",
+   "say": "rih-TOR-ih-kul",
+   "m": "asked for effect, not an answer; about persuasive speech",
+   "ex": "'Who cares?' she said, a rhetorical question that needed no reply.",
+   "gap": "'Do you think I'm made of money?' is a ___ question: nobody expects a real answer.",
+   "syn": [
+    {
+     "w": "oratorical",
+     "m": "of public speaking"
+    },
+    {
+     "w": "declamatory",
+     "m": "in the style of a speech"
+    }
+   ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "theoretical",
+     "m": "based on theory, not practice"
+    }
+   ]
+  },
+  {
+   "w": "ellipsis",
+   "group": "rhetoric",
+   "lvl": 4,
+   "pos": "noun",
+   "say": "ih-LIP-sis",
+   "m": "leaving out words, or the dots (...) that show it",
+   "ex": "She ended her text with an ellipsis, leaving him wondering what came next.",
+   "gap": "Three dots in a quote, as in 'to be ... or not', mark an ___ where words were cut.",
+   "syn": [
+    {
+     "w": "omission",
+     "m": "leaving something out"
+    },
+    {
+     "w": "suspension points",
+     "m": "dots marking a gap"
+    }
+   ],
+   "ant": [],
+   "near": [
+    {
+     "w": "ellipse",
+     "m": "an oval shape"
+    }
+   ]
   },
   {
    "w": "polymath",
@@ -1793,25 +2022,34 @@
    "near": []
   },
   {
-   "w": "polysemous",
+   "w": "polygamy",
    "group": "poly",
-   "lvl": 5,
-   "pos": "adj",
-   "say": "pol-ee-SEE-mus",
-   "m": "having several related meanings",
-   "ex": "'Run' is wildly polysemous: you can run a race, a shop or a fever.",
-   "gap": "'Bright' is ___: it can mean full of light, clever or cheerful.",
+   "lvl": 3,
+   "pos": "noun",
+   "say": "puh-LIG-uh-mee",
+   "m": "having more than one spouse at once",
+   "ex": "Polygamy is illegal in most countries, though some cultures still practise it.",
+   "gap": "He turned out to have three wives in three cities, a case of secret ___.",
    "syn": [
     {
-     "w": "polysemic",
-     "m": "having many meanings"
+     "w": "plural marriage",
+     "m": "having several spouses"
+    },
+    {
+     "w": "multiple marriage",
+     "m": "more than one spouse"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "monogamy",
+     "m": "having only one partner"
+    }
+   ],
    "near": [
     {
-     "w": "polysyllabic",
-     "m": "having many syllables"
+     "w": "bigamy",
+     "m": "marrying while already married"
     }
    ]
   },
@@ -1875,33 +2113,30 @@
    ]
   },
   {
-   "w": "polyvalent",
+   "w": "polyamory",
    "group": "poly",
-   "lvl": 3,
-   "pos": "adj",
-   "say": "pol-ee-VAY-lunt",
-   "m": "having many uses, values or roles",
-   "ex": "The polyvalent hall hosts basketball, concerts and weddings.",
-   "gap": "The new ___ vaccine protects against six different strains of the virus at once.",
+   "lvl": 4,
+   "pos": "noun",
+   "say": "pol-ee-AM-uh-ree",
+   "m": "several loving relationships at once, all agreed to",
+   "ex": "They practise polyamory, and each partner knows about the others.",
+   "gap": "Unlike cheating, ___ means every partner openly agrees to the others' relationships.",
    "syn": [
     {
-     "w": "multivalent",
-     "m": "having many values or uses"
-    },
-    {
-     "w": "versatile",
-     "m": "adaptable to many uses"
-    },
-    {
-     "w": "multipurpose",
-     "m": "having several uses"
+     "w": "consensual non-monogamy",
+     "m": "several partners, all agreeing"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "monogamy",
+     "m": "one partner at a time"
+    }
+   ],
    "near": [
     {
-     "w": "prevalent",
-     "m": "widespread"
+     "w": "polygamy",
+     "m": "having several spouses"
     }
    ]
   },
@@ -1924,56 +2159,47 @@
    ]
   },
   {
-   "w": "polychromatic",
+   "w": "polytechnic",
    "group": "poly",
    "lvl": 3,
-   "pos": "adj",
-   "say": "pol-ee-kroh-MAT-ik",
-   "m": "having many colours",
-   "ex": "The parrot's polychromatic wings flashed through the trees.",
-   "gap": "The rainbow lorikeet is wonderfully ___, with a blue head, green back and orange chest.",
+   "pos": "noun",
+   "say": "pol-ee-TEK-nik",
+   "m": "a college teaching practical and technical subjects",
+   "ex": "She studied engineering at the local polytechnic before becoming an architect.",
+   "gap": "Rather than a classical university, he chose a ___ that taught applied engineering and trades.",
    "syn": [
     {
-     "w": "multicoloured",
-     "m": "having many colours"
+     "w": "technical college",
+     "m": "college for practical skills"
     },
     {
-     "w": "varicoloured",
-     "m": "of various colours"
-    },
-    {
-     "w": "many-coloured",
-     "m": "having many colours"
+     "w": "institute of technology",
+     "m": "tech-focused university"
     }
    ],
-   "ant": [
-    {
-     "w": "monochromatic",
-     "m": "of one colour"
-    }
-   ],
-   "near": []
-  },
-  {
-   "w": "polyandry",
-   "group": "poly",
-   "lvl": 4,
-   "pos": "noun",
-   "say": "POL-ee-an-dree",
-   "m": "having more than one husband at once",
-   "ex": "In parts of the Himalayas, polyandry let brothers share one wife and keep the farm whole.",
-   "gap": "Draupadi, wife of five brothers at once, is the most famous case of ___ in Indian legend.",
-   "syn": [],
-   "ant": [
-    {
-     "w": "monogamy",
-     "m": "one spouse at a time"
-    }
-   ],
+   "ant": [],
    "near": [
     {
-     "w": "polygyny",
-     "m": "having several wives"
+     "w": "pyrotechnic",
+     "m": "about fireworks"
+    }
+   ]
+  },
+  {
+   "w": "polygon",
+   "group": "poly",
+   "lvl": 3,
+   "pos": "noun",
+   "say": "POL-ee-gon",
+   "m": "a flat shape with three or more straight sides",
+   "ex": "A stop sign is a red polygon with eight sides.",
+   "gap": "Triangles, squares and hexagons are each a ___, a closed flat shape with straight sides.",
+   "syn": [],
+   "ant": [],
+   "near": [
+    {
+     "w": "polyhedron",
+     "m": "a solid with flat faces"
     }
    ]
   },
@@ -2017,17 +2243,40 @@
    "near": []
   },
   {
-   "w": "ecumenopolis",
+   "w": "metropolis",
    "group": "polis",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "noun",
-   "say": "eh-kyoo-meh-NOP-uh-lis",
-   "m": "one city covering a whole planet",
-   "ex": "Coruscant in Star Wars is an ecumenopolis, a single city from pole to pole.",
-   "gap": "In Asimov's novels, Trantor is one city covering its entire planet: an ___.",
-   "syn": [],
-   "ant": [],
-   "near": []
+   "say": "muh-TROP-uh-lis",
+   "m": "a very large, busy city",
+   "ex": "The village boy felt dizzy amid the neon and noise of the metropolis.",
+   "gap": "Once a sleepy fishing port, the town has grown into a sprawling ___ of ten million people.",
+   "syn": [
+    {
+     "w": "city",
+     "m": "a large, busy town"
+    },
+    {
+     "w": "conurbation",
+     "m": "a merged urban area"
+    }
+   ],
+   "ant": [
+    {
+     "w": "village",
+     "m": "a small rural settlement"
+    },
+    {
+     "w": "hamlet",
+     "m": "a tiny village"
+    }
+   ],
+   "near": [
+    {
+     "w": "megalopolis",
+     "m": "a chain of joined cities"
+    }
+   ]
   },
   {
    "w": "acropolis",
@@ -2151,31 +2400,27 @@
    ]
   },
   {
-   "w": "cosmopolite",
+   "w": "geopolitical",
    "group": "polis",
-   "lvl": 4,
-   "pos": "noun",
-   "say": "koz-MOP-uh-lyt",
-   "m": "a worldly person at home anywhere",
-   "ex": "A true cosmopolite, he switched between four languages at dinner.",
-   "gap": "Equally at ease in Paris, Lagos and Seoul, she was the ultimate ___.",
+   "lvl": 3,
+   "pos": "adj",
+   "say": "jee-oh-puh-LIT-ih-kul",
+   "m": "about how geography shapes power between nations",
+   "ex": "The canal's geopolitical importance made it a prize in every war.",
+   "gap": "Control of the narrow oil strait gives the region huge ___ weight among rival powers.",
    "syn": [
     {
-     "w": "cosmopolitan",
-     "m": "a worldly person"
-    },
-    {
-     "w": "sophisticate",
-     "m": "a worldly, cultured person"
+     "w": "geostrategic",
+     "m": "about geography and strategy"
     }
    ],
-   "ant": [
+   "ant": [],
+   "near": [
     {
-     "w": "provincial",
-     "m": "a narrow-minded local"
+     "w": "geographical",
+     "m": "about the earth's features"
     }
-   ],
-   "near": []
+   ]
   },
   {
    "w": "politic",
@@ -2517,42 +2762,38 @@
    ]
   },
   {
-   "w": "ataraxia",
+   "w": "cynic",
    "group": "schools",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "noun",
-   "say": "at-uh-RAK-see-uh",
-   "m": "calm freedom from worry; inner peace",
-   "ex": "The Epicureans sought ataraxia, a mind untroubled by fear.",
-   "gap": "After years of anxiety, meditation finally brought her a deep ___, an unshakeable calm.",
+   "say": "SIN-ik",
+   "m": "someone who believes people act only from self-interest",
+   "ex": "Ever the cynic, she assumed the charity gala was really a tax dodge.",
+   "gap": "After years in politics he became a ___, sure that every kind gesture hid a selfish motive.",
    "syn": [
     {
-     "w": "serenity",
-     "m": "calm, peaceful state"
+     "w": "pessimist",
+     "m": "one who expects the worst"
     },
     {
-     "w": "tranquillity",
-     "m": "freedom from disturbance"
-    },
-    {
-     "w": "equanimity",
-     "m": "calm composure"
+     "w": "doubter",
+     "m": "one who distrusts claims"
     }
    ],
    "ant": [
     {
-     "w": "anxiety",
-     "m": "a feeling of worry"
+     "w": "idealist",
+     "m": "believer in noble aims"
     },
     {
-     "w": "agitation",
-     "m": "nervous disturbance"
+     "w": "optimist",
+     "m": "one who expects the best"
     }
    ],
    "near": [
     {
-     "w": "ataxia",
-     "m": "loss of muscle control"
+     "w": "sceptic",
+     "m": "one who questions claims"
     }
    ]
   },
@@ -3051,30 +3292,40 @@
    "near": []
   },
   {
-   "w": "arriviste",
+   "w": "protege",
    "group": "frpeople",
    "lvl": 4,
    "pos": "noun",
-   "say": "a-ree-VEEST",
-   "m": "a ruthlessly ambitious social climber",
-   "ex": "The arriviste flattered every board member on his way up.",
-   "gap": "She dropped any friend who couldn't help her rise: an ___ climbing the social ladder at any cost.",
+   "say": "PROH-tuh-zhay",
+   "m": "a person guided and helped by an older mentor",
+   "ex": "The famous chef took the young cook on as her protege.",
+   "gap": "The old master spent years training his young ___, who later surpassed him.",
    "syn": [
     {
-     "w": "upstart",
-     "m": "one who rose too fast"
+     "w": "mentee",
+     "m": "a person being mentored"
     },
     {
-     "w": "careerist",
-     "m": "one ambitious for career"
+     "w": "pupil",
+     "m": "a student"
     },
     {
-     "w": "parvenu",
-     "m": "a vulgar newly rich person"
+     "w": "apprentice",
+     "m": "a learner of a trade"
     }
    ],
-   "ant": [],
-   "near": []
+   "ant": [
+    {
+     "w": "mentor",
+     "m": "an experienced adviser"
+    }
+   ],
+   "near": [
+    {
+     "w": "prodigy",
+     "m": "a gifted young person"
+    }
+   ]
   },
   {
    "w": "ingenue",
@@ -3438,106 +3689,98 @@
    "near": []
   },
   {
-   "w": "tristesse",
-   "group": "frmood",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "tree-STESS",
-   "m": "a gentle, melancholy sadness",
-   "ex": "A faint tristesse hung over the empty seaside town in winter.",
-   "gap": "Watching the last ferry leave the deserted island, she felt a soft, wistful ___.",
-   "syn": [
-    {
-     "w": "melancholy",
-     "m": "pensive sadness"
-    },
-    {
-     "w": "sadness",
-     "m": "unhappiness"
-    },
-    {
-     "w": "wistfulness",
-     "m": "vague, longing sadness"
-    }
-   ],
-   "ant": [
-    {
-     "w": "joy",
-     "m": "great happiness"
-    },
-    {
-     "w": "gaiety",
-     "m": "light-hearted cheer"
-    }
-   ],
-   "near": []
-  },
-  {
-   "w": "amour-propre",
+   "w": "joie-de-vivre",
    "group": "frmood",
    "lvl": 4,
    "pos": "noun",
-   "say": "am-oor-PROP-ruh",
-   "m": "self-esteem; sense of one's own worth",
-   "ex": "Losing to his little brother badly wounded his amour-propre.",
-   "gap": "Being laughed off stage dealt a sharp blow to the young comic's ___, and he didn't perform for a year.",
+   "say": "zhwah duh VEE-vruh",
+   "m": "cheerful enjoyment of life",
+   "ex": "At ninety she still had the joie de vivre of a teenager.",
+   "gap": "Even in the rain she danced down the street, so full of ___ that strangers smiled.",
    "syn": [
     {
-     "w": "self-esteem",
-     "m": "regard for oneself"
+     "w": "zest",
+     "m": "keen enjoyment"
     },
     {
-     "w": "self-respect",
-     "m": "pride in one's own worth"
+     "w": "exuberance",
+     "m": "lively high spirits"
     },
     {
-     "w": "pride",
-     "m": "satisfaction in oneself"
+     "w": "gusto",
+     "m": "hearty enjoyment"
     }
    ],
    "ant": [
     {
-     "w": "humility",
-     "m": "a modest view of oneself"
+     "w": "ennui",
+     "m": "listless boredom"
+    },
+    {
+     "w": "despondency",
+     "m": "low spirits"
     }
    ],
    "near": [
     {
-     "w": "amour",
-     "m": "a love affair"
+     "w": "bon vivant",
+     "m": "one who enjoys fine living"
     }
    ]
   },
   {
-   "w": "ressentiment",
+   "w": "je-ne-sais-quoi",
    "group": "frmood",
-   "lvl": 5,
+   "lvl": 4,
    "pos": "noun",
-   "say": "ruh-son-tee-MON",
-   "m": "deep-seated, festering resentment",
-   "ex": "Nietzsche traced slave morality to ressentiment toward the strong.",
-   "gap": "Years of being overlooked curdled into ___, a bitter hatred of everyone more successful.",
+   "say": "zhuh nuh say KWAH",
+   "m": "an appealing quality that's hard to describe",
+   "ex": "The singer wasn't flawless, but she had a certain je ne sais quoi.",
+   "gap": "She wasn't the prettiest or the cleverest, but she had a certain ___ that drew everyone in.",
    "syn": [
     {
-     "w": "resentment",
-     "m": "bitterness at unfair treatment"
+     "w": "allure",
+     "m": "mysterious attraction"
     },
     {
-     "w": "rancour",
-     "m": "long-lasting bitterness"
+     "w": "charisma",
+     "m": "compelling charm"
     },
     {
-     "w": "bitterness",
-     "m": "angry hurt"
+     "w": "x factor",
+     "m": "special indefinable quality"
     }
    ],
+   "ant": [],
+   "near": [
+    {
+     "w": "savoir-faire",
+     "m": "social know-how"
+    }
+   ]
+  },
+  {
+   "w": "deja-vu",
+   "group": "frmood",
+   "lvl": 3,
+   "pos": "noun",
+   "say": "day-zhah VOO",
+   "m": "the eerie feeling you've lived this moment before",
+   "ex": "Walking into the strange house, she felt a sudden jolt of deja vu.",
+   "gap": "I've never been to this café, yet the clink of cups gave me an eerie flash of ___.",
+   "syn": [],
    "ant": [
     {
-     "w": "goodwill",
-     "m": "friendly feeling"
+     "w": "jamais vu",
+     "m": "the familiar feeling new"
     }
    ],
-   "near": []
+   "near": [
+    {
+     "w": "premonition",
+     "m": "a feeling of things to come"
+    }
+   ]
   },
   {
    "w": "nonchalance",
@@ -3602,77 +3845,91 @@
    ]
   },
   {
-   "w": "badinage",
+   "w": "faux-pas",
    "group": "frwit",
-   "lvl": 4,
+   "lvl": 2,
    "pos": "noun",
-   "say": "BAD-ih-nahzh",
-   "m": "light, playful teasing banter",
-   "ex": "The flirty badinage between the hosts kept the show bubbling.",
-   "gap": "The two hosts traded affectionate ___ all through lunch, light back-and-forth jokes about ties and parking.",
+   "say": "foh PAH",
+   "m": "an embarrassing social blunder",
+   "ex": "Wearing white to someone else's wedding is a serious faux pas.",
+   "gap": "Asking the hostess when her baby was due, when she wasn't pregnant, was an awful ___.",
    "syn": [
     {
-     "w": "banter",
-     "m": "playful teasing talk"
+     "w": "gaffe",
+     "m": "a social blunder"
     },
     {
-     "w": "raillery",
-     "m": "good-humoured teasing"
-    }
-   ],
-   "ant": [],
-   "near": []
-  },
-  {
-   "w": "persiflage",
-   "group": "frwit",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "PER-sih-flahzh",
-   "m": "light, mocking or frivolous talk",
-   "ex": "Behind the persiflage, he was deeply serious about the job.",
-   "gap": "He deflected every serious question with airy ___, a stream of flippant, mocking quips.",
-   "syn": [
-    {
-     "w": "banter",
-     "m": "playful teasing talk"
+     "w": "blunder",
+     "m": "a careless mistake"
     },
     {
-     "w": "raillery",
-     "m": "good-humoured teasing"
-    }
-   ],
-   "ant": [],
-   "near": []
-  },
-  {
-   "w": "raillery",
-   "group": "frwit",
-   "lvl": 3,
-   "pos": "noun",
-   "say": "RAY-luh-ree",
-   "m": "good-humoured teasing",
-   "ex": "He took the raillery about his sunburn in good spirits.",
-   "gap": "The groom endured a night of ___ from his mates about his famously terrible dancing.",
-   "syn": [
-    {
-     "w": "teasing",
-     "m": "making fun of playfully"
-    },
-    {
-     "w": "ribbing",
-     "m": "friendly mocking"
-    },
-    {
-     "w": "banter",
-     "m": "playful teasing talk"
+     "w": "solecism",
+     "m": "a breach of etiquette"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "railing",
-     "m": "a fence of bars"
+     "w": "faux",
+     "m": "fake, imitation"
+    }
+   ]
+  },
+  {
+   "w": "mot-juste",
+   "group": "frwit",
+   "lvl": 4,
+   "pos": "noun",
+   "say": "moh ZHOOST",
+   "m": "exactly the right word for the moment",
+   "ex": "She paused, hunting for the mot juste, before calling the plan 'reckless'.",
+   "gap": "The poet rewrote the line twenty times, searching for the ___ that would capture the scene.",
+   "syn": [
+    {
+     "w": "right word",
+     "m": "the exactly fitting term"
+    },
+    {
+     "w": "apt phrase",
+     "m": "a well-chosen expression"
+    }
+   ],
+   "ant": [],
+   "near": [
+    {
+     "w": "bon mot",
+     "m": "a witty remark"
+    }
+   ]
+  },
+  {
+   "w": "bon-mot",
+   "group": "frwit",
+   "lvl": 3,
+   "pos": "noun",
+   "say": "bon MOH",
+   "m": "a clever, witty remark",
+   "ex": "He dropped a perfect bon mot that had the whole table laughing.",
+   "gap": "Famous for her sharp tongue, she had a ___ ready for every dull speech at the dinner.",
+   "syn": [
+    {
+     "w": "quip",
+     "m": "a witty remark"
+    },
+    {
+     "w": "witticism",
+     "m": "a clever saying"
+    },
+    {
+     "w": "epigram",
+     "m": "a short witty saying"
+    }
+   ],
+   "ant": [],
+   "near": [
+    {
+     "w": "mot juste",
+     "m": "exactly the right word"
     }
    ]
   },
@@ -3739,26 +3996,31 @@
    ]
   },
   {
-   "w": "causerie",
+   "w": "double-entendre",
    "group": "frwit",
-   "lvl": 5,
+   "lvl": 4,
    "pos": "noun",
-   "say": "koh-zuh-REE",
-   "m": "an informal chat, or a chatty essay",
-   "ex": "His Sunday column was a gentle causerie on books and gardens.",
-   "gap": "Instead of a formal lecture, the old professor gave a relaxed ___ by the fire about his favourite poets.",
+   "say": "doo-bul on-TON-druh",
+   "m": "a phrase with two meanings, one often rude",
+   "ex": "The comedian's act was a string of cheeky double entendres.",
+   "gap": "The innocent-sounding line hid a saucy second meaning, a ___ only the adults caught.",
    "syn": [
     {
-     "w": "chat",
-     "m": "an informal talk"
+     "w": "innuendo",
+     "m": "a sly suggestive hint"
     },
     {
-     "w": "conversation",
-     "m": "a talk between people"
+     "w": "double meaning",
+     "m": "two senses at once"
     }
    ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "euphemism",
+     "m": "a mild word for a harsh one"
+    }
+   ]
   },
   {
    "w": "bonhomie",
@@ -3894,17 +4156,31 @@
    ]
   },
   {
-   "w": "jacquerie",
+   "w": "dossier",
    "group": "frpolitics",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "noun",
-   "say": "zhak-REE",
-   "m": "a peasant uprising",
-   "ex": "Crushing taxes and hunger finally sparked a jacquerie across the countryside.",
-   "gap": "Starving farmers burned the manor houses in a bloody ___, a revolt of the rural poor.",
-   "syn": [],
+   "say": "DOS-ee-ay",
+   "m": "a file of documents on a person or topic",
+   "ex": "The detective slid a thick dossier on the suspect across the desk.",
+   "gap": "The spy agency kept a fat ___ on him: photos, phone records and bank statements.",
+   "syn": [
+    {
+     "w": "file",
+     "m": "a folder of records"
+    },
+    {
+     "w": "case file",
+     "m": "an official set of documents"
+    }
+   ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "docket",
+     "m": "a list of court cases"
+    }
+   ]
   },
   {
    "w": "detente",
@@ -3978,22 +4254,31 @@
    ]
   },
   {
-   "w": "frondeur",
+   "w": "fait-accompli",
    "group": "frpolitics",
-   "lvl": 5,
+   "lvl": 4,
    "pos": "noun",
-   "say": "fron-DUR",
-   "m": "a rebel who defies those in power",
-   "ex": "A lifelong frondeur, the backbencher voted against his own party at every chance.",
-   "gap": "The backbencher was a born ___, sniping at his own party's leaders at every chance.",
+   "say": "fayt uh-KOM-plee",
+   "m": "something already done that can't be undone",
+   "ex": "By the time the board met, the merger was a fait accompli.",
+   "gap": "He sold the car before telling his wife, leaving her with a ___ she could only accept.",
    "syn": [
     {
-     "w": "rebel",
-     "m": "one who resists authority"
+     "w": "done deal",
+     "m": "a settled matter"
+    },
+    {
+     "w": "accomplished fact",
+     "m": "a thing already done"
     }
    ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "foregone conclusion",
+     "m": "an outcome sure in advance"
+    }
+   ]
   },
   {
    "w": "laissez-faire",
@@ -4027,47 +4312,59 @@
    "near": []
   },
   {
-   "w": "dirigisme",
+   "w": "carte-blanche",
    "group": "frpolitics",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "noun",
-   "say": "DIRR-ih-zhiz-um",
-   "m": "state control of the economy",
-   "ex": "Post-war France was known for its dirigisme in industry.",
-   "gap": "Under ___, the state, not the market, decided which industries would grow.",
+   "say": "kart BLONSH",
+   "m": "complete freedom to act as you wish",
+   "ex": "The new owner gave the chef carte blanche to redesign the menu.",
+   "gap": "'Spend what you like and do what you like,' said the client, giving the designer ___.",
    "syn": [
     {
-     "w": "interventionism",
-     "m": "state involvement in economy"
+     "w": "free rein",
+     "m": "freedom to act"
     },
     {
-     "w": "statism",
-     "m": "state control of affairs"
-    }
-   ],
-   "ant": [
+     "w": "free hand",
+     "m": "full liberty"
+    },
     {
-     "w": "laissez-faire",
-     "m": "leaving markets alone"
+     "w": "blank cheque",
+     "m": "unlimited freedom"
     }
    ],
+   "ant": [],
    "near": []
   },
   {
-   "w": "demarche",
+   "w": "communique",
    "group": "frpolitics",
-   "lvl": 5,
+   "lvl": 4,
    "pos": "noun",
-   "say": "DAY-marsh",
-   "m": "a formal diplomatic protest or move",
-   "ex": "The ambassador delivered a stiff demarche over the spy scandal.",
-   "gap": "The ambassador was summoned to receive a formal ___ protesting the seizure of the fishing boats.",
-   "syn": [],
+   "say": "kuh-MYOO-nih-kay",
+   "m": "an official announcement or statement",
+   "ex": "The summit ended with a joint communique on climate change.",
+   "gap": "After the talks, both governments issued a joint ___ setting out what they had agreed.",
+   "syn": [
+    {
+     "w": "statement",
+     "m": "a formal declaration"
+    },
+    {
+     "w": "bulletin",
+     "m": "short official news"
+    },
+    {
+     "w": "announcement",
+     "m": "a public notice"
+    }
+   ],
    "ant": [],
    "near": [
     {
-     "w": "demarcation",
-     "m": "fixing a boundary"
+     "w": "communion",
+     "m": "sharing; a church rite"
     }
    ]
   },
@@ -4103,22 +4400,40 @@
    ]
   },
   {
-   "w": "lese-majesty",
+   "w": "entente",
    "group": "frpolitics",
-   "lvl": 5,
+   "lvl": 4,
    "pos": "noun",
-   "say": "leez-MAJ-uh-stee",
-   "m": "the crime of insulting a monarch",
-   "ex": "In Thailand, mocking the king can be prosecuted as lese-majesty.",
-   "gap": "He was jailed for ___ after posting a cartoon that mocked the king.",
+   "say": "on-TONT",
+   "m": "a friendly understanding between nations",
+   "ex": "The old rivals reached an entente to share the fishing waters.",
+   "gap": "Though never a formal alliance, the ___ between the two nations kept them on friendly terms.",
    "syn": [
     {
-     "w": "treason",
-     "m": "a crime against the sovereign"
+     "w": "understanding",
+     "m": "an informal agreement"
+    },
+    {
+     "w": "accord",
+     "m": "an agreement"
     }
    ],
-   "ant": [],
-   "near": []
+   "ant": [
+    {
+     "w": "hostility",
+     "m": "unfriendly opposition"
+    },
+    {
+     "w": "enmity",
+     "m": "being enemies"
+    }
+   ],
+   "near": [
+    {
+     "w": "detente",
+     "m": "an easing of tensions"
+    }
+   ]
   },
   {
    "w": "avant-garde",
@@ -4513,58 +4828,49 @@
    "near": []
   },
   {
-   "w": "degustation",
+   "w": "sommelier",
    "group": "frfood",
-   "lvl": 3,
+   "lvl": 4,
    "pos": "noun",
-   "say": "dee-gus-TAY-shun",
-   "m": "a tasting menu of many small courses",
-   "ex": "Our anniversary degustation ran to nine courses.",
-   "gap": "We skipped the menu and chose the chef's ___: twelve tiny courses with matched wines.",
+   "say": "suh-MEL-yay",
+   "m": "a restaurant's wine expert who advises diners",
+   "ex": "The sommelier suggested a crisp white to go with the oysters.",
+   "gap": "Unsure which wine suited the lamb, we asked the ___ for a recommendation.",
    "syn": [
     {
-     "w": "tasting",
-     "m": "sampling of food or drink"
+     "w": "wine steward",
+     "m": "waiter in charge of wine"
+    },
+    {
+     "w": "wine waiter",
+     "m": "one who serves the wine"
     }
    ],
    "ant": [],
-   "near": []
-  },
-  {
-   "w": "digestif",
-   "group": "frfood",
-   "lvl": 3,
-   "pos": "noun",
-   "say": "dee-zhes-TEEF",
-   "m": "an after-dinner drink to aid digestion",
-   "ex": "After the cheese course, the host poured each of us a small grappa as a digestif.",
-   "gap": "Dinner over, they lingered with a glass of cognac as a ___ to help it all settle.",
-   "syn": [],
-   "ant": [
+   "near": [
     {
-     "w": "aperitif",
-     "m": "a drink before a meal"
+     "w": "vintner",
+     "m": "a wine maker or seller"
     }
-   ],
-   "near": []
+   ]
   },
   {
-   "w": "gastronome",
+   "w": "gourmet",
    "group": "frfood",
    "lvl": 3,
    "pos": "noun",
-   "say": "GAS-truh-nohm",
-   "m": "a connoisseur of good food",
-   "ex": "The gastronome travelled to Lyon just for the sausages.",
-   "gap": "A serious ___, he could discuss the history of every cheese on the board.",
+   "say": "GOOR-may",
+   "m": "a connoisseur of fine food and drink",
+   "ex": "A true gourmet, he could name the herb in any sauce.",
+   "gap": "Unlike a greedy glutton, a ___ cares less about quantity than about subtle, refined flavours.",
    "syn": [
     {
-     "w": "gourmet",
+     "w": "epicure",
      "m": "a lover of fine food"
     },
     {
-     "w": "epicure",
-     "m": "one with refined taste"
+     "w": "connoisseur",
+     "m": "an expert judge of taste"
     },
     {
      "w": "foodie",
@@ -4575,7 +4881,35 @@
    "near": [
     {
      "w": "gourmand",
-     "m": "a lover of eating, often greedy"
+     "m": "one who loves eating a lot"
+    }
+   ]
+  },
+  {
+   "w": "a-la-carte",
+   "group": "frfood",
+   "lvl": 3,
+   "pos": "adj",
+   "say": "ah lah KART",
+   "m": "chosen dish by dish, each priced separately",
+   "ex": "We skipped the tasting menu and built our own feast from the a la carte list.",
+   "gap": "The restaurant offers a set menu or an ___ menu where every dish is priced separately.",
+   "syn": [
+    {
+     "w": "individually priced",
+     "m": "each item charged separately"
+    }
+   ],
+   "ant": [
+    {
+     "w": "prix fixe",
+     "m": "fixed-price set menu"
+    }
+   ],
+   "near": [
+    {
+     "w": "a la mode",
+     "m": "fashionable; with ice cream"
     }
    ]
   },
@@ -4621,38 +4955,34 @@
    ]
   },
   {
-   "w": "comestible",
+   "w": "haute-cuisine",
    "group": "frfood",
-   "lvl": 4,
-   "pos": "adj",
-   "say": "kuh-MES-tuh-bul",
-   "m": "fit to be eaten; edible",
-   "ex": "After the flood, nothing in the pantry was comestible.",
-   "gap": "Half the mushrooms in the forest are poisonous, so learn which ones are ___ before cooking.",
+   "lvl": 3,
+   "pos": "noun",
+   "say": "oht kwih-ZEEN",
+   "m": "elaborate, high-quality cooking of top restaurants",
+   "ex": "The tiny restaurant served haute cuisine on gold-rimmed plates.",
+   "gap": "With foams, truffle shavings and twelve tiny courses, the dinner was ___ at its most refined.",
    "syn": [
     {
-     "w": "edible",
-     "m": "safe to eat"
+     "w": "fine dining",
+     "m": "elegant, high-end meals"
     },
     {
-     "w": "eatable",
-     "m": "fit to be eaten"
+     "w": "gourmet cooking",
+     "m": "refined, expert food"
     }
    ],
    "ant": [
     {
-     "w": "inedible",
-     "m": "not fit to eat"
-    },
-    {
-     "w": "poisonous",
-     "m": "harmful if eaten"
+     "w": "fast food",
+     "m": "quick, cheap meals"
     }
    ],
    "near": [
     {
-     "w": "combustible",
-     "m": "able to catch fire"
+     "w": "nouvelle cuisine",
+     "m": "light, artfully plated cooking"
     }
    ]
   },
@@ -4745,17 +5075,39 @@
    ]
   },
   {
-   "w": "enfilade",
+   "w": "barrage",
    "group": "frwar",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "noun",
-   "say": "EN-fih-layd",
-   "m": "gunfire sweeping a line from end to end",
-   "ex": "Caught in enfilade from the hill, the whole trench was raked by machine guns.",
-   "gap": "Set at the end of the trench, the gun could fire along its whole length, catching every soldier in ___.",
-   "syn": [],
+   "say": "BA-rahzh",
+   "m": "a heavy burst of gunfire; or a flood of something",
+   "ex": "The minister faced a barrage of questions from reporters.",
+   "gap": "Before the infantry advanced, the artillery pounded the enemy trenches with a non-stop ___.",
+   "syn": [
+    {
+     "w": "bombardment",
+     "m": "sustained shelling"
+    },
+    {
+     "w": "volley",
+     "m": "many shots at once"
+    },
+    {
+     "w": "onslaught",
+     "m": "a fierce attack"
+    },
+    {
+     "w": "deluge",
+     "m": "a flood of things"
+    }
+   ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "barricade",
+     "m": "a defensive barrier"
+    }
+   ]
   },
   {
    "w": "materiel",
@@ -5035,35 +5387,35 @@
    "near": []
   },
   {
-   "w": "roue",
+   "w": "femme-fatale",
    "group": "frlove",
    "lvl": 4,
    "pos": "noun",
-   "say": "ROO-ay",
-   "m": "a debauched man, esp. an older one",
-   "ex": "The old roue still winked at every waitress.",
-   "gap": "Notorious for seducing other men's wives, the ageing ___ had been banned from three clubs.",
+   "say": "fam fuh-TAL",
+   "m": "an alluring woman who leads men into danger",
+   "ex": "In the old crime film, the femme fatale lures the detective to his doom.",
+   "gap": "Every film noir has its ___, a seductive woman whose charms lead the hero to ruin.",
    "syn": [
     {
-     "w": "rake",
-     "m": "an immoral man of fashion"
+     "w": "siren",
+     "m": "a dangerously alluring woman"
     },
     {
-     "w": "libertine",
-     "m": "a man with no moral restraint"
+     "w": "seductress",
+     "m": "a woman who seduces"
     },
     {
-     "w": "womaniser",
-     "m": "a man who chases women"
+     "w": "temptress",
+     "m": "a woman who tempts"
     }
    ],
-   "ant": [
+   "ant": [],
+   "near": [
     {
-     "w": "puritan",
-     "m": "one with strict morals"
+     "w": "ingenue",
+     "m": "an innocent young woman"
     }
-   ],
-   "near": []
+   ]
   },
   {
    "w": "coquette",
@@ -5093,17 +5445,35 @@
    ]
   },
   {
-   "w": "billet-doux",
+   "w": "chaperone",
    "group": "frlove",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "noun",
-   "say": "bil-ay-DOO",
-   "m": "a love letter",
-   "ex": "Tucked inside the old book was a faded billet-doux signed 'forever yours'.",
-   "gap": "He slipped a perfumed ___ into her coat pocket, a love note signed only with a heart.",
-   "syn": [],
+   "say": "SHAP-uh-rohn",
+   "m": "an adult who supervises young people",
+   "ex": "Three teachers came along as chaperones on the school trip.",
+   "gap": "Long ago, a young lady could not meet a suitor without a ___ sitting watchfully nearby.",
+   "syn": [
+    {
+     "w": "escort",
+     "m": "one who accompanies"
+    },
+    {
+     "w": "minder",
+     "m": "one who looks after someone"
+    },
+    {
+     "w": "duenna",
+     "m": "older woman guarding a girl"
+    }
+   ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "chauffeur",
+     "m": "a hired driver"
+    }
+   ]
   },
   {
    "w": "dalliance",
@@ -5230,17 +5600,31 @@
    "near": []
   },
   {
-   "w": "porte-cochere",
+   "w": "boulevard",
    "group": "frplace",
-   "lvl": 5,
+   "lvl": 2,
    "pos": "noun",
-   "say": "port-koh-SHAIR",
-   "m": "a covered entrance for cars or carriages",
-   "ex": "Guests stepped from their cars under the hotel's grand porte-cochere.",
-   "gap": "The carriage pulled in under the mansion's ___, so the guests stayed dry as they stepped down.",
-   "syn": [],
+   "say": "BOO-luh-vard",
+   "m": "a wide city avenue, often lined with trees",
+   "ex": "Cafés spill onto the leafy boulevard every summer evening.",
+   "gap": "Napoleon III tore down slums to build a grand ___, wide enough for marching troops.",
+   "syn": [
+    {
+     "w": "avenue",
+     "m": "a wide street"
+    },
+    {
+     "w": "thoroughfare",
+     "m": "a main road"
+    }
+   ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "bulwark",
+     "m": "a defensive wall"
+    }
+   ]
   },
   {
    "w": "esplanade",
@@ -5287,53 +5671,58 @@
    "near": []
   },
   {
-   "w": "auberge",
+   "w": "promenade",
    "group": "frplace",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "noun",
-   "say": "oh-BAIRZH",
-   "m": "an inn, esp. a French country one",
-   "ex": "We stopped at a country auberge for duck and red wine.",
-   "gap": "Weary from the drive through Provence, we took a room at a little ___ with a vine-covered courtyard.",
+   "say": "prom-uh-NAHD",
+   "m": "a paved walkway for strolling, often by the sea",
+   "ex": "We ate ice cream on the seafront promenade as the sun set.",
+   "gap": "Every evening the town's couples stroll along the seaside ___, nodding to neighbours.",
    "syn": [
     {
-     "w": "inn",
-     "m": "a small hotel or pub"
+     "w": "esplanade",
+     "m": "a level seaside walkway"
     },
     {
-     "w": "hostelry",
-     "m": "an inn or pub"
+     "w": "boardwalk",
+     "m": "a wooden seaside path"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "aubergine",
-     "m": "an eggplant"
+     "w": "parade",
+     "m": "a public procession"
     }
    ]
   },
   {
-   "w": "banlieue",
+   "w": "faubourg",
    "group": "frplace",
-   "lvl": 5,
+   "lvl": 4,
    "pos": "noun",
-   "say": "bon-LYER",
-   "m": "a suburb, esp. of a French city",
-   "ex": "The riots spread through the banlieues around Paris.",
-   "gap": "Priced out of central Paris, the young family moved to a concrete ___ an hour out of the city.",
+   "say": "FOH-boorg",
+   "m": "a district just outside a city's old walls",
+   "ex": "They rented a flat in a quiet faubourg beyond the old city gates.",
+   "gap": "As the walled city overflowed, workers settled in a ___ just outside its ramparts.",
    "syn": [
     {
      "w": "suburb",
-     "m": "area on a city's edge"
+     "m": "an outer part of a town"
     },
     {
      "w": "outskirts",
-     "m": "the outer parts of a town"
+     "m": "the edges of a town"
     }
    ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "bourg",
+     "m": "a market town"
+    }
+   ]
   },
   {
    "w": "pied-a-terre",
@@ -5371,15 +5760,28 @@
    "near": []
   },
   {
-   "w": "oubliette",
+   "w": "foyer",
    "group": "frplace",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "noun",
-   "say": "oo-blee-ET",
-   "m": "a dungeon entered only by a trapdoor above",
-   "ex": "Prisoners tossed into the oubliette were simply forgotten.",
-   "gap": "The castle's cruellest cell was the ___, a pit reached only through a trapdoor in its ceiling.",
-   "syn": [],
+   "say": "FOY-ay",
+   "m": "an entrance hall of a house, hotel or theatre",
+   "ex": "Guests mingled in the theatre foyer before the curtain went up.",
+   "gap": "We left our coats in the ___ and walked through to the dining room.",
+   "syn": [
+    {
+     "w": "lobby",
+     "m": "an entrance hall"
+    },
+    {
+     "w": "vestibule",
+     "m": "a small entrance room"
+    },
+    {
+     "w": "entrance hall",
+     "m": "the room inside the door"
+    }
+   ],
    "ant": [],
    "near": []
   }

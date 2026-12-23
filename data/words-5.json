@@ -64,62 +64,73 @@
    ]
   },
   {
-   "w": "sitzfleisch",
+   "w": "angst",
    "group": "demind",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "noun",
-   "say": "ZITS-flysh",
-   "m": "staying power to sit through long dull work",
-   "ex": "Chess at this level takes sitzfleisch as much as talent.",
-   "gap": "Reading all twelve volumes of tax law in one summer took real ___ as well as brains.",
+   "say": "AHNGST",
+   "m": "deep, vague anxiety or dread",
+   "ex": "The album is pure teenage angst, all slammed doors and sleepless nights.",
+   "gap": "Lying awake at 3 a.m., he was gripped by a formless ___ about death, meaning and his wasted twenties.",
    "syn": [
     {
-     "w": "perseverance",
-     "m": "steady persistence"
+     "w": "anxiety",
+     "m": "deep worry"
+    },
+    {
+     "w": "dread",
+     "m": "fear of what's coming"
+    },
+    {
+     "w": "apprehension",
+     "m": "uneasy fear"
     }
    ],
    "ant": [
     {
-     "w": "restlessness",
-     "m": "inability to sit still"
+     "w": "serenity",
+     "m": "calm, untroubled state"
+    },
+    {
+     "w": "calm",
+     "m": "peace of mind"
     }
    ],
    "near": [
     {
-     "w": "patience",
-     "m": "calm endurance"
+     "w": "anger",
+     "m": "strong annoyance"
     }
    ]
   },
   {
-   "w": "weltschmerz",
+   "w": "worldview",
    "group": "demind",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "noun",
-   "say": "VELT-shmerts",
-   "m": "sadness at the world's imperfection",
-   "ex": "Reading the news each morning filled him with a weary weltschmerz.",
-   "gap": "Not grief for any one loss but a vague ___, a sorrow that the world could never match his ideals.",
+   "say": "WURLD-vyoo",
+   "m": "a person's overall view of life and the world",
+   "ex": "Two years volunteering in a refugee camp reshaped her entire worldview.",
+   "gap": "Raised by devout farmers, he carried their ___ into adulthood: work hard, waste nothing, trust God.",
    "syn": [
     {
-     "w": "melancholy",
-     "m": "deep, lasting sadness"
+     "w": "outlook",
+     "m": "general attitude to life"
     },
     {
-     "w": "world-weariness",
-     "m": "weary of life and the world"
-    }
-   ],
-   "ant": [
+     "w": "philosophy",
+     "m": "guiding set of beliefs"
+    },
     {
-     "w": "optimism",
-     "m": "hopefulness about the future"
+     "w": "perspective",
+     "m": "point of view"
     }
    ],
+   "ant": [],
    "near": [
     {
-     "w": "weltanschauung",
-     "m": "a whole view of life"
+     "w": "zeitgeist",
+     "m": "spirit of an era"
     }
    ]
   },
@@ -201,99 +212,93 @@
    ]
   },
   {
-   "w": "gemutlichkeit",
+   "w": "poltergeist",
    "group": "demind",
-   "lvl": 5,
+   "lvl": 4,
    "pos": "noun",
-   "say": "guh-MOOT-lik-kite",
-   "m": "warm, friendly cosiness",
-   "ex": "With its fire, singing and shared tables, the tiny pub oozed gemutlichkeit.",
-   "gap": "The Bavarian beer hall, with its long shared tables and sing-alongs, overflowed with ___.",
+   "say": "POHL-ter-guyst",
+   "m": "a ghost that makes noises and throws things",
+   "ex": "Plates flew off the shelves at night, and the family blamed a poltergeist.",
+   "gap": "Doors slammed on their own and cutlery hurled itself across the kitchen; the priest suspected a ___.",
    "syn": [
     {
-     "w": "cosiness",
-     "m": "warm, comfortable feeling"
+     "w": "ghost",
+     "m": "spirit of the dead"
     },
     {
-     "w": "conviviality",
-     "m": "friendly, lively cheer"
-    },
-    {
-     "w": "snugness",
-     "m": "cosy warmth and comfort"
-    }
-   ],
-   "ant": [
-    {
-     "w": "coldness",
-     "m": "lack of warmth or friendliness"
-    }
-   ],
-   "near": [
-    {
-     "w": "hygge",
-     "m": "Danish idea of cosy contentment"
-    }
-   ]
-  },
-  {
-   "w": "weltanschauung",
-   "group": "demind",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "VELT-an-show-ung",
-   "m": "a whole philosophy or view of life",
-   "ex": "Her weltanschauung was shaped by growing up on a remote cattle station.",
-   "gap": "His entire ___ rested on one belief about life: that people are basically good.",
-   "syn": [
-    {
-     "w": "worldview",
-     "m": "overall view of life"
-    },
-    {
-     "w": "philosophy",
-     "m": "guiding set of beliefs"
-    },
-    {
-     "w": "outlook",
-     "m": "general attitude to life"
+     "w": "spook",
+     "m": "ghost"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "weltschmerz",
-     "m": "sadness at the world's flaws"
+     "w": "zeitgeist",
+     "m": "spirit of an era"
     }
    ]
   },
   {
-   "w": "schwarmerei",
+   "w": "earworm",
    "group": "demind",
    "lvl": 4,
    "pos": "noun",
-   "say": "SHVAIR-muh-rye",
-   "m": "gushing, overblown enthusiasm or devotion",
-   "ex": "Her schwarmerei for the poet faded once she met the man in person.",
-   "gap": "His teenage ___ for the band, with shrines, diaries and tears, embarrassed him at forty.",
+   "say": "EER-wurm",
+   "m": "a catchy tune that gets stuck in your head",
+   "ex": "That cereal jingle became an earworm that followed me around for days.",
+   "gap": "I heard the chorus once at the shop, and now it's an ___ looping in my head all day.",
    "syn": [
     {
-     "w": "infatuation",
-     "m": "foolish, intense passion"
+     "w": "brainworm",
+     "m": "tune stuck in the head"
+    },
+    {
+     "w": "catchy tune",
+     "m": "tune that won't leave you"
+    }
+   ],
+   "ant": [],
+   "near": [
+    {
+     "w": "earwig",
+     "m": "small insect with pincers"
+    }
+   ]
+  },
+  {
+   "w": "kaput",
+   "group": "demind",
+   "lvl": 4,
+   "pos": "adj",
+   "say": "kuh-POOT",
+   "m": "broken and no longer working",
+   "ex": "Halfway up the mountain pass, the old van's gearbox went kaput.",
+   "gap": "The repairman shook his head: the washing machine's motor was ___, and not worth fixing.",
+   "syn": [
+    {
+     "w": "broken",
+     "m": "not working"
+    },
+    {
+     "w": "defunct",
+     "m": "no longer working"
+    },
+    {
+     "w": "done for",
+     "m": "beyond saving"
     }
    ],
    "ant": [
     {
-     "w": "indifference",
-     "m": "lack of interest"
+     "w": "working",
+     "m": "functioning properly"
+    },
+    {
+     "w": "functional",
+     "m": "in working order"
     }
    ],
-   "near": [
-    {
-     "w": "zeal",
-     "m": "eager devotion"
-    }
-   ]
+   "near": []
   },
   {
    "w": "kitsch",
@@ -885,29 +890,33 @@
    ]
   },
   {
-   "w": "forsooth",
+   "w": "notwithstanding",
    "group": "oeadverb",
    "lvl": 3,
    "pos": "adv",
-   "say": "fer-SOOTH",
-   "m": "indeed; truly (now mostly mocking)",
-   "ex": "A 'free' holiday, forsooth, with forty pounds of hidden fees.",
-   "gap": "'A sound investment, ___!' she scoffed, as the shares she'd been sold fell to zero.",
+   "say": "not-with-STAND-ing",
+   "m": "in spite of; despite",
+   "ex": "Notwithstanding the storm warnings, the parade went ahead as planned.",
+   "gap": "The court ruled that, ___ the signed contract, the clause was unfair and could not be enforced.",
    "syn": [
     {
-     "w": "indeed",
-     "m": "truly; certainly"
+     "w": "despite",
+     "m": "in spite of"
     },
     {
-     "w": "verily",
-     "m": "truly (archaic)"
+     "w": "in spite of",
+     "m": "not prevented by"
+    },
+    {
+     "w": "regardless of",
+     "m": "without regard to"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "forthwith",
-     "m": "at once"
+     "w": "withstand",
+     "m": "resist, hold out against"
     }
    ]
   },
@@ -934,22 +943,39 @@
    "near": []
   },
   {
-   "w": "kenning",
+   "w": "berserk",
    "group": "norse",
-   "lvl": 4,
-   "pos": "noun",
-   "say": "KEN-ing",
-   "m": "a poetic compound name, as 'whale-road' (sea)",
-   "ex": "'Whale-road' is a kenning for the sea in Old English verse.",
-   "gap": "Calling the sea the 'whale-road' or a sword the 'battle-light' is a classic ___ from Norse verse.",
-   "syn": [],
-   "ant": [],
-   "near": [
+   "lvl": 3,
+   "pos": "adj",
+   "say": "ber-ZURK",
+   "m": "wild with uncontrolled rage or frenzy",
+   "ex": "The crowd went berserk when the winning goal hit the net.",
+   "gap": "Cornered and terrified, the bull went ___, smashing through the fence and charging the crowd.",
+   "syn": [
     {
-     "w": "epithet",
-     "m": "descriptive name or phrase"
+     "w": "frenzied",
+     "m": "wildly out of control"
+    },
+    {
+     "w": "crazed",
+     "m": "wildly mad"
+    },
+    {
+     "w": "wild",
+     "m": "out of control"
     }
-   ]
+   ],
+   "ant": [
+    {
+     "w": "calm",
+     "m": "peaceful, not excited"
+    },
+    {
+     "w": "composed",
+     "m": "in control of oneself"
+    }
+   ],
+   "near": []
   },
   {
    "w": "hustings",
@@ -1054,33 +1080,37 @@
    ]
   },
   {
-   "w": "wassail",
+   "w": "ransack",
    "group": "norse",
    "lvl": 4,
-   "pos": "noun",
-   "say": "WOS-ail",
-   "m": "festive drinking and toasting",
-   "ex": "The village kept the old midwinter wassail, toasting the apple trees with cider.",
-   "gap": "The mead hall rang with a night of ___: toasts, spiced ale and drinking songs till dawn.",
+   "pos": "verb",
+   "say": "RAN-sak",
+   "m": "search a place roughly, stealing and wrecking",
+   "ex": "Burglars ransacked the flat, tipping out every drawer and cupboard.",
+   "gap": "Before the police arrived, the gang had an hour to ___ the house for cash and jewellery.",
    "syn": [
     {
-     "w": "revelry",
-     "m": "lively, noisy partying"
+     "w": "plunder",
+     "m": "steal goods by force"
     },
     {
-     "w": "carousal",
-     "m": "a drunken party"
+     "w": "loot",
+     "m": "steal during chaos"
     },
     {
-     "w": "merrymaking",
-     "m": "fun and festivity"
+     "w": "pillage",
+     "m": "rob violently, as in war"
+    },
+    {
+     "w": "rifle",
+     "m": "search through to steal"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "vassal",
-     "m": "servant of a feudal lord"
+     "w": "ransom",
+     "m": "money paid to free a captive"
     }
    ]
   },
@@ -1341,34 +1371,42 @@
    ]
   },
   {
-   "w": "forswear",
+   "w": "bemoan",
    "group": "oeverb",
    "lvl": 4,
    "pos": "verb",
-   "say": "for-SWAIR",
-   "m": "renounce on oath; or lie under oath",
-   "ex": "After the hangover from hell, he forswore tequila for life.",
-   "gap": "Rather than ___ himself on the witness stand, he told the truth and took the blame.",
+   "say": "bih-MOHN",
+   "m": "complain about; express sorrow over",
+   "ex": "Fans bemoaned the club's decision to sell its best player.",
+   "gap": "Old teachers love to ___ the decline of handwriting, as if losing cursive meant the end of civilisation.",
    "syn": [
     {
-     "w": "renounce",
-     "m": "formally give up"
+     "w": "lament",
+     "m": "express sorrow over"
     },
     {
-     "w": "abjure",
-     "m": "solemnly reject"
+     "w": "bewail",
+     "m": "express great sorrow over"
+    },
+    {
+     "w": "complain about",
+     "m": "voice discontent with"
     }
    ],
    "ant": [
     {
-     "w": "embrace",
-     "m": "accept eagerly"
+     "w": "celebrate",
+     "m": "mark with joy"
+    },
+    {
+     "w": "rejoice in",
+     "m": "be glad about"
     }
    ],
    "near": [
     {
-     "w": "forsake",
-     "m": "abandon, desert"
+     "w": "bemuse",
+     "m": "puzzle or bewilder"
     }
    ]
   },
@@ -1409,68 +1447,69 @@
    ]
   },
   {
-   "w": "betoken",
+   "w": "beguile",
    "group": "oeverb",
    "lvl": 4,
    "pos": "verb",
-   "say": "bih-TOH-ken",
-   "m": "be a sign of; foreshadow",
-   "ex": "The dark clouds betokened a wild night ahead.",
-   "gap": "In the old tales, a raven on the roof was said to ___ a death in the house before the year was out.",
+   "say": "bih-GYLE",
+   "m": "charm or enchant, often in order to deceive",
+   "ex": "The con man beguiled the elderly couple with tales of easy fortunes.",
+   "gap": "With her silver tongue and sparkling eyes, the spy could ___ any guard into opening the gate.",
    "syn": [
     {
-     "w": "signify",
-     "m": "be a sign of"
+     "w": "charm",
+     "m": "delight, win over"
     },
     {
-     "w": "indicate",
-     "m": "point to, show"
+     "w": "captivate",
+     "m": "hold the attention of"
     },
     {
-     "w": "portend",
-     "m": "be a warning of"
-    },
-    {
-     "w": "augur",
-     "m": "be a sign of what's coming"
+     "w": "bewitch",
+     "m": "cast a spell over"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "repel",
+     "m": "drive away with disgust"
+    }
+   ],
    "near": [
     {
-     "w": "token",
-     "m": "a sign or symbol"
+     "w": "guile",
+     "m": "sly cunning"
     }
    ]
   },
   {
-   "w": "bespeak",
+   "w": "bedevil",
    "group": "oeverb",
    "lvl": 4,
    "pos": "verb",
-   "say": "bih-SPEEK",
-   "m": "show; be evidence of",
-   "ex": "Her calloused hands bespoke years of farm work.",
-   "gap": "His spotless tools and tidy workshop seemed to ___ a lifetime of pride in his trade.",
+   "say": "bih-DEV-ul",
+   "m": "cause constant trouble for",
+   "ex": "Injuries bedevilled the team all season.",
+   "gap": "Delays, leaks and budget blowouts continued to ___ the new stadium project for a decade.",
    "syn": [
     {
-     "w": "indicate",
-     "m": "point to, show"
+     "w": "plague",
+     "m": "cause continual trouble"
     },
     {
-     "w": "suggest",
-     "m": "point to, imply"
+     "w": "beset",
+     "m": "trouble persistently"
     },
     {
-     "w": "reveal",
-     "m": "show, make known"
+     "w": "afflict",
+     "m": "cause pain or trouble"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "bespoke",
-     "m": "made to order"
+     "w": "befuddle",
+     "m": "confuse"
     }
    ]
   },
@@ -1506,29 +1545,42 @@
    ]
   },
   {
-   "w": "behove",
+   "w": "belittle",
    "group": "oeverb",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "verb",
-   "say": "bih-HOHV",
-   "m": "be right or necessary for someone",
-   "ex": "It behoves us all to check our facts before sharing them.",
-   "gap": "With the river rising this fast, it would ___ the council to warn residents tonight.",
+   "say": "bih-LIT-ul",
+   "m": "make someone or something seem unimportant",
+   "ex": "He belittled her promotion as luck, never once admitting she had earned it.",
+   "gap": "A good coach never mocks a struggling player; to ___ a nervous teenager only crushes their confidence.",
    "syn": [
     {
-     "w": "befit",
-     "m": "be proper for"
+     "w": "disparage",
+     "m": "speak of as worthless"
     },
     {
-     "w": "beseem",
-     "m": "old: be fitting for"
+     "w": "demean",
+     "m": "lower in dignity"
+    },
+    {
+     "w": "diminish",
+     "m": "make seem less"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "praise",
+     "m": "speak well of"
+    },
+    {
+     "w": "extol",
+     "m": "praise highly"
+    }
+   ],
    "near": [
     {
-     "w": "behave",
-     "m": "act in a certain way"
+     "w": "belie",
+     "m": "give a false idea of"
     }
    ]
   },
@@ -1679,50 +1731,46 @@
    ]
   },
   {
-   "w": "lissom",
+   "w": "steadfast",
    "group": "oecharacter",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "adj",
-   "say": "LIS-um",
-   "m": "slim, supple and graceful",
-   "ex": "The lissom dancer folded herself into a perfect backbend.",
-   "gap": "Years of ballet had made her slender and ___, able to bend and leap with effortless grace.",
+   "say": "STED-fast",
+   "m": "firm and unwavering in loyalty or purpose",
+   "ex": "Through every setback, she remained his steadfast friend.",
+   "gap": "Even after years of threats, the old judge stayed ___ in his refusal to take a bribe.",
    "syn": [
     {
-     "w": "supple",
-     "m": "bending easily"
+     "w": "loyal",
+     "m": "faithful"
     },
     {
-     "w": "lithe",
-     "m": "slim and flexible"
+     "w": "unwavering",
+     "m": "steady, not changing"
     },
     {
-     "w": "willowy",
-     "m": "tall, slim and graceful"
+     "w": "resolute",
+     "m": "firmly determined"
     },
     {
-     "w": "limber",
-     "m": "flexible, loose-limbed"
+     "w": "staunch",
+     "m": "firm and loyal"
     }
    ],
    "ant": [
     {
-     "w": "stiff",
-     "m": "not easily bent"
+     "w": "fickle",
+     "m": "changing loyalties often"
     },
     {
-     "w": "clumsy",
-     "m": "awkward in movement"
-    },
-    {
-     "w": "ungainly",
-     "m": "awkward and clumsy"
+     "w": "wavering",
+     "m": "unsteady, indecisive"
     }
    ],
    "near": [
     {
-     "w": "listless",
-     "m": "lacking energy"
+     "w": "stolid",
+     "m": "calm, showing little feeling"
     }
    ]
   },
@@ -1972,50 +2020,46 @@
    "near": []
   },
   {
-   "w": "unwonted",
+   "w": "wayward",
    "group": "oecharacter",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "adj",
-   "say": "un-WOHN-ted",
-   "m": "unusual; not normal for someone",
-   "ex": "He spoke with unwonted gentleness to the frightened child.",
-   "gap": "My grumpy neighbour greeted me with ___ warmth today, smiling for the first time in years.",
+   "say": "WAY-wurd",
+   "m": "hard to control; straying from what is right",
+   "ex": "The wayward teenager finally settled down after a year working on a farm.",
+   "gap": "After years of truancy, petty theft and running away, the ___ boy was sent to live with his aunt.",
    "syn": [
     {
-     "w": "unusual",
-     "m": "not common"
+     "w": "unruly",
+     "m": "hard to control"
     },
     {
-     "w": "uncharacteristic",
-     "m": "not typical of someone"
+     "w": "wilful",
+     "m": "stubbornly self-willed"
     },
     {
-     "w": "unaccustomed",
-     "m": "not usual"
+     "w": "errant",
+     "m": "straying from what is right"
     },
     {
-     "w": "atypical",
-     "m": "not typical"
+     "w": "disobedient",
+     "m": "refusing to obey"
     }
    ],
    "ant": [
     {
-     "w": "usual",
-     "m": "normal, habitual"
+     "w": "obedient",
+     "m": "doing as told"
     },
     {
-     "w": "customary",
-     "m": "according to habit"
-    },
-    {
-     "w": "habitual",
-     "m": "done by habit"
+     "w": "dutiful",
+     "m": "doing one's duty"
     }
    ],
    "near": [
     {
-     "w": "unwanted",
-     "m": "not wanted"
+     "w": "wayfarer",
+     "m": "traveller on foot"
     }
    ]
   },
@@ -2047,33 +2091,42 @@
    ]
   },
   {
-   "w": "lickspittle",
+   "w": "kindred",
    "group": "oehall",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "LIK-spit-el",
-   "m": "a fawning, servile flatterer",
-   "ex": "The king surrounded himself with lickspittles who praised every decree.",
-   "gap": "The boss's favourite ___ laughed at every joke and agreed with every word, hoping for a promotion.",
+   "lvl": 3,
+   "pos": "adj",
+   "say": "KIN-drid",
+   "m": "alike in nature; related",
+   "ex": "The two poets were kindred spirits, swapping letters for forty years.",
+   "gap": "Meeting another obsessive collector of old maps, she knew at once she had found a ___ spirit.",
    "syn": [
     {
-     "w": "toady",
-     "m": "servile flatterer"
+     "w": "akin",
+     "m": "similar in character"
     },
     {
-     "w": "sycophant",
-     "m": "one who flatters for gain"
+     "w": "related",
+     "m": "connected"
     },
     {
-     "w": "bootlicker",
-     "m": "servile flatterer"
+     "w": "allied",
+     "m": "joined, related"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "unrelated",
+     "m": "not connected"
+    },
+    {
+     "w": "dissimilar",
+     "m": "unlike"
+    }
+   ],
    "near": [
     {
-     "w": "henchman",
-     "m": "loyal helper or thug"
+     "w": "kith",
+     "m": "friends and neighbours"
     }
    ]
   },
@@ -2153,37 +2206,29 @@
    ]
   },
   {
-   "w": "wight",
+   "w": "hearth",
    "group": "oehall",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "noun",
-   "say": "WITE",
-   "m": "an old word for a person or creature",
-   "ex": "Some poor wight had left his boots out in the snow.",
-   "gap": "In the old ballad, the miller was a luckless ___, a poor soul for whom nothing ever went right.",
+   "say": "HARTH",
+   "m": "the floor of a fireplace; home",
+   "ex": "The old dog slept every night on the warm stone hearth.",
+   "gap": "Coming in from the snow, they kicked off their boots and gathered at the ___ as the logs crackled.",
    "syn": [
     {
-     "w": "creature",
-     "m": "a living being"
+     "w": "fireside",
+     "m": "area around a fire"
     },
     {
-     "w": "being",
-     "m": "a living thing"
-    },
-    {
-     "w": "person",
-     "m": "a human"
-    },
-    {
-     "w": "soul",
-     "m": "a person"
+     "w": "fireplace",
+     "m": "place for a fire in a room"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "wraith",
-     "m": "a ghost"
+     "w": "heath",
+     "m": "open wild land"
     }
    ]
   },
@@ -2314,33 +2359,33 @@
    ]
   },
   {
-   "w": "reeve",
+   "w": "kinsman",
    "group": "oehall",
    "lvl": 4,
    "pos": "noun",
-   "say": "REEV",
-   "m": "a manor or local official in old England",
-   "ex": "The village reeve made sure the peasants worked the lord's fields.",
-   "gap": "On the medieval manor, the ___, chosen from among the peasants, made sure the lord's fields got ploughed.",
+   "say": "KINZ-mun",
+   "m": "a male blood relative",
+   "ex": "He sailed across the sea to avenge his murdered kinsman.",
+   "gap": "The old chief would not punish the thief, for the young man was his ___, his own sister's son.",
    "syn": [
     {
-     "w": "steward",
-     "m": "manager of an estate"
+     "w": "relative",
+     "m": "family member"
     },
     {
-     "w": "bailiff",
-     "m": "agent of a landlord"
+     "w": "relation",
+     "m": "family member"
     },
     {
-     "w": "overseer",
-     "m": "supervisor of workers"
+     "w": "kin",
+     "m": "family, relatives"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "sheriff",
-     "m": "county officer of the law"
+     "w": "kith",
+     "m": "friends and neighbours"
     }
    ]
   },
@@ -2385,65 +2430,70 @@
    ]
   },
   {
-   "w": "wold",
+   "w": "moorland",
    "group": "oeland",
    "lvl": 4,
    "pos": "noun",
-   "say": "WOHLD",
-   "m": "high, open, rolling country",
-   "ex": "Sheep grazed across the windy Lincolnshire wolds.",
-   "gap": "Above the village the open ___ rose in gentle green swells, treeless and dotted with sheep.",
+   "say": "MOOR-lund",
+   "m": "open, wild upland covered in heather",
+   "ex": "Sheep wander freely across the bleak moorland.",
+   "gap": "Above the treeline lay miles of windswept ___, all peat bog, heather and grey stone.",
    "syn": [
     {
-     "w": "upland",
-     "m": "high ground"
+     "w": "moor",
+     "m": "open, high wild land"
     },
     {
-     "w": "downs",
-     "m": "open rolling hills"
+     "w": "heath",
+     "m": "open land with heather"
     }
    ],
    "ant": [
     {
-     "w": "lowland",
-     "m": "low, flat land"
+     "w": "woodland",
+     "m": "land covered with trees"
     }
    ],
    "near": [
     {
-     "w": "weald",
-     "m": "wooded country"
+     "w": "marshland",
+     "m": "low, wet land"
     }
    ]
   },
   {
-   "w": "tarn",
+   "w": "knoll",
    "group": "oeland",
    "lvl": 4,
    "pos": "noun",
-   "say": "TARN",
-   "m": "a small mountain lake",
-   "ex": "We swam in an icy tarn high on Cradle Mountain.",
-   "gap": "High above the tree line, a tiny ___ filled the hollow left by an ancient glacier.",
+   "say": "NOHL",
+   "m": "a small round hill",
+   "ex": "We ate lunch on a grassy knoll above the river.",
+   "gap": "From the top of a low grassy ___, barely higher than a house, we could see the whole valley.",
    "syn": [
     {
-     "w": "lake",
-     "m": "large body of still water"
+     "w": "hillock",
+     "m": "small hill"
     },
     {
-     "w": "pool",
-     "m": "small body of still water"
+     "w": "mound",
+     "m": "rounded heap of earth"
     },
     {
-     "w": "mere",
-     "m": "small lake or pond"
+     "w": "hummock",
+     "m": "small hill or ridge"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "hollow",
+     "m": "small dip in the ground"
+    }
+   ],
    "near": [
     {
-     "w": "cirque",
-     "m": "bowl-shaped mountain hollow"
+     "w": "knell",
+     "m": "toll of a funeral bell"
     }
    ]
   },
@@ -2484,30 +2534,31 @@
    ]
   },
   {
-   "w": "firth",
+   "w": "bracken",
    "group": "oeland",
    "lvl": 4,
    "pos": "noun",
-   "say": "FURTH",
-   "m": "a long, narrow sea inlet (Scottish)",
-   "ex": "The ferry crossed the Firth of Forth in a squall.",
-   "gap": "The salt water of the Scottish ___ reached far inland between the hills to the river's mouth.",
+   "say": "BRAK-un",
+   "m": "a tall, coarse fern of hills and heaths",
+   "ex": "Deer bedded down in the golden autumn bracken.",
+   "gap": "The hillside was waist-deep in ___, its tall fronds turning rusty brown in autumn.",
    "syn": [
     {
-     "w": "estuary",
-     "m": "tidal mouth of a river"
+     "w": "fern",
+     "m": "leafy plant with fronds"
     },
     {
-     "w": "inlet",
-     "m": "narrow arm of the sea"
-    },
-    {
-     "w": "fjord",
-     "m": "long, narrow sea inlet"
+     "w": "brake",
+     "m": "old word for bracken"
     }
    ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "brackish",
+     "m": "slightly salty"
+    }
+   ]
   },
   {
    "w": "gloaming",
@@ -2554,130 +2605,128 @@
    ]
   },
   {
-   "w": "lea",
+   "w": "copse",
    "group": "oeland",
    "lvl": 4,
    "pos": "noun",
-   "say": "LEE",
-   "m": "an open grassy field (poetic)",
-   "ex": "The lowing herd winds slowly o'er the lea.",
-   "gap": "The farmer turned his cattle out on the open ___, a broad grassy meadow below the farmhouse.",
+   "say": "KOPS",
+   "m": "a small group of trees",
+   "ex": "A pheasant burst out of the copse at the edge of the field.",
+   "gap": "In the middle of the open pasture stood a small ___ of oaks, where the cattle sheltered from the sun.",
    "syn": [
     {
-     "w": "meadow",
-     "m": "grassy field"
+     "w": "coppice",
+     "m": "small wood of cut trees"
     },
     {
-     "w": "pasture",
-     "m": "grassland for grazing"
+     "w": "grove",
+     "m": "small group of trees"
     },
     {
-     "w": "field",
-     "m": "open area of land"
-    },
-    {
-     "w": "grassland",
-     "m": "land covered with grass"
+     "w": "spinney",
+     "m": "small wood"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "lee",
-     "m": "sheltered side"
+     "w": "corpse",
+     "m": "a dead body"
     }
    ]
   },
   {
-   "w": "sward",
+   "w": "hedgerow",
    "group": "oeland",
    "lvl": 4,
    "pos": "noun",
-   "say": "SWORD",
-   "m": "an expanse of short grass",
-   "ex": "Cricketers in white dotted the green sward of the village oval.",
-   "gap": "The castle lawn was a smooth, close-cropped ___, as neat as a bowling green.",
+   "say": "HEJ-roh",
+   "m": "a line of bushes along a field or lane",
+   "ex": "Blackberries ripened in the hedgerows along the country lane.",
+   "gap": "The fields here are not fenced with wire but bounded by an ancient ___ of hawthorn and holly.",
    "syn": [
     {
-     "w": "turf",
-     "m": "grass and its roots"
+     "w": "hedge",
+     "m": "row of bushes as a boundary"
     },
     {
-     "w": "lawn",
-     "m": "area of mown grass"
-    },
-    {
-     "w": "greensward",
-     "m": "grassy turf"
+     "w": "quickset",
+     "m": "living hedge, often hawthorn"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "sword",
-     "m": "bladed weapon"
+     "w": "thicket",
+     "m": "dense mass of bushes"
     }
    ]
   },
   {
-   "w": "welkin",
+   "w": "thicket",
    "group": "oeland",
-   "lvl": 5,
+   "lvl": 4,
    "pos": "noun",
-   "say": "WEL-kin",
-   "m": "the sky; the heavens (poetic)",
-   "ex": "Their cheers made the welkin ring.",
-   "gap": "The choir sang so loud that their voices seemed to make the ___ ring, echoing up to the heavens.",
+   "say": "THIK-it",
+   "m": "a dense group of bushes or small trees",
+   "ex": "The fox vanished into a thicket of brambles.",
+   "gap": "The path ended in a ___ of thorny shrubs so dense we had to crawl through on our knees.",
    "syn": [
     {
-     "w": "sky",
-     "m": "the space above the earth"
+     "w": "brush",
+     "m": "dense undergrowth"
     },
     {
-     "w": "heavens",
-     "m": "the sky"
-    },
-    {
-     "w": "firmament",
-     "m": "the vault of the sky"
+     "w": "undergrowth",
+     "m": "tangle of low shrubs"
     }
    ],
    "ant": [
     {
-     "w": "earth",
-     "m": "the ground"
+     "w": "clearing",
+     "m": "open space in a wood"
     }
    ],
-   "near": []
+   "near": [
+    {
+     "w": "copse",
+     "m": "small group of trees"
+    }
+   ]
   },
   {
-   "w": "rime",
+   "w": "eventide",
    "group": "oeland",
    "lvl": 4,
    "pos": "noun",
-   "say": "RIME",
-   "m": "frost formed from frozen fog",
-   "ex": "Rime coated every fence wire after the freezing fog.",
-   "gap": "After the icy fog lifted, a white, feathery ___ coated every twig and fence wire.",
+   "say": "EE-vun-tyde",
+   "m": "evening (a literary word)",
+   "ex": "At eventide the monks gathered for their final prayers.",
+   "gap": "In the old hymn, the faithful pray as the light fades at ___, when the day's work is done.",
    "syn": [
     {
-     "w": "frost",
-     "m": "ice crystals on surfaces"
+     "w": "evening",
+     "m": "end of the day"
     },
     {
-     "w": "hoarfrost",
-     "m": "white frost"
-    },
-    {
-     "w": "hoar",
-     "m": "hoarfrost"
+     "w": "nightfall",
+     "m": "start of night"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "morning",
+     "m": "start of the day"
+    },
+    {
+     "w": "dawn",
+     "m": "first light of day"
+    }
+   ],
    "near": [
     {
-     "w": "rhyme",
-     "m": "matching word sounds"
+     "w": "yuletide",
+     "m": "the Christmas season"
     }
    ]
   },
@@ -2801,68 +2850,86 @@
    ]
   },
   {
-   "w": "freebooter",
+   "w": "bumpkin",
    "group": "dutch",
-   "lvl": 3,
+   "lvl": 4,
    "pos": "noun",
-   "say": "FREE-boo-ter",
-   "m": "a pirate or lawless adventurer",
-   "ex": "Freebooters raided the Spanish ports of the Caribbean.",
-   "gap": "The ___ sailed under no flag, plundering any merchant ship that crossed his path.",
+   "say": "BUMP-kin",
+   "m": "an awkward, unsophisticated country person",
+   "ex": "His city cousins teased him as a bumpkin, until he out-earned them all.",
+   "gap": "In the old comedies, the ___ arrives in town with straw in his hair and is swindled by every trickster.",
    "syn": [
     {
-     "w": "pirate",
-     "m": "robber at sea"
+     "w": "yokel",
+     "m": "naive country person"
     },
     {
-     "w": "buccaneer",
-     "m": "pirate"
+     "w": "hick",
+     "m": "unsophisticated rural person"
     },
     {
-     "w": "marauder",
-     "m": "raider looking for plunder"
+     "w": "rustic",
+     "m": "simple country person"
     },
     {
-     "w": "corsair",
-     "m": "pirate"
+     "w": "hayseed",
+     "m": "naive farm person"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "sophisticate",
+     "m": "worldly, cultured person"
+    },
+    {
+     "w": "city slicker",
+     "m": "smooth urban person"
+    }
+   ],
    "near": [
     {
-     "w": "freeloader",
-     "m": "one who lives off others"
+     "w": "boor",
+     "m": "rude, ill-mannered person"
     }
    ]
   },
   {
-   "w": "wiseacre",
+   "w": "loiter",
    "group": "dutch",
    "lvl": 4,
-   "pos": "noun",
-   "say": "WIZE-ay-ker",
-   "m": "someone who acts like a know-it-all",
-   "ex": "Some wiseacre in the back row kept correcting the teacher.",
-   "gap": "Every quiz night there's one smug ___ who loudly corrects the host and explains every answer.",
+   "pos": "verb",
+   "say": "LOY-ter",
+   "m": "stand or wait around with no clear purpose",
+   "ex": "A group of teenagers loitered outside the shop after closing.",
+   "gap": "Signs at the station warn that anyone who seems to ___ near the ticket machines will be asked to leave.",
    "syn": [
     {
-     "w": "know-all",
-     "m": "one who thinks they know all"
+     "w": "linger",
+     "m": "stay longer than needed"
     },
     {
-     "w": "smart-alec",
-     "m": "annoying show-off"
+     "w": "dawdle",
+     "m": "waste time, be slow"
     },
     {
-     "w": "know-it-all",
-     "m": "one who acts all-knowing"
+     "w": "hang around",
+     "m": "wait idly"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "hurry",
+     "m": "move quickly"
+    },
+    {
+     "w": "hasten",
+     "m": "go quickly"
+    }
+   ],
    "near": [
     {
-     "w": "sage",
-     "m": "truly wise person"
+     "w": "lurk",
+     "m": "wait hidden, ready to pounce"
     }
    ]
   },
@@ -2975,46 +3042,46 @@
    ]
   },
   {
-   "w": "keelhaul",
+   "w": "uproar",
    "group": "dutch",
-   "lvl": 4,
-   "pos": "verb",
-   "say": "KEEL-hawl",
-   "m": "drag under a ship's keel; scold harshly",
-   "ex": "The coach keelhauled the team for their lazy second half.",
-   "gap": "Pirates would ___ a mutineer, dragging him on a rope beneath the ship's barnacled hull.",
+   "lvl": 3,
+   "pos": "noun",
+   "say": "UP-ror",
+   "m": "loud, angry public protest or noise",
+   "ex": "The referee's decision caused an uproar in the stadium.",
+   "gap": "When the council announced plans to bulldoze the beloved park, the town erupted in ___.",
    "syn": [
     {
-     "w": "rebuke",
-     "m": "criticise sharply"
+     "w": "outcry",
+     "m": "strong public protest"
     },
     {
-     "w": "reprimand",
-     "m": "scold formally"
+     "w": "furore",
+     "m": "angry public reaction"
     },
     {
-     "w": "castigate",
-     "m": "criticise severely"
+     "w": "commotion",
+     "m": "noisy confusion"
     },
     {
-     "w": "berate",
-     "m": "scold angrily"
+     "w": "tumult",
+     "m": "loud, confused noise"
     }
    ],
    "ant": [
     {
-     "w": "praise",
-     "m": "express approval of"
+     "w": "calm",
+     "m": "peace, stillness"
     },
     {
-     "w": "commend",
-     "m": "praise formally"
+     "w": "tranquillity",
+     "m": "quiet peace"
     }
    ],
    "near": [
     {
-     "w": "overhaul",
-     "m": "check and repair thoroughly"
+     "w": "uprising",
+     "m": "a revolt"
     }
    ]
   },
@@ -3115,29 +3182,42 @@
    "near": []
   },
   {
-   "w": "kibitzer",
+   "w": "schmooze",
    "group": "yiddish",
    "lvl": 4,
-   "pos": "noun",
-   "say": "KIB-it-ser",
-   "m": "an onlooker who gives unwanted advice",
-   "ex": "A kibitzer leaned over the chessboard, muttering, \"Move your knight.\"",
-   "gap": "Every card game, my uncle hovers behind my chair like a ___, offering advice nobody asked for.",
+   "pos": "verb",
+   "say": "SHMOOZ",
+   "m": "chat warmly to win favour",
+   "ex": "He spent the conference schmoozing investors at the hotel bar.",
+   "gap": "At the gala, the director worked the room, keen to ___ with every wealthy donor who might fund the new wing.",
    "syn": [
     {
-     "w": "meddler",
-     "m": "one who interferes"
+     "w": "hobnob",
+     "m": "mix socially with the powerful"
     },
     {
-     "w": "busybody",
-     "m": "nosy, meddling person"
+     "w": "network",
+     "m": "make useful contacts"
+    },
+    {
+     "w": "butter up",
+     "m": "flatter to gain favour"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "snub",
+     "m": "ignore pointedly"
+    },
+    {
+     "w": "cold-shoulder",
+     "m": "treat with deliberate coldness"
+    }
+   ],
    "near": [
     {
-     "w": "kibbutz",
-     "m": "Israeli communal farm"
+     "w": "schmaltz",
+     "m": "excessive sentimentality"
     }
    ]
   },
@@ -3172,20 +3252,46 @@
    "near": []
   },
   {
-   "w": "schlimazel",
+   "w": "chutzpah",
    "group": "yiddish",
    "lvl": 4,
    "pos": "noun",
-   "say": "shli-MAH-zul",
-   "m": "a chronically unlucky person",
-   "ex": "The schlimazel always gets the soup that the waiter spills.",
-   "gap": "Rained on at his wedding and fired the next day, he was a born ___, forever on the wrong end of luck.",
-   "syn": [],
-   "ant": [],
+   "say": "HOOTS-puh",
+   "m": "shameless nerve; cheeky boldness",
+   "ex": "It took chutzpah to ask for a raise on his very first day.",
+   "gap": "He crashed her car, then had the ___ to ask her to pay for his taxi home.",
+   "syn": [
+    {
+     "w": "audacity",
+     "m": "bold daring, cheek"
+    },
+    {
+     "w": "nerve",
+     "m": "cheeky boldness"
+    },
+    {
+     "w": "gall",
+     "m": "brazen impudence"
+    },
+    {
+     "w": "temerity",
+     "m": "reckless boldness"
+    }
+   ],
+   "ant": [
+    {
+     "w": "timidity",
+     "m": "lack of courage"
+    },
+    {
+     "w": "meekness",
+     "m": "quiet, humble submission"
+    }
+   ],
    "near": [
     {
-     "w": "schlemiel",
-     "m": "clumsy, inept fool"
+     "w": "shtick",
+     "m": "a routine or gimmick"
     }
    ]
   },
@@ -3252,22 +3358,22 @@
    ]
   },
   {
-   "w": "kvell",
+   "w": "klutz",
    "group": "yiddish",
-   "lvl": 5,
-   "pos": "verb",
-   "say": "KVEL",
-   "m": "beam with pride and pleasure",
-   "ex": "Grandma kvelled over every photo from the graduation.",
-   "gap": "Watch any grandmother ___ as she shows off photos of her clever new grandchild.",
+   "lvl": 4,
+   "pos": "noun",
+   "say": "KLUTS",
+   "m": "a clumsy person",
+   "ex": "I'm such a klutz that I tripped over the welcome mat.",
+   "gap": "Within an hour of starting at the café, the ___ had dropped three plates and spilled coffee on the manager.",
    "syn": [
     {
-     "w": "beam",
-     "m": "smile with pride or joy"
+     "w": "butterfingers",
+     "m": "person who drops things"
     },
     {
-     "w": "glow",
-     "m": "show pride and pleasure"
+     "w": "bungler",
+     "m": "clumsy, inept person"
     }
    ],
    "ant": [],
@@ -3529,42 +3635,29 @@
    ]
   },
   {
-   "w": "procrustean",
+   "w": "mnemonic",
    "group": "mytha",
-   "lvl": 5,
-   "pos": "adj",
-   "say": "proh-KRUS-tee-un",
-   "m": "forcing things to fit a rigid pattern",
-   "ex": "The procrustean policy gave every school the same timetable, city or bush.",
-   "gap": "The ___ marking scheme forced every essay into the same five boxes, whatever it actually said.",
+   "lvl": 4,
+   "pos": "noun",
+   "say": "nih-MON-ik",
+   "m": "a rhyme or pattern that helps you remember",
+   "ex": "'Every Good Boy Deserves Fruit' is a mnemonic for the notes on the stave.",
+   "gap": "To recall the order of the planets, children learn a silly sentence as a ___, one word per planet.",
    "syn": [
     {
-     "w": "rigid",
-     "m": "fixed, not flexible"
+     "w": "memory aid",
+     "m": "device to help recall"
     },
     {
-     "w": "inflexible",
-     "m": "unwilling to adapt"
-    },
-    {
-     "w": "uncompromising",
-     "m": "refusing to bend"
+     "w": "aide-memoire",
+     "m": "aid to the memory"
     }
    ],
-   "ant": [
-    {
-     "w": "flexible",
-     "m": "able to adapt"
-    },
-    {
-     "w": "adaptable",
-     "m": "able to adjust"
-    }
-   ],
+   "ant": [],
    "near": [
     {
-     "w": "protean",
-     "m": "taking many forms"
+     "w": "pneumonic",
+     "m": "of the lungs"
     }
    ]
   },
@@ -3876,33 +3969,33 @@
    ]
   },
   {
-   "w": "myrmidon",
+   "w": "odyssey",
    "group": "mythb",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "noun",
-   "say": "MUR-mi-don",
-   "m": "a follower who obeys orders without question",
-   "ex": "The dictator sent a myrmidon to silence the journalist.",
-   "gap": "Each ___ in the tycoon's private security team carried out every order without a moment's question.",
+   "say": "OD-uh-see",
+   "m": "a long, eventful journey",
+   "ex": "Their odyssey from Lisbon to Cape Town took three years by bicycle.",
+   "gap": "Missed flights, lost bags and a ferry strike turned a simple trip home into a ten-day ___.",
    "syn": [
     {
-     "w": "minion",
-     "m": "servile follower"
+     "w": "journey",
+     "m": "trip from place to place"
     },
     {
-     "w": "henchman",
-     "m": "loyal follower doing dirty work"
+     "w": "trek",
+     "m": "long, hard journey"
     },
     {
-     "w": "lackey",
-     "m": "servile follower"
+     "w": "voyage",
+     "m": "long journey by sea"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "acolyte",
-     "m": "devoted follower"
+     "w": "iliad",
+     "m": "a long series of disasters"
     }
    ]
   },
@@ -4006,38 +4099,34 @@
    ]
   },
   {
-   "w": "nestor",
+   "w": "narcissist",
    "group": "mythb",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "noun",
-   "say": "NES-tor",
-   "m": "a wise old adviser or elder",
-   "ex": "The nestor of Australian cricket still advises the selectors at ninety.",
-   "gap": "At eighty-five, the wise ___ of the law firm was still the one every partner turned to for advice.",
+   "say": "NAR-suh-sist",
+   "m": "a person obsessed with themselves",
+   "ex": "The narcissist spent the whole dinner talking about his own podcast.",
+   "gap": "Every conversation came back to his looks, his wins and his genius; he was a textbook ___.",
    "syn": [
     {
-     "w": "sage",
-     "m": "wise person"
+     "w": "egotist",
+     "m": "self-centred person"
     },
     {
-     "w": "elder",
-     "m": "respected older person"
-    },
-    {
-     "w": "doyen",
-     "m": "most respected senior member"
+     "w": "egomaniac",
+     "m": "person obsessed with self"
     }
    ],
    "ant": [
     {
-     "w": "novice",
-     "m": "beginner"
+     "w": "altruist",
+     "m": "selfless helper of others"
     }
    ],
    "near": [
     {
-     "w": "sage",
-     "m": "wise person"
+     "w": "narcissus",
+     "m": "a daffodil-type flower"
     }
    ]
   },
@@ -4130,34 +4219,42 @@
    ]
   },
   {
-   "w": "pinchbeck",
+   "w": "maverick",
    "group": "people",
-   "lvl": 5,
-   "pos": "adj",
-   "say": "PINCH-bek",
-   "m": "cheap and fake, made to look valuable",
-   "ex": "The pinchbeck crown glittered under the stage lights.",
-   "gap": "The '24-carat' necklace turned out to be ___, cheap gold-coloured brass that left green marks on her neck.",
+   "lvl": 3,
+   "pos": "noun",
+   "say": "MAV-er-ik",
+   "m": "an independent thinker who goes against the group",
+   "ex": "A maverick in the lab, she ignored the textbook and cracked the problem.",
+   "gap": "The party's lone ___ voted against his own leaders on every bill, to their endless fury.",
    "syn": [
     {
-     "w": "sham",
-     "m": "fake; not genuine"
+     "w": "nonconformist",
+     "m": "one who breaks with norms"
     },
     {
-     "w": "counterfeit",
-     "m": "made to deceive"
+     "w": "individualist",
+     "m": "one who goes their own way"
+    },
+    {
+     "w": "free spirit",
+     "m": "one who lives as they please"
     }
    ],
    "ant": [
     {
-     "w": "genuine",
-     "m": "real; authentic"
+     "w": "conformist",
+     "m": "one who follows the crowd"
+    },
+    {
+     "w": "yes-man",
+     "m": "one who always agrees"
     }
    ],
    "near": [
     {
-     "w": "pinchpenny",
-     "m": "miserly"
+     "w": "maven",
+     "m": "an expert"
     }
    ]
   },
@@ -4206,46 +4303,38 @@
    ]
   },
   {
-   "w": "philippic",
+   "w": "luddite",
    "group": "people",
    "lvl": 4,
    "pos": "noun",
-   "say": "fih-LIP-ik",
-   "m": "a bitter attack in a speech",
-   "ex": "The senator launched into a philippic against the banks.",
-   "gap": "Rising to his feet, the furious MP delivered a twenty-minute ___ against the minister's corruption.",
+   "say": "LUD-ite",
+   "m": "someone who resists new technology",
+   "ex": "My dad is a proud luddite who still pays his bills by cheque.",
+   "gap": "She refuses to own a smartphone and writes all her letters by hand; her friends call her a cheerful ___.",
    "syn": [
     {
-     "w": "tirade",
-     "m": "long angry speech"
+     "w": "technophobe",
+     "m": "one who fears technology"
     },
     {
-     "w": "diatribe",
-     "m": "bitter verbal attack"
-    },
-    {
-     "w": "harangue",
-     "m": "loud, forceful lecture"
-    },
-    {
-     "w": "broadside",
-     "m": "fierce verbal attack"
+     "w": "dinosaur",
+     "m": "person stuck in old ways"
     }
    ],
    "ant": [
     {
-     "w": "eulogy",
-     "m": "speech of praise"
+     "w": "technophile",
+     "m": "lover of technology"
     },
     {
-     "w": "panegyric",
-     "m": "public speech of praise"
+     "w": "early adopter",
+     "m": "first to try new tech"
     }
    ],
    "near": [
     {
      "w": "philistine",
-     "m": "one hostile to culture"
+     "m": "one hostile to art and culture"
     }
    ]
   },
@@ -4516,42 +4605,42 @@
    ]
   },
   {
-   "w": "panglossian",
+   "w": "utopian",
    "group": "fiction",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "adj",
-   "say": "pan-GLOS-ee-un",
-   "m": "naively optimistic whatever happens",
-   "ex": "His panglossian view of the economy ignored the soaring rents.",
-   "gap": "Even as the ship sank, the ___ captain insisted this was the best of all possible worlds.",
+   "say": "yoo-TOH-pee-un",
+   "m": "aiming for a perfect but unlikely world",
+   "ex": "His utopian plan for a city without cars never left the drawing board.",
+   "gap": "The commune's founders dreamed of a ___ society, a perfect world of shared land, equal pay and no crime.",
    "syn": [
     {
-     "w": "optimistic",
-     "m": "hopeful about the future"
+     "w": "idealistic",
+     "m": "aiming for perfection"
     },
     {
-     "w": "sanguine",
-     "m": "optimistic in hard times"
+     "w": "visionary",
+     "m": "imaginative about the future"
     },
     {
      "w": "starry-eyed",
-     "m": "naively hopeful"
+     "m": "naively idealistic"
     }
    ],
    "ant": [
     {
-     "w": "pessimistic",
-     "m": "expecting the worst"
+     "w": "dystopian",
+     "m": "of a nightmare society"
     },
     {
-     "w": "cynical",
-     "m": "distrusting, expecting the worst"
+     "w": "pragmatic",
+     "m": "practical, realistic"
     }
    ],
    "near": [
     {
-     "w": "pollyanna",
-     "m": "blindly optimistic person"
+     "w": "utilitarian",
+     "m": "practical rather than pretty"
     }
    ]
   },
@@ -4677,43 +4766,40 @@
    ]
   },
   {
-   "w": "rodomontade",
+   "w": "serendipity",
    "group": "fiction",
-   "lvl": 5,
+   "lvl": 4,
    "pos": "noun",
-   "say": "rod-uh-mon-TAYD",
-   "m": "boastful, bragging talk",
-   "ex": "Beneath the rodomontade, the general knew his army was beaten.",
-   "gap": "His speech was pure ___, boasting of battles he'd never won and dangers he'd never faced.",
+   "say": "ser-un-DIP-uh-tee",
+   "m": "luck in finding good things by chance",
+   "ex": "By pure serendipity, I sat next to my future business partner on the train.",
+   "gap": "The scientist hadn't been looking for penicillin at all; finding it was pure ___, thanks to a dish left out by mistake.",
    "syn": [
     {
-     "w": "bluster",
-     "m": "loud, empty boasting"
+     "w": "fluke",
+     "m": "lucky chance"
     },
     {
-     "w": "bragging",
-     "m": "boastful talk"
+     "w": "happy accident",
+     "m": "lucky unplanned event"
     },
     {
-     "w": "boasting",
-     "m": "proud, showy talk"
-    },
-    {
-     "w": "braggadocio",
-     "m": "empty boasting"
+     "w": "chance",
+     "m": "unplanned good luck"
     }
    ],
    "ant": [
     {
-     "w": "modesty",
-     "m": "not boasting"
-    },
-    {
-     "w": "humility",
-     "m": "low view of own importance"
+     "w": "misfortune",
+     "m": "bad luck"
     }
    ],
-   "near": []
+   "near": [
+    {
+     "w": "serenity",
+     "m": "calm, peacefulness"
+    }
+   ]
   },
   {
    "w": "pander",
@@ -4958,34 +5044,35 @@
    ]
   },
   {
-   "w": "donnybrook",
+   "w": "meander",
    "group": "places",
-   "lvl": 4,
-   "pos": "noun",
-   "say": "DON-ee-bruk",
-   "m": "a wild, rowdy brawl",
-   "ex": "A dispute over a parking spot turned into a full donnybrook.",
-   "gap": "One shove at the bar started an all-in ___, with chairs flying and half the pub throwing punches.",
+   "lvl": 3,
+   "pos": "verb",
+   "say": "mee-AN-der",
+   "m": "follow a winding course; wander aimlessly",
+   "ex": "The river meanders through the valley in great lazy loops.",
+   "gap": "With no map and no plan, we let ourselves ___ through the old town's crooked lanes all afternoon.",
    "syn": [
     {
-     "w": "brawl",
-     "m": "rough, noisy fight"
+     "w": "wander",
+     "m": "move without fixed course"
     },
     {
-     "w": "melee",
-     "m": "confused fight"
+     "w": "wind",
+     "m": "twist and turn"
     },
     {
-     "w": "fracas",
-     "m": "noisy quarrel or fight"
-    },
-    {
-     "w": "free-for-all",
-     "m": "brawl anyone can join"
+     "w": "ramble",
+     "m": "walk aimlessly for pleasure"
     }
    ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "philander",
+     "m": "have casual love affairs"
+    }
+   ]
   },
   {
    "w": "shanghai",
@@ -5360,43 +5447,48 @@
    "near": []
   },
   {
-   "w": "pharisaical",
+   "w": "prodigal",
    "group": "bible",
-   "lvl": 5,
+   "lvl": 4,
    "pos": "adj",
-   "say": "farr-ih-SAY-ih-kul",
-   "m": "hypocritically self-righteous",
-   "ex": "His pharisaical lectures on honesty ended when his tax fraud came out.",
-   "gap": "He preached loudly about charity yet never gave a cent; his ___ piety fooled no one.",
+   "say": "PROD-ih-gul",
+   "m": "wastefully extravagant with money",
+   "ex": "The prodigal heir blew his inheritance on yachts and racehorses.",
+   "gap": "After years of ___ spending on parties and sports cars, the heir was left with nothing but debts.",
    "syn": [
     {
-     "w": "hypocritical",
-     "m": "not practising what you preach"
+     "w": "wasteful",
+     "m": "using too much carelessly"
     },
     {
-     "w": "sanctimonious",
-     "m": "smugly self-righteous"
+     "w": "extravagant",
+     "m": "spending too much"
     },
     {
-     "w": "self-righteous",
-     "m": "sure of own moral rightness"
+     "w": "profligate",
+     "m": "recklessly wasteful"
     },
     {
-     "w": "holier-than-thou",
-     "m": "smugly superior in virtue"
+     "w": "spendthrift",
+     "m": "spending money recklessly"
     }
    ],
    "ant": [
     {
-     "w": "sincere",
-     "m": "genuine, honest"
+     "w": "thrifty",
+     "m": "careful with money"
     },
     {
-     "w": "humble",
-     "m": "modest, not proud"
+     "w": "frugal",
+     "m": "sparing, economical"
     }
    ],
-   "near": []
+   "near": [
+    {
+     "w": "prodigy",
+     "m": "a young genius"
+    }
+   ]
   },
   {
    "w": "mammon",
@@ -5505,22 +5597,35 @@
    ]
   },
   {
-   "w": "simony",
+   "w": "behemoth",
    "group": "bible",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "noun",
-   "say": "SY-muh-nee",
-   "m": "buying or selling church posts or blessings",
-   "ex": "The pope was accused of simony for selling bishoprics.",
-   "gap": "The medieval bishop was charged with ___ after selling parish posts to the highest bidder.",
-   "syn": [],
-   "ant": [],
-   "near": [
+   "say": "buh-HEE-moth",
+   "m": "something enormous and powerful",
+   "ex": "The new cruise ship is a behemoth, taller than most office blocks.",
+   "gap": "The tech giant has grown into a ___, swallowing rival firms whole and employing half the city.",
+   "syn": [
     {
-     "w": "nepotism",
-     "m": "favouring relatives"
+     "w": "colossus",
+     "m": "thing of vast size"
+    },
+    {
+     "w": "leviathan",
+     "m": "something huge and powerful"
+    },
+    {
+     "w": "giant",
+     "m": "something huge"
     }
-   ]
+   ],
+   "ant": [
+    {
+     "w": "minnow",
+     "m": "small, weak player"
+    }
+   ],
+   "near": []
   },
   {
    "w": "nadir",
@@ -5721,49 +5826,62 @@
    ]
   },
   {
-   "w": "alembic",
+   "w": "alchemy",
    "group": "arabic",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "noun",
-   "say": "uh-LEM-bik",
-   "m": "an old flask used for distilling",
-   "ex": "The alchemist's alembic bubbled late into the night.",
-   "gap": "In the old alchemist's workshop, a glass ___ dripped distilled spirits into a waiting flask.",
+   "say": "AL-kuh-mee",
+   "m": "old quest to turn metals into gold; magical change",
+   "ex": "Through some kitchen alchemy, he turned stale bread into a superb pudding.",
+   "gap": "Medieval scholars practised ___, mixing mercury and sulphur in hopes of turning lead into gold.",
    "syn": [
     {
-     "w": "still",
-     "m": "apparatus for distilling"
+     "w": "transmutation",
+     "m": "changing one substance into another"
     },
     {
-     "w": "retort",
-     "m": "glass vessel for distilling"
+     "w": "magic",
+     "m": "power to work wonders"
+    },
+    {
+     "w": "wizardry",
+     "m": "skill that seems like magic"
     }
    ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "chemistry",
+     "m": "science of substances"
+    }
+   ]
   },
   {
-   "w": "mufti",
+   "w": "almanac",
    "group": "arabic",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "noun",
-   "say": "MUF-tee",
-   "m": "plain clothes worn by someone off duty",
-   "ex": "The officers came to the party in mufti.",
-   "gap": "Off duty, the general strolled through town in ___, his medals and uniform left at home.",
+   "say": "AWL-muh-nak",
+   "m": "a yearly book of calendars, data and forecasts",
+   "ex": "Farmers once planted by the moon phases listed in the almanac.",
+   "gap": "The old farmer checked his ___ for tide tables, moon phases and the date of the first frost.",
    "syn": [
     {
-     "w": "civvies",
-     "m": "civilian clothes"
-    }
-   ],
-   "ant": [
+     "w": "yearbook",
+     "m": "annual book of facts"
+    },
     {
-     "w": "uniform",
-     "m": "official outfit"
+     "w": "annual",
+     "m": "yearly publication"
     }
    ],
-   "near": []
+   "ant": [],
+   "near": [
+    {
+     "w": "atlas",
+     "m": "book of maps"
+    }
+   ]
   },
   {
    "w": "alcove",
@@ -5924,42 +6042,42 @@
    ]
   },
   {
-   "w": "nabob",
+   "w": "cushy",
    "group": "southasia",
    "lvl": 4,
-   "pos": "noun",
-   "say": "NAY-bob",
-   "m": "a very rich, important person",
-   "ex": "Mining nabobs flew in by private jet for the conference.",
-   "gap": "Back from India with a vast fortune, the ___ bought a country estate and lorded it over the village.",
+   "pos": "adj",
+   "say": "KOOSH-ee",
+   "m": "easy and comfortable, needing little effort",
+   "ex": "He landed a cushy job at head office with long lunches and no deadlines.",
+   "gap": "With a big salary, a corner office and almost nothing to do, his new role was the most ___ job in the firm.",
    "syn": [
     {
-     "w": "tycoon",
-     "m": "rich business leader"
+     "w": "easy",
+     "m": "needing little effort"
     },
     {
-     "w": "magnate",
-     "m": "wealthy, powerful person"
+     "w": "undemanding",
+     "m": "not asking much"
     },
     {
-     "w": "mogul",
-     "m": "rich, powerful person"
-    },
-    {
-     "w": "bigwig",
-     "m": "important person"
+     "w": "comfortable",
+     "m": "free from hardship"
     }
    ],
    "ant": [
     {
-     "w": "pauper",
-     "m": "very poor person"
+     "w": "arduous",
+     "m": "hard and tiring"
+    },
+    {
+     "w": "gruelling",
+     "m": "exhausting, demanding"
     }
    ],
    "near": [
     {
-     "w": "nob",
-     "m": "posh, upper-class person"
+     "w": "pukka",
+     "m": "genuine, first-class"
     }
    ]
   },
@@ -6160,29 +6278,42 @@
    "near": []
   },
   {
-   "w": "caravanserai",
+   "w": "pariah",
    "group": "southasia",
    "lvl": 4,
    "pos": "noun",
-   "say": "ka-ruh-VAN-suh-rye",
-   "m": "a roadside inn for desert caravans",
-   "ex": "The traders rested their camels at a caravanserai.",
-   "gap": "Camel trains stopped each night at a desert ___, a walled inn built around a courtyard.",
+   "say": "puh-RYE-uh",
+   "m": "an outcast whom everyone avoids",
+   "ex": "After the scandal, the senator became a pariah in his own party.",
+   "gap": "Once the town learned he had cheated his neighbours, he became a ___, shunned in shops and ignored at church.",
    "syn": [
     {
-     "w": "khan",
-     "m": "inn for travellers (Asia)"
+     "w": "outcast",
+     "m": "person rejected by society"
     },
     {
-     "w": "serai",
-     "m": "caravan inn"
+     "w": "leper",
+     "m": "person shunned by others"
+    },
+    {
+     "w": "persona non grata",
+     "m": "unwelcome person"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "darling",
+     "m": "much-loved favourite"
+    },
+    {
+     "w": "idol",
+     "m": "much-admired person"
+    }
+   ],
    "near": [
     {
-     "w": "caravan",
-     "m": "group travelling together"
+     "w": "pauper",
+     "m": "a very poor person"
     }
    ]
   },
@@ -6222,20 +6353,42 @@
    "near": []
   },
   {
-   "w": "potlatch",
+   "w": "taboo",
    "group": "farflung",
-   "lvl": 4,
-   "pos": "noun",
-   "say": "POT-latch",
-   "m": "a feast where a host gives lavish gifts away",
-   "ex": "The chief's potlatch lasted three days and emptied his storehouses.",
-   "gap": "To prove his status, the chief hosted a lavish ___, giving away blankets, canoes and copper shields.",
-   "syn": [],
-   "ant": [],
+   "lvl": 3,
+   "pos": "adj",
+   "say": "tuh-BOO",
+   "m": "forbidden by social custom",
+   "ex": "Money was a taboo subject in her strict household.",
+   "gap": "In that buttoned-up office, salary was a ___ topic; nobody ever admitted what they earned.",
+   "syn": [
+    {
+     "w": "forbidden",
+     "m": "not allowed"
+    },
+    {
+     "w": "off-limits",
+     "m": "not to be touched or discussed"
+    },
+    {
+     "w": "unmentionable",
+     "m": "too shocking to speak of"
+    }
+   ],
+   "ant": [
+    {
+     "w": "acceptable",
+     "m": "allowed, fine"
+    },
+    {
+     "w": "permitted",
+     "m": "allowed"
+    }
+   ],
    "near": [
     {
-     "w": "feast",
-     "m": "large celebratory meal"
+     "w": "totem",
+     "m": "a sacred emblem"
     }
    ]
   },
@@ -6347,39 +6500,35 @@
    ]
   },
   {
-   "w": "mugwump",
+   "w": "tycoon",
    "group": "farflung",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "noun",
-   "say": "MUG-wump",
-   "m": "a politically independent fence-sitter",
-   "ex": "The mugwumps refused to back either candidate.",
-   "gap": "Refusing to side with either party, the ___ sat on the fence through every vote.",
+   "say": "ty-KOON",
+   "m": "a rich, powerful business person",
+   "ex": "The shipping tycoon owned three islands and a fleet of private jets.",
+   "gap": "Starting with one corner shop, she built a retail empire and became the country's richest ___.",
    "syn": [
     {
-     "w": "independent",
-     "m": "not tied to a party"
+     "w": "magnate",
+     "m": "wealthy, influential business person"
     },
     {
-     "w": "fence-sitter",
-     "m": "one who won't take sides"
+     "w": "mogul",
+     "m": "powerful business person"
     },
     {
-     "w": "neutral",
-     "m": "one who takes no side"
+     "w": "baron",
+     "m": "powerful industrialist"
     }
    ],
-   "ant": [
+   "ant": [],
+   "near": [
     {
-     "w": "partisan",
-     "m": "strong supporter of a party"
-    },
-    {
-     "w": "loyalist",
-     "m": "one who stays loyal"
+     "w": "typhoon",
+     "m": "a tropical storm"
     }
-   ],
-   "near": []
+   ]
   },
   {
    "w": "honcho",
@@ -6705,37 +6854,38 @@
    ]
   },
   {
-   "w": "inamorata",
+   "w": "bravado",
    "group": "italspan",
    "lvl": 4,
    "pos": "noun",
-   "say": "in-am-uh-RAH-tuh",
-   "m": "a woman someone loves; a female lover",
-   "ex": "The poet wrote forty sonnets to his inamorata.",
-   "gap": "The lovesick count wrote nightly letters to his ___, the woman he had adored for years.",
+   "say": "bruh-VAH-doh",
+   "m": "a bold show of courage, often hiding fear",
+   "ex": "Behind all his bravado, the young boxer was trembling.",
+   "gap": "His loud boasts before the exam were pure ___, masking how terrified he really was.",
    "syn": [
     {
-     "w": "sweetheart",
-     "m": "loved one"
+     "w": "bluster",
+     "m": "loud, empty boasting"
     },
     {
-     "w": "beloved",
-     "m": "much-loved person"
-    },
-    {
-     "w": "lover",
-     "m": "romantic partner"
-    },
-    {
-     "w": "mistress",
-     "m": "woman in an affair"
+     "w": "swagger",
+     "m": "confident, arrogant manner"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "timidity",
+     "m": "lack of courage"
+    },
+    {
+     "w": "modesty",
+     "m": "humble manner"
+    }
+   ],
    "near": [
     {
-     "w": "inamorato",
-     "m": "a male lover"
+     "w": "bravura",
+     "m": "brilliant skill and flair"
     }
    ]
   },
@@ -6780,38 +6930,46 @@
    ]
   },
   {
-   "w": "sprezzatura",
+   "w": "fiasco",
    "group": "italspan",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "noun",
-   "say": "spret-suh-TOOR-uh",
-   "m": "practised ease that makes the hard look easy",
-   "ex": "He knotted his silk tie with careless sprezzatura.",
-   "gap": "She played the fiendish piece with such ___ that it looked effortless, as if she'd barely practised.",
+   "say": "fee-AS-koh",
+   "m": "a complete and embarrassing failure",
+   "ex": "The launch was a fiasco: the stage collapsed and the demo crashed.",
+   "gap": "With the caterers lost, the band missing and rain flooding the marquee, the wedding was a total ___.",
    "syn": [
     {
-     "w": "nonchalance",
-     "m": "calm, casual ease"
+     "w": "debacle",
+     "m": "sudden, total failure"
     },
     {
-     "w": "effortlessness",
-     "m": "apparent lack of effort"
+     "w": "disaster",
+     "m": "huge failure"
     },
     {
-     "w": "insouciance",
-     "m": "carefree unconcern"
+     "w": "shambles",
+     "m": "chaotic mess"
+    },
+    {
+     "w": "flop",
+     "m": "total failure"
     }
    ],
    "ant": [
     {
-     "w": "awkwardness",
-     "m": "clumsiness, unease"
+     "w": "triumph",
+     "m": "great success"
+    },
+    {
+     "w": "success",
+     "m": "good result"
     }
    ],
    "near": [
     {
-     "w": "bravura",
-     "m": "brilliant technical skill"
+     "w": "imbroglio",
+     "m": "a messy, tangled situation"
     }
    ]
   },

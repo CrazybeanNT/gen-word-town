@@ -1,5 +1,5 @@
 import { C } from './constants.js';
-const P = C.PLACEMENT;
+const P = C.PLACEMENT, TOP = 4; // the word list has no level-5 words
 const pickOne = (a, rnd) => a[Math.floor(rnd() * a.length)];
 // Real-or-fake items every few questions catch yes-guessing.
 export function createPlacement() { return { lvl: P.startLvl, up: 0, asked: [], log: [] }; }
@@ -22,14 +22,14 @@ export function answer(p, item, yes) {
   p.log.push({ kind: item.kind, w: item.w, lvl: item.lvl, ok, real: item.real });
   if (item.kind === 'pair') {
     p.asked.push(item.w);
-    if (ok) { if (++p.up === 2) { p.lvl = Math.min(5, p.lvl + 1); p.up = 0; } } else { p.lvl = Math.max(1, p.lvl - 1); p.up = 0; }
+    if (ok) { if (++p.up === 2) { p.lvl = Math.min(TOP, p.lvl + 1); p.up = 0; } } else { p.lvl = Math.max(1, p.lvl - 1); p.up = 0; }
   }
   return ok;
 }
 // Level = highest level answered at 70%+ (3+ items). Known = every word below that level, plus pairs answered right.
 export function result(p, data, today) {
   let level = 0;
-  for (let l = 1; l <= 5; l++) {
+  for (let l = 1; l <= TOP; l++) {
     const xs = p.log.filter(x => x.kind === 'pair' && x.lvl === l);
     if (xs.length >= P.minItems && xs.filter(x => x.ok).length / xs.length >= P.passAcc) level = l;
   }

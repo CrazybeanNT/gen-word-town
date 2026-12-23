@@ -31,11 +31,11 @@
      "lvl": 3
     },
     {
-     "w": "obloquy",
-     "lvl": 5
+     "w": "colloquium",
+     "lvl": 4
     },
     {
-     "w": "somniloquy",
+     "w": "ventriloquist",
      "lvl": 4
     },
     {
@@ -63,7 +63,7 @@
      "lvl": 3
     },
     {
-     "w": "malediction",
+     "w": "benefactor",
      "lvl": 3
     },
     {
@@ -83,8 +83,8 @@
      "lvl": 3
     },
     {
-     "w": "benison",
-     "lvl": 5
+     "w": "malcontent",
+     "lvl": 4
     },
     {
      "w": "benevolent",
@@ -115,20 +115,20 @@
      "lvl": 1
     },
     {
-     "w": "malversation",
-     "lvl": 5
+     "w": "conversant",
+     "lvl": 4
     },
     {
      "w": "obverse",
      "lvl": 4
     },
     {
-     "w": "tergiversate",
-     "lvl": 5
+     "w": "adversarial",
+     "lvl": 4
     },
     {
-     "w": "controvert",
-     "lvl": 4
+     "w": "traverse",
+     "lvl": 2
     },
     {
      "w": "averse",
@@ -187,8 +187,8 @@
      "lvl": 3
     },
     {
-     "w": "affiance",
-     "lvl": 4
+     "w": "bona-fide",
+     "lvl": 3
     }
    ]
   },
@@ -219,19 +219,19 @@
      "lvl": 3
     },
     {
-     "w": "animalcule",
-     "lvl": 4
+     "w": "unanimous",
+     "lvl": 2
     },
     {
      "w": "inanimate",
      "lvl": 1
     },
     {
-     "w": "longanimity",
-     "lvl": 5
+     "w": "animosity",
+     "lvl": 3
     },
     {
-     "w": "animadversion",
+     "w": "animatronic",
      "lvl": 4
     },
     {
@@ -255,16 +255,16 @@
      "lvl": 2
     },
     {
-     "w": "sequacious",
-     "lvl": 5
-    },
-    {
-     "w": "obsequies",
+     "w": "non-sequitur",
      "lvl": 4
     },
     {
-     "w": "sequela",
-     "lvl": 4
+     "w": "persecute",
+     "lvl": 3
+    },
+    {
+     "w": "sectarian",
+     "lvl": 3
     },
     {
      "w": "ensue",
@@ -295,8 +295,8 @@
    "note": "From Latin dicere (dictus), to say, and dicare, to proclaim",
    "words": [
     {
-     "w": "valediction",
-     "lvl": 3
+     "w": "indict",
+     "lvl": 2
     },
     {
      "w": "interdict",
@@ -323,11 +323,11 @@
      "lvl": 3
     },
     {
-     "w": "indite",
-     "lvl": 5
+     "w": "vindicate",
+     "lvl": 3
     },
     {
-     "w": "indicia",
+     "w": "valedictory",
      "lvl": 4
     },
     {
@@ -338,16 +338,16 @@
   },
   {
    "id": "ambul",
-   "name": "ambulare · to walk",
+   "name": "ambulare · gradi · to walk, to step",
    "origin": "latin",
-   "note": "From Latin ambulare, to walk",
+   "note": "From Latin ambulare, to walk, and gradi (gressus), to step",
    "words": [
     {
-     "w": "perambulate",
-     "lvl": 3
+     "w": "egress",
+     "lvl": 4
     },
     {
-     "w": "somnambulist",
+     "w": "regress",
      "lvl": 3
     },
     {
@@ -363,24 +363,24 @@
      "lvl": 1
     },
     {
-     "w": "circumambulate",
-     "lvl": 4
+     "w": "retrograde",
+     "lvl": 3
     },
     {
-     "w": "funambulist",
-     "lvl": 5
+     "w": "digress",
+     "lvl": 4
     },
     {
      "w": "ambulance-chaser",
      "lvl": 2
     },
     {
-     "w": "ambulant",
+     "w": "gradient",
      "lvl": 3
     },
     {
-     "w": "perambulator",
-     "lvl": 3
+     "w": "transgress",
+     "lvl": 4
     }
    ]
   },
@@ -399,11 +399,11 @@
      "lvl": 3
     },
     {
-     "w": "parricide",
-     "lvl": 4
+     "w": "concise",
+     "lvl": 3
     },
     {
-     "w": "tyrannicide",
+     "w": "homicidal",
      "lvl": 4
     },
     {
@@ -411,12 +411,12 @@
      "lvl": 2
     },
     {
-     "w": "deicide",
-     "lvl": 4
+     "w": "incision",
+     "lvl": 3
     },
     {
-     "w": "uxoricide",
-     "lvl": 5
+     "w": "genocide",
+     "lvl": 2
     },
     {
      "w": "incisive",
@@ -467,16 +467,16 @@
      "lvl": 3
     },
     {
-     "w": "rejectamenta",
-     "lvl": 5
-    },
-    {
-     "w": "abjection",
+     "w": "gist",
      "lvl": 3
     },
     {
-     "w": "ejecta",
-     "lvl": 4
+     "w": "projectile",
+     "lvl": 3
+    },
+    {
+     "w": "eject",
+     "lvl": 3
     }
    ]
   },
@@ -523,8 +523,8 @@
      "lvl": 3
     },
     {
-     "w": "vilipend",
-     "lvl": 5
+     "w": "indispensable",
+     "lvl": 3
     }
    ]
   },
@@ -547,12 +547,12 @@
      "lvl": 3
     },
     {
-     "w": "vulpine",
-     "lvl": 4
+     "w": "canine",
+     "lvl": 3
     },
     {
-     "w": "ursine",
-     "lvl": 3
+     "w": "simian",
+     "lvl": 4
     },
     {
      "w": "leonine",
@@ -563,15 +563,15 @@
      "lvl": 3
     },
     {
-     "w": "corvine",
-     "lvl": 5
+     "w": "feline",
+     "lvl": 3
     },
     {
      "w": "equine",
      "lvl": 2
     },
     {
-     "w": "piscine",
+     "w": "serpentine",
      "lvl": 3
     }
    ]
@@ -611,7 +611,7 @@
      "lvl": 3
     },
     {
-     "w": "peculate",
+     "w": "desegregation",
      "lvl": 4
     },
     {
@@ -626,9 +626,9 @@
   },
   {
    "id": "pugn",
-   "name": "pugna · bellum · fight, war",
+   "name": "pugna · bellum · polemos · fight, war",
    "origin": "latin",
-   "note": "From Latin pugnus, fist, pugnare, to fight, and bellum, war",
+   "note": "From Latin pugnus, fist, pugnare, to fight, bellum, war, and Greek polemos, war",
    "words": [
     {
      "w": "pugnacious",
@@ -643,12 +643,12 @@
      "lvl": 3
     },
     {
-     "w": "oppugn",
-     "lvl": 5
+     "w": "rebellious",
+     "lvl": 3
     },
     {
-     "w": "inexpugnable",
-     "lvl": 4
+     "w": "duel",
+     "lvl": 2
     },
     {
      "w": "pugilist",
@@ -667,8 +667,8 @@
      "lvl": 3
     },
     {
-     "w": "pugnacity",
-     "lvl": 3
+     "w": "polemic",
+     "lvl": 4
     }
    ]
   },
@@ -695,8 +695,8 @@
      "lvl": 1
     },
     {
-     "w": "perspicuous",
-     "lvl": 4
+     "w": "speculative",
+     "lvl": 3
     },
     {
      "w": "specious",
@@ -715,8 +715,8 @@
      "lvl": 2
     },
     {
-     "w": "haruspex",
-     "lvl": 4
+     "w": "despicable",
+     "lvl": 3
     }
    ]
   },
@@ -731,7 +731,7 @@
      "lvl": 1
     },
     {
-     "w": "pertinacious",
+     "w": "impertinent",
      "lvl": 4
     },
     {
@@ -751,8 +751,8 @@
      "lvl": 1
     },
     {
-     "w": "continence",
-     "lvl": 3
+     "w": "abstention",
+     "lvl": 4
     },
     {
      "w": "retinue",
@@ -770,9 +770,9 @@
   },
   {
    "id": "noc",
-   "name": "nocere · nex · harm, death",
+   "name": "nocere · nekros · harm, death",
    "origin": "latin",
-   "note": "From Latin nocere, to harm, and nex (necis), violent death",
+   "note": "From Latin nocere, to harm, nex (necis), violent death, and Greek nekros, corpse",
    "words": [
     {
      "w": "innocuous",
@@ -795,20 +795,20 @@
      "lvl": 3
     },
     {
-     "w": "nociceptor",
-     "lvl": 4
+     "w": "nectar",
+     "lvl": 3
     },
     {
-     "w": "noyade",
-     "lvl": 5
+     "w": "necromancer",
+     "lvl": 4
     },
     {
      "w": "nuisance",
      "lvl": 2
     },
     {
-     "w": "nocent",
-     "lvl": 5
+     "w": "necrosis",
+     "lvl": 4
     },
     {
      "w": "nocebo",
@@ -835,8 +835,8 @@
      "lvl": 2
     },
     {
-     "w": "mortmain",
-     "lvl": 5
+     "w": "rigor-mortis",
+     "lvl": 4
     },
     {
      "w": "amortise",
@@ -855,12 +855,12 @@
      "lvl": 2
     },
     {
-     "w": "immortelle",
+     "w": "mortification",
      "lvl": 4
     },
     {
-     "w": "mortiferous",
-     "lvl": 5
+     "w": "memento-mori",
+     "lvl": 3
     }
    ]
   },
@@ -887,8 +887,8 @@
      "lvl": 1
     },
     {
-     "w": "lucubration",
-     "lvl": 5
+     "w": "luminous",
+     "lvl": 3
     },
     {
      "w": "luminary",
@@ -899,31 +899,31 @@
      "lvl": 2
     },
     {
-     "w": "noctilucent",
+     "w": "illustrious",
+     "lvl": 3
+    },
+    {
+     "w": "luminescent",
      "lvl": 4
     },
     {
-     "w": "lucent",
-     "lvl": 4
-    },
-    {
-     "w": "limn",
+     "w": "lustre",
      "lvl": 4
     }
    ]
   },
   {
    "id": "verus",
-   "name": "verus · true",
+   "name": "verus · treowe · true",
    "origin": "latin",
-   "note": "From Latin verus, true",
+   "note": "From Latin verus, true, and Old English treowe, true, faithful",
    "words": [
     {
      "w": "verisimilitude",
      "lvl": 3
     },
     {
-     "w": "veracious",
+     "w": "voir-dire",
      "lvl": 4
     },
     {
@@ -939,8 +939,8 @@
      "lvl": 3
     },
     {
-     "w": "verisimilar",
-     "lvl": 4
+     "w": "verdict",
+     "lvl": 2
     },
     {
      "w": "veritable",
@@ -951,11 +951,11 @@
      "lvl": 2
     },
     {
-     "w": "verism",
-     "lvl": 5
+     "w": "truism",
+     "lvl": 4
     },
     {
-     "w": "veridical",
+     "w": "betrothed",
      "lvl": 4
     }
    ]
@@ -1003,8 +1003,8 @@
      "lvl": 3
     },
     {
-     "w": "factitious",
-     "lvl": 5
+     "w": "rarefied",
+     "lvl": 4
     }
    ]
   },
@@ -1023,16 +1023,16 @@
      "lvl": 2
     },
     {
-     "w": "nescient",
-     "lvl": 5
+     "w": "subconscious",
+     "lvl": 3
     },
     {
      "w": "conscientious",
      "lvl": 1
     },
     {
-     "w": "sciolism",
-     "lvl": 5
+     "w": "pseudoscience",
+     "lvl": 4
     },
     {
      "w": "plebiscite",
@@ -1047,8 +1047,8 @@
      "lvl": 2
     },
     {
-     "w": "conscionable",
-     "lvl": 4
+     "w": "stream-of-consciousness",
+     "lvl": 2
     },
     {
      "w": "scientism",
@@ -1091,8 +1091,8 @@
      "lvl": 1
     },
     {
-     "w": "univocal",
-     "lvl": 4
+     "w": "unequivocal",
+     "lvl": 3
     },
     {
      "w": "vouchsafe",
@@ -1106,13 +1106,13 @@
   },
   {
    "id": "rog",
-   "name": "rogare · to ask",
+   "name": "rogare · quaerere · to ask",
    "origin": "latin",
-   "note": "From Latin rogare, to ask, propose (a law)",
+   "note": "From Latin rogare, to ask, propose (a law), and quaerere (quaesitus), to ask, seek",
    "words": [
     {
-     "w": "corvee",
-     "lvl": 4
+     "w": "inquisitive",
+     "lvl": 3
     },
     {
      "w": "abrogate",
@@ -1127,28 +1127,28 @@
      "lvl": 1
     },
     {
-     "w": "arrogate",
-     "lvl": 4
+     "w": "exquisite",
+     "lvl": 2
     },
     {
      "w": "surrogate",
      "lvl": 1
     },
     {
-     "w": "supererogatory",
-     "lvl": 5
+     "w": "arrogance",
+     "lvl": 3
     },
     {
-     "w": "derogate",
-     "lvl": 4
+     "w": "requisite",
+     "lvl": 3
     },
     {
      "w": "prorogue",
      "lvl": 3
     },
     {
-     "w": "supererogation",
-     "lvl": 5
+     "w": "interrogate",
+     "lvl": 3
     }
    ]
   },
@@ -1167,8 +1167,8 @@
      "lvl": 1
     },
     {
-     "w": "adjure",
-     "lvl": 4
+     "w": "jurist",
+     "lvl": 3
     },
     {
      "w": "sub-judice",
@@ -1183,8 +1183,8 @@
      "lvl": 2
     },
     {
-     "w": "objurgate",
-     "lvl": 5
+     "w": "conjure",
+     "lvl": 3
     },
     {
      "w": "juridical",
@@ -1219,7 +1219,7 @@
      "lvl": 1
     },
     {
-     "w": "effluvium",
+     "w": "fluidity",
      "lvl": 4
     },
     {
@@ -1271,24 +1271,24 @@
      "lvl": 3
     },
     {
-     "w": "agnate",
+     "w": "nativity",
+     "lvl": 3
+    },
+    {
+     "w": "naivete",
      "lvl": 4
     },
     {
-     "w": "pronatalist",
-     "lvl": 4
-    },
-    {
-     "w": "puisne",
-     "lvl": 5
+     "w": "neonatal",
+     "lvl": 3
     },
     {
      "w": "nativism",
      "lvl": 3
     },
     {
-     "w": "renascent",
-     "lvl": 4
+     "w": "prenatal",
+     "lvl": 3
     },
     {
      "w": "preternatural",
@@ -1323,7 +1323,7 @@
      "lvl": 2
     },
     {
-     "w": "execrate",
+     "w": "sanctify",
      "lvl": 4
     },
     {
@@ -1331,12 +1331,12 @@
      "lvl": 2
     },
     {
-     "w": "sacerdotal",
+     "w": "sacristy",
      "lvl": 4
     },
     {
-     "w": "sacristan",
-     "lvl": 4
+     "w": "sacrament",
+     "lvl": 3
     },
     {
      "w": "desecrate",
@@ -1383,8 +1383,8 @@
      "lvl": 2
     },
     {
-     "w": "escheat",
-     "lvl": 4
+     "w": "cascade",
+     "lvl": 2
     },
     {
      "w": "cadenza",
@@ -1423,20 +1423,20 @@
      "lvl": 2
     },
     {
-     "w": "gravid",
-     "lvl": 4
+     "w": "gravitate",
+     "lvl": 3
     },
     {
-     "w": "gravamen",
-     "lvl": 5
+     "w": "aggravate",
+     "lvl": 2
     },
     {
      "w": "aggrieved",
      "lvl": 1
     },
     {
-     "w": "legerity",
-     "lvl": 5
+     "w": "levitate",
+     "lvl": 4
     }
    ]
   },
@@ -1463,19 +1463,19 @@
      "lvl": 2
     },
     {
-     "w": "cap-a-pie",
-     "lvl": 5
+     "w": "pedestal",
+     "lvl": 3
     },
     {
-     "w": "sesquipedalian",
-     "lvl": 5
+     "w": "impediment",
+     "lvl": 3
     },
     {
      "w": "peon",
      "lvl": 2
     },
     {
-     "w": "velocipede",
+     "w": "quadruped",
      "lvl": 4
     },
     {
@@ -1483,8 +1483,8 @@
      "lvl": 3
     },
     {
-     "w": "impedimenta",
-     "lvl": 4
+     "w": "pedigree",
+     "lvl": 3
     }
    ]
   },
@@ -1507,12 +1507,12 @@
      "lvl": 2
     },
     {
-     "w": "frangible",
-     "lvl": 4
+     "w": "fragile",
+     "lvl": 2
     },
     {
-     "w": "infrangible",
-     "lvl": 5
+     "w": "fracture",
+     "lvl": 2
     },
     {
      "w": "infringe",
@@ -1523,8 +1523,8 @@
      "lvl": 1
     },
     {
-     "w": "anfractuous",
-     "lvl": 5
+     "w": "frailty",
+     "lvl": 4
     },
     {
      "w": "diffraction",
@@ -1575,8 +1575,8 @@
      "lvl": 3
     },
     {
-     "w": "tortious",
-     "lvl": 4
+     "w": "distort",
+     "lvl": 2
     },
     {
      "w": "torturous",
@@ -1615,8 +1615,8 @@
      "lvl": 3
     },
     {
-     "w": "punctilio",
-     "lvl": 4
+     "w": "puncture",
+     "lvl": 3
     },
     {
      "w": "counterpoint",
@@ -1627,8 +1627,8 @@
      "lvl": 4
     },
     {
-     "w": "punctate",
-     "lvl": 4
+     "w": "punctuate",
+     "lvl": 3
     }
    ]
   },
@@ -1643,12 +1643,12 @@
      "lvl": 3
     },
     {
-     "w": "lavabo",
-     "lvl": 5
+     "w": "lavish",
+     "lvl": 3
     },
     {
-     "w": "lavage",
-     "lvl": 4
+     "w": "dilute",
+     "lvl": 2
     },
     {
      "w": "alluvial",
@@ -1663,20 +1663,20 @@
      "lvl": 3
     },
     {
-     "w": "diluent",
-     "lvl": 4
+     "w": "lavatory",
+     "lvl": 3
     },
     {
      "w": "launder",
      "lvl": 1
     },
     {
-     "w": "alluvium",
+     "w": "latrine",
      "lvl": 4
     },
     {
-     "w": "lave",
-     "lvl": 4
+     "w": "lotion",
+     "lvl": 3
     }
    ]
   },
@@ -1703,7 +1703,7 @@
      "lvl": 2
     },
     {
-     "w": "purvey",
+     "w": "envisage",
      "lvl": 3
     },
     {
@@ -1719,8 +1719,8 @@
      "lvl": 1
     },
     {
-     "w": "videlicet",
-     "lvl": 5
+     "w": "clairvoyant",
+     "lvl": 4
     },
     {
      "w": "prudent",
@@ -1747,8 +1747,8 @@
      "lvl": 2
     },
     {
-     "w": "sumptuary",
-     "lvl": 4
+     "w": "redemption",
+     "lvl": 2
     },
     {
      "w": "peremptory",
@@ -1815,12 +1815,12 @@
      "lvl": 3
     },
     {
-     "w": "capitation",
-     "lvl": 4
+     "w": "chieftain",
+     "lvl": 3
     },
     {
-     "w": "occiput",
-     "lvl": 4
+     "w": "decapitate",
+     "lvl": 3
     }
    ]
   },
@@ -1835,8 +1835,8 @@
      "lvl": 2
     },
     {
-     "w": "captious",
-     "lvl": 4
+     "w": "receptacle",
+     "lvl": 3
     },
     {
      "w": "incipient",
@@ -1859,12 +1859,12 @@
      "lvl": 1
     },
     {
-     "w": "caitiff",
-     "lvl": 5
+     "w": "inception",
+     "lvl": 2
     },
     {
-     "w": "percipient",
-     "lvl": 4
+     "w": "captivate",
+     "lvl": 3
     },
     {
      "w": "imperceptible",
@@ -1899,8 +1899,8 @@
      "lvl": 3
     },
     {
-     "w": "excursus",
-     "lvl": 4
+     "w": "incur",
+     "lvl": 3
     },
     {
      "w": "concourse",
@@ -1939,7 +1939,7 @@
      "lvl": 2
     },
     {
-     "w": "ague",
+     "w": "acupuncture",
      "lvl": 3
     },
     {
@@ -1955,16 +1955,16 @@
      "lvl": 3
     },
     {
-     "w": "acuminate",
-     "lvl": 5
+     "w": "acidity",
+     "lvl": 3
     },
     {
      "w": "acetic",
      "lvl": 3
     },
     {
-     "w": "acidulous",
-     "lvl": 4
+     "w": "acute",
+     "lvl": 2
     }
    ]
   },
@@ -1987,11 +1987,11 @@
      "lvl": 1
     },
     {
-     "w": "erratum",
-     "lvl": 3
+     "w": "vagrant",
+     "lvl": 4
     },
     {
-     "w": "inerrancy",
+     "w": "aberrant",
      "lvl": 4
     },
     {
@@ -1999,8 +1999,8 @@
      "lvl": 3
     },
     {
-     "w": "divagate",
-     "lvl": 5
+     "w": "errant",
+     "lvl": 4
     },
     {
      "w": "extravagant",
@@ -2018,9 +2018,9 @@
   },
   {
    "id": "plac",
-   "name": "placere · to please",
+   "name": "placere · gratia · to please",
    "origin": "latin",
-   "note": "From Latin placere, to please, and placare, to calm",
+   "note": "From Latin placere, to please, placare, to calm, and gratia, favour",
    "words": [
     {
      "w": "placate",
@@ -2039,19 +2039,19 @@
      "lvl": 2
     },
     {
-     "w": "complaisant",
-     "lvl": 4
+     "w": "pleasurable",
+     "lvl": 3
     },
     {
      "w": "placebo",
      "lvl": 1
     },
     {
-     "w": "placable",
-     "lvl": 4
+     "w": "gratuitous",
+     "lvl": 3
     },
     {
-     "w": "pleasance",
+     "w": "ingratiate",
      "lvl": 4
     },
     {
@@ -2059,8 +2059,8 @@
      "lvl": 1
     },
     {
-     "w": "placatory",
-     "lvl": 4
+     "w": "displeasure",
+     "lvl": 3
     }
    ]
   },
@@ -2083,8 +2083,8 @@
      "lvl": 2
     },
     {
-     "w": "plenitude",
-     "lvl": 3
+     "w": "supplement",
+     "lvl": 2
     },
     {
      "w": "replenish",
@@ -2103,11 +2103,11 @@
      "lvl": 1
     },
     {
-     "w": "plenilune",
-     "lvl": 5
+     "w": "complement",
+     "lvl": 2
     },
     {
-     "w": "plenteous",
+     "w": "plethora",
      "lvl": 3
     }
    ]
@@ -2119,15 +2119,15 @@
    "note": "From Latin manus, hand",
    "words": [
     {
-     "w": "manumit",
-     "lvl": 4
+     "w": "manipulate",
+     "lvl": 2
     },
     {
      "w": "manacle",
      "lvl": 2
     },
     {
-     "w": "bimanual",
+     "w": "manoeuvre",
      "lvl": 3
     },
     {
@@ -2143,12 +2143,12 @@
      "lvl": 4
     },
     {
-     "w": "amanuensis",
-     "lvl": 5
+     "w": "manifesto",
+     "lvl": 2
     },
     {
-     "w": "manicule",
-     "lvl": 5
+     "w": "emancipate",
+     "lvl": 4
     },
     {
      "w": "manuscript",
@@ -2167,8 +2167,8 @@
    "note": "From Greek logos, word, speech, reason",
    "words": [
     {
-     "w": "logorrhoea",
-     "lvl": 4
+     "w": "monologue",
+     "lvl": 3
     },
     {
      "w": "apologist",
@@ -2195,11 +2195,11 @@
      "lvl": 2
     },
     {
-     "w": "logomachy",
-     "lvl": 5
+     "w": "prologue",
+     "lvl": 3
     },
     {
-     "w": "logophile",
+     "w": "epilogue",
      "lvl": 3
     },
     {
@@ -2247,12 +2247,12 @@
      "lvl": 2
     },
     {
-     "w": "pathognomonic",
-     "lvl": 5
+     "w": "telepathy",
+     "lvl": 4
     },
     {
-     "w": "allopathic",
-     "lvl": 4
+     "w": "psychopath",
+     "lvl": 3
     }
    ]
   },
@@ -2275,15 +2275,15 @@
      "lvl": 3
     },
     {
-     "w": "oenophile",
-     "lvl": 4
+     "w": "philosophical",
+     "lvl": 2
     },
     {
-     "w": "philtre",
-     "lvl": 4
+     "w": "philharmonic",
+     "lvl": 3
     },
     {
-     "w": "philhellene",
+     "w": "audiophile",
      "lvl": 4
     },
     {
@@ -2291,11 +2291,11 @@
      "lvl": 2
     },
     {
-     "w": "philoprogenitive",
-     "lvl": 5
+     "w": "cinephile",
+     "lvl": 4
     },
     {
-     "w": "philomath",
+     "w": "haemophilia",
      "lvl": 4
     },
     {
@@ -2331,24 +2331,24 @@
      "lvl": 3
     },
     {
-     "w": "diachronic",
-     "lvl": 4
+     "w": "crony",
+     "lvl": 3
     },
     {
      "w": "chronology",
      "lvl": 1
     },
     {
-     "w": "isochronous",
-     "lvl": 5
+     "w": "synchronise",
+     "lvl": 3
     },
     {
      "w": "chronograph",
      "lvl": 3
     },
     {
-     "w": "chronogram",
-     "lvl": 5
+     "w": "chronic",
+     "lvl": 2
     }
    ]
   },
@@ -2383,12 +2383,12 @@
      "lvl": 1
     },
     {
-     "w": "ochlocracy",
-     "lvl": 5
+     "w": "bureaucracy",
+     "lvl": 3
     },
     {
-     "w": "kakistocracy",
-     "lvl": 5
+     "w": "meritocracy",
+     "lvl": 4
     },
     {
      "w": "gerontocracy",
@@ -2435,16 +2435,16 @@
      "lvl": 1
     },
     {
-     "w": "diarchy",
-     "lvl": 4
+     "w": "anarchy",
+     "lvl": 3
     },
     {
-     "w": "archon",
-     "lvl": 4
+     "w": "monarchy",
+     "lvl": 2
     },
     {
-     "w": "tetrarch",
-     "lvl": 4
+     "w": "patriarchy",
+     "lvl": 3
     }
    ]
   },
@@ -2475,7 +2475,7 @@
      "lvl": 3
     },
     {
-     "w": "ideogram",
+     "w": "monograph",
      "lvl": 3
     },
     {
@@ -2483,24 +2483,24 @@
      "lvl": 3
     },
     {
-     "w": "lipogram",
-     "lvl": 5
-    },
-    {
-     "w": "cryptogram",
+     "w": "choreography",
      "lvl": 3
     },
     {
-     "w": "graphology",
+     "w": "cartography",
+     "lvl": 4
+    },
+    {
+     "w": "topography",
      "lvl": 3
     }
    ]
   },
   {
    "id": "morph",
-   "name": "morphe · form",
+   "name": "morphe · forma · form",
    "origin": "greek",
-   "note": "From Greek morphe, form, shape",
+   "note": "From Greek morphe, form, shape, and Latin forma, form",
    "words": [
     {
      "w": "amorphous",
@@ -2515,16 +2515,16 @@
      "lvl": 2
     },
     {
-     "w": "polymorphous",
-     "lvl": 4
+     "w": "morph",
+     "lvl": 3
     },
     {
      "w": "morphology",
      "lvl": 3
     },
     {
-     "w": "zoomorphic",
-     "lvl": 4
+     "w": "formative",
+     "lvl": 3
     },
     {
      "w": "isomorphic",
@@ -2535,7 +2535,7 @@
      "lvl": 3
     },
     {
-     "w": "ectomorph",
+     "w": "morphine",
      "lvl": 3
     },
     {
@@ -2571,20 +2571,20 @@
      "lvl": 1
     },
     {
-     "w": "pantechnicon",
-     "lvl": 5
+     "w": "pandemic",
+     "lvl": 2
     },
     {
-     "w": "pantograph",
-     "lvl": 4
+     "w": "panorama",
+     "lvl": 3
     },
     {
      "w": "panopticon",
      "lvl": 3
     },
     {
-     "w": "panoptic",
-     "lvl": 4
+     "w": "pantomime",
+     "lvl": 3
     },
     {
      "w": "pantheism",
@@ -2607,12 +2607,12 @@
      "lvl": 1
     },
     {
-     "w": "euphuism",
-     "lvl": 5
+     "w": "eugenics",
+     "lvl": 4
     },
     {
-     "w": "eupeptic",
-     "lvl": 5
+     "w": "dysfunctional",
+     "lvl": 3
     },
     {
      "w": "eudaimonia",
@@ -2635,8 +2635,8 @@
      "lvl": 1
     },
     {
-     "w": "dysphemism",
-     "lvl": 4
+     "w": "evangelist",
+     "lvl": 3
     }
    ]
   },
@@ -2659,12 +2659,12 @@
      "lvl": 3
     },
     {
-     "w": "antiphon",
+     "w": "phonics",
      "lvl": 4
     },
     {
-     "w": "euphony",
-     "lvl": 3
+     "w": "megaphone",
+     "lvl": 4
     },
     {
      "w": "phonology",
@@ -2690,13 +2690,13 @@
   },
   {
    "id": "theos",
-   "name": "theos · god",
+   "name": "theos · deus · god",
    "origin": "greek",
-   "note": "From Greek theos, god",
+   "note": "From Greek theos, god, and Latin deus, god",
    "words": [
     {
-     "w": "theurgy",
-     "lvl": 5
+     "w": "atheism",
+     "lvl": 3
     },
     {
      "w": "theology",
@@ -2719,20 +2719,20 @@
      "lvl": 4
     },
     {
-     "w": "theogony",
-     "lvl": 5
+     "w": "theism",
+     "lvl": 4
     },
     {
-     "w": "theophany",
-     "lvl": 5
+     "w": "deity",
+     "lvl": 2
     },
     {
      "w": "theosophy",
      "lvl": 4
     },
     {
-     "w": "apotheosise",
-     "lvl": 5
+     "w": "deify",
+     "lvl": 4
     }
    ]
   },
@@ -2771,16 +2771,16 @@
      "lvl": 2
     },
     {
-     "w": "demos",
-     "lvl": 3
+     "w": "democratise",
+     "lvl": 4
     },
     {
-     "w": "demarchy",
-     "lvl": 5
+     "w": "epidemic",
+     "lvl": 2
     },
     {
-     "w": "demonym",
-     "lvl": 3
+     "w": "demographic",
+     "lvl": 2
     }
    ]
   },
@@ -2799,8 +2799,8 @@
      "lvl": 1
     },
     {
-     "w": "prosopagnosia",
-     "lvl": 5
+     "w": "cognizant",
+     "lvl": 4
     },
     {
      "w": "gnostic",
@@ -2815,16 +2815,16 @@
      "lvl": 4
     },
     {
-     "w": "gnomon",
-     "lvl": 4
+     "w": "cognition",
+     "lvl": 3
     },
     {
      "w": "prognosticate",
      "lvl": 3
     },
     {
-     "w": "anagnorisis",
-     "lvl": 5
+     "w": "ignoramus",
+     "lvl": 4
     },
     {
      "w": "gnosis",
@@ -2834,16 +2834,16 @@
   },
   {
    "id": "anthrop",
-   "name": "anthropos · human",
+   "name": "anthropos · homo · human",
    "origin": "greek",
-   "note": "From Greek anthropos, human being",
+   "note": "From Greek anthropos, human being, and Latin homo (humanus), human",
    "words": [
     {
      "w": "misanthrope",
      "lvl": 2
     },
     {
-     "w": "lycanthrope",
+     "w": "humanist",
      "lvl": 3
     },
     {
@@ -2855,7 +2855,7 @@
      "lvl": 3
     },
     {
-     "w": "anthropophagy",
+     "w": "hominid",
      "lvl": 4
     },
     {
@@ -2871,8 +2871,8 @@
      "lvl": 2
     },
     {
-     "w": "therianthropic",
-     "lvl": 5
+     "w": "homunculus",
+     "lvl": 4
     },
     {
      "w": "anthropocene",
@@ -2915,16 +2915,16 @@
      "lvl": 2
     },
     {
-     "w": "catabolic",
+     "w": "parlance",
+     "lvl": 4
+    },
+    {
+     "w": "metabolism",
+     "lvl": 2
+    },
+    {
+     "w": "ballistic",
      "lvl": 3
-    },
-    {
-     "w": "amphibology",
-     "lvl": 5
-    },
-    {
-     "w": "bolide",
-     "lvl": 5
     }
    ]
   },
@@ -2943,8 +2943,8 @@
      "lvl": 3
     },
     {
-     "w": "phosphene",
-     "lvl": 5
+     "w": "phenomenon",
+     "lvl": 2
     },
     {
      "w": "diaphanous",
@@ -2955,8 +2955,8 @@
      "lvl": 2
     },
     {
-     "w": "hierophant",
-     "lvl": 5
+     "w": "phantom",
+     "lvl": 2
     },
     {
      "w": "phantasmagoria",
@@ -2967,8 +2967,8 @@
      "lvl": 3
     },
     {
-     "w": "phenomenology",
-     "lvl": 5
+     "w": "fanciful",
+     "lvl": 4
     },
     {
      "w": "emphatic",
@@ -2995,28 +2995,28 @@
      "lvl": 4
     },
     {
-     "w": "toponym",
+     "w": "misnomer",
      "lvl": 4
     },
     {
-     "w": "metonymy",
-     "lvl": 5
+     "w": "nomenclature",
+     "lvl": 3
     },
     {
-     "w": "retronym",
-     "lvl": 4
+     "w": "anonymity",
+     "lvl": 3
     },
     {
      "w": "onomatopoeia",
      "lvl": 2
     },
     {
-     "w": "onomastics",
-     "lvl": 5
+     "w": "homonym",
+     "lvl": 4
     },
     {
-     "w": "paronomasia",
-     "lvl": 5
+     "w": "acronym",
+     "lvl": 3
     },
     {
      "w": "synonymous",
@@ -3055,20 +3055,20 @@
      "lvl": 2
     },
     {
-     "w": "anatomise",
-     "lvl": 3
-    },
-    {
-     "w": "phlebotomy",
+     "w": "vasectomy",
      "lvl": 4
     },
     {
-     "w": "trichotomy",
+     "w": "mastectomy",
      "lvl": 4
     },
     {
-     "w": "tmesis",
-     "lvl": 5
+     "w": "atomise",
+     "lvl": 4
+    },
+    {
+     "w": "anatomy",
+     "lvl": 2
     }
    ]
   },
@@ -3107,12 +3107,12 @@
      "lvl": 4
     },
     {
-     "w": "cryptogam",
-     "lvl": 5
+     "w": "cryptocurrency",
+     "lvl": 3
     },
     {
-     "w": "cryptonym",
-     "lvl": 4
+     "w": "encryption",
+     "lvl": 3
     },
     {
      "w": "cryptid",
@@ -3139,32 +3139,32 @@
      "lvl": 1
     },
     {
-     "w": "peripeteia",
+     "w": "proscenium",
      "lvl": 4
     },
     {
-     "w": "hamartia",
+     "w": "thespian",
      "lvl": 4
     },
     {
-     "w": "deuteragonist",
-     "lvl": 5
+     "w": "protagonist",
+     "lvl": 2
     },
     {
      "w": "bathos",
      "lvl": 4
     },
     {
-     "w": "mimesis",
-     "lvl": 5
+     "w": "histrionic",
+     "lvl": 4
     },
     {
-     "w": "agon",
-     "lvl": 5
+     "w": "deus-ex-machina",
+     "lvl": 4
     },
     {
-     "w": "stichomythia",
-     "lvl": 5
+     "w": "antagonist",
+     "lvl": 3
     }
    ]
   },
@@ -3175,44 +3175,44 @@
    "note": "Themed: rhetorical figures named in Greek",
    "words": [
     {
-     "w": "litotes",
-     "lvl": 5
+     "w": "paradox",
+     "lvl": 2
     },
     {
      "w": "antithesis",
      "lvl": 3
     },
     {
-     "w": "periphrasis",
-     "lvl": 5
+     "w": "allegory",
+     "lvl": 3
     },
     {
      "w": "synecdoche",
      "lvl": 4
     },
     {
-     "w": "anaphora",
-     "lvl": 4
+     "w": "anecdote",
+     "lvl": 3
     },
     {
      "w": "oxymoron",
      "lvl": 1
     },
     {
-     "w": "pleonasm",
+     "w": "epithet",
+     "lvl": 3
+    },
+    {
+     "w": "trope",
+     "lvl": 3
+    },
+    {
+     "w": "rhetorical",
+     "lvl": 3
+    },
+    {
+     "w": "ellipsis",
      "lvl": 4
-    },
-    {
-     "w": "catachresis",
-     "lvl": 5
-    },
-    {
-     "w": "chiasmus",
-     "lvl": 5
-    },
-    {
-     "w": "zeugma",
-     "lvl": 5
     }
    ]
   },
@@ -3235,8 +3235,8 @@
      "lvl": 2
     },
     {
-     "w": "polysemous",
-     "lvl": 5
+     "w": "polygamy",
+     "lvl": 3
     },
     {
      "w": "polyphonic",
@@ -3247,20 +3247,20 @@
      "lvl": 3
     },
     {
-     "w": "polyvalent",
-     "lvl": 3
+     "w": "polyamory",
+     "lvl": 4
     },
     {
      "w": "polyhedron",
      "lvl": 2
     },
     {
-     "w": "polychromatic",
+     "w": "polytechnic",
      "lvl": 3
     },
     {
-     "w": "polyandry",
-     "lvl": 4
+     "w": "polygon",
+     "lvl": 3
     }
    ]
   },
@@ -3275,8 +3275,8 @@
      "lvl": 1
     },
     {
-     "w": "ecumenopolis",
-     "lvl": 5
+     "w": "metropolis",
+     "lvl": 3
     },
     {
      "w": "acropolis",
@@ -3295,8 +3295,8 @@
      "lvl": 3
     },
     {
-     "w": "cosmopolite",
-     "lvl": 4
+     "w": "geopolitical",
+     "lvl": 3
     },
     {
      "w": "politic",
@@ -3351,8 +3351,8 @@
      "lvl": 3
     },
     {
-     "w": "ataraxia",
-     "lvl": 5
+     "w": "cynic",
+     "lvl": 3
     },
     {
      "w": "epicurean",
@@ -3431,7 +3431,7 @@
      "lvl": 4
     },
     {
-     "w": "arriviste",
+     "w": "protege",
      "lvl": 4
     },
     {
@@ -3487,16 +3487,16 @@
      "lvl": 3
     },
     {
-     "w": "tristesse",
-     "lvl": 5
-    },
-    {
-     "w": "amour-propre",
+     "w": "joie-de-vivre",
      "lvl": 4
     },
     {
-     "w": "ressentiment",
-     "lvl": 5
+     "w": "je-ne-sais-quoi",
+     "lvl": 4
+    },
+    {
+     "w": "deja-vu",
+     "lvl": 3
     },
     {
      "w": "nonchalance",
@@ -3515,15 +3515,15 @@
      "lvl": 3
     },
     {
-     "w": "badinage",
+     "w": "faux-pas",
+     "lvl": 2
+    },
+    {
+     "w": "mot-juste",
      "lvl": 4
     },
     {
-     "w": "persiflage",
-     "lvl": 5
-    },
-    {
-     "w": "raillery",
+     "w": "bon-mot",
      "lvl": 3
     },
     {
@@ -3535,8 +3535,8 @@
      "lvl": 1
     },
     {
-     "w": "causerie",
-     "lvl": 5
+     "w": "double-entendre",
+     "lvl": 4
     },
     {
      "w": "bonhomie",
@@ -3563,8 +3563,8 @@
      "lvl": 3
     },
     {
-     "w": "jacquerie",
-     "lvl": 5
+     "w": "dossier",
+     "lvl": 3
     },
     {
      "w": "detente",
@@ -3575,28 +3575,28 @@
      "lvl": 4
     },
     {
-     "w": "frondeur",
-     "lvl": 5
+     "w": "fait-accompli",
+     "lvl": 4
     },
     {
      "w": "laissez-faire",
      "lvl": 3
     },
     {
-     "w": "dirigisme",
-     "lvl": 5
+     "w": "carte-blanche",
+     "lvl": 3
     },
     {
-     "w": "demarche",
-     "lvl": 5
+     "w": "communique",
+     "lvl": 4
     },
     {
      "w": "coterie",
      "lvl": 4
     },
     {
-     "w": "lese-majesty",
-     "lvl": 5
+     "w": "entente",
+     "lvl": 4
     }
    ]
   },
@@ -3671,15 +3671,15 @@
      "lvl": 3
     },
     {
-     "w": "degustation",
+     "w": "sommelier",
+     "lvl": 4
+    },
+    {
+     "w": "gourmet",
      "lvl": 3
     },
     {
-     "w": "digestif",
-     "lvl": 3
-    },
-    {
-     "w": "gastronome",
+     "w": "a-la-carte",
      "lvl": 3
     },
     {
@@ -3691,8 +3691,8 @@
      "lvl": 4
     },
     {
-     "w": "comestible",
-     "lvl": 4
+     "w": "haute-cuisine",
+     "lvl": 3
     }
    ]
   },
@@ -3715,8 +3715,8 @@
      "lvl": 1
     },
     {
-     "w": "enfilade",
-     "lvl": 5
+     "w": "barrage",
+     "lvl": 3
     },
     {
      "w": "materiel",
@@ -3767,7 +3767,7 @@
      "lvl": 3
     },
     {
-     "w": "roue",
+     "w": "femme-fatale",
      "lvl": 4
     },
     {
@@ -3775,8 +3775,8 @@
      "lvl": 3
     },
     {
-     "w": "billet-doux",
-     "lvl": 5
+     "w": "chaperone",
+     "lvl": 3
     },
     {
      "w": "dalliance",
@@ -3807,8 +3807,8 @@
      "lvl": 2
     },
     {
-     "w": "porte-cochere",
-     "lvl": 5
+     "w": "boulevard",
+     "lvl": 2
     },
     {
      "w": "esplanade",
@@ -3819,12 +3819,12 @@
      "lvl": 3
     },
     {
-     "w": "auberge",
-     "lvl": 4
+     "w": "promenade",
+     "lvl": 3
     },
     {
-     "w": "banlieue",
-     "lvl": 5
+     "w": "faubourg",
+     "lvl": 4
     },
     {
      "w": "pied-a-terre",
@@ -3835,8 +3835,8 @@
      "lvl": 3
     },
     {
-     "w": "oubliette",
-     "lvl": 4
+     "w": "foyer",
+     "lvl": 3
     }
    ]
   },
@@ -3855,12 +3855,12 @@
      "lvl": 2
     },
     {
-     "w": "sitzfleisch",
-     "lvl": 5
+     "w": "angst",
+     "lvl": 3
     },
     {
-     "w": "weltschmerz",
-     "lvl": 4
+     "w": "worldview",
+     "lvl": 3
     },
     {
      "w": "gestalt",
@@ -3875,15 +3875,15 @@
      "lvl": 2
     },
     {
-     "w": "gemutlichkeit",
-     "lvl": 5
+     "w": "poltergeist",
+     "lvl": 4
     },
     {
-     "w": "weltanschauung",
-     "lvl": 5
+     "w": "earworm",
+     "lvl": 4
     },
     {
-     "w": "schwarmerei",
+     "w": "kaput",
      "lvl": 4
     }
    ]
@@ -3975,7 +3975,7 @@
      "lvl": 3
     },
     {
-     "w": "forsooth",
+     "w": "notwithstanding",
      "lvl": 3
     },
     {
@@ -3991,8 +3991,8 @@
    "note": "Themed: words borrowed from Old Norse",
    "words": [
     {
-     "w": "kenning",
-     "lvl": 4
+     "w": "berserk",
+     "lvl": 3
     },
     {
      "w": "hustings",
@@ -4007,7 +4007,7 @@
      "lvl": 2
     },
     {
-     "w": "wassail",
+     "w": "ransack",
      "lvl": 4
     },
     {
@@ -4047,7 +4047,7 @@
      "lvl": 1
     },
     {
-     "w": "forswear",
+     "w": "bemoan",
      "lvl": 4
     },
     {
@@ -4055,11 +4055,11 @@
      "lvl": 3
     },
     {
-     "w": "betoken",
+     "w": "beguile",
      "lvl": 4
     },
     {
-     "w": "bespeak",
+     "w": "bedevil",
      "lvl": 4
     },
     {
@@ -4067,8 +4067,8 @@
      "lvl": 3
     },
     {
-     "w": "behove",
-     "lvl": 4
+     "w": "belittle",
+     "lvl": 3
     },
     {
      "w": "forsake",
@@ -4095,8 +4095,8 @@
      "lvl": 2
     },
     {
-     "w": "lissom",
-     "lvl": 4
+     "w": "steadfast",
+     "lvl": 3
     },
     {
      "w": "unkempt",
@@ -4123,8 +4123,8 @@
      "lvl": 2
     },
     {
-     "w": "unwonted",
-     "lvl": 4
+     "w": "wayward",
+     "lvl": 3
     }
    ]
   },
@@ -4139,8 +4139,8 @@
      "lvl": 4
     },
     {
-     "w": "lickspittle",
-     "lvl": 5
+     "w": "kindred",
+     "lvl": 3
     },
     {
      "w": "thane",
@@ -4151,8 +4151,8 @@
      "lvl": 3
     },
     {
-     "w": "wight",
-     "lvl": 4
+     "w": "hearth",
+     "lvl": 3
     },
     {
      "w": "bairn",
@@ -4171,7 +4171,7 @@
      "lvl": 3
     },
     {
-     "w": "reeve",
+     "w": "kinsman",
      "lvl": 4
     }
    ]
@@ -4187,11 +4187,11 @@
      "lvl": 2
     },
     {
-     "w": "wold",
+     "w": "moorland",
      "lvl": 4
     },
     {
-     "w": "tarn",
+     "w": "knoll",
      "lvl": 4
     },
     {
@@ -4199,7 +4199,7 @@
      "lvl": 2
     },
     {
-     "w": "firth",
+     "w": "bracken",
      "lvl": 4
     },
     {
@@ -4207,19 +4207,19 @@
      "lvl": 4
     },
     {
-     "w": "lea",
+     "w": "copse",
      "lvl": 4
     },
     {
-     "w": "sward",
+     "w": "hedgerow",
      "lvl": 4
     },
     {
-     "w": "welkin",
-     "lvl": 5
+     "w": "thicket",
+     "lvl": 4
     },
     {
-     "w": "rime",
+     "w": "eventide",
      "lvl": 4
     }
    ]
@@ -4247,11 +4247,11 @@
      "lvl": 2
     },
     {
-     "w": "freebooter",
-     "lvl": 3
+     "w": "bumpkin",
+     "lvl": 4
     },
     {
-     "w": "wiseacre",
+     "w": "loiter",
      "lvl": 4
     },
     {
@@ -4267,8 +4267,8 @@
      "lvl": 2
     },
     {
-     "w": "keelhaul",
-     "lvl": 4
+     "w": "uproar",
+     "lvl": 3
     }
    ]
   },
@@ -4291,7 +4291,7 @@
      "lvl": 2
     },
     {
-     "w": "kibitzer",
+     "w": "schmooze",
      "lvl": 4
     },
     {
@@ -4299,7 +4299,7 @@
      "lvl": 3
     },
     {
-     "w": "schlimazel",
+     "w": "chutzpah",
      "lvl": 4
     },
     {
@@ -4311,8 +4311,8 @@
      "lvl": 4
     },
     {
-     "w": "kvell",
-     "lvl": 5
+     "w": "klutz",
+     "lvl": 4
     },
     {
      "w": "mensch",
@@ -4347,8 +4347,8 @@
      "lvl": 4
     },
     {
-     "w": "procrustean",
-     "lvl": 5
+     "w": "mnemonic",
+     "lvl": 4
     },
     {
      "w": "sisyphean",
@@ -4391,8 +4391,8 @@
      "lvl": 3
     },
     {
-     "w": "myrmidon",
-     "lvl": 4
+     "w": "odyssey",
+     "lvl": 3
     },
     {
      "w": "cassandra",
@@ -4407,8 +4407,8 @@
      "lvl": 4
     },
     {
-     "w": "nestor",
-     "lvl": 4
+     "w": "narcissist",
+     "lvl": 3
     },
     {
      "w": "adonis",
@@ -4431,15 +4431,15 @@
      "lvl": 2
     },
     {
-     "w": "pinchbeck",
-     "lvl": 5
+     "w": "maverick",
+     "lvl": 3
     },
     {
      "w": "machiavellian",
      "lvl": 1
     },
     {
-     "w": "philippic",
+     "w": "luddite",
      "lvl": 4
     },
     {
@@ -4483,8 +4483,8 @@
      "lvl": 3
     },
     {
-     "w": "panglossian",
-     "lvl": 5
+     "w": "utopian",
+     "lvl": 3
     },
     {
      "w": "lilliputian",
@@ -4499,8 +4499,8 @@
      "lvl": 1
     },
     {
-     "w": "rodomontade",
-     "lvl": 5
+     "w": "serendipity",
+     "lvl": 4
     },
     {
      "w": "pander",
@@ -4535,8 +4535,8 @@
      "lvl": 2
     },
     {
-     "w": "donnybrook",
-     "lvl": 4
+     "w": "meander",
+     "lvl": 3
     },
     {
      "w": "shanghai",
@@ -4587,8 +4587,8 @@
      "lvl": 3
     },
     {
-     "w": "pharisaical",
-     "lvl": 5
+     "w": "prodigal",
+     "lvl": 4
     },
     {
      "w": "mammon",
@@ -4603,8 +4603,8 @@
      "lvl": 4
     },
     {
-     "w": "simony",
-     "lvl": 4
+     "w": "behemoth",
+     "lvl": 3
     }
    ]
   },
@@ -4635,12 +4635,12 @@
      "lvl": 3
     },
     {
-     "w": "alembic",
-     "lvl": 5
+     "w": "alchemy",
+     "lvl": 3
     },
     {
-     "w": "mufti",
-     "lvl": 4
+     "w": "almanac",
+     "lvl": 3
     },
     {
      "w": "alcove",
@@ -4671,7 +4671,7 @@
      "lvl": 1
     },
     {
-     "w": "nabob",
+     "w": "cushy",
      "lvl": 4
     },
     {
@@ -4699,7 +4699,7 @@
      "lvl": 2
     },
     {
-     "w": "caravanserai",
+     "w": "pariah",
      "lvl": 4
     }
    ]
@@ -4715,8 +4715,8 @@
      "lvl": 3
     },
     {
-     "w": "potlatch",
-     "lvl": 4
+     "w": "taboo",
+     "lvl": 3
     },
     {
      "w": "boondocks",
@@ -4731,8 +4731,8 @@
      "lvl": 4
     },
     {
-     "w": "mugwump",
-     "lvl": 4
+     "w": "tycoon",
+     "lvl": 3
     },
     {
      "w": "honcho",
@@ -4779,7 +4779,7 @@
      "lvl": 3
     },
     {
-     "w": "inamorata",
+     "w": "bravado",
      "lvl": 4
     },
     {
@@ -4787,8 +4787,8 @@
      "lvl": 4
     },
     {
-     "w": "sprezzatura",
-     "lvl": 5
+     "w": "fiasco",
+     "lvl": 3
     },
     {
      "w": "bravura",

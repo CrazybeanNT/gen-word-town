@@ -225,60 +225,56 @@
    ]
   },
   {
-   "w": "obloquy",
+   "w": "colloquium",
    "group": "loqui",
-   "lvl": 5,
+   "lvl": 4,
    "pos": "noun",
-   "say": "OB-luh-kwee",
-   "m": "harsh public abuse and the disgrace it brings",
-   "ex": "The minister resigned amid a storm of obloquy over the expenses scandal.",
-   "gap": "After the leaked emails, she faced months of public ___, her name dragged through every newspaper.",
+   "say": "kuh-LOH-kwee-um",
+   "m": "an academic meeting where experts discuss a topic",
+   "ex": "Physicists from six countries argued about dark matter at the colloquium.",
+   "gap": "The university hosted a two-day ___ where scholars read papers and debated each other's findings.",
    "syn": [
     {
-     "w": "vilification",
-     "m": "abusive attack on a reputation"
+     "w": "symposium",
+     "m": "meeting to discuss a subject"
     },
     {
-     "w": "opprobrium",
-     "m": "harsh public criticism"
-    },
-    {
-     "w": "disgrace",
-     "m": "loss of respect"
+     "w": "conference",
+     "m": "formal meeting for discussion"
     }
    ],
-   "ant": [
-    {
-     "w": "praise",
-     "m": "words of approval"
-    },
-    {
-     "w": "acclaim",
-     "m": "enthusiastic public approval"
-    }
-   ],
+   "ant": [],
    "near": [
     {
-     "w": "obliquity",
-     "m": "indirectness; slant"
+     "w": "colloquialism",
+     "m": "informal word or phrase"
     }
    ]
   },
   {
-   "w": "somniloquy",
+   "w": "ventriloquist",
    "group": "loqui",
    "lvl": 4,
    "pos": "noun",
-   "say": "som-NIL-uh-kwee",
-   "m": "talking in one's sleep",
-   "ex": "Her somniloquy kept her roommate awake, mostly mumbled shopping lists.",
-   "gap": "Fast asleep but chatting away, he never recalled his ___ in the morning, though his wife heard every word.",
-   "syn": [],
+   "say": "ven-TRIL-uh-kwist",
+   "m": "performer who makes a puppet seem to talk",
+   "ex": "The ventriloquist sipped a glass of water while his dummy kept singing.",
+   "gap": "Her lips never moved, yet the wooden dummy on her knee seemed to chat away; she was the best ___ at the fair.",
+   "syn": [
+    {
+     "w": "engastrimyth",
+     "m": "old word for a voice-thrower"
+    },
+    {
+     "w": "voice-thrower",
+     "m": "makes a voice seem elsewhere"
+    }
+   ],
    "ant": [],
    "near": [
     {
-     "w": "soliloquy",
-     "m": "speech to oneself on stage"
+     "w": "puppeteer",
+     "m": "works puppets by hand or strings"
     }
    ]
   },
@@ -413,42 +409,38 @@
    ]
   },
   {
-   "w": "malediction",
+   "w": "benefactor",
    "group": "benemale",
    "lvl": 3,
    "pos": "noun",
-   "say": "mal-uh-DIK-shun",
-   "m": "a curse",
-   "ex": "The witch muttered a malediction as the villagers drove her away.",
-   "gap": "Wronged and furious, the old sorcerer spat out a ___ upon the house and all its heirs.",
+   "say": "BEN-uh-fak-ter",
+   "m": "a person who gives money or help",
+   "ex": "An anonymous benefactor paid off the whole school's lunch debt.",
+   "gap": "The new library wing is named after the generous ___ who paid for every brick of it.",
    "syn": [
     {
-     "w": "curse",
-     "m": "words wishing evil on someone"
+     "w": "patron",
+     "m": "gives money or support"
     },
     {
-     "w": "imprecation",
-     "m": "a spoken curse"
+     "w": "philanthropist",
+     "m": "gives money to good causes"
     },
     {
-     "w": "anathema",
-     "m": "a formal curse"
+     "w": "donor",
+     "m": "gives money or goods"
     }
    ],
    "ant": [
     {
-     "w": "benediction",
-     "m": "a blessing"
-    },
-    {
-     "w": "blessing",
-     "m": "words asking divine favour"
+     "w": "malefactor",
+     "m": "person who does wrong"
     }
    ],
    "near": [
     {
-     "w": "valediction",
-     "m": "a farewell speech"
+     "w": "beneficiary",
+     "m": "person who receives a benefit"
     }
    ]
   },
@@ -605,38 +597,33 @@
    ]
   },
   {
-   "w": "benison",
+   "w": "malcontent",
    "group": "benemale",
-   "lvl": 5,
+   "lvl": 4,
    "pos": "noun",
-   "say": "BEN-uh-zun",
-   "m": "a blessing (old-fashioned)",
-   "ex": "The old farmer called the spring rain a benison from heaven.",
-   "gap": "In the parched valley, the first autumn rain fell like a ___ from heaven.",
+   "say": "MAL-kun-tent",
+   "m": "a person always dissatisfied and ready to rebel",
+   "ex": "A handful of malcontents booed every decision the committee made.",
+   "gap": "Nothing ever pleased him; the office ___ grumbled about the pay, the coffee and the colour of the walls.",
    "syn": [
     {
-     "w": "blessing",
-     "m": "words asking divine favour"
+     "w": "grumbler",
+     "m": "person who complains"
     },
     {
-     "w": "benediction",
-     "m": "a spoken blessing"
-    }
-   ],
-   "ant": [
-    {
-     "w": "curse",
-     "m": "words wishing evil on someone"
+     "w": "complainer",
+     "m": "person who complains often"
     },
     {
-     "w": "malediction",
-     "m": "a curse"
+     "w": "grouch",
+     "m": "bad-tempered complainer"
     }
    ],
+   "ant": [],
    "near": [
     {
-     "w": "venison",
-     "m": "deer meat"
+     "w": "discontent",
+     "m": "feeling of dissatisfaction"
     }
    ]
   },
@@ -845,34 +832,42 @@
    ]
   },
   {
-   "w": "malversation",
+   "w": "conversant",
    "group": "vert",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "mal-ver-SAY-shun",
-   "m": "corrupt conduct or misuse of funds in office",
-   "ex": "The minister was jailed for malversation of the flood-relief fund.",
-   "gap": "The inquiry found the treasurer guilty of ___, having quietly funnelled public money into his own accounts.",
+   "lvl": 4,
+   "pos": "adj",
+   "say": "kun-VER-sunt",
+   "m": "familiar with or knowledgeable about",
+   "ex": "She is conversant with three programming languages and two dead ones.",
+   "gap": "Before the trial, the lawyer made sure she was fully ___ with every detail of the case file.",
    "syn": [
     {
-     "w": "corruption",
-     "m": "dishonesty for gain"
+     "w": "familiar",
+     "m": "knowing something well"
     },
     {
-     "w": "graft",
-     "m": "corrupt gain from public office"
+     "w": "versed",
+     "m": "experienced or skilled in"
+    },
+    {
+     "w": "acquainted",
+     "m": "having knowledge of"
     }
    ],
    "ant": [
     {
-     "w": "probity",
-     "m": "honesty and decency"
+     "w": "unfamiliar",
+     "m": "not knowing about"
+    },
+    {
+     "w": "ignorant",
+     "m": "lacking knowledge"
     }
    ],
    "near": [
     {
-     "w": "malfeasance",
-     "m": "wrongdoing by an official"
+     "w": "conversational",
+     "m": "like informal talk"
     }
    ]
   },
@@ -913,68 +908,73 @@
    ]
   },
   {
-   "w": "tergiversate",
-   "group": "vert",
-   "lvl": 5,
-   "pos": "verb",
-   "say": "TER-jiv-er-sate",
-   "m": "to keep switching sides or dodging",
-   "ex": "Pressed on the policy, the senator tergiversated for twenty minutes.",
-   "gap": "Having backed the bypass in March and opposed it in June, the senator continued to ___ when reporters asked.",
-   "syn": [
-    {
-     "w": "equivocate",
-     "m": "speak vaguely to dodge truth"
-    },
-    {
-     "w": "prevaricate",
-     "m": "avoid giving a straight answer"
-    },
-    {
-     "w": "vacillate",
-     "m": "waver between positions"
-    }
-   ],
-   "ant": [],
-   "near": []
-  },
-  {
-   "w": "controvert",
+   "w": "adversarial",
    "group": "vert",
    "lvl": 4,
-   "pos": "verb",
-   "say": "KON-truh-vert",
-   "m": "to deny or dispute, esp. by argument",
-   "ex": "No scientist has managed to controvert her findings.",
-   "gap": "Every figure was backed by receipts, so not even the angriest shareholder could ___ the auditor's report.",
+   "pos": "adj",
+   "say": "ad-ver-SAIR-ee-ul",
+   "m": "involving opposition or conflict between sides",
+   "ex": "The once-friendly talks turned adversarial after the first leak.",
+   "gap": "In an ___ legal system, two opposing sides fight their case before a neutral judge.",
    "syn": [
     {
-     "w": "dispute",
-     "m": "question the truth of"
+     "w": "antagonistic",
+     "m": "showing active hostility"
     },
     {
-     "w": "contradict",
-     "m": "assert the opposite of"
+     "w": "hostile",
+     "m": "unfriendly and opposed"
     },
     {
-     "w": "rebut",
-     "m": "argue against and disprove"
+     "w": "confrontational",
+     "m": "tending to confront"
     }
    ],
    "ant": [
     {
-     "w": "confirm",
-     "m": "show to be true"
+     "w": "cooperative",
+     "m": "working together"
     },
     {
-     "w": "corroborate",
-     "m": "back up with evidence"
+     "w": "collaborative",
+     "m": "working jointly"
+    },
+    {
+     "w": "conciliatory",
+     "m": "aiming to make peace"
     }
    ],
    "near": [
     {
-     "w": "convert",
-     "m": "change in form or belief"
+     "w": "adverse",
+     "m": "harmful or unfavourable"
+    }
+   ]
+  },
+  {
+   "w": "traverse",
+   "group": "vert",
+   "lvl": 2,
+   "pos": "verb",
+   "say": "truh-VURS",
+   "m": "to travel across or through",
+   "ex": "Camel trains once traversed the desert in forty days.",
+   "gap": "Hikers need three days to ___ the glacier from one side of the valley to the other.",
+   "syn": [
+    {
+     "w": "cross",
+     "m": "go from one side to the other"
+    },
+    {
+     "w": "journey across",
+     "m": "travel from side to side"
+    }
+   ],
+   "ant": [],
+   "near": [
+    {
+     "w": "transverse",
+     "m": "lying across"
     }
    ]
   },
@@ -1428,29 +1428,46 @@
    ]
   },
   {
-   "w": "affiance",
+   "w": "bona-fide",
    "group": "fid",
-   "lvl": 4,
-   "pos": "verb",
-   "say": "uh-FY-uns",
-   "m": "to promise in marriage; betroth",
-   "ex": "The princess was affianced to a duke she had never met.",
-   "gap": "The two families agreed to ___ their children before either was old enough to object.",
+   "lvl": 3,
+   "pos": "adj",
+   "say": "boh-nuh-FYDE",
+   "m": "genuine; real; made in good faith",
+   "ex": "The dusty sketch in the attic turned out to be a bona-fide Rembrandt.",
+   "gap": "After years of bit parts and failed auditions, she was finally a ___ star with her name above the title.",
    "syn": [
     {
-     "w": "betroth",
-     "m": "promise in marriage"
+     "w": "genuine",
+     "m": "truly what it seems"
     },
     {
-     "w": "engage",
-     "m": "promise to marry"
+     "w": "authentic",
+     "m": "real, not fake"
+    },
+    {
+     "w": "legitimate",
+     "m": "lawful and genuine"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "fake",
+     "m": "not genuine"
+    },
+    {
+     "w": "sham",
+     "m": "pretended, false"
+    },
+    {
+     "w": "counterfeit",
+     "m": "made as a fraudulent copy"
+    }
+   ],
    "near": [
     {
-     "w": "affiliate",
-     "m": "officially attach or connect"
+     "w": "bona fides",
+     "m": "proof of good faith"
     }
    ]
   },
@@ -1649,25 +1666,38 @@
    ]
   },
   {
-   "w": "animalcule",
+   "w": "unanimous",
    "group": "anim",
-   "lvl": 4,
-   "pos": "noun",
-   "say": "an-uh-MAL-kyool",
-   "m": "a microscopic animal (old term)",
-   "ex": "Leeuwenhoek was the first to see animalcules swimming in pond water.",
-   "gap": "Peering through his homemade lens in 1676, the Dutch draper saw a tiny ___ wriggling in a drop of rainwater.",
+   "lvl": 2,
+   "pos": "adj",
+   "say": "yoo-NAN-ih-mus",
+   "m": "agreed by everyone involved",
+   "ex": "The jury's verdict was unanimous: guilty on every count.",
+   "gap": "Not a single member voted against it; the board's decision to sack the coach was ___.",
    "syn": [
     {
-     "w": "microorganism",
-     "m": "living thing seen by microscope"
+     "w": "united",
+     "m": "joined in agreement"
+    },
+    {
+     "w": "of one mind",
+     "m": "all thinking alike"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "divided",
+     "m": "split in opinion"
+    },
+    {
+     "w": "split",
+     "m": "disagreeing in camps"
+    }
+   ],
    "near": [
     {
-     "w": "molecule",
-     "m": "smallest unit of a compound"
+     "w": "anonymous",
+     "m": "with no name given"
     }
    ]
   },
@@ -1708,82 +1738,73 @@
    ]
   },
   {
-   "w": "longanimity",
+   "w": "animosity",
    "group": "anim",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "noun",
-   "say": "long-guh-NIM-uh-tee",
-   "m": "patient endurance of hardship or insult",
-   "ex": "The nurse bore the patient's insults with saintly longanimity.",
-   "gap": "Waiting nine years for the slow-moving council to approve the bridge required real ___.",
+   "say": "an-ih-MOS-ih-tee",
+   "m": "strong hostility or dislike",
+   "ex": "Years of animosity between the brothers melted at their mother's bedside.",
+   "gap": "There was no love lost between the rival chefs; their ___ dated back to a stolen recipe twenty years ago.",
    "syn": [
     {
-     "w": "forbearance",
-     "m": "patient self-control"
+     "w": "hostility",
+     "m": "unfriendly opposition"
     },
     {
-     "w": "patience",
-     "m": "calmly putting up with delay"
+     "w": "enmity",
+     "m": "state of being enemies"
     },
     {
-     "w": "long-suffering",
-     "m": "patient endurance"
+     "w": "antipathy",
+     "m": "deep-seated dislike"
     }
    ],
    "ant": [
     {
-     "w": "impatience",
-     "m": "inability to wait calmly"
+     "w": "friendship",
+     "m": "mutual affection"
+    },
+    {
+     "w": "goodwill",
+     "m": "friendly feelings"
+    },
+    {
+     "w": "amity",
+     "m": "friendly relations"
     }
    ],
    "near": [
     {
-     "w": "longevity",
-     "m": "long life"
+     "w": "anonymity",
+     "m": "being unknown by name"
     }
    ]
   },
   {
-   "w": "animadversion",
+   "w": "animatronic",
    "group": "anim",
    "lvl": 4,
-   "pos": "noun",
-   "say": "an-uh-mad-VER-zhun",
-   "m": "harsh criticism or a critical remark",
-   "ex": "The reviewer's animadversions on the novel's ending caused a stir.",
-   "gap": "The professor's sharp ___ on her thesis stung, though every criticism was fair.",
+   "pos": "adj",
+   "say": "an-ih-muh-TRON-ik",
+   "m": "of a lifelike puppet moved by machinery",
+   "ex": "An animatronic dinosaur roared and swung its head at the museum entrance.",
+   "gap": "The theme park's ___ pirates blink, breathe and sway, driven by hidden motors and air pistons.",
    "syn": [
     {
-     "w": "criticism",
-     "m": "pointing out faults"
+     "w": "robotic",
+     "m": "like or using a robot"
     },
     {
-     "w": "censure",
-     "m": "strong formal disapproval"
-    },
-    {
-     "w": "rebuke",
-     "m": "sharp scolding"
-    },
-    {
-     "w": "stricture",
-     "m": "severe criticism"
+     "w": "mechanical",
+     "m": "worked by machinery"
     }
    ],
-   "ant": [
-    {
-     "w": "praise",
-     "m": "words of approval"
-    },
-    {
-     "w": "commendation",
-     "m": "formal praise"
-    }
-   ],
+   "ant": [],
    "near": [
     {
-     "w": "aversion",
-     "m": "strong dislike"
+     "w": "animated",
+     "m": "lively; drawn as a cartoon"
     }
    ]
   },
@@ -1912,84 +1933,101 @@
    ]
   },
   {
-   "w": "sequacious",
+   "w": "non-sequitur",
    "group": "sequi",
-   "lvl": 5,
-   "pos": "adj",
-   "say": "si-KWAY-shus",
-   "m": "inclined to follow others blindly",
-   "ex": "The sequacious fans echoed every word the influencer posted.",
-   "gap": "Lacking a single original thought, the ___ student adopted whatever theory his latest professor held.",
+   "lvl": 4,
+   "pos": "noun",
+   "say": "non-SEK-wih-ter",
+   "m": "a remark that doesn't follow from what came before",
+   "ex": "Mid-argument about the rent, he blurted out a non-sequitur about penguins.",
+   "gap": "Asked about the budget, the candidate replied with a ___ about his childhood dog that left reporters baffled.",
    "syn": [
     {
-     "w": "slavish",
-     "m": "copying without original thought"
+     "w": "irrelevance",
+     "m": "remark beside the point"
+    },
+    {
+     "w": "leap of logic",
+     "m": "conclusion with no basis"
+    }
+   ],
+   "ant": [],
+   "near": [
+    {
+     "w": "red herring",
+     "m": "distraction from the real issue"
+    }
+   ]
+  },
+  {
+   "w": "persecute",
+   "group": "sequi",
+   "lvl": 3,
+   "pos": "verb",
+   "say": "PUR-sih-kyoot",
+   "m": "to harass or punish cruelly, esp. for beliefs",
+   "ex": "The regime persecuted journalists who dared to print the truth.",
+   "gap": "For centuries, rulers chose to ___ minorities who refused the state religion, jailing and exiling them.",
+   "syn": [
+    {
+     "w": "oppress",
+     "m": "treat cruelly and unjustly"
+    },
+    {
+     "w": "victimise",
+     "m": "single out for cruel treatment"
+    },
+    {
+     "w": "harass",
+     "m": "pester and torment"
     }
    ],
    "ant": [
     {
-     "w": "independent",
-     "m": "thinking for oneself"
-    },
-    {
-     "w": "original",
-     "m": "new, not copied"
+     "w": "protect",
+     "m": "keep safe from harm"
     }
    ],
    "near": [
     {
-     "w": "sagacious",
-     "m": "wise and shrewd"
+     "w": "prosecute",
+     "m": "bring legal charges against"
     }
    ]
   },
   {
-   "w": "obsequies",
+   "w": "sectarian",
    "group": "sequi",
-   "lvl": 4,
-   "pos": "noun",
-   "say": "OB-suh-kweez",
-   "m": "funeral rites",
-   "ex": "The king's obsequies drew mourners from across the realm.",
-   "gap": "Black-clad mourners lined the cathedral steps for the late duchess's ___.",
+   "lvl": 3,
+   "pos": "adj",
+   "say": "sek-TAIR-ee-un",
+   "m": "rigidly loyal to one sect and hostile to others",
+   "ex": "Sectarian riots split the city along religious lines.",
+   "gap": "The ___ violence pitted rival religious factions against each other, street by street.",
    "syn": [
     {
-     "w": "funeral",
-     "m": "ceremony for the dead"
-    }
-   ],
-   "ant": [],
-   "near": [
-    {
-     "w": "obsequious",
-     "m": "too eager to please"
-    }
-   ]
-  },
-  {
-   "w": "sequela",
-   "group": "sequi",
-   "lvl": 4,
-   "pos": "noun",
-   "say": "si-KWEE-luh",
-   "m": "a condition left by an earlier illness",
-   "ex": "Chronic fatigue can be a sequela of glandular fever.",
-   "gap": "Hearing loss is a known ___ of childhood meningitis, lingering long after the infection clears.",
-   "syn": [
-    {
-     "w": "after-effect",
-     "m": "effect that follows later"
+     "w": "partisan",
+     "m": "strongly backing one side"
     },
     {
-     "w": "complication",
-     "m": "secondary medical problem"
+     "w": "factional",
+     "m": "of a faction in conflict"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "nonsectarian",
+     "m": "not tied to any sect"
+    },
+    {
+     "w": "ecumenical",
+     "m": "promoting unity among churches"
+    }
+   ],
    "near": [
     {
-     "w": "sequel",
-     "m": "later story continuing one"
+     "w": "secular",
+     "m": "not religious"
     }
    ]
   },
@@ -2177,50 +2215,38 @@
    ]
   },
   {
-   "w": "valediction",
+   "w": "indict",
    "group": "dic",
-   "lvl": 3,
-   "pos": "noun",
-   "say": "val-uh-DIK-shun",
-   "m": "a farewell, esp. a speech",
-   "ex": "His valediction to the class ended with a standing ovation.",
-   "gap": "On her last day before retiring, the long-serving principal gave a moving ___ at assembly.",
+   "lvl": 2,
+   "pos": "verb",
+   "say": "in-DITE",
+   "m": "to formally charge with a serious crime",
+   "ex": "A grand jury indicted the mayor on bribery charges.",
+   "gap": "Prosecutors gathered enough evidence for a grand jury to ___ the CEO on three counts of fraud.",
    "syn": [
     {
-     "w": "farewell",
-     "m": "act of saying goodbye"
+     "w": "charge",
+     "m": "formally accuse of a crime"
     },
     {
-     "w": "goodbye",
-     "m": "parting words"
-    },
-    {
-     "w": "adieu",
-     "m": "a goodbye"
+     "w": "accuse",
+     "m": "say someone did wrong"
     }
    ],
    "ant": [
     {
-     "w": "greeting",
-     "m": "words of welcome"
+     "w": "acquit",
+     "m": "declare not guilty"
     },
     {
-     "w": "welcome",
-     "m": "friendly greeting on arrival"
-    },
-    {
-     "w": "salutation",
-     "m": "a greeting"
+     "w": "exonerate",
+     "m": "clear of blame"
     }
    ],
    "near": [
     {
-     "w": "benediction",
-     "m": "a blessing"
-    },
-    {
-     "w": "validation",
-     "m": "confirmation"
+     "w": "indite",
+     "m": "to write or compose"
     }
    ]
   },
@@ -2437,64 +2463,78 @@
    ]
   },
   {
-   "w": "indite",
+   "w": "vindicate",
    "group": "dic",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "verb",
-   "say": "in-DITE",
-   "m": "to write or compose (old-fashioned)",
-   "ex": "The poet indited a sonnet to his absent love.",
-   "gap": "By candlelight, the old monk would carefully ___ long letters to his scattered brothers.",
+   "say": "VIN-dih-kayt",
+   "m": "to clear of blame or prove right",
+   "ex": "The new DNA test vindicated a man who had been jailed for twenty years.",
+   "gap": "Mocked for years, she hoped the telescope's results would finally ___ her strange prediction.",
    "syn": [
     {
-     "w": "write",
-     "m": "put words on paper"
+     "w": "exonerate",
+     "m": "free from blame"
     },
     {
-     "w": "compose",
-     "m": "create a piece of writing"
+     "w": "justify",
+     "m": "show to be right"
     },
     {
-     "w": "pen",
-     "m": "write by hand"
+     "w": "clear",
+     "m": "free from suspicion"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "incriminate",
+     "m": "make appear guilty"
+    },
+    {
+     "w": "discredit",
+     "m": "harm the reputation of"
+    }
+   ],
    "near": [
     {
-     "w": "indict",
-     "m": "formally charge with a crime"
+     "w": "vindictive",
+     "m": "seeking revenge"
     }
    ]
   },
   {
-   "w": "indicia",
+   "w": "valedictory",
    "group": "dic",
    "lvl": 4,
-   "pos": "noun",
-   "say": "in-DISH-ee-uh",
-   "m": "signs or indications (plural)",
-   "ex": "Bruises and torn clothing were clear indicia of a struggle.",
-   "gap": "Investigators argued that the frequent large cash deposits were ___ of money laundering.",
+   "pos": "adj",
+   "say": "val-uh-DIK-tuh-ree",
+   "m": "serving as a farewell",
+   "ex": "The retiring coach gave a tearful valedictory speech after the final match.",
+   "gap": "In her ___ address on the last day of term, the head teacher said goodbye after thirty years.",
    "syn": [
     {
-     "w": "signs",
-     "m": "things that show something"
+     "w": "farewell",
+     "m": "said or done at parting"
     },
     {
-     "w": "indications",
-     "m": "signs pointing to something"
-    },
-    {
-     "w": "markers",
-     "m": "signs that indicate"
+     "w": "parting",
+     "m": "done when leaving"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "inaugural",
+     "m": "marking a beginning"
+    },
+    {
+     "w": "maiden",
+     "m": "first of its kind"
+    }
+   ],
    "near": [
     {
-     "w": "indices",
-     "m": "plural of index"
+     "w": "valedictorian",
+     "m": "top student giving the farewell speech"
     }
    ]
   },
@@ -2526,59 +2566,86 @@
    ]
   },
   {
-   "w": "perambulate",
+   "w": "egress",
+   "group": "ambul",
+   "lvl": 4,
+   "pos": "noun",
+   "say": "EE-gres",
+   "m": "a way out; the act of leaving",
+   "ex": "Fire marshals checked every egress before the concert doors opened.",
+   "gap": "The building's only means of ___ was a narrow stairwell, so the fire inspector failed it.",
+   "syn": [
+    {
+     "w": "exit",
+     "m": "way out"
+    },
+    {
+     "w": "way out",
+     "m": "route for leaving"
+    },
+    {
+     "w": "departure",
+     "m": "act of leaving"
+    }
+   ],
+   "ant": [
+    {
+     "w": "ingress",
+     "m": "way in; entering"
+    },
+    {
+     "w": "entrance",
+     "m": "way in"
+    }
+   ],
+   "near": [
+    {
+     "w": "egregious",
+     "m": "shockingly bad"
+    }
+   ]
+  },
+  {
+   "w": "regress",
    "group": "ambul",
    "lvl": 3,
    "pos": "verb",
-   "say": "per-AM-byoo-late",
-   "m": "to walk or stroll around a place",
-   "ex": "Couples perambulated along the esplanade at sunset.",
-   "gap": "Each morning the old squire would ___ his estate on foot, inspecting every hedge and field.",
+   "say": "rih-GRES",
+   "m": "to return to an earlier, worse state",
+   "ex": "Under stress, the eight-year-old regressed to sucking his thumb.",
+   "gap": "Without regular practice, his piano skills began to ___ to the level of a beginner.",
    "syn": [
     {
-     "w": "stroll",
-     "m": "walk in a relaxed way"
+     "w": "revert",
+     "m": "go back to a former state"
     },
     {
-     "w": "walk",
-     "m": "go on foot"
+     "w": "relapse",
+     "m": "fall back into illness or habit"
     },
     {
-     "w": "wander",
-     "m": "walk without a set route"
-    },
-    {
-     "w": "saunter",
-     "m": "walk in a slow, easy way"
+     "w": "backslide",
+     "m": "slip back into bad ways"
     }
    ],
-   "ant": [],
-   "near": []
-  },
-  {
-   "w": "somnambulist",
-   "group": "ambul",
-   "lvl": 3,
-   "pos": "noun",
-   "say": "som-NAM-byoo-list",
-   "m": "a sleepwalker",
-   "ex": "The somnambulist made a sandwich and had no memory of it.",
-   "gap": "Found raiding the fridge at 3 am with her eyes shut, the ___ had no memory of it in the morning.",
-   "syn": [
+   "ant": [
     {
-     "w": "sleepwalker",
-     "m": "walks while asleep"
+     "w": "progress",
+     "m": "move forward"
     },
     {
-     "w": "noctambulist",
-     "m": "a sleepwalker"
+     "w": "advance",
+     "m": "move ahead"
+    },
+    {
+     "w": "improve",
+     "m": "get better"
     }
    ],
-   "ant": [],
    "near": [
     {
-     "w": "insomniac",
-     "m": "person who can't sleep"
+     "w": "digress",
+     "m": "stray from the topic"
     }
    ]
   },
@@ -2698,60 +2765,78 @@
    ]
   },
   {
-   "w": "circumambulate",
+   "w": "retrograde",
    "group": "ambul",
-   "lvl": 4,
-   "pos": "verb",
-   "say": "sur-kum-AM-byoo-late",
-   "m": "to walk all the way around",
-   "ex": "Pilgrims circumambulate the shrine seven times.",
-   "gap": "Following the ancient rite, the pilgrims would slowly ___ the sacred stone, walking a full circle.",
+   "lvl": 3,
+   "pos": "adj",
+   "say": "RET-ruh-grayd",
+   "m": "moving backward or back to a worse state",
+   "ex": "Scrapping the new bike lanes would be a retrograde step for the city.",
+   "gap": "Critics called the return to paper records a ___ step that undid years of progress.",
    "syn": [
     {
-     "w": "circle",
-     "m": "move all the way round"
+     "w": "backward",
+     "m": "directed to the rear"
     },
     {
-     "w": "round",
-     "m": "go around"
+     "w": "regressive",
+     "m": "returning to a less advanced state"
+    },
+    {
+     "w": "retrogressive",
+     "m": "going back to a worse state"
     }
    ],
-   "ant": [],
-   "near": [
+   "ant": [
     {
-     "w": "circumnavigate",
-     "m": "sail all the way around"
+     "w": "progressive",
+     "m": "favouring progress"
     },
     {
-     "w": "perambulate",
-     "m": "walk or stroll about a place"
+     "w": "forward",
+     "m": "toward the front"
+    }
+   ],
+   "near": [
+    {
+     "w": "retrospective",
+     "m": "looking back on the past"
     }
    ]
   },
   {
-   "w": "funambulist",
+   "w": "digress",
    "group": "ambul",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "fyoo-NAM-byoo-list",
-   "m": "a tightrope walker",
-   "ex": "The funambulist crossed the gorge on a wire, with no net below.",
-   "gap": "High above the circus ring, the ___ inched along the wire holding a long balancing pole.",
+   "lvl": 4,
+   "pos": "verb",
+   "say": "dy-GRES",
+   "m": "to stray from the main subject",
+   "ex": "The professor digressed into a story about his cat and never finished the lecture.",
+   "gap": "Stick to the point and try not to ___ when you answer the panel's questions.",
    "syn": [
     {
-     "w": "ropewalker",
-     "m": "acrobat who walks on a rope"
+     "w": "stray",
+     "m": "wander off course"
     },
     {
-     "w": "equilibrist",
-     "m": "acrobat skilled at balancing"
+     "w": "deviate",
+     "m": "turn aside from a course"
+    },
+    {
+     "w": "go off on a tangent",
+     "m": "switch to another subject"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "stay on topic",
+     "m": "keep to the subject"
+    }
+   ],
    "near": [
     {
-     "w": "somnambulist",
-     "m": "a sleepwalker"
+     "w": "regress",
+     "m": "go back to a worse state"
     }
    ]
   },
@@ -2774,74 +2859,75 @@
    ]
   },
   {
-   "w": "ambulant",
+   "w": "gradient",
    "group": "ambul",
    "lvl": 3,
-   "pos": "adj",
-   "say": "AM-byoo-lunt",
-   "m": "able to walk; moving from place to place",
-   "ex": "Ambulant traders sold snacks from carts along the road.",
-   "gap": "The clinic treats ___ patients who can walk in, so ward beds stay free for the bedridden.",
+   "pos": "noun",
+   "say": "GRAY-dee-unt",
+   "m": "a slope, or how steeply something rises",
+   "ex": "The cyclists groaned as the gradient sharpened near the summit.",
+   "gap": "Trains struggle on steep hills, so engineers kept the track's ___ below two percent.",
    "syn": [
     {
-     "w": "mobile",
-     "m": "able to move around"
+     "w": "slope",
+     "m": "surface rising or falling"
     },
     {
-     "w": "itinerant",
-     "m": "travelling place to place"
+     "w": "incline",
+     "m": "upward slope"
     },
     {
-     "w": "peripatetic",
-     "m": "moving from place to place"
+     "w": "grade",
+     "m": "steepness of a slope"
     }
    ],
-   "ant": [
-    {
-     "w": "bedridden",
-     "m": "confined to bed"
-    },
-    {
-     "w": "immobile",
-     "m": "unable to move"
-    }
-   ],
+   "ant": [],
    "near": [
     {
-     "w": "ambient",
-     "m": "of the surroundings"
+     "w": "gradation",
+     "m": "series of small steps or shades"
     }
    ]
   },
   {
-   "w": "perambulator",
+   "w": "transgress",
    "group": "ambul",
-   "lvl": 3,
-   "pos": "noun",
-   "say": "per-AM-byoo-lay-ter",
-   "m": "a baby's pram (formal)",
-   "ex": "A nanny pushed a gleaming black perambulator through the park.",
-   "gap": "The Victorian nanny wheeled the baby twins through Hyde Park in a large, hooded ___.",
+   "lvl": 4,
+   "pos": "verb",
+   "say": "tranz-GRES",
+   "m": "to break a rule, law or moral limit",
+   "ex": "Players who transgress the dress code are fined on the spot.",
+   "gap": "Monks who ___ the vow of silence must spend a week scrubbing the kitchen floors.",
    "syn": [
     {
-     "w": "pram",
-     "m": "baby carriage"
+     "w": "violate",
+     "m": "break a rule"
     },
     {
-     "w": "stroller",
-     "m": "pushchair for a child"
+     "w": "infringe",
+     "m": "break or encroach on"
     },
     {
-     "w": "pushchair",
-     "m": "folding seat on wheels"
-    },
-    {
-     "w": "buggy",
-     "m": "light pushchair"
+     "w": "contravene",
+     "m": "go against a law"
     }
    ],
-   "ant": [],
-   "near": []
+   "ant": [
+    {
+     "w": "obey",
+     "m": "do as told"
+    },
+    {
+     "w": "comply",
+     "m": "act as required"
+    }
+   ],
+   "near": [
+    {
+     "w": "transcend",
+     "m": "go beyond limits, for the better"
+    }
+   ]
   },
   {
    "w": "regicide",
@@ -2880,43 +2966,73 @@
    ]
   },
   {
-   "w": "parricide",
+   "w": "concise",
    "group": "caed",
-   "lvl": 4,
-   "pos": "noun",
-   "say": "PAIR-uh-side",
-   "m": "the killing of a parent or close relative",
-   "ex": "Romans punished parricide by sewing the killer into a sack and drowning him.",
-   "gap": "Oedipus's unwitting ___, the slaying of his own father, sets his whole tragedy in motion.",
+   "lvl": 3,
+   "pos": "adj",
+   "say": "kun-SYSE",
+   "m": "brief but complete; using few words",
+   "ex": "Her concise email said in two lines what his took two pages to say.",
+   "gap": "Keep your summary ___: one tight paragraph that still covers every key point.",
    "syn": [
     {
-     "w": "patricide",
-     "m": "killing of one's father"
+     "w": "succinct",
+     "m": "brief and clear"
+    },
+    {
+     "w": "pithy",
+     "m": "brief and full of meaning"
+    },
+    {
+     "w": "brief",
+     "m": "short"
+    }
+   ],
+   "ant": [
+    {
+     "w": "verbose",
+     "m": "using too many words"
+    },
+    {
+     "w": "long-winded",
+     "m": "talking at tedious length"
+    },
+    {
+     "w": "rambling",
+     "m": "wandering and lengthy"
+    }
+   ],
+   "near": [
+    {
+     "w": "precise",
+     "m": "exact and accurate"
+    }
+   ]
+  },
+  {
+   "w": "homicidal",
+   "group": "caed",
+   "lvl": 4,
+   "pos": "adj",
+   "say": "hom-ih-SY-dul",
+   "m": "likely or wanting to kill people",
+   "ex": "The film's homicidal robot hunts the crew one by one.",
+   "gap": "The suspect showed ___ tendencies, threatening more than once to kill his neighbours.",
+   "syn": [
+    {
+     "w": "murderous",
+     "m": "intent on murder"
+    },
+    {
+     "w": "bloodthirsty",
+     "m": "eager to kill"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "fratricide",
-     "m": "killing of one's sibling"
-    }
-   ]
-  },
-  {
-   "w": "tyrannicide",
-   "group": "caed",
-   "lvl": 4,
-   "pos": "noun",
-   "say": "tuh-RAN-uh-side",
-   "m": "the killing of a tyrant",
-   "ex": "Brutus defended Caesar's murder as justified tyrannicide.",
-   "gap": "Philosophers have long debated whether killing a cruel dictator, ___, can ever be morally right.",
-   "syn": [],
-   "ant": [],
-   "near": [
-    {
-     "w": "regicide",
-     "m": "killing of a king or queen"
+     "w": "suicidal",
+     "m": "wanting to kill oneself"
     }
    ]
   },
@@ -2939,38 +3055,56 @@
    ]
   },
   {
-   "w": "deicide",
+   "w": "incision",
    "group": "caed",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "noun",
-   "say": "DEE-uh-side",
-   "m": "the killing of a god",
-   "ex": "Loki's scheme against Balder ends in deicide, the death of a god.",
-   "gap": "In the myth, the giants plotted to slay the sky god himself, the ultimate crime of ___.",
-   "syn": [],
+   "say": "in-SIZH-un",
+   "m": "a cut made in the body during surgery",
+   "ex": "The surgeon made a tiny incision just below the navel.",
+   "gap": "Keyhole surgery needs only a small ___, so the scar is barely visible.",
+   "syn": [
+    {
+     "w": "cut",
+     "m": "opening made by a blade"
+    },
+    {
+     "w": "slit",
+     "m": "long narrow cut"
+    }
+   ],
    "ant": [],
    "near": [
     {
-     "w": "decide",
-     "m": "make a choice"
+     "w": "excision",
+     "m": "cutting something out"
     }
    ]
   },
   {
-   "w": "uxoricide",
+   "w": "genocide",
    "group": "caed",
-   "lvl": 5,
+   "lvl": 2,
    "pos": "noun",
-   "say": "uk-SOR-uh-side",
-   "m": "the killing of one's wife",
-   "ex": "Critics called Henry VIII's beheading of two wives uxoricide by axe.",
-   "gap": "The historian argued that Henry VIII's executions of Anne Boleyn and Catherine Howard amounted to ___.",
-   "syn": [],
+   "say": "JEN-uh-syde",
+   "m": "deliberate killing of a whole people or group",
+   "ex": "The tribunal ruled that the massacres amounted to genocide.",
+   "gap": "The tribunal found that the army's plan to wipe out an entire ethnic group was ___.",
+   "syn": [
+    {
+     "w": "extermination",
+     "m": "killing off a whole group"
+    },
+    {
+     "w": "holocaust",
+     "m": "mass destruction of a people"
+    }
+   ],
    "ant": [],
    "near": [
     {
-     "w": "uxorious",
-     "m": "overly fond of one's wife"
+     "w": "homicide",
+     "m": "killing of one person"
     }
    ]
   },
@@ -3316,100 +3450,100 @@
    ]
   },
   {
-   "w": "rejectamenta",
+   "w": "gist",
    "group": "jac",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "noun",
-   "say": "ri-jek-tuh-MEN-tuh",
-   "m": "things rejected as worthless; refuse",
-   "ex": "The museum basement held decades of rejectamenta nobody would ever display.",
-   "gap": "The collected edition gathered the poet's ___: drafts and verses he had thrown out as unworthy of print.",
+   "say": "JIST",
+   "m": "the main point or essence of something",
+   "ex": "I missed the details, but I got the gist: we're moving offices.",
+   "gap": "I don't speak much French, but I caught the ___ of the speech: the factory is closing.",
    "syn": [
     {
-     "w": "refuse",
-     "m": "rubbish, waste"
+     "w": "essence",
+     "m": "most important quality"
     },
     {
-     "w": "rubbish",
-     "m": "worthless discarded things"
+     "w": "substance",
+     "m": "the main meaning"
+    },
+    {
+     "w": "main point",
+     "m": "central idea"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "jetsam",
-     "m": "cargo thrown overboard"
+     "w": "jest",
+     "m": "a joke"
     }
    ]
   },
   {
-   "w": "abjection",
+   "w": "projectile",
    "group": "jac",
    "lvl": 3,
    "pos": "noun",
-   "say": "ab-JEK-shun",
-   "m": "a wretched, degraded state",
-   "ex": "The novel paints the abjection of the workhouse in bleak detail.",
-   "gap": "Years of famine and debt reduced the once-proud family to utter ___, begging in the streets.",
+   "say": "pruh-JEK-tyle",
+   "m": "an object thrown or fired through the air",
+   "ex": "Fans pelted the referee with bottles and other projectiles.",
+   "gap": "The catapult hurled its ___, a boulder the size of a fridge, clean over the castle wall.",
    "syn": [
     {
-     "w": "wretchedness",
-     "m": "deep misery"
+     "w": "missile",
+     "m": "object thrown or fired"
     },
     {
-     "w": "misery",
-     "m": "great suffering"
+     "w": "thrown object",
+     "m": "item hurled through the air"
+    }
+   ],
+   "ant": [],
+   "near": [
+    {
+     "w": "trajectory",
+     "m": "path of a flying object"
+    }
+   ]
+  },
+  {
+   "w": "eject",
+   "group": "jac",
+   "lvl": 3,
+   "pos": "verb",
+   "say": "ih-JEKT",
+   "m": "to throw or force out",
+   "ex": "The pilot ejected seconds before the jet hit the sea.",
+   "gap": "Bouncers had to ___ the drunk guest after he started a fight on the dance floor.",
+   "syn": [
+    {
+     "w": "expel",
+     "m": "force out"
     },
     {
-     "w": "degradation",
-     "m": "loss of dignity"
+     "w": "oust",
+     "m": "drive out of a place"
+    },
+    {
+     "w": "throw out",
+     "m": "remove by force"
     }
    ],
    "ant": [
     {
-     "w": "dignity",
-     "m": "worthiness, self-respect"
+     "w": "admit",
+     "m": "let in"
     },
     {
-     "w": "pride",
-     "m": "self-respect"
+     "w": "insert",
+     "m": "put in"
     }
    ],
    "near": [
     {
-     "w": "objection",
-     "m": "statement of disagreement"
-    },
-    {
-     "w": "dejection",
-     "m": "low spirits"
-    }
-   ]
-  },
-  {
-   "w": "ejecta",
-   "group": "jac",
-   "lvl": 4,
-   "pos": "noun",
-   "say": "i-JEK-tuh",
-   "m": "matter thrown out by a volcano or impact",
-   "ex": "Ash and rock ejecta buried the town within hours.",
-   "gap": "Around the crater lay a wide blanket of ___, rock blasted out by the meteorite's impact.",
-   "syn": [
-    {
-     "w": "debris",
-     "m": "scattered fragments"
-    },
-    {
-     "w": "tephra",
-     "m": "rock fragments from a volcano"
-    }
-   ],
-   "ant": [],
-   "near": [
-    {
-     "w": "effluent",
-     "m": "liquid waste discharged"
+     "w": "dejected",
+     "m": "sad, in low spirits"
     }
    ]
   },
@@ -3738,43 +3872,48 @@
    ]
   },
   {
-   "w": "vilipend",
+   "w": "indispensable",
    "group": "pend",
-   "lvl": 5,
-   "pos": "verb",
-   "say": "VIL-uh-pend",
-   "m": "to treat or speak of with contempt",
-   "ex": "Critics vilipended the novel as cheap trash.",
-   "gap": "Rather than debate her ideas, his rivals chose to sneer at and ___ her in every interview.",
+   "lvl": 3,
+   "pos": "adj",
+   "say": "in-dih-SPEN-suh-bul",
+   "m": "absolutely necessary; can't do without",
+   "ex": "In the desert, a good map and spare water are indispensable.",
+   "gap": "She runs payroll, IT and the coffee machine; the office would collapse without her, she's ___.",
    "syn": [
     {
-     "w": "disparage",
-     "m": "speak of as worthless"
+     "w": "essential",
+     "m": "absolutely needed"
     },
     {
-     "w": "belittle",
-     "m": "make seem unimportant"
+     "w": "vital",
+     "m": "crucially important"
     },
     {
-     "w": "denigrate",
-     "m": "criticise unfairly"
-    },
-    {
-     "w": "vilify",
-     "m": "speak abusively of"
+     "w": "crucial",
+     "m": "of the utmost importance"
     }
    ],
    "ant": [
     {
-     "w": "praise",
-     "m": "express approval of"
+     "w": "dispensable",
+     "m": "able to be done without"
     },
     {
-     "w": "extol",
-     "m": "praise highly"
+     "w": "unnecessary",
+     "m": "not needed"
+    },
+    {
+     "w": "superfluous",
+     "m": "more than needed"
     }
    ],
-   "near": []
+   "near": [
+    {
+     "w": "indisposed",
+     "m": "slightly unwell"
+    }
+   ]
   },
   {
    "w": "aquiline",
@@ -3863,70 +4002,58 @@
    ]
   },
   {
-   "w": "vulpine",
+   "w": "canine",
    "group": "bestiary",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "adj",
-   "say": "VUL-pine",
-   "m": "like a fox; sly and crafty",
-   "ex": "He gave a vulpine smile before springing the trap question.",
-   "gap": "With his narrow face, pointed ears and sly grin, the dealer had a distinctly fox-like, ___ look.",
+   "say": "KAY-nine",
+   "m": "of or like dogs",
+   "ex": "Her canine devotion to the boss was almost embarrassing to watch.",
+   "gap": "The airport relies on ___ noses, not machines, to sniff out drugs in suitcases.",
    "syn": [
     {
-     "w": "foxy",
-     "m": "like a fox; crafty"
+     "w": "doglike",
+     "m": "like a dog"
     },
     {
-     "w": "crafty",
-     "m": "cleverly deceitful"
-    },
-    {
-     "w": "cunning",
-     "m": "clever at tricking"
-    },
-    {
-     "w": "sly",
-     "m": "secretly crafty"
+     "w": "doggish",
+     "m": "resembling a dog"
     }
    ],
-   "ant": [
-    {
-     "w": "guileless",
-     "m": "innocent, without deceit"
-    },
-    {
-     "w": "naive",
-     "m": "lacking worldly experience"
-    }
-   ],
+   "ant": [],
    "near": [
     {
      "w": "lupine",
-     "m": "relating to wolves"
+     "m": "like a wolf"
     }
    ]
   },
   {
-   "w": "ursine",
+   "w": "simian",
    "group": "bestiary",
-   "lvl": 3,
+   "lvl": 4,
    "pos": "adj",
-   "say": "UR-sine",
-   "m": "relating to or like bears",
-   "ex": "The ursine prop forward wrapped opponents in huge bear hugs.",
-   "gap": "The burly, shaggy coach lumbered about the sideline with an ___ gait, like a grizzly.",
+   "say": "SIM-ee-un",
+   "m": "of or like apes or monkeys",
+   "ex": "The climber swung up the cliff with simian ease.",
+   "gap": "With long arms and a heavy brow, the creature in the old film had a distinctly ___ look, like a gorilla.",
    "syn": [
     {
-     "w": "bearlike",
-     "m": "resembling a bear"
+     "w": "apelike",
+     "m": "like an ape"
     },
     {
-     "w": "bearish",
-     "m": "like a bear"
+     "w": "monkeylike",
+     "m": "like a monkey"
     }
    ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "simile",
+     "m": "comparison using like or as"
+    }
+   ]
   },
   {
    "w": "leonine",
@@ -3979,25 +4106,29 @@
    ]
   },
   {
-   "w": "corvine",
+   "w": "feline",
    "group": "bestiary",
-   "lvl": 5,
+   "lvl": 3,
    "pos": "adj",
-   "say": "KOR-vine",
-   "m": "relating to crows or ravens",
-   "ex": "Corvine birds can use tools as cleverly as some apes.",
-   "gap": "Ravens, rooks and jackdaws are all ___ birds, famous for glossy black feathers and sharp wits.",
+   "say": "FEE-line",
+   "m": "of or like a cat",
+   "ex": "She moved across the stage with feline grace.",
+   "gap": "The dancer crept along the rooftop with silent, ___ grace, as if she had whiskers and a tail.",
    "syn": [
     {
-     "w": "crowlike",
-     "m": "resembling a crow"
+     "w": "catlike",
+     "m": "like a cat"
+    },
+    {
+     "w": "cattish",
+     "m": "resembling a cat"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "cervine",
-     "m": "relating to deer"
+     "w": "leonine",
+     "m": "like a lion"
     }
    ]
   },
@@ -4029,29 +4160,38 @@
    ]
   },
   {
-   "w": "piscine",
+   "w": "serpentine",
    "group": "bestiary",
    "lvl": 3,
    "pos": "adj",
-   "say": "PY-sine",
-   "m": "relating to or like fish",
-   "ex": "The diver's piscine grace made him look born underwater.",
-   "gap": "Gills, scales and fins are classic ___ features, shared by trout, cod and sharks alike.",
+   "say": "SUR-pun-teen",
+   "m": "winding and twisting like a snake",
+   "ex": "A serpentine road coiled down the mountain in thirty hairpin bends.",
+   "gap": "The ___ queue wound back and forth through the airport hall, coiled like a snake.",
    "syn": [
     {
-     "w": "fishlike",
-     "m": "resembling a fish"
+     "w": "winding",
+     "m": "full of bends"
     },
     {
-     "w": "fishy",
-     "m": "like a fish"
+     "w": "sinuous",
+     "m": "full of curves"
+    },
+    {
+     "w": "meandering",
+     "m": "following a winding course"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "straight",
+     "m": "without bends"
+    }
+   ],
    "near": [
     {
-     "w": "pristine",
-     "m": "spotless, untouched"
+     "w": "reptilian",
+     "m": "like a reptile; cold"
     }
    ]
   },
@@ -4338,29 +4478,38 @@
    ]
   },
   {
-   "w": "peculate",
+   "w": "desegregation",
    "group": "grex",
    "lvl": 4,
-   "pos": "verb",
-   "say": "PEK-yoo-late",
-   "m": "to embezzle public or entrusted money",
-   "ex": "The treasurer peculated thousands from the club's funds.",
-   "gap": "Over a decade, the trusted council clerk managed to ___ over a million dollars of ratepayers' money.",
+   "pos": "noun",
+   "say": "dee-seg-rih-GAY-shun",
+   "m": "ending the separation of groups, esp. by race",
+   "ex": "Desegregation of the city's schools began under court order in 1957.",
+   "gap": "The court ordered the ___ of the buses, so passengers of every race could sit anywhere.",
    "syn": [
     {
-     "w": "embezzle",
-     "m": "steal money in one's care"
+     "w": "integration",
+     "m": "bringing groups together as equals"
     },
     {
-     "w": "misappropriate",
-     "m": "wrongly take for oneself"
+     "w": "racial integration",
+     "m": "mixing of races as equals"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "segregation",
+     "m": "enforced separation of groups"
+    },
+    {
+     "w": "apartheid",
+     "m": "system of racial separation"
+    }
+   ],
    "near": [
     {
-     "w": "speculate",
-     "m": "guess; invest riskily"
+     "w": "disaggregation",
+     "m": "breaking into separate parts"
     }
    ]
   },
@@ -4562,77 +4711,73 @@
    ]
   },
   {
-   "w": "oppugn",
+   "w": "rebellious",
    "group": "pugn",
-   "lvl": 5,
-   "pos": "verb",
-   "say": "uh-PYOON",
-   "m": "to oppose or fight against (an idea or act)",
-   "ex": "Few dared to oppugn the professor's theory.",
-   "gap": "Rather than accept the new land tax, the farmers banded together to ___ it in parliament and on the streets.",
-   "syn": [
-    {
-     "w": "oppose",
-     "m": "be against"
-    },
-    {
-     "w": "resist",
-     "m": "fight against"
-    },
-    {
-     "w": "contest",
-     "m": "oppose in argument"
-    }
-   ],
-   "ant": [
-    {
-     "w": "support",
-     "m": "back up"
-    },
-    {
-     "w": "endorse",
-     "m": "publicly approve"
-    }
-   ],
-   "near": []
-  },
-  {
-   "w": "inexpugnable",
-   "group": "pugn",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "adj",
-   "say": "in-ik-SPUG-nuh-bul",
-   "m": "impossible to defeat or overthrow",
-   "ex": "Perched on its crag, the castle was inexpugnable.",
-   "gap": "Perched on a sheer cliff with walls ten metres thick, the fortress was ___ to any army.",
+   "say": "rih-BEL-yus",
+   "m": "resisting authority or control",
+   "ex": "Her rebellious streak showed in the purple hair and the skipped classes.",
+   "gap": "The ___ teenager dyed her hair green the very day her parents banned it.",
    "syn": [
     {
-     "w": "impregnable",
-     "m": "unable to be captured"
+     "w": "defiant",
+     "m": "openly resisting"
     },
     {
-     "w": "invincible",
-     "m": "unable to be defeated"
+     "w": "insubordinate",
+     "m": "disobeying orders"
     },
     {
-     "w": "unassailable",
-     "m": "cannot be attacked"
-    },
-    {
-     "w": "unconquerable",
-     "m": "cannot be conquered"
+     "w": "mutinous",
+     "m": "refusing to obey"
     }
    ],
    "ant": [
     {
-     "w": "vulnerable",
-     "m": "open to attack"
+     "w": "obedient",
+     "m": "doing as told"
+    },
+    {
+     "w": "compliant",
+     "m": "willing to go along"
+    },
+    {
+     "w": "docile",
+     "m": "easily controlled"
     }
    ],
    "near": [
     {
-     "w": "inexplicable",
-     "m": "cannot be explained"
+     "w": "belligerent",
+     "m": "hostile, eager to fight"
+    }
+   ]
+  },
+  {
+   "w": "duel",
+   "group": "pugn",
+   "lvl": 2,
+   "pos": "noun",
+   "say": "DYOO-ul",
+   "m": "a formal fight between two people",
+   "ex": "The two poets settled their feud with a duel of insults at dawn.",
+   "gap": "At dawn the two offended gentlemen met in a field with pistols to fight a ___ over the insult.",
+   "syn": [
+    {
+     "w": "single combat",
+     "m": "fight between two people"
+    },
+    {
+     "w": "face-off",
+     "m": "direct one-on-one clash"
+    }
+   ],
+   "ant": [],
+   "near": [
+    {
+     "w": "dual",
+     "m": "having two parts"
     }
    ]
   },
@@ -4770,42 +4915,42 @@
    ]
   },
   {
-   "w": "pugnacity",
+   "w": "polemic",
    "group": "pugn",
-   "lvl": 3,
+   "lvl": 4,
    "pos": "noun",
-   "say": "pug-NAS-uh-tee",
-   "m": "readiness to fight or argue",
-   "ex": "His pugnacity in interviews made him a ratings magnet.",
-   "gap": "The young boxer's ___ was plain: she would trade punches with anyone, even sparring partners twice her size.",
+   "say": "puh-LEM-ik",
+   "m": "a fierce spoken or written attack on an idea",
+   "ex": "Her polemic against fast fashion went viral overnight.",
+   "gap": "His fiery pamphlet was less a balanced study than a ___ savaging the new tax law.",
    "syn": [
     {
-     "w": "belligerence",
-     "m": "aggressive hostility"
+     "w": "diatribe",
+     "m": "bitter verbal attack"
     },
     {
-     "w": "combativeness",
-     "m": "eagerness to fight"
+     "w": "tirade",
+     "m": "long angry speech"
     },
     {
-     "w": "aggressiveness",
-     "m": "readiness to attack"
+     "w": "broadside",
+     "m": "fierce verbal attack"
     }
    ],
    "ant": [
     {
-     "w": "meekness",
-     "m": "gentle submissiveness"
+     "w": "panegyric",
+     "m": "speech of high praise"
     },
     {
-     "w": "placidity",
-     "m": "calmness"
+     "w": "encomium",
+     "m": "formal expression of praise"
     }
    ],
    "near": [
     {
-     "w": "pertinacity",
-     "m": "stubborn persistence"
+     "w": "homily",
+     "m": "moral lecture or sermon"
     }
    ]
   },
@@ -4973,46 +5118,46 @@
    ]
   },
   {
-   "w": "perspicuous",
+   "w": "speculative",
    "group": "spec",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "adj",
-   "say": "per-SPIK-yoo-us",
-   "m": "clearly expressed; easy to understand",
-   "ex": "Her perspicuous explanation made the tax rules make sense.",
-   "gap": "Despite the complex subject, the textbook's prose was so ___ that even beginners understood it at once.",
+   "say": "SPEK-yuh-luh-tiv",
+   "m": "based on guesswork, not firm evidence",
+   "ex": "The article's claims about the cause of the fire were purely speculative.",
+   "gap": "Without any data, the reporter's theory about the crash remained ___, a guess dressed up as fact.",
    "syn": [
     {
-     "w": "lucid",
-     "m": "clear and easy to understand"
+     "w": "conjectural",
+     "m": "based on guesswork"
     },
     {
-     "w": "clear",
-     "m": "easy to understand"
+     "w": "hypothetical",
+     "m": "supposed, not proven"
     },
     {
-     "w": "intelligible",
-     "m": "able to be understood"
+     "w": "theoretical",
+     "m": "based on theory, not fact"
     }
    ],
    "ant": [
     {
-     "w": "obscure",
-     "m": "hard to understand"
+     "w": "proven",
+     "m": "shown to be true"
     },
     {
-     "w": "confusing",
-     "m": "hard to follow"
+     "w": "factual",
+     "m": "based on facts"
     },
     {
-     "w": "opaque",
-     "m": "hard to understand"
+     "w": "established",
+     "m": "accepted as fact"
     }
    ],
    "near": [
     {
-     "w": "perspicacious",
-     "m": "quick to notice; shrewd"
+     "w": "specious",
+     "m": "plausible but false"
     }
    ]
   },
@@ -5162,33 +5307,46 @@
    ]
   },
   {
-   "w": "haruspex",
+   "w": "despicable",
    "group": "spec",
-   "lvl": 4,
-   "pos": "noun",
-   "say": "huh-RUS-peks",
-   "m": "Roman priest who read omens in entrails",
-   "ex": "The haruspex studied the sheep's liver and declared the day unlucky.",
-   "gap": "Before the battle, the general's ___ cut open a sacrificed sheep to read its liver for omens.",
+   "lvl": 3,
+   "pos": "adj",
+   "say": "dih-SPIK-uh-bul",
+   "m": "deserving hatred and contempt",
+   "ex": "Stealing from a children's charity is a despicable act.",
+   "gap": "Laughing as he emptied the pensioners' savings accounts, the swindler was utterly ___.",
    "syn": [
     {
-     "w": "soothsayer",
-     "m": "one who foretells the future"
+     "w": "contemptible",
+     "m": "deserving contempt"
     },
     {
-     "w": "diviner",
-     "m": "one who reads signs"
+     "w": "vile",
+     "m": "wicked and disgusting"
     },
     {
-     "w": "seer",
-     "m": "one who sees the future"
+     "w": "loathsome",
+     "m": "causing hatred"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "admirable",
+     "m": "deserving respect"
+    },
+    {
+     "w": "honourable",
+     "m": "bringing honour"
+    },
+    {
+     "w": "praiseworthy",
+     "m": "deserving praise"
+    }
+   ],
    "near": [
     {
-     "w": "augur",
-     "m": "Roman priest who read birds"
+     "w": "despotic",
+     "m": "ruling with cruel total power"
     }
    ]
   },
@@ -5237,40 +5395,40 @@
    ]
   },
   {
-   "w": "pertinacious",
+   "w": "impertinent",
    "group": "ten",
    "lvl": 4,
    "pos": "adj",
-   "say": "per-tuh-NAY-shus",
-   "m": "stubbornly persistent",
-   "ex": "The pertinacious salesman called every day for a month.",
-   "gap": "Despite fifty rejections, the ___ inventor kept pitching her design to every company in the country.",
+   "say": "im-PUR-tih-nent",
+   "m": "rude and disrespectful; cheeky",
+   "ex": "The impertinent intern asked the CEO how much she earned.",
+   "gap": "The pupil gave an ___ reply, rolling his eyes and telling the teacher to mind her own business.",
    "syn": [
     {
-     "w": "persistent",
-     "m": "keeps going"
+     "w": "insolent",
+     "m": "boldly disrespectful"
     },
     {
-     "w": "tenacious",
-     "m": "holding firmly"
+     "w": "cheeky",
+     "m": "playfully rude"
     },
     {
-     "w": "stubborn",
-     "m": "refusing to give up"
-    },
-    {
-     "w": "dogged",
-     "m": "stubbornly persistent"
+     "w": "impudent",
+     "m": "not showing due respect"
     }
    ],
    "ant": [
     {
-     "w": "irresolute",
-     "m": "unsure, wavering"
+     "w": "respectful",
+     "m": "showing respect"
     },
     {
-     "w": "yielding",
-     "m": "giving way easily"
+     "w": "polite",
+     "m": "well-mannered"
+    },
+    {
+     "w": "deferential",
+     "m": "humbly respectful"
     }
    ],
    "near": [
@@ -5436,42 +5594,34 @@
    ]
   },
   {
-   "w": "continence",
+   "w": "abstention",
    "group": "ten",
-   "lvl": 3,
+   "lvl": 4,
    "pos": "noun",
-   "say": "KON-tuh-nunts",
-   "m": "self-restraint; also bladder control",
-   "ex": "Monks vowed lifelong continence and poverty.",
-   "gap": "Faced with the dessert trolley, she showed remarkable ___, ordering only a black coffee.",
+   "say": "ab-STEN-shun",
+   "m": "choosing not to vote or take part",
+   "ex": "The motion passed with nine votes for, two against and one abstention.",
+   "gap": "Unable to back either side, the senator recorded an ___ rather than vote yes or no.",
    "syn": [
     {
-     "w": "self-restraint",
-     "m": "control over desires"
+     "w": "refraining",
+     "m": "holding back from doing"
     },
     {
-     "w": "self-control",
-     "m": "control of one's impulses"
-    },
-    {
-     "w": "temperance",
-     "m": "moderation, self-restraint"
+     "w": "non-participation",
+     "m": "not taking part"
     }
    ],
    "ant": [
     {
-     "w": "incontinence",
-     "m": "lack of self-restraint"
-    },
-    {
-     "w": "indulgence",
-     "m": "giving in to desires"
+     "w": "participation",
+     "m": "taking part"
     }
    ],
    "near": [
     {
-     "w": "countenance",
-     "m": "face; or to tolerate"
+     "w": "abstinence",
+     "m": "not indulging, esp. in drink"
     }
    ]
   },
@@ -5767,35 +5917,49 @@
    "near": []
   },
   {
-   "w": "nociceptor",
+   "w": "nectar",
    "group": "noc",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "noun",
-   "say": "noh-sih-SEP-ter",
-   "m": "a nerve ending that senses pain",
-   "ex": "The capsaicin in chilli triggers the tongue's nociceptors.",
-   "gap": "When you touch a hot pan, a ___ in your fingertip fires a pain signal to your spine in a split second.",
+   "say": "NEK-ter",
+   "m": "sweet liquid made by flowers; a delicious drink",
+   "ex": "Bees drift from bloom to bloom, drinking nectar.",
+   "gap": "Hummingbirds hover beside the flowers, sipping the sweet ___ with their long tongues.",
    "syn": [],
    "ant": [],
    "near": [
     {
-     "w": "receptor",
-     "m": "cell part that senses a signal"
+     "w": "ambrosia",
+     "m": "food of the gods"
     }
    ]
   },
   {
-   "w": "noyade",
+   "w": "necromancer",
    "group": "noc",
-   "lvl": 5,
+   "lvl": 4,
    "pos": "noun",
-   "say": "nwah-YAHD",
-   "m": "mass execution by drowning",
-   "ex": "The noyades at Nantes in 1793 sent thousands of prisoners into the Loire.",
-   "gap": "During the Terror at Nantes, prisoners were packed onto barges and sunk in the Loire, a grim ___.",
-   "syn": [],
+   "say": "NEK-ruh-man-ser",
+   "m": "a person who claims to raise or talk to the dead",
+   "ex": "In the game, the necromancer raises an army of skeletons from the graveyard.",
+   "gap": "The villagers feared the hooded ___, said to call the dead up from their graves to do his bidding.",
+   "syn": [
+    {
+     "w": "sorcerer",
+     "m": "person who uses dark magic"
+    },
+    {
+     "w": "warlock",
+     "m": "man who practises witchcraft"
+    }
+   ],
    "ant": [],
-   "near": []
+   "near": [
+    {
+     "w": "medium",
+     "m": "passes messages from the dead"
+    }
+   ]
   },
   {
    "w": "nuisance",
@@ -5838,38 +6002,29 @@
    ]
   },
   {
-   "w": "nocent",
+   "w": "necrosis",
    "group": "noc",
-   "lvl": 5,
-   "pos": "adj",
-   "say": "NOH-sunt",
-   "m": "guilty; also harmful (rare)",
-   "ex": "The court had to decide whether the accused was nocent or innocent.",
-   "gap": "Unlike his blameless brother, the ___ twin had in fact committed the crime.",
+   "lvl": 4,
+   "pos": "noun",
+   "say": "neh-KROH-sis",
+   "m": "the death of body tissue",
+   "ex": "Untreated frostbite can lead to necrosis of the toes.",
+   "gap": "Starved of blood for hours, the tissue around the wound turned black from ___.",
    "syn": [
     {
-     "w": "guilty",
-     "m": "responsible for a wrong"
+     "w": "gangrene",
+     "m": "decay of dead tissue"
     },
     {
-     "w": "culpable",
-     "m": "deserving blame"
+     "w": "tissue death",
+     "m": "death of body cells"
     }
    ],
-   "ant": [
-    {
-     "w": "innocent",
-     "m": "not guilty"
-    },
-    {
-     "w": "blameless",
-     "m": "free from blame"
-    }
-   ],
+   "ant": [],
    "near": [
     {
-     "w": "nascent",
-     "m": "just beginning to develop"
+     "w": "neurosis",
+     "m": "anxiety-driven mental disorder"
     }
    ]
   },
@@ -5989,20 +6144,29 @@
    "near": []
   },
   {
-   "w": "mortmain",
+   "w": "rigor-mortis",
    "group": "mors",
-   "lvl": 5,
+   "lvl": 4,
    "pos": "noun",
-   "say": "MORT-mayn",
-   "m": "the lasting grip of the past or the dead",
-   "ex": "The village still lives under the mortmain of its founder's strict will.",
-   "gap": "Freed at last from the ___ of his grandfather's will, he could finally sell the crumbling family estate.",
-   "syn": [],
+   "say": "rig-er-MOR-tis",
+   "m": "stiffening of the body after death",
+   "ex": "The coroner noted that rigor-mortis had set in, so she had died hours earlier.",
+   "gap": "Hours after death, the muscles lock in ___, which is why the body felt stiff as a board.",
+   "syn": [
+    {
+     "w": "cadaveric rigidity",
+     "m": "stiffness of a corpse"
+    },
+    {
+     "w": "death stiffening",
+     "m": "stiffening after death"
+    }
+   ],
    "ant": [],
    "near": [
     {
-     "w": "mortgage",
-     "m": "loan secured on property"
+     "w": "livor mortis",
+     "m": "pooling of blood after death"
     }
    ]
   },
@@ -6114,69 +6278,65 @@
    ]
   },
   {
-   "w": "immortelle",
+   "w": "mortification",
    "group": "mors",
    "lvl": 4,
    "pos": "noun",
-   "say": "im-or-TEL",
-   "m": "a flower that keeps its colour when dried",
-   "ex": "She tucked a sprig of yellow immortelle into the dried bouquet.",
-   "gap": "Even after a year in the vase, the papery ___ still held its bright yellow colour.",
+   "say": "mor-tih-fih-KAY-shun",
+   "m": "great embarrassment and shame",
+   "ex": "To her mortification, her phone rang during the minute's silence.",
+   "gap": "To my utter ___, I tripped on stage and the whole school saw my underwear.",
    "syn": [
     {
-     "w": "everlasting",
-     "m": "flower that lasts when dried"
+     "w": "humiliation",
+     "m": "loss of pride or dignity"
     },
     {
-     "w": "strawflower",
-     "m": "papery everlasting daisy"
+     "w": "embarrassment",
+     "m": "awkward self-conscious feeling"
+    },
+    {
+     "w": "shame",
+     "m": "painful sense of disgrace"
+    }
+   ],
+   "ant": [
+    {
+     "w": "pride",
+     "m": "satisfaction in oneself"
+    }
+   ],
+   "near": [
+    {
+     "w": "mortality",
+     "m": "being subject to death"
+    }
+   ]
+  },
+  {
+   "w": "memento-mori",
+   "group": "mors",
+   "lvl": 3,
+   "pos": "noun",
+   "say": "muh-men-toh-MOR-ee",
+   "m": "an object that reminds you that you will die",
+   "ex": "A skull on the scholar's desk served as his memento-mori.",
+   "gap": "The painter tucked a small skull into the corner of the feast, a ___ warning diners that death comes for everyone.",
+   "syn": [
+    {
+     "w": "vanitas",
+     "m": "artwork reminding of death"
+    },
+    {
+     "w": "death's-head",
+     "m": "skull as a symbol of death"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "immortal",
-     "m": "living forever"
-    }
-   ]
-  },
-  {
-   "w": "mortiferous",
-   "group": "mors",
-   "lvl": 5,
-   "pos": "adj",
-   "say": "mor-TIF-er-us",
-   "m": "causing death; deadly",
-   "ex": "The cobra's venom is swift and mortiferous.",
-   "gap": "Explorers feared the ___ swamp, whose fevers had killed half of every earlier expedition.",
-   "syn": [
-    {
-     "w": "deadly",
-     "m": "able to kill"
-    },
-    {
-     "w": "lethal",
-     "m": "causing death"
-    },
-    {
-     "w": "fatal",
-     "m": "causing death"
-    },
-    {
-     "w": "mortal",
-     "m": "causing death"
-    }
-   ],
-   "ant": [
-    {
-     "w": "harmless",
-     "m": "causing no harm"
-    }
-   ],
-   "near": [
-    {
-     "w": "odoriferous",
-     "m": "giving off a smell"
+     "w": "memento",
+     "m": "keepsake or souvenir"
     }
    ]
   },
@@ -6353,25 +6513,42 @@
    ]
   },
   {
-   "w": "lucubration",
+   "w": "luminous",
    "group": "lux",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "loo-kyoo-BRAY-shun",
-   "m": "hard study, esp. at night; its result",
-   "ex": "His lucubrations produced a 900-page treatise on beetles.",
-   "gap": "Years of midnight ___ by lamplight finally produced her thousand-page history of the Crusades.",
+   "lvl": 3,
+   "pos": "adj",
+   "say": "LOO-mih-nus",
+   "m": "giving off light; bright or glowing",
+   "ex": "The clock's luminous hands glowed green in the dark bedroom.",
+   "gap": "The full moon hung huge and ___ over the bay, bright enough to read by.",
    "syn": [
     {
-     "w": "study",
-     "m": "careful learning"
+     "w": "glowing",
+     "m": "giving off steady light"
+    },
+    {
+     "w": "radiant",
+     "m": "shining brightly"
+    },
+    {
+     "w": "shining",
+     "m": "giving off light"
     }
    ],
-   "ant": [],
+   "ant": [
+    {
+     "w": "dark",
+     "m": "with little or no light"
+    },
+    {
+     "w": "dim",
+     "m": "not bright"
+    }
+   ],
    "near": [
     {
-     "w": "lubrication",
-     "m": "applying oil or grease"
+     "w": "voluminous",
+     "m": "large; holding a lot"
     }
    ]
   },
@@ -6442,104 +6619,105 @@
    "near": []
   },
   {
-   "w": "noctilucent",
+   "w": "illustrious",
    "group": "lux",
-   "lvl": 4,
+   "lvl": 3,
    "pos": "adj",
-   "say": "nok-tuh-LOO-sunt",
-   "m": "(of high clouds) glowing at night",
-   "ex": "Noctilucent clouds glowed electric blue long after sunset.",
-   "gap": "Long after sunset, rare ___ clouds shone electric blue high in the summer night sky.",
+   "say": "ih-LUS-tree-us",
+   "m": "famous and admired for great achievements",
+   "ex": "The orchestra has an illustrious history stretching back two centuries.",
+   "gap": "The ___ scientist, winner of two Nobel Prizes, drew a packed hall for her final lecture.",
    "syn": [
     {
-     "w": "luminous",
-     "m": "giving off light"
+     "w": "distinguished",
+     "m": "successful and respected"
     },
     {
-     "w": "glowing",
-     "m": "shining softly"
-    }
-   ],
-   "ant": [],
-   "near": [
-    {
-     "w": "nocturnal",
-     "m": "active at night"
-    }
-   ]
-  },
-  {
-   "w": "lucent",
-   "group": "lux",
-   "lvl": 4,
-   "pos": "adj",
-   "say": "LOO-sunt",
-   "m": "glowing with light; shining",
-   "ex": "A lucent moon hung over the bay.",
-   "gap": "The ___ full moon lit the beach so brightly we could read by it.",
-   "syn": [
-    {
-     "w": "luminous",
-     "m": "giving off light"
+     "w": "eminent",
+     "m": "famous and respected"
     },
     {
-     "w": "shining",
-     "m": "giving out light"
-    },
-    {
-     "w": "radiant",
-     "m": "sending out light"
-    },
-    {
-     "w": "bright",
-     "m": "full of light"
+     "w": "renowned",
+     "m": "widely known"
     }
    ],
    "ant": [
     {
-     "w": "dim",
-     "m": "not bright"
+     "w": "obscure",
+     "m": "not well known"
     },
     {
-     "w": "dark",
-     "m": "with little light"
+     "w": "undistinguished",
+     "m": "lacking fame or merit"
     }
    ],
    "near": [
     {
-     "w": "lucid",
-     "m": "clear and easy to understand"
+     "w": "illustrative",
+     "m": "serving as an example"
     }
    ]
   },
   {
-   "w": "limn",
+   "w": "luminescent",
    "group": "lux",
    "lvl": 4,
-   "pos": "verb",
-   "say": "LIM",
-   "m": "to depict or describe in paint or words",
-   "ex": "Her memoir limns the outback town in vivid, dusty detail.",
-   "gap": "In just a few deft lines, the novelist could ___ a character so vividly you'd know them in the street.",
+   "pos": "adj",
+   "say": "loo-mih-NES-unt",
+   "m": "giving off light without heat",
+   "ex": "Luminescent plankton made every wave sparkle blue at night.",
+   "gap": "Deep-sea fish glow with ___ patches made by chemical reactions that give off light but no heat.",
    "syn": [
     {
-     "w": "depict",
-     "m": "show in pictures or words"
+     "w": "glowing",
+     "m": "giving off steady light"
     },
     {
-     "w": "portray",
-     "m": "represent in art or words"
-    },
-    {
-     "w": "delineate",
-     "m": "describe precisely"
+     "w": "phosphorescent",
+     "m": "glowing faintly without heat"
     }
    ],
    "ant": [],
    "near": [
     {
-     "w": "limb",
-     "m": "an arm or leg"
+     "w": "iridescent",
+     "m": "showing shifting rainbow colours"
+    }
+   ]
+  },
+  {
+   "w": "lustre",
+   "group": "lux",
+   "lvl": 4,
+   "pos": "noun",
+   "say": "LUS-ter",
+   "m": "a soft shine on a surface; glory",
+   "ex": "A good polish restored the old table's deep lustre.",
+   "gap": "After years of polishing, the brass door handle had a warm golden ___ that caught the light.",
+   "syn": [
+    {
+     "w": "sheen",
+     "m": "soft shine"
+    },
+    {
+     "w": "gloss",
+     "m": "shiny surface"
+    },
+    {
+     "w": "shine",
+     "m": "brightness from reflected light"
+    }
+   ],
+   "ant": [
+    {
+     "w": "dullness",
+     "m": "lack of shine"
+    }
+   ],
+   "near": [
+    {
+     "w": "lacklustre",
+     "m": "dull, lacking energy"
     }
    ]
   },
@@ -6588,46 +6766,29 @@
    ]
   },
   {
-   "w": "veracious",
+   "w": "voir-dire",
    "group": "verus",
    "lvl": 4,
-   "pos": "adj",
-   "say": "vuh-RAY-shus",
-   "m": "truthful; habitually honest",
-   "ex": "The veracious witness answered every question plainly.",
-   "gap": "A ___ man all his life, he had never told so much as a white lie.",
+   "pos": "noun",
+   "say": "vwar-DEER",
+   "m": "questioning of possible jurors before a trial",
+   "ex": "During voir-dire, the lawyer struck off two jurors who knew the defendant.",
+   "gap": "Before the trial began, the lawyers quizzed each potential juror in a process called ___ to weed out bias.",
    "syn": [
     {
-     "w": "truthful",
-     "m": "telling the truth"
+     "w": "jury selection",
+     "m": "choosing who sits on a jury"
     },
     {
-     "w": "honest",
-     "m": "free of deceit"
-    },
-    {
-     "w": "accurate",
-     "m": "correct in all details"
+     "w": "juror screening",
+     "m": "vetting jurors for bias"
     }
    ],
-   "ant": [
-    {
-     "w": "mendacious",
-     "m": "lying"
-    },
-    {
-     "w": "dishonest",
-     "m": "not truthful"
-    },
-    {
-     "w": "lying",
-     "m": "telling untruths"
-    }
-   ],
+   "ant": [],
    "near": [
     {
-     "w": "voracious",
-     "m": "very hungry, greedy"
+     "w": "deposition",
+     "m": "sworn testimony taken outside court"
     }
    ]
   },
@@ -6768,38 +6929,33 @@
    ]
   },
   {
-   "w": "verisimilar",
+   "w": "verdict",
    "group": "verus",
-   "lvl": 4,
-   "pos": "adj",
-   "say": "ver-uh-SIM-uh-ler",
-   "m": "seeming true or real; plausible",
-   "ex": "The novel's verisimilar details fooled readers into thinking it a memoir.",
-   "gap": "So ___ were the forged diaries, with their period ink and wartime slang, that experts declared them genuine.",
+   "lvl": 2,
+   "pos": "noun",
+   "say": "VUR-dikt",
+   "m": "a jury's decision, or any considered judgement",
+   "ex": "After three days, the jury returned a verdict of not guilty.",
+   "gap": "The jury foreman stood, cleared his throat and read out the ___: guilty on all counts.",
    "syn": [
     {
-     "w": "plausible",
-     "m": "seeming reasonable"
+     "w": "judgement",
+     "m": "considered decision"
     },
     {
-     "w": "believable",
-     "m": "able to be believed"
+     "w": "ruling",
+     "m": "official decision"
     },
     {
-     "w": "realistic",
-     "m": "true to life"
+     "w": "finding",
+     "m": "conclusion reached by a court"
     }
    ],
-   "ant": [
-    {
-     "w": "implausible",
-     "m": "hard to believe"
-    }
-   ],
+   "ant": [],
    "near": [
     {
-     "w": "similar",
-     "m": "alike but not the same"
+     "w": "sentence",
+     "m": "punishment given by a judge"
     }
    ]
   },
@@ -6865,70 +7021,66 @@
    "near": []
   },
   {
-   "w": "verism",
-   "group": "verus",
-   "lvl": 5,
-   "pos": "noun",
-   "say": "VEER-iz-um",
-   "m": "strict realism in art and literature",
-   "ex": "The opera's verism shocked audiences used to gods and heroes.",
-   "gap": "Rejecting myths and kings, the painter's ___ showed peasants exactly as they were: dirty, tired and poor.",
-   "syn": [
-    {
-     "w": "realism",
-     "m": "showing life as it is"
-    },
-    {
-     "w": "naturalism",
-     "m": "realistic depiction"
-    }
-   ],
-   "ant": [
-    {
-     "w": "idealism",
-     "m": "showing things as perfect"
-    },
-    {
-     "w": "romanticism",
-     "m": "idealised, emotional style"
-    }
-   ],
-   "near": []
-  },
-  {
-   "w": "veridical",
+   "w": "truism",
    "group": "verus",
    "lvl": 4,
-   "pos": "adj",
-   "say": "vuh-RID-i-kul",
-   "m": "truthful; matching reality",
-   "ex": "Psychologists test whether memories are veridical or invented.",
-   "gap": "Psychologists wanted to know whether the witness's memory was ___ or had been distorted by the media.",
+   "pos": "noun",
+   "say": "TROO-iz-um",
+   "m": "a statement so obvious it's hardly worth saying",
+   "ex": "'You can't please everyone' is a truism, but it's still worth remembering.",
+   "gap": "'Exercise is good for you' is a ___ that nobody in the room would dream of disputing.",
    "syn": [
     {
-     "w": "truthful",
-     "m": "telling the truth"
+     "w": "platitude",
+     "m": "dull, overused remark"
     },
     {
-     "w": "accurate",
-     "m": "correct in all details"
+     "w": "commonplace",
+     "m": "obvious, much-repeated remark"
     },
     {
-     "w": "veracious",
-     "m": "truthful"
+     "w": "self-evident truth",
+     "m": "truth needing no proof"
     }
    ],
-   "ant": [
+   "ant": [],
+   "near": [
     {
-     "w": "illusory",
-     "m": "not real; deceptive"
+     "w": "aphorism",
+     "m": "short witty saying"
+    }
+   ]
+  },
+  {
+   "w": "betrothed",
+   "group": "verus",
+   "lvl": 4,
+   "pos": "noun",
+   "say": "bih-TROHTHD",
+   "m": "the person one is engaged to marry",
+   "ex": "The prince's betrothed arrived by carriage, veiled in silk.",
+   "gap": "The young duke presented his ___, the woman he would marry in the spring, to the royal court.",
+   "syn": [
+    {
+     "w": "fiancé",
+     "m": "man engaged to marry"
     },
     {
-     "w": "false",
-     "m": "not true"
+     "w": "fiancée",
+     "m": "woman engaged to marry"
+    },
+    {
+     "w": "intended",
+     "m": "person one plans to marry"
     }
    ],
-   "near": []
+   "ant": [],
+   "near": [
+    {
+     "w": "bequeathed",
+     "m": "left in a will"
+    }
+   ]
   }
  ],
  "fakes": [

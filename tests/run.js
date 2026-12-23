@@ -320,13 +320,13 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const left = data.words.filter(w => sch.status(st.words[w.w]) !== 'mastered').length;
     console.log('     all 20 areas after ' + (day - T) + ' days, ' + sessions + ' sessions (3 a day, 95% right); ' + left + ' words not mastered at the end (relapsed), title ' + X.titleAt(st.xp));
   });
-  test('placement: a perfect learner lands on level 5, everything below marked known', () => {
+  test('placement: a perfect learner lands on level 4 (the top), everything below marked known', () => {
     const p = P.createPlacement(), rnd = seeded(12);
     for (let it; (it = P.nextItem(p, data, rnd));) P.answer(p, it, it.kind === 'pair' ? it.same : it.real);
     const res = P.result(p, data, T);
     assert.strictEqual(p.log.length, C.PLACEMENT.items);
-    assert.strictEqual(res.level, 5);
-    assert.ok(data.words.filter(w => w.lvl < 5).every(w => res.known.includes(w.w)));
+    assert.strictEqual(res.level, 4);
+    assert.ok(data.words.filter(w => w.lvl < 4).every(w => res.known.includes(w.w)));
     const st = store.blank(); P.applyResult(st, data, res, T);
     const dues = res.known.map(w => st.words[w].due);
     assert.ok(dues.every(d => d === T));
