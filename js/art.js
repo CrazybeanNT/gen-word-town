@@ -495,10 +495,33 @@ function drawPlot(g, type, sec, lv, lit, worn, groupId, scaf, gold) {
   if (g.ops !== out) { var body = g.ops; g.ops = out; damage(g, body, worn, scaf, gold, (T > 1 || groupId !== 'grex') && WEAR[groupId]); g.w = 0; }
   g.s = s0;
 }
+// bounds of drawn ops, counting curve control points and arc radii, so it errs on the large side
+function opsBox(ops) {
+  var b = { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 }, N = { M: 2, L: 2, Q: 4, A: 7, a: 7, z: 0 };
+  function at(x, y, rx, ry) { b.x0 = Math.min(b.x0, x - rx); b.x1 = Math.max(b.x1, x + rx); b.y0 = Math.min(b.y0, y - ry); b.y1 = Math.max(b.y1, y + ry); }
+  ops.forEach(function (o) {
+    (typeof o.d === 'string' ? [o.d] : []).forEach(function (d) { // clip regions are not drawn
+      var t = d.match(/[MLQAaz]|-?[\d.]+(?:e-?\d+)?/g) || [], c = 'M', x = 0, y = 0, i = 0, v;
+      while (i < t.length) {
+        if (/[A-Za-z]/.test(t[i])) { c = t[i++]; if (c === 'z') continue; }
+        v = t.slice(i, i + N[c]).map(Number); i += N[c];
+        if (c === 'M' || c === 'L') { x = v[0]; y = v[1]; at(x, y, 0, 0); }
+        else if (c === 'Q') { at(v[0], v[1], 0, 0); x = v[2]; y = v[3]; at(x, y, 0, 0); }
+        else if (c === 'A') { at(x, y, v[0], v[1]); x = v[5]; y = v[6]; at(x, y, v[0], v[1]); }
+        else { at(x, y, v[0], v[1]); x += v[5]; y += v[6]; at(x, y, v[0], v[1]); }
+      }
+    });
+  });
+  return b;
+}
 function familyLandmarkPicture(gid, d) {
   var a = 0; d = d || {}; AREA_GROUPS.forEach(function (gs, i) { if (gs.indexOf(gid) >= 0) a = i; });
-  var ops = []; drawPlot(pen(150, 100, 1.45, ops), '', AREAS[a].sec, d.lv || 15, false, d.worn || 0, gid, d.scaf || 0, d.gold || 0);
-  return '<svg class="pic" viewBox="' + (d.vb || '0 0 300 128') + '" style="background:' + ENVS[AREAS[a].land].col + '" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + opsSvg(ops) + '</svg>';
+  var vb = (d.vb || '0 0 300 128').split(' ').map(Number), P = 3, s = 1.45, ox = 150, oy = 100, ops, b, k;
+  function draw() { ops = []; drawPlot(pen(ox, oy, s, ops), '', AREAS[a].sec, d.lv || 15, false, d.worn || 0, gid, d.scaf || 0, d.gold || 0); b = opsBox(ops); }
+  for (k = 0, draw(); k < 3; k++) { var f = Math.min((vb[2] - 2 * P) / (b.x1 - b.x0), (vb[3] - 2 * P) / (b.y1 - b.y0)); if (f >= 1) break; s *= f * 0.99; draw(); }
+  var dx = Math.max(0, vb[0] + P - b.x0) + Math.min(0, vb[0] + vb[2] - P - b.x1), dy = Math.max(0, vb[1] + P - b.y0) + Math.min(0, vb[1] + vb[3] - P - b.y1);
+  if (dx || dy) { ox += dx; oy += dy; draw(); }
+  return '<svg class="pic" viewBox="' + vb.join(' ') + '" style="background:' + ENVS[AREAS[a].land].col + '" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + opsSvg(ops) + '</svg>';
 }
 function mound(g) { add(g, TREE, 'M' + X(g, -24) + ' ' + Y(g, 5) + 'Q' + X(g, -8) + ' ' + Y(g, -30) + ' ' + X(g, 6) + ' ' + Y(g, -12) + 'Q' + X(g, 16) + ' ' + Y(g, -22) + ' ' + X(g, 26) + ' ' + Y(g, 5) + 'z'); }
 function pier(g) { add(g, DIRT, pg(g, [-16, -6, 14, 10, 8, 14, -22, -2])); ln(g, [-8, 4, -8, 12]); ln(g, [6, 12, 6, 19]); }

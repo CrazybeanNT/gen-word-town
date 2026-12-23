@@ -486,6 +486,14 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(Math.abs(before.set - after.set - 60) <= 3);
     assert.deepStrictEqual([light(19 * 60 + 30, dec).phase, light(19 * 60 + 30, jun).phase, light(20 * 60 + 40, dec).phase, light(6 * 60, jun).phase], ['day', 'night', 'sunset', 'night']);
   });
+  test('answer card: every building at every level fits inside the card', () => {
+    const out = [];
+    for (const g of data.groups) for (let lv = 1; lv <= 20; lv++) for (const worn of [0, 2, 5]) {
+      const svg = Art.familyLandmarkPicture(g.id, { lv, worn, vb: '70 4 160 124' }).replace(/<clipPath.*?<\/clipPath>/g, '');
+      for (const m of svg.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)) if (+m[1] < 70 || +m[1] > 230 || +m[2] < 4 || +m[2] > 128) { out.push(g.id + ' ' + lv); break; }
+    }
+    assert.deepStrictEqual(out, []);
+  });
   test('store: autoplay setting defaults on, and old saves without it get the default', () => {
     assert.strictEqual(store.blank().auto, true);
     const old = store.blank(); delete old.auto; old.xp = 7;
