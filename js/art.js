@@ -439,6 +439,7 @@ function opsSvg(ops) {
   var seen = [], ids = [];
   return ops.map(function (o) {
     if (o.st === 'end') return '</g>';
+    if (o.st === 'tx') return '<text x="' + n1(o.x) + '" y="' + n1(o.y) + '" fill="' + o.c + '" stroke="none" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" text-anchor="middle">' + o.t + '</text>';
     if (o.st === 'clip') { var n = seen.indexOf(o), id = n < 0 ? 'wtc' + (++CLIPS) : ids[n]; if (n >= 0) return '<g clip-path="url(#' + id + ')">'; seen.push(o); ids.push(id); return '<clipPath id="' + id + '">' + o.d.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</clipPath><g clip-path="url(#' + id + ')">'; }
     var t = sty(o.st); return '<path d="' + o.d + '" fill="' + t[0] + '"' + (t[1] !== 1 ? ' fill-opacity="' + t[1] + '"' : '') + ' stroke="' + t[2] + '"/>';
   }).join('');
@@ -543,32 +544,39 @@ function paintGrid(ops) {
   }
   return r;
 }
-// points of a 50 x 22 badge centred at x, y, widened by m, that lie on a building's paint
-function onPaint(r, x, y, m) {
+// share of a w x h box centred at x, y, widened by m, that lies on a building's paint, leaving out what the paint in front hides
+function onPaint(r, x, y, w, h, m, front) {
   if (!r) return 0;
-  var n = 0, i, j, gx, gy;
-  for (j = -10 - m; j <= 10 + m; j += 3) for (i = -24 - m; i <= 24 + m; i += 3) {
-    gx = Math.round((x + i - r.x0) / r.S); gy = Math.round((y + j - r.y0) / r.S);
-    if (gx >= 0 && gy >= 0 && gx < r.w && gy < r.h && r.bits[gy * r.w + gx]) n++;
-  }
-  return n;
+  var n = 0, all = 0, i, j;
+  function on(g, px, py) { var gx = Math.round((px - g.x0) / g.S), gy = Math.round((py - g.y0) / g.S); return gx >= 0 && gy >= 0 && gx < g.w && gy < g.h && g.bits[gy * g.w + gx]; }
+  for (j = -h / 2 - m; j <= h / 2 + m; j += 2) for (i = -w / 2 - m; i <= w / 2 + m; i += 2) { all++; if (on(r, x + i, y + j) && !(front && on(front, x + i, y + j))) n++; }
+  return n / all;
 }
-// a plot's number badge: close under its own building, on its neighbours' paint as little as can be and never more than on its own
-var SPOTS = []; (function () { for (var dx = -60; dx <= 60; dx += 10) for (var dy = -110; dy <= 40; dy += 10) SPOTS.push([dx, dy, Math.abs(dx) + Math.abs(dy - 10)]); SPOTS.sort(function (a, b) { return a[2] - b[2]; }); })();
-function badgeSpot(p, others, taken) {
-  var best = null, i, k;
-  others = others.filter(function (o) { return o.paint && Math.abs(o.x - p.x) < 150 && Math.abs(o.y - p.y) < 150; });
-  for (i = 0; i < SPOTS.length && !(best && SPOTS[i][2] - 30 >= best.sc); i++) {
-    var x = p.x + SPOTS[i][0], y = p.y + SPOTS[i][1], o = 0, own;
-    if (taken.some(function (t) { return Math.abs(t.x - x) < 54 && Math.abs(t.y - y) < 24; })) continue; // badges never stack, so a tap on one is never a tap on another
-    own = onPaint(p.paint, x, y, 0);
-    for (k = 0; k < others.length; k++) o = Math.max(o, onPaint(others[k].paint, x, y, 4)); // wider: the grid is coarse
-    var sc = (o && own < o + 4 ? 1e4 + o - own : 0) + o * 40 + SPOTS[i][2] - Math.min(own, 30);
-    if (!best || sc < best.sc) best = { x: x, y: y, sc: sc };
-  }
-  return { x: best.x, y: best.y };
+// a plot's sign board: low on its own walls when the building is big enough to carry it, else on a post beside it;
+// either way clear of every neighbour's drawing, in front of it or behind, and of every board already placed
+function boardSpot(p, plots, w, taken) {
+  var best = null, dx, dy, k, area = 0, others = plots.filter(function (o) { return o !== p && o.paint && Math.abs(o.x - p.x) < 150 && Math.abs(o.y - p.y) < 150; });
+  for (k = 0; p.n && k < p.paint.bits.length; k++) area += p.paint.bits[k] * p.paint.S * p.paint.S;
+  [area && w * 17 <= 0.3 * area, false].forEach(function (wall) {
+    if (best && best.sc < 100) return;
+    for (dy = wall ? -120 : -60; dy <= (wall ? -4 : 12); dy += 3) for (dx = wall ? -40 : -70; dx <= (wall ? 40 : 70); dx += 3) {
+      var x = p.x + dx, y = p.y + dy, o = 0, own = onPaint(p.paint, x, y, w, 17, 0);
+      if (wall && own < 0.6) continue;
+      for (k = 0; k < others.length; k++) o = Math.max(o, onPaint(others[k].paint, x, y, w, 17, 3, others[k].y < p.y ? p.paint : null));
+      if (taken.some(function (t) { return Math.abs(t.x - x) < (t.w + w) / 2 + 4 && Math.abs(t.y - y) < 21; })) o += 1;
+      var sc = (o ? 1e4 + o * 100 : 0) + (wall ? (1 - own) * 30 : own * 60) + Math.abs(dy + 16) * 0.6 + Math.abs(dx - 8) * 0.4;
+      if (!best || sc < best.sc) best = { x: x, y: y, sc: sc, wall: wall };
+    }
+  });
+  return { x: best.x, y: best.y, w: w, post: best.wall ? 0 : p.y + 2 - best.y - 8.5 };
 }
-// st: { done: areas complete, cur: [levels of the 5 buildings in the area being built], fresh: {k: 1}, jump: k, worn/scaf/gold: {id: n}, alive, lift }
+function board(b, s) {
+  var out = [{ st: s[1], d: 'M' + n1(b.x - b.w / 2) + ' ' + n1(b.y - 8.5) + 'h' + b.w + 'v17h' + -b.w + 'z' }, { st: 'tx', d: '', x: b.x, y: b.y + 4.6, t: s[0], c: s[2] }];
+  if (b.post > 0) out.unshift({ st: 'ln', d: 'M' + n1(b.x) + ' ' + n1(b.y + 8.5) + 'v' + n1(b.post) });
+  return out;
+}
+// st: { done: areas complete, cur: [levels of the 5 buildings in the area being built], fresh: {k: 1}, jump: k, worn/scaf/gold: {id: n}, alive, lift,
+//   sign: {id: [number, board colour, text colour]} }
 function hamlet(st) {
   function gid(a, k) { var t = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : st.groups; return t ? t[a][k] : ''; }
   var done = st.done || 0, cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], rise = [], lift = [];
@@ -608,12 +616,12 @@ function hamlet(st) {
       } else {
         var o = PLOT[k], m = [gp(cu + o[0] - 0.36, cv + o[1] - 0.36), gp(cu + o[0] + 0.36, cv + o[1] - 0.36), gp(cu + o[0] + 0.36, cv + o[1] + 0.36), gp(cu + o[0] - 0.36, cv + o[1] + 0.36)];
         marks += 'M' + m.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
-        thing(q[0], q[1] - 6, sign);
+        thing(q[0], q[1] - 6, st.sign ? function () {} : sign);
       }
       var group = gid(a, k), kind = KIND[P.type] || P.roots[0][0] + ' ' + HOME[A.sec];
       plots.push({ id: id, group: group, a: a, k: k, name: kind.charAt(0).toUpperCase() + kind.slice(1), type: P.type, roots: P.roots, n: lv, stage: stageOf(lv), built: lv > 0, done: lv >= 20,
         lit: isLit, worn: worn, fresh: fresh, x: Math.round(q[0]), y: Math.round(q[1]), area: A.name });
-      if (things.length > tk) things[tk].own = plots[plots.length - 1]; else plots[plots.length - 1].paint = paintGrid(rise.slice(r0));
+      if (things.length > tk) things[tk].own = plots[plots.length - 1]; else { var rp = plots[plots.length - 1]; rp.paint = paintGrid(rise.slice(r0)); rp.risen = 1; rp.body = rise.slice(r0).filter(function (o) { return typeof o.d === 'string' && SOLID(o.st); }).map(function (o) { return o.d; }).join(''); }
     });
     (LAND[A.land] || LAND.plain).forEach(function (deco, k) {
       var q = gp(cu + DECO[k][0], cv + DECO[k][1]);
@@ -638,17 +646,37 @@ function hamlet(st) {
   things.forEach(function (t) {
     var n0 = ops.length, last = ops[n0 - 1], l0 = last && typeof last.d === 'string' ? last.d.length : 0, g = pen(t.x, t.y, 1, ops), body = '';
     t.draw(g); lit += g.lit;
-    if (t.own) { var mine = ops.slice(n0).concat(l0 && last.d.length > l0 ? [{ st: last.st, d: last.d.slice(l0) }] : []); t.own.paint = paintGrid(mine); }
+    if (t.own) { var mine = ops.slice(n0).concat(l0 && last.d.length > l0 ? [{ st: last.st, d: last.d.slice(l0) }] : []); t.own.paint = paintGrid(mine); t.own.end = ops.length; }
     if (last && l0 && last.d.length > l0 && SOLID(last.st)) body += last.d.slice(l0);
     for (var j = n0; j < ops.length; j++) if (SOLID(ops[j].st)) body += ops[j].d;
     depth.push({ x: t.x, y: t.y, lit: g.lit, body: body });
+    if (t.own) t.own.body = body;
   });
-  var taken = secrets.filter(function (x) { return !x.found; }).map(function (x) { return { x: x.x, y: x.y + 11 }; });
-  plots.forEach(function (p) { p.badge = badgeSpot(p, plots.filter(function (o) { return o !== p; }), taken); taken.push(p.badge); });
-  plots.forEach(function (p) { delete p.paint; });
+  var signs = [];
+  if (st.sign) {
+    var taken = secrets.filter(function (x) { return !x.found; }).map(function (x) { return { x: x.x, y: x.y + 11, w: 28 }; });
+    [1, 0].forEach(function (built) { plots.forEach(function (p) { var s = st.sign[p.id]; if (s && !p.n !== !!built) taken.push(p.sign = boardSpot(p, plots, 9 + 8 * s[0].length, taken)); }); });
+    plots.slice().sort(function (a, b) { return (b.end || 0) - (a.end || 0); }).forEach(function (p) {
+      if (!p.sign) return;
+      var b = board(p.sign, st.sign[p.id]);
+      if (p.risen) rise.push.apply(rise, b); else ops.splice.apply(ops, [p.end, 0].concat(b));
+      signs.push.apply(signs, b);
+    });
+  }
+  plots.forEach(function (p) {
+    var r = p.paint, i, b = [p.x - 10, p.y - 12, p.x + 10, p.y + 4], x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (i = 0; r && i < r.bits.length; i++) if (r.bits[i]) { var x = r.x0 + (i % r.w) * r.S, y = r.y0 + Math.floor(i / r.w) * r.S; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    p.box = x0 < 1e9 ? [x0, y0, x1, y1] : b; // what the building's drawing spans
+    // every outline turned the same way round, so the tap layer's nonzero fill covers all of them and cuts no holes where they overlap
+    if (p.body) p.body = shapes(p.body).map(function (s) {
+      var q = s.p, k, j, a = 0; for (k = 0, j = q.length - 1; k < q.length; j = k++) a += (q[j][0] - q[k][0]) * (q[j][1] + q[k][1]);
+      return 'M' + (a < 0 ? q.slice().reverse() : q).map(function (v) { return n1(v[0]) + ' ' + n1(v[1]); }).join('L') + 'z';
+    }).join('');
+    delete p.paint; delete p.end; delete p.risen;
+  });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= AREAS.length;
   function nz(s) { return s || 'M0 0'; }
-  return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, lit: nz(lit), lamps: nz(lamps), shadow: nz(shadow), marks: nz(marks), road: nz(road), land: land, ripple: ripple,
+  return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, lit: nz(lit), lamps: nz(lamps), shadow: nz(shadow), marks: nz(marks), road: nz(road), land: land, ripple: ripple, signs: signs,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: Math.min(done, AREAS.length - 1), words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all };
 }
 function SOLID(st) { return st !== 'sh' && st !== 'ln' && st !== 'lb' && st !== 'clip' && st !== 'end'; }
@@ -2352,4 +2380,4 @@ var STATES = {
 };
 
 var AREA_GROUPS_OR_NULL = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : null;
-export { hamlet, sty, AREAS, AREA_GROUPS_OR_NULL as AREA_GROUPS, W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED, WATER, STAGES, stageOf, KIND, HOME, BNAME, familyLandmarkPicture, opsSvg };
+export { shapes, inside, hamlet, sty, AREAS, AREA_GROUPS_OR_NULL as AREA_GROUPS, W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED, WATER, STAGES, stageOf, KIND, HOME, BNAME, familyLandmarkPicture, opsSvg };

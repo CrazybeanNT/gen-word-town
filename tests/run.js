@@ -486,11 +486,26 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(Math.abs(before.set - after.set - 60) <= 3);
     assert.deepStrictEqual([light(19 * 60 + 30, dec).phase, light(19 * 60 + 30, jun).phase, light(20 * 60 + 40, dec).phase, light(6 * 60, jun).phase], ['day', 'night', 'sunset', 'night']);
   });
-  test('village badges: each stands by its own plot, and the back plot\'s badge stays off the windmill in front of it', () => {
-    const v = Art.hamlet({ done: 0, cur: [10, 8, 20, 12, 10] }), mine = v.plots.filter(p => p.a === 0);
-    for (const p of v.plots) assert.ok(Math.abs(p.badge.x - p.x) <= 60 && p.badge.y - p.y >= -110 && p.badge.y - p.y <= 40, p.id);
-    const back = mine[0], mill = mine[2];
-    assert.ok(Math.abs(back.badge.x - mill.x) >= 45 || back.badge.y < mill.y - 110, 'back badge at ' + back.badge.x);
+  test('village signs: every board lies on no other building, and a board fixed to a wall lies on its own, at every level and damage state', () => {
+    const polys = d => Art.shapes(d).map(s => s.p), inside = Art.inside;
+    const sign = {}, bad = [], runs = [], R = (i, k, s) => { const x = Math.sin(i * 12.9898 + k * 78.233 + s) * 43758.5453; return x - Math.floor(x); };
+    Art.AREAS.forEach((A, a) => [0, 1, 2, 3, 4].forEach(k => { sign[a + '-' + k] = ['12', '#2A3FDB', '#FFF9E8']; }));
+    for (let L = 0; L <= 20; L++) runs.push([Art.AREAS.map(() => [L, L, L, L, L]), 0]);
+    for (const L of [1, 5, 10, 15, 20]) for (const w of [2, 4]) runs.push([Art.AREAS.map(() => [L, L, L, L, L]), w]);
+    for (const s of [1, 2, 3]) runs.push([Art.AREAS.map((_, i) => [0, 1, 2, 3, 4].map(k => Math.floor(R(i, k, s) * 21))), 0]);
+    for (const [lv, w] of runs) {
+      const worn = {}; if (w) Object.keys(sign).forEach(id => { worn[id] = w; });
+      const v = Art.hamlet({ done: 20, lv, worn, sign }), body = v.plots.map(p => polys(p.body || ''));
+      v.plots.forEach((p, i) => {
+        const L = p.n;
+        const b = p.sign; if (!b) { bad.push(p.id + ' has no board'); return; }
+        const pts = [[0, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]].map(([u, s]) => [b.x + u * (b.w / 2 - 1), b.y + s * 7.5]);
+        if (L && !b.post && !pts.some(q => body[i].some(P => inside(P, q[0], q[1])))) bad.push(p.id + ' lv' + L + ' w' + w + ' off its walls');
+        // on another building where that building shows: in front of this one, or behind it but not hidden by it
+        v.plots.forEach((o, j) => { if (j !== i && Math.abs(o.x - p.x) < 150 && pts.some(q => body[j].some(P => inside(P, q[0], q[1])) && !(o.y < p.y && body[i].some(P => inside(P, q[0], q[1]))))) bad.push(p.id + ' lv' + L + ' w' + w + ' on ' + o.id); });
+      });
+    }
+    assert.deepStrictEqual(bad, []);
   });
   test('first area: its lane is still ground and the windmill stands on solid footing; liquids elsewhere still flow', () => {
     const first = Art.hamlet({ done: 0 }).env, all = Art.hamlet({ done: 20 }).env;
@@ -517,14 +532,40 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       assert.strictEqual(Art.hamlet(st).plots.length, 100);
     }
   });
-  test('village taps: a tap on the middle of any badge picks its own building, at every progress level', () => {
-    const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'app.css'), 'utf8');
-    assert.ok(/\.hit span\{position:relative;z-index:3;/.test(css), 'badges sit above every tap area');
+  test('village taps: a tap on a building\'s board or on any part of it that shows picks that building, at every progress level', () => {
+    const polys = d => Art.shapes(d).map(s => s.p), inside = Art.inside;
     const R = (i, k, s) => { const x = Math.sin(i * 12.9898 + k * 78.233 + s) * 43758.5453; return x - Math.floor(x); }, bad = [];
-    const mixes = [20, 16, 8, 4, 0].map(L => Art.AREAS.map(() => [L, L, L, L, L])).concat([1, 2, 3].map(s => Art.AREAS.map((_, i) => [0, 1, 2, 3, 4].map(k => Math.floor(R(i, k, s) * 21)))));
+    const sign = {}; Art.AREAS.forEach((A, a) => [0, 1, 2, 3, 4].forEach(k => { sign[a + '-' + k] = ['10', '#2A3FDB', '#FFF9E8']; }));
+    const mixes = [20, 8, 2].map(L => Art.AREAS.map(() => [L, L, L, L, L])).concat([1, 2].map(s => Art.AREAS.map((_, i) => [0, 1, 2, 3, 4].map(k => Math.floor(R(i, k, s) * 21)))));
     for (const lv of mixes) {
-      const v = Art.hamlet({ done: 19, lv }), tags = v.secrets.filter(x => !x.found).map(x => ({ id: 's' + x.a, x: x.x, y: x.y + 11 })).concat(v.plots.map(p => ({ id: p.id, x: p.badge.x, y: p.badge.y })));
-      tags.forEach((t, i) => tags.forEach((o, j) => { if (j > i && Math.abs(o.x - t.x) < 26 && Math.abs(o.y - t.y) < 11) bad.push(t.id + ' under ' + o.id); }));
+      const v = Art.hamlet({ done: 19, lv, sign }), order = v.plots.slice().sort((p, q) => p.y - q.y), shape = new Map(order.map(p => [p, polys(p.body || '')]));
+      const qs = v.secrets.filter(x => !x.found).map(x => ({ id: 's' + x.a, x0: x.x - 14, x1: x.x + 14, y0: x.y, y1: x.y + 22 }));
+      const signs = order.map(p => ({ id: p.id, x0: p.sign.x - p.sign.w / 2 - 1, x1: p.sign.x + p.sign.w / 2 + 1, y0: p.sign.y - 9.5, y1: p.sign.y + 9.5 }));
+      const pick = (x, y) => { const at = r => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1, t = qs.find(at) || signs.slice().reverse().find(at); if (t) return t.id; const b = order.slice().reverse().find(p => shape.get(p).some(P => inside(P, x, y))); return b ? b.id : ''; };
+      for (const p of order) {
+        if (pick(p.sign.x, p.sign.y) !== p.id) bad.push(p.id + ' board -> ' + pick(p.sign.x, p.sign.y));
+        for (const P of shape.get(p)) for (const [px, py] of P) {
+          const x = px * 0.8 + p.x * 0.2, y = py * 0.8 + (p.y - 10) * 0.2; // a point just inside each corner of its drawing
+          if (!shape.get(p).some(Q => inside(Q, x, y)) || order.slice(order.indexOf(p) + 1).some(o => shape.get(o).some(Q => inside(Q, x, y))) || signs.some(r => r.id !== p.id && x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1)) continue;
+          const who = pick(x, y); if (who !== p.id) bad.push(p.id + ' body -> ' + who);
+        }
+      }
+    }
+    assert.deepStrictEqual([...new Set(bad)].slice(0, 10), []);
+  });
+  test('village name tag: a picked building\'s name sits right against its own drawing and covers no sign board', () => {
+    const { tagSpot } = Mp, bad = [], R2 = (i, k, s) => { const x = Math.sin(i * 12.9898 + k * 78.233 + s) * 43758.5453; return x - Math.floor(x); };
+    const sign = {}; Art.AREAS.forEach((A, a) => [0, 1, 2, 3, 4].forEach(k => { sign[a + '-' + k] = ['10', '#2A3FDB', '#FFF9E8']; }));
+    const mixes = [20, 8, 2, 0].map(L => Art.AREAS.map(() => [L, L, L, L, L])).concat([1, 2].map(s => Art.AREAS.map((_, i) => [0, 1, 2, 3, 4].map(k => Math.floor(R2(i, k, s) * 21)))));
+    for (const lv of mixes) {
+      const v = Art.hamlet({ done: 19, lv, sign });
+      const tags = v.plots.map(p => ({ x0: p.sign.x - p.sign.w / 2, x1: p.sign.x + p.sign.w / 2, y0: p.sign.y - 9, y1: p.sign.y + 9 }))
+        .concat(v.secrets.filter(x => !x.found).map(x => ({ h: 1, x0: x.x - 14, x1: x.x + 14, y0: x.y, y1: x.y + 22 })));
+      for (const p of v.plots) {
+        const w = 8 * Art.BNAME[p.group].length + 24, s = tagSpot(p.box, w, 26, tags), [x0, y0, x1, y1] = p.box;
+        const gap = Math.max(x0 - (s.x + w / 2), s.x - w / 2 - x1, y0 - s.y, s.y - 26 - y1, 0);
+        if (s.n >= 1e8) bad.push(p.id + ' covers a board'); if (gap > 28) bad.push(p.id + ' ' + Math.round(gap) + 'px away');
+      }
     }
     assert.deepStrictEqual(bad, []);
   });

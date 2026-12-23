@@ -54,6 +54,7 @@ export function scene(state, data, today, opts = {}) {
   const st = { done: state.areasDone, lv: vs.b.map(a => a.map(b => b.level)), groups: data.areas, alive: alive(state, today),
     worn: {}, scaf: {}, gold: {}, lit: {}, fresh: opts.fresh || {}, jump: opts.jump, lift: !!opts.lift };
   vs.b.forEach((a, i) => a.forEach((b, k) => { const id = i + '-' + k; if (b.worn) st.worn[id] = b.worn; if (b.scaf) st.scaf[id] = b.scaf; if (b.gold) st.gold[id] = b.gold; if (b.lit) st.lit[id] = 1; }));
+  st.sign = {}; vs.b.forEach((a, i) => a.forEach((b, k) => { const bd = badge(b); st.sign[i + '-' + k] = [String(b.mastered), bd.bg, bd.color]; }));
   const key = JSON.stringify(st) + still();
   if (cache.has(key)) return cache.get(key);
   const v = hamlet(st), A = v.areas[v.cur], lp = posts(v);
@@ -61,12 +62,13 @@ export function scene(state, data, today, opts = {}) {
     v, vs, alive: st.alive,
     base: blobUrl(svg(ground(v) + paths(v.ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air, { water: true })),
     night: blobUrl(svg(glowLayer(v, lp))),
+    signs: blobUrl(svg(paths(v.signs))), // the boards again, over the night wash, so they read the same at any hour
     rise: v.rise.length ? blobUrl(svg(paths(v.rise))) : '',
     lift: v.lift.length ? blobUrl(svg(`<path d="${v.lift[0].d}" fill="${INK}" stroke="none"/><path d="${v.lift[1].d}" fill="${PAPER}" stroke="none"/>`)) : '',
-    thumb: blobUrl(svg(ground(v) + paths(v.ops), { vb: `${A.x - 190} ${A.y - 175} 380 314`, w: 92, h: 76, sw: 5, water: true }))
+    thumb: blobUrl(svg(ground(v) + paths(v.ops.filter(o => !v.signs.includes(o))), { vb: `${A.x - 190} ${A.y - 175} 380 314`, w: 92, h: 76, sw: 5, water: true }))
   };
   cache.set(key, s);
-  if (cache.size > 4) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'night', 'rise', 'lift', 'thumb'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
+  if (cache.size > 4) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'night', 'signs', 'rise', 'lift', 'thumb'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
   return s;
 }
 export const layers = (s, extra = '') => `<img src="${s.base}" alt="">${extra}`;
@@ -80,6 +82,19 @@ export function badge(b) {
   const [state, bg, color] = b.worn > b.scaf ? ['Damaged', RED, PAPER] : b.scaf ? ['Being repaired', YELLOW, INK]
     : b.mastered >= b.size ? ['Complete', BLUE, PAPER] : b.level ? ['Growing', INK, YELLOW] : ['Not started', PAPER, INK];
   return { text: b.mastered + '/' + b.size, state, bg, color };
+}
+// where a picked building's name tag goes (its bottom middle): within 28px of the building's drawing, covering no sign board
+// where it can, then as little of the building as it can, then as near its top as it can. box = [x0, y0, x1, y1] of the
+// drawing, w x h the tag; a tag with h set can hide, so covering one counts for little
+export function tagSpot(box, w, h, tags) {
+  const [x0, y0, x1, y1] = box, cx = (x0 + x1) / 2, cut = (a0, a1, b0, b1) => Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
+  let best = null;
+  for (let y = y0 - 28; y <= y1 + h + 28; y += 4) for (let x = x0 - w / 2 - 28; x <= x1 + w / 2 + 28; x += 4) {
+    const hide = tags.filter(t => cut(x - w / 2, x + w / 2, t.x0, t.x1) && cut(y - h, y, t.y0, t.y1));
+    const n = hide.reduce((n, t) => n + (t.h ? 1 : 100), 0) * 1e6 + cut(x - w / 2, x + w / 2, x0, x1) * cut(y - h, y, y0, y1) + Math.hypot(x - cx, y - y0) * 0.5;
+    if (!best || n < best.n) best = { x, y, hide, n };
+  }
+  return best;
 }
 export function areaWords(data, a) { return data.areas[a].reduce((n, g) => n + (data.byGroup[g] || []).length, 0); }
 // Melbourne's sunrise and sunset for a date, in minutes on its own clock (daylight saving from the first Sunday of

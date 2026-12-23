@@ -1,5 +1,5 @@
 import { esc, nav } from '../ui.js';
-import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, AREAS } from '../map.js';
+import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, tagSpot, AREAS } from '../map.js';
 import { status, repairable } from '../scheduler.js';
 import { unlock } from '../audio.js';
 import { W, H, INK, PAPER, YELLOW, BLUE, MUTED } from '../art.js';
@@ -21,7 +21,7 @@ export function render(ctx) {
       <div class="wash"></div><div class="wash glow"></div>
       <svg id="stars" width="100%" height="150" fill="${PAPER}" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none">${STARS}</svg>
       <svg id="sky" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;pointer-events:none;overflow:visible"></svg>
-      <div class="world" id="world"><img class="nightimg" src="${s.night}" alt=""><div id="hits"></div></div>
+      <div class="world" id="world"><img class="nightimg" src="${s.night}" alt=""><img src="${s.signs}" alt=""><div id="hits"></div></div>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
       <div id="pin" style="position:absolute;transform:translate(-50%,-100%);padding:0 10px;border:2px solid var(--paper);border-radius:14px;background:var(--ink);color:var(--g);font-size:13px;line-height:22px;font-weight:800;white-space:nowrap;pointer-events:none"></div>
       <div id="banner" style="position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);padding:0 10px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);font-size:12px;line-height:20px;font-weight:800;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
@@ -69,8 +69,8 @@ function update(ctx) {
   const secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found && x.a === shown);
   const sel = mine.find(p => p.id === ui.sel) || mine.find(p => p.n < C.LEVELS) || mine[0];
   const short = g => groupLabel(data, g);
-  const hit = (x, y, w, h, on, mark, fs, lh, aria, bg, color, data, at) =>
-    `<button class="hit" ${data} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" aria-label="${esc(aria)}" aria-pressed="${on}"><span style="background:${bg};color:${color};font-size:${fs}px;line-height:${lh}px${at ? `;position:absolute;left:${at.x - x}px;top:${at.y - y}px;translate:-50% -50%` : ''}">${esc(mark)}</span></button>`;
+  const hit = (x, y, w, h, on, mark, fs, lh, aria, bg, color, data) =>
+    `<button class="hit" ${data} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" aria-label="${esc(aria)}" aria-pressed="${on}">${mark ? `<span style="background:${bg};color:${color};font-size:${fs}px;line-height:${lh}px">${esc(mark)}</span>` : ''}</button>`;
   let hits, info;
   if (island) {
     hits = v.areas.map(a => {
@@ -85,11 +85,16 @@ function update(ctx) {
       words: esc(data.areas[picked].map(short).join(' · ')),
       note: st === 'fog' ? 'Opens when ' + AREAS[picked - 1].name + ' is complete' : next ? (st === 'done' ? 'Lifted the fog on ' + next.name : left + ' more word' + (left === 1 ? '' : 's') + ' lift the fog on ' + next.name) : 'The last area on the island' };
   } else {
+    const near = v.plots.slice().sort((p, q) => p.y - q.y);
     hits = v.plots.map(p => {
       const b = vs.b[p.a][p.k], bd = badge(b);
-      return hit(p.x - 28, p.y - 48, 56, 68, p === sel && !secret, bd.text, 12, 18,
-        bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`, p.badge);
-    }).join('') + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, x === secret, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('');
+      return hit(p.x - 28, p.y - 48, 56, 68, p === sel && !secret, '', 12, 18, // the number is on the building's own sign board
+        bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`);
+    }).join('') + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, x === secret, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('') +
+      // over the tap boxes: each building's own drawing, back to front, then the sign boards, so a tap on what shows picks what shows
+      `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="#000" fill-opacity="0" stroke="none">` +
+      near.map(p => p.body ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.body}"/>` : '').join('') +
+      near.map(p => p.sign ? `<rect data-act="plot" data-id="${p.id}" pointer-events="fill" x="${p.sign.x - p.sign.w / 2 - 1}" y="${p.sign.y - 9.5}" width="${p.sign.w + 2}" height="19"/>` : '').join('') + '</svg>';
     if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[shown].name, words: 'Something stands here once the area is complete', note: '' };
     else {
       const g = data.groupById[sel.group] || { name: sel.name }, b = vs.b[sel.a][sel.k], bn = bname(data, sel.a, sel.k);
@@ -127,16 +132,13 @@ function update(ctx) {
   if (at && !island) {
     pin.textContent = secret ? 'secret' : bname(data, sel.a, sel.k);
     const place = () => {
-      const w = document.getElementById('world').getBoundingClientRect(), k = w.width / W, m = map.getBoundingClientRect(), pr = pin.getBoundingClientRect();
-      const tags = [...map.querySelectorAll('.hit[data-act=plot] span')].filter(e => e.parentElement.dataset.id !== (secret ? 's' + secret.a : sel.id)).map(e => {
+      const w = document.getElementById('world').getBoundingClientRect(), k = w.width / W, pr = pin.getBoundingClientRect();
+      const tags = [...map.querySelectorAll('.hit[data-act=plot] span')].filter(e => !secret || e.parentElement.dataset.id !== 's' + secret.a).map(e => {
         const r = e.getBoundingClientRect(); return { h: e.parentElement, x0: (r.left - w.left) / k, x1: (r.right - w.left) / k, y0: (r.top - w.top) / k, y1: (r.bottom - w.top) / k };
-      });
-      const pw = pr.width / sc, ph = pr.height / sc, y0 = at.y - (secret ? 30 : sel.built ? sel.stage * 16 + 44 : 34);
-      const over = (x, y) => tags.filter(t => t.x0 < x + pw / 2 && x - pw / 2 < t.x1 && t.y0 < y && y - ph < t.y1);
-      const spot = [[0, 0], [0, -26], [-40, 0], [40, 0], [-40, -26], [40, -26], [0, -52]].map(([dx, dy]) => [at.x + dx, y0 + dy]).find(([x, y]) => !over(x, y).length) || [at.x, y0];
-      pin.style.left = (tx + spot[0]) + 'px'; pin.style.top = (ty + spot[1]) + 'px';
-      const hid = over(spot[0], spot[1]).map(t => t.h);
-      tags.forEach(t => t.h.classList.toggle('under', hid.includes(t.h)));
+      }).concat(v.plots.filter(p => p.sign).map(p => ({ x0: p.sign.x - p.sign.w / 2, x1: p.sign.x + p.sign.w / 2, y0: p.sign.y - 9, y1: p.sign.y + 9 })));
+      const spot = tagSpot(secret ? [at.x - 14, at.y - 22, at.x + 14, at.y + 22] : sel.box, pr.width / sc, pr.height / sc, tags);
+      pin.style.left = (tx + spot.x) + 'px'; pin.style.top = (ty + spot.y) + 'px';
+      tags.forEach(t => t.h && t.h.classList.toggle('under', spot.hide.includes(t)));
     };
     place(); if (document.fonts) document.fonts.ready.then(place);
   }
