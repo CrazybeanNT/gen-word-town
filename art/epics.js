@@ -27,8 +27,8 @@ var EPICS = (function () {
       }
       return out;
     }
-    var back = dark ? chairs(0.3, false) : frames('wgb', 8, 0.9, function (p) { return chairs(p, false); });
-    var fore = dark ? chairs(0.3, true) : frames('wgf', 8, 0.9, function (p) { return chairs(p, true); });
+    var back = dark ? chairs(0.3, false) : frames('wgb', 8, 0.8, function (p) { return chairs(p, false); });
+    var fore = dark ? chairs(0.3, true) : frames('wgf', 8, 0.8, function (p) { return chairs(p, true); });
     cyl(g, 0, 0, 30, 30, 6, c(DIRT)); add(g, c(DIRT), el(g, 0, -6, 30, 30 * K));
     for (i = 0; i < 6; i++) { var pa = Math.PI * (i + 0.5) / 6; ln(g, [27 * Math.cos(pa), -6 + 27 * K * Math.sin(pa), 27 * Math.cos(pa), -14 + 27 * K * Math.sin(pa)]); }
     Array.prototype.push.apply(g.ops, back);

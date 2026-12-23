@@ -739,7 +739,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const st = epicReady(); playEpic(st, 10);
     const lit = Mp.scene(st, data, T).v;
     assert.deepStrictEqual([lit.epics[0].built, lit.epics[0].dark], [true, false]);
-    assert.ok(/wgf/.test(Art.opsSvg(lit.ops)));
+    assert.ok(/class="wgf wgf0"/.test(Art.opsSvg(lit.ops)));
     assert.ok(lit.depth.some(t => t.lit && t.body) && lit.depth.every(t => !/[<>]/.test(t.body))); // its bulbs join the night mask; its moving chairs stay out of it
     Object.assign(st.words[a0[3].w], { rl: 1, gp: 0 });
     const dark = Mp.scene(st, data, T + 1).v;
