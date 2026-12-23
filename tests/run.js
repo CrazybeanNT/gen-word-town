@@ -247,7 +247,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   });
   test('areas: the 20 areas open in the planned order, five families each', () => {
     assert.deepStrictEqual(data.areas, [
-      ['grex', 'ballein', 'vert', 'jac', 'pend'], ['capere', 'ten', 'manus', 'emere', 'levgrav'], ['loqui', 'voc', 'dic', 'rog', 'phone'],
+      ['vert', 'ballein', 'grex', 'jac', 'pend'], ['capere', 'ten', 'manus', 'emere', 'levgrav'], ['loqui', 'voc', 'dic', 'rog', 'phone'],
       ['flu', 'plen', 'cad', 'lav', 'curr'], ['fac', 'torq', 'pung', 'acer', 'morph'], ['vid', 'spec', 'lux', 'phanein', 'krypt'],
       ['ambul', 'errvag', 'sequi', 'ped', 'oeadverb'], ['logos', 'graph', 'onym', 'schools', 'chron'], ['mors', 'noc', 'benemale', 'eudys', 'dutch'],
       ['theatre', 'rhetoric', 'frwit', 'path', 'frmood'], ['polis', 'demos', 'jus', 'anthrop', 'poly'], ['theos', 'sacer', 'fid', 'bible', 'pan'],
@@ -514,7 +514,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(/style="animation:envflow/.test(all), 'flowing liquids keep moving');
   });
   test('first area: sheep walk on legs and graze, nothing glides, and they keep clear of the windmill', () => {
-    const v = Art.hamlet({ done: 0 }), env = v.env, mill = v.plots.find(p => p.id === '0-2');
+    const v = Art.hamlet({ done: 0 }), env = v.env, mill = v.plots.find(p => p.group === 'vert');
     assert.ok(!env.includes('animateMotion'), 'nothing slides along the lane');
     const starts = [...env.matchAll(/<g transform="translate\(([\d.]+) ([\d.]+)\)"><g class="(fl0_\d)p">/g)];
     assert.strictEqual(starts.length, 2);

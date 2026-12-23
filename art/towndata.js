@@ -24,7 +24,7 @@ var AREA_ROWS = [
   ["Bosky Hollow",2,"hollow","thickly wooded"]
 ];
 var AREA_GROUPS = [
-  ["grex","ballein","vert","jac","pend"],
+  ["vert","ballein","grex","jac","pend"],
   ["capere","ten","manus","emere","levgrav"],
   ["loqui","voc","dic","rog","phone"],
   ["flu","plen","cad","lav","curr"],
