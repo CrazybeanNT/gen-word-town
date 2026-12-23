@@ -135,13 +135,16 @@ function update(ctx) {
   if (at && !island) {
     pin.textContent = secret ? 'secret' : bname(data, sel.a, sel.k);
     const place = () => {
-      const w = document.getElementById('world').getBoundingClientRect(), k = w.width / W, pr = pin.getBoundingClientRect();
-      const tags = [...map.querySelectorAll('.hit[data-act=plot] span')].filter(e => !secret || e.parentElement.dataset.id !== 's' + secret.a).map(e => {
-        const r = e.getBoundingClientRect(); return { h: e.parentElement, x0: (r.left - w.left) / k, x1: (r.right - w.left) / k, y0: (r.top - w.top) / k, y1: (r.bottom - w.top) / k };
-      }).concat(v.plots.filter(p => p.sign).map(p => ({ h: map.querySelector(`.sgn[data-id="${p.id}"]`), cost: p === at ? 1e8 : 1000, x0: p.sign.face[0], y0: p.sign.face[1], x1: p.sign.face[2], y1: p.sign.face[3], P: p.sign.P })));
-      const spot = tagSpot(secret ? [at.x - 14, at.y - 22, at.x + 14, at.y + 22] : sel.box, pr.width / sc, pr.height / sc, tags);
+      const pr = pin.getBoundingClientRect(), memo = s.tagAt || (s.tagAt = new Map()), key = (secret ? 's' + secret.a : sel.id) + '|' + Math.round(pr.width / sc);
+      if (!memo.has(key)) {
+        const tags = v.secrets.filter(x => !x.found && x !== secret).map(x => ({ id: 's' + x.a, x0: x.x - 14, x1: x.x + 14, y0: x.y, y1: x.y + 22 }))
+          .concat(v.plots.filter(p => p.sign).map(p => ({ id: p.id, cost: p === at ? 1e8 : 1000, x0: p.sign.face[0], y0: p.sign.face[1], x1: p.sign.face[2], y1: p.sign.face[3], P: p.sign.P })));
+        const t = tagSpot(secret ? [at.x - 14, at.y - 22, at.x + 14, at.y + 22] : sel.box, pr.width / sc, pr.height / sc, tags);
+        memo.set(key, { x: t.x, y: t.y, hide: t.hide.map(h => h.id) });
+      }
+      const spot = memo.get(key);
       pin.style.left = (tx + spot.x) + 'px'; pin.style.top = (ty + spot.y) + 'px';
-      tags.forEach(t => t.h && t.h.classList.toggle('under', spot.hide.includes(t)));
+      map.querySelectorAll('.hit[data-act=plot], .sgn').forEach(e => e.classList.toggle('under', spot.hide.includes(e.dataset.id)));
     };
     place(); if (document.fonts) document.fonts.ready.then(place);
   }

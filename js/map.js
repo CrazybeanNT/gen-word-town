@@ -89,6 +89,7 @@ export function badge(b) {
 export function tagSpot(box, w, h, tags) {
   const [x0, y0, x1, y1] = box, cx = (x0 + x1) / 2, cut = (a0, a1, b0, b1) => Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
   let best = null;
+  tags = tags.filter(t => t.x1 > x0 - w - 40 && t.x0 < x1 + w + 40 && t.y1 > y0 - h - 40 && t.y0 < y1 + h + 40);
   for (let y = y0 - 40; y <= y1 + h + 40; y += 2) for (let x = x0 - w / 2 - 40; x <= x1 + w / 2 + 40; x += 2) {
     const hide = tags.filter(t => cut(x - w / 2, x + w / 2, t.x0, t.x1) && cut(y - h, y, t.y0, t.y1) && (!t.P || t.P.some(([px, py]) => px > x - w / 2 && px < x + w / 2 && py > y - h && py < y) ||
       [[x - w / 2, y - h], [x, y - h], [x + w / 2, y - h], [x + w / 2, y - h / 2], [x + w / 2, y], [x, y], [x - w / 2, y], [x - w / 2, y - h / 2]].some(([px, py]) => inside(t.P, px, py))));

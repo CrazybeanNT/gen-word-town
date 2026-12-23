@@ -563,6 +563,7 @@ function roomGrid(plots, clouds) {
   R.take = function (shape) { shape.forEach(function (P) { var b = spread([{ p: P }]), x, y; for (y = b.y0; y <= b.y1; y += S) for (x = b.x0; x <= b.x1; x += S) if (inside(P, x, y)) { var c = R.at(x, y); if (c >= 0) R.tk[c] = 1; } }); };
   return R;
 }
+var PLACED = new Map();
 function postSpot(p, id, w, room, ground) {
   var g = p.paint, h = 17, best = null, n, xx, gy0 = p.y - 2;
   if (p.n) for (xx = p.x - 30; xx <= p.x + 30; xx += 3) { var bb = baseAt(g, xx); if (bb != null && bb > gy0) gy0 = bb; }
@@ -670,11 +671,19 @@ function hamlet(st) {
   });
   var signs = [];
   if (st.sign) {
-    var room = roomGrid(plots, clouds);
-    secrets.forEach(function (x) { if (!x.found) room.take([[[x.x - 16, x.y - 2], [x.x + 16, x.y - 2], [x.x + 16, x.y + 24], [x.x - 16, x.y + 24]]]); });
-    // the middle plot of each area first: it has the least open ground around it
-    var order = plots.map(function (p, id) { return id; }).sort(function (a, b) { return (!plots[a].n - !plots[b].n) || ((plots[a].k !== 2) - (plots[b].k !== 2)) || a - b; });
-    order.forEach(function (id) { var p = plots[id], s = st.sign[p.id]; if (s) p.sign = postSpot(p, id, 9 + 8 * s[0].length, room, ground); });
+    // where the posts go depends only on what is drawn and where the fog is, not on the numbers, lit windows or the hour
+    var pkey = JSON.stringify([done, !!st.alive, plots.map(function (p) { var s = st.sign[p.id]; return [p.group, p.n, p.worn, (st.scaf && st.scaf[p.id]) || 0, (st.gold && st.gold[p.id]) || 0, s ? s[0].length : -1]; })]);
+    var placed = PLACED.get(pkey);
+    if (!placed) {
+      var room = roomGrid(plots, clouds);
+      secrets.forEach(function (x) { if (!x.found) room.take([[[x.x - 16, x.y - 2], [x.x + 16, x.y - 2], [x.x + 16, x.y + 24], [x.x - 16, x.y + 24]]]); });
+      // the middle plot of each area first: it has the least open ground around it
+      var order = plots.map(function (p, id) { return id; }).sort(function (a, b) { return (!plots[a].n - !plots[b].n) || ((plots[a].k !== 2) - (plots[b].k !== 2)) || a - b; });
+      placed = {};
+      order.forEach(function (id) { var p = plots[id], s = st.sign[p.id]; if (s) placed[p.id] = postSpot(p, id, 9 + 8 * s[0].length, room, ground); });
+      PLACED.set(pkey, placed); if (PLACED.size > 8) PLACED.delete(PLACED.keys().next().value);
+    }
+    plots.forEach(function (p) { if (placed[p.id]) p.sign = Object.assign({}, placed[p.id]); });
     plots.slice().sort(function (a, b) { return (b.end || 0) - (a.end || 0); }).forEach(function (p) {
       if (!p.sign) return;
       var b = board(p.sign, st.sign[p.id]);
