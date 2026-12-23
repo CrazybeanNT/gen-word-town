@@ -686,6 +686,17 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(all.plots.filter(p => p.a === 0 && p.built).length, 5);
     assert.ok(!Art.opsSvg(all.ops).includes('undefined'));
   });
+  test('cracks: every building cracks its own way, and more broken words crack it further', () => {
+    const cracks = (id, worn) => { // crack ink is the lone fill between a clip and its end; a roof hole adds a paper fill
+      const ops = Art.hamlet({ done: 0, cur: [12, 9, 14, 7, 11], worn: { [id]: worn } }).ops;
+      return ops.filter((o, i) => (o.st === 'k' || o.st === 'p') && ops[i - 1] && ops[i - 1].st === 'clip' && ops[i + 1] && ops[i + 1].st === 'end').map(o => o.d).join('');
+    };
+    const shape = d => { const n = d.match(/-?[\d.]+/g).map(Number); return n.map((v, i) => Math.round(v - n[i % 2])).join(); };
+    const area = d => d.split('z').filter(Boolean).reduce((t, s) => { const n = s.match(/-?[\d.]+/g).map(Number); let a = 0; for (let i = 0; i < n.length; i += 2) { const j = (i + 2) % n.length; a += n[i] * n[j + 1] - n[j] * n[i + 1]; } return t + Math.abs(a) / 2; }, 0);
+    const a1 = cracks('0-1', 1), b1 = cracks('0-3', 1);
+    assert.ok(a1 && b1 && shape(a1) !== shape(b1));
+    for (const id of ['0-1', '0-2', '0-3']) assert.ok(area(cracks(id, 2)) > area(cracks(id, 1)), id);
+  });
   test('cracks: tapping a damaged building lists the words that broke it, and Repair practises just those', () => {
     const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30); one(st, bw[2], false, T + 30);
     const h = Tn.fixHtml(st, data, g0, T + 31);

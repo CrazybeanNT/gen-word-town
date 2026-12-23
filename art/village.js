@@ -273,25 +273,39 @@ function survey(body) {
 // buildings whose damage sits by hand: fractions of the whole picture's box. The barn's look is the one the rest follow
 var WEAR = { grex: { cracks: [[0.36, 0.84], [0.72, 0.76]], hole: [0.45, 0.36] }, pend: { tilt: 0.42 }, vert: { wall: 1 }, frmanner: { wall: 1 }, norse: { cut: 0.3 }, morph: { cut: 0.4 }, ten: { cut: 0.42 }, frplace: { wall: 1 }, mythb: { wall: 1 }, caput: { wall: 1 } };
 function P2(a) { var s = 'M' + n1(a[0]) + ' ' + n1(a[1]); for (var i = 2; i < a.length; i += 2) s += 'L' + n1(a[i]) + ' ' + n1(a[i + 1]); return s; }
-function crack(x, y, len, wd, seed) {
-  var l = [], r = [], i, n = 4;
-  for (i = 0; i <= n; i++) {
-    var px = x + (i % 2 ? 1 : -1) * len * 0.12 + (hash(seed, i) - 0.5) * len * 0.1, py = y - i * len / n, t = wd * (1 - i / (n + 1)) / 2;
-    l.push(px - t, py); r.unshift(px + t, py);
-  }
+function rng(seed) { var i = 0; return function (a, b) { return a + (b - a) * hash(seed, ++i); }; }
+function jag(R, x, y, a, len, n, wob) { // a broken line of n steps, each turned off the heading a by up to wob
+  var p = [[x, y]], sd = R(0, 1) < 0.5 ? 1 : -1;
+  for (var i = 0; i < n; i++, sd = -sd) { var t = a + sd * R(0.35, 1) * wob, l = len / n * R(0.7, 1.3); x += Math.cos(t) * l; y += Math.sin(t) * l; p.push([x, y]); }
+  return p;
+}
+function taper(p, wd) { // an ink wedge along the points, wd wide at the first and sharp at the last
+  var l = [], r = [], n = p.length - 1;
+  p.forEach(function (q, i) {
+    var a = p[Math.max(0, i - 1)], c = p[Math.min(n, i + 1)], L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1, t = wd * (1 - i / n) / 2;
+    l.push(q[0] + (a[1] - c[1]) / L * t, q[1] + (c[0] - a[0]) / L * t); r.unshift(q[0] - (a[1] - c[1]) / L * t, q[1] - (c[0] - a[0]) / L * t);
+  });
   return P2(l.concat(r)) + 'z';
 }
+function crack(q, wd, R, more) {
+  var a = -Math.PI / 2 + R(-0.55, 0.55), main = jag(R, q.x, q.y, a, q.len * R(0.8, 1.1), 5, 0.42), d = taper(main, wd), i, k, m;
+  for (i = more ? 2 + (R(0, 1) < 0.5) : 1 + (R(0, 1) < 0.4); i > 0; i--) {
+    k = 1 + Math.floor(R(0.2, 0.75) * 4); m = main[k];
+    d += taper(jag(R, m[0], m[1], a + (i % 2 ? 1 : -1) * R(0.45, 0.95), q.len * R(0.22, 0.42), 3, 0.4), wd * (1 - k / 5) * 0.8);
+  }
+  return d;
+}
 // up to two cracks, each rising from the foot of a wall where nothing stands in front
-function crackSpots(v) {
+function crackSpots(v, R) {
   var walls = v.faces.filter(function (f) { return f.k === 'w'; }), out = [];
   if (!v.faces.length) return out;
   function run(f) { return Math.max.apply(null, f.cols.map(function (c) { return c[2]; }).concat(0)); }
   if (!walls.length || run(walls[0]) < v.b.h * 0.18 || walls[0].area < v.faces[0].area * 0.15) walls = v.faces; // walls too low to show a crack
   var two = walls[1] && walls[1].area > walls[0].area * 0.3 ? [walls[0], walls[1]] : [walls[0], walls[0]];
   two.forEach(function (f, j) {
-    var best, top = 0;
+    var best, top = 0, aim = (two[0] === two[1] ? [0.3, 0.72][j] : 0.4) + R(-0.12, 0.12);
     f.cols.forEach(function (c) {
-      var t = (c[0] - f.b.x0) / f.b.w, sc = c[2] * (1 - Math.abs(t - (two[0] === two[1] ? [0.3, 0.72][j] : 0.4)));
+      var t = (c[0] - f.b.x0) / f.b.w, sc = c[2] * (1 - Math.abs(t - aim));
       if (out[0] && Math.abs(out[0].x - c[0]) < v.b.w * 0.22) sc = 0;
       if (sc > top) { top = sc; best = c; }
     });
@@ -320,9 +334,11 @@ function damage(g, body, worn, scaf, gold, how) {
   if (worn) {
     sil = { st: 'clip', d: v.main.filter(function (k) { return !gone[k]; }).map(function (k) { return body[k].d; }) };
     over.push(sil); if (cut) over.push({ st: 'ln', d: P2(edge) });
-    var spots = wear ? wear.cracks.map(function (c) { return { x: b.x0 + b.w * c[0], y: b.y0 + b.h * c[1], len: b.h * 0.38 }; }) : crackSpots(v), c = '';
-    spots.forEach(function (q, j) {
-      var d = crack(q.x, q.y, q.len, wear ? 4.6 * s : Math.max(2.6, Math.min(4.6 * s, q.len * 0.16)), j + 3), k;
+    var R = rng(n1(g.ox) * 1.37 + n1(g.oy) * 2.71 + Math.round(v.b.w)), more = worn >= 2; // its own cracks for every building
+    var spots = wear ? wear.cracks.map(function (c) { return { x: b.x0 + b.w * c[0], y: b.y0 + b.h * c[1], len: b.h * 0.38 }; }) : crackSpots(v, R), c = '';
+    spots.forEach(function (q) {
+      var wd = wear ? 4.6 * s : Math.max(2.6, Math.min(4.6 * s, q.len * 0.16)), k;
+      q.len *= more ? 1.15 : 0.75; var d = crack(q, wd, R, more);
       if (wear || q.across) { c += d; return; } // small faces: one crack runs across them all
       for (k = q.f.i; k + 1 < body.length && !body[k + 1].q && v.main.indexOf(k + 1) < 0;) k++; // on its own wall, so whatever stands in front stays in front
       after[k] = (after[k] || []).concat({ st: 'clip', d: [body[q.f.i].d] }, { st: body[q.f.i].st === MUTED ? 'p' : 'k', d: d }, { st: 'end' });
