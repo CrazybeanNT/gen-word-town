@@ -43,10 +43,12 @@ export function mount(ctx) {
 }
 const SUN = c => `<circle cx="16" cy="16" r="7" fill="${c}"/><path d="M16 2.5v3.5M16 26v3.5M2.5 16H6M26 16h3.5M6.5 6.5L9 9M23 23l2.5 2.5M6.5 25.5L9 23M23 9l2.5-2.5"/>`;
 const MOON = `<path d="M19 4.5A11.5 11.5 0 1 0 27.5 21A9.5 9.5 0 0 1 19 4.5z" fill="${PAPER}"/>`;
-function sky() {
+const look = () => light(ui.night === null ? clockMin() : ui.night ? 0 : 720);
+function sky(VW = 0, VH = 0) {
   const map = document.getElementById('map'); if (!map) return null;
-  const L = light(ui.night === null ? clockMin() : ui.night ? 0 : 720), body = document.getElementById('sky'), [wash, glow] = map.querySelectorAll('.wash');
-  const x = Math.round(map.clientWidth * (0.1 + 0.8 * L.arc)), y = Math.round(50 + Math.min(76, map.clientHeight * 0.18) * (1 - L.alt)), low = 1 - L.alt;
+  const L = look(), body = document.getElementById('sky'), [wash, glow] = map.querySelectorAll('.wash');
+  VW = VW || map.clientWidth; VH = VH || map.clientHeight;
+  const x = Math.round(VW * (0.1 + 0.8 * L.arc)), y = Math.round(50 + Math.min(76, VH * 0.18) * (1 - L.alt)), low = 1 - L.alt;
   wash.style.background = `linear-gradient(${L.top}, ${L.bottom})`;
   glow.style.background = L.ga ? `radial-gradient(circle at ${x}px ${y}px, ${L.glow}${Math.round(L.ga * 255).toString(16).padStart(2, '0')}, ${L.glow}00 80%)` : 'none';
   map.querySelector('.nightimg').style.opacity = L.lamps;
@@ -61,7 +63,7 @@ function sky() {
 function update(ctx) {
   const { state, data, today } = ctx, s = scene(state, data, today), v = s.v, vs = s.vs, map = document.getElementById('map');
   if (!map) return;
-  const island = ui.view === 'island', L = sky(), night = L.phase === 'night';
+  const island = ui.view === 'island', L = look(), night = L.phase === 'night';
   ui.phase = L.phase;
   const picked = v.areas[ui.area] ? ui.area : v.cur, shown = v.areas[picked].state === 'fog' ? v.cur : picked, A = v.areas[shown];
   const mine = v.plots.filter(p => p.a === shown);
@@ -108,6 +110,7 @@ function update(ctx) {
   const VW = map.clientWidth, VH = map.clientHeight, sc = island ? Math.min(VW / W, VH / H) : 1;
   const tx = island ? Math.round((VW - W * sc) / 2) : Math.round(VW / 2 - A.x), ty = island ? Math.round((VH - H * sc) / 2) : Math.round(VH * 0.52 - A.y);
   map.querySelectorAll('.world').forEach(w => { w.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`; });
+  sky(VW, VH);
   document.getElementById('hits').innerHTML = hits;
   // a long picked label can spill past the map edge; nudge it back in, again once the font has loaded and widened it
   const keepIn = () => {

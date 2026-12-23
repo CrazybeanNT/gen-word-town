@@ -569,12 +569,20 @@ function hamlet(st) {
   for (i = 0; i < 70; i++) ripple += 'M' + Math.round(hash(i, 21) * W) + ' ' + Math.round(hash(i, 23) * H) + 'l9 4';
   things.sort(function (a, b) { return a.y - b.y; });
   var ops = [];
-  things.forEach(function (t) { var g = pen(t.x, t.y, 1, ops); t.draw(g); lit += g.lit; });
+  var depth = []; // per thing, back to front: its lit parts and its filled body, so the night layer can hide what stands behind
+  things.forEach(function (t) {
+    var n0 = ops.length, last = ops[n0 - 1], l0 = last && typeof last.d === 'string' ? last.d.length : 0, g = pen(t.x, t.y, 1, ops), body = '';
+    t.draw(g); lit += g.lit;
+    if (last && l0 && last.d.length > l0 && SOLID(last.st)) body += last.d.slice(l0);
+    for (var j = n0; j < ops.length; j++) if (SOLID(ops[j].st)) body += ops[j].d;
+    depth.push({ x: t.x, y: t.y, lit: g.lit, body: body });
+  });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= AREAS.length;
   function nz(s) { return s || 'M0 0'; }
-  return { env: Object.keys(css).join('') + env, air: air, ops: ops, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, lit: nz(lit), lamps: nz(lamps), shadow: nz(shadow), marks: nz(marks), road: nz(road), land: land, ripple: ripple,
+  return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, lit: nz(lit), lamps: nz(lamps), shadow: nz(shadow), marks: nz(marks), road: nz(road), land: land, ripple: ripple,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: Math.min(done, AREAS.length - 1), words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all };
 }
+function SOLID(st) { return st !== 'sh' && st !== 'ln' && st !== 'lb' && st !== 'clip' && st !== 'end'; }
 function sty(st) {
   if (st === 'sh') return [INK, 0.16, 'none'];
   if (st === 'ln') return ['none', 1, INK];

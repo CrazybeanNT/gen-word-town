@@ -471,6 +471,12 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     for (let m = 1; m < 1440; m++) { const a = light(m - 1), b = light(m); assert.ok(Math.abs(a.ga - b.ga) < 0.03 && Math.abs(a.lamps - b.lamps) < 0.04 && b.alt >= 0 && b.alt <= 1, 'jump at minute ' + m); }
     assert.strictEqual(clockMin(new Date(2026, 0, 1, 18, 45)), 1125);
   });
+  test('day and night: each drawn thing keeps its own lit parts and body, back to front, for the night glow mask', () => {
+    const v = Art.hamlet({ done: 1, groups: data.areas, lv: data.areas.map(a => a.map(() => 20)), lit: { '0-0': 1, '0-1': 1, '0-3': 1, '0-4': 1 }, gold: { '0-3': 2 } });
+    assert.ok(v.depth.every((t, i) => !i || t.y >= v.depth[i - 1].y));
+    assert.strictEqual(v.depth.map(t => t.lit).join(''), v.lit);
+    assert.ok(v.depth.filter(t => t.lit).length >= 2 && v.depth.every(t => !t.lit || t.body));
+  });
   test('store: autoplay setting defaults on, and old saves without it get the default', () => {
     assert.strictEqual(store.blank().auto, true);
     const old = store.blank(); delete old.auto; old.xp = 7;
