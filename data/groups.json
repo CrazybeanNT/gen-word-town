@@ -46,7 +46,8 @@
      "w": "elocution",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "a mast that speaks to the world"
   },
   {
    "id": "benemale",
@@ -94,7 +95,8 @@
      "w": "malign",
      "lvl": 1
     }
-   ]
+   ],
+   "pic": "a well for good and bad wishes"
   },
   {
    "id": "vert",
@@ -142,7 +144,8 @@
      "w": "incontrovertible",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "sails that turn in the wind"
   },
   {
    "id": "fid",
@@ -190,7 +193,8 @@
      "w": "bona-fide",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a stone where oaths were sworn"
   },
   {
    "id": "anim",
@@ -238,7 +242,8 @@
      "w": "reanimate",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "balloons full of breath"
   },
   {
    "id": "sequi",
@@ -286,7 +291,8 @@
      "w": "consequential",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "a train that follows the track"
   },
   {
    "id": "dic",
@@ -334,7 +340,8 @@
      "w": "jurisdiction",
      "lvl": 1
     }
-   ]
+   ],
+   "pic": "a tower where news is said aloud"
   },
   {
    "id": "ambul",
@@ -382,7 +389,8 @@
      "w": "transgress",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "stone steps to walk up"
   },
   {
    "id": "caed",
@@ -430,7 +438,8 @@
      "w": "excise",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "logs cut into a sharp fence"
   },
   {
    "id": "jac",
@@ -478,7 +487,8 @@
      "w": "eject",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a catapult throwing stones"
   },
   {
    "id": "pend",
@@ -526,7 +536,8 @@
      "w": "indispensable",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a bridge hanging on ropes"
   },
   {
    "id": "bestiary",
@@ -574,7 +585,8 @@
      "w": "serpentine",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a den of wild beasts"
   },
   {
    "id": "grex",
@@ -622,7 +634,8 @@
      "w": "congregant",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a barn for the whole flock"
   },
   {
    "id": "pugn",
@@ -670,7 +683,8 @@
      "w": "polemic",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "a camp ready to fight"
   },
   {
    "id": "spec",
@@ -718,7 +732,8 @@
      "w": "despicable",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a tower for looking out"
   },
   {
    "id": "ten",
@@ -766,7 +781,8 @@
      "w": "tenure",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "an anchor that holds the ship"
   },
   {
    "id": "noc",
@@ -814,7 +830,8 @@
      "w": "nocebo",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a toadstool that can harm you"
   },
   {
    "id": "mors",
@@ -862,7 +879,8 @@
      "w": "memento-mori",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a mound where the dead lie"
   },
   {
    "id": "lux",
@@ -910,7 +928,8 @@
      "w": "lustre",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "a lamp that lights the sea"
   },
   {
    "id": "verus",
@@ -958,7 +977,8 @@
      "w": "betrothed",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "mirrors that show the truth"
   },
   {
    "id": "fac",
@@ -1006,7 +1026,8 @@
      "w": "rarefied",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "a smithy where things are made"
   },
   {
    "id": "sci",
@@ -1054,7 +1075,8 @@
      "w": "scientism",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a lab for finding things out"
   },
   {
    "id": "voc",
@@ -1102,7 +1124,8 @@
      "w": "invocation",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "a horn that calls the town"
   },
   {
    "id": "rog",
@@ -1150,7 +1173,8 @@
      "w": "interrogate",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a tower full of questions"
   },
   {
    "id": "jus",
@@ -1198,7 +1222,8 @@
      "w": "judicious",
      "lvl": 1
     }
-   ]
+   ],
+   "pic": "a court where law is sworn"
   },
   {
    "id": "flu",
@@ -1246,7 +1271,8 @@
      "w": "effluent",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "water flowing through the mill"
   },
   {
    "id": "nasc",
@@ -1294,7 +1320,8 @@
      "w": "preternatural",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a stork bringing the newborn"
   },
   {
    "id": "sacer",
@@ -1342,7 +1369,8 @@
      "w": "desecrate",
      "lvl": 1
     }
-   ]
+   ],
+   "pic": "a chapel, a holy place"
   },
   {
    "id": "cad",
@@ -1390,7 +1418,8 @@
      "w": "cadenza",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "water falling over the rocks"
   },
   {
    "id": "levgrav",
@@ -1438,7 +1467,8 @@
      "w": "levitate",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "scales weigh light and heavy"
   },
   {
    "id": "ped",
@@ -1486,7 +1516,8 @@
      "w": "pedigree",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a house shaped like a boot"
   },
   {
    "id": "frang",
@@ -1534,7 +1565,8 @@
      "w": "fractal",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a tower broken in two"
   },
   {
    "id": "torq",
@@ -1582,7 +1614,8 @@
      "w": "torturous",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "rope twisted on a long walk"
   },
   {
    "id": "pung",
@@ -1630,7 +1663,8 @@
      "w": "punctuate",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "nails that prick and pierce"
   },
   {
    "id": "lav",
@@ -1678,7 +1712,8 @@
      "w": "lotion",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "washing hung out to dry"
   },
   {
    "id": "vid",
@@ -1726,7 +1761,8 @@
      "w": "prudent",
      "lvl": 1
     }
-   ]
+   ],
+   "pic": "a spyglass for seeing far"
   },
   {
    "id": "emere",
@@ -1774,7 +1810,8 @@
      "w": "consumptive",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "fish bought and sold"
   },
   {
    "id": "caput",
@@ -1822,7 +1859,8 @@
      "w": "decapitate",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a giant head on the hill"
   },
   {
    "id": "capere",
@@ -1870,7 +1908,8 @@
      "w": "imperceptible",
      "lvl": 1
     }
-   ]
+   ],
+   "pic": "a crane that takes the cargo"
   },
   {
    "id": "curr",
@@ -1918,7 +1957,8 @@
      "w": "corsair",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "boats that run on the river"
   },
   {
    "id": "acer",
@@ -1966,7 +2006,8 @@
      "w": "acute",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "a stone that grinds blades sharp"
   },
   {
    "id": "errvag",
@@ -2014,7 +2055,8 @@
      "w": "knight-errant",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a tent for people who wander"
   },
   {
    "id": "plac",
@@ -2062,7 +2104,8 @@
      "w": "displeasure",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a gazebo by a pleasing pond"
   },
   {
    "id": "plen",
@@ -2110,7 +2153,8 @@
      "w": "plethora",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a cistern filled to the brim"
   },
   {
    "id": "manus",
@@ -2158,7 +2202,8 @@
      "w": "countermand",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a capstan turned by hand"
   },
   {
    "id": "logos",
@@ -2206,7 +2251,8 @@
      "w": "philology",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "blocks spelling out words"
   },
   {
    "id": "path",
@@ -2254,7 +2300,8 @@
      "w": "psychopath",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a pavilion full of feeling"
   },
   {
    "id": "phil",
@@ -2302,7 +2349,8 @@
      "w": "philanthropic",
      "lvl": 1
     }
-   ]
+   ],
+   "pic": "a dovecote for loving birds"
   },
   {
    "id": "chron",
@@ -2350,7 +2398,8 @@
      "w": "chronic",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "a clock that keeps the time"
   },
   {
    "id": "cracy",
@@ -2398,7 +2447,8 @@
      "w": "technocracy",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a palace where the crown rules"
   },
   {
    "id": "archy",
@@ -2446,7 +2496,8 @@
      "w": "patriarchy",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a pyramid of rank, chief on top"
   },
   {
    "id": "graph",
@@ -2494,7 +2545,8 @@
      "w": "topography",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a press that writes in ink"
   },
   {
    "id": "morph",
@@ -2542,7 +2594,8 @@
      "w": "dimorphism",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "metal poured into new forms"
   },
   {
    "id": "pan",
@@ -2590,7 +2643,8 @@
      "w": "pantheism",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a temple to all the gods"
   },
   {
    "id": "eudys",
@@ -2638,7 +2692,8 @@
      "w": "evangelist",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a gate with a good and a bad face"
   },
   {
    "id": "phone",
@@ -2686,7 +2741,8 @@
      "w": "phonetic",
      "lvl": 1
     }
-   ]
+   ],
+   "pic": "bells that sound across town"
   },
   {
    "id": "theos",
@@ -2734,7 +2790,8 @@
      "w": "deify",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "a temple for the gods"
   },
   {
    "id": "demos",
@@ -2782,7 +2839,8 @@
      "w": "demographic",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "an urn where the people vote"
   },
   {
    "id": "gnosis",
@@ -2830,7 +2888,8 @@
      "w": "gnosis",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "a wise owl that knows"
   },
   {
    "id": "anthrop",
@@ -2878,7 +2937,8 @@
      "w": "anthropocene",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a giant statue of a human"
   },
   {
    "id": "ballein",
@@ -2926,7 +2986,8 @@
      "w": "ballistic",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a giant crossbow throwing bolts"
   },
   {
    "id": "phanein",
@@ -2974,7 +3035,8 @@
      "w": "emphatic",
      "lvl": 1
     }
-   ]
+   ],
+   "pic": "a fire that shows the way"
   },
   {
    "id": "onym",
@@ -3022,7 +3084,8 @@
      "w": "synonymous",
      "lvl": 1
     }
-   ]
+   ],
+   "pic": "a hall of name badges"
   },
   {
    "id": "tome",
@@ -3070,7 +3133,8 @@
      "w": "anatomy",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "a house cut down the middle"
   },
   {
    "id": "krypt",
@@ -3118,7 +3182,8 @@
      "w": "cryptid",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a cave where goods are hidden"
   },
   {
    "id": "theatre",
@@ -3166,7 +3231,8 @@
      "w": "antagonist",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a stage carved into the hill"
   },
   {
    "id": "rhetoric",
@@ -3214,7 +3280,8 @@
      "w": "ellipsis",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "words in bubbles of speech"
   },
   {
    "id": "poly",
@@ -3262,7 +3329,8 @@
      "w": "polygon",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a block where many live"
   },
   {
    "id": "polis",
@@ -3310,7 +3378,8 @@
      "w": "politico",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "the hall that runs the city"
   },
   {
    "id": "schools",
@@ -3358,7 +3427,8 @@
      "w": "epicurean",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a porch where thinkers argued"
   },
   {
    "id": "frmanner",
@@ -3406,7 +3476,8 @@
      "w": "hauteur",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "a top hat for fine manners"
   },
   {
    "id": "frpeople",
@@ -3454,7 +3525,8 @@
      "w": "bourgeois",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "a café full of characters"
   },
   {
    "id": "frmood",
@@ -3502,7 +3574,8 @@
      "w": "nonchalance",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "a rain cloud over a gloomy attic"
   },
   {
    "id": "frwit",
@@ -3550,7 +3623,8 @@
      "w": "rapport",
      "lvl": 1
     }
-   ]
+   ],
+   "pic": "puppets trading quick wit"
   },
   {
    "id": "frpolitics",
@@ -3598,7 +3672,8 @@
      "w": "entente",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "an embassy for power games"
   },
   {
    "id": "frart",
@@ -3646,7 +3721,8 @@
      "w": "metier",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "an artist's studio"
   },
   {
    "id": "frfood",
@@ -3694,7 +3770,8 @@
      "w": "haute-cuisine",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a patisserie's fine table"
   },
   {
    "id": "frwar",
@@ -3742,7 +3819,8 @@
      "w": "bivouac",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a star-shaped fort for war"
   },
   {
    "id": "frlove",
@@ -3790,7 +3868,8 @@
      "w": "trousseau",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "a swan boat for lovers"
   },
   {
    "id": "frplace",
@@ -3838,7 +3917,8 @@
      "w": "foyer",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "an iron tower in a French square"
   },
   {
    "id": "demind",
@@ -3886,7 +3966,8 @@
      "w": "kaput",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "a cuckoo clock in a moody chalet"
   },
   {
    "id": "deculture",
@@ -3934,7 +4015,8 @@
      "w": "wunderkind",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a castle from a German tale"
   },
   {
    "id": "oeadverb",
@@ -3982,7 +4064,8 @@
      "w": "albeit",
      "lvl": 1
     }
-   ]
+   ],
+   "pic": "a signpost: hence, whence, whither"
   },
   {
    "id": "norse",
@@ -4030,7 +4113,8 @@
      "w": "gormless",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a Viking ship turned into a roof"
   },
   {
    "id": "oeverb",
@@ -4078,7 +4162,8 @@
      "w": "wend",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "stones that stand forever"
   },
   {
    "id": "oecharacter",
@@ -4126,7 +4211,8 @@
      "w": "wayward",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a scarecrow full of character"
   },
   {
    "id": "oehall",
@@ -4174,7 +4260,8 @@
      "w": "kinsman",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "a hall for kin and feasting"
   },
   {
    "id": "oeland",
@@ -4222,7 +4309,8 @@
      "w": "eventide",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "a hut roofed with the land"
   },
   {
    "id": "dutch",
@@ -4270,7 +4358,8 @@
      "w": "uproar",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "tall houses along a Dutch canal"
   },
   {
    "id": "yiddish",
@@ -4318,7 +4407,8 @@
      "w": "mensch",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a deli with Yiddish flavour"
   },
   {
    "id": "mytha",
@@ -4366,7 +4456,8 @@
      "w": "herculean",
      "lvl": 1
     }
-   ]
+   ],
+   "pic": "planets named for the gods"
   },
   {
    "id": "mythb",
@@ -4414,7 +4505,8 @@
      "w": "adonis",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "the fire Prometheus stole"
   },
   {
    "id": "people",
@@ -4462,7 +4554,8 @@
      "w": "pyrrhic",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "statues of real people"
   },
   {
    "id": "fiction",
@@ -4510,7 +4603,8 @@
      "w": "svengali",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "a house built of stories"
   },
   {
    "id": "places",
@@ -4558,7 +4652,8 @@
      "w": "sardonic",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "a globe of named places"
   },
   {
    "id": "bible",
@@ -4606,7 +4701,8 @@
      "w": "behemoth",
      "lvl": 3
     }
-   ]
+   ],
+   "pic": "an abbey of saints and scripture"
   },
   {
    "id": "arabic",
@@ -4654,7 +4750,8 @@
      "w": "minaret",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "stars watched from an Arab dome"
   },
   {
    "id": "southasia",
@@ -4702,7 +4799,8 @@
      "w": "pariah",
      "lvl": 4
     }
-   ]
+   ],
+   "pic": "domes from India and Persia"
   },
   {
    "id": "farflung",
@@ -4750,7 +4848,8 @@
      "w": "galah",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "an inn for travellers from afar"
   },
   {
    "id": "italspan",
@@ -4798,7 +4897,8 @@
      "w": "aficionado",
      "lvl": 2
     }
-   ]
+   ],
+   "pic": "a bell from Italy and Spain"
   }
  ]
 }

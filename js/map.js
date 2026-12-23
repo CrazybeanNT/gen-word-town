@@ -5,7 +5,7 @@ import { C } from './constants.js';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 const ground = v => `<path d="${v.ripple}" stroke="${PAPER}"/><path d="${v.land}" stroke-width="40"/><path d="${v.land}" stroke="${DIRT}" stroke-width="34"/>` +
-  `<path d="${v.land}" fill="${GRASS}" stroke="${GRASS}" stroke-width="14"/><path d="${v.tuft}" stroke="${TREE}"/><path d="${v.flowerY}" fill="${YELLOW}" stroke="none"/>` +
+  `<path d="${v.land}" fill="${GRASS}" stroke="${GRASS}" stroke-width="14"/>${v.env}<path d="${v.tuft}" stroke="${TREE}"/><path d="${v.flowerY}" fill="${YELLOW}" stroke="none"/>` +
   `<path d="${v.flowerP}" fill="${PAPER}" stroke="none"/><path d="${v.road}" stroke-width="12"/><path d="${v.road}" stroke="${DIRT}" stroke-width="8"/>` +
   `<path d="${v.marks}" stroke-dasharray="4 4"/><path d="${v.shadow}" fill="${INK}" fill-opacity="0.16" stroke="none"/>`;
 const paths = ops => ops.map(o => { const t = sty(o.st); return `<path d="${o.d}" fill="${t[0]}"${t[1] !== 1 ? ` fill-opacity="${t[1]}"` : ''} stroke="${t[2]}"/>`; }).join('');
@@ -26,7 +26,7 @@ export function scene(state, data, today, opts = {}) {
   const v = hamlet(st), A = v.areas[v.cur];
   const s = {
     v, vs, alive: st.alive,
-    base: blobUrl(svg(ground(v) + paths(v.ops), { water: true })),
+    base: blobUrl(svg(ground(v) + paths(v.ops) + v.air, { water: true })),
     night: blobUrl(svg(`<path d="M-50 -50h${W + 100}v${H + 100}h-${W + 100}z" fill="${INK}" fill-opacity="0.55" stroke="none"/><path d="${v.lit}${v.lamps}" fill="${YELLOW}" stroke="none"/>`)),
     rise: v.rise.length ? blobUrl(svg(paths(v.rise))) : '',
     lift: v.lift.length ? blobUrl(svg(`<path d="${v.lift[0].d}" fill="${INK}" stroke="none"/><path d="${v.lift[1].d}" fill="${PAPER}" stroke="none"/>`)) : '',

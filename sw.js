@@ -1,6 +1,6 @@
 // Offline support. App files and data: served from cache, refreshed in the background (new versions show on next launch).
 // Audio: cached the first time it plays, then served from cache.
-const CACHE = 'wordtown-v10', AUDIO = 'wordtown-audio';
+const CACHE = 'wordtown-v11', AUDIO = 'wordtown-audio';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'fonts/bricolage-latin.woff2', 'fonts/bricolage-latin-ext.woff2',
   'data/words.json', 'data/groups.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
   'js/main.js', 'js/art.js', 'js/audio.js', 'js/constants.js', 'js/data.js', 'js/days.js', 'js/map.js', 'js/placement.js', 'js/scheduler.js',
