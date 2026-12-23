@@ -1,7 +1,7 @@
-import { esc, ic, bar, hear, sheet, fit } from '../ui.js';
+import { esc, ic, bar, hear, sheet, fit, autoBtn } from '../ui.js';
 import { buildQuestion, answerItem, finish } from '../session.js';
 import { Grade } from '../scheduler.js';
-import { prefetch } from '../audio.js';
+import { prefetch, play, stop } from '../audio.js';
 const WAVE = '<svg width="36" height="22" viewBox="0 0 32 20" fill="none" stroke="#17153B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7c4-4 8 4 12 0s8-4 12 0M4 15c4-4 8 4 12 0s8-4 12 0"></path></svg>';
 function item(ctx) {
   const run = ctx.run, it = run.items[run.i];
@@ -20,17 +20,17 @@ const fb = (ctx, it, ok, title) => it.type === 'realfake' && !it.real ? sheet({ 
 
 export function render(ctx) {
   const run = ctx.run, it = item(ctx), w = ctx.data.byW[it.w];
-  if (it.phase === 'intro') return intro(run, w, ctx.data.groupById[w.group]);
+  if (it.phase === 'intro') return intro(run, w, ctx.data.groupById[w.group], ctx.state.auto);
   if (it.type === 'intro' || it.type === 'quickfire' || it.type === 'realfake') return quick(ctx, run, it, w);
   if (it.type === 'pick') return pick(ctx, run, it, w);
   return gap(ctx, run, it, w);
 }
-function intro(run, w, g) {
+function intro(run, w, g, auto) {
   return `<div class="scr">${top(run, pts(run))}
     <div class="lbl">New word</div>
     <div class="card" style="flex-grow:1;min-height:0;overflow-y:auto;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:14px">
-      <div class="row" style="gap:16px;align-items:center"><h1 class="stamp" style="font-size:${fit(w.w, 36, 220)}px;line-height:1.25">${esc(w.w)}</h1>${hear(w.w, false, 'Hear ' + w.w)}</div>
-      <div style="font-size:14px;line-height:20px;font-weight:600" class="muted">${esc(w.say)} · ${esc(w.pos)}</div>
+      <h1 class="stamp" style="align-self:flex-start;font-size:${fit(w.w, 36, 220)}px;line-height:1.25">${esc(w.w)}</h1>
+      <div class="row" style="gap:8px"><div class="grow muted" style="font-size:14px;line-height:20px;font-weight:600">${esc(w.say)} · ${esc(w.pos)}</div>${hear(w.w, false, 'Hear ' + w.w)}${autoBtn(auto)}</div>
       <div style="font-size:22px;line-height:28px;font-weight:800">${esc(w.m)}</div>
       <div class="row"><div class="grow muted" style="font-size:16px;line-height:23px">“${esc(w.ex)}”</div>${hear(w.w, true, 'Hear the example')}</div>
       ${g ? `<div class="root"><div class="lbl">Root · ${esc(g.name)}</div><div>${esc(g.note)}</div></div>` : ''}
@@ -43,12 +43,13 @@ function quick(ctx, run, it, w) {
   const verdict = def ? (it.ok ? 'Correct' : 'Not quite') + (q.same ? ' · that’s the meaning' : ' · different meaning') : rf ? (it.ok ? (q.real ? 'Correct · it’s real' : 'Correct · made up') : (q.real ? 'Not quite · it’s real' : 'Not quite · made up'))
     : it.ok ? (q.same ? 'Correct · same meaning' : q.rel === 'ant' ? 'Correct · opposites' : 'Correct · different meanings')
       : (q.same ? 'Not quite · they match' : q.rel === 'ant' ? 'Not quite · opposites' : 'Not quite · different meanings');
-  return `<div class="scr g18">${top(run, pts(run))}
+  const big = done ? 24 : 32, stampPad = done ? '2px 12px' : '6px 16px';
+  return `<div class="scr ${done ? 'g12 scroll' : 'g18'}">${top(run, pts(run))}
     <div style="display:flex;justify-content:center"><div class="chip" style="padding:4px 14px;font-size:15px;line-height:22px;${run.combo ? '' : 'background:var(--paper);color:var(--muted)'}">Combo × ${run.combo}</div></div>
-    <div class="card" style="flex-grow:1;min-height:0;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:${done ? 'flex-start' : 'center'};gap:20px;text-align:center">
+    <div class="card" style="flex-grow:1;min-height:0;padding:${done ? '14px' : '24px'};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${done ? 8 : 20}px;text-align:center">
       <div class="lbl">${rf ? 'Real word?' : def ? 'Means this?' : 'Same meaning?'}</div>
-      <div style="display:flex;flex-direction:column;gap:10px;align-items:center"><h1 class="stamp" style="font-size:${fit(it.w, 32, 260)}px;line-height:1.25;padding:6px 16px">${esc(it.w)}</h1>${done && !rf ? `<div class="muted" style="font-size:15px;line-height:21px">${esc(w.m)}</div>` : ''}</div>
-      ${rf ? '' : `${WAVE}<div style="display:flex;flex-direction:column;gap:10px;align-items:center"><div class="stamp y" style="${def ? 'font-size:20px;line-height:28px;padding:8px 14px' : 'font-size:' + fit(q.b, 32, 260) + 'px;line-height:1.25;padding:6px 16px'}">${esc(q.b)}</div>${done && !def ? `<div class="muted" style="font-size:15px;line-height:21px">${esc(q.bm)}</div>` : ''}</div>`}
+      <div style="display:flex;flex-direction:column;gap:${done ? 4 : 10}px;align-items:center"><h1 class="stamp" style="font-size:${fit(it.w, big, 260)}px;line-height:1.25;padding:${stampPad}">${esc(it.w)}</h1>${!done && !rf ? `<div class="row" style="gap:8px">${hear(it.w, false, 'Hear ' + it.w)}${autoBtn(ctx.state.auto)}</div>` : ''}${done && !rf ? `<div class="muted" style="font-size:14px;line-height:19px">${esc(w.m)}</div>` : ''}</div>
+      ${rf ? '' : `${WAVE}<div style="display:flex;flex-direction:column;gap:${done ? 4 : 10}px;align-items:center"><div class="stamp y" style="${def ? (done ? 'font-size:16px;line-height:22px;padding:4px 12px' : 'font-size:20px;line-height:28px;padding:8px 14px') : 'font-size:' + fit(q.b, big, 260) + 'px;line-height:1.25;padding:' + stampPad}">${esc(q.b)}</div>${done && !def ? `<div class="muted" style="font-size:14px;line-height:19px">${esc(q.bm)}</div>` : ''}</div>`}
     </div>
     ${done ? fb(ctx, it, it.ok, verdict) : `<div class="grid2 pb4"><button class="btn huge" data-act="yn" data-v="0">No</button><button class="btn huge blue" data-act="yn" data-v="1">Yes</button></div>`}
   </div>`;
@@ -60,13 +61,13 @@ function pick(ctx, run, it, w) {
   const html = tiles.map((t, i) => {
     const on = !!it.sel[t.w];
     let cls = on && !done ? 'sel' : '', tag = '';
-    if (done) { if (t.ok && on) { cls = 'good'; tag = 'Got it'; } else if (t.ok) { cls = 'miss'; tag = 'Missed'; } else if (on) { cls = 'bad'; tag = 'Wrong'; } }
+    if (done) { if (t.ok && on) { cls = 'good'; tag = 'Got it'; } else if (t.ok) { cls = 'miss'; tag = 'Missed'; } else if (on) { cls = 'bad'; tag = 'Wrong'; } else return ''; }
     return `<button class="tile ${cls}${on || done ? ' flat' : ''}" data-act="tile" data-i="${i}" aria-pressed="${on}"><span class="w">${esc(t.w)}${tag ? `<span class="tag">${tag}</span>` : ''}</span>${done ? `<span class="m">${esc(t.m)}</span>` : ''}</button>`;
   }).join('');
-  return `<div class="scr">${top(run, `<div class="pts">${ic('flame')}${run.combo}</div>`)}
+  return `<div class="scr${done ? ' g12 scroll' : ''}">${top(run, `<div class="pts">${ic('flame')}${run.combo}</div>`)}
     <div class="head"><div style="font-size:15px;line-height:20px;font-weight:600" class="muted">Tap every word that means</div>
-      <div class="row" style="gap:16px"><h1 class="stamp" style="font-size:${fit(w.w, 38, 250)}px;line-height:1.2">${esc(w.w)}</h1>${hear(w.w, false, 'Hear ' + w.w)}</div>
-      <div style="font-size:14px;line-height:20px;font-weight:600" class="muted">${esc(w.say)}</div></div>
+      <h1 class="stamp" style="font-size:${fit(w.w, done ? 26 : 38, 250)}px;line-height:1.2">${esc(w.w)}</h1>
+      ${done ? '' : `<div class="row" style="gap:8px;align-self:stretch"><div class="grow muted" style="font-size:14px;line-height:20px;font-weight:600">${esc(w.say)}</div>${hear(w.w, false, 'Hear ' + w.w)}${autoBtn(ctx.state.auto)}</div>`}</div>
     <div class="grid2">${html}</div>
     ${done ? fb(ctx, it, perfect, perfect ? `Perfect · all ${total} found` : `${right} of ${total} found` + (wrong ? ` · ${wrong} wrong` : ''))
       : `<div class="pb4" style="margin-top:auto"><button class="btn big${any ? ' blue' : ''}" data-act="check"${any ? '' : ' disabled'}>Check</button></div>`}
@@ -76,12 +77,13 @@ function gap(ctx, run, it, w) {
   const done = it.phase === 'done', q = it.q;
   const blank = `<span style="display:inline-block;min-width:116px;padding:0 10px;border:2px ${done ? 'solid' : 'dashed'} var(--ink);border-radius:14px;background:${!done ? 'var(--g)' : it.ok ? 'var(--right)' : 'var(--wrong)'};color:${done ? 'var(--paper)' : 'var(--ink)'};line-height:30px;font-weight:800;text-align:center;transform:rotate(${done ? '-2deg' : '0deg'})">${done ? esc(it.pick) : '&nbsp;'}</span>`;
   const opts = q.opts.map((o, i) => {
+    if (done && !o.ok && o.w !== it.pick) return '';
     const cls = done && o.ok ? 'good' : done && o.w === it.pick ? 'bad' : '';
     return `<button class="tile ${cls}${done ? ' flat' : ''}" data-act="opt" data-i="${i}"><span class="w">${esc(o.w)}</span>${done ? `<span class="m">${esc(o.m)}</span>` : ''}</button>`;
   }).join('');
-  return `<div class="scr">${top(run, `<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px">Level ${w.lvl}</div>`)}
+  return `<div class="scr${done ? ' g12 scroll' : ''}">${top(run, `<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px">Level ${w.lvl}</div>`)}
     <div style="font-size:15px;line-height:20px;font-weight:600" class="muted">Which word fits?</div>
-    <div class="card" style="padding:20px"><p style="font-size:22px;line-height:38px;font-weight:600">${esc(q.before)}${blank}${esc(q.after)}</p></div>
+    <div class="card" style="padding:${done ? '12px 14px' : '20px'}"><p style="font-size:${done ? '18px;line-height:34px' : '22px;line-height:38px'};font-weight:600">${esc(q.before)}${blank}${esc(q.after)}</p></div>
     <div class="grid2">${opts}</div>
     ${done ? fb(ctx, it, it.ok, it.ok ? 'Correct' : 'Not quite · it’s ' + w.w) : ''}
   </div>`;
@@ -91,10 +93,19 @@ function answer(ctx, it, ok, g) {
   answerItem(ctx.run, ctx.state, ok, g);
   ctx.save(); ctx.render();
 }
+// Autoplay once per screen; never on Fill the gap (gives the answer away) or Real-or-fake (a fake has no clip, so the voice would tell)
+export function mount(ctx) {
+  const run = ctx.run, it = run.items[run.i], key = run.i + it.phase;
+  if (run.heard === key) return;
+  if (run.heardI !== run.i) { stop(); run.heardI = run.i; }
+  run.heard = key;
+  if (ctx.state.auto && (it.phase === 'intro' || (it.phase === 'ask' && it.type !== 'gap' && it.type !== 'realfake'))) play(it.w, false, it.w);
+}
 export function end(ctx) {
+  stop();
   const run = ctx.run;
   ctx.run = null;
-  if (!run.answers.length) return ctx.go('home');
+  if (!run.answers.length) { ctx.save(); return ctx.go('home'); }
   ctx.reward = finish(run, ctx.state, ctx.data, run.today);
   ctx.save();
   ctx.go('titles');

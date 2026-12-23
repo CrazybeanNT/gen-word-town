@@ -1,5 +1,5 @@
 import { esc, ic, nav } from '../ui.js';
-import { scene, bname, groupLabel, isNight, AREAS, STAGES } from '../map.js';
+import { scene, bname, groupLabel, isNight, AREAS } from '../map.js';
 import { status } from '../scheduler.js';
 import { W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED } from '../art.js';
 import { C } from '../constants.js';
@@ -54,9 +54,9 @@ function update(ctx) {
       const on = a.i === picked, bg = a.state === 'done' ? BLUE : a.state === 'cur' ? INK : PAPER, color = a.state === 'done' ? PAPER : a.state === 'cur' ? YELLOW : MUTED;
       return hit(a.x - 100, a.y - 75, 200, 124, on, on ? (a.i + 1) + ' · ' + AREAS[a.i].name : String(a.i + 1), 32, 44, 'Area ' + (a.i + 1) + ', ' + AREAS[a.i].name, bg, color, `data-act="area" data-a="${a.i}"`);
     }).join('');
-    const st = v.areas[picked].state, ar = vs.area(picked), next = AREAS[picked + 1], left = ar.words - ar.mastered;
+    const st = v.areas[picked].state, ar = vs.area(picked), next = AREAS[picked + 1], left = ar.left;
     info = { title: (picked + 1) + ' · ' + AREAS[picked].name,
-      chip: st === 'done' ? 'Complete' : st === 'cur' ? ar.mastered + ' / ' + ar.words + ' words' : 'In the fog',
+      chip: st === 'done' ? 'Complete' : st === 'cur' ? Math.min(ar.mastered, ar.need) + ' / ' + ar.need + ' words' : 'In the fog',
       chipBg: st === 'done' ? BLUE : st === 'cur' ? INK : PAPER, chipColor: st === 'done' ? PAPER : st === 'cur' ? YELLOW : INK,
       sub: 'Area ' + (picked + 1) + ' of 20' + (AREAS[picked].meaning ? ' · ' + AREAS[picked].meaning : ''),
       words: esc(data.areas[picked].map(short).join(' · ')),
@@ -64,19 +64,16 @@ function update(ctx) {
   } else {
     hits = v.plots.map(p => {
       const b = vs.b[p.a][p.k], bg = !p.built ? PAPER : b.worn ? RED : p.done ? BLUE : INK, color = !p.built ? INK : b.worn || p.done ? PAPER : YELLOW;
-      return hit(p.x - 28, p.y - 48, 56, 68, p === sel && !secret, !p.built ? '+' : b.worn ? '!' : String(p.n), 12, 18,
-        bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + (p.built ? ', level ' + p.n + ' of 20' : ', empty plot'), bg, color, `data-act="plot" data-id="${p.id}"`);
+      return hit(p.x - 28, p.y - 48, 56, 68, p === sel && !secret, !p.built ? '+' : b.worn ? '!' : b.mastered + '/' + b.size, 12, 18,
+        bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered', bg, color, `data-act="plot" data-id="${p.id}"`);
     }).join('') + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, x === secret, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('');
     if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[shown].name, words: 'Something stands here once the area is complete', note: '' };
     else {
-      const g = data.groupById[sel.group] || { name: sel.name, note: '' }, b = vs.b[sel.a][sel.k], nextAt = [1, 5, 10, 15, 20][sel.stage] || 20;
+      const g = data.groupById[sel.group] || { name: sel.name }, b = vs.b[sel.a][sel.k], bn = bname(data, sel.a, sel.k);
       const words = (data.byGroup[sel.group] || []).map(w => `<span class="st-${status(state.words[w.w])[0]}">${esc(w.w)}</span>`).join(' · ');
-      info = { title: g.name,
-        chip: !sel.built ? 'Empty plot' : b.worn ? b.worn + ' slipping' : sel.done ? 'Level 20 · max' : 'Level ' + sel.n + ' of 20',
+      info = { title: bn[0].toUpperCase() + bn.slice(1), chip: b.mastered + '/' + b.size,
         chipBg: !sel.built ? PAPER : b.worn ? RED : sel.done ? BLUE : INK, chipColor: !sel.built ? INK : b.worn || sel.done ? PAPER : YELLOW,
-        sub: AREAS[sel.a].name + ' · ' + bname(data, sel.a, sel.k) + ' · ' + b.mastered + ' of ' + b.size + ' mastered', words, extra: g.note,
-        note: b.worn ? 'Scaffolding stays up until you review them' : !sel.built ? 'Your first mastered word builds a hut' : sel.done ? 'Landmark · every word mastered' :
-          'Now a ' + STAGES[sel.stage] + ' · ' + STAGES[Math.min(sel.stage + 1, 4)] + ' at level ' + nextAt };
+        roots: roots(g.name), words };
     }
   }
   const world = document.getElementById('world');
@@ -91,17 +88,24 @@ function update(ctx) {
     pin.style.top = (ty + at.y - (secret ? 30 : sel.built ? sel.stage * 16 + 44 : 34)) + 'px';
     pin.textContent = secret ? 'secret' : bname(data, sel.a, sel.k);
   }
-  const ar = vs.area(vs.cur), left = ar.words - ar.mastered;
+  const ar = vs.area(vs.cur), left = ar.left;
   document.getElementById('banner').textContent = !s.alive ? 'Rain · play today to bring them back out' : night ? 'Night · lit windows were reviewed today' :
     vs.done >= data.areas.length ? 'All 20 areas complete' : 'Area ' + (vs.cur + 1) + ' of 20 · ' + left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog';
   map.querySelectorAll('[data-act=view]').forEach(b => { const on = b.dataset.v === ui.view; b.classList.toggle('on', on); b.classList.toggle('blue', on); b.setAttribute('aria-pressed', on); });
   const nb = document.querySelector('[data-act=night]');
   nb.classList.toggle('on', night); nb.classList.toggle('blue', night); nb.setAttribute('aria-pressed', night);
   document.getElementById('info').innerHTML = `<div class="between" style="align-items:center"><div style="min-width:0;font-size:19px;line-height:24px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(info.title)}</div><div class="chip" style="background:${info.chipBg};color:${info.chipColor}">${esc(info.chip)}</div></div>
-    <div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.sub)}</div>
-    ${info.extra ? `<div style="font-size:13px;line-height:17px;font-weight:500">${esc(info.extra)}</div>` : ''}
+    ${info.sub ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.sub)}</div>` : ''}
+    ${info.roots ? `<div style="font-size:13px;line-height:17px;font-weight:500;white-space:nowrap">${info.roots}</div>` : ''}
     <div style="font-size:14px;line-height:19px;font-weight:500">${info.words}</div>
     ${info.note ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.note)}</div>` : ''}`;
+}
+// "grex · pecus · flock, cattle" -> grex flock · pecus cattle; names whose roots and glosses don't pair up stay as written
+export function roots(name) {
+  const p = name.split(' · '), r = p.slice(0, -1), gl = p.length > 1 ? p[p.length - 1].split(/,\s*/) : [];
+  if (r.length === 1) return `<b style="font-weight:800">${esc(r[0])}</b> ${esc(p[1])}`;
+  if (r.length > 1 && r.length === gl.length) return r.map((x, i) => `<b style="font-weight:800">${esc(x)}</b> ${esc(gl[i])}`).join(' · ');
+  return esc(name);
 }
 export const act = {
   view: (ctx, d) => { ui.view = d.v; update(ctx); },

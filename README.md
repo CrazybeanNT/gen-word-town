@@ -34,10 +34,11 @@ The drawing kit lives in `art/` as plain scripts: `village.js`, `towndata.js` (a
 
 ## Other tools
 
+- `node tools/bump-version.js` before pushing a release: bumps `version.json`, `APP_VERSION` and the service worker cache name, so open apps show "New version ready · Update".
 - `node tools/make-icons.js` renders `icons/icon.svg` to PNG. It needs `playwright-core`; point `PLAYWRIGHT_PATH` at an install if it isn't global.
 
 ## Progress
 
-Progress is saved in localStorage under the key `wordtown`. The save carries its own version number, and `js/store.js` runs migrations so an update never loses progress. iOS can clear a home-screen app's storage, so use Stats → Export now and then.
+Progress is saved in localStorage under the key `wordtown` (plus `wordtown.run` for a session in progress and `wordtown.deleted` for Stats → Delete progress's undo). The save carries its own version number, and `js/store.js` runs migrations so an update never loses progress. iOS can clear a home-screen app's storage, so use Stats → Export now and then.
 
 Tuning numbers (session size, mix, the mastery threshold, the XP curve) are all in `js/constants.js`.

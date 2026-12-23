@@ -10,11 +10,11 @@ export function nextItem(p, data, rnd = Math.random) {
     const fake = Math.floor((i + 1) / P.fakeEvery) % 2 === 1; // alternate fake / real
     if (fake) return { kind: 'realfake', w: pickOne(data.fakes, rnd), real: false, lvl: p.lvl };
   }
-  const pool = data.words.filter(w => w.lvl === p.lvl && !p.asked.includes(w.w) && w.syn.length && (w.ant.length || w.near.length));
+  const pool = data.words.filter(w => w.lvl === p.lvl && !p.asked.includes(w.w) && w.syn.length && w.ant.length); // near words can be near-synonyms, so a "No" pair always uses an antonym
   const w = pickOne(pool.length ? pool : data.words.filter(x => !p.asked.includes(x.w) && x.syn.length), rnd);
   if ((i + 1) % P.fakeEvery === 0) return { kind: 'realfake', w: w.w, real: true, lvl: w.lvl };
-  const same = rnd() < 0.5 || !(w.ant.length || w.near.length);
-  const partner = same ? pickOne(w.syn, rnd) : pickOne(w.ant.length ? w.ant : w.near, rnd);
+  const same = rnd() < 0.5 || !w.ant.length;
+  const partner = same ? pickOne(w.syn, rnd) : pickOne(w.ant, rnd);
   return { kind: 'pair', w: w.w, b: partner.w, same, lvl: w.lvl };
 }
 export function answer(p, item, yes) {
@@ -40,9 +40,9 @@ export function result(p, data, today) {
   if (!guessing) p.log.forEach(x => { if (x.kind === 'pair' && x.ok) known.add(x.w); });
   return { level, guessing, known: [...known] };
 }
-// Checks come due for the area being built first, then outward in fog order.
+// All checks are due at once; the session plan takes them open area first, then outward in fog order.
 export function applyResult(state, data, res, today) {
   const ws = res.known.map(w => data.byW[w]).filter(Boolean).sort((a, b) => data.areaOf[a.group] - data.areaOf[b.group] || a.lvl - b.lvl);
-  ws.forEach((w, i) => { state.words[w.w] = Object.assign(state.words[w.w] || {}, { k: 1, due: today + Math.floor(i * C.VERIFY_DAYS / ws.length) }); });
+  ws.forEach(w => { state.words[w.w] = Object.assign(state.words[w.w] || {}, { k: 1, due: today }); });
   state.placement = { level: res.level, known: ws.length, day: today };
 }

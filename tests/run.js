@@ -5,7 +5,8 @@ let passed = 0;
 function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } catch (e) { console.log('FAIL ' + name + '\n  ' + String(e.stack || e).split('\n').slice(0, 3).join('\n  ')); process.exitCode = 1; } }
 
 (async () => {
-  const { C } = await R('constants.js');
+  const { C, APP_VERSION } = await R('constants.js');
+  const U = await R('update.js'), B = await R('screens/bank.js'), Tn = await R('screens/town.js'), Rw = await R('screens/reward.js');
   const { index } = await R('data.js');
   const store = await R('store.js');
   const sch = await R('scheduler.js');
@@ -81,6 +82,8 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   test('session: fewer new words after a session under 70%', () => {
     const st = store.blank(); st.lastAcc = 0.5; withDue(st);
     assert.strictEqual(S.plan(st, data, T, seeded(4)).items.filter(i => i.type === 'intro').length, C.NEW_WHEN_LOW);
+    const empty = store.blank(); empty.lastAcc = 0.5; // nothing due: the low-accuracy cap still holds
+    assert.strictEqual(S.plan(empty, data, T, seeded(4)).items.filter(i => i.type === 'intro').length, C.NEW_WHEN_LOW);
   });
   test('session: new words come from the area being built first', () => {
     const st = store.blank();
@@ -176,10 +179,12 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     masterAll(st, areaWords(2)); // area 3 done before area 1
     assert.deepStrictEqual(V.updateAreas(st, data, T), []);
     const a0 = areaWords(0);
-    masterAll(st, a0.slice(0, a0.length - 1));
+    const half = Math.ceil(a0.length / 2); // area 1 lifts at half its words
+    masterAll(st, a0.slice(0, half - 1));
     assert.deepStrictEqual(V.updateAreas(st, data, T), []);
-    masterAll(st, a0);
+    masterAll(st, a0.slice(0, half));
     assert.deepStrictEqual(V.updateAreas(st, data, T), [1]);
+    masterAll(st, a0);
     masterAll(st, areaWords(1));
     assert.deepStrictEqual(V.updateAreas(st, data, T), [2, 3]); // area 3 was already complete
     sch.grade(st.words[a0[0].w], false, 'gap', T + 30); // relapse in area 1
@@ -189,6 +194,12 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(st.areasDone, 3);
   });
 
+  test('store: a save file cannot swap the state prototype and must hold word objects', () => {
+    const s = store.migrate(store.parseSave('{"words":{},"__proto__":{"hacked":1},"constructor":{"prototype":{"x":1}}}'));
+    assert.strictEqual(Object.getPrototypeOf(s), Object.prototype); assert.strictEqual(s.hacked, undefined); assert.strictEqual({}.x, undefined);
+    assert.throws(() => store.migrate(store.parseSave('{"words":null}')));
+    assert.throws(() => store.migrate(store.parseSave('{"words":{"a":1}}')));
+  });
   test('xp: 100 titles on a rising curve', () => {
     assert.strictEqual(X.need(1), 0);
     for (let n = 2; n <= 100; n++) assert.ok(X.need(n) > X.need(n - 1));
@@ -244,7 +255,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(data.words.filter(w => w.lvl < 5).every(w => res.known.includes(w.w)));
     const st = store.blank(); P.applyResult(st, data, res, T);
     const dues = res.known.map(w => st.words[w].due);
-    assert.ok(Math.min(...dues) === T && Math.max(...dues) < T + C.VERIFY_DAYS);
+    assert.ok(dues.every(d => d === T));
     assert.ok(res.known.every(w => sch.status(st.words[w]) === 'known'));
   });
   test('placement: after a level-3 placement, the first 5 sessions only build area 1 until it is complete', () => {
@@ -258,6 +269,21 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       if (open) res.levelUps.forEach(u => { ups++; assert.ok(a0.has(u.gid), 'day ' + d + ': level-up in ' + u.gid + ', area ' + (data.areaOf[u.gid] + 1)); });
     }
     assert.ok(ups > 0);
+  });
+  test('placement: after a perfect level-3 placement, session 1 checks only area 1 and area 1 completes fast', () => {
+    const st = store.blank(), rnd = seeded(16), a0 = new Set(data.areas[0]);
+    P.applyResult(st, data, { level: 3, guessing: false, known: data.words.filter(w => w.lvl < 3).map(w => w.w) }, T);
+    const first = S.startRun(st, data, T, rnd), checks = first.items.filter(it => it.type === 'gap' && sch.status(st.words[it.w]) === 'known');
+    assert.ok(checks.length > 0 && checks.every(it => a0.has(data.byW[it.w].group)), 'session 1 checks: ' + checks.map(it => it.w));
+    let day = T, run = first;
+    for (; st.areasDone === 0 && day < T + 60; run = null) {
+      run = run || S.startRun(st, data, day, rnd);
+      while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; }
+      S.finish(run, st, data, day++);
+    }
+    const days = day - T, cap = 10; // area 1 lifts at half its words, so the first fog clears in about a week
+    console.log('     area 1 complete after ' + days + ' days of one all-right session a day');
+    assert.ok(st.areasDone >= 1 && days <= cap, days + ' days');
   });
   test('placement: always wrong = level 0, nothing known; always yes = flagged as guessing', () => {
     let p = P.createPlacement(), rnd = seeded(13);
@@ -281,6 +307,65 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(K.streak(st, T), 3);
     assert.strictEqual(K.earnFreezes(st, 240, 760), 2);
   });
+  test('store: backup nudge shows after 7 days without an export, hides after one, never on a fresh save', () => {
+    const st = store.blank(); st.created = T;
+    assert.strictEqual(store.backupDue(st, T + 30), false);
+    st.days[T] = { sessions: 1 };
+    assert.strictEqual(store.backupDue(st, T + 7), false);
+    assert.strictEqual(store.backupDue(st, T + 8), true);
+    st.exported = T + 8;
+    assert.strictEqual(store.backupDue(st, T + 15), false);
+    assert.strictEqual(store.backupDue(st, T + 16), true);
+  });
+  test('store: delete then undo gives back the save exactly', () => {
+    const mem = { d: {}, getItem(k) { return k in this.d ? this.d[k] : null; }, setItem(k, v) { this.d[k] = v; }, removeItem(k) { delete this.d[k]; } };
+    const st = store.blank(); st.xp = 321; st.words.abject = { seen: 1, s: 2 }; store.save(st, mem);
+    const raw = mem.d[store.KEY];
+    store.deleteSave(mem);
+    assert.strictEqual(mem.d[store.KEY], undefined);
+    assert.strictEqual(store.load(mem).xp, 0);
+    const back = store.undoDelete(mem);
+    assert.strictEqual(mem.d[store.KEY], raw);
+    assert.deepStrictEqual(back, st);
+  });
+  test('update: bump-version moves version.json, APP_VERSION and the worker cache name together', () => {
+    const os = require('os'), { execFileSync } = require('child_process'), root = path.join(__dirname, '..');
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wt-bump-')); fs.mkdirSync(path.join(tmp, 'js'));
+    ['version.json', 'sw.js', 'js/constants.js'].forEach(f => fs.copyFileSync(path.join(root, f), path.join(tmp, f)));
+    const v = JSON.parse(fs.readFileSync(path.join(root, 'version.json'), 'utf8')).v;
+    execFileSync(process.execPath, [path.join(root, 'tools', 'bump-version.js'), tmp]);
+    assert.strictEqual(JSON.parse(fs.readFileSync(path.join(tmp, 'version.json'), 'utf8')).v, v + 1);
+    assert.ok(fs.readFileSync(path.join(tmp, 'js/constants.js'), 'utf8').includes('APP_VERSION = ' + (v + 1) + ';'));
+    assert.ok(fs.readFileSync(path.join(tmp, 'sw.js'), 'utf8').includes(`CACHE = 'wordtown-v${v + 1}'`));
+    assert.ok(U.isNewer(APP_VERSION + 1) && !U.isNewer(APP_VERSION) && !U.isNewer(null));
+    fs.rmSync(tmp, { recursive: true });
+  });
+  test('home: the mastered and learning counts open the word bank on that tab', () => {
+    const st = store.blank(), html = B.render({ state: st, data, today: T });
+    assert.ok(html.includes('data-t="mastered" aria-pressed="true"'));
+    B.openTab('learning');
+    const h2 = B.render({ state: st, data, today: T });
+    assert.ok(h2.includes('data-t="learning" aria-pressed="true"') && h2.includes('data-t="mastered" aria-pressed="false"'));
+  });
+  test('town: plot card roots pair each root with its own meaning, or stay as written', () => {
+    const strip = h => h.replace(/<[^>]+>/g, '');
+    assert.strictEqual(strip(Tn.roots('grex · pecus · flock, cattle')), 'grex flock · pecus cattle');
+    assert.strictEqual(strip(Tn.roots('fides · faith, trust')), 'fides faith, trust');
+    assert.strictEqual(strip(Tn.roots('lux · lumen · light')), 'lux · lumen · light');
+    assert.strictEqual(strip(Tn.roots('Greek theatre')), 'Greek theatre');
+  });
+  test('store: autoplay setting defaults on, and old saves without it get the default', () => {
+    assert.strictEqual(store.blank().auto, true);
+    const old = store.blank(); delete old.auto; old.xp = 7;
+    const m = store.migrate(JSON.parse(JSON.stringify(old)));
+    assert.strictEqual(m.auto, true); assert.strictEqual(m.xp, 7);
+    const off = store.blank(); off.auto = false;
+    assert.strictEqual(store.migrate(JSON.parse(JSON.stringify(off))).auto, false); // an export with it off imports off
+  });
+  test('reward: words mastered this session group by building, most first', () => {
+    const g = data.groups[0].id, h = data.groups[1].id, wg = data.byGroup[g].map(w => w.w), wh = data.byGroup[h].map(w => w.w);
+    assert.deepStrictEqual(Rw.byBuilding([wh[0], wg[0], wg[1]], data), [{ gid: g, words: [wg[0], wg[1]] }, { gid: h, words: [wh[0]] }]);
+  });
   test('store: saves round-trip; unreadable saves are kept, not overwritten', () => {
     const mem = { d: {}, getItem(k) { return k in this.d ? this.d[k] : null; }, setItem(k, v) { this.d[k] = v; } };
     const st = store.blank(); st.xp = 42; store.save(st, mem);
@@ -289,6 +374,15 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(store.load(mem).xp, 0);
     assert.ok(Object.keys(mem.d).some(k => k.startsWith(store.KEY + '.unreadable.')));
     assert.throws(() => store.migrate({ nope: 1 }));
+  });
+  test('store: a session in progress survives a reload and is cleared when it ends', () => {
+    const mem = { d: {}, getItem(k) { return k in this.d ? this.d[k] : null; }, setItem(k, v) { this.d[k] = v; }, removeItem(k) { delete this.d[k]; } };
+    const st = store.blank(), run = S.startRun(st, data, T, seeded(5));
+    S.answerItem(run, st, true); run.i++;
+    store.saveRun(run, mem);
+    assert.deepStrictEqual(store.loadRun(mem), JSON.parse(JSON.stringify(run)));
+    store.saveRun(null, mem);
+    assert.strictEqual(store.loadRun(mem), null);
   });
 
   console.log('\n' + passed + ' passed' + (process.exitCode ? ', some FAILED' : ''));

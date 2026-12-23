@@ -1,7 +1,7 @@
 import { esc, ICON_PATH } from '../ui.js';
 import { TIERS, need, titleName, fmt } from '../xp.js';
 import { C } from '../constants.js';
-import { scene, buildingName, bname, AREAS, STAGES, stageOf } from '../map.js';
+import { scene, bname, AREAS } from '../map.js';
 import { status } from '../scheduler.js';
 import { wordsBefore } from '../village.js';
 import { INK, PAPER, YELLOW, BLUE } from '../art.js';
@@ -56,9 +56,11 @@ export const titles = {
   }
 };
 
-function mapBox(s, a, h, cy, jump) {
+// added: plot id -> words mastered there this session
+function mapBox(s, a, h, cy, jump, added = {}) {
   const v = s.v, A = v.areas[a], mine = v.plots.filter(p => p.a === a);
-  const badges = mine.map(p => `<div class="badge${p.fresh || !p.built ? ' drop' : ''}" style="left:${p.x}px;top:${p.y + 4}px;background:${!p.built ? PAPER : p.fresh ? BLUE : INK};color:${!p.built ? INK : p.fresh ? PAPER : YELLOW}">${!p.built ? '+' : p.fresh ? 'Level ' + p.n + ' ↑' : p.n}</div>`).join('');
+  const badges = mine.map(p => { const b = s.vs.b[p.a][p.k], k = added[p.id];
+    return `<div class="badge${k || !p.built ? ' drop' : ''}" style="left:${p.x}px;top:${p.y + 4}px;background:${!p.built ? PAPER : k ? BLUE : INK};color:${!p.built ? INK : k ? PAPER : YELLOW}">${!p.built ? '+' : k ? '+' + k : b.mastered + '/' + b.size}</div>`; }).join('');
   const hot = (!s.lift && mine.find(p => p.id === jump)) || A, origin = hot.x + 'px ' + (hot.y + 6) + 'px';
   return `<div style="position:relative;height:${h}px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#5DB8EA">
     <div class="world" style="left:50%;top:${cy}px;transform:translate(${-A.x}px, ${-A.y}px);transition:none"><img src="${s.base}" alt="">
@@ -69,26 +71,27 @@ export const city = {
     const { state, data, today, reward: r } = ctx, a = r.area, ids = {}, fresh = {};
     data.areas.forEach((gs, i) => gs.forEach((g, k) => { ids[g] = i + '-' + k; }));
     r.levelUps.forEach(u => { fresh[ids[u.gid]] = 1; });
-    const inArea = r.levelUps.filter(u => +ids[u.gid].split('-')[0] === a).sort((x, y) => (y.to - y.from) - (x.to - x.from));
-    const jump = inArea.length ? ids[inArea[0].gid] : undefined, s = scene(state, data, today, { fresh, jump });
-    const levels = r.levelUps.reduce((n, u) => n + u.to - u.from, 0), ar = s.vs.area(a), left = ar.words - ar.mastered;
-    const gained = r.mastered.filter(w => data.areas[a].includes(data.byW[w].group)).length, before = ar.mastered - gained;
-    const rows = r.mastered.slice(0, 4).map(w => {
-      const g = data.byW[w].group, [ai, k] = ids[g].split('-').map(Number), u = r.levelUps.find(x => x.gid === g);
-      const lv = u ? u.to : s.vs.b[ai][k].level, grew = u && stageOf(u.to) > stageOf(u.from);
-      return pair(w, buildingName(data, ai, k) + ' · ' + (grew ? 'now ' + STAGES[stageOf(lv)] : 'level ' + lv));
-    }).join('') + (r.mastered.length > 4 ? pair('+' + (r.mastered.length - 4) + ' more', '') : '');
+    const built = byBuilding(r.mastered, data), added = {};
+    built.forEach(x => { added[ids[x.gid]] = x.words.length; });
+    const inArea = built.find(x => data.areaOf[x.gid] === a), jump = inArea ? ids[inArea.gid] : undefined, s = scene(state, data, today, { fresh, jump });
+    const n = r.mastered.length, ar = s.vs.area(a), left = ar.left;
+    const got = Math.min(ar.mastered, ar.need), gained = Math.min(got, r.mastered.filter(w => data.areas[a].includes(data.byW[w].group)).length), before = got - gained;
+    const rows = built.slice(0, 4).map(x => {
+      const [ai, k] = ids[x.gid].split('-').map(Number), b = s.vs.b[ai][k], bn = bname(data, ai, k);
+      return `<div style="display:flex;align-items:baseline;gap:8px;font-size:15px;line-height:20px;min-width:0"><span style="flex-shrink:0;font-weight:800">${esc(bn[0].toUpperCase() + bn.slice(1))}</span>
+        <span style="flex-shrink:0;font-size:13px;font-weight:800" class="muted">${b.mastered}/${b.size}</span><span class="grow" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.words.join(' · '))}</span></div>`;
+    }).join('') + (built.length > 4 ? `<div style="font-size:15px;line-height:20px;font-weight:800">+${built.length - 4} more</div>` : '');
     const learning = data.words.filter(w => status(state.words[w.w]) === 'learning').length;
-    return `<div class="scr g14">${head('Session done · Word Town', '+' + levels + ' level' + (levels === 1 ? '' : 's'))}
+    return `<div class="scr g14 scroll">${head('Session done · Word Town', '+' + n + ' word' + (n === 1 ? '' : 's'))}
       <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
         <div class="between" style="align-items:center"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div><div class="chip">Area ${a + 1} of 20</div></div>
-        ${mapBox(s, a, 268, 150, jump)}
+        ${mapBox(s, a, 268, 150, jump, added)}
       </div>
       <div class="card pad" style="display:flex;flex-direction:column;gap:5px"><div class="lbl s">Today</div>
         ${rows || `<div style="font-size:15px;line-height:20px;font-weight:600">No new buildings yet · ${learning} word${learning === 1 ? '' : 's'} on the way</div>`}</div>
       <div class="card pad" style="display:flex;flex-direction:column;gap:6px">
-        <div class="between"><div style="font-size:17px;line-height:22px;font-weight:800">${!left ? 'Area complete' : left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog'}</div><div style="font-size:14px;line-height:20px;font-weight:700" class="muted">${ar.mastered} / ${ar.words}</div></div>
-        <div class="bar" role="img" aria-label="${ar.mastered} of ${ar.words} words in ${esc(AREAS[a].name)}"><i style="width:${before / ar.words * 100}%"></i><i class="y growx${gained ? '' : ' z'}" style="width:${gained / ar.words * 100}%;${gained ? 'min-width:8px' : ''}"></i></div>
+        <div class="between"><div style="font-size:17px;line-height:22px;font-weight:800">${!left ? 'Area complete' : left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog'}</div><div style="font-size:14px;line-height:20px;font-weight:700" class="muted">${got} / ${ar.need}</div></div>
+        <div class="bar" role="img" aria-label="${got} of ${ar.need} words in ${esc(AREAS[a].name)}"><i style="width:${before / ar.need * 100}%"></i><i class="y growx${gained ? '' : ' z'}" style="width:${gained / ar.need * 100}%;${gained ? 'min-width:8px' : ''}"></i></div>
       </div>
       <div class="grid2 pb4" style="margin-top:auto"><button class="btn big" data-act="see">See village</button><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
@@ -97,6 +100,11 @@ export const city = {
     cont: ctx => { ctx.unlockQueue = ctx.reward.opened.slice(); nextUnlock(ctx); }
   }
 };
+export function byBuilding(mastered, data) {
+  const m = {};
+  mastered.forEach(w => { const g = data.byW[w].group; (m[g] = m[g] || []).push(w); });
+  return Object.keys(m).map(gid => ({ gid, words: m[gid] })).sort((x, y) => y.words.length - x.words.length);
+}
 function nextUnlock(ctx) { const n = ctx.unlockQueue && ctx.unlockQueue.shift(); if (n) ctx.go('unlock', { n }); else ctx.go('home'); }
 export const unlock = {
   render(ctx, p) {
@@ -105,7 +113,7 @@ export const unlock = {
     const s = scene(Object.assign({}, state, { areasDone: a }), data, today, { lift: !all });
     const mastered = data.words.filter(w => status(state.words[w.w]) === 'mastered').length, next = AREAS[a + 1];
     const names = [0, 1, 2, 3, 4].map(k => bname(data, a, k));
-    return `<div class="scr g14">${head('Area ' + n + ' of 20 complete · ' + mastered + ' words', all ? 'Island complete' : 'Fog lifted')}
+    return `<div class="scr g14 scroll">${head('Area ' + n + ' of 20 complete · ' + mastered + ' words', all ? 'Island complete' : 'Fog lifted')}
       <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
         <div class="between" style="align-items:center"><div style="min-width:0"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div>
           ${AREAS[a].meaning ? `<div class="muted" style="font-size:13px;line-height:17px;font-weight:700">${esc(AREAS[a].meaning)}</div>` : ''}</div><div class="chip">${all ? 'All 20 areas' : 'Area ' + (a + 1) + ' · 5 new plots'}</div></div>

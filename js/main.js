@@ -1,9 +1,10 @@
 import { index } from './data.js';
-import { load, save } from './store.js';
+import { load, save, saveRun, loadRun, deleteSave, undoDelete } from './store.js';
+import { latest, isNewer, applyUpdate } from './update.js';
 import { dayNum } from './days.js';
 import { applyFreezes } from './streak.js';
 import { startRun } from './session.js';
-import { play as playAudio } from './audio.js';
+import { play as playAudio, stop as stopAudio } from './audio.js';
 import * as home from './screens/home.js';
 import * as town from './screens/town.js';
 import * as bank from './screens/bank.js';
@@ -21,10 +22,14 @@ const ctx = {
     ctx.today = dayNum();
     const S = SCREENS[ctx.screen];
     app.innerHTML = S.render(ctx, ctx.p);
+    if (ctx.undo && (ctx.screen === 'placeIntro' || ctx.screen === 'home'))
+      app.insertAdjacentHTML('beforeend', '<div class="toast" role="status" style="bottom:110px;display:flex;align-items:center;justify-content:space-between;gap:12px">Progress deleted<button class="btn mid" data-act="undo" style="padding:0 14px">Undo</button></div>');
     if (S.mount) S.mount(ctx, app);
   },
-  save() { save(ctx.state); },
+  save() { save(ctx.state); saveRun(ctx.run); },
   toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; app.appendChild(t); setTimeout(() => t.remove(), 2500); },
+  deleteSave() { deleteSave(); ctx.state = load(); ctx.run = null; ctx.undo = true; ctx.go('placeIntro'); },
+  async checkUpdate() { const v = await latest(); if (v !== null) { ctx.update = isNewer(v) ? v : 0; if (ctx.screen === 'home' || ctx.screen === 'stats') ctx.render(); } return v; },
   startSession() {
     ctx.run = startRun(ctx.state, ctx.data, ctx.today);
     if (!ctx.run.items.length) { ctx.run = null; return ctx.toast('Nothing to practise right now'); }
@@ -36,6 +41,9 @@ app.addEventListener('click', e => {
   if (!el || !app.contains(el)) return;
   const a = el.dataset.act;
   if (a === 'tab') return ctx.go(el.dataset.to);
+  if (a === 'auto') { ctx.state.auto = !ctx.state.auto; ctx.save(); if (!ctx.state.auto) stopAudio(); return ctx.render(); }
+  if (a === 'update') { el.disabled = true; return applyUpdate(); }
+  if (a === 'undo') { ctx.undo = false; ctx.state = undoDelete(); return ctx.go(ctx.state.placement ? 'home' : 'placeIntro'); }
   if (a === 'hear') { const w = ctx.data.byW[el.dataset.w]; return playAudio(el.dataset.w, !!el.dataset.ex, el.dataset.ex && w ? w.ex : el.dataset.w); }
   const S = SCREENS[ctx.screen];
   if (S.act && S.act[a]) S.act[a](ctx, el.dataset, el);
@@ -61,7 +69,11 @@ addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout((
   }
   ctx.state = load();
   if (applyFreezes(ctx.state, ctx.today)) ctx.save();
-  ctx.go(ctx.state.placement ? 'home' : 'placeIntro');
+  ctx.run = ctx.state.placement && loadRun();
+  ctx.go(ctx.run ? 'play' : ctx.state.placement ? 'home' : 'placeIntro');
+  // asked once; the browser remembers the grant, so iOS/Chrome won't evict the save under storage pressure
+  if (ctx.state.persist == null && navigator.storage && navigator.storage.persist) navigator.storage.persist().then(ok => { ctx.state.persist = ok; ctx.save(); }).catch(() => {});
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  ctx.checkUpdate();
   window.__wordtown = ctx; // for debugging in the console
 })();

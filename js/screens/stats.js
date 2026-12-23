@@ -3,7 +3,9 @@ import { status } from '../scheduler.js';
 import { streak } from '../streak.js';
 import { weekday, isoDay } from '../days.js';
 import { fmt } from '../xp.js';
-import { migrate, blank } from '../store.js';
+import { migrate, blank, parseSave } from '../store.js';
+import { APP_VERSION } from '../constants.js';
+const ui = { del: false };
 // iOS can clear a home-screen app's storage, so export/import is the safety net.
 export function render(ctx) {
   const { state, data, today } = ctx, days = Object.values(state.days);
@@ -25,23 +27,44 @@ export function render(ctx) {
     <div class="card pad" style="display:flex;flex-direction:column;gap:10px;flex-shrink:0">
       <div style="font-size:17px;line-height:22px;font-weight:800">Backup</div>
       <div style="font-size:14px;line-height:20px;font-weight:600" class="muted">iPhone can clear this app's storage: export a backup now and then.</div>
+      <div id="locked" style="font-size:14px;line-height:20px;font-weight:700">Storage: not locked · export to be safe</div>
       <div class="grid2 pb4"><button class="btn big" data-act="export">${ic('down')}Export</button>
         <label class="btn big" style="cursor:pointer">${ic('up')}Import<input type="file" accept="application/json,.json" data-in="import" hidden></label></div>
     </div>
+    <div class="card pad row" style="flex-shrink:0"><div class="grow" style="font-size:15px;line-height:20px;font-weight:700">Version ${APP_VERSION}${ctx.update === 0 ? ' · Up to date' : ''}</div>
+      ${ctx.update ? `<button class="btn mid blue" data-act="update" style="padding:0 14px">Update to ${ctx.update}</button>` : ctx.update === 0 ? '' : '<button class="btn mid" data-act="check" style="padding:0 14px">Check for updates</button>'}</div>
+    ${ui.del ? `<div class="sheet" id="delsheet" role="dialog" aria-label="Delete progress" style="flex-shrink:0">
+      <div class="res no">${ic('x')}Delete progress?</div>
+      <div style="font-size:15px;line-height:21px;font-weight:600" class="muted">This wipes every word, building, streak and XP saved on this device. Export first if you might want it back.</div>
+      <div class="pb4"><button class="btn big" data-act="delyes" style="background:var(--wrong);color:var(--paper)">Delete everything</button></div>
+      <div class="pb4"><button class="btn big" data-act="delno">Cancel</button></div></div>`
+    : '<div class="pb4"><button class="btn big" data-act="del" style="color:var(--wrong)">Delete progress</button></div>'}
   </div>${nav('stats')}`;
 }
+// On iPhone the share sheet saves the file to Files or iCloud Drive.
+export async function exportSave(ctx) {
+  const name = 'word-town-' + isoDay(ctx.today) + '.json', file = new File([JSON.stringify(ctx.state)], name, { type: 'application/json' });
+  const done = () => { ctx.state.exported = ctx.today; ctx.save(); };
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: name }); return done(); } catch (e) { if (e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  done();
+}
 export const act = {
-  async export(ctx) {
-    const name = 'word-town-' + isoDay(ctx.today) + '.json', file = new File([JSON.stringify(ctx.state)], name, { type: 'application/json' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  }
+  export: exportSave,
+  check: async (ctx, d, el) => { el.disabled = true; if (await ctx.checkUpdate() === null) el.disabled = false; },
+  del: ctx => { ui.del = true; ctx.render(); document.getElementById('delsheet').scrollIntoView({ block: 'end' }); },
+  delno: ctx => { ui.del = false; ctx.render(); },
+  delyes: ctx => { ui.del = false; ctx.deleteSave(); }
 };
+export function mount() {
+  if (!navigator.storage || !navigator.storage.persisted) return;
+  navigator.storage.persisted().then(on => { const el = document.getElementById('locked'); if (el && on) el.textContent = 'Storage: locked ✓'; }).catch(() => {});
+}
 export async function change(ctx, e) {
   if (e.target.dataset.in !== 'import' || !e.target.files[0]) return;
   try {
-    const s = migrate(JSON.parse(await e.target.files[0].text()));
+    const s = migrate(parseSave(await e.target.files[0].text()));
     if (!confirm('Replace your progress with this backup?')) return;
     localStorage.setItem('wordtown.beforeimport', JSON.stringify(ctx.state)); // one level of undo, by hand
     ctx.state = s; ctx.save(); ctx.toast('Backup imported'); ctx.render();

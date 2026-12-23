@@ -4,6 +4,7 @@ import { streak } from '../streak.js';
 import { C } from '../constants.js';
 const ui = { tab: 'mastered', open: null, q: '' };
 const TABS = [['mastered', 'Mastered'], ['learning', 'Learning'], ['new', 'New']];
+export function openTab(t) { ui.tab = t; ui.open = null; ui.q = ''; } // from Home's counts: the whole tab, unfiltered
 const pips = r => !r || !r.seen ? 0 : isMastered(r) ? 5 : 1 + Math.min(3, r.s || 0);
 function rows(ctx) {
   const { state, data } = ctx, q = ui.q.trim().toLowerCase();

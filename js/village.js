@@ -14,9 +14,14 @@ export function buildingInfo(state, data, gid, today) {
 }
 export function villageState(state, data, today) {
   const b = data.areas.map(gs => gs.map(g => buildingInfo(state, data, g, today)));
-  const area = a => ({ words: b[a].reduce((n, x) => n + x.size, 0), mastered: b[a].reduce((n, x) => n + x.mastered, 0), complete: b[a].every(x => x.level >= C.LEVELS) });
+  const area = a => {
+    const words = b[a].reduce((n, x) => n + x.size, 0), mastered = b[a].reduce((n, x) => n + x.mastered, 0), need = needOf(a, words);
+    return { words, mastered, need, left: Math.max(0, need - mastered), complete: mastered >= need };
+  };
   return { b, area, done: state.areasDone, cur: Math.min(state.areasDone, data.areas.length - 1) };
 }
+// so the first reward comes in about a week
+export const needOf = (a, words) => a === 0 ? Math.ceil(words / 2) : words;
 // Fog only lifts in order: area n+1 opens when area n is complete. Never closes again.
 export function updateAreas(state, data, today) {
   const vs = villageState(state, data, today), opened = [];
@@ -28,4 +33,4 @@ export function levelMap(state, data, today) {
   data.areas.forEach(gs => gs.forEach(g => { m[g] = buildingInfo(state, data, g, today).level; }));
   return m;
 }
-export const wordsBefore = (data, a) => data.areas.slice(0, a).flat().reduce((n, g) => n + (data.byGroup[g] || []).length, 0);
+export const wordsBefore = (data, a) => data.areas.slice(0, a).reduce((n, gs, i) => n + needOf(i, gs.reduce((m, g) => m + (data.byGroup[g] || []).length, 0)), 0);

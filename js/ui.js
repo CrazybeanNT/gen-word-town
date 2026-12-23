@@ -16,6 +16,7 @@ export const fit = (w, max, width) => Math.max(18, Math.min(max, Math.floor(widt
 const TABS = [['home', 'bolt', 'Practice'], ['town', 'town', 'Village'], ['bank', 'book', 'Words'], ['stats', 'bars', 'Stats']];
 export const nav = cur => `<nav class="main" aria-label="Main">${TABS.map(([id, i, l]) => `<button data-act="tab" data-to="${id}"${id === cur ? ' aria-current="page"' : ''}>${ic(i)}${l}</button>`).join('')}</nav>`;
 export const hear = (w, ex, label) => `<button class="btn sq" data-act="hear" data-w="${esc(w)}"${ex ? ' data-ex="1"' : ''} aria-label="${esc(label)}">${ic('sound')}</button>`;
+export const autoBtn = on => `<button class="btn${on ? ' on blue' : ''}" data-act="auto" aria-pressed="${on}" aria-label="Play the word automatically" style="flex-shrink:0;height:44px;padding:0 12px;font-size:14px">Auto</button>`;
 export const bar = (pct, cls = '') => `<div class="bar ${cls}"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>`;
 export function sheet({ ok, title, word, group, fake, act = 'next' }) {
   const body = fake ? `<div style="font-size:16px;line-height:23px"><b style="font-weight:800">${esc(fake)}</b> · not a real word</div>` : `
@@ -24,5 +25,5 @@ export function sheet({ ok, title, word, group, fake, act = 'next' }) {
     ${group ? `<div class="root"><div class="lbl">Root · ${esc(group.name)}</div><div>${esc(group.note)}</div></div>` : ''}`;
   return `<div class="sheet" role="dialog" aria-label="${esc(title)}">
     <div class="res ${ok ? 'ok' : 'no'}">${ic(ok ? 'check' : 'x')}${esc(title)}</div>${body}
-    <div class="pb4"><button class="btn big blue" data-act="${act}" autofocus>Continue</button></div></div>`;
+    <div class="pb4"><button class="btn big blue" data-act="${act}">Continue</button></div></div>`;
 }

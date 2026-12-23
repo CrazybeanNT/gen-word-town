@@ -1,3 +1,4 @@
+export const APP_VERSION = 2; // bump with node tools/bump-version.js, never by hand
 export const C = {
   SESSION_LEN: 15,
   MIX: { due: 0.6, fresh: 0.25, check: 0.15 }, // share of a session: due reviews, new words, mastered checks
@@ -8,12 +9,12 @@ export const C = {
   RETRY_GAP: 3, // a missed word comes back this many items later, once
   MASTER_STABILITY: 7, // days of FSRS stability, plus a passed Fill-the-gap, = mastered
   RETENTION: 0.9,
-  VERIFY_DAYS: 42, // placement "known" words get their check spread over this many days
   ROLLOVER_HOUR: 4, // a new day starts at 4am local
   NIGHT_HOUR: 19, // village night look from 7pm (until 5am)
   LEVELS: 20, // building levels; a new look every 5
   XP: { correct: 5, combo: 2, comboFrom: 3, streakMax: 30 },
   TITLE_SCALE: 4, // XP curve: title 100 lands near 1,500 mastered words (see tests/run.js)
   FREEZE_EVERY_XP: 250, FREEZE_MAX: 2,
+  BACKUP_EVERY_DAYS: 7, // Home nudges an export once the last one (or the first day) is older than this
   PLACEMENT: { items: 40, fakeEvery: 7, startLvl: 3, passAcc: 0.7, minItems: 3, guessFakes: 0.5 }
 };

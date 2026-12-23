@@ -1,4 +1,4 @@
-import { hamlet, sty, W, H, INK, PAPER, YELLOW, WATER, AREAS, KIND, HOME, STAGES, stageOf, BNAME } from './art.js';
+import { hamlet, sty, W, H, INK, PAPER, YELLOW, WATER, AREAS, KIND, HOME, BNAME } from './art.js';
 import { villageState } from './village.js';
 import { alive } from './streak.js';
 import { C } from './constants.js';
@@ -43,7 +43,6 @@ export function groupLabel(data, gid) {
   return !g ? gid : /^Themed/.test(g.note) ? g.name : g.name.split(' · ')[0];
 }
 export const bname = (data, a, k) => BNAME[data.areas[a][k]] || KIND[AREAS[a].plots[k].type] || HOME[AREAS[a].sec];
-export const buildingName = (data, a, k) => groupLabel(data, data.areas[a][k]) + ' · ' + bname(data, a, k);
 export function areaWords(data, a) { return data.areas[a].reduce((n, g) => n + (data.byGroup[g] || []).length, 0); }
 export const isNight = () => { const h = new Date().getHours(); return h >= C.NIGHT_HOUR || h < 5; };
-export { AREAS, STAGES, stageOf };
+export { AREAS };

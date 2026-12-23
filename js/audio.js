@@ -22,11 +22,26 @@ export function speak(text) {
 }
 function start(url, text) {
   player.src = url;
-  player.play().catch(() => speak(text));
+  player.play().catch(e => { if (e.name !== 'AbortError') speak(text); }); // AbortError: stop() or a newer clip cut it off
 }
+let seq = 0; // a clip still loading when the question changes must not start late
 export function play(w, ex, text) {
-  const url = src(w, ex);
+  const url = src(w, ex), my = ++seq;
   if (ready.has(url)) return ready.get(url) ? start(ready.get(url), text) : speak(text);
   if (typeof speechSynthesis !== 'undefined') speechSynthesis.speak(new SpeechSynthesisUtterance('')); // unlock TTS inside the tap for the async fallback
-  get(url).then(u => u ? start(u, text) : speak(text));
+  get(url).then(u => { if (my === seq) u ? start(u, text) : speak(text); });
+}
+export function stop() {
+  seq++;
+  if (player) player.pause();
+  if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
+}
+// iOS lets an audio element play outside a tap only once it has played inside one: call from the tap that starts a session
+const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+let unlocked = false;
+export function unlock() {
+  if (unlocked || !player) return;
+  unlocked = true;
+  player.src = SILENT; player.play().catch(() => {});
+  if (typeof speechSynthesis !== 'undefined') speechSynthesis.speak(new SpeechSynthesisUtterance(''));
 }

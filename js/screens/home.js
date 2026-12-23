@@ -5,6 +5,10 @@ import { streak } from '../streak.js';
 import { weekday } from '../days.js';
 import { titleAt, titleName } from '../xp.js';
 import { scene } from '../map.js';
+import { backupDue } from '../store.js';
+import { exportSave } from './stats.js';
+import { openTab } from './bank.js';
+import { unlock } from '../audio.js';
 
 export function counts(state, data) {
   const c = { mastered: 0, learning: 0, known: 0, new: 0 };
@@ -19,9 +23,9 @@ export function render(ctx) {
     return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="font-size:12px;line-height:14px;font-weight:700" class="muted">${l}</div>
       <div role="img" aria-label="${done ? 'Done' : isToday ? 'Today, not done yet' : d < today ? 'Missed' : 'Coming up'}" style="width:36px;height:36px;border:2px ${isToday && !done ? 'dashed' : 'solid'} var(--ink);border-radius:14px;background:${done ? 'var(--blue)' : 'transparent'};color:var(--paper);display:flex;align-items:center;justify-content:center">${done ? ic('check', 18) : ''}</div></div>`;
   }).join('');
-  const t = titleAt(state.xp), left = a.words - a.mastered;
+  const t = titleAt(state.xp), left = a.left;
   const where = s.vs.done >= data.areas.length ? 'All 20 areas complete' : `Area ${cur + 1} of 20 · ${left} word${left === 1 ? '' : 's'} to lift the fog`;
-  return `<div class="scr tabbed">
+  return `<div class="scr tabbed scroll">
     <div class="between" style="align-items:center"><h1 style="font-size:26px;line-height:32px;font-weight:800">Today</h1>${data.stub ? '<span class="chip" style="background:var(--wrong);color:var(--paper)">Stub word data</span>' : ''}</div>
     <div class="card" style="flex-grow:1;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:18px">
       <div class="lbl">Today's session</div>
@@ -33,13 +37,15 @@ export function render(ctx) {
       <div class="pb4"><button class="btn huge blue" data-act="start" style="height:72px;font-size:24px">${ic('bolt', 24)}Start</button></div>
     </div>
     <div class="grid2" style="gap:10px">
-      <div class="card" style="padding:10px 14px;display:flex;align-items:baseline;gap:8px"><div style="font-size:30px;line-height:34px;font-weight:800">${c.mastered}</div><div style="font-size:14px;line-height:18px;font-weight:700" class="muted">mastered</div></div>
-      <div class="card" style="padding:10px 14px;display:flex;align-items:baseline;gap:8px"><div style="font-size:30px;line-height:34px;font-weight:800">${c.learning}</div><div style="font-size:14px;line-height:18px;font-weight:700" class="muted">learning</div></div>
+      <button class="card" data-act="bank" data-t="mastered" style="padding:10px 14px;display:flex;align-items:baseline;gap:8px"><span style="font-size:30px;line-height:34px;font-weight:800">${c.mastered}</span><span style="font-size:14px;line-height:18px;font-weight:700" class="muted">mastered</span></button>
+      <button class="card" data-act="bank" data-t="learning" style="padding:10px 14px;display:flex;align-items:baseline;gap:8px"><span style="font-size:30px;line-height:34px;font-weight:800">${c.learning}</span><span style="font-size:14px;line-height:18px;font-weight:700" class="muted">learning</span></button>
     </div>
     <div class="card" style="padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px">
       <div class="row" style="gap:6px;font-size:17px;line-height:22px;font-weight:800">${ic('flame')}${n ? n + '-day streak' : 'No streak yet'}${state.freezes ? `<span class="muted" style="margin-left:auto;display:flex;align-items:center;gap:4px;font-size:14px" aria-label="${state.freezes} streak freeze">${ic('freeze', 18)}${state.freezes}</span>` : ''}</div>
       <div style="display:flex;justify-content:space-between">${days}</div>
     </div>
+    ${ctx.update ? `<div class="card pad row"><div class="grow" style="font-size:17px;line-height:22px;font-weight:800">New version ready</div><button class="btn mid blue" data-act="update" style="padding:0 14px">Update</button></div>` : ''}
+    ${backupDue(state, today) ? `<div class="card pad row"><div class="grow" style="font-size:17px;line-height:22px;font-weight:800">Back up your progress</div><button class="btn mid" data-act="export" style="padding:0 14px">${ic('down')}Export</button></div>` : ''}
     <div class="pb4"><button class="btn" data-act="tab" data-to="town" style="width:100%;padding:10px 14px;justify-content:flex-start;gap:14px;text-align:left">
       <span style="flex-shrink:0;width:96px;height:80px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:block"><img src="${s.thumb}" alt="" width="92" height="76" style="display:block"></span>
       <span style="flex-grow:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start">
@@ -48,4 +54,4 @@ export function render(ctx) {
         <span class="chip">Title ${t} · ${esc(titleName(t))}</span></span></button></div>
   </div>${nav('home')}`;
 }
-export const act = { start: ctx => ctx.startSession() };
+export const act = { start: ctx => { unlock(); ctx.startSession(); }, bank: (ctx, d) => { openTab(d.t); ctx.go('bank'); }, export: async ctx => { await exportSave(ctx); ctx.render(); } };

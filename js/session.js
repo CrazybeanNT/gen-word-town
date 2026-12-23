@@ -34,13 +34,14 @@ export function plan(state, data, today, rnd = Math.random) {
   const by = f => (a, b) => f(a) - f(b), rec = w => state.words[w.w];
   // mastery-earning picks go to the open area first, then outward in fog order, so the village builds from the start
   const area = w => data.areaOf[w.group];
-  due.sort((a, b) => area(a) - area(b) || rec(a).due - rec(b).due);
+  // within an area, placement checks first: a pass masters the word at once
+  due.sort((a, b) => area(a) - area(b) || (rec(b).k || 0) - (rec(a).k || 0) || rec(a).due - rec(b).due);
   checks.sort(by(w => rec(w).last));
   ahead.sort((a, b) => area(a) - area(b) || rec(a).due - rec(b).due);
-  const nNew = state.lastAcc !== null && state.lastAcc < C.LOW_ACC ? C.NEW_WHEN_LOW : Math.round(L * C.MIX.fresh);
-  const nCheck = Math.round(L * C.MIX.check), nDue = L - nNew - nCheck;
+  const low = state.lastAcc !== null && state.lastAcc < C.LOW_ACC, nNew = low ? C.NEW_WHEN_LOW : Math.round(L * C.MIX.fresh);
+  const nCheck = Math.min(Math.round(L * C.MIX.check), checks.length), nDue = L - nNew - nCheck; // unused check slots go to due words
   const d = due.slice(0, nDue);
-  const fresh = newWords(state, data, Math.min(C.NEW_MAX, nNew + nDue - d.length));
+  const fresh = newWords(state, data, Math.min(low ? nNew : C.NEW_MAX, nNew + nDue - d.length)); // a struggling learner gets no top-up
   const c = checks.slice(0, L - d.length - fresh.length);
   const extra = ahead.slice(0, L - d.length - fresh.length - c.length);
   const reviews = shuffle([...d, ...c, ...extra], rnd).map(w => ({ w: w.w, type: typeFor(rec(w), w, rnd) }));
