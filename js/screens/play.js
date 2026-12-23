@@ -7,14 +7,16 @@ import { buildingInfo } from '../village.js';
 import { bname } from '../map.js';
 import { rootParts } from '../seals.js';
 const WAVE = '<svg width="36" height="22" viewBox="0 0 32 20" fill="none" stroke="#17153B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7c4-4 8 4 12 0s8-4 12 0M4 15c4-4 8 4 12 0s8-4 12 0"></path></svg>';
+const fetched = new WeakSet(); // runs whose audio is loading; a run restored after a reload is a new object, so it loads again
 function item(ctx) {
   const run = ctx.run, it = run.items[run.i];
   if (!it.q) {
     it.q = buildQuestion(it, ctx.data);
     it.phase = it.type === 'intro' ? 'intro' : 'ask';
     it.sel = {};
-    if (ctx.data.byW[it.w]) prefetch(it.w);
   }
+  // load the whole session's audio up front: a clip that loads after the tap's grace period is blocked on iOS
+  if (!fetched.has(run)) { fetched.add(run); run.items.forEach(x => { if (ctx.data.byW[x.w]) prefetch(x.w); }); }
   return it;
 }
 const top = (run, right) => `<div class="top"><button class="btn sq" data-act="quit" aria-label="End session">${ic('x')}</button>${bar(run.i / run.items.length * 100)}${run.boss ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px;background:var(--wrong);color:var(--paper)">Boss</div>' : run.repair ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px">Repair</div>' : ''}${right}</div>`;
