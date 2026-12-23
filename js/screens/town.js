@@ -1,10 +1,10 @@
-import { esc, ic, nav } from '../ui.js';
+import { esc, nav } from '../ui.js';
 import { scene, bname, groupLabel, light, clockMin, sunTimes, AREAS } from '../map.js';
 import { status, repairable } from '../scheduler.js';
 import { unlock } from '../audio.js';
 import { W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED } from '../art.js';
 import { C } from '../constants.js';
-const ui = { view: 'area', area: -1, sel: '', night: null, phase: '' };
+const ui = { view: 'area', area: -1, sel: '', phase: '' };
 let RAIN = '', tick;
 const STARS = [[18, 52, 1.6], [31, 96, 1.2], [44, 44, 1.2], [57, 80, 1.8], [69, 40, 1.2], [80, 112, 1.4], [92, 62, 1.6], [8, 128, 1.2], [63, 132, 1.2]].map(([x, y, r]) => `<circle cx="${x}%" cy="${y}" r="${r}"/>`).join('');
 for (let y = 16; y < 1400; y += 44) for (let x = 20 + (y % 88 ? 26 : 0); x < 600; x += 52) RAIN += 'M' + x + ' ' + y + 'l-5 12';
@@ -15,7 +15,6 @@ export function render(ctx) {
     <div class="row" style="height:48px;flex-shrink:0">
       <div class="grow" style="display:flex;flex-direction:column"><h1 style="font-size:22px;line-height:26px;font-weight:800">Word Town</h1>
         <div style="font-size:13px;line-height:16px;font-weight:700" class="muted">${mastered} words · ${s.vs.done} of 20 areas complete</div></div>
-      <button class="btn sq" data-act="night" aria-label="Night view" aria-pressed="false">${ic('moon')}</button>
     </div>
     <div class="map" id="map">
       <div class="world"><img src="${s.base}" alt=""></div>
@@ -43,7 +42,7 @@ export function mount(ctx) {
 }
 const SUN = c => `<circle cx="16" cy="16" r="7" fill="${c}"/><path d="M16 2.5v3.5M16 26v3.5M2.5 16H6M26 16h3.5M6.5 6.5L9 9M23 23l2.5 2.5M6.5 25.5L9 23M23 9l2.5-2.5"/>`;
 const MOON = `<path d="M19 4.5A11.5 11.5 0 1 0 27.5 21A9.5 9.5 0 0 1 19 4.5z" fill="${PAPER}"/>`;
-const look = () => light(ui.night === null ? clockMin() : ui.night ? 0 : 720, sunTimes());
+const look = () => light(clockMin(), sunTimes());
 function sky(VW = 0, VH = 0) {
   const map = document.getElementById('map'); if (!map) return null;
   const L = look(), body = document.getElementById('sky'), [wash, glow] = map.querySelectorAll('.wash');
@@ -132,8 +131,6 @@ function update(ctx) {
   document.getElementById('banner').textContent = !s.alive ? 'Rain · play today to bring them back out' : night ? 'Night · lit windows were reviewed today' :
     vs.done >= data.areas.length ? 'All 20 areas complete' : 'Area ' + (vs.cur + 1) + ' of 20 · ' + left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog';
   map.querySelectorAll('[data-act=view]').forEach(b => { const on = b.dataset.v === ui.view; b.classList.toggle('on', on); b.classList.toggle('blue', on); b.setAttribute('aria-pressed', on); });
-  const nb = document.querySelector('[data-act=night]');
-  nb.classList.toggle('on', night); nb.classList.toggle('blue', night); nb.setAttribute('aria-pressed', night);
 }
 export function fixHtml(state, data, gid, today) {
   const ws = data.byGroup[gid] || [], rec = w => state.words[w.w], list = a => esc(a.map(w => w.w).join(' · '));
@@ -154,7 +151,6 @@ export function roots(name) {
 }
 export const act = {
   view: (ctx, d) => { ui.view = d.v; update(ctx); },
-  night: ctx => { ui.night = ui.night === null ? look().phase !== 'night' : null; update(ctx); }, // flip to the other look, then back to the clock
   area: (ctx, d) => { ui.area = +d.a; ui.sel = ''; update(ctx); },
   repair: (ctx, d) => { unlock(); ctx.startSession(false, d.g); },
   plot: (ctx, d) => { ui.sel = d.id; ui.area = +d.id.replace('s', '').split('-')[0]; update(ctx); }
