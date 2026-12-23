@@ -108,18 +108,18 @@ export function startRun(state, data, today, rnd = Math.random, items = plan(sta
 }
 // Pick with misses but no wrong taps passes as Hard
 export function answerItem(run, state, ok, g) {
-  const it = run.items[run.i], w = it.w;
-  if (it.type !== 'realfake' && !it.retry && !run.graded[w]) {
+  const it = run.items[run.i], w = it.w, epic = run.epic != null; // an epic round leaves word records alone, so a miss there cracks nothing
+  if (!epic && it.type !== 'realfake' && !it.retry && !run.graded[w]) {
     const r = state.words[w] = state.words[w] || {}, rl = r.rl, rp = r.rp;
     grade(r, ok, it.type === 'intro' ? 'quickfire' : it.type, run.today, g);
     run.graded[w] = 1;
     it.bld = !rl && r.rl ? 'crack' : rl && !r.rl ? 'mend' : r.rp && !rp ? 'scaf' : undefined; // what the answer did to its building
   }
-  if (!ok && it.type !== 'realfake' && !it.retry) state.words[w].wr = (state.words[w].wr || 0) + 1; // misses feed the weekly boss
+  if (!epic && !ok && it.type !== 'realfake' && !it.retry) state.words[w].wr = (state.words[w].wr || 0) + 1; // misses feed the weekly boss
   run.combo = ok ? run.combo + 1 : 0;
   run.pts += ok ? 10 * run.combo : 0;
   run.answers.push({ w, type: it.type, ok });
-  if (!ok && it.type !== 'realfake' && !run.retried[w] && !run.boss) { // missed words come back later in the session, once
+  if (!ok && it.type !== 'realfake' && !run.retried[w] && !run.boss && !epic) { // missed words come back later in the session, once
     run.retried[w] = 1;
     run.items.splice(Math.min(run.i + 1 + C.RETRY_GAP, run.items.length), 0, { w, type: it.type === 'intro' ? 'quickfire' : it.type, retry: true });
   }
@@ -132,6 +132,8 @@ export function finish(run, state, data, today) {
   const st = streak(state, today), xp = sessionXp(run.answers, st, run.firstToday), xpBefore = state.xp;
   const boss = run.boss ? { won: correct >= Math.ceil(run.items.length * C.BOSS.winAcc), correct, n: run.items.length } : null;
   if (boss) state.boss = { wk: weekStart(today), won: boss.won };
+  const epic = run.epic != null ? { a: run.epic, won: correct >= C.EPIC.win, correct, n: run.items.length } : null;
+  if (epic) state.epics[epic.a] = { t: today, won: epic.won };
   xp.boss = boss && boss.won ? C.BOSS.xp : 0; xp.total += xp.boss;
   state.quillBest = Math.max(+state.quillBest || 0, quillLevel(st));
   const q1 = shownLevel(state, st), seals = newSeals(state, data);
@@ -139,10 +141,10 @@ export function finish(run, state, data, today) {
   xp.seal = seals.length * C.SEAL_XP; xp.total += xp.seal;
   state.xp += xp.total; day.xp += xp.total;
   const freezes = earnFreezes(state, xpBefore, state.xp);
-  if (!boss) state.lastAcc = n ? correct / n : null;
+  if (!boss && !epic) state.lastAcc = n ? correct / n : null;
   const after = levelMap(state, data, today);
   const levelUps = Object.keys(after).filter(g => after[g] > run.before[g]).map(g => ({ gid: g, from: run.before[g], to: after[g] }));
   const mastered = Object.keys(run.graded).filter(w => run.st0[w] !== 'mastered' && isMastered(state.words[w]) && state.words[w].md === today); // a mended word is not new
   const area = Math.min(state.areasDone, data.areas.length - 1), opened = updateAreas(state, data, today);
-  return { area, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, seals, boss, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
+  return { area, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, seals, boss, epic, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
 }

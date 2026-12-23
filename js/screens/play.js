@@ -17,7 +17,7 @@ function item(ctx) {
   }
   return it;
 }
-const top = (run, right) => `<div class="top"><button class="btn sq" data-act="quit" aria-label="End session">${ic('x')}</button>${bar(run.i / run.items.length * 100)}${run.boss ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px;background:var(--wrong);color:var(--paper)">Boss</div>' : run.repair ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px">Repair</div>' : ''}${right}</div>`;
+const top = (run, right) => `<div class="top"><button class="btn sq" data-act="quit" aria-label="End session">${ic('x')}</button>${bar(run.i / run.items.length * 100)}${run.boss ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px;background:var(--wrong);color:var(--paper)">Boss</div>' : run.repair ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px">Repair</div>' : run.epic != null ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px;background:var(--blue);color:var(--paper)">Epic</div>' : ''}${right}</div>`;
 const pts = run => `<div class="pts">${run.pts} pts</div>`;
 const fb = (ctx, it, ok, title) => it.type === 'realfake' && !it.real ? sheet({ ok, title, fake: it.w }) :
   sheet({ ok, title, word: ctx.data.byW[it.w], group: ctx.data.groupById[ctx.data.byW[it.w].group], note: bldNote(ctx, it) });
@@ -121,7 +121,7 @@ export function end(ctx) {
   if (!run.answers.length) { ctx.save(); return ctx.go('home'); }
   ctx.reward = finish(run, ctx.state, ctx.data, run.today);
   ctx.save();
-  ctx.go(ctx.reward.boss ? 'bossEnd' : ctx.reward.quill ? 'quillUp' : 'titles');
+  ctx.go(ctx.reward.boss ? 'bossEnd' : ctx.reward.epic ? 'epicEnd' : ctx.reward.quill ? 'quillUp' : 'titles');
 }
 export const act = {
   quit: end,

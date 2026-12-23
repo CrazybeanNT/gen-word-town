@@ -1,7 +1,8 @@
 import { esc, ICON_PATH } from '../ui.js';
 import { TIERS, need, titleName, fmt } from '../xp.js';
 import { C } from '../constants.js';
-import { scene, bname, badge, AREAS } from '../map.js';
+import { scene, bname, badge, epicName, AREAS } from '../map.js';
+import { EPICS } from '../art.js';
 import { status } from '../scheduler.js';
 import { wordsBefore } from '../village.js';
 import { INK, PAPER, YELLOW, BLUE } from '../art.js';
@@ -21,6 +22,27 @@ export const bossEnd = {
         ${b.won ? `<span class="chip" style="font-size:17px;line-height:28px;padding:0 14px">+${C.BOSS.xp} XP</span>` : `<div style="font-size:17px;line-height:22px;font-weight:800">${Math.ceil(b.n * C.BOSS.winAcc)} right wins it</div>`}
         <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${b.won ? 'Your trickiest words, tamed · a' : 'A'} new boss on Monday</div></div>
       <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
+  },
+  act: { cont: ctx => ctx.go(ctx.reward.quill ? 'quillUp' : 'titles') }
+};
+
+export const epicEnd = {
+  render(ctx) {
+    const { state, data, today, reward: { epic: e } } = ctx, a = e.a;
+    const label = 'Epic round · ' + e.correct + ' of ' + e.n + ' right';
+    if (!e.won) return `<div class="scr g14">${head(label, 'Not this time', 34)}
+      <div class="card pad" style="flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
+        <div class="stamp y" style="font-size:64px;line-height:76px">${e.correct}/${e.n}</div>
+        <div style="font-size:17px;line-height:22px;font-weight:800">${C.EPIC.win} right builds it</div>
+        <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">Nothing was damaged · try again tomorrow</div></div>
+      <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
+    const s = scene(state, data, today, { epicRise: a });
+    return `<div class="scr g14 scroll">${head(label, epicName(state, a), 34)}
+      <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
+        <div class="between" style="align-items:center"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div><div class="chip">Epic · area ${a + 1}</div></div>
+        ${mapBox(s, a, 330, 240, 'e' + a)}
+        <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${esc(EPICS[a].line)}</div></div>
+      <div class="pb4" style="margin-top:auto"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
   act: { cont: ctx => ctx.go(ctx.reward.quill ? 'quillUp' : 'titles') }
 };
@@ -91,10 +113,10 @@ function mapBox(s, a, h, cy, jump, added = {}) {
   const v = s.v, A = v.areas[a], mine = v.plots.filter(p => p.a === a);
   const badges = mine.map(p => { const bd = badge(s.vs.b[p.a][p.k]), k = added[p.id];
     return `<div class="badge${k || !p.built ? ' drop' : ''}" style="left:${p.x}px;top:${p.y + 4}px;background:${k ? BLUE : bd.bg};color:${k ? PAPER : bd.color}">${k ? '+' + k : bd.text}</div>`; }).join('');
-  const hot = (!s.lift && mine.find(p => p.id === jump)) || A, origin = hot.x + 'px ' + (hot.y + 6) + 'px';
+  const hot = (!s.lift && (mine.find(p => p.id === jump) || v.epics.find(e => 'e' + e.a === jump))) || A, origin = hot.x + 'px ' + (hot.y + 6) + 'px';
   return `<div style="position:relative;height:${h}px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#5DB8EA">
     <div class="world" style="left:50%;top:${cy}px;transform:translate(${-A.x}px, ${-A.y}px);transition:none"><img src="${s.base}" alt="">
-      ${s.rise ? `<img class="rise" src="${s.rise}" alt="" style="transform-origin:${origin}">` : ''}${s.lift ? `<img class="lift" src="${s.lift}" alt="" style="transform-origin:${origin}">` : ''}${badges}</div></div>`;
+      ${s.rise ? `<img class="rise${/^e/.test(jump) ? ' epic' : ''}" src="${s.rise}" alt="" style="transform-origin:${origin}">` : ''}${s.lift ? `<img class="lift" src="${s.lift}" alt="" style="transform-origin:${origin}">` : ''}${badges}</div></div>`;
 }
 export const city = {
   render(ctx) {

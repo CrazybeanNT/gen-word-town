@@ -695,5 +695,89 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(S.startRepair(st, data, g0, T + 1).items.length, 1);
   });
 
+  const Ep = await R('epic.js'), Hm = await R('screens/home.js');
+  const a0 = areaWords(0), epicReady = () => { const st = store.blank(); st.placement = { level: 2 }; masterAll(st, a0); V.updateAreas(st, data, T); return st; };
+  const playEpic = (st, rights, day = T) => {
+    const run = Ep.startEpic(st, data, 0, day, seeded(5));
+    run.items.slice().forEach((it, i) => { S.answerItem(run, st, i < rights); run.i++; });
+    return { run, r: S.finish(run, st, data, day) };
+  };
+  test('epics: the "?" plot opens only once every word in the area is mastered, not at the fog line, and never while a building is damaged', () => {
+    const st = store.blank(); masterAll(st, a0.slice(0, 25)); V.updateAreas(st, data, T);
+    assert.strictEqual(st.areasDone, 1); // the fog lifted at half
+    assert.strictEqual(Ep.epicState(st, data, 0, T), 'locked');
+    masterAll(st, a0); assert.strictEqual(Ep.epicState(st, data, 0, T), 'ready');
+    Object.assign(st.words[a0[7].w], { rl: 1, gp: 0, md: T });
+    assert.ok(V.buildingInfo(st, data, data.areas[0][0], T).worn);
+    assert.strictEqual(Ep.epicState(st, data, 0, T), 'locked');
+    for (let a = 1; a < 20; a++) assert.strictEqual(Ep.epicState(st, data, a, T), '', 'area ' + (a + 1) + ' is in the fog or has no epic yet');
+  });
+  test('epics: the round is 10 words, the same number from each family, no retries, and 9 right builds it', () => {
+    const st = epicReady(), before = JSON.stringify(st.words), run = Ep.startEpic(st, data, 0, T, seeded(9));
+    assert.strictEqual(run.items.length, C.EPIC.size);
+    data.areas[0].forEach(g => assert.strictEqual(run.items.filter(it => data.byW[it.w].group === g).length, 2));
+    const { run: r1, r } = playEpic(st, 9);
+    assert.strictEqual(r1.items.length, 10); // a miss does not come back
+    assert.deepStrictEqual([r.epic.won, r.epic.correct, r.epic.n], [true, 9, 10]);
+    assert.strictEqual(JSON.stringify(st.words), before);
+    assert.strictEqual(Ep.epicState(st, data, 0, T), 'built');
+    assert.strictEqual(Ep.epicState(st, data, 0, T + 400), 'built');
+  });
+  test('epics: a loss cracks nothing, counts as the day\'s play, and the round opens again the next game day', () => {
+    const st = epicReady(), before = JSON.stringify(st.words), acc = st.lastAcc;
+    const { r } = playEpic(st, 8);
+    assert.strictEqual(r.epic.won, false);
+    assert.strictEqual(JSON.stringify(st.words), before);
+    assert.ok(data.areas[0].every(g => !V.buildingInfo(st, data, g, T).worn));
+    assert.strictEqual(st.lastAcc, acc);
+    assert.strictEqual(st.days[T].sessions, 1);
+    assert.strictEqual(Ep.epicState(st, data, 0, T), 'wait');
+    assert.strictEqual(Ep.epicState(st, data, 0, T + 1), 'ready');
+    assert.ok(/tomorrow/.test(Tn.epicInfo(st, data, 0, T).words));
+  });
+  test('epics: a damaged building darkens the built epic (no lights, no motion) until it is mended; it is never lost', () => {
+    const st = epicReady(); playEpic(st, 10);
+    const lit = Mp.scene(st, data, T).v;
+    assert.deepStrictEqual([lit.epics[0].built, lit.epics[0].dark], [true, false]);
+    assert.ok(/wgf/.test(Art.opsSvg(lit.ops)));
+    assert.ok(lit.depth.some(t => t.lit && t.body) && lit.depth.every(t => !/[<>]/.test(t.body))); // its bulbs join the night mask; its moving chairs stay out of it
+    Object.assign(st.words[a0[3].w], { rl: 1, gp: 0 });
+    const dark = Mp.scene(st, data, T + 1).v;
+    assert.deepStrictEqual([dark.epics[0].built, dark.epics[0].dark], [true, true]);
+    assert.ok(!/wgf/.test(Art.opsSvg(dark.ops)));
+    assert.ok(dark.lit.length < lit.lit.length);
+    assert.strictEqual(Ep.epicState(st, data, 0, T + 1), 'built');
+    assert.strictEqual(Tn.epicInfo(st, data, 0, T + 1, true).chip, 'Dark');
+    Object.assign(st.words[a0[3].w], { rl: 0, gold: 1 });
+    assert.strictEqual(Mp.scene(st, data, T + 2).v.epics[0].dark, false);
+  });
+  test('epics: nothing of an epic shows before it is won: no drawing, name or line on the map, the card or Home', () => {
+    const E0 = Art.EPICS[0], st = epicReady(), v = Mp.scene(st, data, T).v, info = Tn.epicInfo(st, data, 0, T);
+    assert.ok(!/wgf|wgb/.test(Art.opsSvg(v.ops)));
+    assert.deepStrictEqual(Object.keys(v.epics[0]).sort(), ['a', 'built', 'dark', 'x', 'y']);
+    assert.strictEqual(Mp.epicName(st, 0), '');
+    assert.strictEqual(info.title, 'Mystery plot');
+    const home = Hm.render({ state: st, data, today: T });
+    for (const txt of [JSON.stringify(info), home]) assert.ok(!txt.includes(E0.name) && !txt.includes(E0.line));
+    assert.ok(/Epic round · Gloaming Green/.test(home));
+    playEpic(st, 9);
+    assert.strictEqual(Tn.epicInfo(st, data, 0, T).title, E0.name);
+    assert.ok(!/Epic round ·/.test(Hm.render({ state: st, data, today: T + 1 })));
+  });
+  test('epics: the win screen raises the epic on its own layer; the map draws it in place', () => {
+    const st = epicReady(); playEpic(st, 9);
+    const up = Mp.scene(st, data, T, { epicRise: 0 }).v;
+    assert.ok(/wgf/.test(Art.opsSvg(up.rise)) && !/wgf/.test(Art.opsSvg(up.ops)));
+    assert.ok(/wgf/.test(Art.opsSvg(Mp.scene(st, data, T).v.ops)));
+  });
+  test('epics: old saves load with no epics, and a built epic survives an export round trip', () => {
+    const old = store.blank(); delete old.epics; masterAll(old, a0);
+    const st = store.migrate(store.parseSave(JSON.stringify(old)));
+    assert.deepStrictEqual(st.epics, {});
+    assert.strictEqual(Ep.epicState(st, data, 0, T), 'ready');
+    playEpic(st, 9);
+    assert.strictEqual(Ep.epicState(store.migrate(store.parseSave(JSON.stringify(st))), data, 0, T + 5), 'built');
+  });
+
   console.log('\n' + passed + ' passed' + (process.exitCode ? ', some FAILED' : ''));
 })();

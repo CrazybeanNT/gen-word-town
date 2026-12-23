@@ -5,17 +5,18 @@ import { dayNum } from './days.js';
 import { applyFreezes } from './streak.js';
 import { startRun, startRepair } from './session.js';
 import { startBoss } from './boss.js';
+import { startEpic, epicState } from './epic.js';
 import { play as playAudio, stop as stopAudio } from './audio.js';
 import * as home from './screens/home.js';
 import * as town from './screens/town.js';
 import * as bank from './screens/bank.js';
 import * as stats from './screens/stats.js';
 import * as play from './screens/play.js';
-import { quillUp, titles, city, unlock, seal, bossEnd } from './screens/reward.js';
+import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js';
 import * as collection from './screens/collection.js';
 import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js';
 
-const SCREENS = { home, quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, collection, placeIntro, place, placeDone };
+const SCREENS = { home, quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, placeIntro, place, placeDone };
 const app = document.getElementById('app');
 const ctx = {
   state: null, data: null, today: dayNum(), screen: 'home', p: {},
@@ -32,8 +33,9 @@ const ctx = {
   toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; app.appendChild(t); setTimeout(() => t.remove(), 2500); },
   deleteSave() { deleteSave(); ctx.state = load(); ctx.run = null; ctx.undo = true; ctx.go('placeIntro'); },
   async checkUpdate() { const v = await latest(); if (v !== null) { ctx.update = isNewer(v) ? v : 0; if (ctx.screen === 'home' || ctx.screen === 'stats') ctx.render(); } return v; },
-  startSession(boss, gid) { // gid: repair that building's broken words
-    ctx.run = gid ? startRepair(ctx.state, ctx.data, gid, ctx.today) : (boss ? startBoss : startRun)(ctx.state, ctx.data, ctx.today);
+  startSession(boss, gid, epic) { // gid: repair that building's broken words; epic: an area's epic round
+    if (epic != null && epicState(ctx.state, ctx.data, epic, dayNum()) !== 'ready') return ctx.render(); // a screen left open past the day's attempt
+    ctx.run = epic != null ? startEpic(ctx.state, ctx.data, epic, ctx.today) : gid ? startRepair(ctx.state, ctx.data, gid, ctx.today) : (boss ? startBoss : startRun)(ctx.state, ctx.data, ctx.today);
     if (!ctx.run.items.length) { ctx.run = null; return ctx.toast('Nothing to practise right now'); }
     ctx.go('play');
   }

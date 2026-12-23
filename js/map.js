@@ -1,4 +1,4 @@
-import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, KIND, HOME, BNAME } from './art.js';
+import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, KIND, HOME, BNAME, EPICS } from './art.js';
 import { villageState } from './village.js';
 import { alive } from './streak.js';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
@@ -50,8 +50,9 @@ const cache = new Map();
 export function scene(state, data, today, opts = {}) {
   const vs = villageState(state, data, today);
   const st = { done: state.areasDone, lv: vs.b.map(a => a.map(b => b.level)), groups: data.areas, alive: alive(state, today),
-    worn: {}, scaf: {}, gold: {}, lit: {}, fresh: opts.fresh || {}, jump: opts.jump, lift: !!opts.lift };
+    worn: {}, scaf: {}, gold: {}, lit: {}, fresh: opts.fresh || {}, jump: opts.jump, lift: !!opts.lift, epics: {}, epicRise: opts.epicRise };
   vs.b.forEach((a, i) => a.forEach((b, k) => { const id = i + '-' + k; if (b.worn) st.worn[id] = b.worn; if (b.scaf) st.scaf[id] = b.scaf; if (b.gold) st.gold[id] = b.gold; if (b.lit) st.lit[id] = 1; }));
+  vs.b.forEach((a, i) => { if (epicBuilt(state, i)) st.epics[i] = a.some(b => b.worn) ? 'dark' : 'lit'; }); // dark until every building there is mended
   const key = JSON.stringify(st);
   if (cache.has(key)) return cache.get(key);
   const v = hamlet(st), A = v.areas[v.cur], lp = posts(v);
@@ -67,6 +68,8 @@ export function scene(state, data, today, opts = {}) {
   if (cache.size > 4) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'night', 'rise', 'lift', 'thumb'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
   return s;
 }
+export const epicBuilt = (state, a) => !!(EPICS[a] && state.epics[a] && state.epics[a].won);
+export const epicName = (state, a) => epicBuilt(state, a) ? EPICS[a].name : '';
 export const layers = (s, extra = '') => `<img src="${s.base}" alt="">${extra}`;
 // a group's label: its root ("pend"), or for theme groups (no single root) the groups.json name ("French · the table")
 export function groupLabel(data, gid) {

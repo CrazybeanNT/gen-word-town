@@ -85,6 +85,7 @@ nav.main button[aria-current]{border-color:var(--ink);background:var(--blue);col
 .drop{animation:drop .45s cubic-bezier(.3,1.3,.5,1) .9s backwards}
 @keyframes rise{from{transform:scaleY(0)}70%{transform:scaleY(1.08)}}
 .rise{animation:rise .7s cubic-bezier(.3,1.2,.5,1) .3s backwards}
+.rise.epic{animation:rise 1.8s cubic-bezier(.2,1.1,.4,1) .4s backwards}
 @keyframes lift{from{opacity:1;transform:none}}
 .lift{opacity:0;transform:translateY(-36px) scale(1.25);animation:lift 1.6s ease-in .5s backwards}
 @keyframes grow{from{width:0}}

@@ -1,8 +1,9 @@
 import { esc, nav } from '../ui.js';
-import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, AREAS } from '../map.js';
+import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, epicName, AREAS } from '../map.js';
+import { epicState, epicProgress } from '../epic.js';
 import { status, repairable } from '../scheduler.js';
 import { unlock } from '../audio.js';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED } from '../art.js';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js';
 import { C } from '../constants.js';
 const ui = { view: 'area', area: -1, sel: '', phase: '' };
 let RAIN = '', tick;
@@ -66,7 +67,7 @@ function update(ctx) {
   ui.phase = L.phase;
   const picked = v.areas[ui.area] ? ui.area : v.cur, shown = v.areas[picked].state === 'fog' ? v.cur : picked, A = v.areas[shown];
   const mine = v.plots.filter(p => p.a === shown);
-  const secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found && x.a === shown);
+  const secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found && x.a === shown), epic = v.epics.find(e => 'e' + e.a === ui.sel && e.a === shown);
   const sel = mine.find(p => p.id === ui.sel) || mine.find(p => p.n < C.LEVELS) || mine[0];
   const short = g => groupLabel(data, g);
   const hit = (x, y, w, h, on, mark, fs, lh, aria, bg, color, data) =>
@@ -87,10 +88,12 @@ function update(ctx) {
   } else {
     hits = v.plots.map(p => {
       const b = vs.b[p.a][p.k], bd = badge(b);
-      return hit(p.x - 28, p.y - 48, 56, 68, p === sel && !secret, bd.text, 12, 18,
+      return hit(p.x - 28, p.y - 48, 56, 68, p === sel && !secret && !epic, bd.text, 12, 18,
         bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`);
-    }).join('') + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, x === secret, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('');
-    if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[shown].name, words: 'Something stands here once the area is complete', note: '' };
+    }).join('') + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, x === secret, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('') +
+      v.epics.map(e => hit(e.x - 28, e.y - 104, 56, 82, e === epic, e.built ? 'Epic' : '?', 12, 18, e.built ? epicName(state, e.a) : 'Mystery plot', e.dark ? MUTED : e.built ? BLUE : INK, e.built ? PAPER : YELLOW, `data-act="plot" data-id="e${e.a}"`)).join('');
+    if (epic) info = epicInfo(state, data, epic.a, today, epic.dark);
+    else if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[shown].name, words: 'Something stands here once the area is complete', note: '' };
     else {
       const g = data.groupById[sel.group] || { name: sel.name }, b = vs.b[sel.a][sel.k], bn = bname(data, sel.a, sel.k);
       const words = (data.byGroup[sel.group] || []).map(w => `<span class="st-${status(state.words[w.w])[0]}">${esc(w.w)}</span>`).join(' · ');
@@ -104,10 +107,10 @@ function update(ctx) {
     ${info.sub ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.sub)}</div>` : ''}
     ${info.roots ? `<div style="font-size:13px;line-height:17px;font-weight:500;white-space:nowrap">${info.roots}</div>` : ''}
     <div style="font-size:14px;line-height:19px;font-weight:500">${info.words}</div>
-    ${info.note ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.note)}</div>` : ''}`;
+    ${info.note ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.note)}</div>` : ''}${info.act || ''}`;
   // measure after #info is filled: a tall card shrinks the map
   const VW = map.clientWidth, VH = map.clientHeight, sc = island ? Math.min(VW / W, VH / H) : 1;
-  const tx = island ? Math.round((VW - W * sc) / 2) : Math.round(VW / 2 - A.x), ty = island ? Math.round((VH - H * sc) / 2) : Math.round(VH * 0.52 - A.y);
+  const tx = island ? Math.round((VW - W * sc) / 2) : Math.round(VW / 2 - A.x), ty = island ? Math.round((VH - H * sc) / 2) : Math.round(VH * (v.epics.some(e => e.a === shown && e.built) ? 0.58 : 0.52) - A.y); // a built epic towers over its area: room above it
   map.querySelectorAll('.world').forEach(w => { w.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`; });
   sky(VW, VH);
   document.getElementById('hits').innerHTML = hits;
@@ -120,17 +123,29 @@ function update(ctx) {
     if (dx) lab.style.transform = `translateX(${dx / sc}px)`;
   };
   keepIn(); if (document.fonts) document.fonts.ready.then(keepIn);
-  const pin = document.getElementById('pin'), at = secret || sel;
+  const pin = document.getElementById('pin'), at = secret || epic || sel;
   pin.hidden = island || !at;
   if (at && !island) {
     pin.style.left = (tx + at.x) + 'px';
-    pin.style.top = (ty + at.y - (secret ? 30 : sel.built ? sel.stage * 16 + 44 : 34)) + 'px';
-    pin.textContent = secret ? 'secret' : bname(data, sel.a, sel.k);
+    pin.style.top = Math.max(58, ty + at.y - (secret ? 30 : epic ? (epic.built ? 166 : 46) : sel.built ? sel.stage * 16 + 44 : 34)) + 'px'; // clear of the banner
+    pin.textContent = secret ? 'secret' : epic ? epicName(state, epic.a) || 'mystery plot' : bname(data, sel.a, sel.k);
   }
   const ar = vs.area(vs.cur), left = ar.left;
   document.getElementById('banner').textContent = !s.alive ? 'Rain · play today to bring them back out' : night ? 'Night · lit windows were reviewed today' :
     vs.done >= data.areas.length ? 'All 20 areas complete' : 'Area ' + (vs.cur + 1) + ' of 20 · ' + left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog';
   map.querySelectorAll('[data-act=view]').forEach(b => { const on = b.dataset.v === ui.view; b.classList.toggle('on', on); b.classList.toggle('blue', on); b.setAttribute('aria-pressed', on); });
+}
+// the "?" plot shows only what opens it: no name, picture or hint of what stands there until it is built
+export function epicInfo(state, data, a, today, dark) {
+  const st = epicState(state, data, a, today), sub = AREAS[a].name;
+  if (st === 'built') return { title: epicName(state, a), chip: dark ? 'Dark' : 'Epic', chipBg: dark ? MUTED : BLUE, chipColor: PAPER, sub,
+    words: esc(dark ? 'Dark until every building here is repaired' : EPICS[a].line) };
+  const p = epicProgress(state, data, a);
+  return { title: 'Mystery plot', chip: st === 'ready' ? 'Ready' : '?', chipBg: INK, chipColor: YELLOW, sub,
+    words: st === 'ready' ? `Epic round · ${C.EPIC.size} words from across this area · ${C.EPIC.win} right to win`
+      : st === 'wait' ? 'Not this time · try the epic round again tomorrow' : `Master all ${p.n} words here, with no building damaged, to open it`,
+    note: st === 'locked' ? p.mastered + ' of ' + p.n + ' mastered' : '',
+    act: st === 'ready' ? `<button class="btn mid blue" data-act="epic" data-a="${a}" style="padding:0 14px;align-self:flex-start">Start epic round</button>` : '' };
 }
 export function fixHtml(state, data, gid, today) {
   const ws = data.byGroup[gid] || [], rec = w => state.words[w.w], list = a => esc(a.map(w => w.w).join(' · '));
@@ -153,6 +168,7 @@ export const act = {
   view: (ctx, d) => { ui.view = d.v; update(ctx); },
   area: (ctx, d) => { ui.area = +d.a; ui.sel = ''; update(ctx); },
   repair: (ctx, d) => { unlock(); ctx.startSession(false, d.g); },
-  plot: (ctx, d) => { ui.sel = d.id; ui.area = +d.id.replace('s', '').split('-')[0]; update(ctx); }
+  plot: (ctx, d) => { ui.sel = d.id; ui.area = +d.id.replace(/^[se]/, '').split('-')[0]; update(ctx); },
+  epic: (ctx, d) => { unlock(); ctx.startSession(false, null, +d.a); }
 };
 export const resize = update;

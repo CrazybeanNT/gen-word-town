@@ -6,7 +6,8 @@ import { status } from '../scheduler.js';
 import { streak } from '../streak.js';
 import { weekday } from '../days.js';
 import { titleAt, titleName } from '../xp.js';
-import { scene } from '../map.js';
+import { scene, AREAS } from '../map.js';
+import { epicState } from '../epic.js';
 import { backupDue } from '../store.js';
 import { exportSave } from './stats.js';
 import { openTab } from './bank.js';
@@ -39,6 +40,7 @@ export function render(ctx) {
       </div>
       <div class="pb4"><button class="btn huge blue" data-act="start" style="height:72px;font-size:24px">${ic('bolt', 24)}Start</button></div>
     </div>
+    ${epicCard(data.areas.findIndex((g, a) => epicState(state, data, a, today) === 'ready'))}
     ${bossOpen(state, today) ? bossCard(bossWords(state, data, today).length) : ''}
     <div class="grid2" style="gap:10px">
       <button class="card" data-act="bank" data-t="mastered" style="padding:10px 14px;display:flex;align-items:baseline;gap:8px"><span style="font-size:30px;line-height:34px;font-weight:800">${c.mastered}</span><span style="font-size:14px;line-height:18px;font-weight:700" class="muted">mastered</span></button>
@@ -60,6 +62,8 @@ export function render(ctx) {
         <span class="chip">Title · ${esc(titleName(t))}</span></span></button></div>
   </div>${nav('home')}${ui.quill ? quillSheet(state, q, n) : ''}`;
 }
+const epicCard = a => a < 0 ? '' : `<div class="card pad row"><div class="grow" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">Epic round · ${esc(AREAS[a].name)}</div>
+      <div class="muted" style="font-size:13px;line-height:17px;font-weight:600">${C.EPIC.size} words · ${C.EPIC.win} right to win</div></div><button class="btn mid blue" data-act="epic" data-a="${a}" style="padding:0 14px">Play</button></div>`;
 const bossCard = n => n ? `<div class="card pad row"><div class="grow" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">Weekly boss · ${n} tough words</div>
       <div class="muted" style="font-size:13px;line-height:17px;font-weight:600">Win: +${C.BOSS.xp} XP</div></div><button class="btn mid" data-act="boss" style="padding:0 14px;background:var(--wrong);color:var(--paper)">Fight</button></div>`
   : `<div class="card pad" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">Weekly boss · resting</div>
@@ -74,4 +78,4 @@ const quillSheet = (state, q, n) => `<div class="qwrap" data-act="qclose"><div c
     <div class="pb4"><button class="btn big">Close</button></div></div></div>`;
 export function mount(ctx, app) { pauseOffscreen(app); if (ui.quill) app.querySelector('.qwrap .btn').focus(); }
 const ui = { quill: false };
-export const act = { quill: ctx => { ui.quill = true; ctx.render(); }, qclose: ctx => { ui.quill = false; ctx.render(); }, start: ctx => { unlock(); ctx.startSession(); }, boss: ctx => { unlock(); ctx.startSession(true); }, bank: (ctx, d) => { openTab(d.t); ctx.go('bank'); }, export: async ctx => { await exportSave(ctx); ctx.render(); } };
+export const act = { quill: ctx => { ui.quill = true; ctx.render(); }, qclose: ctx => { ui.quill = false; ctx.render(); }, start: ctx => { unlock(); ctx.startSession(); }, boss: ctx => { unlock(); ctx.startSession(true); }, epic: (ctx, d) => { unlock(); ctx.startSession(false, null, +d.a); }, bank: (ctx, d) => { openTab(d.t); ctx.go('bank'); }, export: async ctx => { await exportSave(ctx); ctx.render(); } };
