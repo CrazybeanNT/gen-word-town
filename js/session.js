@@ -4,6 +4,7 @@ import { levelMap, updateAreas } from './village.js';
 import { streak, earnFreezes } from './streak.js';
 import { quillLevel, shownLevel } from './quill.js';
 import { sessionXp, titleAt } from './xp.js';
+import { newSeals } from './seals.js';
 
 export function shuffle(a, rnd = Math.random) {
   a = a.slice();
@@ -145,7 +146,9 @@ export function finish(run, state, data, today) {
   day.sessions++; day.answers += n; day.correct += correct;
   const st = streak(state, today), xp = sessionXp(run.answers, st, run.firstToday), xpBefore = state.xp;
   state.quillBest = Math.max(+state.quillBest || 0, quillLevel(st));
-  const q1 = shownLevel(state, st);
+  const q1 = shownLevel(state, st), seals = newSeals(state, data);
+  seals.forEach(g => { state.seals[g] = today; });
+  xp.seal = seals.length * C.SEAL_XP; xp.total += xp.seal;
   state.xp += xp.total; day.xp += xp.total;
   const freezes = earnFreezes(state, xpBefore, state.xp);
   state.lastAcc = n ? correct / n : null;
@@ -153,5 +156,5 @@ export function finish(run, state, data, today) {
   const levelUps = Object.keys(after).filter(g => after[g] > run.before[g]).map(g => ({ gid: g, from: run.before[g], to: after[g] }));
   const mastered = Object.keys(run.graded).filter(w => run.st0[w] !== 'mastered' && isMastered(state.words[w]));
   const area = Math.min(state.areasDone, data.areas.length - 1), opened = updateAreas(state, data, today);
-  return { area, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
+  return { area, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, seals, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
 }

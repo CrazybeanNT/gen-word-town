@@ -207,6 +207,25 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.deepStrictEqual(res.levelUps, [{ gid: w.group, from: 0, to: 2 }]);
   });
 
+  test('seals: a whole family mastered wins its seal and the XP bonus once, even after a relapse and re-mastery', () => {
+    const st = store.blank(), g = data.groups[0], ws = data.byGroup[g.id], last = ws[ws.length - 1];
+    masterAll(st, ws.slice(0, -1));
+    st.words[last.w] = { seen: 1, s: 3, gp: 1, f: { D: 5, S: 6, I: 6 }, last: T - 6, due: T };
+    const session = (day, ok) => { const run = S.startRun(st, data, day, seeded(4)); run.items = [{ w: last.w, type: 'gap' }]; S.answerItem(run, st, ok); run.i++; return S.finish(run, st, data, day); };
+    const a = session(T, true);
+    assert.deepStrictEqual(a.seals, [g.id]);
+    assert.strictEqual(a.xp.seal, C.SEAL_XP);
+    assert.strictEqual(a.xp.total, a.xp.correct + a.xp.combo + a.xp.streak + C.SEAL_XP);
+    assert.strictEqual(st.seals[g.id], T);
+    const b = session(T + 1, true);
+    assert.deepStrictEqual([b.seals, b.xp.seal], [[], 0]);
+    session(st.words[last.w].due, false); // relapse
+    assert.notStrictEqual(sch.status(st.words[last.w]), 'mastered');
+    masterAll(st, [last]);
+    const c = session(T + 200, true);
+    assert.deepStrictEqual([c.seals, c.xp.seal, st.seals[g.id]], [[], 0, T]);
+    assert.deepStrictEqual(store.migrate(JSON.parse(JSON.stringify(Object.assign(store.blank(), { seals: undefined })))).seals, {});
+  });
   test('village: building level = round(20 x mastered / size)', () => {
     assert.deepStrictEqual([V.levelOf(10, 10), V.levelOf(5, 10), V.levelOf(1, 10), V.levelOf(10, 20), V.levelOf(19, 20)], [20, 10, 2, 10, 19]);
   });

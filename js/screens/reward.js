@@ -5,6 +5,7 @@ import { scene, bname, AREAS } from '../map.js';
 import { status } from '../scheduler.js';
 import { wordsBefore } from '../village.js';
 import { INK, PAPER, YELLOW, BLUE } from '../art.js';
+import { sealHtml, sealText } from './collection.js';
 import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js';
 const tabsUi = { tab: 'next', open: -1 };
 const icon = k => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="${ICON_PATH[k]}"></path></svg>`;
@@ -57,7 +58,7 @@ export const titles = {
     return `<div class="scr g14">${head('Session done · title ' + n + ' of 100', titleName(n), 38)}
       <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">
         <div class="between"><div style="flex-shrink:0;font-size:30px;line-height:34px;font-weight:800">+${fmt(x.total)} XP</div>
-          <div style="font-size:13px;line-height:17px;font-weight:700;text-align:right" class="muted">${x.n} correct +${x.correct}<br>combo +${x.combo} · streak +${x.streak}</div></div>
+          <div style="font-size:13px;line-height:17px;font-weight:700;text-align:right" class="muted">${x.n} correct +${x.correct}<br>combo +${x.combo} · streak +${x.streak}${x.seal ? ' · seal +' + x.seal : ''}</div></div>
         <div class="bar" role="img" aria-label="${fmt(r.xpAfter)} of ${fmt(hi)} XP, ${x.total} gained today" style="height:24px"><i style="width:${blue}%"></i><i class="y growx${gain > 0 ? '' : ' z'}" style="width:${Math.max(0, gain)}%"></i></div>
         <div class="between" style="font-size:14px;line-height:20px;font-weight:700"><span>${fmt(r.xpAfter)} / ${fmt(hi)} XP</span><span class="muted">${n < 100 ? fmt(hi - r.xpAfter) + ' XP to ' + esc(titleName(n + 1)) : 'Top title'}</span></div>
       </div>
@@ -113,7 +114,7 @@ export const city = {
   },
   act: {
     see: ctx => ctx.go('town'),
-    cont: ctx => { ctx.unlockQueue = ctx.reward.opened.slice(); nextUnlock(ctx); }
+    cont: ctx => { ctx.unlockQueue = [...ctx.reward.seals.map(seal => ({ seal })), ...ctx.reward.opened.map(n => ({ n }))]; nextUnlock(ctx); }
   }
 };
 export function byBuilding(mastered, data) {
@@ -121,7 +122,19 @@ export function byBuilding(mastered, data) {
   mastered.forEach(w => { const g = data.byW[w].group; (m[g] = m[g] || []).push(w); });
   return Object.keys(m).map(gid => ({ gid, words: m[gid] })).sort((x, y) => y.words.length - x.words.length);
 }
-function nextUnlock(ctx) { const n = ctx.unlockQueue && ctx.unlockQueue.shift(); if (n) ctx.go('unlock', { n }); else ctx.go('home'); }
+function nextUnlock(ctx) { const p = ctx.unlockQueue && ctx.unlockQueue.shift(); if (p) ctx.go(p.seal ? 'seal' : 'unlock', p); else ctx.go('home'); }
+export const seal = {
+  render(ctx, p) {
+    const { state, data } = ctx, g = data.groupById[p.seal], got = data.groups.filter(x => state.seals[x.id]).length;
+    return `<div class="scr g14 scroll">${head('Root seal · ' + got + ' of ' + data.groups.length, 'Family complete')}
+      <div class="card pad" style="flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
+        ${sealHtml(g, 180)}${sealText(g)}
+        <div class="muted" style="font-size:14px;line-height:19px;font-weight:600">All ${(data.byGroup[g.id] || []).length} words in this family mastered</div>
+        <span class="chip" style="font-size:15px;line-height:24px">+${C.SEAL_XP} XP</span></div>
+      <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
+  },
+  act: { cont: nextUnlock }
+};
 export const unlock = {
   render(ctx, p) {
     const { state, data, today } = ctx, n = p.n, all = n >= 20, a = all ? 19 : n;
