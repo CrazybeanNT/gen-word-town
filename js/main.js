@@ -10,10 +10,10 @@ import * as town from './screens/town.js';
 import * as bank from './screens/bank.js';
 import * as stats from './screens/stats.js';
 import * as play from './screens/play.js';
-import { titles, city, unlock } from './screens/reward.js';
+import { quillUp, titles, city, unlock } from './screens/reward.js';
 import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js';
 
-const SCREENS = { home, town, bank, stats, play, titles, city, unlock, placeIntro, place, placeDone };
+const SCREENS = { home, quillUp, town, bank, stats, play, titles, city, unlock, placeIntro, place, placeDone };
 const app = document.getElementById('app');
 const ctx = {
   state: null, data: null, today: dayNum(), screen: 'home', p: {},

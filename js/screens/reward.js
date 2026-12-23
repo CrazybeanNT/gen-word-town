@@ -5,10 +5,26 @@ import { scene, bname, AREAS } from '../map.js';
 import { status } from '../scheduler.js';
 import { wordsBefore } from '../village.js';
 import { INK, PAPER, YELLOW, BLUE } from '../art.js';
+import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js';
 const tabsUi = { tab: 'next', open: -1 };
 const icon = k => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="${ICON_PATH[k]}"></path></svg>`;
 const head = (label, title, size = 34) => `<div class="head"><div class="lbl">${esc(label)}</div><h1 class="stamp" style="font-size:${size}px;line-height:${size + 10}px">${esc(title)}</h1></div>`;
 const pair = (l, r) => `<div class="between" style="font-size:15px;line-height:20px;font-weight:800"><span style="flex-shrink:0;white-space:nowrap">${esc(l)}</span><span style="font-weight:600;text-align:right">${esc(r)}</span></div>`;
+
+export const quillUp = {
+  render(ctx) {
+    const r = ctx.reward, { from, to } = r.quill;
+    const still = globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return `<div class="scr g14">${head('Session done · ' + r.streak + '-day streak', 'Quill upgraded · ' + quillName(to), 30)}
+      <div class="card pad" style="flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+        <div class="qbox" style="width:min(260px,100%)">${isMilestone(to) && !still ? unlockHtml(from, to) : quillHtml(to)}</div>
+        <div class="lbl s">Level ${to} of 100</div>
+        <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${esc(nextText(to, r.streak))}</div></div>
+      <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
+  },
+  mount: (ctx, app) => pauseOffscreen(app),
+  act: { cont: ctx => ctx.go('titles') }
+};
 
 export const titles = {
   render(ctx) {

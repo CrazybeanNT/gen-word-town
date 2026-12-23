@@ -1,10 +1,10 @@
 // Offline support. App files and data: served from cache, refreshed in the background (new versions show on next launch).
 // Audio: cached the first time it plays, then served from cache.
-const CACHE = 'wordtown-v4', AUDIO = 'wordtown-audio';
+const CACHE = 'wordtown-v5', AUDIO = 'wordtown-audio';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'fonts/bricolage-latin.woff2', 'fonts/bricolage-latin-ext.woff2',
   'data/words.json', 'data/groups.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
   'js/main.js', 'js/art.js', 'js/audio.js', 'js/constants.js', 'js/data.js', 'js/days.js', 'js/map.js', 'js/placement.js', 'js/scheduler.js',
-  'js/session.js', 'js/update.js', 'js/store.js', 'js/streak.js', 'js/ui.js', 'js/village.js', 'js/xp.js', 'js/vendor/femto-fsrs.js',
+  'js/session.js', 'js/update.js', 'js/store.js', 'js/streak.js', 'js/ui.js', 'js/village.js', 'js/xp.js', 'js/quill.js', 'js/vendor/femto-fsrs.js',
   'js/screens/bank.js', 'js/screens/home.js', 'js/screens/placement.js', 'js/screens/play.js', 'js/screens/reward.js', 'js/screens/stats.js', 'js/screens/town.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));

@@ -2,7 +2,7 @@ import { dayNum } from './days.js';
 import { C } from './constants.js';
 export const KEY = 'wordtown', VERSION = 1;
 export function blank() {
-  return { v: VERSION, created: dayNum(), words: {}, xp: 0, days: {}, placement: null, areasDone: 0, lastAcc: null, freezes: 0, frozen: [], exported: null, persist: null, auto: true };
+  return { v: VERSION, created: dayNum(), words: {}, xp: 0, days: {}, placement: null, areasDone: 0, lastAcc: null, freezes: 0, frozen: [], exported: null, persist: null, auto: true, quillBest: 0 };
 }
 // MIGRATIONS[n] turns a version-n save into version n+1. Add one whenever the shape changes; never drop fields users have.
 const MIGRATIONS = {};

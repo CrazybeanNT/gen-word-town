@@ -9,6 +9,7 @@ import { backupDue } from '../store.js';
 import { exportSave } from './stats.js';
 import { openTab } from './bank.js';
 import { unlock } from '../audio.js';
+import { shownLevel, nextText, quillName, quillHtml, pauseOffscreen } from '../quill.js';
 
 export function counts(state, data) {
   const c = { mastered: 0, learning: 0, known: 0, new: 0 };
@@ -17,7 +18,7 @@ export function counts(state, data) {
 }
 export function render(ctx) {
   const { state, data, today } = ctx, p = plan(state, data, today, () => 0.5), c = counts(state, data);
-  const n = streak(state, today), mon = today - weekday(today), s = scene(state, data, today), cur = s.vs.cur, a = s.vs.area(cur);
+  const n = streak(state, today), q = shownLevel(state, n), mon = today - weekday(today), s = scene(state, data, today), cur = s.vs.cur, a = s.vs.area(cur);
   const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => {
     const d = mon + i, done = !!(state.days[d] && state.days[d].sessions), isToday = d === today;
     return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="font-size:12px;line-height:14px;font-weight:700" class="muted">${l}</div>
@@ -41,7 +42,9 @@ export function render(ctx) {
       <button class="card" data-act="bank" data-t="learning" style="padding:10px 14px;display:flex;align-items:baseline;gap:8px"><span style="font-size:30px;line-height:34px;font-weight:800">${c.learning}</span><span style="font-size:14px;line-height:18px;font-weight:700" class="muted">learning</span></button>
     </div>
     <div class="card" style="padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px">
-      <div class="row" style="gap:6px;font-size:17px;line-height:22px;font-weight:800">${ic('flame')}${n ? n + '-day streak' : 'No streak yet'}${state.freezes ? `<span class="muted" style="margin-left:auto;display:flex;align-items:center;gap:4px;font-size:14px" aria-label="${state.freezes} streak freeze">${ic('freeze', 18)}${state.freezes}</span>` : ''}</div>
+      <div class="row" style="gap:10px"><button data-act="quill" aria-label="Streak quill${q ? ', level ' + q + ' of 100' : ''}" style="flex-shrink:0;border:0;background:none;padding:0;border-radius:10px">${quillHtml(q, true)}</button>
+        <div class="grow" style="display:flex;flex-direction:column"><div style="font-size:17px;line-height:22px;font-weight:800">${n ? n + '-day streak' : 'No streak yet'}</div><div class="muted" style="font-size:13px;line-height:17px;font-weight:600">${esc(nextText(q, n))}</div></div>
+        ${state.freezes ? `<span class="muted" style="display:flex;align-items:center;gap:4px;font-size:14px;font-weight:800" aria-label="${state.freezes} streak freeze">${ic('freeze', 18)}${state.freezes}</span>` : ''}</div>
       <div style="display:flex;justify-content:space-between">${days}</div>
     </div>
     ${ctx.update ? `<div class="card pad row"><div class="grow" style="font-size:17px;line-height:22px;font-weight:800">New version ready</div><button class="btn mid blue" data-act="update" style="padding:0 14px">Update</button></div>` : ''}
@@ -52,6 +55,16 @@ export function render(ctx) {
         <span style="font-size:17px;line-height:22px;font-weight:800">Word Town</span>
         <span style="font-size:13px;line-height:18px;font-weight:700" class="muted">${esc(where)}</span>
         <span class="chip">Title · ${esc(titleName(t))}</span></span></button></div>
-  </div>${nav('home')}`;
+  </div>${nav('home')}${ui.quill ? quillSheet(state, q, n) : ''}`;
 }
-export const act = { start: ctx => { unlock(); ctx.startSession(); }, bank: (ctx, d) => { openTab(d.t); ctx.go('bank'); }, export: async ctx => { await exportSave(ctx); ctx.render(); } };
+const quillSheet = (state, q, n) => `<div class="qwrap" data-act="qclose"><div class="sheet" role="dialog" aria-modal="true" aria-label="Streak quill">
+    <div class="qbox" style="width:min(240px,64vw);align-self:center">${quillHtml(q)}</div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center">
+      <div style="font-size:24px;line-height:30px;font-weight:800">${q ? esc(quillName(q)) : 'No streak yet'}</div>
+      <div class="lbl s">Level ${q} of 100</div>
+      <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${esc(nextText(q, n))}</div>
+      ${state.quillBest > q ? `<div class="muted" style="font-size:13px;line-height:18px;font-weight:600">Best: Level ${state.quillBest}</div>` : ''}</div>
+    <div class="pb4"><button class="btn big">Close</button></div></div></div>`;
+export function mount(ctx, app) { pauseOffscreen(app); if (ui.quill) app.querySelector('.qwrap .btn').focus(); }
+const ui = { quill: false };
+export const act = { quill: ctx => { ui.quill = true; ctx.render(); }, qclose: ctx => { ui.quill = false; ctx.render(); }, start: ctx => { unlock(); ctx.startSession(); }, bank: (ctx, d) => { openTab(d.t); ctx.go('bank'); }, export: async ctx => { await exportSave(ctx); ctx.render(); } };

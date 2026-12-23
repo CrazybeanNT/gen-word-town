@@ -108,7 +108,7 @@ export function end(ctx) {
   if (!run.answers.length) { ctx.save(); return ctx.go('home'); }
   ctx.reward = finish(run, ctx.state, ctx.data, run.today);
   ctx.save();
-  ctx.go('titles');
+  ctx.go(ctx.reward.quill ? 'quillUp' : 'titles');
 }
 export const act = {
   quit: end,

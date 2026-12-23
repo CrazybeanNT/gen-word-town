@@ -385,5 +385,55 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(store.loadRun(mem), null);
   });
 
+  const Q = await R('quill.js');
+  const playDay = (st, d) => { const run = S.startRun(st, data, d, seeded(d)); S.answerItem(run, st, true); return S.finish(run, st, data, d); };
+  test('quill: streak to level, from no streak to past day 1000', () => {
+    assert.deepStrictEqual([0, 1, 7, 999, 1000, 5000].map(Q.quillLevel), [0, 1, 7, 99, 100, 100]);
+    for (let L = 1; L <= 100; L++) { assert.ok(Q.DAY[L] > Q.DAY[L - 1]); assert.strictEqual(Q.quillLevel(Q.DAY[L]), L); assert.strictEqual(Q.quillLevel(Q.DAY[L] - 1), L - 1); }
+    assert.strictEqual(Q.daysToNext(0, 0), 1);
+    assert.strictEqual(Q.daysToNext(100, 1200), 0);
+    assert.strictEqual(Q.nextText(7, 7), (Q.DAY[8] - 7) + ' day' + (Q.DAY[8] - 7 === 1 ? '' : 's') + ' to next upgrade');
+  });
+  test('quill: every level renders, and the home badge draws only the level reached', () => {
+    for (let L = 1; L <= 100; L++) { assert.ok(Q.badge(L).includes('aria-label="Level ' + L + '"')); assert.ok(Q.badge(L, true).startsWith('<svg')); }
+    assert.ok(Q.quillHtml(0, true).includes(' mute') && Q.quillHtml(0, true).includes('aria-label="Level 1"'));
+    const u = Q.unlockHtml(6, 7);
+    assert.ok(u.includes('Level 6"') && u.includes('Level 7"') && !/Level ([89]|\d\d)"/.test(u));
+  });
+  test('quill: the level-up is reported once, on the streak day that reaches it', () => {
+    const st = store.blank();
+    assert.deepStrictEqual(playDay(st, T).quill, { from: 0, to: 1 });
+    assert.strictEqual(playDay(st, T).quill, null); // second session the same day
+    assert.deepStrictEqual(playDay(st, T + 1).quill, { from: 1, to: 2 });
+    for (let d = T + 2; d < T + 8; d++) playDay(st, d);
+    const ups = []; for (let d = T + 8; d < T + 20; d++) { const q = playDay(st, d).quill; if (q) ups.push(q.to); }
+    assert.deepStrictEqual(ups, ups.filter((v, i) => ups.indexOf(v) === i)); // no level twice
+    assert.strictEqual(st.quillBest, Q.quillLevel(K.streak(st, T + 19)));
+  });
+  test('quill: quillBest only rises, and the switch picks drop-back or keep-best', () => {
+    const st = store.blank();
+    for (let d = T; d < T + 12; d++) playDay(st, d);
+    const best = st.quillBest;
+    assert.strictEqual(best, Q.quillLevel(12));
+    assert.strictEqual(C.QUILL_KEEP_BEST, false);
+    const gap = T + 20, r = playDay(st, gap); // the streak broke: back to 1
+    assert.strictEqual(st.quillBest, best);
+    assert.strictEqual(K.streak(st, gap), 1);
+    assert.strictEqual(Q.shownLevel(st, 1), 1);
+    assert.deepStrictEqual(r.quill, { from: 0, to: 1 });
+    C.QUILL_KEEP_BEST = true;
+    try {
+      assert.strictEqual(Q.shownLevel(st, 1), best);
+      assert.strictEqual(playDay(st, gap + 1).quill, null); // level 2 is below the best: no upgrade
+      assert.strictEqual(st.quillBest, best);
+    } finally { C.QUILL_KEEP_BEST = false; }
+  });
+  test('quill: old saves load with quillBest 0, and it survives an export round trip', () => {
+    const old = store.blank(); delete old.quillBest;
+    assert.strictEqual(store.migrate(JSON.parse(JSON.stringify(old))).quillBest, 0);
+    const st = store.blank(); st.quillBest = 9;
+    assert.strictEqual(store.migrate(store.parseSave(JSON.stringify(st))).quillBest, 9);
+  });
+
   console.log('\n' + passed + ' passed' + (process.exitCode ? ', some FAILED' : ''));
 })();

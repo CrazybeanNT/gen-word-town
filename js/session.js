@@ -2,6 +2,7 @@ import { C } from './constants.js';
 import { status, grade, typeFor, isMastered } from './scheduler.js';
 import { levelMap, updateAreas } from './village.js';
 import { streak, earnFreezes } from './streak.js';
+import { quillLevel, shownLevel } from './quill.js';
 import { sessionXp, titleAt } from './xp.js';
 
 export function shuffle(a, rnd = Math.random) {
@@ -115,9 +116,12 @@ export function answerItem(run, state, ok, g) {
 }
 export function finish(run, state, data, today) {
   const n = run.answers.length, correct = run.answers.filter(a => a.ok).length;
+  const q0 = shownLevel(state, streak(state, today));
   const day = state.days[today] = state.days[today] || { sessions: 0, answers: 0, correct: 0, xp: 0 };
   day.sessions++; day.answers += n; day.correct += correct;
   const st = streak(state, today), xp = sessionXp(run.answers, st, run.firstToday), xpBefore = state.xp;
+  state.quillBest = Math.max(+state.quillBest || 0, quillLevel(st));
+  const q1 = shownLevel(state, st);
   state.xp += xp.total; day.xp += xp.total;
   const freezes = earnFreezes(state, xpBefore, state.xp);
   state.lastAcc = n ? correct / n : null;
@@ -125,5 +129,5 @@ export function finish(run, state, data, today) {
   const levelUps = Object.keys(after).filter(g => after[g] > run.before[g]).map(g => ({ gid: g, from: run.before[g], to: after[g] }));
   const mastered = Object.keys(run.graded).filter(w => run.st0[w] !== 'mastered' && isMastered(state.words[w]));
   const area = Math.min(state.areasDone, data.areas.length - 1), opened = updateAreas(state, data, today);
-  return { area, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, streak: st };
+  return { area, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
 }

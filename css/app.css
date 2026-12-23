@@ -91,3 +91,57 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .toast{position:absolute;left:20px;right:20px;bottom:90px;z-index:9;padding:10px 14px;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--g);font-weight:800;text-align:center}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+.qb{position:relative;aspect-ratio:1;width:100%}
+.qb>svg,.qlay>svg{position:absolute;inset:0;width:100%;height:100%}
+.qlay{position:absolute;inset:0}
+.qb.sm{width:44px;height:44px;flex-shrink:0}
+.qb.mute,.qlay.mute{filter:grayscale(1);opacity:.45}
+.qbox{border:2px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden}
+.qb .burst{position:absolute;inset:0;pointer-events:none;opacity:0}
+.qb.unlock .prev{animation:quFade .45s .9s both}
+.qb.unlock .now{animation:quPop .7s 1.1s both}
+.qb.unlock .burst{animation:quBurst 1.1s 1s both}
+@keyframes quFade{to{opacity:0;transform:scale(.6)}}
+@keyframes quPop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes quBurst{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+.qb .spin{animation:qspin 30s linear infinite}
+.qb .spinr{animation:qspin 22s linear infinite reverse}
+.qb .tw{transform-box:fill-box;transform-origin:center;animation:qtw 1.8s ease-in-out infinite}
+.qb .float{animation:qfloat 3s ease-in-out infinite}
+.qb .flick{transform-box:fill-box;transform-origin:50% 100%;animation:qflick .45s ease-in-out infinite alternate}
+.qb .rise{animation:qrise 2.4s ease-in infinite}
+.qb .fall{animation:qfall 4s linear infinite}
+.qb .drip{animation:qdrip 2.2s ease-in infinite}
+.qb .flash{animation:qflash 1.3s steps(1) infinite}
+.qb .irid{animation:qirid 3.5s ease-in-out infinite alternate}
+.qb .flapR{animation:qflapR 1.4s ease-in-out infinite}
+.qb .flapL{animation:qflapL 1.4s ease-in-out infinite}
+.qb .write{animation:qwrite 5s linear infinite}
+.qb .pulse{transform-box:fill-box;transform-origin:center;animation:qpulse 1.6s ease-in-out infinite}
+.qb .cyc{animation:qcyc 4.5s linear infinite}
+.qb .bob{animation:qbob 2.2s ease-in-out infinite}
+.qb .shoot{animation:qshoot 3.2s ease-in infinite}
+.qb .fdig{animation:qfdig 6s linear infinite}
+.qb .fwing{animation:qfwing 6s ease-out infinite}
+.qb .fring{transform-box:fill-box;transform-origin:center;animation:qfring 6s ease-out infinite}
+@keyframes qspin{to{transform:rotate(360deg)}}
+@keyframes qtw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.4);opacity:.45}}
+@keyframes qfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes qflick{from{transform:scaleY(1)}to{transform:scaleY(1.22) skewX(5deg)}}
+@keyframes qrise{0%{transform:translateY(4px);opacity:0}20%{opacity:1}100%{transform:translateY(-26px);opacity:0}}
+@keyframes qfall{0%{transform:translate(0,-18px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(-10px,30px);opacity:0}}
+@keyframes qdrip{0%{transform:translateY(-4px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+@keyframes qflash{0%{opacity:1}12%{opacity:.15}20%{opacity:1}55%{opacity:.25}70%{opacity:1}}
+@keyframes qirid{from{transform:translate(-26px,10px)}to{transform:translate(26px,-10px)}}
+@keyframes qflapR{0%,100%{transform:rotate(0)}50%{transform:rotate(-13deg)}}
+@keyframes qflapL{0%,100%{transform:rotate(0)}50%{transform:rotate(13deg)}}
+@keyframes qwrite{0%{opacity:0}8%,88%{opacity:1}100%{opacity:0}}
+@keyframes qpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes qcyc{0%,100%{opacity:0}16%,34%{opacity:1}50%{opacity:0}}
+@keyframes qbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes qshoot{0%,55%{transform:translate(0,0);opacity:0}60%{opacity:1}100%{transform:translate(-60px,34px);opacity:0}}
+@keyframes qfdig{0%,2%{opacity:0}8%,96%{opacity:1}100%{opacity:0}}
+@keyframes qfwing{0%,38%{transform:scale(.15);opacity:0}48%{transform:scale(1.12);opacity:1}56%,100%{transform:scale(1);opacity:1}}
+@keyframes qfring{0%,38%{transform:scale(.3);opacity:0}42%{opacity:1}60%,100%{transform:scale(1.7);opacity:0}}
+.qb.off *{animation-play-state:paused !important}
+.qwrap{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 20px calc(20px + env(safe-area-inset-bottom));background:rgba(23,21,59,.55)}
