@@ -1,4 +1,4 @@
-import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, WATER, AREAS, KIND, HOME, BNAME } from './art.js';
+import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, KIND, HOME, BNAME } from './art.js';
 import { villageState } from './village.js';
 import { alive } from './streak.js';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
@@ -74,6 +74,11 @@ export function groupLabel(data, gid) {
   return !g ? gid : /^Themed/.test(g.note) ? g.name : g.name.split(' · ')[0];
 }
 export const bname = (data, a, k) => BNAME[data.areas[a][k]] || KIND[AREAS[a].plots[k].type] || HOME[AREAS[a].sec];
+export function badge(b) {
+  const [state, bg, color] = b.worn > b.scaf ? ['Damaged', RED, PAPER] : b.scaf ? ['Being repaired · one more right answer mends it', YELLOW, INK]
+    : b.mastered >= b.size ? ['Complete', BLUE, PAPER] : b.level ? ['Growing', INK, YELLOW] : ['Not started', PAPER, INK];
+  return { text: b.mastered + '/' + b.size, state, bg, color };
+}
 export function areaWords(data, a) { return data.areas[a].reduce((n, g) => n + (data.byGroup[g] || []).length, 0); }
 // Melbourne's sunrise and sunset for a date, in minutes on its own clock (daylight saving from the first Sunday of
 // October to the first Sunday of April): the NOAA approximation, close to a minute or two

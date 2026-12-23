@@ -1,8 +1,8 @@
 import { esc, nav } from '../ui.js';
-import { scene, bname, groupLabel, light, clockMin, sunTimes, AREAS } from '../map.js';
+import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, AREAS } from '../map.js';
 import { status, repairable } from '../scheduler.js';
 import { unlock } from '../audio.js';
-import { W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED } from '../art.js';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED } from '../art.js';
 import { C } from '../constants.js';
 const ui = { view: 'area', area: -1, sel: '', phase: '' };
 let RAIN = '', tick;
@@ -86,16 +86,16 @@ function update(ctx) {
       note: st === 'fog' ? 'Opens when ' + AREAS[picked - 1].name + ' is complete' : next ? (st === 'done' ? 'Lifted the fog on ' + next.name : left + ' more word' + (left === 1 ? '' : 's') + ' lift the fog on ' + next.name) : 'The last area on the island' };
   } else {
     hits = v.plots.map(p => {
-      const b = vs.b[p.a][p.k], bg = !p.built ? PAPER : b.worn ? RED : p.done ? BLUE : INK, color = !p.built ? INK : b.worn || p.done ? PAPER : YELLOW;
-      return hit(p.x - 28, p.y - 48, 56, 68, p === sel && !secret, !p.built ? '+' : b.worn ? '!' : b.mastered + '/' + b.size, 12, 18,
-        bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered', bg, color, `data-act="plot" data-id="${p.id}"${b.worn ? ' data-worn' : ''}`);
+      const b = vs.b[p.a][p.k], bd = badge(b);
+      return hit(p.x - 28, p.y - 48, 56, 68, p === sel && !secret, bd.text, 12, 18,
+        bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`);
     }).join('') + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, x === secret, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('');
     if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[shown].name, words: 'Something stands here once the area is complete', note: '' };
     else {
       const g = data.groupById[sel.group] || { name: sel.name }, b = vs.b[sel.a][sel.k], bn = bname(data, sel.a, sel.k);
       const words = (data.byGroup[sel.group] || []).map(w => `<span class="st-${status(state.words[w.w])[0]}">${esc(w.w)}</span>`).join(' · ');
-      info = { title: bn[0].toUpperCase() + bn.slice(1), chip: b.mastered + '/' + b.size,
-        chipBg: !sel.built ? PAPER : b.worn ? RED : sel.done ? BLUE : INK, chipColor: !sel.built ? INK : b.worn || sel.done ? PAPER : YELLOW,
+      const bd = badge(b);
+      info = { title: bn[0].toUpperCase() + bn.slice(1), chip: bd.text, chipBg: bd.bg, chipColor: bd.color, sub: bd.state,
         roots: roots(g.name), words, fix: fixHtml(state, data, sel.group, today) };
     }
   }

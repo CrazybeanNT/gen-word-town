@@ -494,6 +494,15 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     }
     assert.deepStrictEqual(out, []);
   });
+  test('town badges: the number always shows; its colour says not started, growing, complete, damaged or being repaired', () => {
+    const b = (x = {}) => Mp.badge(Object.assign({ size: 10, mastered: 0, worn: 0, scaf: 0, level: 0 }, x));
+    const st = [b(), b({ mastered: 4, level: 8 }), b({ mastered: 10, level: 20 }), b({ mastered: 8, worn: 2, level: 20 }), b({ mastered: 9, worn: 1, scaf: 1, level: 20 }), b({ mastered: 7, worn: 3, scaf: 1, level: 20 })];
+    assert.deepStrictEqual(st.map(x => x.text), ['0/10', '4/10', '10/10', '8/10', '9/10', '7/10']);
+    assert.deepStrictEqual(st.map(x => x.state.split(' ')[0]), ['Not', 'Growing', 'Complete', 'Damaged', 'Being', 'Damaged']); // red wins over repair
+    assert.strictEqual(b({ size: 12, mastered: 5, level: 8 }).text, '5/12');
+    const lum = c => { const v = [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16) / 255).map(x => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+    for (const x of st) { const [l1, l2] = [lum(x.bg), lum(x.color)].sort((p, q) => q - p); assert.ok((l1 + 0.05) / (l2 + 0.05) >= 4.5, x.state + ' contrast'); }
+  });
   test('store: autoplay setting defaults on, and old saves without it get the default', () => {
     assert.strictEqual(store.blank().auto, true);
     const old = store.blank(); delete old.auto; old.xp = 7;

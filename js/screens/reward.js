@@ -1,7 +1,7 @@
 import { esc, ICON_PATH } from '../ui.js';
 import { TIERS, need, titleName, fmt } from '../xp.js';
 import { C } from '../constants.js';
-import { scene, bname, AREAS } from '../map.js';
+import { scene, bname, badge, AREAS } from '../map.js';
 import { status } from '../scheduler.js';
 import { wordsBefore } from '../village.js';
 import { INK, PAPER, YELLOW, BLUE } from '../art.js';
@@ -89,8 +89,8 @@ export const titles = {
 // added: plot id -> words mastered there this session
 function mapBox(s, a, h, cy, jump, added = {}) {
   const v = s.v, A = v.areas[a], mine = v.plots.filter(p => p.a === a);
-  const badges = mine.map(p => { const b = s.vs.b[p.a][p.k], k = added[p.id];
-    return `<div class="badge${k || !p.built ? ' drop' : ''}" style="left:${p.x}px;top:${p.y + 4}px;background:${!p.built ? PAPER : k ? BLUE : INK};color:${!p.built ? INK : k ? PAPER : YELLOW}">${!p.built ? '+' : k ? '+' + k : b.mastered + '/' + b.size}</div>`; }).join('');
+  const badges = mine.map(p => { const bd = badge(s.vs.b[p.a][p.k]), k = added[p.id];
+    return `<div class="badge${k || !p.built ? ' drop' : ''}" style="left:${p.x}px;top:${p.y + 4}px;background:${k ? BLUE : bd.bg};color:${k ? PAPER : bd.color}">${k ? '+' + k : bd.text}</div>`; }).join('');
   const hot = (!s.lift && mine.find(p => p.id === jump)) || A, origin = hot.x + 'px ' + (hot.y + 6) + 'px';
   return `<div style="position:relative;height:${h}px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#5DB8EA">
     <div class="world" style="left:50%;top:${cy}px;transform:translate(${-A.x}px, ${-A.y}px);transition:none"><img src="${s.base}" alt="">
