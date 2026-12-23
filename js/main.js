@@ -1,5 +1,5 @@
 import { index } from './data.js';
-import { load, save, saveRun, loadRun, deleteSave, undoDelete } from './store.js';
+import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js';
 import { latest, isNewer, applyUpdate } from './update.js';
 import { dayNum } from './days.js';
 import { applyFreezes } from './streak.js';
@@ -71,7 +71,8 @@ addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout((
   }
   ctx.state = load();
   if (applyFreezes(ctx.state, ctx.today)) ctx.save();
-  ctx.run = ctx.state.placement && loadRun();
+  const run = ctx.state.placement && loadRun();
+  ctx.run = runFits(run, ctx.data) ? run : null;
   ctx.go(ctx.run ? 'play' : ctx.state.placement ? 'home' : 'placeIntro');
   // asked once; the browser remembers the grant, so iOS/Chrome won't evict the save under storage pressure
   if (ctx.state.persist == null && navigator.storage && navigator.storage.persist) navigator.storage.persist().then(ok => { ctx.state.persist = ok; ctx.save(); }).catch(() => {});

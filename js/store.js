@@ -39,6 +39,8 @@ export function loadRun(ls = globalThis.localStorage) {
     return run;
   } catch (e) { return null; }
 }
+// a run saved before a word-list update can name words that are gone
+export const runFits = (run, data) => !!run && run.items.every(it => data.byW[it.w] || (it.type === 'realfake' && !it.real));
 export const DELETED_KEY = KEY + '.deleted';
 // raw copies, so an undo gives back the save byte for byte
 export function deleteSave(ls = globalThis.localStorage) {

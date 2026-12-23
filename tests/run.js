@@ -506,6 +506,12 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       assert.strictEqual(st.quillBest, best);
     } finally { C.QUILL_KEEP_BEST = false; }
   });
+  test('store: a saved run naming a word no longer in the list is dropped', () => {
+    const w = data.words[0].w, fake = data.fakes[0];
+    assert.strictEqual(store.runFits({ items: [{ w, type: 'gap' }, { w: fake, type: 'realfake', real: false }] }, data), true);
+    assert.strictEqual(store.runFits({ items: [{ w, type: 'gap' }, { w: 'somniloquy', type: 'pick' }] }, data), false);
+    assert.strictEqual(store.runFits(null, data), false);
+  });
   test('quill: old saves load with quillBest 0, and it survives an export round trip', () => {
     const old = store.blank(); delete old.quillBest;
     assert.strictEqual(store.migrate(JSON.parse(JSON.stringify(old))).quillBest, 0);
