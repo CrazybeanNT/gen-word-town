@@ -552,11 +552,13 @@ function onPaint(r, x, y, m) {
 }
 // a plot's number badge: close under its own building, on its neighbours' paint as little as can be and never more than on its own
 var SPOTS = []; (function () { for (var dx = -60; dx <= 60; dx += 10) for (var dy = -110; dy <= 40; dy += 10) SPOTS.push([dx, dy, Math.abs(dx) + Math.abs(dy - 10)]); SPOTS.sort(function (a, b) { return a[2] - b[2]; }); })();
-function badgeSpot(p, others) {
+function badgeSpot(p, others, taken) {
   var best = null, i, k;
   others = others.filter(function (o) { return o.paint && Math.abs(o.x - p.x) < 150 && Math.abs(o.y - p.y) < 150; });
   for (i = 0; i < SPOTS.length && !(best && SPOTS[i][2] - 30 >= best.sc); i++) {
-    var x = p.x + SPOTS[i][0], y = p.y + SPOTS[i][1], o = 0, own = onPaint(p.paint, x, y, 0);
+    var x = p.x + SPOTS[i][0], y = p.y + SPOTS[i][1], o = 0, own;
+    if (taken.some(function (t) { return Math.abs(t.x - x) < 54 && Math.abs(t.y - y) < 24; })) continue; // badges never stack, so a tap on one is never a tap on another
+    own = onPaint(p.paint, x, y, 0);
     for (k = 0; k < others.length; k++) o = Math.max(o, onPaint(others[k].paint, x, y, 4)); // wider: the grid is coarse
     var sc = (o && own < o + 4 ? 1e4 + o - own : 0) + o * 40 + SPOTS[i][2] - Math.min(own, 30);
     if (!best || sc < best.sc) best = { x: x, y: y, sc: sc };
@@ -638,7 +640,8 @@ function hamlet(st) {
     for (var j = n0; j < ops.length; j++) if (SOLID(ops[j].st)) body += ops[j].d;
     depth.push({ x: t.x, y: t.y, lit: g.lit, body: body });
   });
-  plots.forEach(function (p) { p.badge = badgeSpot(p, plots.filter(function (o) { return o !== p; })); });
+  var taken = secrets.filter(function (x) { return !x.found; }).map(function (x) { return { x: x.x, y: x.y + 11 }; });
+  plots.forEach(function (p) { p.badge = badgeSpot(p, plots.filter(function (o) { return o !== p; }), taken); taken.push(p.badge); });
   plots.forEach(function (p) { delete p.paint; });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= AREAS.length;
   function nz(s) { return s || 'M0 0'; }

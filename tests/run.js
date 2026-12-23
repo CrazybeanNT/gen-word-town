@@ -517,6 +517,17 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       assert.strictEqual(Art.hamlet(st).plots.length, 100);
     }
   });
+  test('village taps: a tap on the middle of any badge picks its own building, at every progress level', () => {
+    const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'app.css'), 'utf8');
+    assert.ok(/\.hit span\{position:relative;z-index:3;/.test(css), 'badges sit above every tap area');
+    const R = (i, k, s) => { const x = Math.sin(i * 12.9898 + k * 78.233 + s) * 43758.5453; return x - Math.floor(x); }, bad = [];
+    const mixes = [20, 16, 8, 4, 0].map(L => Art.AREAS.map(() => [L, L, L, L, L])).concat([1, 2, 3].map(s => Art.AREAS.map((_, i) => [0, 1, 2, 3, 4].map(k => Math.floor(R(i, k, s) * 21)))));
+    for (const lv of mixes) {
+      const v = Art.hamlet({ done: 19, lv }), tags = v.secrets.filter(x => !x.found).map(x => ({ id: 's' + x.a, x: x.x, y: x.y + 11 })).concat(v.plots.map(p => ({ id: p.id, x: p.badge.x, y: p.badge.y })));
+      tags.forEach((t, i) => tags.forEach((o, j) => { if (j > i && Math.abs(o.x - t.x) < 26 && Math.abs(o.y - t.y) < 11) bad.push(t.id + ' under ' + o.id); }));
+    }
+    assert.deepStrictEqual(bad, []);
+  });
   test('answer card: every building at every level fits inside the card', () => {
     const out = [];
     for (const g of data.groups) for (let lv = 1; lv <= 20; lv++) for (const worn of [0, 2, 5]) {

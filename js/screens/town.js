@@ -125,9 +125,20 @@ function update(ctx) {
   const pin = document.getElementById('pin'), at = secret || sel;
   pin.hidden = island || !at;
   if (at && !island) {
-    pin.style.left = (tx + at.x) + 'px';
-    pin.style.top = (ty + at.y - (secret ? 30 : sel.built ? sel.stage * 16 + 44 : 34)) + 'px';
     pin.textContent = secret ? 'secret' : bname(data, sel.a, sel.k);
+    const place = () => {
+      const w = document.getElementById('world').getBoundingClientRect(), k = w.width / W, m = map.getBoundingClientRect(), pr = pin.getBoundingClientRect();
+      const tags = [...map.querySelectorAll('.hit[data-act=plot] span')].filter(e => e.parentElement.dataset.id !== (secret ? 's' + secret.a : sel.id)).map(e => {
+        const r = e.getBoundingClientRect(); return { h: e.parentElement, x0: (r.left - w.left) / k, x1: (r.right - w.left) / k, y0: (r.top - w.top) / k, y1: (r.bottom - w.top) / k };
+      });
+      const pw = pr.width / sc, ph = pr.height / sc, y0 = at.y - (secret ? 30 : sel.built ? sel.stage * 16 + 44 : 34);
+      const over = (x, y) => tags.filter(t => t.x0 < x + pw / 2 && x - pw / 2 < t.x1 && t.y0 < y && y - ph < t.y1);
+      const spot = [[0, 0], [0, -26], [-40, 0], [40, 0], [-40, -26], [40, -26], [0, -52]].map(([dx, dy]) => [at.x + dx, y0 + dy]).find(([x, y]) => !over(x, y).length) || [at.x, y0];
+      pin.style.left = (tx + spot[0]) + 'px'; pin.style.top = (ty + spot[1]) + 'px';
+      const hid = over(spot[0], spot[1]).map(t => t.h);
+      tags.forEach(t => t.h.classList.toggle('under', hid.includes(t.h)));
+    };
+    place(); if (document.fonts) document.fonts.ready.then(place);
   }
   const ar = vs.area(vs.cur), left = ar.left;
   document.getElementById('banner').textContent = !s.alive ? 'Rain · play today to bring them back out' : night ? 'Night · lit windows were reviewed today' :
