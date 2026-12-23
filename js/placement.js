@@ -1,0 +1,48 @@
+import { C } from './constants.js';
+const P = C.PLACEMENT;
+const pickOne = (a, rnd) => a[Math.floor(rnd() * a.length)];
+// Real-or-fake items every few questions catch yes-guessing.
+export function createPlacement() { return { lvl: P.startLvl, up: 0, asked: [], log: [] }; }
+export function nextItem(p, data, rnd = Math.random) {
+  const i = p.log.length;
+  if (i >= P.items) return null;
+  if ((i + 1) % P.fakeEvery === 0 && data.fakes.length) {
+    const fake = Math.floor((i + 1) / P.fakeEvery) % 2 === 1; // alternate fake / real
+    if (fake) return { kind: 'realfake', w: pickOne(data.fakes, rnd), real: false, lvl: p.lvl };
+  }
+  const pool = data.words.filter(w => w.lvl === p.lvl && !p.asked.includes(w.w) && w.syn.length && (w.ant.length || w.near.length));
+  const w = pickOne(pool.length ? pool : data.words.filter(x => !p.asked.includes(x.w) && x.syn.length), rnd);
+  if ((i + 1) % P.fakeEvery === 0) return { kind: 'realfake', w: w.w, real: true, lvl: w.lvl };
+  const same = rnd() < 0.5 || !(w.ant.length || w.near.length);
+  const partner = same ? pickOne(w.syn, rnd) : pickOne(w.ant.length ? w.ant : w.near, rnd);
+  return { kind: 'pair', w: w.w, b: partner.w, same, lvl: w.lvl };
+}
+export function answer(p, item, yes) {
+  const ok = item.kind === 'pair' ? yes === item.same : yes === item.real;
+  p.log.push({ kind: item.kind, w: item.w, lvl: item.lvl, ok, real: item.real });
+  if (item.kind === 'pair') {
+    p.asked.push(item.w);
+    if (ok) { if (++p.up === 2) { p.lvl = Math.min(5, p.lvl + 1); p.up = 0; } } else { p.lvl = Math.max(1, p.lvl - 1); p.up = 0; }
+  }
+  return ok;
+}
+// Level = highest level answered at 70%+ (3+ items). Known = every word below that level, plus pairs answered right.
+export function result(p, data, today) {
+  let level = 0;
+  for (let l = 1; l <= 5; l++) {
+    const xs = p.log.filter(x => x.kind === 'pair' && x.lvl === l);
+    if (xs.length >= P.minItems && xs.filter(x => x.ok).length / xs.length >= P.passAcc) level = l;
+  }
+  const fakes = p.log.filter(x => x.kind === 'realfake' && x.real === false);
+  const guessing = fakes.length > 0 && fakes.filter(x => !x.ok).length / fakes.length >= P.guessFakes;
+  if (guessing) level = Math.max(0, level - 1);
+  const known = new Set(data.words.filter(w => w.lvl < level).map(w => w.w));
+  if (!guessing) p.log.forEach(x => { if (x.kind === 'pair' && x.ok) known.add(x.w); });
+  return { level, guessing, known: [...known] };
+}
+// Checks come due for the area being built first, then outward in fog order.
+export function applyResult(state, data, res, today) {
+  const ws = res.known.map(w => data.byW[w]).filter(Boolean).sort((a, b) => data.areaOf[a.group] - data.areaOf[b.group] || a.lvl - b.lvl);
+  ws.forEach((w, i) => { state.words[w.w] = Object.assign(state.words[w.w] || {}, { k: 1, due: today + Math.floor(i * C.VERIFY_DAYS / ws.length) }); });
+  state.placement = { level: res.level, known: ws.length, day: today };
+}

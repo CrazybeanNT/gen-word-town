@@ -1,0 +1,28 @@
+export const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const P = {
+  x: 'M6 6l12 12M18 6L6 18', back: 'M14.5 6l-6 6 6 6', bolt: 'M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z',
+  book: 'M5 5.5h5a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H5V5.5zM19 5.5h-5a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2h5V5.5z',
+  bars: 'M5 20v-6M12 20V5M19 20v-10', town: 'M4 11l8-6 8 6M6 10v9h12v-9M10 19v-5h4v5',
+  sound: 'M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7', check: 'M5 12.5l4.5 4.5L19 7.5',
+  flame: 'M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1 1.5 2 3 2 0-3-1-5 0-7z',
+  moon: 'M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z', search: 'M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0zM16 16l4.5 4.5',
+  rank: 'M4 19h16M5 16L4 7l5 4 3-6 3 6 5-4-1 9z', freeze: 'M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9',
+  down: 'M12 4v11M7 10.5l5 5 5-5M5 20h14', up: 'M12 20V9M7 13.5l5-5 5 5M5 4h14'
+};
+export const ic = (n, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"></path></svg>`;
+export const ICON_PATH = P;
+// font size that keeps a word on one line in a stamp about this wide (Bricolage 800 averages ~0.62em a letter)
+export const fit = (w, max, width) => Math.max(18, Math.min(max, Math.floor(width / (String(w).length * 0.62))));
+const TABS = [['home', 'bolt', 'Practice'], ['town', 'town', 'Village'], ['bank', 'book', 'Words'], ['stats', 'bars', 'Stats']];
+export const nav = cur => `<nav class="main" aria-label="Main">${TABS.map(([id, i, l]) => `<button data-act="tab" data-to="${id}"${id === cur ? ' aria-current="page"' : ''}>${ic(i)}${l}</button>`).join('')}</nav>`;
+export const hear = (w, ex, label) => `<button class="btn sq" data-act="hear" data-w="${esc(w)}"${ex ? ' data-ex="1"' : ''} aria-label="${esc(label)}">${ic('sound')}</button>`;
+export const bar = (pct, cls = '') => `<div class="bar ${cls}"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>`;
+export function sheet({ ok, title, word, group, fake, act = 'next' }) {
+  const body = fake ? `<div style="font-size:16px;line-height:23px"><b style="font-weight:800">${esc(fake)}</b> · not a real word</div>` : `
+    <div class="row"><div class="grow" style="font-size:16px;line-height:23px"><b style="font-weight:800">${esc(word.w)}</b> · ${esc(word.m)}</div>${hear(word.w, false, 'Hear ' + word.w)}</div>
+    <div class="row"><div class="grow muted" style="font-size:14px;line-height:20px">“${esc(word.ex)}”</div>${hear(word.w, true, 'Hear the example')}</div>
+    ${group ? `<div class="root"><div class="lbl">Root · ${esc(group.name)}</div><div>${esc(group.note)}</div></div>` : ''}`;
+  return `<div class="sheet" role="dialog" aria-label="${esc(title)}">
+    <div class="res ${ok ? 'ok' : 'no'}">${ic(ok ? 'check' : 'x')}${esc(title)}</div>${body}
+    <div class="pb4"><button class="btn big blue" data-act="${act}" autofocus>Continue</button></div></div>`;
+}

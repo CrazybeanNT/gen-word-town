@@ -1,0 +1,120 @@
+import { esc, ICON_PATH } from '../ui.js';
+import { TIERS, need, titleName, fmt } from '../xp.js';
+import { C } from '../constants.js';
+import { scene, buildingName, bname, AREAS, STAGES, stageOf } from '../map.js';
+import { status } from '../scheduler.js';
+import { wordsBefore } from '../village.js';
+import { INK, PAPER, YELLOW, BLUE } from '../art.js';
+const tabsUi = { tab: 'next', open: -1 };
+const icon = k => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="${ICON_PATH[k]}"></path></svg>`;
+const head = (label, title, size = 34) => `<div class="head"><div class="lbl">${esc(label)}</div><h1 class="stamp" style="font-size:${size}px;line-height:${size + 10}px">${esc(title)}</h1></div>`;
+const pair = (l, r) => `<div class="between" style="font-size:15px;line-height:20px;font-weight:800"><span style="flex-shrink:0;white-space:nowrap">${esc(l)}</span><span style="font-weight:600;text-align:right">${esc(r)}</span></div>`;
+
+export const titles = {
+  render(ctx) {
+    const r = ctx.reward, n = r.titleAfter, lo = need(n), hi = n < 100 ? need(n + 1) : lo + 1, x = r.xp;
+    const blue = Math.max(0, r.xpBefore - lo) / (hi - lo) * 100, gain = Math.min(100 - blue, (r.xpAfter - Math.max(r.xpBefore, lo)) / (hi - lo) * 100);
+    const rows = [];
+    for (let t = r.titleBefore + 1; t <= r.titleAfter; t++) rows.push({ xp: need(t), kind: 'rank', title: titleName(t), sub: 'Title ' + t + ' of 100', isNew: true });
+    if (r.freezes) rows.push({ xp: Math.floor(r.xpAfter / C.FREEZE_EVERY_XP) * C.FREEZE_EVERY_XP, kind: 'freeze', title: 'Streak freeze token' + (r.freezes > 1 ? ' × ' + r.freezes : ''), sub: 'Covers a missed day so the streak and village stay out', isNew: true });
+    for (let t = n + 1; t <= Math.min(100, n + 4); t++) rows.push({ xp: need(t), kind: 'rank', title: titleName(t), sub: 'Title ' + t + ' of 100' });
+    if (ctx.state.freezes < C.FREEZE_MAX) rows.push({ xp: (Math.floor(r.xpAfter / C.FREEZE_EVERY_XP) + 1) * C.FREEZE_EVERY_XP, kind: 'freeze', title: 'Streak freeze token', sub: 'One every ' + C.FREEZE_EVERY_XP + ' XP · hold up to ' + C.FREEZE_MAX });
+    rows.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || a.xp - b.xp);
+    let seenNext = false;
+    const track = rows.map((row, i) => {
+      let h = '';
+      if (i === 0 && row.isNew) h = 'Earned today'; else if (!row.isNew && !seenNext) { h = 'Up next'; seenNext = true; }
+      const bg = row.isNew ? BLUE : row.kind === 'rank' ? YELLOW : 'transparent', color = row.isNew ? PAPER : INK, sub = row.isNew ? PAPER : row.kind === 'rank' ? INK : 'var(--muted)';
+      return `<div>${h ? `<div class="lbl s" style="padding:8px 14px 4px;border-top:2px solid ${i ? INK : 'transparent'}">${h}</div>` : ''}
+        <div style="min-height:48px;padding:6px 14px;border-top:2px solid ${h ? 'transparent' : INK};background:${bg};color:${color};display:flex;align-items:center;gap:12px">${icon(row.kind)}
+        <div class="grow" style="display:flex;flex-direction:column"><div style="font-size:16px;line-height:20px;font-weight:800">${esc(row.title)}</div><div style="font-size:13px;line-height:17px;font-weight:600;color:${sub}">${esc(row.sub)}</div></div>
+        <div style="flex-shrink:0;font-size:14px;line-height:20px;font-weight:800">${fmt(row.xp)} XP</div></div></div>`;
+    }).join('');
+    const tiers = TIERS.map((t, i) => {
+      const first = i * 10 + 1, done = n > first + 9, here = n >= first && n <= first + 9, open = tabsUi.open === i || (tabsUi.open === -1 && here);
+      return `<div><button data-act="tier" data-i="${i}" aria-expanded="${open}" style="width:100%;min-height:52px;border:0;border-top:2px solid ${i ? INK : 'transparent'};background:${here ? INK : 'transparent'};color:${here ? YELLOW : done ? INK : 'var(--muted)'};padding:6px 14px;text-align:left;display:flex;align-items:center;gap:12px">
+        <span style="flex-shrink:0;width:52px;font-size:13px;line-height:18px;font-weight:800">${first}–${first + 9}</span><span class="grow" style="font-size:16px;line-height:20px;font-weight:800">${esc(t.name)}</span>
+        <span style="flex-shrink:0;font-size:13px;line-height:18px;font-weight:800">${done ? 'Done' : here ? (n - first + 1) + ' of 10' : fmt(need(first)) + ' XP'}</span></button>
+        ${open ? t.titles.map((name, j) => { const no = first + j, cur = no === n; return `<div style="min-height:36px;padding:6px 14px;border-top:2px solid ${INK};background:${cur ? BLUE : 'transparent'};color:${cur ? PAPER : no < n ? INK : 'var(--muted)'};display:flex;align-items:center;gap:12px;font-size:15px;line-height:20px"><span style="flex-shrink:0;width:52px;font-weight:700">${no}</span><span class="grow" style="font-weight:800;overflow-wrap:anywhere">${esc(name)}</span><span style="flex-shrink:0;font-size:13px;font-weight:700">${no < n ? 'Earned' : cur ? 'You' : fmt(need(no)) + ' XP'}</span></div>`; }).join('') : ''}</div>`;
+    }).join('');
+    const tab = (id, label) => `<button class="btn mid${tabsUi.tab === id ? ' on blue' : ''}" data-act="rtab" data-t="${id}" aria-pressed="${tabsUi.tab === id}">${label}</button>`;
+    return `<div class="scr g14">${head('Session done · title ' + n + ' of 100', titleName(n), 38)}
+      <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+        <div class="between"><div style="flex-shrink:0;font-size:30px;line-height:34px;font-weight:800">+${fmt(x.total)} XP</div>
+          <div style="font-size:13px;line-height:17px;font-weight:700;text-align:right" class="muted">${x.n} correct +${x.correct}<br>combo +${x.combo} · streak +${x.streak}</div></div>
+        <div class="bar" role="img" aria-label="${fmt(r.xpAfter)} of ${fmt(hi)} XP, ${x.total} gained today" style="height:24px"><i style="width:${blue}%"></i><i class="y growx${gain > 0 ? '' : ' z'}" style="width:${Math.max(0, gain)}%"></i></div>
+        <div class="between" style="font-size:14px;line-height:20px;font-weight:700"><span>${fmt(r.xpAfter)} / ${fmt(hi)} XP</span><span class="muted">${n < 100 ? fmt(hi - r.xpAfter) + ' XP to ' + esc(titleName(n + 1)) : 'Top title'}</span></div>
+      </div>
+      <div class="grid2 pb4" style="gap:10px">${tab('next', 'Next up')}${tab('all', 'All 100 titles')}</div>
+      <div class="card list scrollbar-none" style="flex:1 1 auto">${tabsUi.tab === 'next' ? track : tiers}</div>
+      <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
+  },
+  act: {
+    rtab: (ctx, d) => { tabsUi.tab = d.t; ctx.render(); },
+    tier: (ctx, d) => { tabsUi.open = tabsUi.open === +d.i ? -2 : +d.i; ctx.render(); },
+    cont: ctx => { tabsUi.tab = 'next'; tabsUi.open = -1; ctx.go('city'); }
+  }
+};
+
+function mapBox(s, a, h, cy, jump) {
+  const v = s.v, A = v.areas[a], mine = v.plots.filter(p => p.a === a);
+  const badges = mine.map(p => `<div class="badge${p.fresh || !p.built ? ' drop' : ''}" style="left:${p.x}px;top:${p.y + 4}px;background:${!p.built ? PAPER : p.fresh ? BLUE : INK};color:${!p.built ? INK : p.fresh ? PAPER : YELLOW}">${!p.built ? '+' : p.fresh ? 'Level ' + p.n + ' ↑' : p.n}</div>`).join('');
+  const hot = (!s.lift && mine.find(p => p.id === jump)) || A, origin = hot.x + 'px ' + (hot.y + 6) + 'px';
+  return `<div style="position:relative;height:${h}px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#5DB8EA">
+    <div class="world" style="left:50%;top:${cy}px;transform:translate(${-A.x}px, ${-A.y}px);transition:none"><img src="${s.base}" alt="">
+      ${s.rise ? `<img class="rise" src="${s.rise}" alt="" style="transform-origin:${origin}">` : ''}${s.lift ? `<img class="lift" src="${s.lift}" alt="" style="transform-origin:${origin}">` : ''}${badges}</div></div>`;
+}
+export const city = {
+  render(ctx) {
+    const { state, data, today, reward: r } = ctx, a = r.area, ids = {}, fresh = {};
+    data.areas.forEach((gs, i) => gs.forEach((g, k) => { ids[g] = i + '-' + k; }));
+    r.levelUps.forEach(u => { fresh[ids[u.gid]] = 1; });
+    const inArea = r.levelUps.filter(u => +ids[u.gid].split('-')[0] === a).sort((x, y) => (y.to - y.from) - (x.to - x.from));
+    const jump = inArea.length ? ids[inArea[0].gid] : undefined, s = scene(state, data, today, { fresh, jump });
+    const levels = r.levelUps.reduce((n, u) => n + u.to - u.from, 0), ar = s.vs.area(a), left = ar.words - ar.mastered;
+    const gained = r.mastered.filter(w => data.areas[a].includes(data.byW[w].group)).length, before = ar.mastered - gained;
+    const rows = r.mastered.slice(0, 4).map(w => {
+      const g = data.byW[w].group, [ai, k] = ids[g].split('-').map(Number), u = r.levelUps.find(x => x.gid === g);
+      const lv = u ? u.to : s.vs.b[ai][k].level, grew = u && stageOf(u.to) > stageOf(u.from);
+      return pair(w, buildingName(data, ai, k) + ' · ' + (grew ? 'now ' + STAGES[stageOf(lv)] : 'level ' + lv));
+    }).join('') + (r.mastered.length > 4 ? pair('+' + (r.mastered.length - 4) + ' more', '') : '');
+    const learning = data.words.filter(w => status(state.words[w.w]) === 'learning').length;
+    return `<div class="scr g14">${head('Session done · Word Town', '+' + levels + ' level' + (levels === 1 ? '' : 's'))}
+      <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
+        <div class="between" style="align-items:center"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div><div class="chip">Area ${a + 1} of 20</div></div>
+        ${mapBox(s, a, 268, 150, jump)}
+      </div>
+      <div class="card pad" style="display:flex;flex-direction:column;gap:5px"><div class="lbl s">Today</div>
+        ${rows || `<div style="font-size:15px;line-height:20px;font-weight:600">No new buildings yet · ${learning} word${learning === 1 ? '' : 's'} on the way</div>`}</div>
+      <div class="card pad" style="display:flex;flex-direction:column;gap:6px">
+        <div class="between"><div style="font-size:17px;line-height:22px;font-weight:800">${!left ? 'Area complete' : left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog'}</div><div style="font-size:14px;line-height:20px;font-weight:700" class="muted">${ar.mastered} / ${ar.words}</div></div>
+        <div class="bar" role="img" aria-label="${ar.mastered} of ${ar.words} words in ${esc(AREAS[a].name)}"><i style="width:${before / ar.words * 100}%"></i><i class="y growx${gained ? '' : ' z'}" style="width:${gained / ar.words * 100}%;${gained ? 'min-width:8px' : ''}"></i></div>
+      </div>
+      <div class="grid2 pb4" style="margin-top:auto"><button class="btn big" data-act="see">See village</button><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
+  },
+  act: {
+    see: ctx => ctx.go('town'),
+    cont: ctx => { ctx.unlockQueue = ctx.reward.opened.slice(); nextUnlock(ctx); }
+  }
+};
+function nextUnlock(ctx) { const n = ctx.unlockQueue && ctx.unlockQueue.shift(); if (n) ctx.go('unlock', { n }); else ctx.go('home'); }
+export const unlock = {
+  render(ctx, p) {
+    const { state, data, today } = ctx, n = p.n, all = n >= 20, a = all ? 19 : n;
+    // n areas complete: area n's fog lifts (drawn as still lifting, then animated away)
+    const s = scene(Object.assign({}, state, { areasDone: a }), data, today, { lift: !all });
+    const mastered = data.words.filter(w => status(state.words[w.w]) === 'mastered').length, next = AREAS[a + 1];
+    const names = [0, 1, 2, 3, 4].map(k => bname(data, a, k));
+    return `<div class="scr g14">${head('Area ' + n + ' of 20 complete · ' + mastered + ' words', all ? 'Island complete' : 'Fog lifted')}
+      <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
+        <div class="between" style="align-items:center"><div style="min-width:0"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div>
+          ${AREAS[a].meaning ? `<div class="muted" style="font-size:13px;line-height:17px;font-weight:700">${esc(AREAS[a].meaning)}</div>` : ''}</div><div class="chip">${all ? 'All 20 areas' : 'Area ' + (a + 1) + ' · 5 new plots'}</div></div>
+        ${mapBox(s, a, 330, 185)}
+      </div>
+      ${all ? '' : `<div class="card pad" style="display:flex;flex-direction:column;gap:5px"><div class="lbl s">Now open to build</div>
+        <div style="font-size:15px;line-height:20px;font-weight:800">${esc(names.slice(0, 2).join(' · ') + ' · 3 more')}</div>
+        ${next ? pair('Next in the fog', next.name + ' · at ' + wordsBefore(data, a + 1) + ' words') : pair('The last area', 'on the island')}</div>`}
+      <div class="grid2 pb4" style="margin-top:auto"><button class="btn big" data-act="see">See village</button><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
+  },
+  act: { see: ctx => ctx.go('town'), cont: nextUnlock }
+};

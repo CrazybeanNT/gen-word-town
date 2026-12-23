@@ -1,0 +1,51 @@
+import { esc, ic, nav } from '../ui.js';
+import { plan } from '../session.js';
+import { status } from '../scheduler.js';
+import { streak } from '../streak.js';
+import { weekday } from '../days.js';
+import { titleAt, titleName } from '../xp.js';
+import { scene } from '../map.js';
+
+export function counts(state, data) {
+  const c = { mastered: 0, learning: 0, known: 0, new: 0 };
+  data.words.forEach(w => { c[status(state.words[w.w])]++; });
+  return c;
+}
+export function render(ctx) {
+  const { state, data, today } = ctx, p = plan(state, data, today, () => 0.5), c = counts(state, data);
+  const n = streak(state, today), mon = today - weekday(today), s = scene(state, data, today), cur = s.vs.cur, a = s.vs.area(cur);
+  const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => {
+    const d = mon + i, done = !!(state.days[d] && state.days[d].sessions), isToday = d === today;
+    return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="font-size:12px;line-height:14px;font-weight:700" class="muted">${l}</div>
+      <div role="img" aria-label="${done ? 'Done' : isToday ? 'Today, not done yet' : d < today ? 'Missed' : 'Coming up'}" style="width:36px;height:36px;border:2px ${isToday && !done ? 'dashed' : 'solid'} var(--ink);border-radius:14px;background:${done ? 'var(--blue)' : 'transparent'};color:var(--paper);display:flex;align-items:center;justify-content:center">${done ? ic('check', 18) : ''}</div></div>`;
+  }).join('');
+  const t = titleAt(state.xp), left = a.words - a.mastered;
+  const where = s.vs.done >= data.areas.length ? 'All 20 areas complete' : `Area ${cur + 1} of 20 · ${left} word${left === 1 ? '' : 's'} to lift the fog`;
+  return `<div class="scr tabbed">
+    <div class="between" style="align-items:center"><h1 style="font-size:26px;line-height:32px;font-weight:800">Today</h1>${data.stub ? '<span class="chip" style="background:var(--wrong);color:var(--paper)">Stub word data</span>' : ''}</div>
+    <div class="card" style="flex-grow:1;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:18px">
+      <div class="lbl">Today's session</div>
+      <div class="row" style="gap:18px">
+        <div style="flex-shrink:0;padding:2px 18px;border:2px solid var(--ink);border-radius:14px;background:var(--blue);color:var(--paper);font-size:68px;line-height:76px;font-weight:800;transform:rotate(-2deg)">${p.counts.due + p.counts.fresh}</div>
+        <div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:24px;line-height:28px;font-weight:800">words due</div>
+        <div style="font-size:15px;line-height:20px;font-weight:600" class="muted">${p.counts.due} to review · ${p.counts.fresh} new</div></div>
+      </div>
+      <div class="pb4"><button class="btn huge blue" data-act="start" style="height:72px;font-size:24px">${ic('bolt', 24)}Start</button></div>
+    </div>
+    <div class="grid2" style="gap:10px">
+      <div class="card" style="padding:10px 14px;display:flex;align-items:baseline;gap:8px"><div style="font-size:30px;line-height:34px;font-weight:800">${c.mastered}</div><div style="font-size:14px;line-height:18px;font-weight:700" class="muted">mastered</div></div>
+      <div class="card" style="padding:10px 14px;display:flex;align-items:baseline;gap:8px"><div style="font-size:30px;line-height:34px;font-weight:800">${c.learning}</div><div style="font-size:14px;line-height:18px;font-weight:700" class="muted">learning</div></div>
+    </div>
+    <div class="card" style="padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px">
+      <div class="row" style="gap:6px;font-size:17px;line-height:22px;font-weight:800">${ic('flame')}${n ? n + '-day streak' : 'No streak yet'}${state.freezes ? `<span class="muted" style="margin-left:auto;display:flex;align-items:center;gap:4px;font-size:14px" aria-label="${state.freezes} streak freeze">${ic('freeze', 18)}${state.freezes}</span>` : ''}</div>
+      <div style="display:flex;justify-content:space-between">${days}</div>
+    </div>
+    <div class="pb4"><button class="btn" data-act="tab" data-to="town" style="width:100%;padding:10px 14px;justify-content:flex-start;gap:14px;text-align:left">
+      <span style="flex-shrink:0;width:96px;height:80px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:block"><img src="${s.thumb}" alt="" width="92" height="76" style="display:block"></span>
+      <span style="flex-grow:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start">
+        <span style="font-size:17px;line-height:22px;font-weight:800">Word Town</span>
+        <span style="font-size:13px;line-height:18px;font-weight:700" class="muted">${esc(where)}</span>
+        <span class="chip">Title ${t} · ${esc(titleName(t))}</span></span></button></div>
+  </div>${nav('home')}`;
+}
+export const act = { start: ctx => ctx.startSession() };

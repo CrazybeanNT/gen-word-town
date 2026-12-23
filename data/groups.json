@@ -1,0 +1,4804 @@
+{
+ "groups": [
+  {
+   "id": "loqui",
+   "name": "loqui · to speak",
+   "origin": "latin",
+   "note": "From Latin loqui, to speak",
+   "words": [
+    {
+     "w": "loquacious",
+     "lvl": 3
+    },
+    {
+     "w": "eloquent",
+     "lvl": 1
+    },
+    {
+     "w": "soliloquy",
+     "lvl": 1
+    },
+    {
+     "w": "colloquial",
+     "lvl": 1
+    },
+    {
+     "w": "circumlocution",
+     "lvl": 3
+    },
+    {
+     "w": "grandiloquent",
+     "lvl": 3
+    },
+    {
+     "w": "obloquy",
+     "lvl": 5
+    },
+    {
+     "w": "somniloquy",
+     "lvl": 4
+    },
+    {
+     "w": "interlocutor",
+     "lvl": 3
+    },
+    {
+     "w": "elocution",
+     "lvl": 2
+    }
+   ]
+  },
+  {
+   "id": "benemale",
+   "name": "bene · male · well, badly",
+   "origin": "latin",
+   "note": "From Latin bene, well, and male, badly",
+   "words": [
+    {
+     "w": "malevolent",
+     "lvl": 2
+    },
+    {
+     "w": "malefactor",
+     "lvl": 3
+    },
+    {
+     "w": "malediction",
+     "lvl": 3
+    },
+    {
+     "w": "maleficent",
+     "lvl": 4
+    },
+    {
+     "w": "malfeasance",
+     "lvl": 4
+    },
+    {
+     "w": "benediction",
+     "lvl": 3
+    },
+    {
+     "w": "beneficent",
+     "lvl": 3
+    },
+    {
+     "w": "benison",
+     "lvl": 5
+    },
+    {
+     "w": "benevolent",
+     "lvl": 1
+    },
+    {
+     "w": "malign",
+     "lvl": 1
+    }
+   ]
+  },
+  {
+   "id": "vert",
+   "name": "vertere · to turn",
+   "origin": "latin",
+   "note": "From Latin vertere (versus), to turn",
+   "words": [
+    {
+     "w": "inadvertent",
+     "lvl": 1
+    },
+    {
+     "w": "subversive",
+     "lvl": 1
+    },
+    {
+     "w": "perverse",
+     "lvl": 1
+    },
+    {
+     "w": "malversation",
+     "lvl": 5
+    },
+    {
+     "w": "obverse",
+     "lvl": 4
+    },
+    {
+     "w": "tergiversate",
+     "lvl": 5
+    },
+    {
+     "w": "controvert",
+     "lvl": 4
+    },
+    {
+     "w": "averse",
+     "lvl": 1
+    },
+    {
+     "w": "vertiginous",
+     "lvl": 4
+    },
+    {
+     "w": "incontrovertible",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "fid",
+   "name": "fides · faith, trust",
+   "origin": "latin",
+   "note": "From Latin fides, faith, and fidere, to trust",
+   "words": [
+    {
+     "w": "perfidious",
+     "lvl": 3
+    },
+    {
+     "w": "fidelity",
+     "lvl": 1
+    },
+    {
+     "w": "diffident",
+     "lvl": 3
+    },
+    {
+     "w": "infidel",
+     "lvl": 1
+    },
+    {
+     "w": "fiduciary",
+     "lvl": 3
+    },
+    {
+     "w": "fealty",
+     "lvl": 4
+    },
+    {
+     "w": "affidavit",
+     "lvl": 2
+    },
+    {
+     "w": "confidant",
+     "lvl": 1
+    },
+    {
+     "w": "perfidy",
+     "lvl": 3
+    },
+    {
+     "w": "affiance",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "anim",
+   "name": "animus · mind, spirit",
+   "origin": "latin",
+   "note": "From Latin anima/animus, breath, mind, spirit",
+   "words": [
+    {
+     "w": "pusillanimous",
+     "lvl": 4
+    },
+    {
+     "w": "magnanimous",
+     "lvl": 1
+    },
+    {
+     "w": "equanimity",
+     "lvl": 1
+    },
+    {
+     "w": "animism",
+     "lvl": 3
+    },
+    {
+     "w": "animus",
+     "lvl": 3
+    },
+    {
+     "w": "animalcule",
+     "lvl": 4
+    },
+    {
+     "w": "inanimate",
+     "lvl": 1
+    },
+    {
+     "w": "longanimity",
+     "lvl": 5
+    },
+    {
+     "w": "animadversion",
+     "lvl": 4
+    },
+    {
+     "w": "reanimate",
+     "lvl": 2
+    }
+   ]
+  },
+  {
+   "id": "sequi",
+   "name": "sequi · to follow",
+   "origin": "latin",
+   "note": "From Latin sequi (secutus), to follow",
+   "words": [
+    {
+     "w": "obsequious",
+     "lvl": 3
+    },
+    {
+     "w": "inconsequential",
+     "lvl": 2
+    },
+    {
+     "w": "sequacious",
+     "lvl": 5
+    },
+    {
+     "w": "obsequies",
+     "lvl": 4
+    },
+    {
+     "w": "sequela",
+     "lvl": 4
+    },
+    {
+     "w": "ensue",
+     "lvl": 2
+    },
+    {
+     "w": "pursuant",
+     "lvl": 3
+    },
+    {
+     "w": "segue",
+     "lvl": 2
+    },
+    {
+     "w": "subsequent",
+     "lvl": 1
+    },
+    {
+     "w": "consequential",
+     "lvl": 2
+    }
+   ]
+  },
+  {
+   "id": "dic",
+   "name": "dicere · to say",
+   "origin": "latin",
+   "note": "From Latin dicere (dictus), to say, and dicare, to proclaim",
+   "words": [
+    {
+     "w": "valediction",
+     "lvl": 3
+    },
+    {
+     "w": "interdict",
+     "lvl": 3
+    },
+    {
+     "w": "edict",
+     "lvl": 1
+    },
+    {
+     "w": "abdicate",
+     "lvl": 1
+    },
+    {
+     "w": "predicate",
+     "lvl": 3
+    },
+    {
+     "w": "diction",
+     "lvl": 2
+    },
+    {
+     "w": "dictum",
+     "lvl": 3
+    },
+    {
+     "w": "indite",
+     "lvl": 5
+    },
+    {
+     "w": "indicia",
+     "lvl": 4
+    },
+    {
+     "w": "jurisdiction",
+     "lvl": 1
+    }
+   ]
+  },
+  {
+   "id": "ambul",
+   "name": "ambulare · to walk",
+   "origin": "latin",
+   "note": "From Latin ambulare, to walk",
+   "words": [
+    {
+     "w": "perambulate",
+     "lvl": 3
+    },
+    {
+     "w": "somnambulist",
+     "lvl": 3
+    },
+    {
+     "w": "ambulatory",
+     "lvl": 4
+    },
+    {
+     "w": "preamble",
+     "lvl": 2
+    },
+    {
+     "w": "amble",
+     "lvl": 1
+    },
+    {
+     "w": "circumambulate",
+     "lvl": 4
+    },
+    {
+     "w": "funambulist",
+     "lvl": 5
+    },
+    {
+     "w": "ambulance-chaser",
+     "lvl": 2
+    },
+    {
+     "w": "ambulant",
+     "lvl": 3
+    },
+    {
+     "w": "perambulator",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "caed",
+   "name": "caedere · to cut, kill",
+   "origin": "latin",
+   "note": "From Latin caedere (caesus), to cut, strike, kill",
+   "words": [
+    {
+     "w": "regicide",
+     "lvl": 3
+    },
+    {
+     "w": "fratricide",
+     "lvl": 3
+    },
+    {
+     "w": "parricide",
+     "lvl": 4
+    },
+    {
+     "w": "tyrannicide",
+     "lvl": 4
+    },
+    {
+     "w": "infanticide",
+     "lvl": 2
+    },
+    {
+     "w": "deicide",
+     "lvl": 4
+    },
+    {
+     "w": "uxoricide",
+     "lvl": 5
+    },
+    {
+     "w": "incisive",
+     "lvl": 2
+    },
+    {
+     "w": "caesura",
+     "lvl": 4
+    },
+    {
+     "w": "excise",
+     "lvl": 2
+    }
+   ]
+  },
+  {
+   "id": "jac",
+   "name": "jacere · to throw",
+   "origin": "latin",
+   "note": "From Latin jacere (jactus), to throw",
+   "words": [
+    {
+     "w": "abject",
+     "lvl": 1
+    },
+    {
+     "w": "dejected",
+     "lvl": 1
+    },
+    {
+     "w": "conjecture",
+     "lvl": 1
+    },
+    {
+     "w": "interject",
+     "lvl": 2
+    },
+    {
+     "w": "trajectory",
+     "lvl": 1
+    },
+    {
+     "w": "jettison",
+     "lvl": 2
+    },
+    {
+     "w": "jetsam",
+     "lvl": 3
+    },
+    {
+     "w": "rejectamenta",
+     "lvl": 5
+    },
+    {
+     "w": "abjection",
+     "lvl": 3
+    },
+    {
+     "w": "ejecta",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "pend",
+   "name": "pendere · to hang, weigh",
+   "origin": "latin",
+   "note": "From Latin pendere, to hang, and its twin pendere, to weigh, pay",
+   "words": [
+    {
+     "w": "pensive",
+     "lvl": 1
+    },
+    {
+     "w": "compendium",
+     "lvl": 2
+    },
+    {
+     "w": "impending",
+     "lvl": 1
+    },
+    {
+     "w": "recompense",
+     "lvl": 1
+    },
+    {
+     "w": "propensity",
+     "lvl": 2
+    },
+    {
+     "w": "penchant",
+     "lvl": 2
+    },
+    {
+     "w": "stipend",
+     "lvl": 2
+    },
+    {
+     "w": "pendulous",
+     "lvl": 3
+    },
+    {
+     "w": "dispensation",
+     "lvl": 3
+    },
+    {
+     "w": "vilipend",
+     "lvl": 5
+    }
+   ]
+  },
+  {
+   "id": "bestiary",
+   "name": "Latin animal adjectives",
+   "origin": "latin",
+   "note": "Themed: adjectives from Latin animal names (aquila, bos, porcus, vulpes...)",
+   "words": [
+    {
+     "w": "aquiline",
+     "lvl": 3
+    },
+    {
+     "w": "bovine",
+     "lvl": 2
+    },
+    {
+     "w": "porcine",
+     "lvl": 3
+    },
+    {
+     "w": "vulpine",
+     "lvl": 4
+    },
+    {
+     "w": "ursine",
+     "lvl": 3
+    },
+    {
+     "w": "leonine",
+     "lvl": 3
+    },
+    {
+     "w": "lupine",
+     "lvl": 3
+    },
+    {
+     "w": "corvine",
+     "lvl": 5
+    },
+    {
+     "w": "equine",
+     "lvl": 2
+    },
+    {
+     "w": "piscine",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "grex",
+   "name": "grex · pecus · flock, cattle",
+   "origin": "latin",
+   "note": "From Latin grex, flock, and pecus, cattle (wealth was counted in herds)",
+   "words": [
+    {
+     "w": "gregarious",
+     "lvl": 1
+    },
+    {
+     "w": "egregious",
+     "lvl": 1
+    },
+    {
+     "w": "congregate",
+     "lvl": 1
+    },
+    {
+     "w": "aggregate",
+     "lvl": 1
+    },
+    {
+     "w": "segregate",
+     "lvl": 1
+    },
+    {
+     "w": "pecuniary",
+     "lvl": 3
+    },
+    {
+     "w": "impecunious",
+     "lvl": 3
+    },
+    {
+     "w": "peculate",
+     "lvl": 4
+    },
+    {
+     "w": "peculiar",
+     "lvl": 2
+    },
+    {
+     "w": "congregant",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "pugn",
+   "name": "pugna · bellum · fight, war",
+   "origin": "latin",
+   "note": "From Latin pugnus, fist, pugnare, to fight, and bellum, war",
+   "words": [
+    {
+     "w": "pugnacious",
+     "lvl": 3
+    },
+    {
+     "w": "repugnant",
+     "lvl": 1
+    },
+    {
+     "w": "impugn",
+     "lvl": 3
+    },
+    {
+     "w": "oppugn",
+     "lvl": 5
+    },
+    {
+     "w": "inexpugnable",
+     "lvl": 4
+    },
+    {
+     "w": "pugilist",
+     "lvl": 3
+    },
+    {
+     "w": "belligerent",
+     "lvl": 1
+    },
+    {
+     "w": "bellicose",
+     "lvl": 2
+    },
+    {
+     "w": "antebellum",
+     "lvl": 3
+    },
+    {
+     "w": "pugnacity",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "spec",
+   "name": "specere · to look",
+   "origin": "latin",
+   "note": "From Latin specere (spectus), to look at",
+   "words": [
+    {
+     "w": "perspicacious",
+     "lvl": 4
+    },
+    {
+     "w": "circumspect",
+     "lvl": 2
+    },
+    {
+     "w": "conspicuous",
+     "lvl": 1
+    },
+    {
+     "w": "introspection",
+     "lvl": 1
+    },
+    {
+     "w": "perspicuous",
+     "lvl": 4
+    },
+    {
+     "w": "specious",
+     "lvl": 2
+    },
+    {
+     "w": "auspicious",
+     "lvl": 1
+    },
+    {
+     "w": "frontispiece",
+     "lvl": 3
+    },
+    {
+     "w": "respite",
+     "lvl": 2
+    },
+    {
+     "w": "haruspex",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "ten",
+   "name": "tenere · to hold",
+   "origin": "latin",
+   "note": "From Latin tenere (tentus), to hold",
+   "words": [
+    {
+     "w": "tenacious",
+     "lvl": 1
+    },
+    {
+     "w": "pertinacious",
+     "lvl": 4
+    },
+    {
+     "w": "untenable",
+     "lvl": 3
+    },
+    {
+     "w": "tenet",
+     "lvl": 2
+    },
+    {
+     "w": "abstinent",
+     "lvl": 2
+    },
+    {
+     "w": "pertinent",
+     "lvl": 1
+    },
+    {
+     "w": "continence",
+     "lvl": 3
+    },
+    {
+     "w": "retinue",
+     "lvl": 3
+    },
+    {
+     "w": "sustenance",
+     "lvl": 2
+    },
+    {
+     "w": "tenure",
+     "lvl": 2
+    }
+   ]
+  },
+  {
+   "id": "noc",
+   "name": "nocere · nex · harm, death",
+   "origin": "latin",
+   "note": "From Latin nocere, to harm, and nex (necis), violent death",
+   "words": [
+    {
+     "w": "innocuous",
+     "lvl": 1
+    },
+    {
+     "w": "noxious",
+     "lvl": 1
+    },
+    {
+     "w": "obnoxious",
+     "lvl": 1
+    },
+    {
+     "w": "pernicious",
+     "lvl": 2
+    },
+    {
+     "w": "internecine",
+     "lvl": 3
+    },
+    {
+     "w": "nociceptor",
+     "lvl": 4
+    },
+    {
+     "w": "noyade",
+     "lvl": 5
+    },
+    {
+     "w": "nuisance",
+     "lvl": 2
+    },
+    {
+     "w": "nocent",
+     "lvl": 5
+    },
+    {
+     "w": "nocebo",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "mors",
+   "name": "mors · death",
+   "origin": "latin",
+   "note": "From Latin mors (mortis), death",
+   "words": [
+    {
+     "w": "moribund",
+     "lvl": 2
+    },
+    {
+     "w": "mortify",
+     "lvl": 2
+    },
+    {
+     "w": "mortuary",
+     "lvl": 2
+    },
+    {
+     "w": "mortmain",
+     "lvl": 5
+    },
+    {
+     "w": "amortise",
+     "lvl": 3
+    },
+    {
+     "w": "post-mortem",
+     "lvl": 2
+    },
+    {
+     "w": "mortician",
+     "lvl": 2
+    },
+    {
+     "w": "immortalise",
+     "lvl": 2
+    },
+    {
+     "w": "immortelle",
+     "lvl": 4
+    },
+    {
+     "w": "mortiferous",
+     "lvl": 5
+    }
+   ]
+  },
+  {
+   "id": "lux",
+   "name": "lux · lumen · light",
+   "origin": "latin",
+   "note": "From Latin lux (lucis) and lumen, light",
+   "words": [
+    {
+     "w": "lucid",
+     "lvl": 1
+    },
+    {
+     "w": "elucidate",
+     "lvl": 1
+    },
+    {
+     "w": "pellucid",
+     "lvl": 4
+    },
+    {
+     "w": "translucent",
+     "lvl": 1
+    },
+    {
+     "w": "lucubration",
+     "lvl": 5
+    },
+    {
+     "w": "luminary",
+     "lvl": 2
+    },
+    {
+     "w": "illuminati",
+     "lvl": 2
+    },
+    {
+     "w": "noctilucent",
+     "lvl": 4
+    },
+    {
+     "w": "lucent",
+     "lvl": 4
+    },
+    {
+     "w": "limn",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "verus",
+   "name": "verus · true",
+   "origin": "latin",
+   "note": "From Latin verus, true",
+   "words": [
+    {
+     "w": "verisimilitude",
+     "lvl": 3
+    },
+    {
+     "w": "veracious",
+     "lvl": 4
+    },
+    {
+     "w": "veracity",
+     "lvl": 3
+    },
+    {
+     "w": "verity",
+     "lvl": 3
+    },
+    {
+     "w": "aver",
+     "lvl": 3
+    },
+    {
+     "w": "verisimilar",
+     "lvl": 4
+    },
+    {
+     "w": "veritable",
+     "lvl": 2
+    },
+    {
+     "w": "verily",
+     "lvl": 2
+    },
+    {
+     "w": "verism",
+     "lvl": 5
+    },
+    {
+     "w": "veridical",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "fac",
+   "name": "facere · to make, do",
+   "origin": "latin",
+   "note": "From Latin facere (factus), to make, do",
+   "words": [
+    {
+     "w": "facile",
+     "lvl": 2
+    },
+    {
+     "w": "factotum",
+     "lvl": 3
+    },
+    {
+     "w": "munificent",
+     "lvl": 3
+    },
+    {
+     "w": "prolific",
+     "lvl": 1
+    },
+    {
+     "w": "soporific",
+     "lvl": 3
+    },
+    {
+     "w": "efficacious",
+     "lvl": 3
+    },
+    {
+     "w": "artifice",
+     "lvl": 2
+    },
+    {
+     "w": "counterfeit",
+     "lvl": 1
+    },
+    {
+     "w": "surfeit",
+     "lvl": 3
+    },
+    {
+     "w": "factitious",
+     "lvl": 5
+    }
+   ]
+  },
+  {
+   "id": "sci",
+   "name": "scire · to know",
+   "origin": "latin",
+   "note": "From Latin scire, to know",
+   "words": [
+    {
+     "w": "omniscient",
+     "lvl": 1
+    },
+    {
+     "w": "prescient",
+     "lvl": 2
+    },
+    {
+     "w": "nescient",
+     "lvl": 5
+    },
+    {
+     "w": "conscientious",
+     "lvl": 1
+    },
+    {
+     "w": "sciolism",
+     "lvl": 5
+    },
+    {
+     "w": "plebiscite",
+     "lvl": 3
+    },
+    {
+     "w": "conscience-stricken",
+     "lvl": 1
+    },
+    {
+     "w": "unconscionable",
+     "lvl": 2
+    },
+    {
+     "w": "conscionable",
+     "lvl": 4
+    },
+    {
+     "w": "scientism",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "voc",
+   "name": "vocare · to call",
+   "origin": "latin",
+   "note": "From Latin vocare, to call, and vox (vocis), voice",
+   "words": [
+    {
+     "w": "equivocate",
+     "lvl": 2
+    },
+    {
+     "w": "vociferous",
+     "lvl": 2
+    },
+    {
+     "w": "irrevocable",
+     "lvl": 1
+    },
+    {
+     "w": "evocative",
+     "lvl": 1
+    },
+    {
+     "w": "avocation",
+     "lvl": 3
+    },
+    {
+     "w": "convocation",
+     "lvl": 3
+    },
+    {
+     "w": "vocation",
+     "lvl": 1
+    },
+    {
+     "w": "univocal",
+     "lvl": 4
+    },
+    {
+     "w": "vouchsafe",
+     "lvl": 3
+    },
+    {
+     "w": "invocation",
+     "lvl": 2
+    }
+   ]
+  },
+  {
+   "id": "rog",
+   "name": "rogare · to ask",
+   "origin": "latin",
+   "note": "From Latin rogare, to ask, propose (a law)",
+   "words": [
+    {
+     "w": "corvee",
+     "lvl": 4
+    },
+    {
+     "w": "abrogate",
+     "lvl": 3
+    },
+    {
+     "w": "derogatory",
+     "lvl": 1
+    },
+    {
+     "w": "prerogative",
+     "lvl": 1
+    },
+    {
+     "w": "arrogate",
+     "lvl": 4
+    },
+    {
+     "w": "surrogate",
+     "lvl": 1
+    },
+    {
+     "w": "supererogatory",
+     "lvl": 5
+    },
+    {
+     "w": "derogate",
+     "lvl": 4
+    },
+    {
+     "w": "prorogue",
+     "lvl": 3
+    },
+    {
+     "w": "supererogation",
+     "lvl": 5
+    }
+   ]
+  },
+  {
+   "id": "jus",
+   "name": "jus · jurare · law, to swear",
+   "origin": "latin",
+   "note": "From Latin jus (juris), law, and jurare, to swear",
+   "words": [
+    {
+     "w": "abjure",
+     "lvl": 3
+    },
+    {
+     "w": "perjury",
+     "lvl": 1
+    },
+    {
+     "w": "adjure",
+     "lvl": 4
+    },
+    {
+     "w": "sub-judice",
+     "lvl": 4
+    },
+    {
+     "w": "jurisprudence",
+     "lvl": 2
+    },
+    {
+     "w": "injurious",
+     "lvl": 2
+    },
+    {
+     "w": "objurgate",
+     "lvl": 5
+    },
+    {
+     "w": "juridical",
+     "lvl": 4
+    },
+    {
+     "w": "adjudicate",
+     "lvl": 2
+    },
+    {
+     "w": "judicious",
+     "lvl": 1
+    }
+   ]
+  },
+  {
+   "id": "flu",
+   "name": "fluere · to flow",
+   "origin": "latin",
+   "note": "From Latin fluere (fluxus), to flow",
+   "words": [
+    {
+     "w": "mellifluous",
+     "lvl": 3
+    },
+    {
+     "w": "superfluous",
+     "lvl": 1
+    },
+    {
+     "w": "affluent",
+     "lvl": 1
+    },
+    {
+     "w": "effluvium",
+     "lvl": 4
+    },
+    {
+     "w": "confluence",
+     "lvl": 2
+    },
+    {
+     "w": "influx",
+     "lvl": 2
+    },
+    {
+     "w": "flux",
+     "lvl": 2
+    },
+    {
+     "w": "fluctuate",
+     "lvl": 1
+    },
+    {
+     "w": "fluvial",
+     "lvl": 4
+    },
+    {
+     "w": "effluent",
+     "lvl": 2
+    }
+   ]
+  },
+  {
+   "id": "nasc",
+   "name": "nasci · to be born",
+   "origin": "latin",
+   "note": "From Latin nasci (natus), to be born",
+   "words": [
+    {
+     "w": "nascent",
+     "lvl": 2
+    },
+    {
+     "w": "renaissance",
+     "lvl": 1
+    },
+    {
+     "w": "innate",
+     "lvl": 1
+    },
+    {
+     "w": "cognate",
+     "lvl": 3
+    },
+    {
+     "w": "agnate",
+     "lvl": 4
+    },
+    {
+     "w": "pronatalist",
+     "lvl": 4
+    },
+    {
+     "w": "puisne",
+     "lvl": 5
+    },
+    {
+     "w": "nativism",
+     "lvl": 3
+    },
+    {
+     "w": "renascent",
+     "lvl": 4
+    },
+    {
+     "w": "preternatural",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "sacer",
+   "name": "sacer · sanctus · holy",
+   "origin": "latin",
+   "note": "From Latin sacer, sacred, and sanctus, holy",
+   "words": [
+    {
+     "w": "sanctimonious",
+     "lvl": 2
+    },
+    {
+     "w": "sacrosanct",
+     "lvl": 2
+    },
+    {
+     "w": "sanctum",
+     "lvl": 2
+    },
+    {
+     "w": "sacrilege",
+     "lvl": 1
+    },
+    {
+     "w": "consecrate",
+     "lvl": 2
+    },
+    {
+     "w": "execrate",
+     "lvl": 4
+    },
+    {
+     "w": "execrable",
+     "lvl": 2
+    },
+    {
+     "w": "sacerdotal",
+     "lvl": 4
+    },
+    {
+     "w": "sacristan",
+     "lvl": 4
+    },
+    {
+     "w": "desecrate",
+     "lvl": 1
+    }
+   ]
+  },
+  {
+   "id": "cad",
+   "name": "cadere · to fall",
+   "origin": "latin",
+   "note": "From Latin cadere (casus), to fall",
+   "words": [
+    {
+     "w": "cadence",
+     "lvl": 1
+    },
+    {
+     "w": "decadent",
+     "lvl": 1
+    },
+    {
+     "w": "deciduous",
+     "lvl": 1
+    },
+    {
+     "w": "casuistry",
+     "lvl": 4
+    },
+    {
+     "w": "occident",
+     "lvl": 3
+    },
+    {
+     "w": "occidental",
+     "lvl": 3
+    },
+    {
+     "w": "cadaverous",
+     "lvl": 4
+    },
+    {
+     "w": "recidivist",
+     "lvl": 2
+    },
+    {
+     "w": "escheat",
+     "lvl": 4
+    },
+    {
+     "w": "cadenza",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "levgrav",
+   "name": "levis · gravis · light, heavy",
+   "origin": "latin",
+   "note": "From Latin levis, light, and gravis, heavy",
+   "words": [
+    {
+     "w": "levity",
+     "lvl": 1
+    },
+    {
+     "w": "alleviate",
+     "lvl": 1
+    },
+    {
+     "w": "leaven",
+     "lvl": 3
+    },
+    {
+     "w": "grievous",
+     "lvl": 2
+    },
+    {
+     "w": "levee",
+     "lvl": 3
+    },
+    {
+     "w": "gravitas",
+     "lvl": 2
+    },
+    {
+     "w": "gravid",
+     "lvl": 4
+    },
+    {
+     "w": "gravamen",
+     "lvl": 5
+    },
+    {
+     "w": "aggrieved",
+     "lvl": 1
+    },
+    {
+     "w": "legerity",
+     "lvl": 5
+    }
+   ]
+  },
+  {
+   "id": "ped",
+   "name": "pes · foot",
+   "origin": "latin",
+   "note": "From Latin pes (pedis), foot",
+   "words": [
+    {
+     "w": "pedestrian",
+     "lvl": 1
+    },
+    {
+     "w": "impede",
+     "lvl": 1
+    },
+    {
+     "w": "expedite",
+     "lvl": 2
+    },
+    {
+     "w": "expedient",
+     "lvl": 2
+    },
+    {
+     "w": "cap-a-pie",
+     "lvl": 5
+    },
+    {
+     "w": "sesquipedalian",
+     "lvl": 5
+    },
+    {
+     "w": "peon",
+     "lvl": 2
+    },
+    {
+     "w": "velocipede",
+     "lvl": 4
+    },
+    {
+     "w": "expeditious",
+     "lvl": 3
+    },
+    {
+     "w": "impedimenta",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "frang",
+   "name": "frangere · to break",
+   "origin": "latin",
+   "note": "From Latin frangere (fractus), to break",
+   "words": [
+    {
+     "w": "refractory",
+     "lvl": 3
+    },
+    {
+     "w": "fractious",
+     "lvl": 3
+    },
+    {
+     "w": "infraction",
+     "lvl": 2
+    },
+    {
+     "w": "frangible",
+     "lvl": 4
+    },
+    {
+     "w": "infrangible",
+     "lvl": 5
+    },
+    {
+     "w": "infringe",
+     "lvl": 1
+    },
+    {
+     "w": "fragmentary",
+     "lvl": 1
+    },
+    {
+     "w": "anfractuous",
+     "lvl": 5
+    },
+    {
+     "w": "diffraction",
+     "lvl": 3
+    },
+    {
+     "w": "fractal",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "torq",
+   "name": "torquere · to twist",
+   "origin": "latin",
+   "note": "From Latin torquere (tortus), to twist",
+   "words": [
+    {
+     "w": "tortuous",
+     "lvl": 2
+    },
+    {
+     "w": "contortion",
+     "lvl": 1
+    },
+    {
+     "w": "extort",
+     "lvl": 1
+    },
+    {
+     "w": "retort",
+     "lvl": 1
+    },
+    {
+     "w": "torque",
+     "lvl": 2
+    },
+    {
+     "w": "torsion",
+     "lvl": 3
+    },
+    {
+     "w": "extortionate",
+     "lvl": 2
+    },
+    {
+     "w": "tort",
+     "lvl": 3
+    },
+    {
+     "w": "tortious",
+     "lvl": 4
+    },
+    {
+     "w": "torturous",
+     "lvl": 2
+    }
+   ]
+  },
+  {
+   "id": "pung",
+   "name": "pungere · to prick",
+   "origin": "latin",
+   "note": "From Latin pungere (punctus), to prick",
+   "words": [
+    {
+     "w": "pungent",
+     "lvl": 1
+    },
+    {
+     "w": "punctilious",
+     "lvl": 3
+    },
+    {
+     "w": "compunction",
+     "lvl": 2
+    },
+    {
+     "w": "expunge",
+     "lvl": 2
+    },
+    {
+     "w": "poignant",
+     "lvl": 1
+    },
+    {
+     "w": "pointillism",
+     "lvl": 3
+    },
+    {
+     "w": "punctilio",
+     "lvl": 4
+    },
+    {
+     "w": "counterpoint",
+     "lvl": 2
+    },
+    {
+     "w": "contrapuntal",
+     "lvl": 4
+    },
+    {
+     "w": "punctate",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "lav",
+   "name": "lavare · to wash",
+   "origin": "latin",
+   "note": "From Latin lavare and -luere, to wash",
+   "words": [
+    {
+     "w": "ablution",
+     "lvl": 3
+    },
+    {
+     "w": "lavabo",
+     "lvl": 5
+    },
+    {
+     "w": "lavage",
+     "lvl": 4
+    },
+    {
+     "w": "alluvial",
+     "lvl": 3
+    },
+    {
+     "w": "deluge",
+     "lvl": 1
+    },
+    {
+     "w": "antediluvian",
+     "lvl": 3
+    },
+    {
+     "w": "diluent",
+     "lvl": 4
+    },
+    {
+     "w": "launder",
+     "lvl": 1
+    },
+    {
+     "w": "alluvium",
+     "lvl": 4
+    },
+    {
+     "w": "lave",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "vid",
+   "name": "videre · to see",
+   "origin": "latin",
+   "note": "From Latin videre (visus), to see",
+   "words": [
+    {
+     "w": "proviso",
+     "lvl": 2
+    },
+    {
+     "w": "invidious",
+     "lvl": 3
+    },
+    {
+     "w": "vis-a-vis",
+     "lvl": 1
+    },
+    {
+     "w": "provident",
+     "lvl": 2
+    },
+    {
+     "w": "purvey",
+     "lvl": 3
+    },
+    {
+     "w": "purview",
+     "lvl": 2
+    },
+    {
+     "w": "visage",
+     "lvl": 2
+    },
+    {
+     "w": "vista",
+     "lvl": 1
+    },
+    {
+     "w": "videlicet",
+     "lvl": 5
+    },
+    {
+     "w": "prudent",
+     "lvl": 1
+    }
+   ]
+  },
+  {
+   "id": "emere",
+   "name": "emere · sumere · to take, buy",
+   "origin": "latin",
+   "note": "From Latin emere, to take, buy, and sumere (sub + emere), to take up",
+   "words": [
+    {
+     "w": "sumptuous",
+     "lvl": 1
+    },
+    {
+     "w": "presumptuous",
+     "lvl": 1
+    },
+    {
+     "w": "subsume",
+     "lvl": 2
+    },
+    {
+     "w": "sumptuary",
+     "lvl": 4
+    },
+    {
+     "w": "peremptory",
+     "lvl": 3
+    },
+    {
+     "w": "impromptu",
+     "lvl": 1
+    },
+    {
+     "w": "preempt",
+     "lvl": 1
+    },
+    {
+     "w": "exemplar",
+     "lvl": 2
+    },
+    {
+     "w": "unassuming",
+     "lvl": 1
+    },
+    {
+     "w": "consumptive",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "caput",
+   "name": "caput · head",
+   "origin": "latin",
+   "note": "From Latin caput (capitis), head",
+   "words": [
+    {
+     "w": "precipitous",
+     "lvl": 2
+    },
+    {
+     "w": "capitulate",
+     "lvl": 1
+    },
+    {
+     "w": "recapitulate",
+     "lvl": 2
+    },
+    {
+     "w": "per-capita",
+     "lvl": 1
+    },
+    {
+     "w": "cad",
+     "lvl": 2
+    },
+    {
+     "w": "precipitate",
+     "lvl": 2
+    },
+    {
+     "w": "kerchief",
+     "lvl": 2
+    },
+    {
+     "w": "chattel",
+     "lvl": 3
+    },
+    {
+     "w": "capitation",
+     "lvl": 4
+    },
+    {
+     "w": "occiput",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "capere",
+   "name": "capere · to take, seize",
+   "origin": "latin",
+   "note": "From Latin capere (captus), to take, seize",
+   "words": [
+    {
+     "w": "capacious",
+     "lvl": 2
+    },
+    {
+     "w": "captious",
+     "lvl": 4
+    },
+    {
+     "w": "incipient",
+     "lvl": 3
+    },
+    {
+     "w": "conceit",
+     "lvl": 1
+    },
+    {
+     "w": "susceptible",
+     "lvl": 1
+    },
+    {
+     "w": "precept",
+     "lvl": 2
+    },
+    {
+     "w": "municipal",
+     "lvl": 1
+    },
+    {
+     "w": "caitiff",
+     "lvl": 5
+    },
+    {
+     "w": "percipient",
+     "lvl": 4
+    },
+    {
+     "w": "imperceptible",
+     "lvl": 1
+    }
+   ]
+  },
+  {
+   "id": "curr",
+   "name": "currere · to run",
+   "origin": "latin",
+   "note": "From Latin currere (cursus), to run",
+   "words": [
+    {
+     "w": "cursory",
+     "lvl": 1
+    },
+    {
+     "w": "precursor",
+     "lvl": 1
+    },
+    {
+     "w": "incursion",
+     "lvl": 2
+    },
+    {
+     "w": "recourse",
+     "lvl": 1
+    },
+    {
+     "w": "discursive",
+     "lvl": 3
+    },
+    {
+     "w": "excursus",
+     "lvl": 4
+    },
+    {
+     "w": "concourse",
+     "lvl": 1
+    },
+    {
+     "w": "succour",
+     "lvl": 2
+    },
+    {
+     "w": "concurrent",
+     "lvl": 1
+    },
+    {
+     "w": "corsair",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "acer",
+   "name": "acer · sharp",
+   "origin": "latin",
+   "note": "From Latin acer, sharp, and its kin acerbus, bitter, acidus and acetum, sour, and acuere, to sharpen",
+   "words": [
+    {
+     "w": "acerbic",
+     "lvl": 2
+    },
+    {
+     "w": "acrimonious",
+     "lvl": 2
+    },
+    {
+     "w": "acumen",
+     "lvl": 2
+    },
+    {
+     "w": "ague",
+     "lvl": 3
+    },
+    {
+     "w": "exacerbate",
+     "lvl": 1
+    },
+    {
+     "w": "acrid",
+     "lvl": 2
+    },
+    {
+     "w": "acuity",
+     "lvl": 3
+    },
+    {
+     "w": "acuminate",
+     "lvl": 5
+    },
+    {
+     "w": "acetic",
+     "lvl": 3
+    },
+    {
+     "w": "acidulous",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "errvag",
+   "name": "errare · vagari · to wander",
+   "origin": "latin",
+   "note": "From Latin errare and vagari, to wander",
+   "words": [
+    {
+     "w": "erratic",
+     "lvl": 1
+    },
+    {
+     "w": "erroneous",
+     "lvl": 2
+    },
+    {
+     "w": "aberration",
+     "lvl": 1
+    },
+    {
+     "w": "erratum",
+     "lvl": 3
+    },
+    {
+     "w": "inerrancy",
+     "lvl": 4
+    },
+    {
+     "w": "vagary",
+     "lvl": 3
+    },
+    {
+     "w": "divagate",
+     "lvl": 5
+    },
+    {
+     "w": "extravagant",
+     "lvl": 1
+    },
+    {
+     "w": "vagabond",
+     "lvl": 1
+    },
+    {
+     "w": "knight-errant",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "plac",
+   "name": "placere · to please",
+   "origin": "latin",
+   "note": "From Latin placere, to please, and placare, to calm",
+   "words": [
+    {
+     "w": "placate",
+     "lvl": 2
+    },
+    {
+     "w": "placid",
+     "lvl": 1
+    },
+    {
+     "w": "complacent",
+     "lvl": 1
+    },
+    {
+     "w": "implacable",
+     "lvl": 2
+    },
+    {
+     "w": "complaisant",
+     "lvl": 4
+    },
+    {
+     "w": "placebo",
+     "lvl": 1
+    },
+    {
+     "w": "placable",
+     "lvl": 4
+    },
+    {
+     "w": "pleasance",
+     "lvl": 4
+    },
+    {
+     "w": "pleasantry",
+     "lvl": 1
+    },
+    {
+     "w": "placatory",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "plen",
+   "name": "plenus · plere · full, to fill",
+   "origin": "latin",
+   "note": "From Latin plenus, full, and -plere, to fill",
+   "words": [
+    {
+     "w": "replete",
+     "lvl": 2
+    },
+    {
+     "w": "plenary",
+     "lvl": 3
+    },
+    {
+     "w": "expletive",
+     "lvl": 2
+    },
+    {
+     "w": "plenitude",
+     "lvl": 3
+    },
+    {
+     "w": "replenish",
+     "lvl": 1
+    },
+    {
+     "w": "plenipotentiary",
+     "lvl": 4
+    },
+    {
+     "w": "plenum",
+     "lvl": 4
+    },
+    {
+     "w": "deplete",
+     "lvl": 1
+    },
+    {
+     "w": "plenilune",
+     "lvl": 5
+    },
+    {
+     "w": "plenteous",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "manus",
+   "name": "manus · hand",
+   "origin": "latin",
+   "note": "From Latin manus, hand",
+   "words": [
+    {
+     "w": "manumit",
+     "lvl": 4
+    },
+    {
+     "w": "manacle",
+     "lvl": 2
+    },
+    {
+     "w": "bimanual",
+     "lvl": 3
+    },
+    {
+     "w": "commandeer",
+     "lvl": 2
+    },
+    {
+     "w": "remand",
+     "lvl": 2
+    },
+    {
+     "w": "legerdemain",
+     "lvl": 4
+    },
+    {
+     "w": "amanuensis",
+     "lvl": 5
+    },
+    {
+     "w": "manicule",
+     "lvl": 5
+    },
+    {
+     "w": "manuscript",
+     "lvl": 1
+    },
+    {
+     "w": "countermand",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "logos",
+   "name": "logos · word, reason",
+   "origin": "greek",
+   "note": "From Greek logos, word, speech, reason",
+   "words": [
+    {
+     "w": "logorrhoea",
+     "lvl": 4
+    },
+    {
+     "w": "apologist",
+     "lvl": 2
+    },
+    {
+     "w": "eulogy",
+     "lvl": 1
+    },
+    {
+     "w": "analogous",
+     "lvl": 1
+    },
+    {
+     "w": "syllogism",
+     "lvl": 3
+    },
+    {
+     "w": "tautology",
+     "lvl": 2
+    },
+    {
+     "w": "neologism",
+     "lvl": 2
+    },
+    {
+     "w": "logomachy",
+     "lvl": 5
+    },
+    {
+     "w": "logophile",
+     "lvl": 3
+    },
+    {
+     "w": "philology",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "path",
+   "name": "pathos · feeling, suffering",
+   "origin": "greek",
+   "note": "From Greek pathos, suffering, feeling",
+   "words": [
+    {
+     "w": "apathy",
+     "lvl": 1
+    },
+    {
+     "w": "empathy",
+     "lvl": 1
+    },
+    {
+     "w": "antipathy",
+     "lvl": 2
+    },
+    {
+     "w": "pathos",
+     "lvl": 2
+    },
+    {
+     "w": "pathology",
+     "lvl": 2
+    },
+    {
+     "w": "sociopath",
+     "lvl": 1
+    },
+    {
+     "w": "idiopathic",
+     "lvl": 4
+    },
+    {
+     "w": "pathogenic",
+     "lvl": 2
+    },
+    {
+     "w": "pathognomonic",
+     "lvl": 5
+    },
+    {
+     "w": "allopathic",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "phil",
+   "name": "philos · loving",
+   "origin": "greek",
+   "note": "From Greek philos, loving, dear",
+   "words": [
+    {
+     "w": "bibliophile",
+     "lvl": 2
+    },
+    {
+     "w": "philander",
+     "lvl": 3
+    },
+    {
+     "w": "philatelist",
+     "lvl": 3
+    },
+    {
+     "w": "oenophile",
+     "lvl": 4
+    },
+    {
+     "w": "philtre",
+     "lvl": 4
+    },
+    {
+     "w": "philhellene",
+     "lvl": 4
+    },
+    {
+     "w": "anglophile",
+     "lvl": 2
+    },
+    {
+     "w": "philoprogenitive",
+     "lvl": 5
+    },
+    {
+     "w": "philomath",
+     "lvl": 4
+    },
+    {
+     "w": "philanthropic",
+     "lvl": 1
+    }
+   ]
+  },
+  {
+   "id": "chron",
+   "name": "chronos · time",
+   "origin": "greek",
+   "note": "From Greek khronos, time",
+   "words": [
+    {
+     "w": "anachronism",
+     "lvl": 1
+    },
+    {
+     "w": "synchronicity",
+     "lvl": 2
+    },
+    {
+     "w": "synchronous",
+     "lvl": 2
+    },
+    {
+     "w": "chronicle",
+     "lvl": 1
+    },
+    {
+     "w": "chronometer",
+     "lvl": 3
+    },
+    {
+     "w": "diachronic",
+     "lvl": 4
+    },
+    {
+     "w": "chronology",
+     "lvl": 1
+    },
+    {
+     "w": "isochronous",
+     "lvl": 5
+    },
+    {
+     "w": "chronograph",
+     "lvl": 3
+    },
+    {
+     "w": "chronogram",
+     "lvl": 5
+    }
+   ]
+  },
+  {
+   "id": "cracy",
+   "name": "kratos · rule, power",
+   "origin": "greek",
+   "note": "From Greek kratos, strength, rule (-cracy)",
+   "words": [
+    {
+     "w": "plutocracy",
+     "lvl": 3
+    },
+    {
+     "w": "kleptocracy",
+     "lvl": 3
+    },
+    {
+     "w": "plutocrat",
+     "lvl": 3
+    },
+    {
+     "w": "theocracy",
+     "lvl": 2
+    },
+    {
+     "w": "autocracy",
+     "lvl": 2
+    },
+    {
+     "w": "aristocracy",
+     "lvl": 1
+    },
+    {
+     "w": "ochlocracy",
+     "lvl": 5
+    },
+    {
+     "w": "kakistocracy",
+     "lvl": 5
+    },
+    {
+     "w": "gerontocracy",
+     "lvl": 3
+    },
+    {
+     "w": "technocracy",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "archy",
+   "name": "arkhein · to begin, rule",
+   "origin": "greek",
+   "note": "From Greek arkhein, to begin, to rule, and arkhe, beginning",
+   "words": [
+    {
+     "w": "oligarchy",
+     "lvl": 2
+    },
+    {
+     "w": "archaism",
+     "lvl": 3
+    },
+    {
+     "w": "hierarchy",
+     "lvl": 1
+    },
+    {
+     "w": "matriarchy",
+     "lvl": 2
+    },
+    {
+     "w": "archetype",
+     "lvl": 2
+    },
+    {
+     "w": "archaic",
+     "lvl": 1
+    },
+    {
+     "w": "archipelago",
+     "lvl": 1
+    },
+    {
+     "w": "diarchy",
+     "lvl": 4
+    },
+    {
+     "w": "archon",
+     "lvl": 4
+    },
+    {
+     "w": "tetrarch",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "graph",
+   "name": "graphein · to write",
+   "origin": "greek",
+   "note": "From Greek graphein, to write, and gramma, letter",
+   "words": [
+    {
+     "w": "calligraphy",
+     "lvl": 1
+    },
+    {
+     "w": "epigram",
+     "lvl": 2
+    },
+    {
+     "w": "epigraph",
+     "lvl": 3
+    },
+    {
+     "w": "hagiography",
+     "lvl": 4
+    },
+    {
+     "w": "lexicographer",
+     "lvl": 3
+    },
+    {
+     "w": "ideogram",
+     "lvl": 3
+    },
+    {
+     "w": "orthography",
+     "lvl": 3
+    },
+    {
+     "w": "lipogram",
+     "lvl": 5
+    },
+    {
+     "w": "cryptogram",
+     "lvl": 3
+    },
+    {
+     "w": "graphology",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "morph",
+   "name": "morphe · form",
+   "origin": "greek",
+   "note": "From Greek morphe, form, shape",
+   "words": [
+    {
+     "w": "amorphous",
+     "lvl": 2
+    },
+    {
+     "w": "morpheme",
+     "lvl": 3
+    },
+    {
+     "w": "anthropomorphic",
+     "lvl": 2
+    },
+    {
+     "w": "polymorphous",
+     "lvl": 4
+    },
+    {
+     "w": "morphology",
+     "lvl": 3
+    },
+    {
+     "w": "zoomorphic",
+     "lvl": 4
+    },
+    {
+     "w": "isomorphic",
+     "lvl": 4
+    },
+    {
+     "w": "metamorphose",
+     "lvl": 3
+    },
+    {
+     "w": "ectomorph",
+     "lvl": 3
+    },
+    {
+     "w": "dimorphism",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "pan",
+   "name": "pan · all",
+   "origin": "greek",
+   "note": "From Greek pas (pan), all",
+   "words": [
+    {
+     "w": "panacea",
+     "lvl": 1
+    },
+    {
+     "w": "pandemonium",
+     "lvl": 1
+    },
+    {
+     "w": "panoply",
+     "lvl": 3
+    },
+    {
+     "w": "panegyric",
+     "lvl": 4
+    },
+    {
+     "w": "pantheon",
+     "lvl": 1
+    },
+    {
+     "w": "pantechnicon",
+     "lvl": 5
+    },
+    {
+     "w": "pantograph",
+     "lvl": 4
+    },
+    {
+     "w": "panopticon",
+     "lvl": 3
+    },
+    {
+     "w": "panoptic",
+     "lvl": 4
+    },
+    {
+     "w": "pantheism",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "eudys",
+   "name": "eu · dys · good, bad",
+   "origin": "greek",
+   "note": "From Greek eu-, well, good, and dys-, bad, hard",
+   "words": [
+    {
+     "w": "euphemism",
+     "lvl": 1
+    },
+    {
+     "w": "euphoria",
+     "lvl": 1
+    },
+    {
+     "w": "euphuism",
+     "lvl": 5
+    },
+    {
+     "w": "eupeptic",
+     "lvl": 5
+    },
+    {
+     "w": "eudaimonia",
+     "lvl": 4
+    },
+    {
+     "w": "euthanasia",
+     "lvl": 1
+    },
+    {
+     "w": "dysphoria",
+     "lvl": 3
+    },
+    {
+     "w": "dyspeptic",
+     "lvl": 3
+    },
+    {
+     "w": "dystopia",
+     "lvl": 1
+    },
+    {
+     "w": "dysphemism",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "name": "phone · sound, voice",
+   "origin": "greek",
+   "note": "From Greek phone, sound, voice",
+   "words": [
+    {
+     "w": "cacophony",
+     "lvl": 2
+    },
+    {
+     "w": "homophone",
+     "lvl": 1
+    },
+    {
+     "w": "polyphony",
+     "lvl": 3
+    },
+    {
+     "w": "antiphon",
+     "lvl": 4
+    },
+    {
+     "w": "euphony",
+     "lvl": 3
+    },
+    {
+     "w": "phonology",
+     "lvl": 3
+    },
+    {
+     "w": "anglophone",
+     "lvl": 2
+    },
+    {
+     "w": "phoneme",
+     "lvl": 3
+    },
+    {
+     "w": "francophone",
+     "lvl": 2
+    },
+    {
+     "w": "phonetic",
+     "lvl": 1
+    }
+   ]
+  },
+  {
+   "id": "theos",
+   "name": "theos · god",
+   "origin": "greek",
+   "note": "From Greek theos, god",
+   "words": [
+    {
+     "w": "theurgy",
+     "lvl": 5
+    },
+    {
+     "w": "theology",
+     "lvl": 1
+    },
+    {
+     "w": "apotheosis",
+     "lvl": 3
+    },
+    {
+     "w": "polytheism",
+     "lvl": 2
+    },
+    {
+     "w": "monotheism",
+     "lvl": 2
+    },
+    {
+     "w": "theodicy",
+     "lvl": 4
+    },
+    {
+     "w": "theogony",
+     "lvl": 5
+    },
+    {
+     "w": "theophany",
+     "lvl": 5
+    },
+    {
+     "w": "theosophy",
+     "lvl": 4
+    },
+    {
+     "w": "apotheosise",
+     "lvl": 5
+    }
+   ]
+  },
+  {
+   "id": "demos",
+   "name": "demos · the people",
+   "origin": "greek",
+   "note": "From Greek demos, the common people",
+   "words": [
+    {
+     "w": "demagogue",
+     "lvl": 2
+    },
+    {
+     "w": "endemic",
+     "lvl": 2
+    },
+    {
+     "w": "demagoguery",
+     "lvl": 3
+    },
+    {
+     "w": "demotic",
+     "lvl": 4
+    },
+    {
+     "w": "epidemiology",
+     "lvl": 2
+    },
+    {
+     "w": "demiurge",
+     "lvl": 4
+    },
+    {
+     "w": "demography",
+     "lvl": 2
+    },
+    {
+     "w": "demos",
+     "lvl": 3
+    },
+    {
+     "w": "demarchy",
+     "lvl": 5
+    },
+    {
+     "w": "demonym",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "gnosis",
+   "name": "gnosis · knowledge",
+   "origin": "greek",
+   "note": "From Greek gignoskein, to know, and gnosis, knowledge",
+   "words": [
+    {
+     "w": "agnostic",
+     "lvl": 1
+    },
+    {
+     "w": "prognosis",
+     "lvl": 1
+    },
+    {
+     "w": "prosopagnosia",
+     "lvl": 5
+    },
+    {
+     "w": "gnostic",
+     "lvl": 3
+    },
+    {
+     "w": "physiognomy",
+     "lvl": 4
+    },
+    {
+     "w": "gnomic",
+     "lvl": 4
+    },
+    {
+     "w": "gnomon",
+     "lvl": 4
+    },
+    {
+     "w": "prognosticate",
+     "lvl": 3
+    },
+    {
+     "w": "anagnorisis",
+     "lvl": 5
+    },
+    {
+     "w": "gnosis",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "anthrop",
+   "name": "anthropos · human",
+   "origin": "greek",
+   "note": "From Greek anthropos, human being",
+   "words": [
+    {
+     "w": "misanthrope",
+     "lvl": 2
+    },
+    {
+     "w": "lycanthrope",
+     "lvl": 3
+    },
+    {
+     "w": "anthropology",
+     "lvl": 1
+    },
+    {
+     "w": "anthropocentric",
+     "lvl": 3
+    },
+    {
+     "w": "anthropophagy",
+     "lvl": 4
+    },
+    {
+     "w": "anthropoid",
+     "lvl": 3
+    },
+    {
+     "w": "anthropogenic",
+     "lvl": 3
+    },
+    {
+     "w": "misanthropic",
+     "lvl": 2
+    },
+    {
+     "w": "therianthropic",
+     "lvl": 5
+    },
+    {
+     "w": "anthropocene",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "ballein",
+   "name": "ballein · to throw",
+   "origin": "greek",
+   "note": "From Greek ballein, to throw",
+   "words": [
+    {
+     "w": "hyperbole",
+     "lvl": 1
+    },
+    {
+     "w": "parable",
+     "lvl": 1
+    },
+    {
+     "w": "diabolical",
+     "lvl": 2
+    },
+    {
+     "w": "emblematic",
+     "lvl": 2
+    },
+    {
+     "w": "embolism",
+     "lvl": 3
+    },
+    {
+     "w": "palaver",
+     "lvl": 3
+    },
+    {
+     "w": "anabolic",
+     "lvl": 2
+    },
+    {
+     "w": "catabolic",
+     "lvl": 3
+    },
+    {
+     "w": "amphibology",
+     "lvl": 5
+    },
+    {
+     "w": "bolide",
+     "lvl": 5
+    }
+   ]
+  },
+  {
+   "id": "phanein",
+   "name": "phainein · to show",
+   "origin": "greek",
+   "note": "From Greek phainein, to show, bring to light",
+   "words": [
+    {
+     "w": "epiphany",
+     "lvl": 1
+    },
+    {
+     "w": "phantasm",
+     "lvl": 3
+    },
+    {
+     "w": "phosphene",
+     "lvl": 5
+    },
+    {
+     "w": "diaphanous",
+     "lvl": 3
+    },
+    {
+     "w": "sycophant",
+     "lvl": 2
+    },
+    {
+     "w": "hierophant",
+     "lvl": 5
+    },
+    {
+     "w": "phantasmagoria",
+     "lvl": 4
+    },
+    {
+     "w": "fantasia",
+     "lvl": 3
+    },
+    {
+     "w": "phenomenology",
+     "lvl": 5
+    },
+    {
+     "w": "emphatic",
+     "lvl": 1
+    }
+   ]
+  },
+  {
+   "id": "onym",
+   "name": "onoma · name",
+   "origin": "greek",
+   "note": "From Greek onoma (onyma), name",
+   "words": [
+    {
+     "w": "pseudonym",
+     "lvl": 1
+    },
+    {
+     "w": "eponymous",
+     "lvl": 3
+    },
+    {
+     "w": "patronymic",
+     "lvl": 4
+    },
+    {
+     "w": "toponym",
+     "lvl": 4
+    },
+    {
+     "w": "metonymy",
+     "lvl": 5
+    },
+    {
+     "w": "retronym",
+     "lvl": 4
+    },
+    {
+     "w": "onomatopoeia",
+     "lvl": 2
+    },
+    {
+     "w": "onomastics",
+     "lvl": 5
+    },
+    {
+     "w": "paronomasia",
+     "lvl": 5
+    },
+    {
+     "w": "synonymous",
+     "lvl": 1
+    }
+   ]
+  },
+  {
+   "id": "tome",
+   "name": "temnein · to cut",
+   "origin": "greek",
+   "note": "From Greek temnein, to cut, and tome, a cutting",
+   "words": [
+    {
+     "w": "tomography",
+     "lvl": 4
+    },
+    {
+     "w": "dichotomy",
+     "lvl": 2
+    },
+    {
+     "w": "epitome",
+     "lvl": 2
+    },
+    {
+     "w": "tome",
+     "lvl": 3
+    },
+    {
+     "w": "lobotomy",
+     "lvl": 3
+    },
+    {
+     "w": "entomology",
+     "lvl": 2
+    },
+    {
+     "w": "anatomise",
+     "lvl": 3
+    },
+    {
+     "w": "phlebotomy",
+     "lvl": 4
+    },
+    {
+     "w": "trichotomy",
+     "lvl": 4
+    },
+    {
+     "w": "tmesis",
+     "lvl": 5
+    }
+   ]
+  },
+  {
+   "id": "krypt",
+   "name": "kryptos · hidden",
+   "origin": "greek",
+   "note": "From Greek kryptos, hidden",
+   "words": [
+    {
+     "w": "cryptic",
+     "lvl": 2
+    },
+    {
+     "w": "apocryphal",
+     "lvl": 2
+    },
+    {
+     "w": "cryptanalysis",
+     "lvl": 3
+    },
+    {
+     "w": "cryptography",
+     "lvl": 2
+    },
+    {
+     "w": "grotto",
+     "lvl": 1
+    },
+    {
+     "w": "grotesque",
+     "lvl": 1
+    },
+    {
+     "w": "cryptozoology",
+     "lvl": 4
+    },
+    {
+     "w": "cryptogam",
+     "lvl": 5
+    },
+    {
+     "w": "cryptonym",
+     "lvl": 4
+    },
+    {
+     "w": "cryptid",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "theatre",
+   "name": "Greek theatre",
+   "origin": "greek",
+   "note": "Themed: terms from Greek drama and Aristotle's Poetics",
+   "words": [
+    {
+     "w": "catharsis",
+     "lvl": 1
+    },
+    {
+     "w": "hubris",
+     "lvl": 1
+    },
+    {
+     "w": "nemesis",
+     "lvl": 1
+    },
+    {
+     "w": "peripeteia",
+     "lvl": 4
+    },
+    {
+     "w": "hamartia",
+     "lvl": 4
+    },
+    {
+     "w": "deuteragonist",
+     "lvl": 5
+    },
+    {
+     "w": "bathos",
+     "lvl": 4
+    },
+    {
+     "w": "mimesis",
+     "lvl": 5
+    },
+    {
+     "w": "agon",
+     "lvl": 5
+    },
+    {
+     "w": "stichomythia",
+     "lvl": 5
+    }
+   ]
+  },
+  {
+   "id": "rhetoric",
+   "name": "Greek figures of speech",
+   "origin": "greek",
+   "note": "Themed: rhetorical figures named in Greek",
+   "words": [
+    {
+     "w": "litotes",
+     "lvl": 5
+    },
+    {
+     "w": "antithesis",
+     "lvl": 3
+    },
+    {
+     "w": "periphrasis",
+     "lvl": 5
+    },
+    {
+     "w": "synecdoche",
+     "lvl": 4
+    },
+    {
+     "w": "anaphora",
+     "lvl": 4
+    },
+    {
+     "w": "oxymoron",
+     "lvl": 1
+    },
+    {
+     "w": "pleonasm",
+     "lvl": 4
+    },
+    {
+     "w": "catachresis",
+     "lvl": 5
+    },
+    {
+     "w": "chiasmus",
+     "lvl": 5
+    },
+    {
+     "w": "zeugma",
+     "lvl": 5
+    }
+   ]
+  },
+  {
+   "id": "poly",
+   "name": "polys · many",
+   "origin": "greek",
+   "note": "From Greek polys, many, much",
+   "words": [
+    {
+     "w": "polymath",
+     "lvl": 2
+    },
+    {
+     "w": "polyglot",
+     "lvl": 2
+    },
+    {
+     "w": "polygraph",
+     "lvl": 2
+    },
+    {
+     "w": "polysemous",
+     "lvl": 5
+    },
+    {
+     "w": "polyphonic",
+     "lvl": 3
+    },
+    {
+     "w": "polysyllabic",
+     "lvl": 3
+    },
+    {
+     "w": "polyvalent",
+     "lvl": 3
+    },
+    {
+     "w": "polyhedron",
+     "lvl": 2
+    },
+    {
+     "w": "polychromatic",
+     "lvl": 3
+    },
+    {
+     "w": "polyandry",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "polis",
+   "name": "polis · city",
+   "origin": "greek",
+   "note": "From Greek polis, city, and polites, citizen",
+   "words": [
+    {
+     "w": "cosmopolitan",
+     "lvl": 1
+    },
+    {
+     "w": "ecumenopolis",
+     "lvl": 5
+    },
+    {
+     "w": "acropolis",
+     "lvl": 2
+    },
+    {
+     "w": "necropolis",
+     "lvl": 3
+    },
+    {
+     "w": "impolitic",
+     "lvl": 3
+    },
+    {
+     "w": "megalopolis",
+     "lvl": 3
+    },
+    {
+     "w": "cosmopolite",
+     "lvl": 4
+    },
+    {
+     "w": "politic",
+     "lvl": 2
+    },
+    {
+     "w": "polity",
+     "lvl": 3
+    },
+    {
+     "w": "politico",
+     "lvl": 2
+    }
+   ]
+  },
+  {
+   "id": "schools",
+   "name": "Greek schools of thought",
+   "origin": "greek",
+   "note": "Themed: words from Greek philosophy and its schools",
+   "words": [
+    {
+     "w": "stoic",
+     "lvl": 1
+    },
+    {
+     "w": "epistemology",
+     "lvl": 4
+    },
+    {
+     "w": "sceptic",
+     "lvl": 1
+    },
+    {
+     "w": "peripatetic",
+     "lvl": 3
+    },
+    {
+     "w": "eclectic",
+     "lvl": 2
+    },
+    {
+     "w": "dialectic",
+     "lvl": 3
+    },
+    {
+     "w": "hedonist",
+     "lvl": 1
+    },
+    {
+     "w": "sophist",
+     "lvl": 3
+    },
+    {
+     "w": "ataraxia",
+     "lvl": 5
+    },
+    {
+     "w": "epicurean",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "frmanner",
+   "name": "French · poise and manner",
+   "origin": "french",
+   "note": "Themed: borrowed from French",
+   "words": [
+    {
+     "w": "insouciant",
+     "lvl": 3
+    },
+    {
+     "w": "sangfroid",
+     "lvl": 3
+    },
+    {
+     "w": "savoir-faire",
+     "lvl": 3
+    },
+    {
+     "w": "debonair",
+     "lvl": 2
+    },
+    {
+     "w": "aplomb",
+     "lvl": 3
+    },
+    {
+     "w": "panache",
+     "lvl": 2
+    },
+    {
+     "w": "elan",
+     "lvl": 3
+    },
+    {
+     "w": "gauche",
+     "lvl": 3
+    },
+    {
+     "w": "suave",
+     "lvl": 2
+    },
+    {
+     "w": "hauteur",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "frpeople",
+   "name": "French · types of people",
+   "origin": "french",
+   "note": "Themed: borrowed from French",
+   "words": [
+    {
+     "w": "raconteur",
+     "lvl": 3
+    },
+    {
+     "w": "flaneur",
+     "lvl": 4
+    },
+    {
+     "w": "provocateur",
+     "lvl": 3
+    },
+    {
+     "w": "parvenu",
+     "lvl": 4
+    },
+    {
+     "w": "arriviste",
+     "lvl": 4
+    },
+    {
+     "w": "ingenue",
+     "lvl": 3
+    },
+    {
+     "w": "connoisseur",
+     "lvl": 1
+    },
+    {
+     "w": "poseur",
+     "lvl": 3
+    },
+    {
+     "w": "doyen",
+     "lvl": 3
+    },
+    {
+     "w": "bourgeois",
+     "lvl": 2
+    }
+   ]
+  },
+  {
+   "id": "frmood",
+   "name": "French · moods and feelings",
+   "origin": "french",
+   "note": "Themed: borrowed from French",
+   "words": [
+    {
+     "w": "ennui",
+     "lvl": 3
+    },
+    {
+     "w": "malaise",
+     "lvl": 2
+    },
+    {
+     "w": "frisson",
+     "lvl": 3
+    },
+    {
+     "w": "chagrin",
+     "lvl": 2
+    },
+    {
+     "w": "pique",
+     "lvl": 3
+    },
+    {
+     "w": "verve",
+     "lvl": 3
+    },
+    {
+     "w": "tristesse",
+     "lvl": 5
+    },
+    {
+     "w": "amour-propre",
+     "lvl": 4
+    },
+    {
+     "w": "ressentiment",
+     "lvl": 5
+    },
+    {
+     "w": "nonchalance",
+     "lvl": 2
+    }
+   ]
+  },
+  {
+   "id": "frwit",
+   "name": "French · wit and talk",
+   "origin": "french",
+   "note": "Themed: borrowed from French",
+   "words": [
+    {
+     "w": "repartee",
+     "lvl": 3
+    },
+    {
+     "w": "badinage",
+     "lvl": 4
+    },
+    {
+     "w": "persiflage",
+     "lvl": 5
+    },
+    {
+     "w": "raillery",
+     "lvl": 3
+    },
+    {
+     "w": "riposte",
+     "lvl": 3
+    },
+    {
+     "w": "gaffe",
+     "lvl": 1
+    },
+    {
+     "w": "causerie",
+     "lvl": 5
+    },
+    {
+     "w": "bonhomie",
+     "lvl": 3
+    },
+    {
+     "w": "camaraderie",
+     "lvl": 1
+    },
+    {
+     "w": "rapport",
+     "lvl": 1
+    }
+   ]
+  },
+  {
+   "id": "frpolitics",
+   "name": "French · power and politics",
+   "origin": "french",
+   "note": "Themed: borrowed from French",
+   "words": [
+    {
+     "w": "emigre",
+     "lvl": 3
+    },
+    {
+     "w": "jacquerie",
+     "lvl": 5
+    },
+    {
+     "w": "detente",
+     "lvl": 3
+    },
+    {
+     "w": "rapprochement",
+     "lvl": 4
+    },
+    {
+     "w": "frondeur",
+     "lvl": 5
+    },
+    {
+     "w": "laissez-faire",
+     "lvl": 3
+    },
+    {
+     "w": "dirigisme",
+     "lvl": 5
+    },
+    {
+     "w": "demarche",
+     "lvl": 5
+    },
+    {
+     "w": "coterie",
+     "lvl": 4
+    },
+    {
+     "w": "lese-majesty",
+     "lvl": 5
+    }
+   ]
+  },
+  {
+   "id": "frart",
+   "name": "French · art and style",
+   "origin": "french",
+   "note": "Themed: borrowed from French",
+   "words": [
+    {
+     "w": "avant-garde",
+     "lvl": 2
+    },
+    {
+     "w": "oeuvre",
+     "lvl": 3
+    },
+    {
+     "w": "pastiche",
+     "lvl": 3
+    },
+    {
+     "w": "vignette",
+     "lvl": 2
+    },
+    {
+     "w": "milieu",
+     "lvl": 3
+    },
+    {
+     "w": "cachet",
+     "lvl": 3
+    },
+    {
+     "w": "denouement",
+     "lvl": 4
+    },
+    {
+     "w": "decoupage",
+     "lvl": 4
+    },
+    {
+     "w": "outre",
+     "lvl": 4
+    },
+    {
+     "w": "metier",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "frfood",
+   "name": "French · the table",
+   "origin": "french",
+   "note": "Themed: borrowed from French",
+   "words": [
+    {
+     "w": "gourmand",
+     "lvl": 3
+    },
+    {
+     "w": "piquant",
+     "lvl": 3
+    },
+    {
+     "w": "soupcon",
+     "lvl": 4
+    },
+    {
+     "w": "amuse-bouche",
+     "lvl": 3
+    },
+    {
+     "w": "degustation",
+     "lvl": 3
+    },
+    {
+     "w": "digestif",
+     "lvl": 3
+    },
+    {
+     "w": "gastronome",
+     "lvl": 3
+    },
+    {
+     "w": "aperitif",
+     "lvl": 2
+    },
+    {
+     "w": "terroir",
+     "lvl": 4
+    },
+    {
+     "w": "comestible",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "frwar",
+   "name": "French · war and manoeuvre",
+   "origin": "french",
+   "note": "Themed: borrowed from French",
+   "words": [
+    {
+     "w": "melee",
+     "lvl": 3
+    },
+    {
+     "w": "sortie",
+     "lvl": 4
+    },
+    {
+     "w": "reconnaissance",
+     "lvl": 1
+    },
+    {
+     "w": "enfilade",
+     "lvl": 5
+    },
+    {
+     "w": "materiel",
+     "lvl": 4
+    },
+    {
+     "w": "echelon",
+     "lvl": 3
+    },
+    {
+     "w": "fusillade",
+     "lvl": 4
+    },
+    {
+     "w": "debacle",
+     "lvl": 1
+    },
+    {
+     "w": "redoubt",
+     "lvl": 4
+    },
+    {
+     "w": "bivouac",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "frlove",
+   "name": "French · love and intrigue",
+   "origin": "french",
+   "note": "Themed: borrowed from French",
+   "words": [
+    {
+     "w": "liaison",
+     "lvl": 2
+    },
+    {
+     "w": "paramour",
+     "lvl": 4
+    },
+    {
+     "w": "assignation",
+     "lvl": 3
+    },
+    {
+     "w": "tete-a-tete",
+     "lvl": 3
+    },
+    {
+     "w": "roue",
+     "lvl": 4
+    },
+    {
+     "w": "coquette",
+     "lvl": 3
+    },
+    {
+     "w": "billet-doux",
+     "lvl": 5
+    },
+    {
+     "w": "dalliance",
+     "lvl": 3
+    },
+    {
+     "w": "beau",
+     "lvl": 2
+    },
+    {
+     "w": "trousseau",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "frplace",
+   "name": "French · places and rooms",
+   "origin": "french",
+   "note": "Themed: borrowed from French",
+   "words": [
+    {
+     "w": "cul-de-sac",
+     "lvl": 1
+    },
+    {
+     "w": "impasse",
+     "lvl": 2
+    },
+    {
+     "w": "porte-cochere",
+     "lvl": 5
+    },
+    {
+     "w": "esplanade",
+     "lvl": 3
+    },
+    {
+     "w": "atelier",
+     "lvl": 3
+    },
+    {
+     "w": "auberge",
+     "lvl": 4
+    },
+    {
+     "w": "banlieue",
+     "lvl": 5
+    },
+    {
+     "w": "pied-a-terre",
+     "lvl": 4
+    },
+    {
+     "w": "boudoir",
+     "lvl": 3
+    },
+    {
+     "w": "oubliette",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "demind",
+   "name": "German · mind and mood",
+   "origin": "germanic",
+   "note": "Themed: loanwords from German",
+   "words": [
+    {
+     "w": "zeitgeist",
+     "lvl": 2
+    },
+    {
+     "w": "schadenfreude",
+     "lvl": 2
+    },
+    {
+     "w": "sitzfleisch",
+     "lvl": 5
+    },
+    {
+     "w": "weltschmerz",
+     "lvl": 4
+    },
+    {
+     "w": "gestalt",
+     "lvl": 3
+    },
+    {
+     "w": "wanderlust",
+     "lvl": 2
+    },
+    {
+     "w": "doppelganger",
+     "lvl": 2
+    },
+    {
+     "w": "gemutlichkeit",
+     "lvl": 5
+    },
+    {
+     "w": "weltanschauung",
+     "lvl": 5
+    },
+    {
+     "w": "schwarmerei",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "deculture",
+   "name": "German · culture and politics",
+   "origin": "germanic",
+   "note": "Themed: loanwords from German",
+   "words": [
+    {
+     "w": "kitsch",
+     "lvl": 2
+    },
+    {
+     "w": "ersatz",
+     "lvl": 3
+    },
+    {
+     "w": "realpolitik",
+     "lvl": 3
+    },
+    {
+     "w": "leitmotif",
+     "lvl": 3
+    },
+    {
+     "w": "hinterland",
+     "lvl": 2
+    },
+    {
+     "w": "verboten",
+     "lvl": 3
+    },
+    {
+     "w": "putsch",
+     "lvl": 3
+    },
+    {
+     "w": "diktat",
+     "lvl": 4
+    },
+    {
+     "w": "bildungsroman",
+     "lvl": 4
+    },
+    {
+     "w": "wunderkind",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "oeadverb",
+   "name": "Old English · archaic adverbs",
+   "origin": "germanic",
+   "note": "Themed: old adverbs and conjunctions built from Old English parts",
+   "words": [
+    {
+     "w": "erstwhile",
+     "lvl": 2
+    },
+    {
+     "w": "henceforth",
+     "lvl": 2
+    },
+    {
+     "w": "hitherto",
+     "lvl": 2
+    },
+    {
+     "w": "whence",
+     "lvl": 3
+    },
+    {
+     "w": "wherewithal",
+     "lvl": 3
+    },
+    {
+     "w": "forthwith",
+     "lvl": 3
+    },
+    {
+     "w": "whither",
+     "lvl": 3
+    },
+    {
+     "w": "betwixt",
+     "lvl": 3
+    },
+    {
+     "w": "forsooth",
+     "lvl": 3
+    },
+    {
+     "w": "albeit",
+     "lvl": 1
+    }
+   ]
+  },
+  {
+   "id": "norse",
+   "name": "Old Norse · loanwords",
+   "origin": "germanic",
+   "note": "Themed: words borrowed from Old Norse",
+   "words": [
+    {
+     "w": "kenning",
+     "lvl": 4
+    },
+    {
+     "w": "hustings",
+     "lvl": 3
+    },
+    {
+     "w": "gainsay",
+     "lvl": 4
+    },
+    {
+     "w": "hapless",
+     "lvl": 2
+    },
+    {
+     "w": "wassail",
+     "lvl": 4
+    },
+    {
+     "w": "mawkish",
+     "lvl": 3
+    },
+    {
+     "w": "thrall",
+     "lvl": 3
+    },
+    {
+     "w": "scathing",
+     "lvl": 1
+    },
+    {
+     "w": "midden",
+     "lvl": 4
+    },
+    {
+     "w": "gormless",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "oeverb",
+   "name": "Old English · be- and for- verbs",
+   "origin": "germanic",
+   "note": "Themed: Old English verbs, many with the be- and for- prefixes",
+   "words": [
+    {
+     "w": "beseech",
+     "lvl": 3
+    },
+    {
+     "w": "bequeath",
+     "lvl": 1
+    },
+    {
+     "w": "forswear",
+     "lvl": 4
+    },
+    {
+     "w": "forbear",
+     "lvl": 3
+    },
+    {
+     "w": "betoken",
+     "lvl": 4
+    },
+    {
+     "w": "bespeak",
+     "lvl": 4
+    },
+    {
+     "w": "beholden",
+     "lvl": 3
+    },
+    {
+     "w": "behove",
+     "lvl": 4
+    },
+    {
+     "w": "forsake",
+     "lvl": 1
+    },
+    {
+     "w": "wend",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "oecharacter",
+   "name": "Old English · character",
+   "origin": "germanic",
+   "note": "Themed: words for character and looks from Old English and Norse",
+   "words": [
+    {
+     "w": "wanton",
+     "lvl": 3
+    },
+    {
+     "w": "uncouth",
+     "lvl": 2
+    },
+    {
+     "w": "lissom",
+     "lvl": 4
+    },
+    {
+     "w": "unkempt",
+     "lvl": 2
+    },
+    {
+     "w": "fulsome",
+     "lvl": 4
+    },
+    {
+     "w": "wizened",
+     "lvl": 3
+    },
+    {
+     "w": "winsome",
+     "lvl": 3
+    },
+    {
+     "w": "ungainly",
+     "lvl": 2
+    },
+    {
+     "w": "forlorn",
+     "lvl": 2
+    },
+    {
+     "w": "unwonted",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "oehall",
+   "name": "Old English · kin and hall",
+   "origin": "germanic",
+   "note": "Themed: old social words from Old English",
+   "words": [
+    {
+     "w": "kith",
+     "lvl": 4
+    },
+    {
+     "w": "lickspittle",
+     "lvl": 5
+    },
+    {
+     "w": "thane",
+     "lvl": 4
+    },
+    {
+     "w": "churlish",
+     "lvl": 3
+    },
+    {
+     "w": "wight",
+     "lvl": 4
+    },
+    {
+     "w": "bairn",
+     "lvl": 3
+    },
+    {
+     "w": "hussy",
+     "lvl": 3
+    },
+    {
+     "w": "husbandry",
+     "lvl": 2
+    },
+    {
+     "w": "moot",
+     "lvl": 3
+    },
+    {
+     "w": "reeve",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "oeland",
+   "name": "Old English · land and sky",
+   "origin": "germanic",
+   "note": "Themed: landscape and weather words from Old English and Norse",
+   "words": [
+    {
+     "w": "fen",
+     "lvl": 2
+    },
+    {
+     "w": "wold",
+     "lvl": 4
+    },
+    {
+     "w": "tarn",
+     "lvl": 4
+    },
+    {
+     "w": "heath",
+     "lvl": 2
+    },
+    {
+     "w": "firth",
+     "lvl": 4
+    },
+    {
+     "w": "gloaming",
+     "lvl": 4
+    },
+    {
+     "w": "lea",
+     "lvl": 4
+    },
+    {
+     "w": "sward",
+     "lvl": 4
+    },
+    {
+     "w": "welkin",
+     "lvl": 5
+    },
+    {
+     "w": "rime",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "dutch",
+   "name": "Dutch · loanwords",
+   "origin": "germanic",
+   "note": "Themed: words borrowed from Dutch",
+   "words": [
+    {
+     "w": "maelstrom",
+     "lvl": 3
+    },
+    {
+     "w": "poppycock",
+     "lvl": 3
+    },
+    {
+     "w": "foist",
+     "lvl": 3
+    },
+    {
+     "w": "filibuster",
+     "lvl": 2
+    },
+    {
+     "w": "freebooter",
+     "lvl": 3
+    },
+    {
+     "w": "wiseacre",
+     "lvl": 4
+    },
+    {
+     "w": "furlough",
+     "lvl": 3
+    },
+    {
+     "w": "brackish",
+     "lvl": 3
+    },
+    {
+     "w": "boorish",
+     "lvl": 2
+    },
+    {
+     "w": "keelhaul",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "yiddish",
+   "name": "Yiddish · from German roots",
+   "origin": "germanic",
+   "note": "Themed: Yiddish words of German origin",
+   "words": [
+    {
+     "w": "kvetch",
+     "lvl": 3
+    },
+    {
+     "w": "schlep",
+     "lvl": 2
+    },
+    {
+     "w": "shtick",
+     "lvl": 2
+    },
+    {
+     "w": "kibitzer",
+     "lvl": 4
+    },
+    {
+     "w": "schmaltz",
+     "lvl": 3
+    },
+    {
+     "w": "schlimazel",
+     "lvl": 4
+    },
+    {
+     "w": "dreck",
+     "lvl": 4
+    },
+    {
+     "w": "shtetl",
+     "lvl": 4
+    },
+    {
+     "w": "kvell",
+     "lvl": 5
+    },
+    {
+     "w": "mensch",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "mytha",
+   "name": "Eponyms · myths",
+   "origin": "other",
+   "note": "Themed: words from gods and heroes of Greek and Roman myth",
+   "words": [
+    {
+     "w": "mercurial",
+     "lvl": 2
+    },
+    {
+     "w": "jovial",
+     "lvl": 2
+    },
+    {
+     "w": "saturnine",
+     "lvl": 4
+    },
+    {
+     "w": "protean",
+     "lvl": 4
+    },
+    {
+     "w": "stentorian",
+     "lvl": 4
+    },
+    {
+     "w": "procrustean",
+     "lvl": 5
+    },
+    {
+     "w": "sisyphean",
+     "lvl": 4
+    },
+    {
+     "w": "tantalise",
+     "lvl": 2
+    },
+    {
+     "w": "bacchanalian",
+     "lvl": 4
+    },
+    {
+     "w": "herculean",
+     "lvl": 1
+    }
+   ]
+  },
+  {
+   "id": "mythb",
+   "name": "Eponyms · more myths",
+   "origin": "other",
+   "note": "Themed: words from figures of Greek myth, epic and legend",
+   "words": [
+    {
+     "w": "promethean",
+     "lvl": 4
+    },
+    {
+     "w": "chimerical",
+     "lvl": 4
+    },
+    {
+     "w": "hermetic",
+     "lvl": 3
+    },
+    {
+     "w": "halcyon",
+     "lvl": 3
+    },
+    {
+     "w": "myrmidon",
+     "lvl": 4
+    },
+    {
+     "w": "cassandra",
+     "lvl": 3
+    },
+    {
+     "w": "aphrodisiac",
+     "lvl": 2
+    },
+    {
+     "w": "hector",
+     "lvl": 4
+    },
+    {
+     "w": "nestor",
+     "lvl": 4
+    },
+    {
+     "w": "adonis",
+     "lvl": 2
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "name": "Eponyms · real people",
+   "origin": "other",
+   "note": "Themed: words from the names of real people",
+   "words": [
+    {
+     "w": "draconian",
+     "lvl": 1
+    },
+    {
+     "w": "chauvinist",
+     "lvl": 2
+    },
+    {
+     "w": "pinchbeck",
+     "lvl": 5
+    },
+    {
+     "w": "machiavellian",
+     "lvl": 1
+    },
+    {
+     "w": "philippic",
+     "lvl": 4
+    },
+    {
+     "w": "bowdlerise",
+     "lvl": 4
+    },
+    {
+     "w": "martinet",
+     "lvl": 4
+    },
+    {
+     "w": "quisling",
+     "lvl": 4
+    },
+    {
+     "w": "gerrymander",
+     "lvl": 3
+    },
+    {
+     "w": "pyrrhic",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "fiction",
+   "name": "Eponyms · fiction",
+   "origin": "other",
+   "note": "Themed: words from characters in books and poems",
+   "words": [
+    {
+     "w": "quixotic",
+     "lvl": 3
+    },
+    {
+     "w": "malapropism",
+     "lvl": 3
+    },
+    {
+     "w": "pollyanna",
+     "lvl": 3
+    },
+    {
+     "w": "panglossian",
+     "lvl": 5
+    },
+    {
+     "w": "lilliputian",
+     "lvl": 3
+    },
+    {
+     "w": "lothario",
+     "lvl": 3
+    },
+    {
+     "w": "gargantuan",
+     "lvl": 1
+    },
+    {
+     "w": "rodomontade",
+     "lvl": 5
+    },
+    {
+     "w": "pander",
+     "lvl": 2
+    },
+    {
+     "w": "svengali",
+     "lvl": 3
+    }
+   ]
+  },
+  {
+   "id": "places",
+   "name": "Eponyms · places",
+   "origin": "other",
+   "note": "Themed: words from real and mythic places",
+   "words": [
+    {
+     "w": "laconic",
+     "lvl": 3
+    },
+    {
+     "w": "spartan",
+     "lvl": 1
+    },
+    {
+     "w": "sybarite",
+     "lvl": 4
+    },
+    {
+     "w": "bedlam",
+     "lvl": 2
+    },
+    {
+     "w": "donnybrook",
+     "lvl": 4
+    },
+    {
+     "w": "shanghai",
+     "lvl": 3
+    },
+    {
+     "w": "bunkum",
+     "lvl": 3
+    },
+    {
+     "w": "byzantine",
+     "lvl": 2
+    },
+    {
+     "w": "stygian",
+     "lvl": 4
+    },
+    {
+     "w": "sardonic",
+     "lvl": 2
+    }
+   ]
+  },
+  {
+   "id": "bible",
+   "name": "Eponyms · Bible and saints",
+   "origin": "other",
+   "note": "Themed: words from the Bible, its people, and saints",
+   "words": [
+    {
+     "w": "maudlin",
+     "lvl": 3
+    },
+    {
+     "w": "tawdry",
+     "lvl": 3
+    },
+    {
+     "w": "philistine",
+     "lvl": 2
+    },
+    {
+     "w": "jeremiad",
+     "lvl": 4
+    },
+    {
+     "w": "jezebel",
+     "lvl": 3
+    },
+    {
+     "w": "pharisaical",
+     "lvl": 5
+    },
+    {
+     "w": "mammon",
+     "lvl": 3
+    },
+    {
+     "w": "shibboleth",
+     "lvl": 4
+    },
+    {
+     "w": "solomonic",
+     "lvl": 4
+    },
+    {
+     "w": "simony",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "arabic",
+   "name": "Arabic · loanwords",
+   "origin": "other",
+   "note": "Themed: words that came into English from Arabic",
+   "words": [
+    {
+     "w": "nadir",
+     "lvl": 3
+    },
+    {
+     "w": "zenith",
+     "lvl": 1
+    },
+    {
+     "w": "elixir",
+     "lvl": 2
+    },
+    {
+     "w": "talisman",
+     "lvl": 2
+    },
+    {
+     "w": "garble",
+     "lvl": 3
+    },
+    {
+     "w": "alembic",
+     "lvl": 5
+    },
+    {
+     "w": "mufti",
+     "lvl": 4
+    },
+    {
+     "w": "alcove",
+     "lvl": 2
+    },
+    {
+     "w": "kismet",
+     "lvl": 2
+    },
+    {
+     "w": "minaret",
+     "lvl": 2
+    }
+   ]
+  },
+  {
+   "id": "southasia",
+   "name": "South Asia and Persia · loanwords",
+   "origin": "other",
+   "note": "Themed: from Sanskrit, Hindi, Urdu, Telugu and Persian",
+   "words": [
+    {
+     "w": "juggernaut",
+     "lvl": 1
+    },
+    {
+     "w": "pundit",
+     "lvl": 1
+    },
+    {
+     "w": "nabob",
+     "lvl": 4
+    },
+    {
+     "w": "satrap",
+     "lvl": 4
+    },
+    {
+     "w": "doolally",
+     "lvl": 4
+    },
+    {
+     "w": "pukka",
+     "lvl": 3
+    },
+    {
+     "w": "mandarin",
+     "lvl": 3
+    },
+    {
+     "w": "chintzy",
+     "lvl": 3
+    },
+    {
+     "w": "mogul",
+     "lvl": 2
+    },
+    {
+     "w": "caravanserai",
+     "lvl": 4
+    }
+   ]
+  },
+  {
+   "id": "farflung",
+   "name": "Asia, Russia, Oceania, Americas · loanwords",
+   "origin": "other",
+   "note": "Themed: from Chinese, Japanese, Russian, Malay, Tagalog, Polynesian, Algonquian, Chinook Jargon and Aboriginal languages",
+   "words": [
+    {
+     "w": "kowtow",
+     "lvl": 3
+    },
+    {
+     "w": "potlatch",
+     "lvl": 4
+    },
+    {
+     "w": "boondocks",
+     "lvl": 3
+    },
+    {
+     "w": "amok",
+     "lvl": 2
+    },
+    {
+     "w": "apparatchik",
+     "lvl": 4
+    },
+    {
+     "w": "mugwump",
+     "lvl": 4
+    },
+    {
+     "w": "honcho",
+     "lvl": 2
+    },
+    {
+     "w": "intelligentsia",
+     "lvl": 2
+    },
+    {
+     "w": "kahuna",
+     "lvl": 3
+    },
+    {
+     "w": "galah",
+     "lvl": 2
+    }
+   ]
+  },
+  {
+   "id": "italspan",
+   "name": "Italian and Spanish · loanwords",
+   "origin": "other",
+   "note": "Themed: words borrowed from Italian and Spanish",
+   "words": [
+    {
+     "w": "dilettante",
+     "lvl": 2
+    },
+    {
+     "w": "imbroglio",
+     "lvl": 4
+    },
+    {
+     "w": "peccadillo",
+     "lvl": 3
+    },
+    {
+     "w": "grandee",
+     "lvl": 4
+    },
+    {
+     "w": "chiaroscuro",
+     "lvl": 3
+    },
+    {
+     "w": "inamorata",
+     "lvl": 4
+    },
+    {
+     "w": "cognoscenti",
+     "lvl": 4
+    },
+    {
+     "w": "sprezzatura",
+     "lvl": 5
+    },
+    {
+     "w": "bravura",
+     "lvl": 3
+    },
+    {
+     "w": "aficionado",
+     "lvl": 2
+    }
+   ]
+  }
+ ]
+}
