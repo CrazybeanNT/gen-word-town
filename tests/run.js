@@ -124,6 +124,19 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       assert.strictEqual(gap.opts.filter(o => o.ok).length, 1);
     }
   });
+  test('session: Fill the gap rotates through every sentence a word has', () => {
+    const w = data.words[0], keep = w.gaps;
+    w.gaps = ['First extra ___ here.', 'Second extra ___ here.'];
+    try {
+      const seen = new Set();
+      for (let i = 0; i < 60; i++) { const q = S.buildQuestion({ w: w.w, type: 'gap' }, data); seen.add(q.before + '|' + q.after); }
+      assert.strictEqual(seen.size, 3);
+      assert.ok(seen.has('First extra | here.') && seen.has(w.gap.split('___').join('|')));
+      w.gaps = ['She signed an ___ today.', 'A ___ came.'];
+      const fronts = new Set(); for (let i = 0; i < 60; i++) fronts.add(S.buildQuestion({ w: w.w, type: 'gap' }, data).before);
+      assert.ok(fronts.has('She signed a(n) ') && fronts.has('A(n) ')); // the article never hints at the answer
+    } finally { if (keep === undefined) delete w.gaps; else w.gaps = keep; }
+  });
   test('session: wrong answers never include synonyms of the target (noxious / nocuous)', () => {
     // fixture pair (the word lists may change): nocuous lists noxious as a synonym and both share "harmful"
     const fx = [

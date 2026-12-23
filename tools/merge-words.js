@@ -54,6 +54,7 @@ for (const w of words) {
   for (const k of ['pos', 'say', 'm', 'ex', 'gap']) if (typeof w[k] !== 'string' || !w[k]) warnings.push(w.w + ': missing ' + k);
   if (!(w.lvl >= 1 && w.lvl <= 5)) warnings.push(w.w + ': lvl should be 1-5');
   if (typeof w.gap === 'string' && w.gap.split('___').length !== 2) warnings.push(w.w + ': gap needs exactly one ___');
+  if (w.gaps !== undefined && (!Array.isArray(w.gaps) || w.gaps.some(g => typeof g !== 'string' || g.split('___').length !== 2))) warnings.push(w.w + ': each of gaps needs one ___');
   for (const k of ['syn', 'ant', 'near']) if (!Array.isArray(w[k]) || w[k].some(x => !x || !x.w || !x.m)) warnings.push(w.w + ': bad ' + k);
 }
 if (new Set(fakes).size !== fakes.length) warnings.push('duplicate fakes');
