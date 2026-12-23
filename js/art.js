@@ -439,7 +439,7 @@ function opsSvg(ops) {
   var seen = [], ids = [];
   return ops.map(function (o) {
     if (o.st === 'end') return '</g>';
-    if (o.st === 'tx') return '<text x="' + n1(o.x) + '" y="' + n1(o.y) + '" fill="' + o.c + '" stroke="none" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" text-anchor="middle">' + o.t + '</text>';
+    if (o.st === 'tx') return '<text y="' + o.dy + '" transform="translate(' + n1(o.x) + ' ' + n1(o.y) + ') matrix(1 ' + o.k.toFixed(3) + ' 0 1 0 0)" fill="' + o.c + '" stroke="none" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" text-anchor="middle">' + o.t + '</text>';
     if (o.st === 'clip') { var n = seen.indexOf(o), id = n < 0 ? 'wtc' + (++CLIPS) : ids[n]; if (n >= 0) return '<g clip-path="url(#' + id + ')">'; seen.push(o); ids.push(id); return '<clipPath id="' + id + '">' + o.d.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</clipPath><g clip-path="url(#' + id + ')">'; }
     var t = sty(o.st); return '<path d="' + o.d + '" fill="' + t[0] + '"' + (t[1] !== 1 ? ' fill-opacity="' + t[1] + '"' : '') + ' stroke="' + t[2] + '"/>';
   }).join('');
@@ -544,42 +544,61 @@ function paintGrid(ops) {
   }
   return r;
 }
-// share of a w x h box centred at x, y, widened by m, that lies on a building's paint, leaving out what the paint in front hides
-function onPaint(r, x, y, w, h, m, front) {
-  if (!r) return 0;
-  var n = 0, all = 0, i, j;
-  function on(g, px, py) { var gx = Math.round((px - g.x0) / g.S), gy = Math.round((py - g.y0) / g.S); return gx >= 0 && gy >= 0 && gx < g.w && gy < g.h && g.bits[gy * g.w + gx]; }
-  for (j = -h / 2 - m; j <= h / 2 + m; j += 2) for (i = -w / 2 - m; i <= w / 2 + m; i += 2) { all++; if (on(r, x + i, y + j) && !(front && on(front, x + i, y + j))) n++; }
-  return n / all;
+var WOOD = '#8A5A2E';
+function onG(g, x, y) { if (!g) return 0; var gx = Math.round((x - g.x0) / g.S), gy = Math.round((y - g.y0) / g.S); return gx >= 0 && gy >= 0 && gx < g.w && gy < g.h ? g.bits[gy * g.w + gx] : 0; }
+function baseAt(g, x) { var gx = Math.round((x - g.x0) / g.S), j; if (!g || gx < 0 || gx >= g.w) return null; for (j = g.h - 1; j >= 0; j--) if (g.bits[j * g.w + gx]) return g.y0 + j * g.S; return null; }
+function corners(x, y, w, h, k) { return [[x - w / 2, y - h / 2 - k * w / 2], [x + w / 2, y - h / 2 + k * w / 2], [x + w / 2, y + h / 2 + k * w / 2], [x - w / 2, y + h / 2 - k * w / 2]]; }
+function para(x, y, w, h, k) { // a w x h board centred at x, y, its level edges sloping k
+  return 'M' + n1(x - w / 2) + ' ' + n1(y - h / 2 - k * w / 2) + 'L' + n1(x + w / 2) + ' ' + n1(y - h / 2 + k * w / 2) + 'L' + n1(x + w / 2) + ' ' + n1(y + h / 2 + k * w / 2) + 'L' + n1(x - w / 2) + ' ' + n1(y + h / 2 - k * w / 2) + 'z';
 }
-// a plot's sign board: low on its own walls when the building is big enough to carry it, else on a post beside it;
-// either way clear of every neighbour's drawing, in front of it or behind, and of every board already placed
-function boardSpot(p, plots, w, taken) {
-  var best = null, dx, dy, k, area = 0, others = plots.filter(function (o) { return o !== p && o.paint && Math.abs(o.x - p.x) < 150 && Math.abs(o.y - p.y) < 150; });
-  for (k = 0; p.n && k < p.paint.bits.length; k++) area += p.paint.bits[k] * p.paint.S * p.paint.S;
-  [area && w * 17 <= 0.3 * area, false].forEach(function (wall) {
-    if (best && best.sc < 100) return;
-    for (dy = wall ? -120 : -60; dy <= (wall ? -4 : 12); dy += 3) for (dx = wall ? -40 : -70; dx <= (wall ? 40 : 70); dx += 3) {
-      var x = p.x + dx, y = p.y + dy, o = 0, own = onPaint(p.paint, x, y, w, 17, 0);
-      if (wall && own < 0.6) continue;
-      for (k = 0; k < others.length; k++) o = Math.max(o, onPaint(others[k].paint, x, y, w, 17, 3, others[k].y < p.y ? p.paint : null));
-      if (taken.some(function (t) { return Math.abs(t.x - x) < (t.w + w) / 2 + 4 && Math.abs(t.y - y) < 21; })) o += 1;
-      var sc = (o ? 1e4 + o * 100 : 0) + (wall ? (1 - own) * 30 : own * 60) + Math.abs(dy + 16) * 0.6 + Math.abs(dx - 8) * 0.4;
-      if (!best || sc < best.sc) best = { x: x, y: y, sc: sc, wall: wall };
+var POSTS = []; (function () { for (var t = 0; t <= 60; t += 2) for (var dy = -20; dy <= 20; dy += 2) [-1, 1].forEach(function (side) { [15, 9, 24, 34].forEach(function (pl, i) { POSTS.push([side, t, dy, t + Math.abs(dy) * 2 + i * 8, pl, side]); POSTS.push([side, t, dy, t + Math.abs(dy) * 2 + i * 8 + 6, pl, -side]); }); }); POSTS.sort(function (a, b) { return a[3] - b[3]; }); })();
+// who holds each 3px cell of the map: a building's drawing (a cell wider all round: its grid is coarse), the fog, a placed sign
+function roomGrid(plots, clouds) {
+  var S = 3, cw = Math.ceil(W / S) + 1, ch = Math.ceil(H / S) + 1, R = { S: S, cw: cw, own: new Int16Array(cw * ch).fill(-1), fog: new Uint8Array(cw * ch), tk: new Uint8Array(cw * ch) };
+  R.at = function (x, y) { var cx = Math.round(x / S), cy = Math.round(y / S); return cx < 0 || cy < 0 || cx >= cw || cy >= ch ? -1 : cy * cw + cx; };
+  plots.forEach(function (p, id) {
+    var r = p.paint, i, a, b; if (!r) return;
+    for (i = 0; i < r.bits.length; i++) if (r.bits[i]) for (a = -S; a <= S; a += S) for (b = -S; b <= S; b += S) {
+      var c = R.at(r.x0 + (i % r.w) * r.S + a, r.y0 + Math.floor(i / r.w) * r.S + b); if (c >= 0) R.own[c] = R.own[c] === -1 || R.own[c] === id ? id : -2;
     }
   });
-  return { x: best.x, y: best.y, w: w, post: best.wall ? 0 : p.y + 2 - best.y - 8.5 };
+  clouds.forEach(function (f) { var x, y, m = f[2] + 3; for (y = f[1] - m; y <= f[1] + m; y += S) for (x = f[0] - m; x <= f[0] + m; x += S) if (Math.hypot(x - f[0], y - f[1]) < m) { var c = R.at(x, y); if (c >= 0) R.fog[c] = 1; } });
+  R.take = function (shape) { shape.forEach(function (P) { var b = spread([{ p: P }]), x, y; for (y = b.y0; y <= b.y1; y += S) for (x = b.x0; x <= b.x1; x += S) if (inside(P, x, y)) { var c = R.at(x, y); if (c >= 0) R.tk[c] = 1; } }); };
+  return R;
+}
+function postSpot(p, id, w, room, ground) {
+  var g = p.paint, h = 17, best = null, n, xx, gy0 = p.y - 2;
+  if (p.n) for (xx = p.x - 30; xx <= p.x + 30; xx += 3) { var bb = baseAt(g, xx); if (bb != null && bb > gy0) gy0 = bb; }
+  for (n = 0; n < POSTS.length && !(best && best.sc < 1e4); n++) {
+    var c = POSTS[n], x = p.x + c[0] * c[1], gy = gy0 + c[2], k = c[5] < 0 ? K : -K, y = gy - c[4] - h / 2, cost = c[3], bad = 0, u, v, q;
+    if (p.n && (onG(g, x, gy) || onG(g, x, gy - 6))) cost += 40; // standing in front of its own walls is fine, but open ground reads better
+    if (best && cost >= best.sc) continue;
+    if (!ground.some(function (D) { return inside(D, x, gy); })) bad++;
+    var pts = [[x - 7, gy], [x + 7, gy], [x, gy + 3.2]], nu = Math.ceil(w / 4);
+    for (u = 0; u <= nu; u++) for (v = -1; v <= 1; v += 0.5) pts.push([x + (u / nu - 0.5) * (w + 2), y + v * (h + 2) / 2 + k * (u / nu - 0.5) * (w + 2)]);
+    for (v = gy + 2; v > y; v -= 3) pts.push([x - 2, v], [x + 2, v]);
+    for (q = 0; q < pts.length && !(best && bad * 1e4 + cost >= best.sc); q++) {
+      var cl = room.at(pts[q][0], pts[q][1]); if (cl < 0) { bad += 10; continue; }
+      bad += room.fog[cl] * 10 + room.tk[cl] + (room.own[cl] !== -1 && room.own[cl] !== id ? 1 : 0);
+    }
+    if (!best || bad * 1e4 + cost < best.sc) best = { sc: bad * 1e4 + cost, x: x, y: y, gy: gy, k: k, w: w };
+  }
+  var b = best; b.face = [b.x - w / 2 - 2, b.y - h / 2 - K * w / 2 - 2, b.x + w / 2 + 2, b.y + h / 2 + K * w / 2]; b.box = b.face.slice(0, 3).concat(b.gy + 3.2); b.P = corners(b.x, b.y, w + 2, h + 2, b.k);
+  room.take([corners(b.x, b.y, w + 6, h + 6, b.k), [[b.x - 4, b.gy + 4], [b.x - 4, b.y], [b.x + 4, b.y], [b.x + 4, b.gy + 4]]]);
+  b.d = para(b.x, b.y, w, h, b.k) + 'M' + n1(b.x - 1.6) + ' ' + n1(b.gy + 0.8) + 'V' + n1(b.y + h / 2) + 'h3.2V' + n1(b.gy + 0.8) + 'z';
+  delete b.sc;
+  return b;
 }
 function board(b, s) {
-  var out = [{ st: s[1], d: 'M' + n1(b.x - b.w / 2) + ' ' + n1(b.y - 8.5) + 'h' + b.w + 'v17h' + -b.w + 'z' }, { st: 'tx', d: '', x: b.x, y: b.y + 4.6, t: s[0], c: s[2] }];
-  if (b.post > 0) out.unshift({ st: 'ln', d: 'M' + n1(b.x) + ' ' + n1(b.y + 8.5) + 'v' + n1(b.post) });
-  return out;
+  return [{ st: 'sh', d: 'M' + n1(b.x - 7) + ' ' + n1(b.gy) + 'a7 3.2 0 1 0 14 0a7 3.2 0 1 0 -14 0z' },
+    { st: WOOD, d: 'M' + n1(b.x - 1.6) + ' ' + n1(b.gy + 0.8) + 'V' + n1(b.y + 8.5) + 'h3.2V' + n1(b.gy + 0.8) + 'z' },
+    { st: s[1], d: para(b.x, b.y, b.w, 17, b.k) }, { st: 'tx', d: '', x: b.x, y: b.y, dy: 4.7, k: b.k, t: s[0], c: s[2] }];
 }
 // st: { done: areas complete, cur: [levels of the 5 buildings in the area being built], fresh: {k: 1}, jump: k, worn/scaf/gold: {id: n}, alive, lift,
 //   sign: {id: [number, board colour, text colour]} }
 function hamlet(st) {
   function gid(a, k) { var t = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : st.groups; return t ? t[a][k] : ''; }
-  var done = st.done || 0, cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], rise = [], lift = [];
+  var done = st.done || 0, cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], rise = [], lift = [], clouds = [], ground = [];
   var env = '', air = '', css = {}, lit = '', shadow = '', marks = '', road = '', lamps = '', land = '', tuft = '', flowerY = '', flowerP = '', ripple = '', i;
   function thing(x, y, draw) { things.push({ x: x, y: y, draw: draw }); }
   AREAS.forEach(function (A, a) {
@@ -588,7 +607,7 @@ function hamlet(st) {
     land += dpath;
     if (a > done || (a === done && st.lift)) { // one cloud per area: ink rim first, then the paper, so the puffs merge
       var rim = '', body = '';
-      puffs(cu, cv).forEach(function (p) { rim += CI(p[0], p[1], p[2] + 2.5); body += CI(p[0], p[1], p[2]); });
+      puffs(cu, cv).forEach(function (p) { rim += CI(p[0], p[1], p[2] + 2.5); body += CI(p[0], p[1], p[2]); if (a > done) clouds.push([p[0], p[1], p[2] + 2.5]); });
       if (a === done) lift.push({ st: 'k', d: rim }, { st: 'p', d: body }); else thing(c[0], c[1] + DY, function (g) { add(g, 'k', rim); add(g, 'p', body); });
     }
     if (a > done) { // what waits there shows through the fog as a shadow
@@ -599,7 +618,7 @@ function hamlet(st) {
       areas.push({ i: a, name: A.name, land: A.land, x: Math.round(c[0]), y: Math.round(c[1]), state: 'fog', words: 0 });
       return;
     }
-    road += dpath;
+    road += dpath; ground.push(dia);
     var E = ENVS[A.land];
     if (E) { env += E.ground(c, a); air += E.air(c, a); E.things(c, thing); css[E.css] = 1; if (E.glow) lamps += E.glow(c); }
     dia.forEach(function (p, k) { var q = dia[(k + 1) % 4]; lamps += CI(n1((p[0] + q[0]) / 2), n1((p[1] + q[1]) / 2 - 5), 2.5); });
@@ -654,13 +673,16 @@ function hamlet(st) {
   });
   var signs = [];
   if (st.sign) {
-    var taken = secrets.filter(function (x) { return !x.found; }).map(function (x) { return { x: x.x, y: x.y + 11, w: 28 }; });
-    [1, 0].forEach(function (built) { plots.forEach(function (p) { var s = st.sign[p.id]; if (s && !p.n !== !!built) taken.push(p.sign = boardSpot(p, plots, 9 + 8 * s[0].length, taken)); }); });
+    var room = roomGrid(plots, clouds);
+    secrets.forEach(function (x) { if (!x.found) room.take([[[x.x - 16, x.y - 2], [x.x + 16, x.y - 2], [x.x + 16, x.y + 24], [x.x - 16, x.y + 24]]]); });
+    // the middle plot of each area first: it has the least open ground around it
+    var order = plots.map(function (p, id) { return id; }).sort(function (a, b) { return (!plots[a].n - !plots[b].n) || ((plots[a].k !== 2) - (plots[b].k !== 2)) || a - b; });
+    order.forEach(function (id) { var p = plots[id], s = st.sign[p.id]; if (s) p.sign = postSpot(p, id, 9 + 8 * s[0].length, room, ground); });
     plots.slice().sort(function (a, b) { return (b.end || 0) - (a.end || 0); }).forEach(function (p) {
       if (!p.sign) return;
       var b = board(p.sign, st.sign[p.id]);
-      if (p.risen) rise.push.apply(rise, b); else ops.splice.apply(ops, [p.end, 0].concat(b));
-      signs.push.apply(signs, b);
+      p.sign.svg = opsSvg(b.slice(2));
+      if (p.risen) rise.push.apply(rise, b); else { ops.splice.apply(ops, [p.end, 0].concat(b.slice(0, 2))); signs.push.apply(signs, b.slice(2)); }
     });
   }
   plots.forEach(function (p) {
@@ -676,7 +698,7 @@ function hamlet(st) {
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= AREAS.length;
   function nz(s) { return s || 'M0 0'; }
-  return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, lit: nz(lit), lamps: nz(lamps), shadow: nz(shadow), marks: nz(marks), road: nz(road), land: land, ripple: ripple, signs: signs,
+  return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, lit: nz(lit), lamps: nz(lamps), shadow: nz(shadow), marks: nz(marks), road: nz(road), land: land, ripple: ripple, signs: signs, clouds: clouds,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: Math.min(done, AREAS.length - 1), words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all };
 }
 function SOLID(st) { return st !== 'sh' && st !== 'ln' && st !== 'lb' && st !== 'clip' && st !== 'end'; }

@@ -21,7 +21,7 @@ export function render(ctx) {
       <div class="wash"></div><div class="wash glow"></div>
       <svg id="stars" width="100%" height="150" fill="${PAPER}" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none">${STARS}</svg>
       <svg id="sky" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;pointer-events:none;overflow:visible"></svg>
-      <div class="world" id="world"><img class="nightimg" src="${s.night}" alt=""><img src="${s.signs}" alt=""><div id="hits"></div></div>
+      <div class="world" id="world"><img class="nightimg" src="${s.night}" alt=""><div id="hits"></div></div>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
       <div id="pin" style="position:absolute;transform:translate(-50%,-100%);padding:0 10px;border:2px solid var(--paper);border-radius:14px;background:var(--ink);color:var(--g);font-size:13px;line-height:22px;font-weight:800;white-space:nowrap;pointer-events:none"></div>
       <div id="banner" style="position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);padding:0 10px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);font-size:12px;line-height:20px;font-weight:800;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
@@ -94,7 +94,10 @@ function update(ctx) {
       // over the tap boxes: each building's own drawing, back to front, then the sign boards, so a tap on what shows picks what shows
       `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="#000" fill-opacity="0" stroke="none">` +
       near.map(p => p.body ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.body}"/>` : '').join('') +
-      near.map(p => p.sign ? `<rect data-act="plot" data-id="${p.id}" pointer-events="fill" x="${p.sign.x - p.sign.w / 2 - 1}" y="${p.sign.y - 9.5}" width="${p.sign.w + 2}" height="19"/>` : '').join('') + '</svg>';
+      near.map(p => p.sign ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.sign.d}"/>` : '').join('') + '</svg>' +
+      // the boards themselves: over the night wash, so they read the same at any hour, and each can hide under a name tag
+      `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round">` +
+      near.map(p => p.sign ? `<g class="sgn" data-act="plot" data-id="${p.id}" pointer-events="visiblePainted">${p.sign.svg}</g>` : '').join('') + '</svg>';
     if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[shown].name, words: 'Something stands here once the area is complete', note: '' };
     else {
       const g = data.groupById[sel.group] || { name: sel.name }, b = vs.b[sel.a][sel.k], bn = bname(data, sel.a, sel.k);
@@ -135,7 +138,7 @@ function update(ctx) {
       const w = document.getElementById('world').getBoundingClientRect(), k = w.width / W, pr = pin.getBoundingClientRect();
       const tags = [...map.querySelectorAll('.hit[data-act=plot] span')].filter(e => !secret || e.parentElement.dataset.id !== 's' + secret.a).map(e => {
         const r = e.getBoundingClientRect(); return { h: e.parentElement, x0: (r.left - w.left) / k, x1: (r.right - w.left) / k, y0: (r.top - w.top) / k, y1: (r.bottom - w.top) / k };
-      }).concat(v.plots.filter(p => p.sign).map(p => ({ x0: p.sign.x - p.sign.w / 2, x1: p.sign.x + p.sign.w / 2, y0: p.sign.y - 9, y1: p.sign.y + 9 })));
+      }).concat(v.plots.filter(p => p.sign).map(p => ({ h: map.querySelector(`.sgn[data-id="${p.id}"]`), cost: p === at ? 1e8 : 1000, x0: p.sign.face[0], y0: p.sign.face[1], x1: p.sign.face[2], y1: p.sign.face[3], P: p.sign.P })));
       const spot = tagSpot(secret ? [at.x - 14, at.y - 22, at.x + 14, at.y + 22] : sel.box, pr.width / sc, pr.height / sc, tags);
       pin.style.left = (tx + spot.x) + 'px'; pin.style.top = (ty + spot.y) + 'px';
       tags.forEach(t => t.h && t.h.classList.toggle('under', spot.hide.includes(t)));
