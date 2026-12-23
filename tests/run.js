@@ -492,6 +492,12 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const back = mine[0], mill = mine[2];
     assert.ok(Math.abs(back.badge.x - mill.x) >= 45 || back.badge.y < mill.y - 110, 'back badge at ' + back.badge.x);
   });
+  test('first area: its lane is still ground and the windmill stands on solid footing; liquids elsewhere still flow', () => {
+    const first = Art.hamlet({ done: 0 }).env, all = Art.hamlet({ done: 20 }).env;
+    assert.ok(!/style="animation:envflow/.test(first), 'nothing in the first area slides');
+    assert.ok(first.includes('mask="url(#ft0)"'), 'footing under the centre building');
+    assert.ok(/style="animation:envflow/.test(all), 'flowing liquids keep moving');
+  });
   test('answer card: every building at every level fits inside the card', () => {
     const out = [];
     for (const g of data.groups) for (let lv = 1; lv <= 20; lv++) for (const worn of [0, 2, 5]) {

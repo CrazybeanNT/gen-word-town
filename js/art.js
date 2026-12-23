@@ -2109,7 +2109,7 @@ var ENVS = (function () {
     star: [[[0, 0], [0, -E]], [[0, 0], [0, E]], [[0, 0], [E, 0]], [[0, 0], [-E, 0]]] // out from the centre plot
   };
   LINES['+'] = LINES.I.concat(LINES['-']);
-  var CSS = '<style>@keyframes envflow{to{stroke-dashoffset:-120}}</style>';
+  var CSS = '<style>@keyframes envflow{to{stroke-dashoffset:-120}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>';
 
   function fire(g, x, y, s) {
     add(g, RED, 'M' + X(g, x - 4 * s) + ' ' + Y(g, y) + 'Q' + X(g, x - 6 * s) + ' ' + Y(g, y - 7 * s) + ' ' + X(g, x) + ' ' + Y(g, y - 14 * s) + 'Q' + X(g, x + 6 * s) + ' ' + Y(g, y - 7 * s) + ' ' + X(g, x + 4 * s) + ' ' + Y(g, y) + 'z');
@@ -2177,9 +2177,16 @@ var ENVS = (function () {
         s += '<path d="' + dp + '" fill="' + o.ground + '" stroke="none"/>';
         for (i = 0; i < 46; i++) { var q = sp(c, (hash(i, a + 31) - 0.5) * STEP, (hash(a + 37, i) - 0.5) * STEP), r = 1.5 + hash(i, a + 41) * 2; sk += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }
         s += '<path d="' + sk + '" fill="' + o.speck + '" stroke="none"/>';
-        paths(c).forEach(function (m) {
+        var ms = paths(c);
+        ms.forEach(function (m) {
           o.layers.forEach(function (L) { s += stroke(m, L[0], L[1], L[2]); });
-          (o.flow || []).forEach(function (F) { s += stroke(m, F[0], F[1], ' stroke-dasharray="' + F[2] + '" stroke-linecap="' + (F[4] || 'round') + '" style="animation:envflow ' + F[3] + 's linear infinite"'); });
+          (o.flow || []).forEach(function (F) { s += stroke(m, F[0], F[1], ' stroke-dasharray="' + F[2] + '" stroke-linecap="' + (F[4] || 'round') + '"' + (o.moves ? ' style="animation:envflow ' + F[3] + 's linear infinite"' : '')); });
+        });
+        if (o.isle) { // the centre building stands on solid ground, rimmed only where it meets the band
+          s += '<mask id="ft' + a + '">' + ms.map(function (m) { return stroke(m, '#fff', o.layers[0][1]); }).join('') + '</mask>';
+          s += '<path d="M' + n1(c[0] - 44) + ' ' + n1(c[1]) + 'a44 24 0 1 0 88 0a44 24 0 1 0 -88 0z" fill="' + o.ground + '" mask="url(#ft' + a + ')"/>';
+        }
+        ms.forEach(function (m) {
           if (o.bead) for (i = 0; i < o.bead.n; i++) s += '<g stroke-width="2">' + B[o.bead.kind](i) + '<animateMotion dur="' + o.bead.dur + 's" begin="-' + n1((i + 0.5) * o.bead.dur / o.bead.n) + 's" repeatCount="indefinite" path="' + m + '"/></g>';
         });
         return s + '</g>';
@@ -2199,26 +2206,27 @@ var ENVS = (function () {
   var JAG = [[[-E, 0.04], [-0.95, -0.12], [-0.68, 0.1], [-0.4, -0.1], [0, 0], [0.38, 0.12], [0.66, -0.1], [0.95, 0.12], [E, 0]]];
   var WAVE_I = [[[0.08, -E], [-0.1, -0.75], [0.08, -0.35], [0, 0], [-0.08, 0.35], [0.1, 0.75], [-0.06, E]]];
   var WAVE_H = [[[-E, 0.08], [-0.75, -0.1], [-0.35, 0.08], [0, 0], [0.35, -0.08], [0.75, 0.1], [E, -0.06]]];
+  // moves: the band is a liquid or light and flows; ground stays still. isle: solid footing for the centre building
   // props sit in the arms the feature leaves free ('I' frees v = 0, '-' frees u = 0) or out at the edges;
   // (0.9, 0) stays clear for the secret lots and (0, -0.9) for the first area's tent
   return {
     river: RIVER,
-    green: make({ ground: GRASS, speck: '#7DBB52', shape: '-', layers: [[INK, 34], ['#DDF59A', 30]], flow: [['#B9DD6C', 3, '2 10', 4]],
+    green: make({ ground: GRASS, speck: '#7DBB52', shape: '-', layers: [[INK, 30], ['#CFA36A', 26], ['#DDB884', 12]], isle: true,
       bead: { kind: 'sheep', n: 4, dur: 28 }, props: [[0, 0.72, 'hay'], [0.08, 1.02, 'tree'], [-0.05, 0.5, 'sheep'], [1.12, -0.6, 'tree'], [0.04, -0.55, 'pennant']] }),
     wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']],
       bead: { kind: 'crate', n: 5, dur: 20 }, props: [[0.78, 0.02, 'crate'], [-0.8, 0, 'barrel'], [-0.52, 0.04, 'bollard'], [1.04, 0, 'anchor'], [-1.06, 0.02, 'crate']] }),
-    gorge: make({ ground: '#D2693F', speck: '#B9552F', layers: [[INK, 44], ['#7A2E2A', 40], ['#A63F2E', 24]], flow: [['#FFE45C', 30, '3 17', 2.2, 'butt']],
+    gorge: make({ isle: true, ground: '#D2693F', speck: '#B9552F', layers: [[INK, 44], ['#7A2E2A', 40], ['#A63F2E', 24]], flow: [['#FFE45C', 30, '3 17', 2.2, 'butt']],
       props: [[-0.8, 0, 'redrock'], [-0.52, 0.06, 'cactus'], [0.55, 0, 'redrock'], [-1.06, 0.03, 'rock']] }),
-    forge: make({ ground: '#5E5866', speck: '#4E4856', shape: '-', layers: [[INK, 40], ['#3A2F33', 36], ['#FF6A1A', 22]], flow: [['#FFD23F', 8, '14 10', 1.6]], glow: true,
+    forge: make({ moves: true, isle: true, ground: '#5E5866', speck: '#4E4856', shape: '-', layers: [[INK, 40], ['#3A2F33', 36], ['#FF6A1A', 22]], flow: [['#FFD23F', 8, '14 10', 1.6]], glow: true,
       props: [[0, 0.76, 'anvil'], [0.02, -0.8, 'brazier'], [0, 1.04, 'crate'], [-0.03, -0.54, 'barrel'], [0.03, 0.5, 'stone']] }),
-    cape: make({ ground: '#5F7F86', speck: '#53727A', shape: 'star', layers: [[INK, 34], ['#FFF1A6', 30]], flow: [[PAPER, 10, '20 20', 2.5]], glow: true,
+    cape: make({ moves: true, ground: '#5F7F86', speck: '#53727A', shape: 'star', layers: [[INK, 34], ['#FFF1A6', 30]], flow: [[PAPER, 10, '20 20', 2.5]], glow: true,
       props: [[1.13, 0.62, 'rock'], [-0.6, 1.13, 'bigrock'], [0.62, -1.13, 'pine'], [-1.13, -0.58, 'rock']] }),
     pass: make({ ground: '#A9B79B', speck: '#97A688', lines: ZIG, sharp: true, layers: [[INK, 26], ['#FFE6A6', 22]], flow: [[INK, 3.5, '3 9', 4]],
       props: [[0.8, 0, 'snowpine'], [-0.85, 0.02, 'pine'], [0.55, 0.04, 'cairn'], [-0.55, 0, 'rock'], [1.08, 0.05, 'rock']] }),
     quarter: make({ ground: '#C9876D', speck: '#B67459', shape: '-', layers: [[INK, 38], ['#FFF3B8', 34]],
       flow: [[MUTED, 2.5, '9 3 5 3 3 1', 5], [MUTED, 2.5, '5 3 9 3 2 2', 5]],
       props: [[0, 0.75, 'books'], [0.02, -0.8, 'lamp'], [0, -0.52, 'bench'], [0.04, 1.05, 'books']] }),
-    mere: make({ ground: '#7E8A56', speck: '#6C7848', layers: [[INK, 44], ['#2E4F4A', 40], ['#3C6A60', 20]], flow: [['#9FD3B0', 2.5, '6 18', 5]],
+    mere: make({ moves: true, isle: true, ground: '#7E8A56', speck: '#6C7848', layers: [[INK, 44], ['#2E4F4A', 40], ['#3C6A60', 20]], flow: [['#9FD3B0', 2.5, '6 18', 5]],
       bead: { kind: 'wisp', n: 5, dur: 24 }, glow: true, props: [[-0.8, 0, 'reeds'], [0.55, 0, 'reeds'], [-1.05, 0.05, 'stone'], [-0.5, 0.04, 'toad']] }),
     theatre: make({ ground: '#E2D3B6', speck: '#CFBF9F', shape: '-', layers: [[INK, 34], [YELLOW, 30], ['#D9302A', 24]], flow: [['#FFF3B0', 4, '1 23', 2]],
       props: [[0, 0.75, 'urn'], [0.02, -0.8, 'lamp'], [0, -0.52, 'column'], [0.03, 1.05, 'bush']] }),
@@ -2226,21 +2234,21 @@ var ENVS = (function () {
       bead: { kind: 'person', n: 5, dur: 32 }, props: [[1.13, 0.56, 'column'], [-0.56, 1.13, 'urn'], [0.56, -1.13, 'column'], [-1.13, -0.56, 'bush']] }),
     mount: make({ ground: '#9D88C6', speck: '#8B76B6', layers: [[INK, 32], ['#FFD54A', 28], [INK, 28, ' stroke-dasharray="2 8" stroke-linecap="butt" stroke-opacity="0.5"']],
       bead: { kind: 'candle', n: 5, dur: 26 }, glow: true, props: [[0.8, 0, 'pine'], [-0.8, 0, 'pine'], [0.55, 0, 'brazier'], [-0.55, 0, 'stone'], [1.08, 0, 'pennant']] }),
-    fells: make({ ground: '#8A6248', speck: '#76523A', lines: JAG, sharp: true, layers: [[INK, 26], ['#3A2420', 22], ['#FF4D3D', 10]], flow: [[YELLOW, 4, '6 14', 1.2]], glow: true,
+    fells: make({ moves: true, isle: true, ground: '#8A6248', speck: '#76523A', lines: JAG, sharp: true, layers: [[INK, 26], ['#3A2420', 22], ['#FF4D3D', 10]], flow: [[YELLOW, 4, '6 14', 1.2]], glow: true,
       props: [[0, 0.75, 'pennant'], [0.02, -0.8, 'stake'], [0, -0.52, 'rock'], [0.04, 1.04, 'campfire']] }),
-    heights: make({ ground: '#E3ECF5', speck: '#CBD8E6', lines: WAVE_I, layers: [[INK, 30], ['#3DF2A6', 26], ['#B6FFE2', 8]], flow: [[PAPER, 4, '12 28', 3]], glow: true,
+    heights: make({ moves: true, isle: true, ground: '#E3ECF5', speck: '#CBD8E6', lines: WAVE_I, layers: [[INK, 30], ['#3DF2A6', 26], ['#B6FFE2', 8]], flow: [[PAPER, 4, '12 28', 3]], glow: true,
       props: [[0.8, 0, 'snowpine'], [-0.8, 0, 'snowpine'], [0.55, 0, 'snowman'], [-0.55, 0, 'flagb'], [1.06, 0, 'rock']] }),
     orchard: make({ ground: '#F0CFD9', speck: '#E3B9C6', shape: '-', layers: [[INK, 30], ['#FF5FA2', 26]], flow: [['#FFE1EE', 5, '3 9', 3]],
       props: [[0, 0.76, 'blossom'], [0.02, -0.82, 'blossom'], [0, -0.52, 'pot'], [0.04, 1.05, 'bench']] }),
-    hold: make({ ground: '#77738A', speck: '#66627A', layers: [[INK, 40], ['#9C98AE', 36], [INK, 26], ['#2E7BFF', 22]], flow: [['#BFE0FF', 3, '8 16', 2.5]],
+    hold: make({ moves: true, isle: true, ground: '#77738A', speck: '#66627A', layers: [[INK, 40], ['#9C98AE', 36], [INK, 26], ['#2E7BFF', 22]], flow: [['#BFE0FF', 3, '8 16', 2.5]],
       props: [[-0.8, 0, 'pennant'], [-0.5, 0.04, 'barrel'], [0.55, 0, 'flagb'], [-1.05, 0.03, 'rock']] }),
-    sands: make({ ground: '#EDB35E', speck: '#DC9E48', shape: '-', layers: [[INK, 32], ['#18C2B0', 28], [YELLOW, 6]], bead: { kind: 'camel', n: 3, dur: 30 },
+    sands: make({ isle: true, ground: '#EDB35E', speck: '#DC9E48', shape: '-', layers: [[INK, 32], ['#18C2B0', 28], [YELLOW, 6]], bead: { kind: 'camel', n: 3, dur: 30 },
       props: [[0, 0.76, 'palm'], [0.02, -0.82, 'palm'], [0, -0.52, 'urn'], [0.04, 1.05, 'cactus'], [0.02, 0.5, 'rug']] }),
     boulevard: make({ ground: '#B5ADA0', speck: '#A29A8C', layers: [[INK, 36], [BLUE, 32], [PAPER, 20], [RED, 10]], bead: { kind: 'person', n: 4, dur: 30 },
       props: [[0.8, 0, 'lamp'], [-0.8, 0, 'lamp'], [0.55, 0, 'bench'], [-0.55, 0, 'tree'], [1.06, 0, 'pot']] }),
     heath: make({ ground: '#9A6EA2', speck: '#87598F', lines: WAVE_H, layers: [[INK, 28], ['#FFD23F', 24]], flow: [[PAPER, 3, '14 26', 2]],
       props: [[0, 0.75, 'stone'], [0.02, -0.8, 'gorse'], [0, -0.52, 'cairn'], [0.04, 1.04, 'gorse'], [0, 0.4, 'bird']] }),
-    hollow: make({ ground: '#3E7A4E', speck: '#356B43', layers: [[INK, 30], ['#2B4F35', 26], ['#C6F04E', 14]], bead: { kind: 'firefly', n: 7, dur: 22 }, glow: true,
+    hollow: make({ isle: true, ground: '#3E7A4E', speck: '#356B43', layers: [[INK, 30], ['#2B4F35', 26], ['#C6F04E', 14]], bead: { kind: 'firefly', n: 7, dur: 22 }, glow: true,
       props: [[0.8, 0, 'pine'], [-0.8, 0, 'pine'], [0.55, 0, 'toad'], [-0.55, 0, 'toad'], [1.06, 0, 'tree']] })
   };
 })();
