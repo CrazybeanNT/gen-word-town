@@ -510,6 +510,13 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
         assert.ok(Math.hypot(+x0 + +m[1] - mill.x, +y0 + +m[2] - mill.y) > 40, id + ' too near the windmill');
     }
   });
+  test('village: damaged, scaffolded and mended buildings draw at every level without error', () => {
+    for (const L of [1, 5, 10, 15, 20]) for (const n of [1, 2, 4]) for (const key of ['worn', 'scaf', 'gold']) {
+      const m = {}; Art.AREAS.forEach((_, a) => [0, 1, 2, 3, 4].forEach(k => { m[a + '-' + k] = n; }));
+      const st = { done: 20, lv: Art.AREAS.map(() => [L, L, L, L, L]), worn: m }; st[key] = m;
+      assert.strictEqual(Art.hamlet(st).plots.length, 100);
+    }
+  });
   test('answer card: every building at every level fits inside the card', () => {
     const out = [];
     for (const g of data.groups) for (let lv = 1; lv <= 20; lv++) for (const worn of [0, 2, 5]) {

@@ -636,7 +636,7 @@ function hamlet(st) {
   things.forEach(function (t) {
     var n0 = ops.length, last = ops[n0 - 1], l0 = last && typeof last.d === 'string' ? last.d.length : 0, g = pen(t.x, t.y, 1, ops), body = '';
     t.draw(g); lit += g.lit;
-    if (t.own) { var mine = ops.slice(n0).concat(last && last.d.length > l0 ? [{ st: last.st, d: last.d.slice(l0) }] : []); t.own.paint = paintGrid(mine); }
+    if (t.own) { var mine = ops.slice(n0).concat(l0 && last.d.length > l0 ? [{ st: last.st, d: last.d.slice(l0) }] : []); t.own.paint = paintGrid(mine); }
     if (last && l0 && last.d.length > l0 && SOLID(last.st)) body += last.d.slice(l0);
     for (var j = n0; j < ops.length; j++) if (SOLID(ops[j].st)) body += ops[j].d;
     depth.push({ x: t.x, y: t.y, lit: g.lit, body: body });
