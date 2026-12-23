@@ -122,6 +122,42 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       assert.strictEqual(gap.opts.filter(o => o.ok).length, 1);
     }
   });
+  // fixture words, so the word lists may change
+  const tw = { w: 'loquacious', syn: [{ w: 'garrulous' }, { w: 'voluble' }], near: [{ w: 'verbose' }], gap: 'Our ___ guide never paused.' };
+  const sw = { w: 'malign', syn: [{ w: 'slander' }], near: [] }, hy = { w: 'tete-a-tete', syn: [], near: [] };
+  const td = { byW: { loquacious: tw, malign: sw, 'tete-a-tete': hy, malian: {} } };
+  test('finish the sentence: small typos pass, 1 slip up to 7 letters, 2 above, and the right spelling shows', () => {
+    const c = (t, w) => S.checkTyped(t, w, td);
+    assert.deepStrictEqual([c('loquacious', tw), c(' Loquacious ', tw), c('tête à tête', hy), c('tete a tete', hy)], ['right', 'right', 'right', 'right']);
+    assert.deepStrictEqual([c('loquacous', tw), c('loqauciuos', tw), c('locuacios', tw), c('locuacio', tw)], ['typo', 'typo', 'typo', 'wrong']);
+    assert.deepStrictEqual([c('maligm', sw), c('malgin', sw), c('mlaign', sw), c('maglim', sw)], ['typo', 'typo', 'typo', 'wrong']);
+    assert.strictEqual(c('malian', sw), 'wrong'); // one letter off, but a word of its own
+    assert.deepStrictEqual([c('', tw), c('chatty', tw)], ['wrong', 'wrong']);
+    assert.deepStrictEqual(S.buildQuestion({ w: 'loquacious', type: 'type' }, { byW: td.byW }), { before: 'Our ', after: ' guide never paused.' });
+  });
+  test('finish the sentence: a close synonym is not right, keeps the combo and never counts as a lapse', () => {
+    assert.deepStrictEqual([S.checkTyped('Garrulous', tw, td), S.checkTyped('verbose', tw, td), S.checkTyped('slander', sw, td)], ['close', 'close', 'close']);
+    const st = store.blank(), w = data.words[0];
+    st.words[w.w] = { seen: 1, s: 3, gp: 1, f: { D: 5, S: 30, I: 30 }, last: T, due: T + 30, n: 3, ok: 3 };
+    const run = { items: [{ w: w.w, type: 'type' }], i: 0, answers: [], combo: 4, pts: 0, graded: {}, retried: {}, today: T + 30 };
+    S.answerItem(run, st, false, sch.Grade.HARD);
+    const r = st.words[w.w];
+    assert.deepStrictEqual([run.combo, run.pts, run.answers[0].ok, r.s, !!r.rl, sch.status(r)], [4, 0, false, 3, false, 'mastered']);
+    const hard = { seen: 1, s: 3, gp: 1, f: { D: 5, S: 30, I: 30 }, last: T, due: T + 30 }, lapse = JSON.parse(JSON.stringify(hard));
+    sch.grade(hard, false, 'type', T + 30, sch.Grade.HARD); sch.grade(lapse, false, 'type', T + 30);
+    assert.ok(hard.f.S > lapse.f.S && lapse.rl === 1);
+  });
+  test('finish the sentence: only for words with a passed Fill the gap, at the mixed stage or mastered', () => {
+    const w = data.words.find(x => x.syn.length >= 2), rnd = seeded(31), types = r => new Set(Array.from({ length: 300 }, () => sch.typeFor(r, w, rnd)));
+    for (const s of [0, 1, 2]) assert.ok(!types({ seen: 1, s, gp: 1, f: { S: 1 } }).has('type'));
+    assert.ok(!types({ seen: 1, s: 3, f: { S: 1 } }).has('type')); // stage 3 without a passed gap
+    assert.ok(types({ seen: 1, s: 3, gp: 1, f: { S: 1 } }).has('type'));
+    assert.ok(types({ seen: 1, s: 3, gp: 1, f: { S: 30 } }).has('type')); // mastered checks
+    assert.deepStrictEqual([sch.typeFor({ k: 1 }, w), sch.typeFor(undefined, w)], ['gap', 'intro']);
+    const r = { seen: 1, s: 2, f: { D: 5, S: 30, I: 30 }, last: T, due: T + 30 };
+    sch.grade(r, true, 'type', T + 30);
+    assert.strictEqual(r.gp, 1);
+  });
   test('session: wrong answers never include synonyms of the target (noxious / nocuous)', () => {
     // fixture pair (the word lists may change): nocuous lists noxious as a synonym and both share "harmful"
     const fx = [
