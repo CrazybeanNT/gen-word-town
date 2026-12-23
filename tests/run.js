@@ -564,7 +564,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       for (const p of v.plots) {
         const w = 8 * Art.BNAME[p.group].length + 24, s = tagSpot(p.box, w, 26, tags), [x0, y0, x1, y1] = p.box;
         const gap = Math.max(x0 - (s.x + w / 2), s.x - w / 2 - x1, y0 - s.y, s.y - 26 - y1, 0);
-        if (s.n >= 1e8) bad.push(p.id + ' covers a board'); if (gap > 28) bad.push(p.id + ' ' + Math.round(gap) + 'px away');
+        if (s.n >= 1e8) bad.push(p.id + ' covers a board'); if (gap > 12) bad.push(p.id + ' ' + Math.round(gap) + 'px away');
       }
     }
     assert.deepStrictEqual(bad, []);

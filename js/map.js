@@ -83,16 +83,17 @@ export function badge(b) {
     : b.mastered >= b.size ? ['Complete', BLUE, PAPER] : b.level ? ['Growing', INK, YELLOW] : ['Not started', PAPER, INK];
   return { text: b.mastered + '/' + b.size, state, bg, color };
 }
-// where a picked building's name tag goes (its bottom middle): within 28px of the building's drawing, covering no sign board
-// where it can, then as little of the building as it can, then as near its top as it can. box = [x0, y0, x1, y1] of the
+// where a picked building's name tag goes (its bottom middle): covering no sign board where it can, then as close to the
+// building's drawing as it can, then covering as little of it as it can, then as near its top. box = [x0, y0, x1, y1] of the
 // drawing, w x h the tag; a tag with h set can hide, so covering one counts for little
 export function tagSpot(box, w, h, tags) {
   const [x0, y0, x1, y1] = box, cx = (x0 + x1) / 2, cut = (a0, a1, b0, b1) => Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
   let best = null;
-  for (let y = y0 - 28; y <= y1 + h + 28; y += 4) for (let x = x0 - w / 2 - 28; x <= x1 + w / 2 + 28; x += 4) {
+  for (let y = y0 - 28; y <= y1 + h + 28; y += 2) for (let x = x0 - w / 2 - 28; x <= x1 + w / 2 + 28; x += 2) {
     const hide = tags.filter(t => cut(x - w / 2, x + w / 2, t.x0, t.x1) && cut(y - h, y, t.y0, t.y1));
-    const n = hide.reduce((n, t) => n + (t.h ? 1 : 100), 0) * 1e6 + cut(x - w / 2, x + w / 2, x0, x1) * cut(y - h, y, y0, y1) + Math.hypot(x - cx, y - y0) * 0.5;
-    if (!best || n < best.n) best = { x, y, hide, n };
+    const gap = Math.max(x0 - x - w / 2, x - w / 2 - x1, y0 - y, y - h - y1, 0);
+    const n = hide.reduce((n, t) => n + (t.h ? 1 : 100), 0) * 1e6 + gap * 30 + cut(x - w / 2, x + w / 2, x0, x1) * cut(y - h, y, y0, y1) * 0.05 + Math.hypot(x - cx, y - y0) * 0.3;
+    if (!best || n < best.n) best = { x, y, gap, hide, n };
   }
   return best;
 }
