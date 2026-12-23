@@ -565,7 +565,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       const [c1, c2, c3, c4, c9] = [1, 2, 3, 4, 9].map(worn => pic(g, { worn }));
       assert.ok(c1 !== pic(g, {}) && c1 !== c2 && c2 === c3 && c3 !== c4 && c4 === c9, g);
       assert.strictEqual((c4.match(/<clipPath/g) || []).length, 2, g); // the fallen half is cut away, the rest stays
-      const gold = k => (pic(g, { gold: k }).match(/fill="#B87A0A"/g) || []).length && pic(g, { gold: k }).match(/<path d="([^"]*)" fill="#B87A0A"/)[1].split('z').length - 1;
+      const gold = k => ((pic(g, { gold: k }).match(/<path d="([^"]*)" fill="#FFC72C" stroke="none"/) || [])[1] || '').split('z').length - 1;
       assert.ok(gold(1) >= 1 && gold(5) >= gold(1) && !pic(g, { gold: 1 }).includes('clipPath') && pic(g, { worn: 1, scaf: 1 }) !== c1, g); // gold edges, no cracks
     }
     const st = store.blank(); masterAll(st, areaWords(0)); V.updateAreas(st, data, T);

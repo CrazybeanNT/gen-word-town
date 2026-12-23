@@ -1,7 +1,7 @@
 // Each mastered word is a building level (20 levels); only a complete area lifts the next fog.
 var W = 865, H = 1100, CX = 355, CY = 630, DX = 62, DY = 34, K = DY / DX, Z = 0.92;
 var INK = '#17153B', PAPER = '#FFF9E8', YELLOW = '#FFC72C', BLUE = '#2A3FDB', RED = '#C2361B', MUTED = '#4A4770';
-var GOLD = '#B87A0A', GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084', WATER = '#5DB8EA';
+var GOLD = 'gd', GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084', WATER = '#5DB8EA';
 function n1(v) { return Math.round(v * 10) / 10; }
 function gp(u, v) { return [CX + (u - v) * DX, CY + (u + v) * DY]; }
 function hash(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
@@ -241,11 +241,13 @@ function damage(g, body, worn, scaf, gold) {
     add(g, j % 2 ? DIRT : PAPER, d);
   });
   if (gold) { // each word won back turns one more stretch of the outline gold, for good; it glows at night
-    var gd = goldEdges(body, gold, worn >= 4 ? yc : -1e9).map(function (e) {
-      var dx = e.b[0] - e.a[0], dy = e.b[1] - e.a[1], m = 1.7 / e.len, nx = -dy * m, ny = dx * m;
-      return P2([e.a[0] + nx, e.a[1] + ny, e.b[0] + nx, e.b[1] + ny, e.b[0] - nx, e.b[1] - ny, e.a[0] - nx, e.a[1] - ny]) + 'z';
-    }).join('');
-    if (gd) { add(g, GOLD, gd); g.lit += gd; }
+    var es = goldEdges(body, gold, worn >= 4 ? yc : -1e9), band = function (hw) {
+      return es.map(function (e) {
+        var dx = e.b[0] - e.a[0], dy = e.b[1] - e.a[1], m = hw / e.len, nx = -dy * m, ny = dx * m;
+        return P2([e.a[0] + nx, e.a[1] + ny, e.b[0] + nx, e.b[1] + ny, e.b[0] - nx, e.b[1] - ny, e.a[0] - nx, e.a[1] - ny]) + 'z';
+      }).join('');
+    };
+    if (es.length) { add(g, 'k', band(2.6)); add(g, GOLD, band(1.5)); g.lit += band(1.7); } // ink either side keeps it clear of yellow roofs
   }
   if (scaf) { // a repair half done: poles and planks up the front
     var sx = b.x0 + b.w * 0.16, sw = b.w * 0.42, top = b.y0 + b.h * 0.42, foot = b.y1 - b.h * 0.04, pd = '';
@@ -419,7 +421,7 @@ function sty(st) {
   if (st === 'lb') return ['none', 1, BLUE];
   if (st === 'k') return [INK, 1, 'none'];
   if (st === 'p') return [PAPER, 1, 'none'];
-  if (st === GOLD) return [GOLD, 1, 'none'];
+  if (st === GOLD) return [YELLOW, 1, 'none'];
   return [st, 1, INK];
 }
 // the paint list cut into groups of SLOTS steps, one <svg> each in the artboards
