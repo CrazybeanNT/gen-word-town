@@ -1,4 +1,4 @@
-import { hamlet, sty, W, H, INK, PAPER, YELLOW, WATER, AREAS, KIND, HOME, BNAME } from './art.js';
+import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, WATER, AREAS, KIND, HOME, BNAME } from './art.js';
 import { villageState } from './village.js';
 import { alive } from './streak.js';
 import { C } from './constants.js';
@@ -8,7 +8,7 @@ const ground = v => `<path d="${v.ripple}" stroke="${PAPER}"/><path d="${v.land}
   `<path d="${v.land}" fill="${GRASS}" stroke="${GRASS}" stroke-width="14"/>${v.env}<path d="${v.tuft}" stroke="${TREE}"/><path d="${v.flowerY}" fill="${YELLOW}" stroke="none"/>` +
   `<path d="${v.flowerP}" fill="${PAPER}" stroke="none"/><path d="${v.road}" stroke-width="12"/><path d="${v.road}" stroke="${DIRT}" stroke-width="8"/>` +
   `<path d="${v.marks}" stroke-dasharray="4 4"/><path d="${v.shadow}" fill="${INK}" fill-opacity="0.16" stroke="none"/>`;
-const paths = ops => ops.map(o => { const t = sty(o.st); return `<path d="${o.d}" fill="${t[0]}"${t[1] !== 1 ? ` fill-opacity="${t[1]}"` : ''} stroke="${t[2]}"/>`; }).join('');
+const paths = opsSvg;
 const svg = (inner, { vb = `0 0 ${W} ${H}`, w = W, h = H, sw = 2, water = false } = {}) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">` +
   (water ? `<rect x="-50" y="-50" width="${W + 100}" height="${H + 100}" fill="${WATER}" stroke="none"/>` : '') + inner + '</svg>';
@@ -19,8 +19,8 @@ const cache = new Map();
 export function scene(state, data, today, opts = {}) {
   const vs = villageState(state, data, today);
   const st = { done: state.areasDone, lv: vs.b.map(a => a.map(b => b.level)), groups: data.areas, alive: alive(state, today),
-    worn: {}, lit: {}, fresh: opts.fresh || {}, jump: opts.jump, lift: !!opts.lift };
-  vs.b.forEach((a, i) => a.forEach((b, k) => { if (b.worn) st.worn[i + '-' + k] = b.worn; if (b.lit) st.lit[i + '-' + k] = 1; }));
+    worn: {}, scaf: {}, gold: {}, lit: {}, fresh: opts.fresh || {}, jump: opts.jump, lift: !!opts.lift };
+  vs.b.forEach((a, i) => a.forEach((b, k) => { const id = i + '-' + k; if (b.worn) st.worn[id] = b.worn; if (b.scaf) st.scaf[id] = b.scaf; if (b.gold) st.gold[id] = b.gold; if (b.lit) st.lit[id] = 1; }));
   const key = JSON.stringify(st);
   if (cache.has(key)) return cache.get(key);
   const v = hamlet(st), A = v.areas[v.cur];

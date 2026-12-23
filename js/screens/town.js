@@ -1,6 +1,7 @@
 import { esc, ic, nav } from '../ui.js';
 import { scene, bname, groupLabel, isNight, AREAS } from '../map.js';
-import { status } from '../scheduler.js';
+import { status, repairable } from '../scheduler.js';
+import { unlock } from '../audio.js';
 import { W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED } from '../art.js';
 import { C } from '../constants.js';
 const ui = { view: 'area', area: -1, sel: '', night: null };
@@ -73,7 +74,7 @@ function update(ctx) {
       const words = (data.byGroup[sel.group] || []).map(w => `<span class="st-${status(state.words[w.w])[0]}">${esc(w.w)}</span>`).join(' · ');
       info = { title: bn[0].toUpperCase() + bn.slice(1), chip: b.mastered + '/' + b.size,
         chipBg: !sel.built ? PAPER : b.worn ? RED : sel.done ? BLUE : INK, chipColor: !sel.built ? INK : b.worn || sel.done ? PAPER : YELLOW,
-        roots: roots(g.name), words };
+        roots: roots(g.name), words, fix: fixHtml(state, data, sel.group, today) };
     }
   }
   const world = document.getElementById('world');
@@ -104,10 +105,21 @@ function update(ctx) {
   const nb = document.querySelector('[data-act=night]');
   nb.classList.toggle('on', night); nb.classList.toggle('blue', night); nb.setAttribute('aria-pressed', night);
   document.getElementById('info').innerHTML = `<div class="between" style="align-items:center"><div style="min-width:0;font-size:19px;line-height:24px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(info.title)}</div><div class="chip" style="background:${info.chipBg};color:${info.chipColor}">${esc(info.chip)}</div></div>
+    ${info.fix || ''}
     ${info.sub ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.sub)}</div>` : ''}
     ${info.roots ? `<div style="font-size:13px;line-height:17px;font-weight:500;white-space:nowrap">${info.roots}</div>` : ''}
     <div style="font-size:14px;line-height:19px;font-weight:500">${info.words}</div>
     ${info.note ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.note)}</div>` : ''}`;
+}
+export function fixHtml(state, data, gid, today) {
+  const ws = data.byGroup[gid] || [], rec = w => state.words[w.w], list = a => esc(a.map(w => w.w).join(' · '));
+  const broken = ws.filter(w => rec(w) && rec(w).rl), gold = ws.filter(w => rec(w) && rec(w).gold), n = broken.filter(w => repairable(rec(w), today)).length;
+  const line = (lbl, txt) => `<div style="font-size:14px;line-height:19px;font-weight:500"><b style="font-weight:800">${lbl}</b> ${txt}</div>`;
+  let h = '';
+  if (broken.length) h += line('Broken by', list(broken)) + (n ? `<button class="btn mid blue" data-act="repair" data-g="${esc(gid)}" style="padding:0 14px;align-self:flex-start">Repair · ${n} word${n === 1 ? '' : 's'}</button>`
+    : `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${broken.some(w => rec(w).rp) ? 'Scaffolding is up · finish the repair tomorrow' : 'Practised today · repair it tomorrow'}</div>`);
+  if (gold.length) h += line('Won back', list(gold));
+  return h;
 }
 // "grex · pecus · flock, cattle" -> grex flock · pecus cattle; names whose roots and glosses don't pair up stay as written
 export function roots(name) {
@@ -120,6 +132,7 @@ export const act = {
   view: (ctx, d) => { ui.view = d.v; update(ctx); },
   night: ctx => { ui.night = !(ui.night === null ? isNight() : ui.night); update(ctx); },
   area: (ctx, d) => { ui.area = +d.a; ui.sel = ''; update(ctx); },
+  repair: (ctx, d) => { unlock(); ctx.startSession(false, d.g); },
   plot: (ctx, d) => { ui.sel = d.id; ui.area = +d.id.replace('s', '').split('-')[0]; update(ctx); }
 };
 export const resize = update;

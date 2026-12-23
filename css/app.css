@@ -93,6 +93,9 @@ input[type=search]{flex-grow:1;min-width:0;height:40px;border:0;outline-offset:2
 input[type=search]::-webkit-search-cancel-button{display:none}
 .toast{position:absolute;left:20px;right:20px;bottom:90px;z-index:9;padding:10px 14px;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--g);font-weight:800;text-align:center}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.bld{display:flex;align-items:center;gap:10px;font-size:15px;line-height:20px;font-weight:800}.bld .pic{width:116px;height:auto}
+.bld.crack .pic{animation:shake .5s ease-out}
+@keyframes shake{20%{transform:translateX(-4px) rotate(-1deg)}40%{transform:translateX(4px) rotate(1deg)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 .qb{position:relative;aspect-ratio:1;width:100%}
 .qb>svg,.qlay>svg{position:absolute;inset:0;width:100%;height:100%}

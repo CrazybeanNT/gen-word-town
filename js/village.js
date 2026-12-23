@@ -3,14 +3,16 @@ import { status } from './scheduler.js';
 export function levelOf(mastered, size) { return size ? Math.round(C.LEVELS * mastered / size) : 0; }
 export function buildingInfo(state, data, gid, today) {
   const ws = data.byGroup[gid] || [];
-  let mastered = 0, worn = 0, lit = false;
+  let mastered = 0, worn = 0, scaf = 0, gold = 0, lit = false;
   for (const w of ws) {
     const r = state.words[w.w];
     if (status(r) === 'mastered') mastered++;
-    if (r && r.rl) worn++;
+    if (r && r.rl) { worn++; if (r.rp) scaf++; }
+    if (r && r.gold) gold++;
     if (r && r.last === today) lit = true;
   }
-  return { gid, size: ws.length, mastered, worn, lit, level: levelOf(mastered, ws.length) };
+  // broken words keep their level: a building is damaged, never shrunk
+  return { gid, size: ws.length, mastered, worn, scaf, gold, lit, level: levelOf(mastered + worn, ws.length) };
 }
 export function villageState(state, data, today) {
   const b = data.areas.map(gs => gs.map(g => buildingInfo(state, data, g, today)));

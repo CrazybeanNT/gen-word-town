@@ -2,7 +2,7 @@ const assert = require('assert'), fs = require('fs'), path = require('path');
 const { pathToFileURL } = require('url');
 const R = f => import(pathToFileURL(path.join(__dirname, '..', 'js', f)).href);
 let passed = 0;
-function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } catch (e) { console.log('FAIL ' + name + '\n  ' + String(e.stack || e).split('\n').slice(0, 3).join('\n  ')); process.exitCode = 1; } }
+function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } catch (e) { console.log('FAIL ' + name + '\n  ' + String(e.stack || e).split('\n').slice(0, 8).join('\n  ')); process.exitCode = 1; } }
 
 (async () => {
   const { C, APP_VERSION } = await R('constants.js');
@@ -293,7 +293,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.deepStrictEqual(V.updateAreas(st, data, T), [2, 3]); // area 3 was already complete
     sch.grade(st.words[a0[0].w], false, 'gap', T + 30); // relapse in area 1
     const b = V.buildingInfo(st, data, a0[0].group, T + 30);
-    assert.strictEqual(b.level, 18); assert.strictEqual(b.worn, 1);
+    assert.strictEqual(b.level, 20); assert.strictEqual(b.worn, 1); // damaged, but it keeps its level
     V.updateAreas(st, data, T + 30);
     assert.strictEqual(st.areasDone, 3);
   });
@@ -548,6 +548,105 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(store.migrate(JSON.parse(JSON.stringify(old))).quillBest, 0);
     const st = store.blank(); st.quillBest = 9;
     assert.strictEqual(store.migrate(store.parseSave(JSON.stringify(st))).quillBest, 9);
+  });
+
+  const g0 = data.areas[0][0], bw = data.byGroup[g0], one = (st, w, ok, day, run = S.startRun(st, data, day, seeded(day), [{ w: w.w, type: 'gap' }])) => { run.i = run.items.findIndex(it => it.w === w.w); S.answerItem(run, st, ok); return run.items[run.i]; };
+  test('cracks: missing a mastered word breaks it and cracks its building at once; the building keeps its level', () => {
+    const st = store.blank(); masterAll(st, bw);
+    const it = one(st, bw[0], false, T + 30);
+    assert.deepStrictEqual([it.bld, st.words[bw[0].w].rl, sch.status(st.words[bw[0].w])], ['crack', 1, 'learning']);
+    const b = V.buildingInfo(st, data, g0, T + 30);
+    assert.deepStrictEqual([b.worn, b.mastered, b.level], [1, bw.length - 1, 20]);
+    assert.strictEqual(one(st, bw[0], false, T + 31).bld, undefined); // already broken: no second crack
+  });
+  test('cracks: damage follows broken words (1 cracks, 2-3 roof hole, 4+ half fallen), on every building, and opened areas stay open', () => {
+    const pic = (g, d) => Art.familyLandmarkPicture(g, Object.assign({ lv: 20 }, d)).replace(/wtc\d+/g, 'id');
+    for (const g of data.groups.map(x => x.id)) {
+      const [c1, c2, c3, c4, c9] = [1, 2, 3, 4, 9].map(worn => pic(g, { worn }));
+      assert.ok(c1 !== pic(g, {}) && c1 !== c2 && c2 === c3 && c3 !== c4 && c4 === c9, g);
+      assert.strictEqual((c4.match(/<clipPath/g) || []).length, 2, g); // the fallen half is cut away, the rest stays
+      const gold = k => (pic(g, { gold: k }).match(/fill="#B87A0A"/g) || []).length && pic(g, { gold: k }).match(/<path d="([^"]*)" fill="#B87A0A"/)[1].split('z').length - 1;
+      assert.ok(gold(1) >= 1 && gold(5) >= gold(1) && !pic(g, { gold: 1 }).includes('clipPath') && pic(g, { worn: 1, scaf: 1 }) !== c1, g); // gold edges, no cracks
+    }
+    const st = store.blank(); masterAll(st, areaWords(0)); V.updateAreas(st, data, T);
+    areaWords(0).forEach(w => one(st, w, false, T + 30));
+    assert.strictEqual(V.updateAreas(st, data, T + 30).length, 0);
+    assert.strictEqual(st.areasDone, 1);
+    assert.ok(V.villageState(st, data, T + 30).b[0].every(b => b.level === 20 && b.worn === b.size));
+    const all = Art.hamlet({ done: 1, groups: data.areas, lv: data.areas.map(a => a.map(() => 20)), worn: { '0-0': 1, '0-1': 3, '0-2': 5 }, scaf: { '0-0': 1 }, gold: { '0-3': 2 } });
+    assert.strictEqual(all.plots.filter(p => p.a === 0 && p.built).length, 5);
+    assert.ok(!Art.opsSvg(all.ops).includes('undefined'));
+  });
+  test('cracks: tapping a damaged building lists the words that broke it, and Repair practises just those', () => {
+    const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30); one(st, bw[2], false, T + 30);
+    const h = Tn.fixHtml(st, data, g0, T + 31);
+    assert.ok(h.includes(bw[0].w + ' · ' + bw[2].w) && h.includes('data-act="repair"') && h.includes('Repair · 2 words'));
+    const run = S.startRepair(st, data, g0, T + 31, seeded(3));
+    assert.deepStrictEqual(run.items.map(i => i.w).sort(), [bw[0].w, bw[2].w].sort());
+    assert.strictEqual(run.repair, g0);
+    assert.strictEqual(Tn.fixHtml(store.blank(), data, g0, T), '');
+  });
+  test('cracks: a repair is two right answers on different days; scaffolding first; a miss starts it again; the word is offered next day', () => {
+    const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30);
+    const r = st.words[bw[0].w], d = T + 31;
+    assert.strictEqual(one(st, bw[0], true, d).bld, 'scaf');
+    assert.deepStrictEqual([r.rl, r.rp, r.due, V.buildingInfo(st, data, g0, d).scaf], [1, d, d + 1, 1]);
+    assert.strictEqual(one(st, bw[0], true, d).bld, undefined); // same day again: no progress
+    assert.strictEqual(r.rl, 1);
+    assert.ok(S.plan(st, data, d + 1, seeded(1)).items.some(i => i.w === bw[0].w));
+    assert.strictEqual(one(st, bw[0], false, d + 1).bld, undefined);
+    assert.deepStrictEqual([r.rl, r.rp], [1, 0]); // back to the start of its repair
+    one(st, bw[0], true, d + 2);
+    assert.strictEqual(one(st, bw[0], true, d + 3).bld, 'mend');
+    assert.deepStrictEqual([r.rl, r.rp, r.gold, sch.status(r)], [0, 0, 1, 'mastered']);
+  });
+  test('cracks: mended cracks stay gold for good and the building lists words lost and won back', () => {
+    const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30); one(st, bw[0], true, T + 31); one(st, bw[0], true, T + 32);
+    assert.deepStrictEqual([V.buildingInfo(st, data, g0, T + 40).gold, V.buildingInfo(st, data, g0, T + 40).worn], [1, 0]);
+    assert.ok(Tn.fixHtml(st, data, g0, T + 40).includes('Won back</b> ' + bw[0].w));
+    one(st, bw[0], false, T + 50);
+    const b = V.buildingInfo(st, data, g0, T + 50);
+    assert.deepStrictEqual([b.gold, b.worn], [1, 1]);
+  });
+  test('cracks: a mended word with low stability keeps the level and counts for its area; a broken one does not', () => {
+    const st = store.blank(), a0 = areaWords(0), need = V.needOf(0, a0.length);
+    masterAll(st, a0.slice(0, need)); st.words[a0[0].w].f.S = 7;
+    one(st, a0[0], false, T + 30);
+    assert.strictEqual(V.villageState(st, data, T + 30).area(0).complete, false);
+    one(st, a0[0], true, T + 31); one(st, a0[0], true, T + 32);
+    const r = st.words[a0[0].w];
+    assert.ok(r.f.S < C.MASTER_STABILITY, 'stability ' + r.f.S);
+    assert.strictEqual(sch.status(r), 'mastered');
+    assert.strictEqual(V.villageState(st, data, T + 32).area(0).complete, true);
+    assert.strictEqual(V.buildingInfo(st, data, a0[0].group, T + 32).level, V.levelOf(data.byGroup[a0[0].group].filter(w => st.words[w.w]).length, data.byGroup[a0[0].group].length));
+  });
+  test('cracks: right answers in normal sessions and the boss count towards repairs', () => {
+    const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30);
+    learn(st, data.words.slice(500, 508), 3, { wr: 1 });
+    const boss = Bs.startBoss(st, data, T + 31, seeded(2));
+    assert.ok(boss.items.some(i => i.w === bw[0].w), 'in the boss');
+    while (boss.i < boss.items.length) { S.answerItem(boss, st, true); boss.i++; }
+    assert.strictEqual(st.words[bw[0].w].rp, T + 31);
+    const run = S.startRun(st, data, T + 32, seeded(4));
+    assert.ok(run.items.some(i => i.w === bw[0].w), 'in the next session');
+    while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; }
+    assert.deepStrictEqual([st.words[bw[0].w].rl, st.words[bw[0].w].gold], [0, 1]);
+  });
+  test('cracks: a repair counts as the day\'s play, can\'t be replayed the same day, and says when it can be done', () => {
+    const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30);
+    assert.ok(Tn.fixHtml(st, data, g0, T + 30).includes('repair it tomorrow') && !Tn.fixHtml(st, data, g0, T + 30).includes('data-act'));
+    const run = S.startRepair(st, data, g0, T + 31, seeded(3));
+    while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; }
+    const res = S.finish(run, st, data, T + 31);
+    assert.deepStrictEqual([st.days[T + 31].sessions, res.streak, res.mastered], [1, 1, []]);
+    assert.strictEqual(S.startRepair(st, data, g0, T + 31).items.length, 0);
+    assert.ok(Tn.fixHtml(st, data, g0, T + 31).includes('Scaffolding is up · finish the repair tomorrow'));
+  });
+  test('cracks: old saves load; words marked rl become damaged with no repair steps done', () => {
+    const old = store.blank(); masterAll(old, bw); Object.assign(old.words[bw[1].w], { rl: 1, gp: 0, md: T });
+    const st = store.migrate(store.parseSave(JSON.stringify(old))), b = V.buildingInfo(st, data, g0, T + 1);
+    assert.deepStrictEqual([b.worn, b.scaf, b.level], [1, 0, 20]);
+    assert.strictEqual(S.startRepair(st, data, g0, T + 1).items.length, 1);
   });
 
   console.log('\n' + passed + ' passed' + (process.exitCode ? ', some FAILED' : ''));

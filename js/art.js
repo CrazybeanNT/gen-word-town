@@ -4,7 +4,7 @@
 // Each mastered word is a building level (20 levels); only a complete area lifts the next fog.
 var W = 865, H = 1100, CX = 355, CY = 630, DX = 62, DY = 34, K = DY / DX, Z = 0.92;
 var INK = '#17153B', PAPER = '#FFF9E8', YELLOW = '#FFC72C', BLUE = '#2A3FDB', RED = '#C2361B', MUTED = '#4A4770';
-var GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084', WATER = '#5DB8EA';
+var GOLD = '#B87A0A', GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084', WATER = '#5DB8EA';
 function n1(v) { return Math.round(v * 10) / 10; }
 function gp(u, v) { return [CX + (u - v) * DX, CY + (u + v) * DY]; }
 function hash(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
@@ -202,9 +202,87 @@ function hall(g, lit) {
   box(g, 0, -46, 11, 11, 30, PAPER); add(g, PAPER, el(g, -5.5, -64 + 5.5 * K, 6.5, 7)); ln(g, [-5.5, -66 + 5.5 * K, -5.5, -61 + 5.5 * K, -2.5, -59 + 5.5 * K]);
   hip(g, 0, -46, 11, 11, 30, 20, BLUE, 3); ln(g, [0, -96, 0, -116]); add(g, RED, pg(g, [0, -116, 14, -112, 0, -108]));
 }
-function scaffold(g) {
-  for (var i = 0; i < 4; i++) ln(g, [-30 + i * 11, 6 + i * 11 * K - 6, -30 + i * 11, -30 + i * 11 * K - 6]);
-  add(g, DIRT, pg(g, [-32, -6, 5, -6 + 37 * K, 5, -10 + 37 * K, -32, -10]) + pg(g, [-32, -22, 5, -22 + 37 * K, 5, -26 + 37 * K, -32, -26]));
+// worn = words broken now: 1 cracks, 2-3 a hole in the roof, 4+ half fallen. scaf = a repair is half done. gold = words mended.
+function bounds(ops) {
+  var b = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 };
+  ops.forEach(function (o) {
+    if (o.st === 'sh' || o.st === 'ln' || o.st === 'lb') return;
+    o.d.replace(/[ML](-?[\d.]+)[ ,](-?[\d.]+)/g, function (m, x, y) { x = +x; y = +y; if (x < b.x0) b.x0 = x; if (x > b.x1) b.x1 = x; if (y < b.y0) b.y0 = y; if (y > b.y1) b.y1 = y; return m; });
+  });
+  b.w = b.x1 - b.x0; b.h = b.y1 - b.y0; return b;
+}
+function P2(a) { var s = 'M' + n1(a[0]) + ' ' + n1(a[1]); for (var i = 2; i < a.length; i += 2) s += 'L' + n1(a[i]) + ' ' + n1(a[i + 1]); return s; }
+function crack(x, y, len, wd, seed) {
+  var l = [], r = [], i, n = 4;
+  for (i = 0; i <= n; i++) {
+    var px = x + (i % 2 ? 1 : -1) * len * 0.12 + (hash(seed, i) - 0.5) * len * 0.1, py = y - i * len / n, t = wd * (1 - i / (n + 1)) / 2;
+    l.push(px - t, py); r.unshift(px + t, py);
+  }
+  return P2(l.concat(r)) + 'z';
+}
+function damage(g, body, worn, scaf, gold) {
+  var b = bounds(body), s = g.s, sil = [], i, c = '';
+  body.forEach(function (o) { if (o.st !== 'ln' && o.st !== 'lb') sil.push(o.d); });
+  if (worn >= 4) { // the top half has come down: cut along a broken line
+    var yc = b.y0 + b.h * 0.5, edge = [], cut;
+    for (i = 0; i <= 6; i++) edge.push(b.x0 - 4 + (b.w + 8) * i / 6, yc + (i % 2 ? -1 : 1) * b.h * 0.06 + (hash(7, i) - 0.5) * b.h * 0.08);
+    cut = P2(edge.concat([b.x1 + 4, b.y1 + 30, b.x0 - 4, b.y1 + 30])) + 'z';
+    g.ops.push({ st: 'clip', d: [cut] }); Array.prototype.push.apply(g.ops, body); g.ops.push({ st: 'end' });
+    g.ops.push({ st: 'clip', d: sil }); g.ops.push({ st: 'ln', d: P2(edge) });
+  } else { Array.prototype.push.apply(g.ops, body); if (worn) g.ops.push({ st: 'clip', d: sil }); }
+  if (worn >= 2 && worn < 4) { // a hole through the roof, with broken rafters
+    var hx = b.x0 + b.w * 0.45, hy = b.y0 + b.h * 0.36, rx = Math.max(7 * s, b.w * 0.17), ry = Math.max(6 * s, b.h * 0.12), hole = [];
+    for (i = 0; i < 9; i++) { var a = i / 9 * Math.PI * 2, k = i % 2 ? 0.6 : 1; hole.push(hx + Math.cos(a) * rx * k, hy + Math.sin(a) * ry * k); }
+    add(g, 'k', P2(hole) + 'z');
+    add(g, 'p', P2([hx - rx * 0.9, hy - ry * 0.2, hx - rx * 0.1, hy + ry * 0.3, hx - rx * 0.2, hy + ry * 0.5, hx - rx * 0.95, hy + ry * 0.05]) + 'z');
+  }
+  if (worn) for (i = 0; i < 2; i++) c += crack(b.x0 + b.w * [0.36, 0.72][i], b.y0 + b.h * [0.84, 0.76][i], b.h * 0.38, 4.6 * s, i + 3);
+  if (c) add(g, 'k', c);
+  if (worn) g.ops.push({ st: 'end' });
+  if (worn >= 4) [[0.15, 1, 1.3], [0.85, 0.96, 1.1], [0.5, 1.04, 0.9]].forEach(function (q, j) { // rubble at its feet
+    var x = b.x0 + b.w * q[0], y = b.y1 - b.h * 0.06 * q[1], r = 7 * s * q[2], d = P2([x - r, y, x - r * 0.6, y - r * 0.9, x + r * 0.3, y - r, x + r, y - r * 0.3, x + r * 0.8, y + r * 0.2]) + 'z';
+    add(g, j % 2 ? DIRT : PAPER, d);
+  });
+  if (gold) { // each word won back turns one more stretch of the outline gold, for good; it glows at night
+    var gd = goldEdges(body, gold, worn >= 4 ? yc : -1e9).map(function (e) {
+      var dx = e.b[0] - e.a[0], dy = e.b[1] - e.a[1], m = 1.7 / e.len, nx = -dy * m, ny = dx * m;
+      return P2([e.a[0] + nx, e.a[1] + ny, e.b[0] + nx, e.b[1] + ny, e.b[0] - nx, e.b[1] - ny, e.a[0] - nx, e.a[1] - ny]) + 'z';
+    }).join('');
+    if (gd) { add(g, GOLD, gd); g.lit += gd; }
+  }
+  if (scaf) { // a repair half done: poles and planks up the front
+    var sx = b.x0 + b.w * 0.16, sw = b.w * 0.42, top = b.y0 + b.h * 0.42, foot = b.y1 - b.h * 0.04, pd = '';
+    for (i = 0; i < 4; i++) pd += P2([sx + sw * i / 3, foot + sw * i / 3 * K * 0.3, sx + sw * i / 3, top + sw * i / 3 * K * 0.3]);
+    add(g, 'ln', pd);
+    [0.35, 0.7].forEach(function (f) { var y = top + (foot - top) * f; add(g, DIRT, P2([sx - 3 * s, y, sx + sw + 3 * s, y + sw * K * 0.3, sx + sw + 3 * s, y + sw * K * 0.3 + 3.5 * s, sx - 3 * s, y + 3.5 * s]) + 'z'); });
+  }
+}
+// later-drawn edges are more likely on top; never more than a quarter of the outline
+function goldEdges(body, n, cutY) {
+  var all = [], out = [];
+  body.forEach(function (o, k) {
+    if (o.st === 'sh' || o.st === 'k' || o.st === 'p' || o.st === GOLD || o.st === 'ln' || o.st === 'lb') return;
+    o.d.split('M').forEach(function (sp) {
+      if (!sp || /[^\d\s.,Lz-]/.test(sp)) return; // straight-sided shapes only
+      var p = sp.replace('z', '').split('L').map(function (q) { return q.trim().split(/[ ,]+/).map(Number); }), m = sp.indexOf('z') >= 0 ? p.length : p.length - 1;
+      for (var i = 0; i < m; i++) { var a = p[i], b = p[(i + 1) % p.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]); if (len > 6 && Math.min(a[1], b[1]) > cutY) all.push({ a: a, b: b, len: len, sc: len * (1 + k / body.length) }); }
+    });
+  });
+  all.sort(function (x, y) { return y.sc - x.sc; });
+  n = Math.min(n, Math.max(1, Math.floor(all.length / 4)));
+  all.forEach(function (e) {
+    var mx = (e.a[0] + e.b[0]) / 2, my = (e.a[1] + e.b[1]) / 2;
+    if (out.length < n && !out.some(function (f) { return Math.hypot((f.a[0] + f.b[0]) / 2 - mx, (f.a[1] + f.b[1]) / 2 - my) < 8; })) out.push(e);
+  });
+  return out;
+}
+var CLIPS = 0;
+function opsSvg(ops) {
+  return ops.map(function (o) {
+    if (o.st === 'end') return '</g>';
+    if (o.st === 'clip') { var id = 'wtc' + (++CLIPS); return '<clipPath id="' + id + '">' + o.d.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</clipPath><g clip-path="url(#' + id + ')">'; }
+    var t = sty(o.st); return '<path d="' + o.d + '" fill="' + t[0] + '"' + (t[1] !== 1 ? ' fill-opacity="' + t[1] + '"' : '') + ' stroke="' + t[2] + '"/>';
+  }).join('');
 }
 function tree(g, pine) {
   add(g, DIRT, pg(g, [-2, 1, 2, 1, 2, -8, -2, -8]));
@@ -244,20 +322,21 @@ function puffs(cu, cv) {
   return out;
 }
 // groupId picks the family's own building (buildings.js), which sizes its own landmark; without one, type picks a kit shape
-function drawPlot(g, type, sec, lv, lit, worn, groupId) {
-  var T = lv >= 10 ? 3 : lv >= 5 ? 2 : 1, s0 = g.s, s1 = lv >= 15 ? s0 * 1.14 : s0, ox = g.ox, oy = g.oy;
+function drawPlot(g, type, sec, lv, lit, worn, groupId, scaf, gold) {
+  var T = lv >= 10 ? 3 : lv >= 5 ? 2 : 1, s0 = g.s, s1 = lv >= 15 ? s0 * 1.14 : s0, ox = g.ox, oy = g.oy, out = g.ops;
+  if (worn || gold) { g.ops = []; if (worn >= 4) lit = false; }
   if (BUILD[groupId]) { BUILD[groupId](g, lv >= 15 ? 4 : T, ROOF[sec], lit); g.ox = ox; g.oy = oy; s1 = s0; }
   else if (type === 'hall') { g.s = s1 * (0.4 + 0.08 * T); hall(g, lit); }
   else if (SPECIAL[type]) { g.s = s1 * [0.88, 1, 1.1][T - 1]; SPECIAL[type](g, T, ROOF[sec], lit); }
   else { g.s = s1; house(g, sec, T, lit); }
-  g.s = s1; if (lv >= 15) flag(g, -27, 6); if (worn) scaffold(g);
+  g.s = s1; if (lv >= 15) flag(g, -27, 6);
+  if (g.ops !== out) { var body = g.ops; g.ops = out; damage(g, body, worn, scaf, gold); }
   g.s = s0;
 }
-function familyLandmarkPicture(gid) {
-  var a = 0; AREA_GROUPS.forEach(function (gs, i) { if (gs.indexOf(gid) >= 0) a = i; });
-  var ops = []; drawPlot(pen(150, 100, 1.45, ops), '', AREAS[a].sec, 15, false, 0, gid);
-  return '<svg class="pic" viewBox="0 0 300 128" style="background:' + ENVS[AREAS[a].land].col + '" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' +
-    ops.map(function (o) { var t = sty(o.st); return '<path d="' + o.d + '" fill="' + t[0] + '"' + (t[1] !== 1 ? ' fill-opacity="' + t[1] + '"' : '') + ' stroke="' + t[2] + '"/>'; }).join('') + '</svg>';
+function familyLandmarkPicture(gid, d) {
+  var a = 0; d = d || {}; AREA_GROUPS.forEach(function (gs, i) { if (gs.indexOf(gid) >= 0) a = i; });
+  var ops = []; drawPlot(pen(150, 100, 1.45, ops), '', AREAS[a].sec, d.lv || 15, false, d.worn || 0, gid, d.scaf || 0, d.gold || 0);
+  return '<svg class="pic" viewBox="' + (d.vb || '0 0 300 128') + '" style="background:' + ENVS[AREAS[a].land].col + '" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + opsSvg(ops) + '</svg>';
 }
 function mound(g) { add(g, TREE, 'M' + X(g, -24) + ' ' + Y(g, 5) + 'Q' + X(g, -8) + ' ' + Y(g, -30) + ' ' + X(g, 6) + ' ' + Y(g, -12) + 'Q' + X(g, 16) + ' ' + Y(g, -22) + ' ' + X(g, 26) + ' ' + Y(g, 5) + 'z'); }
 function pier(g) { add(g, DIRT, pg(g, [-16, -6, 14, 10, 8, 14, -22, -2])); ln(g, [-8, 4, -8, 12]); ln(g, [6, 12, 6, 19]); }
@@ -267,7 +346,7 @@ var LAND = {
   harbour: [tree, rock, null, function (g) { pier(g); g.ox += 22; g.oy += 6; boat(g); }],
   cliffs: [function (g) { g.s *= 1.5; rock(g); }, function (g) { g.s *= 1.8; rock(g); }, function (g) { tree(g, true); }, rock]
 };
-// st: { done: areas complete, cur: [levels of the 5 buildings in the area being built], fresh: {k: 1}, jump: k, worn: {id: n}, alive, lift }
+// st: { done: areas complete, cur: [levels of the 5 buildings in the area being built], fresh: {k: 1}, jump: k, worn/scaf/gold: {id: n}, alive, lift }
 function hamlet(st) {
   function gid(a, k) { var t = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : st.groups; return t ? t[a][k] : ''; }
   var done = st.done || 0, cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], rise = [], lift = [];
@@ -297,7 +376,8 @@ function hamlet(st) {
     A.plots.forEach(function (P, k) {
       var q = gp(cu + PLOT[k][0], cv + PLOT[k][1]), id = a + '-' + k, lv = st.lv ? st.lv[a][k] : a < done ? 20 : cur[k] || 0, fresh = !!(st.fresh && (st.fresh[id] || (a === done && st.fresh[k])));
       var isLit = lv > 0 && (st.lit ? !!st.lit[id] : fresh || (a < done && (a + k) % 3 === 0)), worn = (st.worn && st.worn[id]) || 0;
-      function draw(g) { drawPlot(g, P.type, A.sec, lv, isLit, worn, gid(a, k)); }
+      var scaf = (st.scaf && st.scaf[id]) || 0, gold = (st.gold && st.gold[id]) || 0;
+      function draw(g) { drawPlot(g, P.type, A.sec, lv, isLit, worn, gid(a, k), scaf, gold); }
       sum += lv;
       if (lv > 0) {
         if (st.jump === id || (a === done && st.jump === k)) { var rg = pen(q[0], q[1], 1, rise); draw(rg); lit += rg.lit; } else thing(q[0], q[1], draw);
@@ -342,6 +422,7 @@ function sty(st) {
   if (st === 'lb') return ['none', 1, BLUE];
   if (st === 'k') return [INK, 1, 'none'];
   if (st === 'p') return [PAPER, 1, 'none'];
+  if (st === GOLD) return [GOLD, 1, 'none'];
   return [st, 1, INK];
 }
 // the paint list cut into groups of SLOTS steps, one <svg> each in the artboards
@@ -1984,4 +2065,4 @@ var STATES = {
 };
 
 var AREA_GROUPS_OR_NULL = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : null;
-export { hamlet, sty, AREAS, AREA_GROUPS_OR_NULL as AREA_GROUPS, W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED, WATER, STAGES, stageOf, KIND, HOME, BNAME, familyLandmarkPicture };
+export { hamlet, sty, AREAS, AREA_GROUPS_OR_NULL as AREA_GROUPS, W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED, WATER, STAGES, stageOf, KIND, HOME, BNAME, familyLandmarkPicture, opsSvg };

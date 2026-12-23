@@ -3,6 +3,8 @@ import { buildQuestion, answerItem, finish } from '../session.js';
 import { Grade } from '../scheduler.js';
 import { prefetch, play, stop } from '../audio.js';
 import { familyLandmarkPicture } from '../art.js';
+import { buildingInfo } from '../village.js';
+import { bname } from '../map.js';
 import { rootParts } from '../seals.js';
 const WAVE = '<svg width="36" height="22" viewBox="0 0 32 20" fill="none" stroke="#17153B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7c4-4 8 4 12 0s8-4 12 0M4 15c4-4 8 4 12 0s8-4 12 0"></path></svg>';
 function item(ctx) {
@@ -15,10 +17,16 @@ function item(ctx) {
   }
   return it;
 }
-const top = (run, right) => `<div class="top"><button class="btn sq" data-act="quit" aria-label="End session">${ic('x')}</button>${bar(run.i / run.items.length * 100)}${run.boss ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px;background:var(--wrong);color:var(--paper)">Boss</div>' : ''}${right}</div>`;
+const top = (run, right) => `<div class="top"><button class="btn sq" data-act="quit" aria-label="End session">${ic('x')}</button>${bar(run.i / run.items.length * 100)}${run.boss ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px;background:var(--wrong);color:var(--paper)">Boss</div>' : run.repair ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px">Repair</div>' : ''}${right}</div>`;
 const pts = run => `<div class="pts">${run.pts} pts</div>`;
 const fb = (ctx, it, ok, title) => it.type === 'realfake' && !it.real ? sheet({ ok, title, fake: it.w }) :
-  sheet({ ok, title, word: ctx.data.byW[it.w], group: ctx.data.groupById[ctx.data.byW[it.w].group] });
+  sheet({ ok, title, word: ctx.data.byW[it.w], group: ctx.data.groupById[ctx.data.byW[it.w].group], note: bldNote(ctx, it) });
+function bldNote(ctx, it) {
+  if (!it.bld) return '';
+  const { data } = ctx, g = data.byW[it.w].group, b = buildingInfo(ctx.state, data, g, ctx.run.today), a = data.areaOf[g], bn = bname(data, a, data.areas[a].indexOf(g));
+  const t = { crack: `Your ${bn} cracked`, scaf: `Scaffolding up on your ${bn} · one more right answer on another day mends it`, mend: `Your ${bn} is mended with gold` }[it.bld];
+  return `<div class="bld ${it.bld}">${familyLandmarkPicture(g, { lv: b.level, worn: b.worn, scaf: b.scaf, gold: b.gold, vb: '70 4 160 124' })}<div>${esc(t)}</div></div>`;
+}
 
 export function render(ctx) {
   const run = ctx.run, it = item(ctx), w = ctx.data.byW[it.w];

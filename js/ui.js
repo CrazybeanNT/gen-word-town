@@ -18,12 +18,12 @@ export const nav = cur => `<nav class="main" aria-label="Main">${TABS.map(([id, 
 export const hear = (w, ex, label) => `<button class="btn sq" data-act="hear" data-w="${esc(w)}"${ex ? ' data-ex="1"' : ''} aria-label="${esc(label)}">${ic('sound')}</button>`;
 export const autoBtn = on => `<button class="btn${on ? ' on blue' : ''}" data-act="auto" aria-pressed="${on}" aria-label="Play the word automatically" style="flex-shrink:0;height:44px;padding:0 12px;font-size:14px">Auto</button>`;
 export const bar = (pct, cls = '') => `<div class="bar ${cls}"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>`;
-export function sheet({ ok, title, word, group, fake, act = 'next' }) {
+export function sheet({ ok, title, word, group, fake, act = 'next', note = '' }) {
   const body = fake ? `<div style="font-size:16px;line-height:23px"><b style="font-weight:800">${esc(fake)}</b> · not a real word</div>` : `
     <div class="row"><div class="grow" style="font-size:16px;line-height:23px"><b style="font-weight:800">${esc(word.w)}</b> · ${esc(word.m)}</div>${hear(word.w, false, 'Hear ' + word.w)}</div>
     <div class="row"><div class="grow muted" style="font-size:14px;line-height:20px">“${esc(word.ex)}”</div>${hear(word.w, true, 'Hear the example')}</div>
     ${group ? `<div class="root"><div class="lbl">Root · ${esc(group.name)}</div><div>${esc(group.note)}</div></div>` : ''}`;
   return `<div class="sheet" role="dialog" aria-label="${esc(title)}">
-    <div class="res ${ok ? 'ok' : 'no'}">${ic(ok ? 'check' : 'x')}${esc(title)}</div>${body}
+    <div class="res ${ok ? 'ok' : 'no'}">${ic(ok ? 'check' : 'x')}${esc(title)}</div>${note}${body}
     <div class="pb4"><button class="btn big blue" data-act="${act}">Continue</button></div></div>`;
 }

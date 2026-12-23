@@ -3,7 +3,7 @@ import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from '.
 import { latest, isNewer, applyUpdate } from './update.js';
 import { dayNum } from './days.js';
 import { applyFreezes } from './streak.js';
-import { startRun } from './session.js';
+import { startRun, startRepair } from './session.js';
 import { startBoss } from './boss.js';
 import { play as playAudio, stop as stopAudio } from './audio.js';
 import * as home from './screens/home.js';
@@ -32,8 +32,8 @@ const ctx = {
   toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; app.appendChild(t); setTimeout(() => t.remove(), 2500); },
   deleteSave() { deleteSave(); ctx.state = load(); ctx.run = null; ctx.undo = true; ctx.go('placeIntro'); },
   async checkUpdate() { const v = await latest(); if (v !== null) { ctx.update = isNewer(v) ? v : 0; if (ctx.screen === 'home' || ctx.screen === 'stats') ctx.render(); } return v; },
-  startSession(boss) {
-    ctx.run = (boss ? startBoss : startRun)(ctx.state, ctx.data, ctx.today);
+  startSession(boss, gid) { // gid: repair that building's broken words
+    ctx.run = gid ? startRepair(ctx.state, ctx.data, gid, ctx.today) : (boss ? startBoss : startRun)(ctx.state, ctx.data, ctx.today);
     if (!ctx.run.items.length) { ctx.run = null; return ctx.toast('Nothing to practise right now'); }
     ctx.go('play');
   }

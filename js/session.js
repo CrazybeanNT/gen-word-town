@@ -1,5 +1,5 @@
 import { C } from './constants.js';
-import { status, grade, typeFor, isMastered } from './scheduler.js';
+import { status, grade, typeFor, isMastered, repairable } from './scheduler.js';
 import { levelMap, updateAreas } from './village.js';
 import { streak, earnFreezes } from './streak.js';
 import { quillLevel, shownLevel } from './quill.js';
@@ -37,8 +37,8 @@ export function plan(state, data, today, rnd = Math.random) {
   const by = f => (a, b) => f(a) - f(b), rec = w => state.words[w.w];
   // mastery-earning picks go to the open area first, then outward in fog order, so the village builds from the start
   const area = w => data.areaOf[w.group];
-  // within an area, placement checks first: a pass masters the word at once
-  due.sort((a, b) => area(a) - area(b) || (rec(b).k || 0) - (rec(a).k || 0) || rec(a).due - rec(b).due);
+  // half-repaired words first, so the second repair answer comes the next day; then within an area, placement checks first: a pass masters the word at once
+  due.sort((a, b) => !!rec(b).rp - !!rec(a).rp || area(a) - area(b) || (rec(b).k || 0) - (rec(a).k || 0) || rec(a).due - rec(b).due);
   checks.sort(by(w => rec(w).last));
   ahead.sort((a, b) => area(a) - area(b) || rec(a).due - rec(b).due);
   const low = state.lastAcc !== null && state.lastAcc < C.LOW_ACC, nNew = low ? C.NEW_WHEN_LOW : Math.round(L * C.MIX.fresh);
@@ -96,6 +96,11 @@ export function buildQuestion(it, data, rnd = Math.random) {
   return { opts: shuffle(opts, rnd), before, after: after || '' };
 }
 
+export const repairWords = (state, data, gid, today) => (data.byGroup[gid] || []).filter(w => repairable(state.words[w.w], today));
+export function startRepair(state, data, gid, today, rnd = Math.random) {
+  const items = shuffle(repairWords(state, data, gid, today), rnd).map(w => ({ w: w.w, type: typeFor(state.words[w.w], w, rnd) }));
+  return Object.assign(startRun(state, data, today, rnd, items), { repair: gid });
+}
 export function startRun(state, data, today, rnd = Math.random, items = plan(state, data, today, rnd).items) {
   const st0 = {};
   items.forEach(it => { st0[it.w] = status(state.words[it.w]); });
@@ -105,8 +110,10 @@ export function startRun(state, data, today, rnd = Math.random, items = plan(sta
 export function answerItem(run, state, ok, g) {
   const it = run.items[run.i], w = it.w;
   if (it.type !== 'realfake' && !it.retry && !run.graded[w]) {
-    grade(state.words[w] = state.words[w] || {}, ok, it.type === 'intro' ? 'quickfire' : it.type, run.today, g);
+    const r = state.words[w] = state.words[w] || {}, rl = r.rl, rp = r.rp;
+    grade(r, ok, it.type === 'intro' ? 'quickfire' : it.type, run.today, g);
     run.graded[w] = 1;
+    it.bld = !rl && r.rl ? 'crack' : rl && !r.rl ? 'mend' : r.rp && !rp ? 'scaf' : undefined; // what the answer did to its building
   }
   if (!ok && it.type !== 'realfake' && !it.retry) state.words[w].wr = (state.words[w].wr || 0) + 1; // misses feed the weekly boss
   run.combo = ok ? run.combo + 1 : 0;
@@ -135,7 +142,7 @@ export function finish(run, state, data, today) {
   if (!boss) state.lastAcc = n ? correct / n : null;
   const after = levelMap(state, data, today);
   const levelUps = Object.keys(after).filter(g => after[g] > run.before[g]).map(g => ({ gid: g, from: run.before[g], to: after[g] }));
-  const mastered = Object.keys(run.graded).filter(w => run.st0[w] !== 'mastered' && isMastered(state.words[w]));
+  const mastered = Object.keys(run.graded).filter(w => run.st0[w] !== 'mastered' && isMastered(state.words[w]) && state.words[w].md === today); // a mended word is not new
   const area = Math.min(state.areasDone, data.areas.length - 1), opened = updateAreas(state, data, today);
   return { area, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, seals, boss, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
 }
