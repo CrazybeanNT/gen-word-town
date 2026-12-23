@@ -577,7 +577,7 @@ function hamlet(st) {
     var EP = EPICS[a], es = st.epics && st.epics[a];
     if (EP) { // the area's epic stands at the back; until it is won its plot is only a sign
       var eq = gp(cu + EP.at[0], cv + EP.at[1]), ed = function (g) { EP.draw(g, es === 'dark'); };
-      if (!es) thing(eq[0], eq[1], sign);
+      if (!es) { if (!(A.camp && sum === 0)) thing(eq[0], eq[1], sign); } // the first day's tent stands there
       else if (st.epicRise === a) { var eg = pen(eq[0], eq[1], 1, rise); ed(eg); lit += eg.lit; }
       else thing(eq[0], eq[1], ed);
       epics.push({ a: a, x: Math.round(eq[0]), y: Math.round(eq[1]), built: !!es, dark: es === 'dark' });

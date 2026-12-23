@@ -710,7 +710,8 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     Object.assign(st.words[a0[7].w], { rl: 1, gp: 0, md: T });
     assert.ok(V.buildingInfo(st, data, data.areas[0][0], T).worn);
     assert.strictEqual(Ep.epicState(st, data, 0, T), 'locked');
-    for (let a = 1; a < 20; a++) assert.strictEqual(Ep.epicState(st, data, a, T), '', 'area ' + (a + 1) + ' is in the fog or has no epic yet');
+    for (let a = 2; a < 20; a++) assert.strictEqual(Ep.epicState(st, data, a, T), '', 'area ' + (a + 1) + ' is still in the fog');
+    assert.strictEqual(Ep.epicState(st, data, 1, T), 'locked');
   });
   test('epics: the round is 10 words, the same number from each family, no retries, and 9 right builds it', () => {
     const st = epicReady(), before = JSON.stringify(st.words), run = Ep.startEpic(st, data, 0, T, seeded(9));
@@ -739,12 +740,12 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const st = epicReady(); playEpic(st, 10);
     const lit = Mp.scene(st, data, T).v;
     assert.deepStrictEqual([lit.epics[0].built, lit.epics[0].dark], [true, false]);
-    assert.ok(/class="wgf wgf0"/.test(Art.opsSvg(lit.ops)));
+    assert.ok(/class="ep0f"/.test(Art.opsSvg(lit.ops)));
     assert.ok(lit.depth.some(t => t.lit && t.body) && lit.depth.every(t => !/[<>]/.test(t.body))); // its bulbs join the night mask; its moving chairs stay out of it
     Object.assign(st.words[a0[3].w], { rl: 1, gp: 0 });
     const dark = Mp.scene(st, data, T + 1).v;
     assert.deepStrictEqual([dark.epics[0].built, dark.epics[0].dark], [true, true]);
-    assert.ok(!/wgf/.test(Art.opsSvg(dark.ops)));
+    assert.ok(!/ep0f/.test(Art.opsSvg(dark.ops)));
     assert.ok(dark.lit.length < lit.lit.length);
     assert.strictEqual(Ep.epicState(st, data, 0, T + 1), 'built');
     assert.strictEqual(Tn.epicInfo(st, data, 0, T + 1, true).chip, 'Dark');
@@ -753,7 +754,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   });
   test('epics: nothing of an epic shows before it is won: no drawing, name or line on the map, the card or Home', () => {
     const E0 = Art.EPICS[0], st = epicReady(), v = Mp.scene(st, data, T).v, info = Tn.epicInfo(st, data, 0, T);
-    assert.ok(!/wgf|wgb/.test(Art.opsSvg(v.ops)));
+    assert.ok(!/ep0[bf]/.test(Art.opsSvg(v.ops)));
     assert.deepStrictEqual(Object.keys(v.epics[0]).sort(), ['a', 'built', 'dark', 'x', 'y']);
     assert.strictEqual(Mp.epicName(st, 0), '');
     assert.strictEqual(info.title, 'Mystery plot');
@@ -767,8 +768,8 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   test('epics: the win screen raises the epic on its own layer; the map draws it in place', () => {
     const st = epicReady(); playEpic(st, 9);
     const up = Mp.scene(st, data, T, { epicRise: 0 }).v;
-    assert.ok(/wgf/.test(Art.opsSvg(up.rise)) && !/wgf/.test(Art.opsSvg(up.ops)));
-    assert.ok(/wgf/.test(Art.opsSvg(Mp.scene(st, data, T).v.ops)));
+    assert.ok(/ep0f/.test(Art.opsSvg(up.rise)) && !/ep0f/.test(Art.opsSvg(up.ops)));
+    assert.ok(/ep0f/.test(Art.opsSvg(Mp.scene(st, data, T).v.ops)));
   });
   test('epics: old saves load with no epics, and a built epic survives an export round trip', () => {
     const old = store.blank(); delete old.epics; masterAll(old, a0);
@@ -777,6 +778,21 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(Ep.epicState(st, data, 0, T), 'ready');
     playEpic(st, 9);
     assert.strictEqual(Ep.epicState(store.migrate(store.parseSave(JSON.stringify(st))), data, 0, T + 5), 'built');
+  });
+
+  await test('epics: every epic stands clear: no fog cloud is drawn over it, even with every later area still in fog', () => {
+    const cell = b => [(Art.CELLS[b][0] + Art.CELLS[b][1]) / 2 * Art.STEP, (Art.CELLS[b][1] - Art.CELLS[b][0]) / 2 * Art.STEP];
+    assert.strictEqual(Art.EPICS.length, 20);
+    Art.EPICS.forEach((E, a) => {
+      const v = Art.hamlet({ done: a, groups: data.areas, cur: [20, 20, 20, 20, 20], epics: { [a]: 'lit' }, epicRise: a }), ep = v.epics.find(e => e.a === a);
+      const pts = [...Art.opsSvg(v.rise).matchAll(/[ML](-?[\d.]+)[ ,](-?[\d.]+)/g)].map(m => [+m[1], +m[2]]);
+      assert.ok(pts.length > 20 && pts.some(p => p[1] < ep.y - 100), 'area ' + (a + 1) + ' draws a tall epic');
+      for (let b = a + 1; b < 20; b++) {
+        const [cu, cv] = cell(b);
+        if (630 + (cu + cv) * 34 + 34 <= ep.y) continue; // drawn before the epic, so behind it
+        Art.puffs(cu, cv).forEach(p => pts.forEach(q => assert.ok(Math.hypot(q[0] - p[0], q[1] - p[1]) > p[2] + 2.5, 'area ' + (b + 1) + "'s fog covers epic " + (a + 1))));
+      }
+    });
   });
 
   console.log('\n' + passed + ' passed' + (process.exitCode ? ', some FAILED' : ''));
