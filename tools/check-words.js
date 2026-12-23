@@ -11,7 +11,10 @@ for (const w of data.words) {
   if (typeof w.gap === 'string' && w.gap.split('___').length !== 2) errs.push(w.w + ': gap needs one ___');
   if (seen.has(w.w)) errs.push('duplicate headword ' + w.w);
   seen.add(w.w); per[w.group] = (per[w.group] || 0) + 1;
-  for (const f of ['.mp3', '.ex.mp3']) if (!fs.existsSync(path.join(root, 'audio', w.w + f))) errs.push('no audio ' + w.w + f);
+  for (const f of ['.mp3', '.ex.mp3']) {
+    const p = path.join(root, 'audio', w.w + f);
+    if (!fs.existsSync(p) || !fs.statSync(p).size) errs.push('no audio ' + w.w + f);
+  }
 }
 for (const g of groups) if (per[g.id] !== 10) errs.push(g.id + ' has ' + (per[g.id] || 0) + ' words');
 for (const f of data.fakes) if (seen.has(f)) errs.push('fake is a word: ' + f);
