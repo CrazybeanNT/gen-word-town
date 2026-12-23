@@ -69,7 +69,7 @@ const unrelated = (w, data, ban) => data.words.filter(o => o.group !== w.group &
 
 export function buildQuestion(it, data, rnd = Math.random) {
   if (it.type === 'realfake') return { real: it.real, m: it.real ? data.byW[it.w].m : 'not a real word' };
-  const w = data.byW[it.w], [before, after] = w.gap.split('___');
+  const w = data.byW[it.w];
   const ban = banned(w, data);
   if (it.type === 'intro' || it.type === 'quickfire') {
     const pool = unrelated(w, data, ban), other = pickOne(pool.filter(o => o.pos === w.pos), rnd) || pickOne(pool, rnd);
@@ -93,7 +93,10 @@ export function buildQuestion(it, data, rnd = Math.random) {
   const add = x => { if (opts.length < 4 && !taken.has(x.w)) { taken.add(x.w); opts.push({ w: x.w, m: x.m, ok: false }); } };
   const pool = unrelated(w, data, ban), like = pool.filter(o => o.pos === w.pos && Math.abs(o.lvl - w.lvl) <= 1);
   shuffle(like.length >= 3 ? like : pool, rnd).forEach(add);
-  return { opts: shuffle(opts, rnd), before, after: after || '' };
+  const gs = [w.gap, ...(w.gaps || [])], [before, after] = (gs.length > 1 ? pickOne(gs, rnd) : w.gap).split('___');
+  // "a ___" or "an ___" would hint at the answer's first letter
+  const shown = before.replace(/\b([Aa])n? $/, '$1(n) ');
+  return { opts: shuffle(opts, rnd), before: shown, after: after || '' };
 }
 
 export const repairWords = (state, data, gid, today) => (data.byGroup[gid] || []).filter(w => repairable(state.words[w.w], today));

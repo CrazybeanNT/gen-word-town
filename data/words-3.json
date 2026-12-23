@@ -42,6 +42,10 @@
      "w": "acrid",
      "m": "harsh and bitter in smell"
     }
+   ],
+   "gaps": [
+    "The comedian's ___ remarks about his own fans left half the room wincing and the rest laughing.",
+    "Dad's ___ one-liners about my cooking were funny, but they always drew blood."
    ]
   },
   {
@@ -82,6 +86,10 @@
      "w": "acerbic",
      "m": "sharp and biting in wit"
     }
+   ],
+   "gaps": [
+    "The ___ custody battle dragged on for years, with each lawyer's letter nastier than the last.",
+    "Neighbours who once shared barbecues now fought an ___ feud over a fence ten centimetres out of line."
    ]
   },
   {
@@ -122,6 +130,10 @@
      "w": "acuity",
      "m": "sharpness of the senses"
     }
+   ],
+   "gaps": [
+    "Nobody doubted the coach's tactical ___; she read every game three moves ahead.",
+    "Her ___ in business was uncanny: she bought the failing shop cheap and flipped it for triple."
    ]
   },
   {
@@ -145,6 +157,10 @@
      "w": "acupressure",
      "m": "healing by pressing points on the body"
     }
+   ],
+   "gaps": [
+    "Instead of tablets for her migraines, she booked weekly ___ and lay still with needles in her forehead.",
+    "The clinic offered massage and ___, an ancient therapy that places fine needles along the body's pressure points."
    ]
   },
   {
@@ -193,6 +209,10 @@
      "w": "exasperate",
      "m": "annoy intensely"
     }
+   ],
+   "gaps": [
+    "Skipping sleep before the exam will only ___ your stress and make everything feel harder.",
+    "Pouring water on a grease fire will ___ the blaze instead of putting it out."
    ]
   },
   {
@@ -229,6 +249,10 @@
      "w": "arid",
      "m": "very dry"
     }
+   ],
+   "gaps": [
+    "An ___ smell of burnt toast and scorched coffee filled the whole office kitchen.",
+    "He pulled a face at the ___ taste of the over-brewed tea and pushed the cup away."
    ]
   },
   {
@@ -265,6 +289,10 @@
      "w": "acumen",
      "m": "shrewd practical judgement"
     }
+   ],
+   "gaps": [
+    "After the eye operation, her visual ___ was so good she could read a number plate from across the road.",
+    "At ninety, he still had remarkable mental ___ and beat everyone at chess."
    ]
   },
   {
@@ -297,6 +325,10 @@
      "w": "acerbity",
      "m": "harshness of manner"
     }
+   ],
+   "gaps": [
+    "Lemon juice has so much ___ that a few drops will curdle a glass of milk.",
+    "The coffee's high ___ gave it a sharp, sour bite that made me pucker up."
    ]
   },
   {
@@ -325,6 +357,10 @@
      "w": "ascetic",
      "m": "strictly self-denying"
     }
+   ],
+   "gaps": [
+    "Fish and chips taste better with malt vinegar, which is mostly water and ___ acid.",
+    "The pickle jar's sharp tang comes from ___ acid, the sour compound in the vinegar brine."
    ]
   },
   {
@@ -365,6 +401,10 @@
      "w": "chronic",
      "m": "long-lasting, of an illness"
     }
+   ],
+   "gaps": [
+    "Unlike a dull long-term ache, appendicitis brings ___ pain that strikes suddenly and sharply.",
+    "A dog's ___ sense of smell lets it find a single crumb under the couch."
    ]
   },
   {
@@ -413,6 +453,10 @@
      "w": "erroneous",
      "m": "mistaken, incorrect"
     }
+   ],
+   "gaps": [
+    "The old printer's ___ behaviour meant it jammed one day, ran perfectly the next, then printed gibberish.",
+    "His sleep was ___: three hours one night, twelve the next, then none at all."
    ]
   },
   {
@@ -457,6 +501,10 @@
      "w": "erratic",
      "m": "unpredictable, irregular"
     }
+   ],
+   "gaps": [
+    "The newspaper printed a correction for its ___ claim that the bridge had opened a year early.",
+    "The accountant spotted an ___ figure in the spreadsheet, a typing slip that threw all the totals off."
    ]
   },
   {
@@ -493,6 +541,10 @@
      "w": "abrasion",
      "m": "a scrape on the skin"
     }
+   ],
+   "gaps": [
+    "One rainy day in the middle of a ten-year drought was a weather ___, not the start of a trend.",
+    "Losing to the bottom team was an ___ for a side that had won every other match."
    ]
   },
   {
@@ -524,6 +576,10 @@
      "w": "vagary",
      "m": "an odd, unpredictable change"
     }
+   ],
+   "gaps": [
+    "The old ___ slept on park benches, owned nothing but a coat, and drifted from town to town.",
+    "Police once charged any ___ found sleeping rough with having no home and no visible way of supporting himself."
    ]
   },
   {
@@ -568,6 +624,10 @@
      "w": "erratic",
      "m": "unpredictable, irregular"
     }
+   ],
+   "gaps": [
+    "The lab flagged the ___ result because it fell far outside what every other sample showed.",
+    "Her ___ behaviour that week, so unlike her usual calm self, worried the whole family."
    ]
   },
   {
@@ -595,6 +655,10 @@
      "w": "vagrancy",
      "m": "being homeless and wandering"
     }
+   ],
+   "gaps": [
+    "Planning a picnic means putting up with the ___ of the weather: sun at noon, hail by one.",
+    "No one could predict the next ___ of the market, so the fund kept a large cash buffer."
    ]
   },
   {
@@ -622,6 +686,10 @@
      "w": "arrant",
      "m": "utter, out-and-out"
     }
+   ],
+   "gaps": [
+    "The ___ golf ball sailed off the fairway and splashed into a neighbour's pool.",
+    "Tracking down the ___ sheep that had wandered through a gap in the fence took all morning."
    ]
   },
   {
@@ -670,6 +738,10 @@
      "w": "extraneous",
      "m": "irrelevant; from outside"
     }
+   ],
+   "gaps": [
+    "Buying a gold-plated toaster was an ___ waste of money for a man on a tight budget.",
+    "Their ___ wedding had ice sculptures, three bands and a helicopter for the happy couple."
    ]
   },
   {
@@ -705,7 +777,11 @@
      "m": "person who likes staying home"
     }
    ],
-   "near": []
+   "near": [],
+   "gaps": [
+    "As a young ___, he hitchhiked from town to town, sleeping under bridges and singing for his supper.",
+    "She had the soul of a ___, never staying more than a week anywhere and calling no place home."
+   ]
   },
   {
    "w": "knight-errant",
@@ -723,6 +799,10 @@
      "w": "errand",
      "m": "short trip to do a task"
     }
+   ],
+   "gaps": [
+    "In the old tale, the lone ___ rode across the land rescuing travellers and slaying dragons.",
+    "Don Quixote imagined himself a ___ wandering the world in rusty armour to right wrongs."
    ]
   },
   {
@@ -771,6 +851,10 @@
      "w": "placid",
      "m": "calm by nature"
     }
+   ],
+   "gaps": [
+    "She baked an apology cake to ___ her furious flatmate after eating the last of his leftovers.",
+    "The manager offered a free dessert to ___ the diners fuming about the long wait."
    ]
   },
   {
@@ -815,6 +899,10 @@
      "w": "placate",
      "m": "calm someone's anger"
     }
+   ],
+   "gaps": [
+    "The baby is so ___ that she sleeps through vacuum cleaners and barking dogs.",
+    "Our ___ old cow never reacts to anything, not even a tractor roaring past her ear."
    ]
   },
   {
@@ -855,6 +943,10 @@
      "w": "complaisant",
      "m": "willing to please others"
     }
+   ],
+   "gaps": [
+    "The champions grew ___ after three easy wins and were stunned when the underdogs beat them.",
+    "Skipping the safety check because nothing had ever gone wrong was a ___ attitude that nearly cost the crew dearly."
    ]
   },
   {
@@ -891,6 +983,10 @@
      "w": "impeccable",
      "m": "flawless"
     }
+   ],
+   "gaps": [
+    "She was an ___ enemy who could not be soothed by gifts, apologies or the passing of years.",
+    "The ___ judge refused every plea, deaf to tears and begging alike."
    ]
   },
   {
@@ -935,6 +1031,10 @@
      "w": "pleasantry",
      "m": "a polite remark"
     }
+   ],
+   "gaps": [
+    "The hot spa was a deeply ___ treat, every minute of it a delight after a hard week.",
+    "Hot chips on the beach at sunset are a simple, cheap and thoroughly ___ way to end the day."
    ]
   },
   {
@@ -958,6 +1058,10 @@
      "w": "panacea",
      "m": "cure for everything"
     }
+   ],
+   "gaps": [
+    "Half the volunteers got the real drug and half got a sugar-pill ___ with no active ingredient.",
+    "His headache vanished after the ___, proving that believing in a cure can help even when it's fake."
    ]
   },
   {
@@ -1002,6 +1106,10 @@
      "w": "gratuity",
      "m": "a tip for service"
     }
+   ],
+   "gaps": [
+    "The movie's ___ car chase added nothing to the plot and just ate up ten minutes.",
+    "Her ___ insult at dinner was totally unprovoked: nobody had said a word to her."
    ]
   },
   {
@@ -1038,6 +1146,10 @@
      "w": "ingrate",
      "m": "an ungrateful person"
     }
+   ],
+   "gaps": [
+    "He tried to ___ himself with the new boss by laughing at every joke and praising her haircut.",
+    "The courtier bowed and smiled constantly, hoping to ___ himself with the king."
    ]
   },
   {
@@ -1070,6 +1182,10 @@
      "w": "pleasance",
      "m": "delight (old-fashioned)"
     }
+   ],
+   "gaps": [
+    "Their only exchange was a polite ___ about the weather as the lift doors opened.",
+    "'Lovely day, isn't it?' is a classic ___ people offer strangers just to be friendly."
    ]
   },
   {
@@ -1114,6 +1230,10 @@
      "w": "dismay",
      "m": "shock and distress"
     }
+   ],
+   "gaps": [
+    "The teacher's frown made her ___ at the noisy class perfectly clear without a single word.",
+    "He showed his ___ at the cold soup by pushing the bowl away and crossing his arms."
    ]
   },
   {
@@ -1158,6 +1278,10 @@
      "w": "deplete",
      "m": "use up; reduce"
     }
+   ],
+   "gaps": [
+    "The buffet table was ___ with roast meats, salads and desserts of every kind.",
+    "The travel diary was ___ with stories of storms, strange food and missed trains."
    ]
   },
   {
@@ -1194,6 +1318,10 @@
      "w": "plenum",
      "m": "meeting of all members"
     }
+   ],
+   "gaps": [
+    "The union's annual ___ session brought every member into the hall, not just the committee.",
+    "The ambassador was given ___ power to settle the dispute with no further approval needed."
    ]
   },
   {
@@ -1229,6 +1357,10 @@
      "w": "explicit",
      "m": "stated clearly and openly"
     }
+   ],
+   "gaps": [
+    "He stubbed his toe and let out an ___ that made the kids giggle and his mother frown.",
+    "The radio station bleeped out every ___ in the live interview."
    ]
   },
   {
@@ -1260,6 +1392,10 @@
      "w": "supplant",
      "m": "take the place of"
     }
+   ],
+   "gaps": [
+    "Because he rarely ate fish, his doctor suggested a fish-oil ___ to make up the shortfall.",
+    "The Sunday paper came with a glossy travel ___ tucked inside."
    ]
   },
   {
@@ -1300,6 +1436,10 @@
      "w": "relinquish",
      "m": "give up"
     }
+   ],
+   "gaps": [
+    "After the long hike, we stopped at the stream to ___ our empty water bottles.",
+    "The shop will ___ its shelves on Monday morning after the weekend rush emptied them."
    ]
   },
   {
@@ -1331,6 +1471,10 @@
      "w": "potentate",
      "m": "ruler with great power"
     }
+   ],
+   "gaps": [
+    "The king sent a ___ to the peace talks with full authority to sign the treaty without checking back.",
+    "As the nation's ___ in Paris, she could make binding deals without asking home for permission."
    ]
   },
   {
@@ -1354,6 +1498,10 @@
      "w": "plenary",
      "m": "attended by all members"
     }
+   ],
+   "gaps": [
+    "The club's yearly ___ gathers every single member in one room to vote on the budget.",
+    "Delegates split into workshops all morning, then regrouped for the afternoon ___ with everyone present."
    ]
   },
   {
@@ -1394,6 +1542,10 @@
      "w": "delete",
      "m": "erase, remove"
     }
+   ],
+   "gaps": [
+    "Running the heater all night will ___ the battery before dawn.",
+    "Overfishing could ___ the bay's fish stocks until there is almost nothing left."
    ]
   },
   {
@@ -1430,6 +1582,10 @@
      "w": "compliment",
      "m": "praise someone"
     }
+   ],
+   "gaps": [
+    "A squeeze of lime will ___ the spicy curry perfectly.",
+    "Her red scarf seemed chosen to ___ his dark navy suit."
    ]
   },
   {
@@ -1478,6 +1634,10 @@
      "w": "pleonasm",
      "m": "using more words than needed"
     }
+   ],
+   "gaps": [
+    "Walking into the cereal aisle, I faced a ___ of brands, hundreds of boxes in every colour.",
+    "The festival offered a ___ of food stalls, so many that choosing lunch took half an hour."
    ]
   },
   {
@@ -1505,6 +1665,10 @@
      "w": "manhandle",
      "m": "handle roughly"
     }
+   ],
+   "gaps": [
+    "The con artist tried to ___ the lonely widow into handing over her savings.",
+    "He would ___ his little sister with fake tears whenever he wanted the last biscuit."
    ]
   },
   {
@@ -1536,6 +1700,10 @@
      "w": "pinnacle",
      "m": "highest point"
     }
+   ],
+   "gaps": [
+    "In the museum, a rusty ___ still hung from the dungeon wall where prisoners were once chained.",
+    "The escape artist slipped each wrist out of the ___ in seconds."
    ]
   },
   {
@@ -1567,6 +1735,10 @@
      "w": "manure",
      "m": "dung spread on fields"
     }
+   ],
+   "gaps": [
+    "The pilot's clever ___ dodged the storm cloud with only seconds to spare.",
+    "Parking in a tight space takes a careful ___: reverse, turn and ease in."
    ]
   },
   {
@@ -1599,6 +1771,10 @@
      "w": "commander",
      "m": "officer in charge"
     }
+   ],
+   "gaps": [
+    "The army decided to ___ every truck in the village to carry supplies to the front.",
+    "During the flood, police had to ___ a farmer's boat to rescue the stranded families."
    ]
   },
   {
@@ -1626,6 +1802,10 @@
      "w": "reprimand",
      "m": "formal rebuke"
     }
+   ],
+   "gaps": [
+    "The judge refused bail and chose to ___ the accused in custody until the trial next month.",
+    "The court may ___ a person who hasn't been convicted, holding them in a cell until the hearing."
    ]
   },
   {
@@ -1657,7 +1837,11 @@
      "m": "truthfulness"
     }
    ],
-   "near": []
+   "near": [],
+   "gaps": [
+    "The magician's ___ made the coin vanish from his palm and reappear behind my ear.",
+    "The pickpocket's smooth ___ lifted the wallet so deftly that nobody felt a thing."
+   ]
   },
   {
    "w": "manifesto",
@@ -1688,6 +1872,10 @@
      "w": "manifest",
      "m": "plain to see; a cargo list"
     }
+   ],
+   "gaps": [
+    "The art collective wrote a ___ declaring that paintings should be loud, messy and joyful.",
+    "The startup's ___ was pinned above every desk and told staff to move fast, be kind and ship weekly."
    ]
   },
   {
@@ -1728,6 +1916,10 @@
      "w": "emaciate",
      "m": "make abnormally thin"
     }
+   ],
+   "gaps": [
+    "The reforms aimed to ___ women from rules that barred them from owning property.",
+    "Abolitionists campaigned to ___ the enslaved and give them legal freedom."
    ]
   },
   {
@@ -1751,6 +1943,10 @@
      "w": "transcript",
      "m": "written copy of speech"
     }
+   ],
+   "gaps": [
+    "The novelist posted her handwritten ___ to the publisher, still unprinted and full of crossings-out.",
+    "A monk had copied the ancient ___ by hand, long before printing presses existed."
    ]
   },
   {
@@ -1791,6 +1987,10 @@
      "w": "commandeer",
      "m": "seize for official use"
     }
+   ],
+   "gaps": [
+    "The general had to ___ his earlier order when the scouts reported the bridge was gone.",
+    "Fortunately, the manager arrived in time to ___ the order to shred the files."
    ]
   },
   {
@@ -1827,6 +2027,10 @@
      "w": "monolith",
      "m": "large single upright stone"
     }
+   ],
+   "gaps": [
+    "The villain's long ___ went on for ten minutes while the hero simply waited.",
+    "At dinner, Uncle Bob delivered a ___ about his holiday, never letting anyone else get a word in."
    ]
   },
   {
@@ -1863,6 +2067,10 @@
      "w": "apologiser",
      "m": "one who says sorry"
     }
+   ],
+   "gaps": [
+    "The author became an ___ for the controversial theory, defending it in every interview.",
+    "As a fierce ___ for the old railways, he argued they were still the best way to travel."
    ]
   },
   {
@@ -1903,6 +2111,10 @@
      "w": "elegy",
      "m": "mournful poem for the dead"
     }
+   ],
+   "gaps": [
+    "Her son gave a moving ___ at the funeral, recalling her kindness and her terrible puns.",
+    "Delivering the ___ at his old coach's memorial service, he thanked him for forty years of devotion to the team."
    ]
   },
   {
@@ -1947,6 +2159,10 @@
      "w": "anomalous",
      "m": "abnormal, irregular"
     }
+   ],
+   "gaps": [
+    "The way a heart pumps blood is ___ to how a pump moves water through pipes.",
+    "Training a puppy is ___ to teaching a toddler: both need patience, repetition and treats."
    ]
   },
   {
@@ -1965,6 +2181,10 @@
      "w": "solecism",
      "m": "grammatical mistake"
     }
+   ],
+   "gaps": [
+    "'All cats are mammals, Tom is a cat, so Tom is a mammal' is a classic ___.",
+    "His ___ was flawless on paper: both premises were true, so the conclusion had to follow."
    ]
   },
   {
@@ -2001,6 +2221,10 @@
      "w": "oxymoron",
      "m": "phrase joining opposites"
     }
+   ],
+   "gaps": [
+    "Writing 'a round circle' is a ___ since the idea is already in the word 'circle'.",
+    "'The reason is because' is a common ___ in essays: the same idea said twice."
    ]
   },
   {
@@ -2028,7 +2252,11 @@
      "m": "old word no longer used"
     }
    ],
-   "near": []
+   "near": [],
+   "gaps": [
+    "'Hangry' started life as a ___ before everyone began using it.",
+    "Every year the dictionary adds a ___ from internet slang, a word nobody used ten years ago."
+   ]
   },
   {
    "w": "prologue",
@@ -2068,6 +2296,10 @@
      "w": "epigraph",
      "m": "quote set at the start of a book"
     }
+   ],
+   "gaps": [
+    "The novel's ___ shows the murder, then jumps back to the story's true start twenty years earlier.",
+    "The play opens with a ___, spoken by a lone actor who sets the scene before Act One."
    ]
   },
   {
@@ -2108,6 +2340,10 @@
      "w": "epitaph",
      "m": "words on a gravestone"
     }
+   ],
+   "gaps": [
+    "In the ___ at the end of the film, captions told us what happened to each character years later.",
+    "The final chapter, an ___ set a decade after the war, tied up every loose thread."
    ]
   },
   {
@@ -2121,7 +2357,11 @@
    "gap": "A professor of ___, she traced how Old English changed across centuries of manuscripts.",
    "syn": [],
    "ant": [],
-   "near": []
+   "near": [],
+   "gaps": [
+    "She studied ___, tracing how words changed through old manuscripts and ancient texts.",
+    "A professor of ___ spent years comparing medieval texts to work out how the language had changed."
+   ]
   },
   {
    "w": "apathy",
@@ -2161,6 +2401,10 @@
      "w": "antipathy",
      "m": "strong dislike"
     }
+   ],
+   "gaps": [
+    "The team's ___ was obvious: nobody cared about the game, so nobody tried.",
+    "After the long layoff, a numb ___ settled over him; he no longer cared if he ever worked again."
    ]
   },
   {
@@ -2197,6 +2441,10 @@
      "w": "sympathy",
      "m": "pity for someone's trouble"
     }
+   ],
+   "gaps": [
+    "A nurse with real ___ can feel what a frightened patient is going through.",
+    "Her ___ for the lost child was instant: she knelt down, remembering her own fear of being lost."
    ]
   },
   {
@@ -2241,6 +2489,10 @@
      "w": "apathy",
      "m": "lack of interest"
     }
+   ],
+   "gaps": [
+    "The two chefs shared a deep ___ that began at cooking school and never faded.",
+    "He felt instant ___ toward the loud stranger, a dislike for which he couldn't give any reason."
    ]
   },
   {
@@ -2268,6 +2520,10 @@
      "w": "bathos",
      "m": "sudden fall to the trivial"
     }
+   ],
+   "gaps": [
+    "The film's final scene, of the old dog waiting at the station, was full of ___ and left the audience in tears.",
+    "The clown's sad painted smile gave the act a touching ___ that made people pity him."
    ]
   },
   {
@@ -2299,6 +2555,10 @@
      "w": "physiology",
      "m": "how a healthy body works"
     }
+   ],
+   "gaps": [
+    "She works in a hospital ___ lab, examining tissue samples to diagnose disease.",
+    "The textbook on plant ___ explains how fungi and bacteria damage crops."
    ]
   },
   {
@@ -2327,6 +2587,10 @@
      "w": "misanthrope",
      "m": "hater of humankind"
     }
+   ],
+   "gaps": [
+    "The con man was a ___ who felt no guilt as he cheated trusting pensioners out of their savings.",
+    "In the thriller, the charming ___ lied easily and felt no remorse for the harm he caused."
    ]
   },
   {
@@ -2354,6 +2618,10 @@
      "w": "idiosyncratic",
      "m": "peculiar to one person"
     }
+   ],
+   "gaps": [
+    "The doctors called it ___ because, after every test, they still could not find a cause.",
+    "His ___ condition appeared for no known reason, so treatment focuses on easing the symptoms."
    ]
   },
   {
@@ -2386,6 +2654,10 @@
      "w": "pathological",
      "m": "of disease; compulsive"
     }
+   ],
+   "gaps": [
+    "Washing your hands removes ___ bacteria that can make you sick.",
+    "Most gut microbes are harmless, but a few ___ strains cause food poisoning."
    ]
   },
   {
@@ -2413,6 +2685,10 @@
      "w": "empathy",
      "m": "sharing another's feelings"
     }
+   ],
+   "gaps": [
+    "Without a word being said, he knew what she was thinking, as if by ___.",
+    "The magician claimed to read minds by ___, with no signals and no tricks."
    ]
   },
   {
@@ -2440,6 +2716,10 @@
      "w": "psychotic",
      "m": "out of touch with reality"
     }
+   ],
+   "gaps": [
+    "The detective hunted a cold-blooded ___ whose crimes showed no remorse and no fear.",
+    "The film's calm, smiling ___ planned every dangerous move without a flicker of conscience."
    ]
   },
   {
@@ -2467,6 +2747,10 @@
      "w": "bibliography",
      "m": "list of books used"
     }
+   ],
+   "gaps": [
+    "A true ___, she had shelves in every room and bought books faster than she could read them.",
+    "The ___ spent every Saturday browsing second-hand bookshops for first editions."
    ]
   },
   {
@@ -2494,6 +2778,10 @@
      "w": "philanthropist",
      "m": "giver to good causes"
     }
+   ],
+   "gaps": [
+    "Married men who ___ risk losing their families, as he learned when his wife found the texts.",
+    "The king was known to ___ shamelessly, with a new mistress every season."
    ]
   },
   {
@@ -2512,7 +2800,11 @@
     }
    ],
    "ant": [],
-   "near": []
+   "near": [],
+   "gaps": [
+    "The ___ peered through a magnifier at a rare penny stamp, hardly daring to touch it.",
+    "As a keen ___, Grandpa kept albums of stamps from every country in the world."
+   ]
   },
   {
    "w": "philosophical",
@@ -2552,6 +2844,10 @@
      "w": "sophisticated",
      "m": "worldly and refined"
     }
+   ],
+   "gaps": [
+    "When the rain ruined the picnic, Dad was ___ about it: 'These things happen,' he shrugged.",
+    "She took the rejection in a ___ way, saying there would be other jobs."
    ]
   },
   {
@@ -2579,6 +2875,10 @@
      "w": "philanthropy",
      "m": "giving to good causes"
     }
+   ],
+   "gaps": [
+    "We booked front-row seats to hear the city's ___ play Beethoven.",
+    "The ___ rehearsed all week, a hundred musicians and a conductor filling the concert hall."
    ]
   },
   {
@@ -2602,6 +2902,10 @@
      "w": "audiologist",
      "m": "hearing specialist"
     }
+   ],
+   "gaps": [
+    "The ___ spent thousands on a turntable and speakers so his music would sound perfect.",
+    "Being a fussy ___, he insisted on playing vinyl records through valve amplifiers."
    ]
   },
   {
@@ -2625,6 +2929,10 @@
      "w": "anglophone",
      "m": "English-speaking"
     }
+   ],
+   "gaps": [
+    "A confirmed ___, she drank tea at four, loved cricket and dreamed of visiting every English cathedral.",
+    "As an ___ who adored Dickens and the royal family, he watched every British costume drama."
    ]
   },
   {
@@ -2656,6 +2964,10 @@
      "w": "cinematographer",
      "m": "head of filming on a movie"
     }
+   ],
+   "gaps": [
+    "The ___ queued overnight for the festival and could name every director of the classics.",
+    "Her flatmate, a true ___, owned five hundred DVDs and argued about movies for hours."
    ]
   },
   {
@@ -2674,6 +2986,10 @@
      "w": "haemorrhage",
      "m": "heavy bleeding"
     }
+   ],
+   "gaps": [
+    "Because of ___, even a small cut can bleed for hours, since the blood fails to clot.",
+    "The boy inherited ___ from his mother, so he must avoid rough contact sports."
    ]
   },
   {
@@ -2718,6 +3034,10 @@
      "w": "philandering",
      "m": "having casual affairs"
     }
+   ],
+   "gaps": [
+    "The ___ millionaire donated a new wing to the children's hospital and asked for no credit.",
+    "Her ___ spirit led her to give away much of her pay to local charities every year."
    ]
   },
   {
@@ -2741,6 +3061,10 @@
      "w": "anarchism",
      "m": "belief in no government"
     }
+   ],
+   "gaps": [
+    "A wristwatch on a Roman soldier in the film was a glaring ___.",
+    "Using a typewriter in a modern office is a bit of an ___, like a horse and cart on the freeway."
    ]
   },
   {
@@ -2764,6 +3088,10 @@
      "w": "serendipity",
      "m": "happy chance discovery"
     }
+   ],
+   "gaps": [
+    "Meeting my old friend in a foreign city on the day I was thinking of her felt like pure ___.",
+    "It was a strange ___ that both of us bought the same unusual book on the same day."
    ]
   },
   {
@@ -2804,6 +3132,10 @@
      "w": "synonymous",
      "m": "having the same meaning"
     }
+   ],
+   "gaps": [
+    "The divers' ___ movements, every arm rising at exactly the same time, earned perfect scores.",
+    "In a ___ class call, everyone must log in at the same time, unlike recorded lessons."
    ]
   },
   {
@@ -2839,6 +3171,10 @@
      "w": "chronology",
      "m": "order of events"
     }
+   ],
+   "gaps": [
+    "The monk's ___ listed every flood, famine and coronation of the century year by year.",
+    "Her blog is a ___ of the year she spent cycling around Australia, entry by entry."
    ]
   },
   {
@@ -2866,6 +3202,10 @@
      "w": "chronograph",
      "m": "watch with a stopwatch"
     }
+   ],
+   "gaps": [
+    "Sailors relied on an exact ___ at sea to work out their longitude.",
+    "The Swiss firm's ___ passed the strictest test for precision timekeeping."
    ]
   },
   {
@@ -2906,6 +3246,10 @@
      "w": "crone",
      "m": "a withered old woman"
     }
+   ],
+   "gaps": [
+    "The mayor handed the contract to an old ___ rather than the best bidder.",
+    "The boss promoted his drinking ___, who knew nothing about the job."
    ]
   },
   {
@@ -2937,6 +3281,10 @@
      "w": "chronicle",
      "m": "written record of events"
     }
+   ],
+   "gaps": [
+    "To write the biography, she had to sort the letters into a clear ___ of what happened when.",
+    "The detective rebuilt the ___ of the night, minute by minute, from the first call to the last."
    ]
   },
   {
@@ -2964,6 +3312,10 @@
      "w": "synthesise",
      "m": "combine into a whole"
     }
+   ],
+   "gaps": [
+    "Before the dance, the performers ___ their steps so everyone landed together.",
+    "Please ___ your phone's clock with the shared timer so we all start on the same second."
    ]
   },
   {
@@ -2982,6 +3334,10 @@
      "w": "chronometer",
      "m": "very precise clock"
     }
+   ],
+   "gaps": [
+    "The ___ on his wrist let him time the boiling egg without a kitchen timer.",
+    "The racing driver wore a ___ so he could time each lap with a button at the side of the watch."
    ]
   },
   {
@@ -3022,6 +3378,10 @@
      "w": "chronicle",
      "m": "a record of events in order"
     }
+   ],
+   "gaps": [
+    "The ___ cough kept him awake month after month, long past the point of any passing cold.",
+    "Her ___ back trouble, lasting years and flaring up again and again, meant she planned every trip around it."
    ]
   },
   {
@@ -3050,6 +3410,10 @@
      "w": "kleptocracy",
      "m": "rule by thieves"
     }
+   ],
+   "gaps": [
+    "In the fantasy novel, the kingdom was a ___ where whoever owned the most gold made the laws.",
+    "In the city-state, only the richest families held office, a ___ in all but name."
    ]
   },
   {
@@ -3068,6 +3432,10 @@
      "w": "plutocracy",
      "m": "rule by the rich"
     }
+   ],
+   "gaps": [
+    "Under the ___, the dictator and his friends emptied the treasury into private bank accounts.",
+    "In the novel's ___, the rulers siphon the nation's riches into secret offshore accounts while the people starve."
    ]
   },
   {
@@ -3104,6 +3472,10 @@
      "w": "autocrat",
      "m": "ruler with total power"
     }
+   ],
+   "gaps": [
+    "The ___ bought the newspaper, the stadium and the mayor's ear with his vast fortune.",
+    "He was a ___ whose bulging wallet gave him more say in town than any elected official."
    ]
   },
   {
@@ -3131,6 +3503,10 @@
      "w": "theology",
      "m": "study of religion"
     }
+   ],
+   "gaps": [
+    "In the old ___, priests wrote the laws and claimed they ruled in the name of God.",
+    "Under the ___, the temple's clergy decided everything from taxes to marriage, quoting scripture."
    ]
   },
   {
@@ -3167,6 +3543,10 @@
      "w": "autonomy",
      "m": "self-government"
     }
+   ],
+   "gaps": [
+    "Under the ___, one emperor made every decision, and nobody could question him.",
+    "The company was run as an ___: the founder alone decided everything and never consulted anyone."
    ]
   },
   {
@@ -3203,6 +3583,10 @@
      "w": "autocracy",
      "m": "rule by one person"
     }
+   ],
+   "gaps": [
+    "Born into the ___, he had a title, a country estate and a butler.",
+    "In the 1700s, dukes and earls, the nation's ___, looked down on merchants."
    ]
   },
   {
@@ -3230,6 +3614,10 @@
      "w": "autocracy",
      "m": "rule by one person"
     }
+   ],
+   "gaps": [
+    "Getting the permit meant forty forms, nine stamps and endless ___.",
+    "The council's ___ was so tangled that fixing one pothole took seven offices and a year."
    ]
   },
   {
@@ -3253,6 +3641,10 @@
      "w": "aristocracy",
      "m": "rule by a hereditary elite"
     }
+   ],
+   "gaps": [
+    "In a true ___, the best-qualified person gets the job, not the boss's nephew.",
+    "The school prided itself on being a ___, where promotion rewards talent and hard work."
    ]
   },
   {
@@ -3271,6 +3663,10 @@
      "w": "gerontology",
      "m": "study of ageing"
     }
+   ],
+   "gaps": [
+    "In the village ___, only the oldest elders could make decisions, and no one under seventy had a say.",
+    "Critics called the council a ___ because every member was over eighty."
    ]
   },
   {
@@ -3289,6 +3685,10 @@
      "w": "technocrat",
      "m": "expert holding power"
     }
+   ],
+   "gaps": [
+    "In a ___, engineers and scientists would run the country instead of career politicians.",
+    "The city's new ___ put its planning in the hands of trained experts rather than popular figures."
    ]
   },
   {
@@ -3312,6 +3712,10 @@
      "w": "oligopoly",
      "m": "market run by a few firms"
     }
+   ],
+   "gaps": [
+    "Five families owned every mine and mill, so the town was an ___ in all but name.",
+    "Power sat with a handful of generals, a small ruling clique: an ___."
    ]
   },
   {
@@ -3335,6 +3739,10 @@
      "w": "archaic",
      "m": "very old-fashioned"
     }
+   ],
+   "gaps": [
+    "'Thou art' is an ___ that today sounds like Shakespeare, not everyday talk.",
+    "A word like 'whilst' can read as an ___ in modern emails, a leftover from older English."
    ]
   },
   {
@@ -3362,6 +3770,10 @@
      "w": "anarchy",
      "m": "lawless disorder"
     }
+   ],
+   "gaps": [
+    "In the army's ___, a corporal answers to a sergeant, who answers to a captain.",
+    "A chicken flock has a pecking-order ___: the top hen eats first, the bottom hen last."
    ]
   },
   {
@@ -3394,6 +3806,10 @@
      "w": "matrimony",
      "m": "marriage"
     }
+   ],
+   "gaps": [
+    "In the tribe's ___, women led the clan and passed property from mother to daughter.",
+    "Our family is a ___: Gran makes every decision and her daughters carry them out."
    ]
   },
   {
@@ -3425,6 +3841,10 @@
      "w": "stereotype",
      "m": "oversimplified idea of a type"
     }
+   ],
+   "gaps": [
+    "Sherlock Holmes is the ___ of the brilliant detective: every later sleuth copies him.",
+    "The wise old wizard is a classic story ___, a figure who appears in myths around the world."
    ]
   },
   {
@@ -3469,6 +3889,10 @@
      "w": "arcane",
      "m": "known only to a few"
     }
+   ],
+   "gaps": [
+    "The law's ___ wording, full of 'hereby' and 'whereof', is baffling to modern readers.",
+    "That ___ cash register, probably a century old, still rings with a bell."
    ]
   },
   {
@@ -3487,6 +3911,10 @@
      "w": "atoll",
      "m": "ring-shaped coral island"
     }
+   ],
+   "gaps": [
+    "The ___ stretched across the sea, hundreds of small islands in a chain.",
+    "We spent a fortnight island-hopping across the ___, sailing from one tiny isle to the next."
    ]
   },
   {
@@ -3527,6 +3955,10 @@
      "w": "anarchism",
      "m": "belief in no government"
     }
+   ],
+   "gaps": [
+    "When the teacher left the room, the classroom descended into ___: paper planes, shouting, no rules.",
+    "With no police or government, the city slipped into ___, and looters ran free."
    ]
   },
   {
@@ -3559,6 +3991,10 @@
      "w": "oligarchy",
      "m": "rule by a few"
     }
+   ],
+   "gaps": [
+    "In the old ___, the crown passed from the dying king to his eldest daughter.",
+    "Britain is a ___, with a king as its head of state."
    ]
   },
   {
@@ -3587,6 +4023,10 @@
      "w": "patrimony",
      "m": "inheritance from a father"
     }
+   ],
+   "gaps": [
+    "In the old ___, the eldest father ran the household and men held every office.",
+    "The sociologist studied how a ___ passes land and authority down through the male line."
    ]
   },
   {
@@ -3619,6 +4059,10 @@
      "w": "cartography",
      "m": "map-making"
     }
+   ],
+   "gaps": [
+    "She wrote the wedding invitations in elegant ___ with a broad-nibbed pen.",
+    "Japanese ___ uses a brush and ink to turn single characters into art."
    ]
   },
   {
@@ -3650,6 +4094,10 @@
      "w": "epigraph",
      "m": "quote at the start of a book"
     }
+   ],
+   "gaps": [
+    "'Less is more' is an ___, a short saying that's quick, clever and easy to remember.",
+    "The poet could fit a whole joke into one ___, a single sharp line."
    ]
   },
   {
@@ -3668,6 +4116,10 @@
      "w": "epigram",
      "m": "short witty saying"
     }
+   ],
+   "gaps": [
+    "The novel opens with a line of poetry as an ___ before chapter one.",
+    "He chose a quote from an old song as the ___ at the front of his book."
    ]
   },
   {
@@ -3691,6 +4143,10 @@
      "w": "historiography",
      "m": "the writing of history"
     }
+   ],
+   "gaps": [
+    "The biography was pure ___: it showed the founder as a saint and never mentioned his faults.",
+    "Critics called the film a ___ because it worshipped its hero and ignored every flaw."
    ]
   },
   {
@@ -3709,6 +4165,10 @@
      "w": "lexicon",
      "m": "vocabulary of a language"
     }
+   ],
+   "gaps": [
+    "The ___ spent decades compiling definitions and tracing the origins of words for the new dictionary.",
+    "A good ___ decides which new words, like 'selfie', earn a place on the page."
    ]
   },
   {
@@ -3736,6 +4196,10 @@
      "w": "monogram",
      "m": "initials woven into a design"
     }
+   ],
+   "gaps": [
+    "He published a 200-page ___ devoted entirely to one species of moth.",
+    "Her ___ on a single medieval bridge ran to three hundred pages."
    ]
   },
   {
@@ -3764,6 +4228,10 @@
      "w": "orthodoxy",
      "m": "accepted belief"
     }
+   ],
+   "gaps": [
+    "English ___ is a nightmare: 'through', 'though' and 'tough' look alike but sound different.",
+    "The new ___ changed how the language's words are written, dropping silent letters."
    ]
   },
   {
@@ -3787,6 +4255,10 @@
      "w": "calligraphy",
      "m": "the art of fine handwriting"
     }
+   ],
+   "gaps": [
+    "The pop video's ___ had forty dancers moving in perfect formation.",
+    "She won an award for the ___ of the ballet, designing every step and leap."
    ]
   },
   {
@@ -3814,6 +4286,10 @@
      "w": "topography",
      "m": "the shape of the land"
     }
+   ],
+   "gaps": [
+    "Her degree in ___ taught her to draw accurate maps from satellite photos.",
+    "Early ___ was full of guesswork, with sea monsters sketched where mapmakers lacked data."
    ]
   },
   {
@@ -3845,6 +4321,10 @@
      "w": "typography",
      "m": "the style of printed type"
     }
+   ],
+   "gaps": [
+    "The hikers studied the ___ of the valley: steep ridges, deep gullies and a flat plain.",
+    "The region's rugged ___ makes road building expensive, with hills and ravines everywhere."
    ]
   },
   {
@@ -3889,6 +4369,10 @@
      "w": "amorous",
      "m": "showing romantic love"
     }
+   ],
+   "gaps": [
+    "The jelly slid out of the mould as an ___ blob with no clear shape.",
+    "His ___ plan had no clear form: just a vague idea that the team should 'do something big'."
    ]
   },
   {
@@ -3907,6 +4391,10 @@
      "w": "phoneme",
      "m": "smallest unit of sound"
     }
+   ],
+   "gaps": [
+    "In 'unhappiness', the word breaks into 'un-', 'happi' and '-ness', and each part is a ___.",
+    "The '-s' in 'dogs' is a ___: the smallest piece that carries meaning, here 'more than one'."
    ]
   },
   {
@@ -3934,6 +4422,10 @@
      "w": "anthropocentric",
      "m": "seeing humans as central"
     }
+   ],
+   "gaps": [
+    "Cartoon mice that wear clothes and cook dinner are ___ animals given people's habits.",
+    "The ___ train in the children's show had a face, a smile and a name."
    ]
   },
   {
@@ -3961,6 +4453,10 @@
      "w": "amorphous",
      "m": "having no clear shape"
     }
+   ],
+   "gaps": [
+    "In the video, the cat's face slowly begins to ___ into a dog's, frame by frame.",
+    "The software lets you ___ one photo into another with a smooth blend."
    ]
   },
   {
@@ -3988,6 +4484,10 @@
      "w": "physiology",
      "m": "how living things function"
     }
+   ],
+   "gaps": [
+    "A biologist studies the ___ of a beetle: the form and structure of its wings, legs and shell.",
+    "Word ___ looks at how prefixes and suffixes build up a word's structure."
    ]
   },
   {
@@ -4015,6 +4515,10 @@
      "w": "formidable",
      "m": "inspiring fear or respect"
     }
+   ],
+   "gaps": [
+    "His ___ years in a tiny village shaped who he became as an adult.",
+    "Those first months as an apprentice were ___: they set the habits that guided her whole career."
    ]
   },
   {
@@ -4038,6 +4542,10 @@
      "w": "isometric",
      "m": "of equal measure"
     }
+   ],
+   "gaps": [
+    "The two networks are ___: label the dots differently and the maps are exactly the same shape.",
+    "Chemists showed the two crystals were ___, with the same structure despite different ingredients."
    ]
   },
   {
@@ -4069,6 +4577,10 @@
      "w": "metastasise",
      "m": "spread through the body"
     }
+   ],
+   "gaps": [
+    "A caterpillar will ___ into a butterfly inside its cocoon.",
+    "Over a single summer the shy teen seemed to ___ into a confident leader."
    ]
   },
   {
@@ -4092,6 +4604,10 @@
      "w": "codeine",
      "m": "milder opium-based painkiller"
     }
+   ],
+   "gaps": [
+    "After surgery, the nurse gave him ___ for the pain: a powerful opium-based drug.",
+    "Soldiers in old battlefield hospitals were given ___, a drug made from opium, to dull their agony."
    ]
   },
   {
@@ -4110,6 +4626,10 @@
      "w": "polymorphous",
      "m": "having many forms"
     }
+   ],
+   "gaps": [
+    "Peacocks show ___, with showy males and plain females differing in the same species.",
+    "Sexual ___ is why the male lion has a mane while the lioness doesn't."
    ]
   },
   {
@@ -4141,6 +4661,10 @@
      "w": "placebo",
      "m": "fake treatment"
     }
+   ],
+   "gaps": [
+    "Vitamin pills are no ___ for every illness, whatever the advert says.",
+    "Many believed the herbal tonic was a ___, a miracle cure that fixed every ailment."
    ]
   },
   {
@@ -4185,6 +4709,10 @@
      "w": "pandemic",
      "m": "disease spreading worldwide"
     }
+   ],
+   "gaps": [
+    "When the fire alarm went off, ___ broke out as everyone shouted and ran for the doors.",
+    "The kids' party was sheer ___: screaming, balloons popping and cake everywhere."
    ]
   },
   {
@@ -4216,6 +4744,10 @@
      "w": "panorama",
      "m": "wide, sweeping view"
     }
+   ],
+   "gaps": [
+    "The parade featured a ___ of costumes, floats, bands and fireworks.",
+    "The royal wedding displayed the whole ___ of tradition, with horses, uniforms and gold carriages."
    ]
   },
   {
@@ -4255,7 +4787,11 @@
      "m": "long angry speech"
     }
    ],
-   "near": []
+   "near": [],
+   "gaps": [
+    "The reviewer's gushing ___ praised the singer in lavish, glowing words for three pages.",
+    "His speech was a ___ to his teacher, a long lavish tribute to her brilliance."
+   ]
   },
   {
    "w": "pantheon",
@@ -4273,6 +4809,10 @@
      "w": "pantheism",
      "m": "belief that God is everything"
     }
+   ],
+   "gaps": [
+    "Zeus and Athena belonged to the Greek ___, the whole family of ancient gods.",
+    "The tribe's ___ included a sun god, a river goddess and a trickster fox."
    ]
   },
   {
@@ -4296,6 +4836,10 @@
      "w": "epidemic",
      "m": "disease spread through one region"
     }
+   ],
+   "gaps": [
+    "The ___ spread across every continent, closing borders and schools worldwide.",
+    "Unlike a local outbreak, a ___ sweeps the whole globe."
    ]
   },
   {
@@ -4327,6 +4871,10 @@
      "w": "panoply",
      "m": "a splendid full array"
     }
+   ],
+   "gaps": [
+    "From the summit we looked out on a sweeping ___ of valleys, lakes and distant peaks.",
+    "The camera swung slowly to capture the full ___ of the harbour, from bridge to beach."
    ]
   },
   {
@@ -4345,6 +4893,10 @@
      "w": "panoptic",
      "m": "seeing everything at once"
     }
+   ],
+   "gaps": [
+    "The prison was built as a ___, with a central tower that let one guard watch every cell.",
+    "Philosophers use the ___ as an image of constant surveillance, a jail where inmates never know who is watching."
    ]
   },
   {
@@ -4372,6 +4924,10 @@
      "w": "pantheon",
      "m": "all the gods; a group of greats"
     }
+   ],
+   "gaps": [
+    "The silent actor played an entire fishing trip as ___, with only gestures and faces.",
+    "Locked in a glass box, the street performer's ___ made the crowd believe in the invisible walls."
    ]
   },
   {
@@ -4395,6 +4951,10 @@
      "w": "pantheon",
      "m": "all the gods of a people"
     }
+   ],
+   "gaps": [
+    "Her ___ held that God was not apart from nature: every tree and river was divine.",
+    "To someone who follows ___, the forest itself is God, not a separate creator."
    ]
   },
   {
@@ -4418,6 +4978,10 @@
      "w": "euphuism",
      "m": "ornate, affected style"
     }
+   ],
+   "gaps": [
+    "Saying a pet 'went to a farm upstate' is a ___ for something much sadder.",
+    "'Between jobs' is a polite ___ people use to avoid saying 'unemployed'."
    ]
   },
   {
@@ -4462,6 +5026,10 @@
      "w": "dysphoria",
      "m": "deep unease"
     }
+   ],
+   "gaps": [
+    "When the final whistle blew, ___ swept the stadium: strangers hugged and cried with joy.",
+    "She felt a giddy ___ after finishing the marathon, floating on happiness for hours."
    ]
   },
   {
@@ -4480,6 +5048,10 @@
      "w": "genetics",
      "m": "the science of heredity"
     }
+   ],
+   "gaps": [
+    "Historians condemn ___, the discredited idea of breeding better people by controlling who has children.",
+    "In the early 1900s, ___ was taught as science, though it's now rejected as cruel and false."
    ]
   },
   {
@@ -4520,6 +5092,10 @@
      "w": "defunct",
      "m": "no longer existing or working"
     }
+   ],
+   "gaps": [
+    "The family dinner was ___: nobody spoke, doors slammed and the whole thing broke down.",
+    "Our ___ photocopier jams every second page and needs a whack to start."
    ]
   },
   {
@@ -4556,6 +5132,10 @@
      "w": "euphoria",
      "m": "intense happiness"
     }
+   ],
+   "gaps": [
+    "Aristotle taught that real ___ comes not from pleasure but from living a life of virtue.",
+    "He measured success not in money but in ___, a settled, lasting contentment with how he'd lived."
    ]
   },
   {
@@ -4574,7 +5154,11 @@
     }
    ],
    "ant": [],
-   "near": []
+   "near": [],
+   "gaps": [
+    "The vet suggested ___ for the suffering old dog, an end without pain.",
+    "The family agonised before choosing ___ for their cat, who was in constant pain with no hope of recovery."
+   ]
   },
   {
    "w": "dysphoria",
@@ -4610,6 +5194,10 @@
      "w": "dysphonia",
      "m": "difficulty speaking"
     }
+   ],
+   "gaps": [
+    "A vague ___ settled over her: nothing was wrong exactly, but nothing felt right either.",
+    "He described the ___ of those grey winter months as a constant low unease with life."
    ]
   },
   {
@@ -4654,6 +5242,10 @@
      "w": "dyslexic",
      "m": "having trouble reading"
     }
+   ],
+   "gaps": [
+    "The ___ old waiter scowled at every customer and grumbled about the soup.",
+    "Dad was in a ___ mood, grumbling and snapping all through breakfast."
    ]
   },
   {
@@ -4681,7 +5273,11 @@
      "m": "imagined perfect society"
     }
    ],
-   "near": []
+   "near": [],
+   "gaps": [
+    "The novel imagines a ___ where cameras watch everyone and smiling is mandatory.",
+    "In the film's grim ___, the air is poisoned and citizens queue for rations."
+   ]
   },
   {
    "w": "evangelist",
@@ -4712,6 +5308,10 @@
      "w": "evangelical",
      "m": "of the gospel-based Protestant tradition"
     }
+   ],
+   "gaps": [
+    "The street ___ stood on a crate preaching to commuters about his faith.",
+    "She became an ___ for cycling, urging every colleague to ditch their cars."
    ]
   },
   {
@@ -4756,6 +5356,10 @@
      "w": "symphony",
      "m": "long orchestral piece"
     }
+   ],
+   "gaps": [
+    "A ___ of car horns, jackhammers and shouting greeted us as we stepped out of the station.",
+    "The orchestra tuning up produced a ___ of squeaks, honks and clashing notes."
    ]
   },
   {
@@ -4774,6 +5378,10 @@
      "w": "homograph",
      "m": "word spelt like another"
     }
+   ],
+   "gaps": [
+    "'Pair', 'pear' and 'pare' are each a ___ of the others.",
+    "'Knight' and 'night' are a ___ pair, spelt differently but sounding exactly alike."
    ]
   },
   {
@@ -4797,6 +5405,10 @@
      "w": "cacophony",
      "m": "harsh mix of sounds"
     }
+   ],
+   "gaps": [
+    "The choir's ___ wove four separate tunes together so each line stood out.",
+    "In Renaissance ___, several independent melodies sing at once, rather than one tune with chords."
    ]
   },
   {
@@ -4815,6 +5427,10 @@
      "w": "phonetics",
      "m": "the study of speech sounds"
     }
+   ],
+   "gaps": [
+    "Her Year 1 teacher used ___ to show how the letters 'c-a-t' make the sounds of 'cat'.",
+    "Kids learn to read by ___, sounding out each letter instead of memorising whole words."
    ]
   },
   {
@@ -4842,6 +5458,10 @@
      "w": "microphone",
      "m": "device that picks up sound"
     }
+   ],
+   "gaps": [
+    "The coach bellowed through a ___ so the players at the far end could hear.",
+    "A cone-shaped ___ made the guide's voice carry across the noisy crowd."
    ]
   },
   {
@@ -4860,6 +5480,10 @@
      "w": "phonetics",
      "m": "study of speech sounds"
     }
+   ],
+   "gaps": [
+    "In her ___ course she studied which speech sounds a language uses and how they pattern.",
+    "Japanese ___ has no 'th' sound, which explains why learners find the English 'think' hard."
    ]
   },
   {
@@ -4888,6 +5512,10 @@
      "w": "anglophile",
      "m": "admirer of England"
     }
+   ],
+   "gaps": [
+    "Nigeria and Kenya are among Africa's ___ countries, where English is a main language.",
+    "Cafés near the beach catered to ___ tourists by posting menus in English."
    ]
   },
   {
@@ -4906,6 +5534,10 @@
      "w": "morpheme",
      "m": "smallest unit of meaning"
     }
+   ],
+   "gaps": [
+    "The word 'cat' has three ___: the sounds /k/, /a/ and /t/.",
+    "Linguists note that 'b' and 'p' are separate ___ in English, since swapping them changes 'bat' to 'pat'."
    ]
   },
   {
@@ -4934,6 +5566,10 @@
      "w": "francophile",
      "m": "lover of France"
     }
+   ],
+   "gaps": [
+    "In Quebec and parts of Africa, ___ communities use French at home, at school and at work.",
+    "The ___ exchange student spoke only French, so we used simple words and gestures."
    ]
   },
   {
@@ -4952,6 +5588,10 @@
      "w": "phonic",
      "m": "of sound"
     }
+   ],
+   "gaps": [
+    "The dictionary gives a ___ spelling in brackets to show how each word is pronounced.",
+    "Spelling 'night' as 'nite' is a ___ spelling, matching how it actually sounds."
    ]
   },
   {
@@ -4988,6 +5628,10 @@
      "w": "agnosticism",
      "m": "view that God can't be known"
     }
+   ],
+   "gaps": [
+    "Her ___ meant she saw no god, only nature, and she wasn't worried about prayer.",
+    "Debating ___ at university, he argued that no deity exists and so prayer is pointless."
    ]
   },
   {
@@ -5011,6 +5655,10 @@
      "w": "theosophy",
      "m": "mystical path to God"
     }
+   ],
+   "gaps": [
+    "After a degree in ___, he trained as a minister, studying scripture, doctrine and the nature of God.",
+    "The seminary taught ___, a serious study of religious belief and doctrine."
    ]
   },
   {
@@ -5051,6 +5699,10 @@
      "w": "apostasy",
      "m": "abandoning one's faith"
     }
+   ],
+   "gaps": [
+    "The final concert was the ___ of her career, the very peak of everything she'd worked for.",
+    "For fashion fans, that gown is the ___ of elegance, the perfect example of the style."
    ]
   },
   {
@@ -5074,6 +5726,10 @@
      "w": "pantheism",
      "m": "belief that God is everything"
     }
+   ],
+   "gaps": [
+    "Unlike belief in a single god, ___ welcomes many, one for the sea, one for war, one for the harvest.",
+    "Ancient Greece practised ___, worshipping many gods such as Zeus, Hera and Apollo."
    ]
   },
   {
@@ -5097,6 +5753,10 @@
      "w": "monism",
      "m": "all is one substance"
     }
+   ],
+   "gaps": [
+    "Judaism, Christianity and Islam share ___: belief in one God.",
+    "The pharaoh's brief experiment in ___ replaced the many Egyptian gods with a single sun god."
    ]
   },
   {
@@ -5115,6 +5775,10 @@
      "w": "theocracy",
      "m": "rule by priests"
     }
+   ],
+   "gaps": [
+    "Philosophers wrote a ___ trying to explain how a good God can allow suffering.",
+    "His essay on ___ asked why a loving God permits earthquakes and illness."
    ]
   },
   {
@@ -5147,6 +5811,10 @@
      "w": "deism",
      "m": "belief in a god who doesn't intervene"
     }
+   ],
+   "gaps": [
+    "Most major religions rest on ___, the belief in a god or gods.",
+    "For all its variety, ___ simply means believing in a god or gods, as opposed to believing in none."
    ]
   },
   {
@@ -5179,6 +5847,10 @@
      "w": "deify",
      "m": "worship as a god"
     }
+   ],
+   "gaps": [
+    "In the temple, offerings of flowers and rice were left at the feet of the ___.",
+    "The sea ___ was said to calm storms if sailors prayed to her."
    ]
   },
   {
@@ -5197,6 +5869,10 @@
      "w": "theology",
      "m": "study of God and religion"
     }
+   ],
+   "gaps": [
+    "Followers of ___ meditated hoping for direct, mystical knowledge of God.",
+    "Her interest in ___, a mystical path toward knowing the divine directly, led her to join a study circle."
    ]
   },
   {
@@ -5233,6 +5909,10 @@
      "w": "defy",
      "m": "openly resist"
     }
+   ],
+   "gaps": [
+    "Fans tend to ___ their favourite player, treating him as a god who can do no wrong.",
+    "Ancient Romans would ___ their emperors after death, building temples to worship them."
    ]
   },
   {
@@ -5269,6 +5949,10 @@
      "w": "pedagogue",
      "m": "teacher, esp. a strict one"
     }
+   ],
+   "gaps": [
+    "The ___ whipped the crowd into a frenzy with lies about outsiders, never offering a real plan.",
+    "Playing on the town's fears, the ___ shouted that the neighbouring suburb was to blame for everything."
    ]
   },
   {
@@ -5309,6 +5993,10 @@
      "w": "epidemic",
      "m": "sudden widespread outbreak"
     }
+   ],
+   "gaps": [
+    "Koalas are ___ to Australia; you won't find them in the wild anywhere else.",
+    "Malaria is ___ in some tropical regions, where it is always present among the locals."
    ]
   },
   {
@@ -5337,6 +6025,10 @@
      "w": "pedagogy",
      "m": "the method of teaching"
     }
+   ],
+   "gaps": [
+    "His speeches were pure ___: angry slogans and scapegoats instead of any facts.",
+    "The talk-show host's ___ stirred the crowd with prejudice and lies until they were baying for blood."
    ]
   },
   {
@@ -5377,6 +6069,10 @@
      "w": "demonic",
      "m": "of or like demons"
     }
+   ],
+   "gaps": [
+    "The novel's ___ dialogue captured the everyday talk of dockworkers rather than polished English.",
+    "She wrote in a ___ style, using ordinary street speech instead of formal language."
    ]
   },
   {
@@ -5395,6 +6091,10 @@
      "w": "etiology",
      "m": "cause of a disease"
     }
+   ],
+   "gaps": [
+    "An expert in ___ tracked how the flu spread from suburb to suburb.",
+    "Studying ___, she mapped how a stomach bug travelled through the town's schools."
    ]
   },
   {
@@ -5418,6 +6118,10 @@
      "w": "demigod",
      "m": "part god, part human"
     }
+   ],
+   "gaps": [
+    "In the ancient myth, the ___ crafted the world from chaos, like a divine craftsman.",
+    "The Gnostic idea of a ___ describes a lesser creator god who shapes the world."
    ]
   },
   {
@@ -5436,6 +6140,10 @@
      "w": "topography",
      "m": "shape of the land"
     }
+   ],
+   "gaps": [
+    "Her degree in ___ involved studying birth rates, ageing and migration across the whole population.",
+    "Experts in ___ predict the town's population will double, based on birth and migration figures."
    ]
   },
   {
@@ -5463,6 +6171,10 @@
      "w": "demonise",
      "m": "portray as evil"
     }
+   ],
+   "gaps": [
+    "The new app aims to ___ investing, making it open to ordinary people, not just the rich.",
+    "Cheap cameras helped ___ photography, putting it into everyone's hands."
    ]
   },
   {
@@ -5490,6 +6202,10 @@
      "w": "endemic",
      "m": "regularly found in an area"
     }
+   ],
+   "gaps": [
+    "A flu ___ swept through the town, closing schools and filling the clinic within days.",
+    "The disease raced through the community faster than doctors could respond, a full-blown ___."
    ]
   },
   {
@@ -5517,6 +6233,10 @@
      "w": "democratic",
      "m": "of rule by the people"
     }
+   ],
+   "gaps": [
+    "Advertisers target the 18-to-25 ___ because that age group spends the most on streaming.",
+    "The survey split the shoppers by age and income, and the high-spending ___ turned out to be young families."
    ]
   },
   {
@@ -5549,6 +6269,10 @@
      "w": "atheist",
      "m": "one who denies God exists"
     }
+   ],
+   "gaps": [
+    "A confirmed ___, he shrugged that maybe there was a god, maybe not, and he honestly didn't know.",
+    "As an ___, she neither prayed nor mocked those who did, saying it simply couldn't be known."
    ]
   },
   {
@@ -5580,6 +6304,10 @@
      "w": "diagnosis",
      "m": "identifying an illness"
     }
+   ],
+   "gaps": [
+    "The doctor's ___ was good: she expected a full recovery within weeks.",
+    "After seeing the scan, the vet gave a cautious ___ for the old horse's leg."
    ]
   },
   {
@@ -5624,6 +6352,10 @@
      "w": "cognate",
      "m": "related by origin, of words"
     }
+   ],
+   "gaps": [
+    "Be ___ of the risks before signing, and read every line of the contract.",
+    "She was fully ___ that the deadline was Friday, yet she still left it until Thursday night."
    ]
   },
   {
@@ -5642,6 +6374,10 @@
      "w": "agnostic",
      "m": "unsure if God exists"
     }
+   ],
+   "gaps": [
+    "The ___ sect claimed secret knowledge of the divine, passed only to the chosen few.",
+    "Early ___ texts taught that hidden mystical insight, not faith, saved the soul."
    ]
   },
   {
@@ -5677,6 +6413,10 @@
      "w": "physiology",
      "m": "how the body works"
     }
+   ],
+   "gaps": [
+    "From his ___, with a heavy brow and a hooked nose, the portrait painter knew he'd be easy to recognise.",
+    "Victorians believed you could judge character from someone's ___, reading the shape of the face."
    ]
   },
   {
@@ -5713,6 +6453,10 @@
      "w": "gnome",
      "m": "small garden figure"
     }
+   ],
+   "gaps": [
+    "The old wizard's ___ replies, short, wise and puzzling, left the hero scratching his head.",
+    "She answered every question with a ___ remark like 'Rivers don't ask the sea', leaving us baffled."
    ]
   },
   {
@@ -5740,6 +6484,10 @@
      "w": "recognition",
      "m": "knowing again; acknowledgement"
     }
+   ],
+   "gaps": [
+    "Lack of sleep harms ___: memory, attention and the ability to think clearly.",
+    "Psychologists study ___ in infants, testing how babies learn and think."
    ]
   },
   {
@@ -5775,6 +6523,10 @@
      "w": "procrastinate",
      "m": "put off doing something"
     }
+   ],
+   "gaps": [
+    "Nobody can ___ what next year's weather will do, however confident the almanac sounds.",
+    "The fortune teller claimed to ___ events years ahead by reading tea leaves."
    ]
   },
   {
@@ -5811,6 +6563,10 @@
      "w": "ignominy",
      "m": "public disgrace"
     }
+   ],
+   "gaps": [
+    "He was a complete ___ about cars, unable to tell a spanner from a screwdriver.",
+    "The professor snapped at the ___ who had never opened a book yet argued loudly about it."
    ]
   },
   {
@@ -5843,6 +6599,10 @@
      "w": "prognosis",
      "m": "forecast of an outcome"
     }
+   ],
+   "gaps": [
+    "The mystic sought ___, direct spiritual knowledge of truth beyond ordinary learning.",
+    "After years of meditation, the monk felt a flash of ___, a sudden mystical insight into the divine."
    ]
   },
   {
@@ -5870,6 +6630,10 @@
      "w": "misogynist",
      "m": "hater of women"
     }
+   ],
+   "gaps": [
+    "The grumpy old ___ lived alone on a hill and hated visits from anyone.",
+    "A famous ___ in the play, he sneers at all mankind and avoids parties."
    ]
   },
   {
@@ -5897,6 +6661,10 @@
      "w": "humanitarian",
      "m": "person working to ease suffering"
     }
+   ],
+   "gaps": [
+    "A committed ___, she believed decisions should rest on reason and ethics, not scripture.",
+    "At the funeral, the ___ celebrant spoke of her life without a prayer, trusting reason and kindness."
    ]
   },
   {
@@ -5915,6 +6683,10 @@
      "w": "archaeology",
      "m": "study of past human remains"
     }
+   ],
+   "gaps": [
+    "Studying ___, she lived with a remote village for a year to understand its customs.",
+    "A degree in ___ explores how societies, languages and traditions differ around the world."
    ]
   },
   {
@@ -5947,6 +6719,10 @@
      "w": "anthropomorphic",
      "m": "given human traits"
     }
+   ],
+   "gaps": [
+    "An ___ view treats people as the centre of everything, as if animals exist only to serve us.",
+    "Critics call the argument ___ because it judges the forest only by what it's worth to people."
    ]
   },
   {
@@ -5970,6 +6746,10 @@
      "w": "humanoid",
      "m": "human-like in shape"
     }
+   ],
+   "gaps": [
+    "The skeleton belonged to an early ___ that walked upright millions of years ago.",
+    "Fossils of a two-million-year-old ___ were found in the cave, an early relative of ours."
    ]
   },
   {
@@ -5997,6 +6777,10 @@
      "w": "android",
      "m": "humanlike robot"
     }
+   ],
+   "gaps": [
+    "The ___ ape in the zoo had a face and gestures so like ours it was eerie.",
+    "The film's ___ robot had two arms, two legs and a face, built to look like a person."
    ]
   },
   {
@@ -6029,6 +6813,10 @@
      "w": "pathogenic",
      "m": "causing disease"
     }
+   ],
+   "gaps": [
+    "Scientists say the rise in carbon dioxide is largely ___, caused by factories and cars.",
+    "Litter on the beach is an ___ problem: no storm, only people, put it there."
    ]
   },
   {
@@ -6065,6 +6853,10 @@
      "w": "misogynistic",
      "m": "hating women"
     }
+   ],
+   "gaps": [
+    "His ___ outlook made him distrust every stranger and hate crowds.",
+    "After the betrayal he became ___, avoiding people and sneering at friendliness."
    ]
   },
   {
@@ -6088,6 +6880,10 @@
      "w": "hominid",
      "m": "a human or extinct ancestor"
     }
+   ],
+   "gaps": [
+    "In old alchemy legend, a ___ was a tiny, fully formed man grown in a jar.",
+    "The wizard peered at the ___ in the flask, a miniature man no taller than his thumb."
    ]
   },
   {
@@ -6106,6 +6902,10 @@
      "w": "anthropogenic",
      "m": "caused by humans"
     }
+   ],
+   "gaps": [
+    "Scientists argue we've entered the ___, an age in which people reshape the whole planet.",
+    "Plastic in the deepest ocean trench, say geologists, marks the ___, our own era's mark on the Earth."
    ]
   }
  ],
