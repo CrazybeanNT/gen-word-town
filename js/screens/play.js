@@ -2,6 +2,8 @@ import { esc, ic, bar, hear, sheet, fit, autoBtn } from '../ui.js';
 import { buildQuestion, answerItem, finish } from '../session.js';
 import { Grade } from '../scheduler.js';
 import { prefetch, play, stop } from '../audio.js';
+import { familyLandmarkPicture } from '../art.js';
+import { rootParts } from '../seals.js';
 const WAVE = '<svg width="36" height="22" viewBox="0 0 32 20" fill="none" stroke="#17153B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7c4-4 8 4 12 0s8-4 12 0M4 15c4-4 8 4 12 0s8-4 12 0"></path></svg>';
 function item(ctx) {
   const run = ctx.run, it = run.items[run.i];
@@ -26,14 +28,17 @@ export function render(ctx) {
   return gap(ctx, run, it, w);
 }
 function intro(run, w, g, auto) {
+  const { root, meaning: mean } = g ? rootParts(g.name) : {};
   return `<div class="scr">${top(run, pts(run))}
     <div class="lbl">New word</div>
-    <div class="card" style="flex-grow:1;min-height:0;overflow-y:auto;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:14px">
-      <h1 class="stamp" style="align-self:flex-start;font-size:${fit(w.w, 36, 220)}px;line-height:1.25">${esc(w.w)}</h1>
+    <div class="card" style="flex-grow:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px">
+      ${g ? familyLandmarkPicture(g.id) : ''}
+      <h1 class="stamp" style="align-self:flex-start;font-size:${fit(w.w, 34, 220)}px;line-height:1.25${g ? ';margin:-30px 0 0 8px' : ''}">${esc(w.w)}</h1>
+      ${g ? `<div style="font-size:16px;line-height:22px;font-weight:700"><b style="font-size:20px;font-weight:800">${esc(root)}</b>${mean ? ' · ' + esc(mean) : ''}</div>
+      ${g.pic ? `<div style="font-size:22px;line-height:28px;font-weight:800">${esc(g.pic)}</div>` : ''}` : ''}
+      <div class="${g ? 'muted' : ''}" style="font-size:${g ? '17px;line-height:23px;font-weight:600' : '22px;line-height:28px;font-weight:800'}">${esc(w.m)}</div>
       <div class="row" style="gap:8px"><div class="grow muted" style="font-size:14px;line-height:20px;font-weight:600">${esc(w.say)} · ${esc(w.pos)}</div>${hear(w.w, false, 'Hear ' + w.w)}${autoBtn(auto)}</div>
-      <div style="font-size:22px;line-height:28px;font-weight:800">${esc(w.m)}</div>
       <div class="row"><div class="grow muted" style="font-size:16px;line-height:23px">“${esc(w.ex)}”</div>${hear(w.w, true, 'Hear the example')}</div>
-      ${g ? `<div class="root"><div class="lbl">Root · ${esc(g.name)}</div><div>${esc(g.note)}</div></div>` : ''}
     </div>
     <div class="pb4"><button class="btn big blue" data-act="gotit">Got it</button></div></div>`;
 }

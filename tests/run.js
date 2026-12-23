@@ -16,6 +16,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   const P = await R('placement.js');
   const K = await R('streak.js');
   const Bs = await R('boss.js'), D = await R('days.js');
+  const Art = await R('art.js');
   const read = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', f), 'utf8'));
   const data = index(read('words.json'), read('groups.json')), data0 = data;
   const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -243,6 +244,36 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const r2 = S.finish(after, st, data, T); // a normal session later that day adds no second day or streak XP
     assert.deepStrictEqual([r2.streak, r2.xp.streak, r2.quill], [3, 0, null]);
     assert.deepStrictEqual(store.migrate(JSON.parse(JSON.stringify(Object.assign(store.blank(), { boss: undefined })))).boss, null);
+  });
+  test('areas: the 20 areas open in the planned order, five families each', () => {
+    assert.deepStrictEqual(data.areas, [
+      ['grex', 'ballein', 'vert', 'jac', 'pend'], ['capere', 'ten', 'manus', 'emere', 'levgrav'], ['loqui', 'voc', 'dic', 'rog', 'phone'],
+      ['flu', 'plen', 'cad', 'lav', 'curr'], ['fac', 'torq', 'pung', 'acer', 'morph'], ['vid', 'spec', 'lux', 'phanein', 'krypt'],
+      ['ambul', 'errvag', 'sequi', 'ped', 'oeadverb'], ['logos', 'graph', 'onym', 'schools', 'chron'], ['mors', 'noc', 'benemale', 'eudys', 'dutch'],
+      ['theatre', 'rhetoric', 'frwit', 'path', 'frmood'], ['polis', 'demos', 'jus', 'anthrop', 'poly'], ['theos', 'sacer', 'fid', 'bible', 'pan'],
+      ['pugn', 'frwar', 'frang', 'caed', 'tome'], ['sci', 'gnosis', 'anim', 'verus', 'demind'], ['nasc', 'plac', 'phil', 'frlove', 'frfood'],
+      ['cracy', 'archy', 'caput', 'people', 'frpolitics'], ['arabic', 'southasia', 'farflung', 'italspan', 'places'],
+      ['frmanner', 'frpeople', 'frart', 'frplace', 'yiddish'], ['oeland', 'oehall', 'oeverb', 'oecharacter', 'norse'],
+      ['bestiary', 'mytha', 'mythb', 'fiction', 'deculture']]);
+    assert.strictEqual(new Set(Art.AREAS.map(A => A.land)).size, 20); // every area has its own environment
+  });
+  test('areas: the first area lifts its fog at half its words (25 of 50), the second needs all 50', () => {
+    const a0 = areaWords(0);
+    assert.strictEqual(a0.length, 50);
+    assert.strictEqual(V.needOf(0, a0.length), 25);
+    assert.strictEqual(V.needOf(1, areaWords(1).length), 50);
+    const st = store.blank();
+    masterAll(st, a0.slice(0, 24)); assert.deepStrictEqual(V.updateAreas(st, data, T), []);
+    masterAll(st, a0.slice(0, 25)); assert.deepStrictEqual(V.updateAreas(st, data, T), [1]);
+  });
+  test('art: every family has its own building, drawn at every stage, and a card picture', () => {
+    for (const g of data.groups) {
+      assert.ok(Art.BNAME[g.id], g.id + ' has no building');
+      assert.ok(g.pic, g.id + ' has no picture line');
+      assert.ok((Art.familyLandmarkPicture(g.id).match(/<path /g) || []).length > 5, g.id + ' draws too little');
+    }
+    const all = Art.hamlet({ done: 20, groups: data.areas });
+    Art.AREAS.forEach((A, a) => assert.ok(new RegExp('id="(ev|rv)' + a + '"').test(all.env), 'area ' + a + ' has no ground'));
   });
   test('village: building level = round(20 x mastered / size)', () => {
     assert.deepStrictEqual([V.levelOf(10, 10), V.levelOf(5, 10), V.levelOf(1, 10), V.levelOf(10, 20), V.levelOf(19, 20)], [20, 10, 2, 10, 19]);

@@ -28,6 +28,7 @@ button.card:active{transform:translateY(2px);background:var(--g)}
 .lbl.s{font-size:13px;line-height:18px}
 .muted{color:var(--muted)}
 .chip{flex-shrink:0;padding:0 10px;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--g);font-size:13px;line-height:20px;font-weight:800;white-space:nowrap}
+.pic{display:block;flex-shrink:0;width:100%;border:2px solid var(--ink);border-radius:14px}
 .stamp{margin:0;padding:4px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--blue);color:var(--paper);font-size:34px;line-height:44px;font-weight:800;transform:rotate(-2deg);overflow-wrap:anywhere}
 .stamp.y{background:var(--g);color:var(--ink);transform:rotate(2deg)}
 .head{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
