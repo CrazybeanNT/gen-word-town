@@ -6,7 +6,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
 
 (async () => {
   const { C, APP_VERSION } = await R('constants.js');
-  const U = await R('update.js'), B = await R('screens/bank.js'), Tn = await R('screens/town.js'), Rw = await R('screens/reward.js');
+  const U = await R('update.js'), B = await R('screens/bank.js'), Tn = await R('screens/town.js'), Rw = await R('screens/reward.js'), Pl = await R('screens/play.js');
   const { index } = await R('data.js');
   const store = await R('store.js');
   const sch = await R('scheduler.js');
@@ -552,6 +552,14 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(m.auto, true); assert.strictEqual(m.xp, 7);
     const off = store.blank(); off.auto = false;
     assert.strictEqual(store.migrate(JSON.parse(JSON.stringify(off))).auto, false); // an export with it off imports off
+  });
+  test('play: autoplay says the word on most screens, never giving a gap or a fake away', () => {
+    const a = (phase, type, real) => Pl.autoClips({ phase, type, q: { real } });
+    assert.deepStrictEqual(a('intro'), ['word', 'ex']);
+    for (const t of ['quickfire', 'pick']) for (const ph of ['ask', 'done']) assert.deepStrictEqual(a(ph, t), ['word'], t + ' ' + ph);
+    assert.deepStrictEqual(a('ask', 'gap'), []); assert.deepStrictEqual(a('done', 'gap'), ['word']);
+    assert.deepStrictEqual(a('ask', 'realfake', true), []); assert.deepStrictEqual(a('done', 'realfake', true), ['word']);
+    assert.deepStrictEqual(a('done', 'realfake', false), []);
   });
   test('reward: words mastered this session group by building, most first', () => {
     const g = data.groups[0].id, h = data.groups[1].id, wg = data.byGroup[g].map(w => w.w), wh = data.byGroup[h].map(w => w.w);

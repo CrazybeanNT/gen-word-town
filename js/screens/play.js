@@ -106,13 +106,21 @@ function answer(ctx, it, ok, g) {
   answerItem(ctx.run, ctx.state, ok, g);
   ctx.save(); ctx.render();
 }
-// Autoplay once per screen; never on Fill the gap (gives the answer away) or Real-or-fake (a fake has no clip, so the voice would tell)
+// What autoplay says on a screen. Asking Fill the gap would give the answer away, and asking Real-or-fake would
+// tell a fake by its synthetic voice, so those two speak only once answered (and a fake never does).
+export function autoClips(it) {
+  if (it.phase === 'intro') return ['word', 'ex'];
+  if (it.type === 'realfake') return it.phase === 'done' && it.q.real ? ['word'] : [];
+  if (it.type === 'gap') return it.phase === 'done' ? ['word'] : [];
+  return ['word'];
+}
 export function mount(ctx) {
   const run = ctx.run, it = run.items[run.i], key = run.i + it.phase;
   if (run.heard === key) return;
   if (run.heardI !== run.i) { stop(); run.heardI = run.i; }
   run.heard = key;
-  if (ctx.state.auto && (it.phase === 'intro' || (it.phase === 'ask' && it.type !== 'gap' && it.type !== 'realfake'))) play(it.w, false, it.w);
+  const say = ctx.state.auto ? autoClips(it) : [], w = ctx.data.byW[it.w];
+  if (say.length) play(it.w, false, it.w, say[1] && w ? () => play(it.w, true, w.ex) : null);
 }
 export function end(ctx) {
   stop();
