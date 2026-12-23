@@ -3,8 +3,10 @@ import { villageState } from './village.js';
 import { alive } from './streak.js';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
+// reduced motion: the map's CSS animations (sheep, flowing water) are left out, as an image's own media queries may not see the setting
+const still = () => !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const ground = v => `<path d="${v.ripple}" stroke="${PAPER}"/><path d="${v.land}" stroke-width="40"/><path d="${v.land}" stroke="${DIRT}" stroke-width="34"/>` +
-  `<path d="${v.land}" fill="${GRASS}" stroke="${GRASS}" stroke-width="14"/>${v.env}<path d="${v.tuft}" stroke="${TREE}"/><path d="${v.flowerY}" fill="${YELLOW}" stroke="none"/>` +
+  `<path d="${v.land}" fill="${GRASS}" stroke="${GRASS}" stroke-width="14"/>${still() ? v.env.replace(/<style>[\s\S]*?<\/style>/g, '') : v.env}<path d="${v.tuft}" stroke="${TREE}"/><path d="${v.flowerY}" fill="${YELLOW}" stroke="none"/>` +
   `<path d="${v.flowerP}" fill="${PAPER}" stroke="none"/><path d="${v.road}" stroke-width="12"/><path d="${v.road}" stroke="${DIRT}" stroke-width="8"/>` +
   `<path d="${v.marks}" stroke-dasharray="4 4"/><path d="${v.shadow}" fill="${INK}" fill-opacity="0.16" stroke="none"/>`;
 const paths = opsSvg;
@@ -52,7 +54,7 @@ export function scene(state, data, today, opts = {}) {
   const st = { done: state.areasDone, lv: vs.b.map(a => a.map(b => b.level)), groups: data.areas, alive: alive(state, today),
     worn: {}, scaf: {}, gold: {}, lit: {}, fresh: opts.fresh || {}, jump: opts.jump, lift: !!opts.lift };
   vs.b.forEach((a, i) => a.forEach((b, k) => { const id = i + '-' + k; if (b.worn) st.worn[id] = b.worn; if (b.scaf) st.scaf[id] = b.scaf; if (b.gold) st.gold[id] = b.gold; if (b.lit) st.lit[id] = 1; }));
-  const key = JSON.stringify(st);
+  const key = JSON.stringify(st) + still();
   if (cache.has(key)) return cache.get(key);
   const v = hamlet(st), A = v.areas[v.cur], lp = posts(v);
   const s = {

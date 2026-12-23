@@ -498,6 +498,18 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(first.includes('mask="url(#ft0)"'), 'footing under the centre building');
     assert.ok(/style="animation:envflow/.test(all), 'flowing liquids keep moving');
   });
+  test('first area: sheep walk on legs and graze, nothing glides, and they keep clear of the windmill', () => {
+    const v = Art.hamlet({ done: 0 }), env = v.env, mill = v.plots.find(p => p.id === '0-2');
+    assert.ok(!env.includes('animateMotion'), 'nothing slides along the lane');
+    const starts = [...env.matchAll(/<g transform="translate\(([\d.]+) ([\d.]+)\)"><g class="(fl0_\d)p">/g)];
+    assert.strictEqual(starts.length, 2);
+    for (const [, x0, y0, id] of starts) {
+      assert.ok(env.includes('@keyframes ' + id + 'l{') && env.includes('skewX(') && env.includes('@keyframes ' + id + 'h{'), 'legs step and heads graze');
+      const kf = env.slice(env.indexOf('@keyframes ' + id + 'p{'));
+      for (const m of kf.slice(0, kf.indexOf('}}')).matchAll(/translate\((-?[\d.]+)px,(-?[\d.]+)px\)/g))
+        assert.ok(Math.hypot(+x0 + +m[1] - mill.x, +y0 + +m[2] - mill.y) > 40, id + ' too near the windmill');
+    }
+  });
   test('answer card: every building at every level fits inside the card', () => {
     const out = [];
     for (const g of data.groups) for (let lv = 1; lv <= 20; lv++) for (const worn of [0, 2, 5]) {

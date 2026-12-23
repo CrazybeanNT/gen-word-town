@@ -19,7 +19,7 @@ var ENVS = (function () {
     star: [[[0, 0], [0, -E]], [[0, 0], [0, E]], [[0, 0], [E, 0]], [[0, 0], [-E, 0]]] // out from the centre plot
   };
   LINES['+'] = LINES.I.concat(LINES['-']);
-  var CSS = '<style>@keyframes envflow{to{stroke-dashoffset:-120}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>';
+  var CSS = '<style>@keyframes envflow{to{stroke-dashoffset:-120}}</style>';
 
   function fire(g, x, y, s) {
     add(g, RED, 'M' + X(g, x - 4 * s) + ' ' + Y(g, y) + 'Q' + X(g, x - 6 * s) + ' ' + Y(g, y - 7 * s) + ' ' + X(g, x) + ' ' + Y(g, y - 14 * s) + 'Q' + X(g, x + 6 * s) + ' ' + Y(g, y - 7 * s) + ' ' + X(g, x + 4 * s) + ' ' + Y(g, y) + 'z');
@@ -39,7 +39,7 @@ var ENVS = (function () {
     anvil: function (g) { add(g, 'k', pg(g, [-9, -9, 9, -9, 6, -5, 3, -5, 4, 0, -4, 0, -3, -5, -6, -5])); add(g, YELLOW, el(g, 6, -14, 1.5, 1.5) + el(g, 10, -11, 1.2, 1.2)); },
     brazier: function (g) { add(g, 'k', pg(g, [-5, -6, 5, -6, 3, 0, -3, 0])); fire(g, 0, -6, 1); g.lit += el(g, 0, -10, 4, 5); },
     stone: function (g) { add(g, '#B9B4AE', pg(g, [-4, 1, -5, -14, 0, -18, 4, -13, 4, 1])); add(g, 'sh', pg(g, [0, -18, 4, -13, 4, 1, 0, 1])); },
-    sheep: function (g) { add(g, PAPER, el(g, 0, -5, 7, 5)); add(g, 'k', el(g, 7, -7, 2.6, 2.6)); ln(g, [-3, -1, -3, 2]); ln(g, [3, -1, 3, 2]); },
+    sheep: function (g) { [-4, -1.6, 2, 4.2].forEach(function (x) { ln(g, [x, -3.6, x, 0]); }); add(g, PAPER, el(g, 0, -7, 6.5, 4.4)); add(g, 'k', el(g, 7.2, -4.6, 2.3, 2.8)); }, // grazing
     hay: function (g) { dome(g, YELLOW, 9, 15); add(g, 'ln', pl(g, [-6, -4, 6, -4])); },
     pennant: function (g) { ln(g, [0, 0, 0, -26]); add(g, RED, pg(g, [0, -26, 13, -22.5, 0, -19])); },
     flagb: function (g) { ln(g, [0, 0, 0, -26]); add(g, BLUE, pg(g, [0, -26, 13, -22.5, 0, -19])); },
@@ -65,9 +65,33 @@ var ENVS = (function () {
     pot: function (g) { cyl(g, 0, 0, 5, 6, 7, '#C2683A'); add(g, TREE, el(g, 0, -10, 6, 4.5)); },
     bird: function (g) { add(g, 'ln', 'M' + X(g, -6) + ' ' + Y(g, -30) + 'Q' + X(g, -3) + ' ' + Y(g, -34) + ' ' + X(g, 0) + ' ' + Y(g, -30) + 'Q' + X(g, 3) + ' ' + Y(g, -34) + ' ' + X(g, 6) + ' ' + Y(g, -30)); }
   };
+  // routes: loops of [u, v, seconds grazing]; CSS only, so the map can stand them still
+  function flock(c, a, routes) {
+    var V = 7, css = '', out = '';
+    routes.forEach(function (r, n) {
+      var P = r.map(function (w) { var q = sp(c, w[0], w[1]); return { x: q[0], y: q[1], g: w[2] }; }), T = 0, pos = [], legs = [[0, 'none']], head = [], id = 'fl' + a + '_' + n;
+      P.forEach(function (p, k) { var q = P[(k + 1) % P.length]; p.walk = Math.hypot(q.x - p.x, q.y - p.y) / V; p.face = q.x < p.x ? -1 : 1; T += p.g + p.walk; });
+      var t = 0;
+      P.forEach(function (p, k) {
+        var was = P[(k + P.length - 1) % P.length].face, at = 'translate(' + n1(p.x - P[0].x) + 'px,' + n1(p.y - P[0].y) + 'px) scaleX(';
+        pos.push([t, at + was + ')'], [t + p.g - 0.3, at + was + ')'], [t + p.g, at + p.face + ')']);
+        head.push([t, 'none'], [t + 0.4, 'translate(0.8px,3.6px)'], [t + p.g - 0.4, 'translate(0.8px,3.6px)'], [t + p.g, 'none']);
+        for (var w = 0; w < p.walk; w += 0.25) legs.push([t + p.g + w, 'skewX(' + (w * 4 % 2 ? -22 : 22) + 'deg)']);
+        legs.push([t + p.g + p.walk, 'none']); t += p.g + p.walk;
+      });
+      function keys(name, list) {
+        css += '@keyframes ' + name + '{' + list.map(function (f) { return n1(Math.max(0, f[0]) / T * 100) + '%{transform:' + f[1] + '}'; }).join('') + '100%{transform:' + list[0][1] + '}}.' + name + '{animation:' + name + ' ' + n1(T) + 's linear infinite}';
+      }
+      keys(id + 'p', pos); keys(id + 'h', head); keys(id + 'l', legs);
+      out += '<g transform="translate(' + n1(P[0].x) + ' ' + n1(P[0].y) + ')"><g class="' + id + 'p">' +
+        '<ellipse rx="6" ry="1.8" fill="' + INK + '" fill-opacity="0.16" stroke="none"/>' +
+        '<g transform="translate(0 -3.6)"><path class="' + id + 'l" d="M-4 0v3.6M-1.6 0v3.6M2 0v3.6M4.2 0v3.6" stroke-width="1.6"/></g>' +
+        '<ellipse cy="-7" rx="6.5" ry="4.4" fill="' + PAPER + '" stroke-width="1.6"/><g class="' + id + 'h"><ellipse cx="6.4" cy="-8.2" rx="2.3" ry="2.8" fill="' + INK + '" stroke="none"/></g></g></g>';
+    });
+    return '<style>' + css + '</style>' + out;
+  }
   // beads: SVG drawn at the origin; animateMotion carries it along the feature
   var B = {
-    sheep: function () { return '<ellipse rx="6.5" ry="4.5" fill="' + PAPER + '"/><circle cx="6" cy="-2" r="2.6" fill="' + INK + '"/>'; },
     crate: function (i) { return '<rect x="-5" y="-5" width="10" height="10" fill="' + [RED, BLUE, YELLOW, PAPER][i % 4] + '"/>'; },
     wisp: function () { return '<circle r="6" fill="#F4FF9E" fill-opacity="0.35" stroke="none"/><circle r="3" fill="#F4FF9E" stroke="none"/>'; },
     person: function (i) { var col = [RED, BLUE, YELLOW, PAPER, TREE][i % 5]; return '<ellipse cy="-4" rx="3.4" ry="4.6" fill="' + col + '"/><circle cy="-11.5" r="3" fill="' + PAPER + '"/>'; },
@@ -96,6 +120,7 @@ var ENVS = (function () {
           s += '<mask id="ft' + a + '">' + ms.map(function (m) { return stroke(m, '#fff', o.layers[0][1]); }).join('') + '</mask>';
           s += '<path d="M' + n1(c[0] - 44) + ' ' + n1(c[1]) + 'a44 24 0 1 0 88 0a44 24 0 1 0 -88 0z" fill="' + o.ground + '" mask="url(#ft' + a + ')"/>';
         }
+        if (o.flock) s += flock(c, a, o.flock);
         ms.forEach(function (m) {
           if (o.bead) for (i = 0; i < o.bead.n; i++) s += '<g stroke-width="2">' + B[o.bead.kind](i) + '<animateMotion dur="' + o.bead.dur + 's" begin="-' + n1((i + 0.5) * o.bead.dur / o.bead.n) + 's" repeatCount="indefinite" path="' + m + '"/></g>';
         });
@@ -122,7 +147,8 @@ var ENVS = (function () {
   return {
     river: RIVER,
     green: make({ ground: GRASS, speck: '#7DBB52', shape: '-', layers: [[INK, 30], ['#CFA36A', 26], ['#DDB884', 12]], isle: true,
-      bead: { kind: 'sheep', n: 4, dur: 28 }, props: [[0, 0.72, 'hay'], [0.08, 1.02, 'tree'], [-0.05, 0.5, 'sheep'], [1.12, -0.6, 'tree'], [0.04, -0.55, 'pennant']] }),
+      flock: [[[-1.05, 0.05, 4], [-0.62, 0.12, 3], [-0.8, 0.18, 5], [-0.95, 0, 2]], [[-0.6, 0.02, 5], [-0.9, 0.15, 3], [-1.1, 0.1, 4]]],
+      props: [[0, 0.72, 'hay'], [0.08, 1.02, 'tree'], [-0.05, 0.5, 'sheep'], [1.12, -0.6, 'tree'], [0.04, -0.55, 'pennant']] }),
     wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']],
       bead: { kind: 'crate', n: 5, dur: 20 }, props: [[0.78, 0.02, 'crate'], [-0.8, 0, 'barrel'], [-0.52, 0.04, 'bollard'], [1.04, 0, 'anchor'], [-1.06, 0.02, 'crate']] }),
     gorge: make({ isle: true, ground: '#D2693F', speck: '#B9552F', layers: [[INK, 44], ['#7A2E2A', 40], ['#A63F2E', 24]], flow: [['#FFE45C', 30, '3 17', 2.2, 'butt']],
