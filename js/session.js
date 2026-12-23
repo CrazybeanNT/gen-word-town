@@ -5,6 +5,7 @@ import { streak, earnFreezes } from './streak.js';
 import { quillLevel, shownLevel } from './quill.js';
 import { sessionXp, titleAt } from './xp.js';
 import { newSeals } from './seals.js';
+import { weekStart } from './days.js';
 
 export function shuffle(a, rnd = Math.random) {
   a = a.slice();
@@ -119,10 +120,10 @@ export function checkTyped(typed, w, data) {
   return dist(t, a) <= (a.length <= 7 ? 1 : 2) ? 'typo' : 'wrong';
 }
 
-export function startRun(state, data, today, rnd = Math.random) {
-  const p = plan(state, data, today, rnd), st0 = {};
-  p.items.forEach(it => { st0[it.w] = status(state.words[it.w]); });
-  return { items: p.items, i: 0, answers: [], combo: 0, pts: 0, graded: {}, retried: {}, st0, before: levelMap(state, data, today), today, firstToday: !(state.days[today] && state.days[today].sessions) };
+export function startRun(state, data, today, rnd = Math.random, items = plan(state, data, today, rnd).items) {
+  const st0 = {};
+  items.forEach(it => { st0[it.w] = status(state.words[it.w]); });
+  return { items, i: 0, answers: [], combo: 0, pts: 0, graded: {}, retried: {}, st0, before: levelMap(state, data, today), today, firstToday: !(state.days[today] && state.days[today].sessions) };
 }
 // Pick with misses but no wrong taps passes as Hard
 export function answerItem(run, state, ok, g) {
@@ -131,10 +132,11 @@ export function answerItem(run, state, ok, g) {
     grade(state.words[w] = state.words[w] || {}, ok, it.type === 'intro' ? 'quickfire' : it.type, run.today, g);
     run.graded[w] = 1;
   }
+  if (!ok && g !== Grade.HARD && it.type !== 'realfake' && !it.retry) state.words[w].wr = (state.words[w].wr || 0) + 1; // misses feed the weekly boss
   run.combo = ok ? run.combo + 1 : g === Grade.HARD ? run.combo : 0; // a close synonym keeps the combo
   run.pts += ok ? 10 * run.combo : 0;
   run.answers.push({ w, type: it.type, ok });
-  if (!ok && it.type !== 'realfake' && !run.retried[w]) { // missed words come back later in the session, once
+  if (!ok && it.type !== 'realfake' && !run.retried[w] && !run.boss) { // missed words come back later in the session, once
     run.retried[w] = 1;
     run.items.splice(Math.min(run.i + 1 + C.RETRY_GAP, run.items.length), 0, { w, type: it.type === 'intro' ? 'quickfire' : it.type, retry: true });
   }
@@ -143,18 +145,22 @@ export function finish(run, state, data, today) {
   const n = run.answers.length, correct = run.answers.filter(a => a.ok).length;
   const q0 = shownLevel(state, streak(state, today));
   const day = state.days[today] = state.days[today] || { sessions: 0, answers: 0, correct: 0, xp: 0 };
-  day.sessions++; day.answers += n; day.correct += correct;
+  if (!run.boss) day.sessions++; // the weekly boss never counts toward the streak, won or lost
+  day.answers += n; day.correct += correct;
   const st = streak(state, today), xp = sessionXp(run.answers, st, run.firstToday), xpBefore = state.xp;
+  const boss = run.boss ? { won: correct >= Math.ceil(run.items.length * C.BOSS.winAcc), correct, n: run.items.length } : null;
+  if (boss) state.boss = { wk: weekStart(today), won: boss.won };
+  xp.boss = boss && boss.won ? C.BOSS.xp : 0; xp.total += xp.boss;
   state.quillBest = Math.max(+state.quillBest || 0, quillLevel(st));
   const q1 = shownLevel(state, st), seals = newSeals(state, data);
   seals.forEach(g => { state.seals[g] = today; });
   xp.seal = seals.length * C.SEAL_XP; xp.total += xp.seal;
   state.xp += xp.total; day.xp += xp.total;
   const freezes = earnFreezes(state, xpBefore, state.xp);
-  state.lastAcc = n ? correct / n : null;
+  if (!boss) state.lastAcc = n ? correct / n : null;
   const after = levelMap(state, data, today);
   const levelUps = Object.keys(after).filter(g => after[g] > run.before[g]).map(g => ({ gid: g, from: run.before[g], to: after[g] }));
   const mastered = Object.keys(run.graded).filter(w => run.st0[w] !== 'mastered' && isMastered(state.words[w]));
   const area = Math.min(state.areasDone, data.areas.length - 1), opened = updateAreas(state, data, today);
-  return { area, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, seals, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
+  return { area, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, seals, boss, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
 }

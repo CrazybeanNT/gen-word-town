@@ -12,6 +12,19 @@ const icon = k => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" s
 const head = (label, title, size = 34) => `<div class="head"><div class="lbl">${esc(label)}</div><h1 class="stamp" style="font-size:${size}px;line-height:${size + 10}px">${esc(title)}</h1></div>`;
 const pair = (l, r) => `<div class="between" style="font-size:15px;line-height:20px;font-weight:800"><span style="flex-shrink:0;white-space:nowrap">${esc(l)}</span><span style="font-weight:600;text-align:right">${esc(r)}</span></div>`;
 
+export const bossEnd = {
+  render(ctx) {
+    const b = ctx.reward.boss;
+    return `<div class="scr g14">${head('Weekly boss · ' + b.correct + ' of ' + b.n + ' right', b.won ? 'Boss beaten' : 'The boss held on', 34)}
+      <div class="card pad" style="flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
+        <div class="stamp${b.won ? '' : ' y'}" style="font-size:64px;line-height:76px">${b.correct}/${b.n}</div>
+        ${b.won ? `<span class="chip" style="font-size:17px;line-height:28px;padding:0 14px">+${C.BOSS.xp} XP</span>` : `<div style="font-size:17px;line-height:22px;font-weight:800">${Math.ceil(b.n * C.BOSS.winAcc)} right wins it</div>`}
+        <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${b.won ? 'Your trickiest words, tamed' : 'Your streak is safe'} · a new boss on Monday</div></div>
+      <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
+  },
+  act: { cont: ctx => ctx.go('titles') }
+};
+
 export const quillUp = {
   render(ctx) {
     const r = ctx.reward, { from, to } = r.quill;
@@ -58,7 +71,7 @@ export const titles = {
     return `<div class="scr g14">${head('Session done · title ' + n + ' of 100', titleName(n), 38)}
       <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">
         <div class="between"><div style="flex-shrink:0;font-size:30px;line-height:34px;font-weight:800">+${fmt(x.total)} XP</div>
-          <div style="font-size:13px;line-height:17px;font-weight:700;text-align:right" class="muted">${x.n} correct +${x.correct}<br>combo +${x.combo} · streak +${x.streak}${x.seal ? ' · seal +' + x.seal : ''}</div></div>
+          <div style="font-size:13px;line-height:17px;font-weight:700;text-align:right" class="muted">${x.n} correct +${x.correct}<br>combo +${x.combo} · streak +${x.streak}${x.seal ? ' · seal +' + x.seal : ''}${x.boss ? ' · boss +' + x.boss : ''}</div></div>
         <div class="bar" role="img" aria-label="${fmt(r.xpAfter)} of ${fmt(hi)} XP, ${x.total} gained today" style="height:24px"><i style="width:${blue}%"></i><i class="y growx${gain > 0 ? '' : ' z'}" style="width:${Math.max(0, gain)}%"></i></div>
         <div class="between" style="font-size:14px;line-height:20px;font-weight:700"><span>${fmt(r.xpAfter)} / ${fmt(hi)} XP</span><span class="muted">${n < 100 ? fmt(hi - r.xpAfter) + ' XP to ' + esc(titleName(n + 1)) : 'Top title'}</span></div>
       </div>

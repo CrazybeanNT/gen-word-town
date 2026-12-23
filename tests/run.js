@@ -15,6 +15,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   const X = await R('xp.js');
   const P = await R('placement.js');
   const K = await R('streak.js');
+  const Bs = await R('boss.js'), D = await R('days.js');
   const read = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', f), 'utf8'));
   const data = index(read('words.json'), read('groups.json')), data0 = data;
   const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -225,6 +226,58 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const c = session(T + 200, true);
     assert.deepStrictEqual([c.seals, c.xp.seal, st.seals[g.id]], [[], 0, T]);
     assert.deepStrictEqual(store.migrate(JSON.parse(JSON.stringify(Object.assign(store.blank(), { seals: undefined })))).seals, {});
+  });
+  const learn = (st, ws, S = 3, extra = {}) => ws.forEach(w => { st.words[w.w] = Object.assign({ seen: 1, s: 2, f: { D: 5, S, I: S }, last: T - 1, due: T + 5 }, extra); });
+  test('boss: picks the most-missed practised words first, at most 10, and counts each first miss once', () => {
+    const st = store.blank(), ws = data.words.slice(0, 14);
+    ws.forEach((w, i) => learn(st, [w], 3, { wr: i + 1 }));
+    st.words[data.words[20].w] = { k: 1, wr: 99 }; // placement-known, never practised: not a boss word
+    const picked = Bs.bossWords(st, data, T).map(w => w.w);
+    assert.deepStrictEqual(picked, ws.slice(4).reverse().map(w => w.w));
+    const run = S.startRun(st, data, T, seeded(2), [{ w: ws[0].w, type: 'gap' }, { w: ws[0].w, type: 'gap', retry: true }, { w: ws[1].w, type: 'type' }]);
+    S.answerItem(run, st, false); run.i++; S.answerItem(run, st, false); run.i++; S.answerItem(run, st, false, sch.Grade.HARD);
+    assert.deepStrictEqual([st.words[ws[0].w].wr, st.words[ws[1].w].wr], [2, 2]); // retry and close synonym don't count
+  });
+  test('boss: under 8 missed words, the round fills with the weakest due or learning words', () => {
+    const st = store.blank(), missed = data.words.slice(0, 3), weak = data.words.slice(10, 22);
+    learn(st, missed, 20, { wr: 2 });
+    weak.forEach((w, i) => learn(st, [w], 1 + i));
+    masterAll(st, data.words.slice(30, 60)); // mastered and not due: never filler
+    const picked = Bs.bossWords(st, data, T).map(w => w.w);
+    assert.deepStrictEqual(picked, missed.concat(weak.slice(0, 7)).map(w => w.w));
+    const run = Bs.startBoss(st, data, T, seeded(5));
+    assert.strictEqual(run.items.length, 10);
+    assert.ok(run.boss && run.items.every(it => it.type === 'gap' || (it.type === 'type' && st.words[it.w].gp)));
+  });
+  test('boss: too few words skips the week; once played it waits for next Monday', () => {
+    const st = store.blank();
+    learn(st, data.words.slice(0, 4), 3, { wr: 1 }); learn(st, data.words.slice(4, 7));
+    masterAll(st, data.words.slice(30, 60));
+    assert.deepStrictEqual(Bs.bossWords(st, data, T), []);
+    assert.strictEqual(Bs.startBoss(st, data, T).items.length, 0);
+    learn(st, data.words.slice(7, 9));
+    assert.strictEqual(Bs.bossWords(st, data, T).length, 9);
+    const mon = T - D.weekday(T), run = Bs.startBoss(st, data, mon + 2, seeded(7));
+    assert.ok(Bs.bossOpen(st, mon + 2));
+    while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; }
+    const res = S.finish(run, st, data, mon + 2);
+    assert.deepStrictEqual([res.boss.won, res.xp.boss], [true, C.BOSS.xp]);
+    assert.ok(!Bs.bossOpen(st, mon + 6) && Bs.bossOpen(st, mon + 7));
+  });
+  test('boss: losing or skipping it never touches the streak, the day count or the next session size', () => {
+    const st = store.blank();
+    learn(st, data.words.slice(0, 12), 3, { wr: 1 });
+    [T - 2, T - 1].forEach(d => { st.days[d] = { sessions: 1, answers: 10, correct: 9, xp: 50 }; });
+    st.lastAcc = 0.9;
+    const look = () => [K.streak(st, T), K.streak(st, T + 1), K.alive(st, T), K.alive(st, T + 1)], before = look();
+    const run = Bs.startBoss(st, data, T, seeded(3));
+    while (run.i < run.items.length) { S.answerItem(run, st, false); run.i++; }
+    const res = S.finish(run, st, data, T);
+    assert.deepStrictEqual([res.boss.won, res.xp.boss, res.xp.streak, res.quill], [false, 0, 0, null]);
+    assert.deepStrictEqual(look(), before);
+    assert.deepStrictEqual([before[0], st.days[T].sessions, st.lastAcc], [2, 0, 0.9]);
+    assert.strictEqual(S.startRun(st, data, T).firstToday, true); // the day's first real session still gets its streak XP
+    assert.deepStrictEqual(store.migrate(JSON.parse(JSON.stringify(Object.assign(store.blank(), { boss: undefined })))).boss, null);
   });
   test('village: building level = round(20 x mastered / size)', () => {
     assert.deepStrictEqual([V.levelOf(10, 10), V.levelOf(5, 10), V.levelOf(1, 10), V.levelOf(10, 20), V.levelOf(19, 20)], [20, 10, 2, 10, 19]);
