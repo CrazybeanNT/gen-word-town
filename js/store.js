@@ -28,7 +28,17 @@ export function save(s, ls = globalThis.localStorage) { ls.setItem(KEY, JSON.str
 // the session in progress, so a reload or iOS killing the app resumes it instead of losing its XP and streak day
 export const RUN_KEY = KEY + '.run';
 export function saveRun(run, ls = globalThis.localStorage) { if (run) ls.setItem(RUN_KEY, JSON.stringify(run)); else ls.removeItem(RUN_KEY); }
-export function loadRun(ls = globalThis.localStorage) { try { return JSON.parse(ls.getItem(RUN_KEY)); } catch (e) { return null; } }
+export function loadRun(ls = globalThis.localStorage) {
+  try {
+    const run = JSON.parse(ls.getItem(RUN_KEY));
+    // v6 to v8 could save a typed question: ask it as Fill the gap, or show it answered if it was
+    if (run) for (const it of run.items) if (it.type === 'type') {
+      it.type = 'gap';
+      if (it.phase === 'done') { it.q.opts = [{ w: it.w, m: '', ok: true }]; it.pick = it.ok ? it.w : it.typed; } else delete it.q;
+    }
+    return run;
+  } catch (e) { return null; }
+}
 export const DELETED_KEY = KEY + '.deleted';
 // raw copies, so an undo gives back the save byte for byte
 export function deleteSave(ls = globalThis.localStorage) {

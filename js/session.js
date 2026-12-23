@@ -1,5 +1,5 @@
 import { C } from './constants.js';
-import { status, grade, typeFor, isMastered, Grade } from './scheduler.js';
+import { status, grade, typeFor, isMastered } from './scheduler.js';
 import { levelMap, updateAreas } from './village.js';
 import { streak, earnFreezes } from './streak.js';
 import { quillLevel, shownLevel } from './quill.js';
@@ -70,7 +70,6 @@ const unrelated = (w, data, ban) => data.words.filter(o => o.group !== w.group &
 export function buildQuestion(it, data, rnd = Math.random) {
   if (it.type === 'realfake') return { real: it.real, m: it.real ? data.byW[it.w].m : 'not a real word' };
   const w = data.byW[it.w], [before, after] = w.gap.split('___');
-  if (it.type === 'type') return { before, after: after || '' };
   const ban = banned(w, data);
   if (it.type === 'intro' || it.type === 'quickfire') {
     const pool = unrelated(w, data, ban), other = pickOne(pool.filter(o => o.pos === w.pos), rnd) || pickOne(pool, rnd);
@@ -97,29 +96,6 @@ export function buildQuestion(it, data, rnd = Math.random) {
   return { opts: shuffle(opts, rnd), before, after: after || '' };
 }
 
-// letters only, so case, accents, spaces and hyphens never count as slips
-export const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
-// edit distance; two swapped neighbours count as one slip
-export function dist(a, b) {
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
-  for (let j = 1; j <= b.length; j++) d[0][j] = j;
-  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
-    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
-  }
-  return d[a.length][b.length];
-}
-// Finish the sentence: 'right', 'typo' (counts as right), 'close' (a synonym: not right, graded softly) or 'wrong'.
-// Every gap sentence takes the headword as written, so that is the only answer.
-export function checkTyped(typed, w, data) {
-  const t = norm(typed), a = norm(w.w);
-  if (t === a) return 'right';
-  if (!t) return 'wrong';
-  if (w.syn.concat(w.near).some(x => norm(x.w) === t)) return 'close';
-  if (Object.keys(data.byW).some(k => k !== w.w && norm(k) === t)) return 'wrong'; // another real word is no typo
-  return dist(t, a) <= (a.length <= 7 ? 1 : 2) ? 'typo' : 'wrong';
-}
-
 export function startRun(state, data, today, rnd = Math.random, items = plan(state, data, today, rnd).items) {
   const st0 = {};
   items.forEach(it => { st0[it.w] = status(state.words[it.w]); });
@@ -132,8 +108,8 @@ export function answerItem(run, state, ok, g) {
     grade(state.words[w] = state.words[w] || {}, ok, it.type === 'intro' ? 'quickfire' : it.type, run.today, g);
     run.graded[w] = 1;
   }
-  if (!ok && g !== Grade.HARD && it.type !== 'realfake' && !it.retry) state.words[w].wr = (state.words[w].wr || 0) + 1; // misses feed the weekly boss
-  run.combo = ok ? run.combo + 1 : g === Grade.HARD ? run.combo : 0; // a close synonym keeps the combo
+  if (!ok && it.type !== 'realfake' && !it.retry) state.words[w].wr = (state.words[w].wr || 0) + 1; // misses feed the weekly boss
+  run.combo = ok ? run.combo + 1 : 0;
   run.pts += ok ? 10 * run.combo : 0;
   run.answers.push({ w, type: it.type, ok });
   if (!ok && it.type !== 'realfake' && !run.retried[w] && !run.boss) { // missed words come back later in the session, once
@@ -145,8 +121,7 @@ export function finish(run, state, data, today) {
   const n = run.answers.length, correct = run.answers.filter(a => a.ok).length;
   const q0 = shownLevel(state, streak(state, today));
   const day = state.days[today] = state.days[today] || { sessions: 0, answers: 0, correct: 0, xp: 0 };
-  if (!run.boss) day.sessions++; // the weekly boss never counts toward the streak, won or lost
-  day.answers += n; day.correct += correct;
+  day.sessions++; day.answers += n; day.correct += correct;
   const st = streak(state, today), xp = sessionXp(run.answers, st, run.firstToday), xpBefore = state.xp;
   const boss = run.boss ? { won: correct >= Math.ceil(run.items.length * C.BOSS.winAcc), correct, n: run.items.length } : null;
   if (boss) state.boss = { wk: weekStart(today), won: boss.won };

@@ -19,10 +19,10 @@ export const bossEnd = {
       <div class="card pad" style="flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
         <div class="stamp${b.won ? '' : ' y'}" style="font-size:64px;line-height:76px">${b.correct}/${b.n}</div>
         ${b.won ? `<span class="chip" style="font-size:17px;line-height:28px;padding:0 14px">+${C.BOSS.xp} XP</span>` : `<div style="font-size:17px;line-height:22px;font-weight:800">${Math.ceil(b.n * C.BOSS.winAcc)} right wins it</div>`}
-        <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${b.won ? 'Your trickiest words, tamed' : 'Your streak is safe'} · a new boss on Monday</div></div>
+        <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${b.won ? 'Your trickiest words, tamed · a' : 'A'} new boss on Monday</div></div>
       <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
-  act: { cont: ctx => ctx.go('titles') }
+  act: { cont: ctx => ctx.go(ctx.reward.quill ? 'quillUp' : 'titles') }
 };
 
 export const quillUp = {

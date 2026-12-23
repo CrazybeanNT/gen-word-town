@@ -1,4 +1,4 @@
-export const APP_VERSION = 8; // bump with node tools/bump-version.js, never by hand
+export const APP_VERSION = 9; // bump with node tools/bump-version.js, never by hand
 export const C = {
   SESSION_LEN: 15,
   MIX: { due: 0.6, fresh: 0.25, check: 0.15 }, // share of a session: due reviews, new words, mastered checks
@@ -13,7 +13,6 @@ export const C = {
   NIGHT_HOUR: 19, // village night look from 7pm (until 5am)
   LEVELS: 20, // building levels; a new look every 5
   XP: { correct: 5, combo: 2, comboFrom: 3, streakMax: 30 },
-  TITLE_SCALE: 4, // XP curve: title 100 lands near 1,500 mastered words (see tests/run.js)
   FREEZE_EVERY_XP: 250, FREEZE_MAX: 2,
   BOSS: { size: 10, min: 8, winAcc: 0.8, xp: 100 }, // weekly boss: round size, fewest words to run it, share right to win, XP for a win
   SEAL_XP: 50, // one-time bonus for a root seal (every word in a family mastered)

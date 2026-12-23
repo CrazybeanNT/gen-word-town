@@ -123,42 +123,6 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       assert.strictEqual(gap.opts.filter(o => o.ok).length, 1);
     }
   });
-  // fixture words, so the word lists may change
-  const tw = { w: 'loquacious', syn: [{ w: 'garrulous' }, { w: 'voluble' }], near: [{ w: 'verbose' }], gap: 'Our ___ guide never paused.' };
-  const sw = { w: 'malign', syn: [{ w: 'slander' }], near: [] }, hy = { w: 'tete-a-tete', syn: [], near: [] };
-  const td = { byW: { loquacious: tw, malign: sw, 'tete-a-tete': hy, malian: {} } };
-  test('finish the sentence: small typos pass, 1 slip up to 7 letters, 2 above, and the right spelling shows', () => {
-    const c = (t, w) => S.checkTyped(t, w, td);
-    assert.deepStrictEqual([c('loquacious', tw), c(' Loquacious ', tw), c('tête à tête', hy), c('tete a tete', hy)], ['right', 'right', 'right', 'right']);
-    assert.deepStrictEqual([c('loquacous', tw), c('loqauciuos', tw), c('locuacios', tw), c('locuacio', tw)], ['typo', 'typo', 'typo', 'wrong']);
-    assert.deepStrictEqual([c('maligm', sw), c('malgin', sw), c('mlaign', sw), c('maglim', sw)], ['typo', 'typo', 'typo', 'wrong']);
-    assert.strictEqual(c('malian', sw), 'wrong'); // one letter off, but a word of its own
-    assert.deepStrictEqual([c('', tw), c('chatty', tw)], ['wrong', 'wrong']);
-    assert.deepStrictEqual(S.buildQuestion({ w: 'loquacious', type: 'type' }, { byW: td.byW }), { before: 'Our ', after: ' guide never paused.' });
-  });
-  test('finish the sentence: a close synonym is not right, keeps the combo and never counts as a lapse', () => {
-    assert.deepStrictEqual([S.checkTyped('Garrulous', tw, td), S.checkTyped('verbose', tw, td), S.checkTyped('slander', sw, td)], ['close', 'close', 'close']);
-    const st = store.blank(), w = data.words[0];
-    st.words[w.w] = { seen: 1, s: 3, gp: 1, f: { D: 5, S: 30, I: 30 }, last: T, due: T + 30, n: 3, ok: 3 };
-    const run = { items: [{ w: w.w, type: 'type' }], i: 0, answers: [], combo: 4, pts: 0, graded: {}, retried: {}, today: T + 30 };
-    S.answerItem(run, st, false, sch.Grade.HARD);
-    const r = st.words[w.w];
-    assert.deepStrictEqual([run.combo, run.pts, run.answers[0].ok, r.s, !!r.rl, sch.status(r)], [4, 0, false, 3, false, 'mastered']);
-    const hard = { seen: 1, s: 3, gp: 1, f: { D: 5, S: 30, I: 30 }, last: T, due: T + 30 }, lapse = JSON.parse(JSON.stringify(hard));
-    sch.grade(hard, false, 'type', T + 30, sch.Grade.HARD); sch.grade(lapse, false, 'type', T + 30);
-    assert.ok(hard.f.S > lapse.f.S && lapse.rl === 1);
-  });
-  test('finish the sentence: only for words with a passed Fill the gap, at the mixed stage or mastered', () => {
-    const w = data.words.find(x => x.syn.length >= 2), rnd = seeded(31), types = r => new Set(Array.from({ length: 300 }, () => sch.typeFor(r, w, rnd)));
-    for (const s of [0, 1, 2]) assert.ok(!types({ seen: 1, s, gp: 1, f: { S: 1 } }).has('type'));
-    assert.ok(!types({ seen: 1, s: 3, f: { S: 1 } }).has('type')); // stage 3 without a passed gap
-    assert.ok(types({ seen: 1, s: 3, gp: 1, f: { S: 1 } }).has('type'));
-    assert.ok(types({ seen: 1, s: 3, gp: 1, f: { S: 30 } }).has('type')); // mastered checks
-    assert.deepStrictEqual([sch.typeFor({ k: 1 }, w), sch.typeFor(undefined, w)], ['gap', 'intro']);
-    const r = { seen: 1, s: 2, f: { D: 5, S: 30, I: 30 }, last: T, due: T + 30 };
-    sch.grade(r, true, 'type', T + 30);
-    assert.strictEqual(r.gp, 1);
-  });
   test('session: wrong answers never include synonyms of the target (noxious / nocuous)', () => {
     // fixture pair (the word lists may change): nocuous lists noxious as a synonym and both share "harmful"
     const fx = [
@@ -234,9 +198,9 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     st.words[data.words[20].w] = { k: 1, wr: 99 }; // placement-known, never practised: not a boss word
     const picked = Bs.bossWords(st, data, T).map(w => w.w);
     assert.deepStrictEqual(picked, ws.slice(4).reverse().map(w => w.w));
-    const run = S.startRun(st, data, T, seeded(2), [{ w: ws[0].w, type: 'gap' }, { w: ws[0].w, type: 'gap', retry: true }, { w: ws[1].w, type: 'type' }]);
-    S.answerItem(run, st, false); run.i++; S.answerItem(run, st, false); run.i++; S.answerItem(run, st, false, sch.Grade.HARD);
-    assert.deepStrictEqual([st.words[ws[0].w].wr, st.words[ws[1].w].wr], [2, 2]); // retry and close synonym don't count
+    const run = S.startRun(st, data, T, seeded(2), [{ w: ws[0].w, type: 'gap' }, { w: ws[0].w, type: 'gap', retry: true }, { w: ws[1].w, type: 'gap' }]);
+    S.answerItem(run, st, false); run.i++; S.answerItem(run, st, false); run.i++; S.answerItem(run, st, true);
+    assert.deepStrictEqual([st.words[ws[0].w].wr, st.words[ws[1].w].wr], [2, 2]); // a retry doesn't count
   });
   test('boss: under 8 missed words, the round fills with the weakest due or learning words', () => {
     const st = store.blank(), missed = data.words.slice(0, 3), weak = data.words.slice(10, 22);
@@ -247,7 +211,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.deepStrictEqual(picked, missed.concat(weak.slice(0, 7)).map(w => w.w));
     const run = Bs.startBoss(st, data, T, seeded(5));
     assert.strictEqual(run.items.length, 10);
-    assert.ok(run.boss && run.items.every(it => it.type === 'gap' || (it.type === 'type' && st.words[it.w].gp)));
+    assert.ok(run.boss && run.items.every(it => it.type === 'gap'));
   });
   test('boss: too few words skips the week; once played it waits for next Monday', () => {
     const st = store.blank();
@@ -264,19 +228,20 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.deepStrictEqual([res.boss.won, res.xp.boss], [true, C.BOSS.xp]);
     assert.ok(!Bs.bossOpen(st, mon + 6) && Bs.bossOpen(st, mon + 7));
   });
-  test('boss: losing or skipping it never touches the streak, the day count or the next session size', () => {
+  test('boss: playing it counts as one day of play, win or lose; the next session size is untouched', () => {
     const st = store.blank();
     learn(st, data.words.slice(0, 12), 3, { wr: 1 });
     [T - 2, T - 1].forEach(d => { st.days[d] = { sessions: 1, answers: 10, correct: 9, xp: 50 }; });
     st.lastAcc = 0.9;
-    const look = () => [K.streak(st, T), K.streak(st, T + 1), K.alive(st, T), K.alive(st, T + 1)], before = look();
+    assert.deepStrictEqual([K.streak(st, T), K.alive(st, T + 1)], [2, false]); // skipping it changes nothing
     const run = Bs.startBoss(st, data, T, seeded(3));
     while (run.i < run.items.length) { S.answerItem(run, st, false); run.i++; }
     const res = S.finish(run, st, data, T);
-    assert.deepStrictEqual([res.boss.won, res.xp.boss, res.xp.streak, res.quill], [false, 0, 0, null]);
-    assert.deepStrictEqual(look(), before);
-    assert.deepStrictEqual([before[0], st.days[T].sessions, st.lastAcc], [2, 0, 0.9]);
-    assert.strictEqual(S.startRun(st, data, T).firstToday, true); // the day's first real session still gets its streak XP
+    assert.deepStrictEqual([res.boss.won, res.xp.boss, res.xp.streak, res.streak, res.quill], [false, 0, 3, 3, { from: 2, to: 3 }]);
+    assert.deepStrictEqual([K.streak(st, T), K.alive(st, T + 1), st.lastAcc], [3, true, 0.9]);
+    const after = S.startRun(st, data, T, seeded(4)); S.answerItem(after, st, true);
+    const r2 = S.finish(after, st, data, T); // a normal session later that day adds no second day or streak XP
+    assert.deepStrictEqual([r2.streak, r2.xp.streak, r2.quill], [3, 0, null]);
     assert.deepStrictEqual(store.migrate(JSON.parse(JSON.stringify(Object.assign(store.blank(), { boss: undefined })))).boss, null);
   });
   test('village: building level = round(20 x mastered / size)', () => {
@@ -311,6 +276,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   test('xp: 100 titles on a rising curve', () => {
     assert.strictEqual(X.need(1), 0);
     for (let n = 2; n <= 100; n++) assert.ok(X.need(n) > X.need(n - 1));
+    assert.deepStrictEqual([2, 10, 20, 50, 100].map(X.need), [110, 1630, 5150, 26510, 98110]);
     assert.strictEqual(X.titleAt(0), 1);
     assert.strictEqual(X.titleAt(X.need(100)), 100);
     assert.strictEqual(X.titleAt(X.need(50) - 1), 49);
@@ -489,6 +455,10 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     S.answerItem(run, st, true); run.i++;
     store.saveRun(run, mem);
     assert.deepStrictEqual(store.loadRun(mem), JSON.parse(JSON.stringify(run)));
+    const it = { w: 'abject', type: 'type', phase: 'ask', q: { before: 'a', after: 'b' } }; // saved mid-session by v6 to v8
+    store.saveRun({ items: [it, { ...it, phase: 'done', ok: false, typed: 'abjekt' }] }, mem);
+    const [ask, done] = store.loadRun(mem).items;
+    assert.deepStrictEqual([ask.type, ask.q, done.type, done.pick, done.q.opts.length], ['gap', undefined, 'gap', 'abjekt', 1]);
     store.saveRun(null, mem);
     assert.strictEqual(store.loadRun(mem), null);
   });

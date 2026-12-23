@@ -12,6 +12,6 @@ export function bossWords(state, data, today) {
 }
 export const bossOpen = (state, today) => !state.boss || state.boss.wk !== weekStart(today);
 export function startBoss(state, data, today, rnd = Math.random) {
-  const items = shuffle(bossWords(state, data, today), rnd).map(w => ({ w: w.w, type: state.words[w.w].gp ? 'type' : 'gap' }));
-  return Object.assign(startRun(state, data, today, rnd, items), { boss: true, firstToday: false });
+  const items = shuffle(bossWords(state, data, today), rnd).map(w => ({ w: w.w, type: 'gap' }));
+  return Object.assign(startRun(state, data, today, rnd, items), { boss: true });
 }

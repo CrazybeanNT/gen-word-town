@@ -61,7 +61,7 @@ export function render(ctx) {
   </div>${nav('home')}${ui.quill ? quillSheet(state, q, n) : ''}`;
 }
 const bossCard = n => n ? `<div class="card pad row"><div class="grow" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">Weekly boss · ${n} tough words</div>
-      <div class="muted" style="font-size:13px;line-height:17px;font-weight:600">Win: +${C.BOSS.xp} XP · never touches your streak</div></div><button class="btn mid" data-act="boss" style="padding:0 14px;background:var(--wrong);color:var(--paper)">Fight</button></div>`
+      <div class="muted" style="font-size:13px;line-height:17px;font-weight:600">Win: +${C.BOSS.xp} XP</div></div><button class="btn mid" data-act="boss" style="padding:0 14px;background:var(--wrong);color:var(--paper)">Fight</button></div>`
   : `<div class="card pad" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">Weekly boss · resting</div>
       <div class="muted" style="font-size:13px;line-height:17px;font-weight:600">It needs ${C.BOSS.min} words you've missed or are still learning · keep going</div></div>`;
 const quillSheet = (state, q, n) => `<div class="qwrap" data-act="qclose"><div class="sheet" role="dialog" aria-modal="true" aria-label="Streak quill">
