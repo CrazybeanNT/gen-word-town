@@ -223,6 +223,7 @@ function shapes(d) {
     var c = t[i++], k, u;
     if (c === 'M') { x = n(); y = n(); out.push(cur = { p: [[x, y]], line: [], z: false }); } else if (c === 'L') to(n(), n(), true); else if (c === 'z') cur.z = true;
     else if (c === 'Q') { var qx = n(), qy = n(), ex = n(), ey = n(), sx = x, sy = y; for (k = 1; k <= 8; k++) { u = k / 8; to((1 - u) * (1 - u) * sx + 2 * u * (1 - u) * qx + u * u * ex, (1 - u) * (1 - u) * sy + 2 * u * (1 - u) * qy + u * u * ey, false); } }
+    else if (c === 'C') { var c1x = n(), c1y = n(), c2x = n(), c2y = n(), cx3 = n(), cy3 = n(), bx = x, by = y; for (k = 1; k <= 8; k++) { u = k / 8; var w0 = (1 - u) * (1 - u) * (1 - u), w1 = 3 * u * (1 - u) * (1 - u), w2 = 3 * u * u * (1 - u), w3 = u * u * u; to(w0 * bx + w1 * c1x + w2 * c2x + w3 * cx3, w0 * by + w1 * c1y + w2 * c2y + w3 * cy3, false); } }
     else if (c === 'A' || c === 'a') {
       var rx = n(), ry = n(), big = (n(), n()), sw = n(), ax = n() + (c === 'a' ? x : 0), ay = n() + (c === 'a' ? y : 0);
       if (!rx || !ry) { to(ax, ay, true); continue; }
@@ -551,41 +552,81 @@ function corners(x, y, w, h, k) { return [[x - w / 2, y - h / 2 - k * w / 2], [x
 function para(x, y, w, h, k) { // a w x h board centred at x, y, its level edges sloping k
   return 'M' + n1(x - w / 2) + ' ' + n1(y - h / 2 - k * w / 2) + 'L' + n1(x + w / 2) + ' ' + n1(y - h / 2 + k * w / 2) + 'L' + n1(x + w / 2) + ' ' + n1(y + h / 2 + k * w / 2) + 'L' + n1(x - w / 2) + ' ' + n1(y + h / 2 - k * w / 2) + 'z';
 }
-var POSTS = []; (function () { for (var t = 0; t <= 60; t += 2) for (var dy = -20; dy <= 20; dy += 2) [-1, 1].forEach(function (side) { [15, 9, 24, 34].forEach(function (pl, i) { POSTS.push([side, t, dy, t + Math.abs(dy) * 2 + i * 8, pl, side]); POSTS.push([side, t, dy, t + Math.abs(dy) * 2 + i * 8 + 6, pl, -side]); }); }); POSTS.sort(function (a, b) { return a[3] - b[3]; }); })();
-// who holds each 3px cell of the map: a building's drawing (a cell wider all round: its grid is coarse), the fog, a placed sign
-function roomGrid(plots, clouds) {
-  var S = 3, cw = Math.ceil(W / S) + 1, ch = Math.ceil(H / S) + 1, R = { S: S, cw: cw, own: new Int16Array(cw * ch).fill(-1), fog: new Uint8Array(cw * ch), tk: new Uint8Array(cw * ch) };
+var POSTS = []; (function () { for (var t = 0; t <= 84; t += 4) for (var dy = -28; dy <= 28; dy += 4) [-1, 1].forEach(function (side) { [15, 9, 24, 34].forEach(function (pl, i) { POSTS.push([side, t, dy, t + Math.abs(dy) * 2 + i * 8, pl, side]); POSTS.push([side, t, dy, t + Math.abs(dy) * 2 + i * 8 + 6, pl, -side]); }); }); POSTS.sort(function (a, b) { return a[3] - b[3]; }); })();
+// none where a fog cloud in front would cover it
+function lampPosts(areas) {
+  var at = {};
+  areas.forEach(function (a) { [[1, 1], [-1, 1], [-1, -1], [1, -1]].forEach(function (d) { var k = Math.round(a.x + d[0] * 77.5) + ' ' + Math.round(a.y + d[1] * 42.5); (at[k] = at[k] || []).push(a); }); });
+  return Object.keys(at).filter(function (k) { var as = at[k]; return as.some(function (a) { return a.state !== 'fog'; }) && !as.some(function (f) { return f.state === 'fog' && as.some(function (a) { return a.state !== 'fog' && f.y > a.y; }); }); })
+    .map(function (k) { return k.split(' ').map(Number); });
+}
+// 3px cells, each marked a cell wider all round; tk also holds the "?" spans
+function roomGrid(drawn, clouds, lamps, air, env) {
+  var S = 3, cw = Math.ceil(W / S) + 1, ch = Math.ceil(H / S) + 1, N = cw * ch;
+  var R = { S: S, own: new Int16Array(N).fill(-1), hard: new Uint8Array(N), fog: new Uint8Array(N), tk: new Uint8Array(N), walk: new Uint8Array(N) };
   R.at = function (x, y) { var cx = Math.round(x / S), cy = Math.round(y / S); return cx < 0 || cy < 0 || cx >= cw || cy >= ch ? -1 : cy * cw + cx; };
-  plots.forEach(function (p, id) {
-    var r = p.paint, i, a, b; if (!r) return;
-    for (i = 0; i < r.bits.length; i++) if (r.bits[i]) for (a = -S; a <= S; a += S) for (b = -S; b <= S; b += S) {
-      var c = R.at(r.x0 + (i % r.w) * r.S + a, r.y0 + Math.floor(i / r.w) * r.S + b); if (c >= 0) R.own[c] = R.own[c] === -1 || R.own[c] === id ? id : -2;
-    }
+  function cells(x, y, f) { var cx = Math.round(x / S), cy = Math.round(y / S), a, b; for (a = -1; a <= 1; a++) for (b = -1; b <= 1; b++) if (cx + a >= 0 && cy + b >= 0 && cx + a < cw && cy + b < ch) f((cy + b) * cw + cx + a); }
+  function trace(P, closed, f) { for (var i = 0; i < P.length - (closed ? 0 : 1); i++) { var a = P[i], b = P[(i + 1) % P.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (var t = 0; t <= L; t += 1.5) cells(a[0] + (b[0] - a[0]) * t / (L || 1), a[1] + (b[1] - a[1]) * t / (L || 1), f); } }
+  function paint(d, solid, f) {
+    shapes(d).forEach(function (sh) {
+      trace(sh.p, sh.z || solid, f); if (!solid) return;
+      var b = spread([sh]), x, y; for (y = Math.floor(b.y0 / S) * S; y <= b.y1; y += S) for (x = Math.floor(b.x0 / S) * S; x <= b.x1; x += S) if (inside(sh.p, x, y)) cells(x, y, f);
+    });
+  }
+  // a building's loose lines (a fence, a crane) away from its solid shapes read as something else beside it
+  drawn.forEach(function (t) {
+    var hard = function (c) { R.hard[c] = 1; }, f = t.own < 0 ? hard : function (c) { R.own[c] = R.own[c] === -1 || R.own[c] === t.own ? t.own : -2; };
+    var ops = t.ops.filter(function (o) { return typeof o.d === 'string' && o.d && o.st !== 'sh' && o.st !== 'clip' && o.st !== 'end'; });
+    ops.forEach(function (o) { if (SOLID(o.st)) paint(o.d, true, f); });
+    ops.forEach(function (o) { if (!SOLID(o.st)) paint(o.d, false, t.own < 0 ? hard : function (c) { if (R.own[c] !== t.own) hard(c); }); });
+  });
+  lamps.forEach(function (q) { for (var y = q[1] - 17; y <= q[1] + 5; y += S) for (var x = q[0] - 4; x <= q[0] + 4; x += S) cells(x, y, function (c) { R.hard[c] = 1; }); });
+  // mist: drawn with relative q/t waves that drift 14px each way, so its whole sweep is taken
+  (air.match(/class="rv-mist[^"]*" d="[^"]+"/g) || []).forEach(function (m) {
+    var n = m.split('"')[3].match(/-?[\d.]+/g).map(Number), x = n[0], y = n[1], x1 = x + 28 * (n.length - 2) / 6, a, b;
+    for (b = y - 11; b <= y + 6; b += S) for (a = x - 20; a <= x1 + 20; a += S) cells(a, b, function (c) { R.hard[c] = 1; });
   });
   clouds.forEach(function (f) { var x, y, m = f[2] + 3; for (y = f[1] - m; y <= f[1] + m; y += S) for (x = f[0] - m; x <= f[0] + m; x += S) if (Math.hypot(x - f[0], y - f[1]) < m) { var c = R.at(x, y); if (c >= 0) R.fog[c] = 1; } });
+  // walkers: a sheep or bead is about 20 wide and 18 tall around the point that walks its route
+  function band(x, y) { for (var b = y - 16; b <= y + 5; b += S) for (var a = x - 10; a <= x + 10; a += S) { var c = R.at(a, b); if (c >= 0) R.walk[c] = 1; } }
+  var flock = /<g transform="translate\((-?[\d.]+) (-?[\d.]+)\)"><g class="(fl\d+_\d+p)">/g, m;
+  while ((m = flock.exec(env))) {
+    var kf = env.indexOf('@keyframes ' + m[3] + '{'), pts = [];
+    env.slice(kf, env.indexOf('}}', kf)).replace(/translate\((-?[\d.]+)px,(-?[\d.]+)px\)/g, function (z, a, b) { pts.push([+m[1] + +a, +m[2] + +b]); return z; });
+    for (var i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (var t = 0; t <= L; t += 3) band(a[0] + (b[0] - a[0]) * t / (L || 1), a[1] + (b[1] - a[1]) * t / (L || 1)); }
+  }
+  (env.match(/<animateMotion[^>]* path="[^"]+"/g) || []).forEach(function (am) {
+    shapes(/ path="([^"]+)"/.exec(am)[1]).forEach(function (sh) { for (var i = 0; i < sh.p.length - 1; i++) { var a = sh.p[i], b = sh.p[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (var t = 0; t <= L; t += 3) band(a[0] + (b[0] - a[0]) * t / (L || 1), a[1] + (b[1] - a[1]) * t / (L || 1)); } });
+  });
   R.take = function (shape) { shape.forEach(function (P) { var b = spread([{ p: P }]), x, y; for (y = b.y0; y <= b.y1; y += S) for (x = b.x0; x <= b.x1; x += S) if (inside(P, x, y)) { var c = R.at(x, y); if (c >= 0) R.tk[c] = 1; } }); };
   return R;
 }
 var PLACED = new Map();
-function postSpot(p, id, w, room, ground) {
+function postSpot(p, id, w, room, ground, A) {
   var g = p.paint, h = 17, best = null, n, xx, gy0 = p.y - 2;
   if (p.n) for (xx = p.x - 30; xx <= p.x + 30; xx += 3) { var bb = baseAt(g, xx); if (bb != null && bb > gy0) gy0 = bb; }
-  for (n = 0; n < POSTS.length && !(best && best.sc < 1e4); n++) {
+  for (n = 0; n < POSTS.length && !(best && POSTS[n][3] >= best.sc); n++) {
     var c = POSTS[n], x = p.x + c[0] * c[1], gy = gy0 + c[2], k = c[5] < 0 ? K : -K, y = gy - c[4] - h / 2, cost = c[3], bad = 0, u, v, q;
     if (p.n && (onG(g, x, gy) || onG(g, x, gy - 6))) cost += 40; // standing in front of its own walls is fine, but open ground reads better
     if (best && cost >= best.sc) continue;
     if (!ground.some(function (D) { return inside(D, x, gy); })) bad++;
-    var pts = [[x - 7, gy], [x + 7, gy], [x, gy + 3.2]], nu = Math.ceil(w / 4);
-    for (u = 0; u <= nu; u++) for (v = -1; v <= 1; v += 0.5) pts.push([x + (u / nu - 0.5) * (w + 2), y + v * (h + 2) / 2 + k * (u / nu - 0.5) * (w + 2)]);
-    for (v = gy + 2; v > y; v -= 3) pts.push([x - 2, v], [x + 2, v]);
-    for (q = 0; q < pts.length && !(best && bad * 1e4 + cost >= best.sc); q++) {
-      var cl = room.at(pts[q][0], pts[q][1]); if (cl < 0) { bad += 10; continue; }
-      bad += room.fog[cl] * 10 + room.tk[cl] + (room.own[cl] !== -1 && room.own[cl] !== id ? 1 : 0);
+    if (Math.abs(x - A.x) + w / 2 > 162 || y - h / 2 - K * w / 2 < A.y - 140) bad += 10; // on screen in the 331px-wide map of a 375px phone
+    var nu = Math.ceil(w / 4), np = Math.ceil((gy + 2 - y) / 3), lim = best ? best.sc : Infinity;
+    for (q = 0; q < (nu + 1) * 5 + np * 2 + 3 && bad * 1e4 + cost < lim; q++) {
+      var px, py, post = q >= (nu + 1) * 5;
+      if (!post) { u = Math.floor(q / 5) / nu - 0.5; v = (q % 5) / 2 - 1; px = x + u * (w + 2); py = y + v * (h + 2) / 2 + k * u * (w + 2); }
+      else if (q < (nu + 1) * 5 + np * 2) { v = q - (nu + 1) * 5; px = x + (v % 2 ? 2 : -2); py = gy + 2 - (v >> 1) * 3; }
+      else { v = q - (nu + 1) * 5 - np * 2; px = x + [-7, 7, 0][v]; py = gy + [0, 0, 3.2][v]; }
+      var cl = room.at(px, py); if (cl < 0) { bad += 10; continue; }
+      var o = room.own[cl];
+      bad += room.fog[cl] * 10 + room.tk[cl] + room.hard[cl] + (o !== -1 && o !== id ? 1 : 0);
+      if (o === id) cost += post ? 1 : 12; // a board beside its building, not over it; a post may touch its base
+      if (room.walk[cl]) cost += 6;
     }
     if (!best || bad * 1e4 + cost < best.sc) best = { sc: bad * 1e4 + cost, x: x, y: y, gy: gy, k: k, w: w };
   }
-  var b = best; b.face = [b.x - w / 2 - 2, b.y - h / 2 - K * w / 2 - 2, b.x + w / 2 + 2, b.y + h / 2 + K * w / 2]; b.box = b.face.slice(0, 3).concat(b.gy + 3.2); b.P = corners(b.x, b.y, w + 2, h + 2, b.k);
-  room.take([corners(b.x, b.y, w + 6, h + 6, b.k), [[b.x - 4, b.gy + 4], [b.x - 4, b.y], [b.x + 4, b.y], [b.x + 4, b.gy + 4]]]);
+  var b = best; b.face = [b.x - w / 2 - 2, b.y - h / 2 - K * w / 2 - 2, b.x + w / 2 + 2, b.y + h / 2 + K * w / 2]; b.box = b.face.slice(0, 3).concat(b.gy + 3.2); b.P = corners(b.x, b.y, w + 2, h + 2, b.k); b.post = [[b.x - 2.6, b.y], [b.x + 2.6, b.y], [b.x + 2.6, b.gy + 1.8], [b.x - 2.6, b.gy + 1.8]];
+  room.take([corners(b.x, b.y, w + 10, h + 10, b.k), [[b.x - 5, b.gy + 4], [b.x - 5, b.y], [b.x + 5, b.y], [b.x + 5, b.gy + 4]]]);
   b.d = para(b.x, b.y, w, h, b.k) + 'M' + n1(b.x - 1.6) + ' ' + n1(b.gy + 0.8) + 'V' + n1(b.y + h / 2) + 'h3.2V' + n1(b.gy + 0.8) + 'z';
   delete b.sc;
   return b;
@@ -641,7 +682,7 @@ function hamlet(st) {
       var group = gid(a, k), kind = KIND[P.type] || P.roots[0][0] + ' ' + HOME[A.sec];
       plots.push({ id: id, group: group, a: a, k: k, name: kind.charAt(0).toUpperCase() + kind.slice(1), type: P.type, roots: P.roots, n: lv, stage: stageOf(lv), built: lv > 0, done: lv >= 20,
         lit: isLit, worn: worn, fresh: fresh, x: Math.round(q[0]), y: Math.round(q[1]), area: A.name });
-      if (things.length > tk) things[tk].own = plots[plots.length - 1]; else { var rp = plots[plots.length - 1]; rp.paint = paintGrid(rise.slice(r0)); rp.risen = 1; rp.body = rise.slice(r0).filter(function (o) { return typeof o.d === 'string' && SOLID(o.st); }).map(function (o) { return o.d; }).join(''); }
+      if (things.length > tk) things[tk].own = plots[plots.length - 1]; else { var rp = plots[plots.length - 1]; rp.rops = rise.slice(r0); rp.paint = paintGrid(rise.slice(r0)); rp.risen = 1; rp.body = rise.slice(r0).filter(function (o) { return typeof o.d === 'string' && SOLID(o.st); }).map(function (o) { return o.d; }).join(''); }
     });
     (LAND[A.land] || LAND.plain).forEach(function (deco, k) {
       var q = gp(cu + DECO[k][0], cv + DECO[k][1]);
@@ -662,11 +703,14 @@ function hamlet(st) {
   for (i = 0; i < 70; i++) ripple += 'M' + Math.round(hash(i, 21) * W) + ' ' + Math.round(hash(i, 23) * H) + 'l9 4';
   things.sort(function (a, b) { return a.y - b.y; });
   var ops = [];
+  var drawn = [];
   var depth = []; // per thing, back to front: its lit parts and its filled body, so the night layer can hide what stands behind
   things.forEach(function (t) {
     var n0 = ops.length, last = ops[n0 - 1], l0 = last && typeof last.d === 'string' ? last.d.length : 0, g = pen(t.x, t.y, 1, ops), body = '';
     t.draw(g); lit += g.lit;
-    if (t.own) { var mine = ops.slice(n0).concat(l0 && last.d.length > l0 ? [{ st: last.st, d: last.d.slice(l0) }] : []); t.own.paint = paintGrid(mine); t.own.end = ops.length; }
+    var mine = ops.slice(n0).concat(l0 && last.d.length > l0 ? [{ st: last.st, d: last.d.slice(l0) }] : []);
+    drawn.push({ own: t.own ? plots.indexOf(t.own) : -1, ops: mine });
+    if (t.own) { t.own.paint = paintGrid(mine); t.own.end = ops.length; }
     if (last && l0 && last.d.length > l0 && SOLID(last.st)) body += last.d.slice(l0);
     for (var j = n0; j < ops.length; j++) if (SOLID(ops[j].st)) body += ops[j].d;
     depth.push({ x: t.x, y: t.y, lit: g.lit, body: body });
@@ -678,20 +722,21 @@ function hamlet(st) {
     var pkey = JSON.stringify([done, !!st.alive, plots.map(function (p) { var s = st.sign[p.id]; return [p.group, p.n, p.worn, (st.scaf && st.scaf[p.id]) || 0, (st.gold && st.gold[p.id]) || 0, s ? s[0].length : -1]; })]);
     var placed = PLACED.get(pkey);
     if (!placed) {
-      var room = roomGrid(plots, clouds);
+      plots.forEach(function (p, i) { if (p.rops) drawn.push({ own: i, ops: p.rops }); });
+      var room = roomGrid(drawn, clouds, lampPosts(areas), air, env);
       secrets.forEach(function (x) { if (!x.found) room.take([[[x.x - 16, x.y - 2], [x.x + 16, x.y - 2], [x.x + 16, x.y + 24], [x.x - 16, x.y + 24]]]); });
       // the middle plot of each area first: it has the least open ground around it
       var order = plots.map(function (p, id) { return id; }).sort(function (a, b) { return (!plots[a].n - !plots[b].n) || ((plots[a].k !== 2) - (plots[b].k !== 2)) || a - b; });
       placed = {};
-      order.forEach(function (id) { var p = plots[id], s = st.sign[p.id]; if (s) placed[p.id] = postSpot(p, id, 9 + 8 * s[0].length, room, ground); });
+      order.forEach(function (id) { var p = plots[id], s = st.sign[p.id]; if (s) placed[p.id] = postSpot(p, id, 9 + 8 * s[0].length, room, ground, areas[p.a]); });
       PLACED.set(pkey, placed); if (PLACED.size > 8) PLACED.delete(PLACED.keys().next().value);
     }
     plots.forEach(function (p) { if (placed[p.id]) p.sign = Object.assign({}, placed[p.id]); });
     plots.slice().sort(function (a, b) { return (b.end || 0) - (a.end || 0); }).forEach(function (p) {
       if (!p.sign) return;
       var b = board(p.sign, st.sign[p.id]);
-      p.sign.svg = opsSvg(b.slice(2));
-      if (p.risen) rise.push.apply(rise, b); else { ops.splice.apply(ops, [p.end, 0].concat(b.slice(0, 2))); signs.push.apply(signs, b.slice(2)); }
+      p.sign.svg = opsSvg(b.slice(1));
+      if (p.risen) rise.push.apply(rise, b); else { ops.splice.apply(ops, [p.end, 0].concat(b.slice(0, 2))); signs.push.apply(signs, b.slice(1)); }
     });
   }
   plots.forEach(function (p) {
@@ -703,7 +748,7 @@ function hamlet(st) {
       var q = s.p, k, j, a = 0; for (k = 0, j = q.length - 1; k < q.length; j = k++) a += (q[j][0] - q[k][0]) * (q[j][1] + q[k][1]);
       return 'M' + (a < 0 ? q.slice().reverse() : q).map(function (v) { return n1(v[0]) + ' ' + n1(v[1]); }).join('L') + 'z';
     }).join('');
-    delete p.paint; delete p.end; delete p.risen;
+    delete p.paint; delete p.end; delete p.risen; delete p.rops;
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= AREAS.length;
   function nz(s) { return s || 'M0 0'; }

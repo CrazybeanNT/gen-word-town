@@ -506,6 +506,19 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     }
     assert.deepStrictEqual(bad, []);
   });
+  test('village signs: no board or post stands on a tent, tree, flag, fence, fog cloud or secret building', () => {
+    const polys = d => Art.shapes(d).map(s => s.p), sign = {}, bad = [];
+    Art.AREAS.forEach((A, a) => [0, 1, 2, 3, 4].forEach(k => { sign[a + '-' + k] = ['12', '#2A3FDB', '#FFF9E8']; }));
+    for (const [done, L] of [[19, 20], [19, 10], [19, 1], [6, 20], [2, 10], [0, 20], [0, 1]]) {
+      const v = Art.hamlet({ done, lv: Art.AREAS.map(() => [L, L, L, L, L]), sign }), at = new Set(v.plots.map(p => Math.round(p.x) + ',' + Math.round(p.y)));
+      const things = v.depth.filter(t => t.body && !at.has(Math.round(t.x) + ',' + Math.round(t.y))).map(t => polys(t.body));
+      v.plots.forEach(p => {
+        const b = p.sign, pts = polys(b.d).flat().map(([x, y]) => [x * 0.9 + b.x * 0.1, y * 0.9 + b.y * 0.1]).concat([[b.x, b.y]]);
+        if (things.some(T => T.some(P => pts.some(q => Art.inside(P, q[0], q[1]))))) bad.push(done + '/' + L + ' ' + p.id);
+      });
+    }
+    assert.deepStrictEqual(bad, []);
+  });
   test('village signs: no post, board or shadow touches the fog, at every stage of the island', () => {
     const sign = {}, bad = [], R = (i, k, s) => { const x = Math.sin(i * 12.9898 + k * 78.233 + s) * 43758.5453; return x - Math.floor(x); };
     Art.AREAS.forEach((A, a) => [0, 1, 2, 3, 4].forEach(k => { sign[a + '-' + k] = ['12', '#2A3FDB', '#FFF9E8']; }));
@@ -574,7 +587,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     for (const lv of mixes) {
       const v = Art.hamlet({ done: 19, lv, sign });
       for (const p of v.plots) {
-        const tags = v.plots.map(o => ({ cost: o === p ? 1e8 : 1000, x0: o.sign.face[0], y0: o.sign.face[1], x1: o.sign.face[2], y1: o.sign.face[3], P: o.sign.P }))
+        const tags = v.plots.map(o => ({ cost: o === p ? 1e8 : 1000, x0: o.sign.face[0], y0: o.sign.face[1], x1: o.sign.face[2], y1: o.sign.box[3] + 1, P: o.sign.P, post: o.sign.post }))
           .concat(v.secrets.filter(x => !x.found).map(x => ({ x0: x.x - 14, x1: x.x + 14, y0: x.y, y1: x.y + 22 })));
         const w = 8 * Art.BNAME[p.group].length + 24, s = tagSpot(p.box, w, 26, tags);
         n++; covers += s.hide.length ? 1 : 0; touching += s.gap ? 0 : 1;

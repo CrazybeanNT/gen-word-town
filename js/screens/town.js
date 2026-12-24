@@ -20,8 +20,8 @@ export function render(ctx) {
       <div class="world"><img src="${s.base}" alt=""></div>
       <div class="wash"></div><div class="wash glow"></div>
       <svg id="stars" width="100%" height="150" fill="${PAPER}" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none">${STARS}</svg>
-      <svg id="sky" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;pointer-events:none;overflow:visible"></svg>
       <div class="world" id="world"><img class="nightimg" src="${s.night}" alt=""><div id="hits"></div></div>
+      <svg id="sky" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;pointer-events:none;overflow:visible"></svg>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
       <div id="pin" style="position:absolute;transform:translate(-50%,-100%);padding:0 10px;border:2px solid var(--paper);border-radius:14px;background:var(--ink);color:var(--g);font-size:13px;line-height:22px;font-weight:800;white-space:nowrap;pointer-events:none"></div>
       <div id="banner" style="position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);padding:0 10px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);font-size:12px;line-height:20px;font-weight:800;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
@@ -138,7 +138,7 @@ function update(ctx) {
       const pr = pin.getBoundingClientRect(), memo = s.tagAt || (s.tagAt = new Map()), key = (secret ? 's' + secret.a : sel.id) + '|' + Math.round(pr.width / sc);
       if (!memo.has(key)) {
         const tags = v.secrets.filter(x => !x.found && x !== secret).map(x => ({ id: 's' + x.a, x0: x.x - 14, x1: x.x + 14, y0: x.y, y1: x.y + 22 }))
-          .concat(v.plots.filter(p => p.sign).map(p => ({ id: p.id, cost: p === at ? 1e8 : 1000, x0: p.sign.face[0], y0: p.sign.face[1], x1: p.sign.face[2], y1: p.sign.face[3], P: p.sign.P })));
+          .concat(v.plots.filter(p => p.sign).map(p => ({ id: p.id, cost: p === at ? 1e8 : 1000, x0: p.sign.face[0], y0: p.sign.face[1], x1: p.sign.face[2], y1: p.sign.box[3] + 1, P: p.sign.P, post: p.sign.post })));
         const t = tagSpot(secret ? [at.x - 14, at.y - 22, at.x + 14, at.y + 22] : sel.box, pr.width / sc, pr.height / sc, tags);
         memo.set(key, { x: t.x, y: t.y, hide: t.hide.map(h => h.id) });
       }
