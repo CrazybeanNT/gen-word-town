@@ -38,7 +38,7 @@ export function mount(ctx) {
   const map = document.getElementById('map');
   map.addEventListener('scroll', () => { map.scrollLeft = 0; map.scrollTop = 0; }); // a focused hit target must not scroll the clipped map
   const pts = new Map();
-  let g = null, dragged = false, rest;
+  let g = null, dragged = false, rest, up = null;
   const local = (x, y) => { const r = map.getBoundingClientRect(); return [x - r.left - map.clientLeft - here.VW / 2, y - r.top - map.clientTop - here.VH * 0.52]; };
   const fingers = () => { const [a, b = a] = [...pts.values()]; return { c: local((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), d: Math.hypot(a[0] - b[0], a[1] - b[1]) }; };
   // each finger that lands or lifts restarts the gesture from where the map is, so the fingers still down keep their hold
@@ -50,7 +50,7 @@ export function mount(ctx) {
     update(ctx);
   };
   map.addEventListener('pointerdown', e => {
-    if (!pts.size) dragged = false;
+    if (e.isPrimary) { pts.clear(); dragged = false; } // a first finger starts afresh, even if a lift was never reported
     if (ui.view !== 'area') return;
     pts.set(e.pointerId, [e.clientX, e.clientY]); start();
     if (pts.size > 1) dragged = true; // a pinch is never a tap
@@ -68,8 +68,14 @@ export function mount(ctx) {
     start();
     if (!pts.size && dragged) settle();
   };
-  map.addEventListener('pointerup', drop); map.addEventListener('pointercancel', drop);
-  map.addEventListener('click', e => { if (dragged) { dragged = false; e.stopPropagation(); } }, true); // a drag is never a tap
+  map.addEventListener('pointerup', e => { up = e.pointerType === 'touch' ? [e.clientX, e.clientY] : null; drop(e); }); map.addEventListener('pointercancel', drop);
+  map.addEventListener('click', e => {
+    const at = up; up = null;
+    if (dragged) { dragged = false; e.stopPropagation(); return; } // a drag is never a tap
+    // the browser can nudge a tap's click onto a neighbour's larger tap box, which zoomed out is a near miss; pick what is under the finger
+    const t = at && e.isTrusted && document.elementFromPoint(...at);
+    if (t && t !== e.target) { e.stopPropagation(); t.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+  }, true);
   // a trackpad pinch arrives as ctrl+wheel
   map.addEventListener('wheel', e => {
     if (!e.ctrlKey || ui.view !== 'area') return;
