@@ -15,15 +15,21 @@ var RIVER = (function () {
   // one broad river down the open strip between the plots: in at the back edge, over the falls on the centre plot, out at the front edge
   var MAIN = [[0.02, -1.5], [0.05, -1.0], [-0.05, -0.6], [0, -0.25], [0, 0.05], [-0.08, 0.35], [-0.16, 0.7], [-0.14, 1.05], [-0.12, 1.5]];
   var LILY = [[0.26, -1.0, 4.8], [-0.36, 0.56, 4.8]];
+  // the first area always opens first, so its lane always shows
+  var LANE = { 'u-': [[-1.5, 0], [-0.95, 0.03], [-0.62, 0.2], [-0.47, 0.42]], 'u+': [[1.5, 0], [0.95, 0.03], [0.6, 0.2], [0.33, 0.41]] };
+  var LANE_INK = [[INK, 20], ['#CFA36A', 17], ['#DDB884', 7]], STONES = [[-0.44, 0.45], [-0.3, 0.44], [-0.16, 0.43], [-0.02, 0.43], [0.12, 0.42], [0.26, 0.41]];
+  var WET_LAYERS = [[INK, 64], [SAND, 60], [INK, 44], [TEAL, 40], [SHINE, 14, ' stroke-opacity="0.55"']];
+  function lanes(nb) { return Object.keys(LANE).filter(function (k) { return nb && nb[k] !== 'sea' && nb[k] !== 'fog'; }); }
   function pts(c, a) { return a.map(function (q) { return sp(c, q[0], q[1]); }); }
   function stroke(d, col, w, extra) { return '<path d="' + d + '" stroke="' + col + '" stroke-width="' + w + '"' + (extra || '') + '/>'; }
   function diamond(c) { var h = STEP / 2; return 'M' + [sp(c, -h, -h), sp(c, h, -h), sp(c, h, h), sp(c, -h, h)].map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z'; }
-  function ground(c, a) {
-    var dp = diamond(c), m = smooth(pts(c, MAIN)), s = '';
+  function ground(c, a, nb) {
+    var dp = diamond(c), m = smooth(pts(c, MAIN)), s = '', ln = lanes(nb).map(function (k) { return smooth(pts(c, LANE[k])); }).join('');
     s += '<clipPath id="rv' + a + '"><path d="' + dp + '"/></clipPath><g clip-path="url(#rv' + a + ')">';
     s += '<path d="' + dp + '" fill="' + STONE + '" stroke="none"/>';
     var pebbles = '', i; for (i = 0; i < 60; i++) { var q = sp(c, (hash(i, 31) - 0.5) * STEP, (hash(i, 37) - 0.5) * STEP), r = 1.6 + hash(i, 41) * 2; pebbles += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }
-    s += '<path d="' + pebbles + '" fill="' + PEBBLE + '" stroke="none"/>';
+    s += '<path d="' + pebbles + '" fill="' + PEBBLE + '" stroke="none"/>' + mix(c, a, nb);
+    if (ln) LANE_INK.forEach(function (L) { s += stroke(ln, L[0], L[1]); });
     s += stroke(m, INK, 64) + stroke(m, SAND, 60) + stroke(m, INK, 44) + stroke(m, TEAL, 40) + stroke(m, SHINE, 14, ' stroke-opacity="0.55"');
     s += '<g class="rv-cur" stroke="' + PAPER + '" stroke-width="3" fill="none">' + stroke(m, PAPER, 3, ' stroke-dasharray="10 16"') +
       '<path d="' + m + '" transform="translate(-10 5)" stroke-dasharray="6 22"/><path d="' + m + '" transform="translate(10 -4)" stroke-dasharray="7 24"/></g>';
@@ -34,6 +40,7 @@ var RIVER = (function () {
       fl += CI(n1(x - 1), n1(y - 1), 1.9);
     });
     s += '<path d="' + lilyPads + '" fill="' + TREE + '" stroke="' + INK + '" stroke-width="1.5"/><path d="' + fl + '" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="1.2"/>';
+    if (ln) s += '<path d="' + STONES.map(function (o, i) { var q = sp(c, o[0], o[1]), r = 5.2 - (i % 2) * 0.8; return 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }).join('') + '" fill="#CFCAC2" stroke-width="1.5"/>';
     return s + '</g>';
   }
   // no drizzle: rain on the map already means a broken streak
@@ -69,14 +76,6 @@ var RIVER = (function () {
     add(g, 'ln', sk); add(g, CATTAIL, ct);
   }
   // local units
-  function bridge(g, half) {
-    var d = '', top = [], bot = [], i, n = 6;
-    for (i = 0; i <= n; i++) { var t = i / n * 2 - 1, x = t * half, y = t * half * K, z = (1 - t * t) * 7 + 2; top.push(x, y - z); bot.push(x, y - z + 4); }
-    var deck = top.slice(); for (i = n; i >= 0; i--) deck.push(bot[i * 2], bot[i * 2 + 1]);
-    add(g, DIRT, pg(g, deck));
-    for (i = 0; i <= n; i += 2) d += pl(g, [top[i * 2], top[i * 2 + 1], top[i * 2], top[i * 2 + 1] - 7]);
-    add(g, 'ln', d + pl(g, top.map(function (v, j) { return j % 2 ? v - 7 : v; })));
-  }
   function rowboat(g) {
     add(g, RED, 'M' + X(g, -14) + ' ' + Y(g, -2) + 'Q' + X(g, 0) + ' ' + Y(g, -6) + ' ' + X(g, 14) + ' ' + Y(g, -4) + 'Q' + X(g, 10) + ' ' + Y(g, 5) + ' ' + X(g, 0) + ' ' + Y(g, 5) + 'Q' + X(g, -11) + ' ' + Y(g, 5) + ' ' + X(g, -14) + ' ' + Y(g, -2) + 'z');
     add(g, PAPER, 'M' + X(g, -10) + ' ' + Y(g, -2.5) + 'Q' + X(g, 0) + ' ' + Y(g, -5.5) + ' ' + X(g, 11) + ' ' + Y(g, -3.8) + 'Q' + X(g, 0) + ' ' + Y(g, -1) + ' ' + X(g, -10) + ' ' + Y(g, -2.5) + 'z');
@@ -90,13 +89,13 @@ var RIVER = (function () {
   function fisher(g) {
     person(g, BLUE); ln(g, [2, -10, 20, -26]); add(g, 'lb', pl(g, [20, -26, 22, -4])); add(g, RED, el(g, 22, -3, 1.6, 1.6));
   }
-  function things(c, thing) {
+  function things(c, thing, nb) {
     function at(u, v, fn) { var q = sp(c, u, v); thing(q[0], q[1], fn); }
     var e = STEP / 2;
     at(0.02, -e, function (g) { bridge(g, 26); });                      // the road bridge where the river comes in
     at(-0.13, e, function (g) { bridge(g, 26); });                          // and where it leaves
-    at(0.98, 0.2, function (g) { willow(g, 1.0); });
-    at(-0.8, -0.02, function (g) { reeds(g, 4); });
+    at(0.45, 0.12, function (g) { willow(g, 1.0); });
+    at(0.3, -0.85, function (g) { reeds(g, 4); });
     at(0.24, 0.98, function (g) { jetty(g); });
     at(0.3, 0.9, function (g) { fisher(g); });
     at(-0.14, 1.0, function (g) { rowboat(g); });
@@ -172,5 +171,11 @@ var RIVER = (function () {
     if (T > 1) { ln(g, [c.Rx + 4, c.Ry + 2, c.Rx + 4, c.Ry - h - 16]); add(g, RED, pg(g, [c.Rx + 4, c.Ry - h - 16, c.Rx + 16, c.Ry - h - 12.5, c.Rx + 4, c.Ry - h - 9])); }
   }
   [['flu', 'watermill', mill], ['plen', 'cistern', cistern], ['cad', 'waterfall', falls], ['curr', 'boathouse', boathouse]].forEach(function (b) { BUILD[b[0]] = b[2]; BNAME[b[0]] = b[1]; });
-  return { ground: ground, air: air, css: CSS, things: things, col: STONE };
+  // the river runs under its bridges even toward fog
+  function edges(nb) {
+    var e = { 'v-': [{ layers: WET_LAYERS, t: 0.02, water: 1 }], 'v+': [{ layers: WET_LAYERS, t: -0.13, water: 1 }] };
+    lanes(nb).forEach(function (k) { e[k] = [{ layers: LANE_INK, t: 0 }]; });
+    return e;
+  }
+  return { ground: ground, air: air, css: CSS, things: things, edges: edges, col: STONE, speck: PEBBLE, kind: 'water', wet: WET_LAYERS };
 })();
