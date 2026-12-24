@@ -873,11 +873,12 @@ var BUILD = {}, BNAME = {};
   def('oeverb', 'standing stones', function (g, T, R, lit) {
     var r = [0, 16, 21, 24][T - 1], h = [14, 15, 18, 22][T - 1], S = [], i;
     if (T > 3) plinth(g, 22, 3, GRASS);
-    function trilith(u, v) { var x = u - v, y = K * (u + v); stone(g, x - 5, y - 5 * K, h); stone(g, x + 5, y + 5 * K, h); box(g, x, y - h, 8.5, 2.4, 3.5, PAPER); top(g, x, y - h, 8.5, 2.4, 3.5, PAPER); }
-    if (T === 1) { trilith(0, 0); return; }
+    function trilith(u, v) { var x = u - v, y = K * (u + v); stone(g, x - 5, y - 5 * K, h); stone(g, x + 5, y + 5 * K, h); box(g, x, y - h, 8.5, 2.4, 3.5, PAPER); top(g, x, y - h, 8.5, 2.4, 3.5, PAPER); return cor(x, y - h, 8.5, 2.4); }
+    function rune(c) { var d = lq(g, c, 5.5, 11.5, 0.7, 2.8); add(g, YELLOW, d); if (lit) g.lit += d; } // a rune shining on the lintel
+    if (T === 1) { rune(trilith(0, 0)); return; }
     var n = [0, 2, 5, 6][T - 1]; for (i = 0; i < n; i++) { var t = Math.PI * (0.15 + 1.1 * i / Math.max(1, n - 1)) + (T === 2 ? 0.35 : 0); S.push([r * Math.cos(t) - r * Math.sin(t), K * (r * Math.cos(t) + r * Math.sin(t))]); }
-    trilith(-r * 0.55, -r * 0.55); if (T > 3) trilith(r * 0.6, -r * 0.6);
-    if (T > 2) { box(g, 0, 2, 6, 3, 3, DIRT); top(g, 0, 2, 6, 3, 3, DIRT); }
+    var c1 = trilith(-r * 0.55, -r * 0.55); if (T === 2) rune(c1); if (T > 3) trilith(r * 0.6, -r * 0.6);
+    if (T > 2) { box(g, 0, 2, 6, 3, 3, DIRT); top(g, 0, 2, 6, 3, 3, DIRT); flame(g, 0, -1, 0.35); if (lit) g.lit += el(g, 0, -4, 3, 4); } // a flame on the altar
     S.sort(function (a, b) { return a[1] - b[1]; }).forEach(function (p, i) { stone(g, p[0], p[1], h - 3 - (i % 2) * 3); });
   });
   function scarecrow(g, x, y, s) {
@@ -892,10 +893,10 @@ var BUILD = {}, BNAME = {};
   def('oecharacter', 'scarecrow field', function (g, T, R, lit) {
     var a = [10, 16, 20, 22][T - 1], c = cor(0, 0, a, a), d = '', i;
     top(g, 0, 0, a, a, 0, DIRT); for (i = 1; i < a / 3; i++) { var dd = i * 6; d += pl(g, [c.Lx + dd, c.Ly + dd * K, c.Bx + dd, c.By + dd * K]); } add(g, 'ln', d);
-    if (T > 2) cab(g, -14, -12, T > 3 ? 11 : 9, 8, T > 3 ? 14 : 11, R, lit, 'g');
+    if (T > 2) { var cb = cab(g, -14, -12, T > 3 ? 11 : 9, 8, T > 3 ? 14 : 11, R, lit, 'g'); if (T === 3) wr(g, cb, 0.5, 3, 4, 5, lit); }
     if (T > 2) add(g, YELLOW, el(g, 14, 12, 3.2, 2.6) + el(g, 22, 6, 3, 2.4) + (T > 3 ? el(g, -18, 14, 3.2, 2.6) : ''));
-    scarecrow(g, 4, 6, [0.75, 0.95, 1.15, 1.7][T - 1]);
-    if (T > 1) crows(g, T > 3 ? [-28, -40, 26, -58, 36, -30] : T > 2 ? [-22, -30, 24, -36] : [20, -26]);
+    scarecrow(g, 4, 6, [0.75, 0.95, 1.15, 1.3][T - 1]);
+    if (T > 1) crows(g, T > 3 ? [-28, -34, 26, -48, 36, -26] : T > 2 ? [-22, -30, 24, -36] : [20, -26]);
   });
   def('oehall', 'mead hall', function (g, T, R, lit) {
     var au = [11, 16, 19, 21][T - 1], av = [7, 9, 10, 11][T - 1], h = [8, 9, 10, 12][T - 1], rh = [14, 16, 18, 20][T - 1], b = [0, 0, au, av], c = cor(0, 0, au, av), d = '', i;
@@ -907,7 +908,7 @@ var BUILD = {}, BNAME = {};
     gable(g, 0, 0, au, av, h, rh, T > 3 ? YELLOW : R, PAPER, 3);
     var ends = [[au + 3, 1], [-(au + 3), -1]].slice(0, T > 1 ? 2 : 1); ends.forEach(function (e) { var mx = e[0], my = K * e[0] - h - rh; ln(g, [mx - 6, my + 4, mx + 5, my - 9]); ln(g, [mx + 6, my + 3, mx - 5, my - 10]); });
     if (T > 2) smoke(g, 2, -h - rh - 14);
-    if (T > 3) { flame(g, 24, 18, 0.7); pflag(g, -30, 14, 26, RED); }
+    if (T > 3) { g.q = 1; add(g, '#B9B4AE', el(g, 24, 18, 6, 3)); g.q = 0; flame(g, 24, 18, 0.7); if (lit) g.lit += el(g, 24, 11, 4, 5); pflag(g, -30, 14, 26, RED); }
   });
   function canalhouse(g, cx, cy, au, av, h, col, R, lit) {
     var c = cor(cx, cy, au, av), b = [cx, cy, au, av], gh = au * 1.5, ax = c.Lx + au, ay = c.Ly + au * K - h - gh, i;
@@ -1239,18 +1240,19 @@ var BUILD = {}, BNAME = {};
   }
   def('oeland', 'turf-roof hut', grow([0.74, 0.84, 0.96, 1], function (g, T, R, lit) {
     var au = T > 1 ? 13 : 10, av = 9, h = 8;
-    box(g, 0, 0, au, av, h, PAPER); door(g, [0, 0, au, av], 0.7); if (T > 1) wr(g, [0, 0, au, av], 0.5, 2, 5, 5, lit);
+    box(g, 0, 0, au, av, h, PAPER); door(g, [0, 0, au, av], 0.7); wr(g, [0, 0, au, av], 0.5, 2, T > 1 ? 5 : 4, T > 1 ? 5 : 4, lit);
     gable(g, 0, 0, au, av, h, 14, TREE, PAPER, 3); add(g, YELLOW, el(g, -4, -h - 6, 1.6, 1.6) + el(g, 4, -h - 9, 1.6, 1.6));
     if (T > 2) { box(g, 20, 16, 7, 6, 6, PAPER); gable(g, 20, 16, 7, 6, 6, 9, TREE, PAPER, 2); }
     if (T > 3) { chimney(g, -6, -4, h + 10, 10); smoke(g, -6, -4 - h - 26); }
   }));
   def('norse', 'upturned longship', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     var L = [14, 18, 22, 24][T - 1], h = T > 1 ? 7 : 0;
-    if (h) { box(g, 0, 4, L - 2, 7, h, '#CFCAC2'); top(g, 0, 4, L - 2, 7, h, '#E6E1D8'); door(g, [0, 4, L - 2, 7], 0.5); }
+    if (h) { box(g, 0, 4, L - 2, 7, h, '#CFCAC2'); top(g, 0, 4, L - 2, 7, h, '#E6E1D8'); wl(g, [0, 4, L - 2, 7], 0.5, 0, 7, 11, lit); }
     add(g, DIRT, P(g, ['M', -L - 4, 8 - h, 'Q', -L, -12 - h, 0, -14 - h, 'Q', L, -12 - h, L + 4, 8 - h, 'Q', 0, 2 - h, -L - 4, 8 - h, 'z'])); kind(g, 'r');
     var d = '', i; for (i = 1; i < 4; i++) d += P(g, ['M', -L - 4 + i * 2, 8 - h - i * 4.5, 'Q', 0, 2 - h - i * 5.5, L + 4 - i * 2, 8 - h - i * 4.5]); add(g, 'ln', d);
+    if (!h) { var dw = pg(g, [-3, 5, 3, 5, 3, -1, -3, -1]); add(g, 'k', dw); if (lit) g.lit += dw; } // a doorway under the hull
     if (T > 2) { add(g, YELLOW, P(g, ['M', L + 2, 6 - h, 'Q', L + 10, -4 - h, L + 6, -14 - h, 'L', L + 10, -16 - h, 'Q', L + 14, -4 - h, L + 6, 8 - h, 'z'])); }
-    if (T > 3) { var s = el(g, -L + 6, 10, 4, 4) + el(g, -L + 14, 14, 4, 4); add(g, RED, s); }
+    if (T > 3) { var cs = cor(0, 4, L - 2, 7); [[0.3, RED], [0.7, YELLOW]].forEach(function (q) { var dd = q[0] * 2 * (L - 2); add(g, q[1], el(g, cs.Lx + dd, cs.Ly + dd * K - h * 0.5, 2.6, 3)); }); } // shields hung on the wall
   }));
   def('bestiary', 'beast den', grow([0.62, 0.78, 0.94, 1], function (g, T, R, lit) {
     add(g, '#9B7A5A', P(g, ['M', -26, 18, 'Q', -26, -10, -4, -16, 'Q', 20, -20, 26, 2, 'Q', 30, 14, 22, 20, 'z'])); add(g, 'sh', P(g, ['M', 4, -17, 'Q', 22, -18, 26, 2, 'Q', 30, 14, 22, 20, 'L', 10, 20, 'z']));
