@@ -1095,7 +1095,7 @@ var BUILD = {}, BNAME = {};
   def('lux', 'lighthouse', function (g, T, R, lit) {
     var h = [20, 36, 48, 54][T - 1], r0 = [7, 8, 9, 10][T - 1], r1 = r0 * 0.68, n = Math.min(T, 3), i;
     function rz(z) { return r0 + (r1 - r0) * z / h; }
-    if (T > 3) { var rk = pg(g, [-34, 8, -26, -10, -6, -18, 16, -16, 32, -4, 30, 8, 0, 14]); g.q = 1; add(g, PAPER, rk); add(g, 'sh', pg(g, [16, -16, 32, -4, 30, 8, 10, 12])); g.q = 0; lift(g, -12); }
+    if (T > 3) { var rk = pg(g, [-34, 8, -26, -10, -6, -18, 16, -16, 32, -4, 30, 8, 0, 14]); g.q = 1; add(g, '#B9B4AE', rk); add(g, 'sh', pg(g, [16, -16, 32, -4, 30, 8, 10, 12])); g.q = 0; lift(g, -12); }
     var on = ''; if (T > 2) { var bz = -h - 6; on = pg(g, [0, bz, -40, bz - 10, -40, bz + 4]) + pg(g, [0, bz, 40, bz - 10, 40, bz + 4]); g.q = 2; add(g, YELLOW, on); g.q = 0; }
     cyl(g, 0, 0, r0, r1, h, PAPER);
     for (i = 0; i < n; i++) { var z0 = h * (2 * i + 1) / (2 * n + 1), z1 = h * (2 * i + 2) / (2 * n + 1); band(g, 0, -z0, rz(z0), rz(z1), z1 - z0, RED); }
@@ -1103,7 +1103,7 @@ var BUILD = {}, BNAME = {};
     add(g, PAPER, el(g, 0, -h, r1 + 3, (r1 + 3) * K));
     var lr = r1 * 0.75; cyl(g, 0, -h - 1, lr, lr, 8, YELLOW); on += el(g, 0, -h - 5, lr + 2, 5); g.lit += on; g.on = (g.on || '') + on; // the light and its beams shine every night
     cone(g, 0, -h - 1, r1 * 0.95, 8, 7, RED);
-    if (T > 1) cab(g, 18, 10, 8, 7, 10, R, lit);
+    if (T > 1) cab(g, 18, 10, 8, 7, 13, R, lit); // the keeper's window: lit when practised today
   });
   function mirror(g, x, y, w, h) { add(g, YELLOW, el(g, x, y - h / 2, w / 2 + 2, h / 2 + 2)); add(g, WATER, el(g, x, y - h / 2, w / 2 - 0.5, h / 2 - 0.5)); ln(g, [x - w * 0.2, y - h * 0.6, x + w * 0.05, y - h * 0.8]); }
   def('verus', 'hall of mirrors', function (g, T, R, lit) {
@@ -1987,12 +1987,12 @@ var BUILD = {}, BNAME = {};
     star(g, '#FF6A1A', 9, y - 1, 3.2, 1.4, 5); heart(g, 17, y + 2, 0.28, '#FF6A1A'); disc(g, '#FF6A1A', 1, y + 1, 2);
     if (T > 3) cab(g, 18, -14, 8, 7, 12, R, lit, 'g');
   }));
-  function scope(g, x, y, L, a) { var dx = Math.cos(a) * L, dy = -Math.sin(a) * L; add(g, BLUE, pg(g, [x - 1.5, y + 2.2, x + dx + 2, y + dy + 4.5, x + dx - 2, y + dy - 4.5, x - 2.5, y - 2])); add(g, YELLOW, el(g, x + dx, y + dy, 3, 5)); }
+  function scope(g, x, y, L, a, f) { f = f || 1; var dx = Math.cos(a) * L * f, dy = -Math.sin(a) * L; add(g, BLUE, pg(g, [x - 1.5 * f, y + 2.2, x + dx + 2 * f, y + dy + 4.5, x + dx - 2 * f, y + dy - 4.5, x - 2.5 * f, y - 2])); add(g, YELLOW, el(g, x + dx, y + dy, 3, 5)); }
   def('vid', 'spyglass hut', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
-    if (T === 1) { ln(g, [-4, 14, 0, 0]); ln(g, [4, 14, 0, 0]); ln(g, [0, 16, 0, 0]); scope(g, -6, 2, 20, 0.5); return; }
+    if (T === 1) { ln(g, [-4, 14, 0, 0]); ln(g, [4, 14, 0, 0]); ln(g, [0, 16, 0, 0]); scope(g, 6, 2, 20, 0.5, -1); return; }
     var h = T > 2 ? 22 : 14; box(g, 0, 0, 12, 12, h, PAPER); var b = [0, 0, 12, 12]; door(g, b); wr(g, b, 0.5, h * 0.4, 6, 7, lit); top(g, 0, 0, 13, 13, h, DIRT);
     teeth(g, 0, 0, 13, 13, h, PAPER);
-    if (T > 3) pflag(g, -26, -h - 4, 16, RED); ln(g, [0, -h, 0, -h - 8]); scope(g, -11, -h - 5, T > 2 ? 30 : 24, 0.45);
+    if (T > 3) pflag(g, 26, -h - 4, 16, RED); ln(g, [0, -h, 0, -h - 8]); scope(g, -11, -h - 5, T > 2 ? 30 : 24, 0.45, -1); // it looks west, out over the bay
   }));
   def('phanein', 'beacon fire', grow([0.74, 0.8, 0.94, 1.04], function (g, T, R, lit) {
     var h = [0, 22, 34, 40][T - 1], gl;
