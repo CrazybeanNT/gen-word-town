@@ -665,9 +665,9 @@ function hamlet(st) {
       if (things.length > tk) things[tk].own = plots[plots.length - 1]; else { var rp = plots[plots.length - 1]; rp.rops = rise.slice(r0); rp.paint = paintGrid(rise.slice(r0)); rp.risen = 1; rp.holes = rg.holes; rp.boxes = rg.boxes; rp.cyls = rg.cyls; rp.body = rise.slice(r0).filter(function (o) { return typeof o.d === 'string' && SOLID(o.st); }).map(function (o) { return o.d; }).join(''); }
     });
     var EP = EPICS[a], es = st.epics && st.epics[a];
-    if (EP) { // the area's epic stands at the back; until it is won its plot is only a sign
+    if (EP) { // the area's epic stands at the back; until it is won its plot is only a post under the map's "?" tag
       var eq = gp(cu + EP.at[0], cv + EP.at[1]), ed = function (g) { EP.draw(g, es === 'dark'); };
-      if (!es) { if (!(A.camp && sum === 0)) thing(eq[0], eq[1], sign); } // the first day's tent stands there
+      if (!es) { if (!(A.camp && sum === 0)) thing(eq[0], eq[1], function (g) { ln(g, [0, 2, 0, -13]); }); } // the first day's tent stands there
       else if (st.epicRise === a) { var eg = pen(eq[0], eq[1], 1, rise); ed(eg); lit += eg.lit; }
       else thing(eq[0], eq[1], ed);
       epics.push({ a: a, x: Math.round(eq[0]), y: Math.round(eq[1]), built: !!es, dark: es === 'dark' });
@@ -713,6 +713,7 @@ function hamlet(st) {
       plots.forEach(function (p, i) { if (p.rops) drawn.push({ own: i, ops: p.rops }); });
       var room = roomGrid(drawn, clouds, lampPosts(areas), air, env);
       secrets.forEach(function (x) { if (!x.found) room.take([[[x.x - 16, x.y - 2], [x.x + 16, x.y - 2], [x.x + 16, x.y + 24], [x.x - 16, x.y + 24]]]); });
+      epics.forEach(function (e) { if (!e.built) for (var ty = e.y - 34; ty <= e.y - 12; ty++) for (var tx = e.x - 11; tx <= e.x + 11; tx++) { var tc = room.at(tx, ty); if (tc >= 0) room.hard[tc] = 1; } }); // the map's "?" tag sits there: signs keep off it where they can
       placed = {};
       // the middle plot of each area first: it has the least open ground around it
       plots.map(function (p, id) { return id; }).sort(function (a, b) { return ((plots[a].k !== 2) - (plots[b].k !== 2)) || a - b; }).forEach(function (id) {
