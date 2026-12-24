@@ -1426,6 +1426,20 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const st = store.blank(); st.xp = at;
     assert.ok(/<span class="chip" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">Title · Hippo/.test(Hm.render({ state: st, data, today: T })));
   });
+  test('epics: a session that completes two watch challenges shows both epics, one after the other', () => {
+    const st = store.blank(); st.open = data.areas.map((x, a) => a); st.areasDone = 20; masterAll(st, data.words);
+    st.epics[14] = { won: false, p: { d: T, n: 2 } }; // two sessions already played today
+    const run = S.startRun(st, data, T, seeded(1)); run.ready = Ep.readyAreas(st, data, T);
+    while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; }
+    const reward = S.finish(run, st, data, T); reward.epic = Ep.settle(run, st, data, T);
+    assert.deepStrictEqual([reward.epic.a, reward.epic.more.map(e => e.a)], [5, [14]]);
+    const went = [], ctx = { state: st, data, today: T, reward, go: n => went.push(n), render: () => went.push('render') };
+    Rw.epicEnd.act.cont(ctx);
+    assert.deepStrictEqual([went, ctx.reward.epic.a], [['render'], 14]);
+    assert.ok(Rw.epicEnd.render(ctx).includes(Art.EPICS[14].name));
+    Rw.epicEnd.act.cont(ctx);
+    assert.deepStrictEqual(went, ['render', 'quillUp']); // the day's first session: the quill, then the titles
+  });
   test('epics: the win screen raises the epic on its own layer; the map draws it in place', () => {
     const { st } = win(epicReady(), 0);
     const up = Mp.scene(st, data, T, { epicRise: 0 }).v;

@@ -43,7 +43,7 @@ export const epicEnd = {
         <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${esc(EPICS[a].line)}</div></div>
       <div class="pb4" style="margin-top:auto"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
-  act: { cont: ctx => ctx.go(ctx.reward.quill ? 'quillUp' : 'titles') }
+  act: { cont: ctx => { const more = ctx.reward.epic.more; if (more && more.length) { ctx.reward.epic = Object.assign(more.shift(), { more }); return ctx.render(); } ctx.go(ctx.reward.quill ? 'quillUp' : 'titles'); } }
 };
 
 export const quillUp = {
