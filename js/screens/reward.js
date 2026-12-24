@@ -1,4 +1,4 @@
-import { esc, ICON_PATH } from '../ui.js?v=33';
+import { esc, fit, ICON_PATH } from '../ui.js?v=33';
 import { TIERS, need, titleName, fmt } from '../xp.js?v=33';
 import { C } from '../constants.js?v=33';
 import { scene, bname, epicName, AREAS } from '../map.js?v=33';
@@ -43,7 +43,7 @@ export const epicEnd = {
         <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${esc(EPICS[a].line)}</div></div>
       <div class="pb4" style="margin-top:auto"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
-  act: { cont: ctx => ctx.go(ctx.reward.quill ? 'quillUp' : 'titles') }
+  act: { cont: ctx => { const more = ctx.reward.epic.more; if (more && more.length) { ctx.reward.epic = Object.assign(more.shift(), { more }); return ctx.render(); } ctx.go(ctx.reward.quill ? 'quillUp' : 'titles'); } }
 };
 
 export const quillUp = {
@@ -78,7 +78,7 @@ export const titles = {
       const bg = row.isNew ? BLUE : row.kind === 'rank' ? YELLOW : 'transparent', color = row.isNew ? PAPER : INK, sub = row.isNew ? PAPER : row.kind === 'rank' ? INK : 'var(--muted)';
       return `<div>${h ? `<div class="lbl s" style="padding:8px 14px 4px;border-top:2px solid ${i ? INK : 'transparent'}">${h}</div>` : ''}
         <div style="min-height:48px;padding:6px 14px;border-top:2px solid ${h ? 'transparent' : INK};background:${bg};color:${color};display:flex;align-items:center;gap:12px">${icon(row.kind)}
-        <div class="grow" style="display:flex;flex-direction:column"><div style="font-size:16px;line-height:20px;font-weight:800">${esc(row.title)}</div><div style="font-size:13px;line-height:17px;font-weight:600;color:${sub}">${esc(row.sub)}</div></div>
+        <div class="grow" style="min-width:0;display:flex;flex-direction:column"><div style="font-size:16px;line-height:20px;font-weight:800;overflow-wrap:anywhere">${esc(row.title)}</div><div style="font-size:13px;line-height:17px;font-weight:600;color:${sub}">${esc(row.sub)}</div></div>
         <div style="flex-shrink:0;font-size:14px;line-height:20px;font-weight:800">${fmt(row.xp)} XP</div></div></div>`;
     }).join('');
     const tiers = TIERS.map((t, i) => {
@@ -89,12 +89,12 @@ export const titles = {
         ${open ? t.titles.map((name, j) => { const no = first + j, cur = no === n; return `<div style="min-height:36px;padding:6px 14px;border-top:2px solid ${INK};background:${cur ? BLUE : 'transparent'};color:${cur ? PAPER : no < n ? INK : 'var(--muted)'};display:flex;align-items:center;gap:12px;font-size:15px;line-height:20px"><span style="flex-shrink:0;width:52px;font-weight:700">${no}</span><span class="grow" style="font-weight:800;overflow-wrap:anywhere">${esc(name)}</span><span style="flex-shrink:0;font-size:13px;font-weight:700">${no < n ? 'Earned' : cur ? 'You' : fmt(need(no)) + ' XP'}</span></div>`; }).join('') : ''}</div>`;
     }).join('');
     const tab = (id, label) => `<button class="btn mid${tabsUi.tab === id ? ' on blue' : ''}" data-act="rtab" data-t="${id}" aria-pressed="${tabsUi.tab === id}">${label}</button>`;
-    return `<div class="scr g14">${head('Session done · title ' + n + ' of 100', titleName(n), 38)}
+    return `<div class="scr g14">${head('Session done · title ' + n + ' of 100', titleName(n), fit(titleName(n).split(/[ -]/).sort((a, b) => b.length - a.length)[0], 38, 300))}
       <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">
         <div class="between"><div style="flex-shrink:0;font-size:30px;line-height:34px;font-weight:800">+${fmt(x.total)} XP</div>
           <div style="font-size:13px;line-height:17px;font-weight:700;text-align:right" class="muted">${x.n} correct +${x.correct}<br>combo +${x.combo} · streak +${x.streak}${x.seal ? ' · seal +' + x.seal : ''}${x.boss ? ' · boss +' + x.boss : ''}</div></div>
-        <div class="bar" role="img" aria-label="${fmt(r.xpAfter)} of ${fmt(hi)} XP, ${x.total} gained today" style="height:24px"><i style="width:${blue}%"></i><i class="y growx${gain > 0 ? '' : ' z'}" style="width:${Math.max(0, gain)}%"></i></div>
-        <div class="between" style="font-size:14px;line-height:20px;font-weight:700"><span>${fmt(r.xpAfter)} / ${fmt(hi)} XP</span><span class="muted">${n < 100 ? fmt(hi - r.xpAfter) + ' XP to ' + esc(titleName(n + 1)) : 'Top title'}</span></div>
+        <div class="bar" role="img" aria-label="${fmt(r.xpAfter)}${n < 100 ? ' of ' + fmt(hi) : ''} XP, ${x.total} gained today" style="height:24px"><i style="width:${blue}%"></i><i class="y growx${gain > 0 ? '' : ' z'}" style="width:${Math.max(0, gain)}%"></i></div>
+        <div class="between" style="font-size:14px;line-height:20px;font-weight:700"><span>${fmt(r.xpAfter)}${n < 100 ? ' / ' + fmt(hi) : ''} XP</span><span class="muted">${n < 100 ? fmt(hi - r.xpAfter) + ' XP to ' + esc(titleName(n + 1)) : 'Top title'}</span></div>
       </div>
       <div class="grid2 pb4" style="gap:10px">${tab('next', 'Next up')}${tab('all', 'All 100 titles')}</div>
       <div class="card list scrollbar-none" style="flex:1 1 auto">${tabsUi.tab === 'next' ? track : tiers}</div>
@@ -103,7 +103,8 @@ export const titles = {
   act: {
     rtab: (ctx, d) => { tabsUi.tab = d.t; ctx.render(); },
     tier: (ctx, d) => { tabsUi.open = tabsUi.open === +d.i ? -2 : +d.i; ctx.render(); },
-    cont: ctx => { tabsUi.tab = 'next'; tabsUi.open = -1; ctx.go('city'); }
+    // a challenge round grades no words, so the town screen would show the area being built with nothing gained; its own end screen has said what happened
+    cont: ctx => { tabsUi.tab = 'next'; tabsUi.open = -1; if (ctx.reward.round) leave(ctx); else ctx.go('city'); }
   }
 };
 
@@ -118,21 +119,21 @@ function mapBox(s, a, h, cy, jump, added = {}) {
 }
 export const city = {
   render(ctx) {
-    const { state, data, today, reward: r } = ctx, a = r.area, ids = {}, fresh = {};
+    const { state, data, today, reward: r } = ctx, a = r.area, rp = r.repair, ids = {}, fresh = {};
     data.areas.forEach((gs, i) => gs.forEach((g, k) => { ids[g] = i + '-' + k; }));
     r.levelUps.forEach(u => { fresh[ids[u.gid]] = 1; });
     const built = byBuilding(r.mastered, data), added = {};
     built.forEach(x => { added[ids[x.gid]] = x.words.length; });
-    const inArea = built.find(x => data.areaOf[x.gid] === a), jump = inArea ? ids[inArea.gid] : undefined, s = scene(state, data, today, { fresh, jump });
+    const inArea = built.find(x => data.areaOf[x.gid] === a), jump = rp ? ids[rp.gid] : inArea ? ids[inArea.gid] : undefined, s = scene(state, data, today, { fresh, jump });
     const n = r.mastered.length, ar = s.vs.area(a), left = ar.left;
     const got = Math.min(ar.mastered, ar.need), gained = Math.min(got, r.mastered.filter(w => data.areas[a].includes(data.byW[w].group)).length), before = got - gained;
-    const rows = built.slice(0, 4).map(x => {
-      const [ai, k] = ids[x.gid].split('-').map(Number), b = s.vs.b[ai][k], bn = bname(data, ai, k);
-      return `<div style="display:flex;align-items:baseline;gap:8px;font-size:15px;line-height:20px;min-width:0"><span style="flex-shrink:0;font-weight:800">${esc(bn[0].toUpperCase() + bn.slice(1))}</span>
-        <span style="flex-shrink:0;font-size:13px;font-weight:800" class="muted">${b.mastered}/${b.size}</span><span class="grow" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.words.join(' · '))}</span></div>`;
-    }).join('') + (built.length > 4 ? `<div style="font-size:15px;line-height:20px;font-weight:800">+${built.length - 4} more</div>` : '');
+    const row = (name, count, words) => `<div style="display:flex;align-items:baseline;gap:8px;font-size:15px;line-height:20px;min-width:0"><span style="flex-shrink:0;font-weight:800">${esc(name)}</span>
+        ${count ? `<span style="flex-shrink:0;font-size:13px;font-weight:800" class="muted">${count}</span>` : ''}<span class="grow" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(words.join(' · '))}</span></div>`;
+    const plot = gid => { const [ai, k] = ids[gid].split('-').map(Number), b = s.vs.b[ai][k], bn = bname(data, ai, k); return [bn[0].toUpperCase() + bn.slice(1), b.mastered + '/' + b.size]; };
+    const rows = rp ? row(...plot(rp.gid), r.mended) + (rp.left.length ? row('Still broken', '', rp.left) : '') : built.slice(0, 4).map(x => row(...plot(x.gid), x.words)).join('') + (built.length > 4 ? `<div style="font-size:15px;line-height:20px;font-weight:800">+${built.length - 4} more</div>` : '')
+      + (r.mended.length ? row('Mended', '', r.mended) : '') + (r.cracked.length ? row('Cracked', '', r.cracked) : ''); // a session that only mended or cracked is not "no new buildings"
     const learning = data.words.filter(w => status(state.words[w.w]) === 'learning').length;
-    return `<div class="scr g14 scroll">${head('Session done · Word Town', '+' + n + ' word' + (n === 1 ? '' : 's'))}
+    return `<div class="scr g14 scroll">${rp ? head('Repair done · Word Town', rp.left.length ? (r.mended.length ? r.mended.length + ' mended' : 'Not mended yet') : 'Mended with gold') : head('Session done · Word Town', '+' + n + ' word' + (n === 1 ? '' : 's'))}
       <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
         <div class="between" style="align-items:center"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div><div class="chip">Area ${state.open.indexOf(a) + 1} of 20</div></div>
         ${mapBox(s, a, 268, 150, jump, added)}
@@ -146,8 +147,8 @@ export const city = {
       <div class="grid2 pb4" style="margin-top:auto"><button class="btn big" data-act="see">See village</button><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
   act: {
-    see: ctx => ctx.go('town'),
-    cont: ctx => { const st = ctx.state; ctx.unlockQueue = [...ctx.reward.seals.map(seal => ({ seal })), ...(ctx.reward.opened.length || choices(st).length ? [{ n: st.areasDone }] : [])]; nextUnlock(ctx); }
+    see: ctx => leave(ctx, 'town'), // a seal won this session still shows on the way to the village
+    cont: ctx => leave(ctx)
   }
 };
 export function byBuilding(mastered, data) {
@@ -155,10 +156,12 @@ export function byBuilding(mastered, data) {
   mastered.forEach(w => { const g = data.byW[w].group; (m[g] = m[g] || []).push(w); });
   return Object.keys(m).map(gid => ({ gid, words: m[gid] })).sort((x, y) => y.words.length - x.words.length);
 }
-function nextUnlock(ctx) { const p = ctx.unlockQueue && ctx.unlockQueue.shift(); if (p) ctx.go(p.seal ? 'seal' : 'unlock', p); else ctx.go('home'); }
+// to 'town': the area choice is not queued; Home still asks for it
+function leave(ctx, to = 'home') { const st = ctx.state; ctx.unlockTo = to; ctx.unlockQueue = [...ctx.reward.seals.map(seal => ({ seal })), ...(to === 'home' && (ctx.reward.opened.length || choices(st).length) ? [{ n: st.areasDone }] : [])]; nextUnlock(ctx); }
+function nextUnlock(ctx) { const p = ctx.unlockQueue && ctx.unlockQueue.shift(); if (p) return ctx.go(p.seal ? 'seal' : 'unlock', p); const to = ctx.unlockTo || 'home'; ctx.unlockTo = null; ctx.go(to); }
 export const seal = {
   render(ctx, p) {
-    const { state, data } = ctx, g = data.groupById[p.seal], got = data.groups.filter(x => state.seals[x.id]).length;
+    const { state, data } = ctx, g = data.groupById[p.seal], got = data.groups.filter(x => state.seals[x.id]).length - (ctx.unlockQueue || []).filter(x => x.seal).length; // seals still to show are not counted yet
     return `<div class="scr g14 scroll">${head('Root seal · ' + got + ' of ' + data.groups.length, 'Family complete')}
       <div class="card pad" style="flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
         ${sealHtml(g, 180)}${sealText(g)}

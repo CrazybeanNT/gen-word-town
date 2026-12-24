@@ -1210,6 +1210,75 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const r2 = repair(T + 31);
     assert.deepStrictEqual([st.words[bw[1].w].rl, r2.xp.correct, r2.xp.combo], [0, 0, 0]);
   });
+  test('cracks: a repair\'s end screen shows its own building and area, mended or still broken, not the area being built', () => {
+    const st = store.blank(); masterAll(st, areaWords(0)); st.open = [0, 1]; st.areasDone = 1;
+    one(st, bw[0], false, T + 30); one(st, bw[2], false, T + 30);
+    const repair = ok => { const run = S.startRepair(st, data, g0, T + 31, seeded(3)), order = run.items.map(i => i.w); while (run.i < run.items.length) { S.answerItem(run, st, ok(run.i)); run.i++; } const reward = S.finish(run, st, data, T + 31); return { order, reward, html: Rw.city.render({ state: st, data, today: T + 31, reward }) }; };
+    const half = repair(i => i === 0);
+    assert.strictEqual(half.reward.area, 0);
+    assert.deepStrictEqual([half.reward.mended, half.reward.repair.left], [[half.order[0]], [half.order[1]]]);
+    assert.ok(half.html.includes(Mp.AREAS[0].name) && !half.html.includes(Mp.AREAS[1].name) && half.html.includes('Area 1 of 20'));
+    assert.ok(half.html.includes('1 mended') && half.html.includes('Still broken') && half.html.includes(half.order[1]));
+    assert.ok(!/\+0 words|No new buildings|to lift the fog/.test(half.html));
+    const none = repair(() => false);
+    assert.ok(none.html.includes('Not mended yet') && none.html.includes('Still broken'));
+    const all = repair(() => true);
+    assert.ok(all.html.includes('Mended with gold') && !all.html.includes('Still broken') && all.html.includes(half.order[1]));
+    // a normal session still ends on the area being built
+    const run = S.startRun(st, data, T + 32, seeded(1)); S.answerItem(run, st, true);
+    assert.deepStrictEqual([S.finish(run, st, data, T + 32).area, S.finish(run, st, data, T + 32).repair], [1, null]);
+  });
+  test('cracks: a normal session\'s end screen lists the words it mended and cracked instead of "No new buildings yet"', () => {
+    const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30);
+    const run = S.startRun(st, data, T + 31, seeded(2), [{ w: bw[0].w, type: 'gap' }, { w: bw[1].w, type: 'gap' }]);
+    S.answerItem(run, st, true); run.i++; S.answerItem(run, st, false);
+    const reward = S.finish(run, st, data, T + 31), html = Rw.city.render({ state: st, data, today: T + 31, reward });
+    assert.deepStrictEqual([reward.mended, reward.cracked, reward.mastered], [[bw[0].w], [bw[1].w], []]);
+    assert.ok(/>Mended<[^]*?>Cracked</.test(html) && html.includes(bw[0].w) && html.includes(bw[1].w) && !html.includes('No new buildings'));
+    const quiet = S.startRun(st, data, T + 32, seeded(2), [{ w: bw[3].w, type: 'gap' }]); S.answerItem(quiet, st, true);
+    assert.ok(Rw.city.render({ state: st, data, today: T + 32, reward: S.finish(quiet, st, data, T + 32) }).includes('No new buildings yet'));
+  });
+  test('seals: two seals won in one session count up, 1 of 100 then 2 of 100', () => {
+    const st = store.blank(), [ga, gb] = data.areas[0]; st.seals[ga] = T; st.seals[gb] = T;
+    const ctx = { state: st, data, unlockQueue: [{ seal: gb }] };
+    assert.ok(Rw.seal.render(ctx, { seal: ga }).includes('Root seal · 1 of 100'));
+    ctx.unlockQueue = [];
+    assert.ok(Rw.seal.render(ctx, { seal: gb }).includes('Root seal · 2 of 100'));
+  });
+  test('titles: at the top title the XP line has no "out of" figure', () => {
+    const xp = { total: 10, n: 2, correct: 10, combo: 0, streak: 0 }, top = X.need(100) + 5000;
+    const html = (before, after) => Rw.titles.render({ state: store.blank(), reward: { xp, xpBefore: before, xpAfter: after, titleBefore: X.titleAt(before), titleAfter: X.titleAt(after), freezes: 0 } });
+    assert.ok(html(top - 10, top).includes('<span>' + X.fmt(top) + ' XP</span>') && !html(top - 10, top).includes(X.fmt(X.need(100) + 1)));
+    assert.ok(html(100, 110).includes('110 / 240 XP'));
+  });
+  test('seals: "See village" on the end screen still shows a seal won this session, then the village', () => {
+    const st = store.blank(), went = [], ctx = { state: st, data, reward: { seals: [g0], opened: [] }, go: (n, p) => went.push(p && p.seal ? n + ':' + p.seal : n) };
+    Rw.city.act.see(ctx); Rw.seal.act.cont(ctx);
+    assert.deepStrictEqual(went, ['seal:' + g0, 'town']);
+    ctx.reward.seals = []; Rw.city.act.see(ctx); Rw.city.act.cont(ctx);
+    assert.deepStrictEqual(went.slice(2), ['town', 'home']);
+  });
+  await (async () => {
+    const did = [], ctx = { state: store.blank(), save: () => did.push('save'), render: () => did.push('render'), toast: m => did.push(m) };
+    const had = globalThis.confirm, ls = Object.getOwnPropertyDescriptor(globalThis, 'localStorage'); globalThis.confirm = () => true; Object.defineProperty(globalThis, 'localStorage', { value: { setItem() {} }, configurable: true });
+    await St.change(ctx, { target: { dataset: { in: 'import' }, files: [{ text: async () => JSON.stringify(Object.assign(store.blank(), { xp: 77 })) }] } });
+    globalThis.confirm = had; if (ls) Object.defineProperty(globalThis, 'localStorage', ls); else delete globalThis.localStorage;
+    test('backup: "Backup imported" shows after the screen redraws, so the redraw cannot wipe it', () => {
+      assert.strictEqual(ctx.state.xp, 77);
+      assert.deepStrictEqual(did, ['save', 'render', 'Backup imported']);
+    });
+  })();
+  test('cracks: the answer card says the building is mended only once its last broken word is', () => {
+    const f0 = globalThis.fetch; globalThis.fetch = () => new Promise(() => {});
+    try {
+      const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30); one(st, bw[2], false, T + 30);
+      const run = S.startRun(st, data, T + 31, seeded(3), [{ w: bw[0].w, type: 'gap' }, { w: bw[2].w, type: 'gap' }]), ctx = { run, data, state: st };
+      const card = () => { Pl.render(ctx); S.answerItem(run, st, true); Object.assign(run.items[run.i], { phase: 'done', ok: true, pick: run.items[run.i].w }); return Pl.render(ctx); };
+      const first = card(); run.i++; const second = card();
+      assert.ok(first.includes('is mended · 1 left') && !first.includes('mended with gold'));
+      assert.ok(second.includes('is mended with gold'));
+    } finally { globalThis.fetch = f0; }
+  });
   test('cracks: old saves load; a broken word, even one half way through the old two-day repair (rp), is damaged and one repair round mends it', () => {
     const old = store.blank(); masterAll(old, bw); Object.assign(old.words[bw[1].w], { rl: 1, gp: 0, md: T }, { rl: 1, gp: 0, md: T, rp: T }); Object.assign(old.words[bw[3].w], { rl: 1, gp: 0, md: T });
     const st = store.migrate(store.parseSave(JSON.stringify(old))), b = V.buildingInfo(st, data, g0, T + 1);
@@ -1406,6 +1475,41 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const { st: s } = win(st, 0);
     assert.strictEqual(Tn.epicInfo(s, data, 0, T).title, E0.name);
     assert.ok(!/Mystery plot ·/.test(Hm.render({ state: s, data, today: T + 1 })));
+  });
+  test('epics: a challenge round ends after its own screen and the titles, never on the town screen of the area being built', () => {
+    const st = epicReady(); st.open = [0, 1]; st.areasDone = 1; data.groups.forEach(g => { st.seals[g.id] = T; });
+    const run = Ep.startEpic(st, data, 0, T, seeded(5)); S.answerItem(run, st, true);
+    const went = [], ctx = { state: st, data, today: T, reward: S.finish(run, st, data, T), go: n => went.push(n) };
+    assert.strictEqual(ctx.reward.round, true);
+    Rw.titles.act.cont(ctx);
+    assert.deepStrictEqual(went, ['home']);
+    const normal = S.startRun(st, data, T, seeded(5)); S.answerItem(normal, st, true);
+    ctx.reward = S.finish(normal, st, data, T); Rw.titles.act.cont(ctx);
+    assert.deepStrictEqual(went, ['home', 'city']);
+  });
+  test('titles: a 30-letter title is sized to stay on one line, wraps in its row instead of running under the XP, and is cut short on Home', () => {
+    const xp = { total: 10, n: 2, correct: 10, combo: 0, streak: 0 }, at = X.need(80);
+    const html = Rw.titles.render({ state: store.blank(), reward: { xp, xpBefore: at - 10, xpAfter: at, titleBefore: 79, titleAfter: 80, freezes: 0 } });
+    const size = +html.match(/class="stamp" style="font-size:(\d+)px/)[1];
+    assert.ok(size * 0.62 * X.titleName(80).length <= 340, 'heading ' + size + 'px');
+    assert.ok(/min-width:0;display:flex;flex-direction:column"><div style="[^"]*overflow-wrap:anywhere">Hippopotomonstrosesquipedalian/.test(html));
+    assert.ok(Rw.titles.render({ state: store.blank(), reward: { xp, xpBefore: 100, xpAfter: 110, titleBefore: 1, titleAfter: 2, freezes: 0 } }).includes('class="stamp" style="font-size:38px'));
+    const st = store.blank(); st.xp = at;
+    assert.ok(/<span class="chip" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">Title · Hippo/.test(Hm.render({ state: st, data, today: T })));
+  });
+  test('epics: a session that completes two watch challenges shows both epics, one after the other', () => {
+    const st = store.blank(); st.open = data.areas.map((x, a) => a); st.areasDone = 20; masterAll(st, data.words);
+    st.epics[14] = { won: false, p: { d: T, n: 2 } }; // two sessions already played today
+    const run = S.startRun(st, data, T, seeded(1)); run.ready = Ep.readyAreas(st, data, T);
+    while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; }
+    const reward = S.finish(run, st, data, T); reward.epic = Ep.settle(run, st, data, T);
+    assert.deepStrictEqual([reward.epic.a, reward.epic.more.map(e => e.a)], [5, [14]]);
+    const went = [], ctx = { state: st, data, today: T, reward, go: n => went.push(n), render: () => went.push('render') };
+    Rw.epicEnd.act.cont(ctx);
+    assert.deepStrictEqual([went, ctx.reward.epic.a], [['render'], 14]);
+    assert.ok(Rw.epicEnd.render(ctx).includes(Art.EPICS[14].name));
+    Rw.epicEnd.act.cont(ctx);
+    assert.deepStrictEqual(went, ['render', 'quillUp']); // the day's first session: the quill, then the titles
   });
   test('epics: the win screen raises the epic on its own layer; the map draws it in place', () => {
     const { st } = win(epicReady(), 0);

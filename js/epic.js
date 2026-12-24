@@ -144,7 +144,7 @@ export function settle(run, state, data, today) {
     const C = CHALLENGES[a];
     if (!C.watch || epicState(state, data, a, today) !== 'ready') continue;
     rec(a);
-    if (C.watch(run, state, a, today)) { state.epics[a].won = true; out = out || { a, won: true, steps: '' }; }
+    if (C.watch(run, state, a, today)) { state.epics[a].won = true; const w = { a, won: true, steps: '' }; if (out) (out.more = out.more || []).push(w); else out = w; } // a second epic built by the same session shows after the first
   }
   data.areas.forEach((x, a) => { const s = epicState(state, data, a, today); if ((s === 'ready' || s === 'wait') && rec(a).o == null) state.epics[a].o = today; });
   return out;
