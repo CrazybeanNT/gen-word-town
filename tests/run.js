@@ -1190,7 +1190,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const repair = ok => { const run = S.startRepair(st, data, g0, T + 31, seeded(3)), order = run.items.map(i => i.w); while (run.i < run.items.length) { S.answerItem(run, st, ok(run.i)); run.i++; } const reward = S.finish(run, st, data, T + 31); return { order, reward, html: Rw.city.render({ state: st, data, today: T + 31, reward }) }; };
     const half = repair(i => i === 0);
     assert.strictEqual(half.reward.area, 0);
-    assert.deepStrictEqual([half.reward.repair.mended, half.reward.repair.left], [[half.order[0]], [half.order[1]]]);
+    assert.deepStrictEqual([half.reward.mended, half.reward.repair.left], [[half.order[0]], [half.order[1]]]);
     assert.ok(half.html.includes(Mp.AREAS[0].name) && !half.html.includes(Mp.AREAS[1].name) && half.html.includes('Area 1 of 20'));
     assert.ok(half.html.includes('1 mended') && half.html.includes('Still broken') && half.html.includes(half.order[1]));
     assert.ok(!/\+0 words|No new buildings|to lift the fog/.test(half.html));
@@ -1201,6 +1201,16 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     // a normal session still ends on the area being built
     const run = S.startRun(st, data, T + 32, seeded(1)); S.answerItem(run, st, true);
     assert.deepStrictEqual([S.finish(run, st, data, T + 32).area, S.finish(run, st, data, T + 32).repair], [1, null]);
+  });
+  test('cracks: a normal session\'s end screen lists the words it mended and cracked instead of "No new buildings yet"', () => {
+    const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30);
+    const run = S.startRun(st, data, T + 31, seeded(2), [{ w: bw[0].w, type: 'gap' }, { w: bw[1].w, type: 'gap' }]);
+    S.answerItem(run, st, true); run.i++; S.answerItem(run, st, false);
+    const reward = S.finish(run, st, data, T + 31), html = Rw.city.render({ state: st, data, today: T + 31, reward });
+    assert.deepStrictEqual([reward.mended, reward.cracked, reward.mastered], [[bw[0].w], [bw[1].w], []]);
+    assert.ok(/>Mended<[^]*?>Cracked</.test(html) && html.includes(bw[0].w) && html.includes(bw[1].w) && !html.includes('No new buildings'));
+    const quiet = S.startRun(st, data, T + 32, seeded(2), [{ w: bw[3].w, type: 'gap' }]); S.answerItem(quiet, st, true);
+    assert.ok(Rw.city.render({ state: st, data, today: T + 32, reward: S.finish(quiet, st, data, T + 32) }).includes('No new buildings yet'));
   });
   test('cracks: old saves load; a broken word, even one half way through the old two-day repair (rp), is damaged and one repair round mends it', () => {
     const old = store.blank(); masterAll(old, bw); Object.assign(old.words[bw[1].w], { rl: 1, gp: 0, md: T }, { rl: 1, gp: 0, md: T, rp: T }); Object.assign(old.words[bw[3].w], { rl: 1, gp: 0, md: T });

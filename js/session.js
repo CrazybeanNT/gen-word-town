@@ -163,7 +163,8 @@ export function finish(run, state, data, today) {
   const levelUps = Object.keys(after).filter(g => after[g] > run.before[g]).map(g => ({ gid: g, from: run.before[g], to: after[g] }));
   const mastered = Object.keys(run.graded).filter(w => run.st0[w] !== 'mastered' && isMastered(state.words[w]) && state.words[w].md === today); // a mended word is not new
   // a repair's end screen is about its building: what was mended, what is still broken, in the building's own area
-  const repair = run.repair ? { gid: run.repair, mended: run.items.filter(it => it.bld === 'mend').map(it => it.w), left: repairWords(state, data, run.repair).map(w => w.w) } : null;
+  const did = k => run.items.filter(it => it.bld === k).map(it => it.w), mended = did('mend'), cracked = did('crack');
+  const repair = run.repair ? { gid: run.repair, left: repairWords(state, data, run.repair).map(w => w.w) } : null;
   const area = repair ? data.areaOf[run.repair] : curArea(state), opened = updateAreas(state, data, today);
-  return { area, repair, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, seals, boss, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
+  return { area, repair, mended, cracked, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, seals, boss, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
 }
