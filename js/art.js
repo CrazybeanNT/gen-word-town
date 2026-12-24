@@ -426,9 +426,11 @@ function crossing(c, id, s, e, st, d) {
   var IN = ROADH + 0.025; // a window reaches in only as far as the road does, so nothing is drawn twice where it shows
   function pt(t, d) { var p = uvPx(c, edgeUV(s, t, 1.25 - d)); return n1(p[0]) + ' ' + n1(p[1]); }
   function part(e0, e1, layers) {
-    var k = id + '_' + n++;
-    out += '<clipPath id="' + k + '"><path d="M' + [pt(e.t - hw, e0), pt(e.t + hw, e0), pt(e.t + hw, e1), pt(e.t - hw, e1)].join('L') + 'z"/></clipPath><g clip-path="url(#' + k + ')">' +
-      layers.map(function (l) { return '<path d="' + d + '" stroke="' + l[0] + '" stroke-width="' + l[1] + '"' + (l[2] || '') + '/>'; }).join('') + '</g>';
+    layers.forEach(function (l, j) { // each layer reaches in a little further than the one under it, so no soft edge of a lower one shows through an upper one
+      var k = id + '_' + n++, e2 = e1 + j * 0.012;
+      out += '<clipPath id="' + k + '"><path d="M' + [pt(e.t - hw, e0), pt(e.t + hw, e0), pt(e.t + hw, e2), pt(e.t - hw, e2)].join('L') + 'z"/></clipPath>' +
+        '<path clip-path="url(#' + k + ')" d="' + d + '" stroke="' + l[0] + '" stroke-width="' + l[1] + '"' + (l[2] || '') + '/>';
+    });
   }
   function across(at) { var h = halfT(w - 2); out += '<path d="M' + pt(e.t - h, at) + 'L' + pt(e.t + h, at) + '" stroke-linecap="butt"/>'; } // an ink line square across the line
   if (e.stones) return '';
@@ -791,7 +793,7 @@ function hamlet(st) {
       var px = Math.round(c[0]) + (S[2] ? -S[3] : S[3]) * 77.5, py = Math.round(c[1]) + S[3] * 42.5, dx = S[2] ? 62 : -62;
       function clear(t) {
         return all.every(function (e) { return Math.abs(t - e.t) > (e.stones ? 0.16 : Math.max(halfT(e.layers[0][1]) + 0.1, e.water ? 0.44 : 0)); }) && // a liquid has a bridge, a slab or a gate over it
-          things.every(function (h) { return h.fog || Math.abs(h.x - px - dx * t) > 17 || h.y - py - 34 * t < -11 || h.y - py - 34 * t > 24; }); // nor on or behind a rock, a gate or a tree
+          things.every(function (h) { return h.fog || Math.abs(h.x - px - dx * t) > 22 || h.y - py - 34 * t < -11 || h.y - py - 34 * t > 24; }); // nor on or behind a rock, a gate or a tree
       }
       for (i = 0; i < 44 && !clear(t); i++) t = (i % 2 ? -1 : 1) * 0.04 * (Math.floor(i / 2) + 1);
       if (t) moved[Math.round(Math.round(c[0]) + (S[2] ? -S[3] : S[3]) * 77.5) + ' ' + Math.round(Math.round(c[1]) + S[3] * 42.5)] = [(S[2] ? 62 : -62) * t, 34 * t];

@@ -863,7 +863,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
         const sea = land(nbOf(a)[s]) === 'sea';
         for (const [x, y] of m[1].split('L').map(p => p.split(' ').map(Number))) { // a window sits on the road; only a pier or a river mouth goes beyond it
           const [u, w] = uvOf(a, x, y), d = 1.25 - (Art.SIDES[s][2] ? w : u) * Art.SIDES[s][3];
-          if (d > 0.14 || d < (sea ? -0.65 : -0.001)) bad.push(tag + 'area ' + (a + 1) + ' ' + s + ' window at ' + d.toFixed(2));
+          if (d > 0.2 || d < (sea ? -0.65 : -0.001)) bad.push(tag + 'area ' + (a + 1) + ' ' + s + ' window at ' + d.toFixed(2));
         }
       });
       for (const [x, y] of v.posts) {
