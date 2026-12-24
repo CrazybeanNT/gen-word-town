@@ -479,7 +479,7 @@ function puffs(cu, cv) {
 var FLAGS = { grex: [-27, 6], pend: [-16, 15], frmanner: [40, 2] };
 // where a building with no window of its own gets a lamp post rather than a new window: one spot, or one per size (null: no post at that size)
 var LAMP = {
-  demos: [[-28, 4], [-36, 0], [-38, -1], [38, -1]], theos: [[-28, 4], [-34, 4], [-40, 0], [36, 4]], theatre: [[-28, 4], [-30, 6], [28, 8], [30, 8]],
+  demos: [[-28, 4], [-36, 0], [-38, -1], [38, -1]], theos: [[-28, 4], [-34, 4], [-40, 0], [36, 4]],
   fid: [[-28, 4], [-28, 4], [-28, 4], [-18, 14]],
   mythb: [[-28, 4], [-28, 4], [-28, 4], [-16, 15]], plac: [[-28, 4], [-28, 4], [-28, 4], [8, 19]],
   emere: [[-28, 4], [-28, 4], [-36, 4], [6, 19]], oeverb: [[-28, 4], [-28, 4], [-42, 0], [1, 22]], caed: [[-28, 4], [-34, 2], [-28, 4], [-22, 11]],

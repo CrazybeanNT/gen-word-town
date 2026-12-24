@@ -452,6 +452,7 @@ var BUILD = {}, BNAME = {};
     if (T > 2) { heart(g, -24, 6, 0.8, TREE); heart(g, 26, 8, 0.8, TREE); }
     cyl(g, 0, 0, r, r, h, PAPER); add(g, 'k', pg(g, [-3, r * K, 3, r * K, 3, r * K - 11, -3, r * K - 11]));
     if (T > 2) { var d = '', i; for (i = 0; i < 6; i++) { var t = Math.PI * (0.12 + i * 0.152); d += pl(g, [r * Math.cos(t), r * K * Math.sin(t), r * Math.cos(t), r * K * Math.sin(t) - h + 2]); } add(g, 'ln', d); }
+    cwin(g, 0, 0, r, h * 0.55, 2, 3, 5, lit);
     if (T > 3) dome(g, 0, 0, r, h, R); else cone(g, 0, 0, r + 2, h, r * 0.9, R);
     var top0 = T > 3 ? -h - r : -h - r * 0.9; ln(g, [0, top0, 0, top0 - 5]); heart(g, 0, top0 - 4, [0, 0.8, 1.2, 1.7][T - 1]);
   });
@@ -641,6 +642,8 @@ var BUILD = {}, BNAME = {};
     var su = [6, 9, 12, 14][T - 1], sh = [6, 8, 10, 16][T - 1], sx = su * 0.2 + 4, sy = r0 * K * 0.55 + 6, c = cor(sx, sy, su, 2.5), d = '', j;
     box(g, sx, sy, su, 2.5, sh, PAPER); for (j = 1; j < 2 * su / 4; j++) d += pl(g, [c.Lx + j * 4, c.Ly + j * 4 * K, c.Lx + j * 4, c.Ly + j * 4 * K - sh]); add(g, 'ln', d); top(g, sx, sy, su, 2.5, sh, R);
     if (T > 3) { face(g, c.Lx + 4, c.Ly - sh - 6, 4, YELLOW, true); face(g, c.Fx - 4, c.Fy - sh - 6, 4, BLUE, false); }
+    var tl = ''; [[c.Lx - 5, c.Ly], [c.Rx + 4, c.Ry]].forEach(function (q) { ln(g, [q[0], q[1], q[0], q[1] - sh - 8]); tl += el(g, q[0], q[1] - sh - 11, 2, 3); }); // a torch at each end of the stage
+    add(g, YELLOW, tl); g.lit += tl;
   });
   function bubble(g, x, y, w, h, dots) {
     add(g, PAPER, el(g, x, y, w, h)); var t = [x - w * 0.35, y + h * 0.6, x - w * 0.75, y + h * 1.5, x - w * 0.02, y + h * 0.8];
@@ -734,13 +737,13 @@ var BUILD = {}, BNAME = {};
     var au = 7 * s, av = 4 * s, h = 26 * s, c = cor(x, y, au, av), d = '', i;
     box(g, x, y, au, av, h, PAPER);
     var n = s < 1 ? 2 : 4; for (i = 0; i < n; i++) d += lq(g, c, (i * 2 + 0.5) * au / n, (i * 2 + 1.5) * au / n, 0, h * 0.6); add(g, RED, d);
-    add(g, 'k', lq(g, c, au * 0.35, au * 1.65, h * 0.66, h * 0.92));
+    add(g, 'k', lq(g, c, au * 0.35, au * 1.65, h * 0.66, h * 0.92)); var fl = lq(g, c, au * 0.35, au * 1.65, h * 0.6, h * 0.65); add(g, YELLOW, fl); g.lit += fl; // footlights under the stage
     var px = c.Lx + au, py = c.Ly + au * K - h * 0.68; add(g, PAPER, el(g, px, py - 2.6 * s, 2.6 * s, 2.8 * s)); add(g, RED, pg(g, [px - 2.6 * s, py - 4 * s, px + 2.6 * s, py - 4 * s, px + 3.5 * s, py - 9 * s]));
     hip(g, x, y, au, av, h, 6 * s, R, 1.5); pflag(g, x, y - h - 6 * s, 8, YELLOW);
   }
   def('frwit', 'puppet theatre', function (g, T, R, lit) {
     var s = [0.65, 0.9, 1.2, 1.6][T - 1];
-    if (T > 3) { plinth(g, 22, 4); if (g.w < 4) { g.q = 2; add(g, 'ln', P(g, ['M', -40, -26, 'Q', -14, -10, 10, -50, 'M', 10, -50, 'Q', 26, -30, 40, -20])); add(g, YELLOW, pg(g, [-32, -21, -28, -20, -30, -15]) + pg(g, [-20, -19, -16, -19, -18, -14]) + pg(g, [28, -27, 32, -25, 29, -21])); g.q = 0; } }
+    if (T > 3) { plinth(g, 22, 4); if (g.w < 4) { g.q = 2; pflag(g, 40, 0, 20, RED); add(g, 'ln', P(g, ['M', -40, -17, 'Q', -14, -6, 10, -50, 'M', 10, -50, 'Q', 26, -30, 40, -20])); add(g, YELLOW, pg(g, [-27, -13.5, -23, -12.5, -25, -7.5]) + pg(g, [-16, -14, -12, -14.5, -14, -9]) + pg(g, [28, -27, 32, -25, 29, -21])); g.q = 0; } } // bunting from the plot's flag to a pole of its own
     booth(g, 0, -2, s, R);
     if (T > 1) { box(g, -18, 16, 7, 2, 3, DIRT); top(g, -18, 16, 7, 2, 3, DIRT); }
     if (T > 2) crowd(g, T > 3 ? [-24, 20, -12, 24, 8, 22, 20, 18] : [-20, 22, -8, 24, 10, 20], BLUE);
