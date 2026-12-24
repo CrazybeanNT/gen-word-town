@@ -1,4 +1,4 @@
-import { esc, ICON_PATH } from '../ui.js?v=29';
+import { esc, fit, ICON_PATH } from '../ui.js?v=29';
 import { TIERS, need, titleName, fmt } from '../xp.js?v=29';
 import { C } from '../constants.js?v=29';
 import { scene, bname, epicName, AREAS } from '../map.js?v=29';
@@ -78,7 +78,7 @@ export const titles = {
       const bg = row.isNew ? BLUE : row.kind === 'rank' ? YELLOW : 'transparent', color = row.isNew ? PAPER : INK, sub = row.isNew ? PAPER : row.kind === 'rank' ? INK : 'var(--muted)';
       return `<div>${h ? `<div class="lbl s" style="padding:8px 14px 4px;border-top:2px solid ${i ? INK : 'transparent'}">${h}</div>` : ''}
         <div style="min-height:48px;padding:6px 14px;border-top:2px solid ${h ? 'transparent' : INK};background:${bg};color:${color};display:flex;align-items:center;gap:12px">${icon(row.kind)}
-        <div class="grow" style="display:flex;flex-direction:column"><div style="font-size:16px;line-height:20px;font-weight:800">${esc(row.title)}</div><div style="font-size:13px;line-height:17px;font-weight:600;color:${sub}">${esc(row.sub)}</div></div>
+        <div class="grow" style="min-width:0;display:flex;flex-direction:column"><div style="font-size:16px;line-height:20px;font-weight:800;overflow-wrap:anywhere">${esc(row.title)}</div><div style="font-size:13px;line-height:17px;font-weight:600;color:${sub}">${esc(row.sub)}</div></div>
         <div style="flex-shrink:0;font-size:14px;line-height:20px;font-weight:800">${fmt(row.xp)} XP</div></div></div>`;
     }).join('');
     const tiers = TIERS.map((t, i) => {
@@ -89,7 +89,7 @@ export const titles = {
         ${open ? t.titles.map((name, j) => { const no = first + j, cur = no === n; return `<div style="min-height:36px;padding:6px 14px;border-top:2px solid ${INK};background:${cur ? BLUE : 'transparent'};color:${cur ? PAPER : no < n ? INK : 'var(--muted)'};display:flex;align-items:center;gap:12px;font-size:15px;line-height:20px"><span style="flex-shrink:0;width:52px;font-weight:700">${no}</span><span class="grow" style="font-weight:800;overflow-wrap:anywhere">${esc(name)}</span><span style="flex-shrink:0;font-size:13px;font-weight:700">${no < n ? 'Earned' : cur ? 'You' : fmt(need(no)) + ' XP'}</span></div>`; }).join('') : ''}</div>`;
     }).join('');
     const tab = (id, label) => `<button class="btn mid${tabsUi.tab === id ? ' on blue' : ''}" data-act="rtab" data-t="${id}" aria-pressed="${tabsUi.tab === id}">${label}</button>`;
-    return `<div class="scr g14">${head('Session done · title ' + n + ' of 100', titleName(n), 38)}
+    return `<div class="scr g14">${head('Session done · title ' + n + ' of 100', titleName(n), fit(titleName(n).split(/[ -]/).sort((a, b) => b.length - a.length)[0], 38, 300))}
       <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">
         <div class="between"><div style="flex-shrink:0;font-size:30px;line-height:34px;font-weight:800">+${fmt(x.total)} XP</div>
           <div style="font-size:13px;line-height:17px;font-weight:700;text-align:right" class="muted">${x.n} correct +${x.correct}<br>combo +${x.combo} · streak +${x.streak}${x.seal ? ' · seal +' + x.seal : ''}${x.boss ? ' · boss +' + x.boss : ''}</div></div>

@@ -1399,6 +1399,16 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     ctx.reward = S.finish(normal, st, data, T); Rw.titles.act.cont(ctx);
     assert.deepStrictEqual(went, ['home', 'city']);
   });
+  test('titles: a 30-letter title is sized to stay on one line, wraps in its row instead of running under the XP, and is cut short on Home', () => {
+    const xp = { total: 10, n: 2, correct: 10, combo: 0, streak: 0 }, at = X.need(80);
+    const html = Rw.titles.render({ state: store.blank(), reward: { xp, xpBefore: at - 10, xpAfter: at, titleBefore: 79, titleAfter: 80, freezes: 0 } });
+    const size = +html.match(/class="stamp" style="font-size:(\d+)px/)[1];
+    assert.ok(size * 0.62 * X.titleName(80).length <= 340, 'heading ' + size + 'px');
+    assert.ok(/min-width:0;display:flex;flex-direction:column"><div style="[^"]*overflow-wrap:anywhere">Hippopotomonstrosesquipedalian/.test(html));
+    assert.ok(Rw.titles.render({ state: store.blank(), reward: { xp, xpBefore: 100, xpAfter: 110, titleBefore: 1, titleAfter: 2, freezes: 0 } }).includes('class="stamp" style="font-size:38px'));
+    const st = store.blank(); st.xp = at;
+    assert.ok(/<span class="chip" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">Title · Hippo/.test(Hm.render({ state: st, data, today: T })));
+  });
   test('epics: the win screen raises the epic on its own layer; the map draws it in place', () => {
     const { st } = win(epicReady(), 0);
     const up = Mp.scene(st, data, T, { epicRise: 0 }).v;
