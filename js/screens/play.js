@@ -1,13 +1,13 @@
-import { esc, ic, bar, hear, sheet, fit, autoBtn, WAVE } from '../ui.js?v=29';
-import { buildQuestion, answerItem, finish } from '../session.js?v=29';
-import { settle } from '../epic.js?v=29';
-import { Grade } from '../scheduler.js?v=29';
-import { prefetch, play, stop } from '../audio.js?v=29';
-import { familyLandmarkPicture } from '../art.js?v=29';
-import { buildingInfo } from '../village.js?v=29';
-import { bname } from '../map.js?v=29';
-import { rootParts } from '../seals.js?v=29';
-import { C } from '../constants.js?v=29';
+import { esc, ic, bar, hear, sheet, fit, autoBtn, WAVE } from '../ui.js?v=30';
+import { buildQuestion, answerItem, finish } from '../session.js?v=30';
+import { settle } from '../epic.js?v=30';
+import { Grade } from '../scheduler.js?v=30';
+import { prefetch, play, stop } from '../audio.js?v=30';
+import { familyLandmarkPicture } from '../art.js?v=30';
+import { buildingInfo } from '../village.js?v=30';
+import { bname } from '../map.js?v=30';
+import { rootParts } from '../seals.js?v=30';
+import { C } from '../constants.js?v=30';
 const chipFirst = q => C.ROOT_CHIP !== 'after' || !q.clue; // a question saved before clues always shows its root
 const fetched = new WeakSet(); // runs whose audio is loading; a run restored after a reload is a new object, so it loads again
 function item(ctx) {
@@ -25,7 +25,7 @@ const top = (run, right) => `<div class="top"><button class="btn sq" data-act="q
 const pts = run => `<div class="pts">${run.pts} pts</div>`;
 const fb = (ctx, it, ok, title) => it.type === 'realfake' && !it.real ? sheet({ ok, title, fake: it.w }) :
   sheet({ ok, title, word: ctx.data.byW[it.w], group: ctx.data.groupById[ctx.data.byW[it.w].group], note: bldNote(ctx, it),
-    ...(it.type === 'root' && it.q.clue ? { rootq: it.q.root, chip: chipFirst(it.q) ? '' : it.q.root + (it.q.meaning ? ' · ' + it.q.meaning : '') } : {}) });
+    ...(it.type === 'root' && it.q.clue && chipFirst(it.q) ? { chip: '' } : {}) }); // that question already showed the root
 function bldNote(ctx, it) {
   if (!it.bld) return '';
   const { data } = ctx, g = data.byW[it.w].group, b = buildingInfo(ctx.state, data, g, ctx.run.today), a = data.areaOf[g], bn = bname(data, a, data.areas[a].indexOf(g));

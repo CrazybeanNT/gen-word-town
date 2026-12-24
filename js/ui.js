@@ -24,13 +24,16 @@ export function markRoot(w, form) {
   const i = form ? [...w].map(c => c.normalize('NFD')[0]).join('').toLowerCase().indexOf(form.toLowerCase()) : -1;
   return i < 0 ? esc(w) : esc(w.slice(0, i)) + `<span class="hi">${esc(w.slice(i, i + form.length))}</span>` + esc(w.slice(i + form.length));
 }
-export function sheet({ ok, title, word, group, fake, act = 'next', note = '', rootq = '', chip = '' }) {
-  const parts = rootq && word.parts;
+// a family note that only repeats the family's name ("phone · sound, voice", "From Greek phone, sound, voice") is left out
+const tokens = s => s.toLowerCase().match(/[\p{L}]+/gu) || [];
+export const noteAdds = g => { const known = new Set([...tokens(g.name), 'from', 'greek', 'latin', 'and', 'or', 'to', 'the', 'a', 'of']); return tokens(g.note).some(t => !known.has(t)); };
+export function sheet({ ok, title, word, group, fake, act = 'next', note = '', chip = word && word.root }) {
+  const parts = word && word.parts;
   const hook = !ok && !fake && word.hook; // on a miss the hook takes the example's and Root's place, so the card stays short
   const body = fake ? `<div style="font-size:16px;line-height:23px"><b style="font-weight:800">${esc(fake)}</b> · not a real word</div>` : `
-    <div class="row"><div class="grow" style="font-size:16px;line-height:23px"><b style="font-weight:800">${parts ? markRoot(word.w, rootq) : esc(word.w)}</b> · ${esc(word.m)}</div>${hear(word.w, false, 'Hear ' + word.w)}</div>
+    <div class="row"><div class="grow" style="font-size:16px;line-height:23px"><b style="font-weight:800">${parts ? markRoot(word.w, word.root.split(' · ')[0]) : esc(word.w)}</b> · ${esc(word.m)}</div>${hear(word.w, false, 'Hear ' + word.w)}</div>
     ${hook ? '' : `<div class="row"><div class="grow muted" style="font-size:14px;line-height:20px">“${esc(word.ex)}”</div>${hear(word.w, true, 'Hear the example')}</div>
-    ${parts ? `<div class="root">${chip ? `<div class="lbl">Root · ${esc(chip)}</div>` : ''}<div style="line-height:19px">${esc(word.parts)}</div></div>` : group ? `<div class="root"><div class="lbl">Root · ${esc(group.name)}</div><div>${esc(group.note)}</div></div>` : ''}`}`;
+    ${parts ? `<div class="root">${chip ? `<div class="lbl">Root · ${esc(chip)}</div>` : ''}<div style="line-height:19px">${esc(word.parts)}</div></div>` : group ? `<div class="root"><div class="lbl">Root · ${esc(group.name)}</div>${noteAdds(group) ? `<div>${esc(group.note)}</div>` : ''}</div>` : ''}`}`;
   return `<div class="sheet" role="dialog" aria-label="${esc(title)}">
     <div class="res ${ok ? 'ok' : 'no'}">${ic(ok ? 'check' : 'x')}${esc(title)}</div>${hook ? `<div class="root hook" style="background:#FFF1B8"><div class="lbl">Memory hook</div><div style="font-size:16px;line-height:22px;font-weight:700">${esc(hook)}</div></div>` : ''}${note}${body}
   </div><div class="pin"><button class="btn big blue" data-act="${act}">Continue</button></div>`;

@@ -9,7 +9,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
 (async () => {
   const { C, APP_VERSION } = await R('constants.js');
   const U = await R('update.js'), B = await R('screens/bank.js'), Tn = await R('screens/town.js'), Rw = await R('screens/reward.js'), Pl = await R('screens/play.js'), Col = await R('screens/collection.js'), St = await R('screens/stats.js');
-  const { index } = await R('data.js'), { esc, markRoot } = await R('ui.js');
+  const { index } = await R('data.js'), { esc, markRoot, sheet, noteAdds } = await R('ui.js');
   const store = await R('store.js');
   const sch = await R('scheduler.js');
   const S = await R('session.js');
@@ -264,11 +264,22 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(rootCard(w.w, false).sheet.includes('Memory hook'), 'a miss still shows the hook');
     assert.strictEqual(markRoot('Égalité', 'egal'), '<span class="hi">Égal</span>ité');
     assert.strictEqual(markRoot('abc', 'xyz'), 'abc');
-    const st = store.blank(), run = S.startRun(st, data, T, seeded(5), [{ w: w.w, type: 'gap' }]), ctx = { run, data, state: st }; // other question types keep the family note
+    const st = store.blank(), run = S.startRun(st, data, T, seeded(5), [{ w: w.w, type: 'gap' }]), ctx = { run, data, state: st }; // other question types show the root and the parts line too
     Pl.render(ctx); Object.assign(run.items[0], { phase: 'done', ok: true, pick: w.w });
     const gap = Pl.render(ctx);
-    assert.ok(gap.includes('Root ·') && !gap.includes('class="hi"'));
+    assert.ok(gap.includes('Root · greg · flock') && gap.includes('class="hi"') && gap.includes(esc(w.parts)) && !gap.includes(esc(g.note)));
   }));
+  test('answer card: a word without a parts line shows its family, and the note only when it adds something', () => {
+    const card = w => sheet({ ok: true, title: 'Correct', word: w, group: data.groupById[w.group] }), plain = data.words.filter(w => !w.parts);
+    const adds = plain.find(w => noteAdds(data.groupById[w.group])), repeats = plain.find(w => !noteAdds(data.groupById[w.group]));
+    for (const w of [adds, repeats]) {
+      const g = data.groupById[w.group], html = card(w);
+      assert.ok(html.includes('Root · ' + esc(g.name)), w.w);
+      assert.strictEqual(html.includes(`<div>${esc(g.note)}</div>`), w === adds, w.w);
+    }
+    assert.ok(!noteAdds(data.groupById.phone));
+    data.words.forEach(w => assert.ok(!/undefined/.test(card(w)), w.w));
+  });
   test('root: a word with no fair clue never gets a Root question; every clued word\'s data is complete', () => {
     const weak = data.words.filter(w => !w.clue), clued = data.words.filter(w => w.clue), rnd = seeded(4);
     assert.ok(weak.length && clued.length > weak.length, weak.length + ' weak');
