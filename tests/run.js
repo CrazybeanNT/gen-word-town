@@ -400,6 +400,28 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.strictEqual(run.items.length, 10);
     assert.ok(run.boss && run.items.every(it => it.type === 'gap'));
   });
+  test('boss: a word beaten there gives way to others until it is missed again; its miss count stays for trouble words', () => {
+    const st = store.blank(), ws = data.words.slice(0, 20);
+    ws.forEach((w, i) => learn(st, [w], 3, { wr: 20 - i }));
+    const names = d => Bs.bossWords(st, data, d).map(w => w.w), trouble = S.troubleWords(st, data).map(w => w.w);
+    const first = names(T), run = Bs.startBoss(st, data, T, seeded(5)), lost = ws[4].w;
+    while (run.i < run.items.length) { S.answerItem(run, st, run.items[run.i].w !== lost); run.i++; }
+    S.finish(run, st, data, T);
+    assert.deepStrictEqual(first, ws.slice(0, 10).map(w => w.w));
+    assert.deepStrictEqual(names(T + 7), [lost, ...ws.slice(10, 19).map(w => w.w)]);
+    assert.strictEqual(st.words[lost].due, T + 1);
+    assert.deepStrictEqual(ws.map(w => st.words[w.w].wr), ws.map((w, i) => 20 - i + (w.w === lost ? 1 : 0)));
+    assert.deepStrictEqual(S.troubleWords(st, data).map(w => w.w).sort(), trouble.sort());
+    ws.forEach(w => { st.words[w.w].bw = st.words[w.w].wr; });
+    S.answerItem(S.startRun(st, data, T + 1, seeded(6), [{ w: ws[0].w, type: 'gap' }]), st, false);
+    assert.strictEqual(names(T + 7)[0], ws[0].w); // missed again: back at the top
+  });
+  test('boss: with every missed word beaten and mastered, beaten words still fill the round', () => {
+    const st = store.blank(), ws = data.words.slice(0, 9);
+    masterAll(st, data.words.slice(0, 60));
+    ws.forEach(w => Object.assign(st.words[w.w], { wr: 2, bw: 2 }));
+    assert.deepStrictEqual(Bs.bossWords(st, data, T).map(w => w.w).sort(), ws.map(w => w.w).sort());
+  });
   test('boss: too few words skips the week; once played it waits for next Monday', () => {
     const st = store.blank();
     learn(st, data.words.slice(0, 4), 3, { wr: 1 }); learn(st, data.words.slice(4, 7));
@@ -1417,6 +1439,27 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.strictEqual(run.items.length, 2);
     while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; }
     assert.deepStrictEqual([st.words[bw[1].w].rl, st.words[bw[3].w].rl, V.buildingInfo(st, data, g0, T + 1).worn], [0, 0, 0]);
+  });
+
+  test('cracks: a word right 5 times a day for 4 days, then missed, comes back the next day', () => {
+    const r = {};
+    for (let d = 0; d < 4; d++) for (let k = 0; k < 5; k++) sch.grade(r, true, k ? 'gap' : 'quickfire', T + d);
+    assert.ok(r.due > T + 300);
+    sch.grade(r, false, 'gap', T + 3);
+    assert.deepStrictEqual([r.rl, r.due], [1, T + 4]);
+  });
+  test('cracks: a broken word an old save holds for months is due the day after its miss, with nothing else changed', () => {
+    const old = store.blank(), far = { seen: 1, s: 2, gp: 0, rl: 1, md: T - 4, gold: 2, wr: 3, n: 22, ok: 21, f: { D: 6, S: 511, I: 511 }, last: T, due: T + 511 };
+    masterAll(old, data.byGroup[data.areas[0][0]]);
+    const w = bw[1].w; old.words[w] = far; old.xp = 900; old.words[bw[2].w].due = T + 400;
+    const want = JSON.parse(JSON.stringify(old)); want.words[w].due = T + 1;
+    const st = store.migrate(store.parseSave(JSON.stringify(old)));
+    assert.deepStrictEqual(st, want);
+    assert.deepStrictEqual(store.migrate(JSON.parse(JSON.stringify(st))), want);
+    const run = S.startRun(st, data, T + 1, seeded(3));
+    assert.ok(run.items.some(it => it.w === w && it.type !== 'realfake'));
+    while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; }
+    assert.deepStrictEqual([st.words[w].rl, V.buildingInfo(st, data, g0, T + 1).worn], [0, 0]);
   });
 
   const Ep = await R('epic.js'), Hm = await R('screens/home.js');

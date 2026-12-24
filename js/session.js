@@ -134,6 +134,7 @@ export function answerItem(run, state, ok, g) {
     it.bld = !rl && r.rl ? 'crack' : rl && !r.rl ? 'mend' : undefined; // what the answer did to its building
   }
   if (!epic && !ok && it.type !== 'realfake' && !it.retry) state.words[w].wr = (state.words[w].wr || 0) + 1; // misses feed the weekly boss
+  if (run.boss && ok && state.words[w].wr) state.words[w].bw = state.words[w].wr; // beaten: only new misses rank it for the boss again
   run.combo = ok ? run.combo + 1 : 0;
   run.pts += ok ? 10 * run.combo : 0;
   run.answers.push({ w, type: it.type, ok, g });

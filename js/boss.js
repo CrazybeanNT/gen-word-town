@@ -4,10 +4,12 @@ import { weekStart } from './days.js?v=34';
 import { startRun, shuffle } from './session.js?v=34';
 // [] = no boss this week
 export function bossWords(state, data, today) {
-  const rec = w => state.words[w.w], S = w => rec(w).f.S;
+  const rec = w => state.words[w.w], S = w => rec(w).f.S, owed = w => (rec(w).wr || 0) - (rec(w).bw || 0); // misses since the boss was last beaten on it
   const seen = data.words.filter(w => ['learning', 'mastered'].includes(status(rec(w))));
-  const out = seen.filter(w => rec(w).wr > 0).sort((a, b) => rec(b).wr - rec(a).wr || S(a) - S(b)).slice(0, C.BOSS.size);
-  if (out.length < C.BOSS.min) out.push(...seen.filter(w => !out.includes(w) && (status(rec(w)) === 'learning' || rec(w).due <= today)).sort((a, b) => S(a) - S(b)).slice(0, C.BOSS.size - out.length));
+  const out = seen.filter(w => owed(w) > 0).sort((a, b) => owed(b) - owed(a) || S(a) - S(b)).slice(0, C.BOSS.size);
+  const shaky = w => status(rec(w)) === 'learning' || rec(w).due <= today;
+  // beaten words fill in last, so beating the boss never leaves it too few words
+  if (out.length < C.BOSS.min) out.push(...seen.filter(w => !out.includes(w) && (shaky(w) || rec(w).wr > 0)).sort((a, b) => shaky(b) - shaky(a) || S(a) - S(b)).slice(0, C.BOSS.size - out.length));
   return out.length >= C.BOSS.min ? out : [];
 }
 export const bossOpen = (state, today) => !state.boss || state.boss.wk !== weekStart(today);

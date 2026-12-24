@@ -1,7 +1,7 @@
 import { createDeck, Grade } from './vendor/femto-fsrs.js?v=34';
 import { C } from './constants.js?v=34';
 // One record per word in state.words:
-// { seen, k (placement says known), s (stage: 0 quickfire, 1 pick, 2 gap, 3 mixed), f: FSRS card {D,S,I}, due, last, n, ok, gp (passed a gap), rl (broken: a mastered word missed), gold (times mended), md (day first mastered) }
+// { seen, k (placement says known), s (stage: 0 quickfire, 1 pick, 2 gap, 3 mixed), f: FSRS card {D,S,I}, due, last, n, ok, gp (passed a gap), rl (broken: a mastered word missed), gold (times mended), md (day first mastered), wr (first misses, ever), bw (wr when last beaten in the boss) }
 const deck = createDeck({ requestedRetentionRate: C.RETENTION });
 export { Grade };
 // once mastered, a word stays mastered until it is missed; a mended word counts again even if FSRS stability is still low
@@ -23,7 +23,7 @@ export function grade(r, ok, type, today, g = ok ? Grade.GOOD : Grade.AGAIN) {
     if (ok && type === 'gap') r.gp = 1;
     if (!ok && was) { r.gp = 0; r.rl = 1; r.md = r.md || today; } // broken: its building cracks
   }
-  r.seen = 1; r.last = today; r.due = today + (mend ? 1 : Math.max(1, Math.round(r.f.I))); // a mended word comes back tomorrow as a check
+  r.seen = 1; r.last = today; r.due = today + (mend || !ok ? 1 : Math.max(1, Math.round(r.f.I))); // a missed word, or one just mended, comes back tomorrow: many right answers in a day can stretch its interval past a year
   r.n = (r.n || 0) + 1; r.ok = (r.ok || 0) + (ok ? 1 : 0);
   if (!r.md && isMastered(r)) r.md = today;
   return r;

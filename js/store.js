@@ -16,6 +16,7 @@ export function migrate(s) {
   if (!isObj(s) || !isObj(s.words) || !Object.values(s.words).every(isObj)) throw new Error('not a Word Town save');
   s.v = s.v || 1;
   while (s.v < VERSION) { s = MIGRATIONS[s.v](s); }
+  for (const r of Object.values(s.words)) if (r.rl && r.due > r.last + 1) r.due = r.last + 1; // before v35 a broken word could be scheduled a year out
   return Object.assign(blank(), s);
 }
 export function load(ls = globalThis.localStorage) {
