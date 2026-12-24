@@ -420,7 +420,7 @@ var RIM = 0.067, ROADH = 0.1, SHORE = 0.335; // out from the border: where the r
 function halfT(w) { return w / 2 / 0.843 / 70.7; } // how far half a stroke reaches along the border it crosses
 function crossing(c, id, s, e, st, d) {
   var L = e.layers, w = L[0][1], hw = halfT(w) + 0.08, all = L.concat(e.flow || []), out = '', n = 0;
-  var IN = ROADH + 0.008; // a window reaches in only as far as the road does, so nothing is drawn twice where it shows
+  var IN = ROADH + 0.025; // a window reaches in only as far as the road does, so nothing is drawn twice where it shows
   function pt(t, d) { var p = uvPx(c, edgeUV(s, t, 1.25 - d)); return n1(p[0]) + ' ' + n1(p[1]); }
   function part(e0, e1, layers) {
     var k = id + '_' + n++;
@@ -787,8 +787,8 @@ function hamlet(st) {
       var b = across(a, s), S = SIDES[s], all = (ends[a][s] || []).concat(b >= 0 && ends[b] ? ends[b][OPP[s]] || [] : []), t = 0, i;
       var px = Math.round(c[0]) + (S[2] ? -S[3] : S[3]) * 77.5, py = Math.round(c[1]) + S[3] * 42.5, dx = S[2] ? 62 : -62;
       function clear(t) {
-        return all.every(function (e) { return Math.abs(t - e.t) > (e.stones ? 0.16 : halfT(e.layers[0][1]) + 0.1); }) &&
-          things.every(function (h) { return h.fog || Math.abs(h.x - px - dx * t) > 10 || Math.abs(h.y - py - 34 * t) > 9; }); // nor on a rock, a gate or a tree
+        return all.every(function (e) { return Math.abs(t - e.t) > (e.stones ? 0.16 : Math.max(halfT(e.layers[0][1]) + 0.1, e.water ? 0.44 : 0)); }) && // a liquid has a bridge, a slab or a gate over it
+          things.every(function (h) { return h.fog || Math.abs(h.x - px - dx * t) > 17 || h.y - py - 34 * t < -11 || h.y - py - 34 * t > 24; }); // nor on or behind a rock, a gate or a tree
       }
       for (i = 0; i < 44 && !clear(t); i++) t = (i % 2 ? -1 : 1) * 0.04 * (Math.floor(i / 2) + 1);
       if (t) moved[Math.round(Math.round(c[0]) + (S[2] ? -S[3] : S[3]) * 77.5) + ' ' + Math.round(Math.round(c[1]) + S[3] * 42.5)] = [(S[2] ? 62 : -62) * t, 34 * t];

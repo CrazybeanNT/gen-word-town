@@ -863,7 +863,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
         const sea = land(nbOf(a)[s]) === 'sea';
         for (const [x, y] of m[1].split('L').map(p => p.split(' ').map(Number))) { // a window sits on the road; only a pier or a river mouth goes beyond it
           const [u, w] = uvOf(a, x, y), d = 1.25 - (Art.SIDES[s][2] ? w : u) * Art.SIDES[s][3];
-          if (d > 0.12 || d < (sea ? -0.65 : -0.001)) bad.push(tag + 'area ' + (a + 1) + ' ' + s + ' window at ' + d.toFixed(2));
+          if (d > 0.14 || d < (sea ? -0.65 : -0.001)) bad.push(tag + 'area ' + (a + 1) + ' ' + s + ' window at ' + d.toFixed(2));
         }
       });
       for (const [x, y] of v.posts) {
@@ -874,6 +874,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
           if (all.some(e => Math.abs(q.t - e.t) < (e.stones ? 0.12 : halfT(e.layers[0][1]) + 0.05))) bad.push(tag + 'post on a line at ' + x + ',' + y);
         }
       }
+      if (/NaN/.test(v.env + v.links + v.ops.map(o => o.d).join(''))) bad.push(tag + 'something is drawn nowhere (NaN)');
     }
     assert.deepStrictEqual([...new Set(bad)].slice(0, 8), []);
     const v = Art.hamlet({ done: 1, open: [1, 0] }); // the wharf's boardwalk: square on to the road toward fog, a pier toward the sea

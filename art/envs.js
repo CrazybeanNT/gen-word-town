@@ -245,7 +245,7 @@ var ENVS = (function () {
         Object.keys(SIDES).forEach(function (s) {
           var st = nb ? nb[s] : 'land', e = pl.ends[s] && pl.ends[s][0], arm = NAT[s];
           if (o.gates && s in o.gates && st !== 'sea') at(edgeUV(s, 0, o.gates[s]), function (g) { gate(g, s, st !== 'fog'); });
-          if (st === 'fog' && o.fogEnd && arm && (o.arms || Object.keys(NAT)).indexOf(s) >= 0) { var f = o.fogEnd, q = (o.fogCut && o.fogCut[s]) ? edgeUV(s, 0, o.fogCut[s] - 0.06) : edgeUV(s, f[2] || 0, f[1]); at(q, function (g) { P[f[0]](g, s); }); }
+          if (st === 'fog' && o.fogEnd && arm && (o.arms || Object.keys(NAT)).indexOf(s) >= 0 && (o.fogEnd[1] || (o.fogCut && o.fogCut[s]))) { /* only where it has a place to stand */ var f = o.fogEnd, q = (o.fogCut && o.fogCut[s]) ? edgeUV(s, 0, o.fogCut[s] - 0.06) : edgeUV(s, f[2] || 0, f[1]); at(q, function (g) { P[f[0]](g, s); }); }
           if (st === 'sea' && e && e.pier) at(edgeUV(s, e.t - (SIDES[s][2] ? 1 : -1) * (halfT(o.layers[0][1]) + 0.2), STEP / 2 + PIER - 0.1), function (g) { boat(g, o.coast[s]); }); // moored beside the pier
           else if (st === 'sea' && e && e.coast) at(edgeUV(s, e.t, E - 0.1), function (g) { jetty(g, s, o.coast[s]); });
           if (st === 'sea' && e && e.mouth) at(edgeUV(s, e.t, STEP / 2), function (g) { P[o.mouth[s]](g, s); });
