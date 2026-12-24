@@ -861,7 +861,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const res = S.finish(run, st, data, T + 31);
     assert.deepStrictEqual([st.days[T + 31].sessions, res.streak, res.mastered], [1, 1, []]);
     assert.strictEqual(S.startRepair(st, data, g0, T + 31).items.length, 0);
-    assert.ok(Tn.fixHtml(st, data, g0, T + 31).includes('Scaffolding is up · finish the repair tomorrow'));
+    assert.ok(Tn.fixHtml(st, data, g0, T + 31).includes('Half repaired · finish tomorrow'));
   });
   test('cracks: old saves load; words marked rl become damaged with no repair steps done', () => {
     const old = store.blank(); masterAll(old, bw); Object.assign(old.words[bw[1].w], { rl: 1, gp: 0, md: T });

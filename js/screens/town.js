@@ -183,7 +183,7 @@ export function fixHtml(state, data, gid, today) {
   const line = (lbl, txt) => `<div style="font-size:14px;line-height:19px;font-weight:500"><b style="font-weight:800">${lbl}</b> ${txt}</div>`;
   let h = '';
   if (broken.length) h += line('Broken by', list(broken)) + (n ? `<button class="btn mid blue" data-act="repair" data-g="${esc(gid)}" style="padding:0 14px;align-self:flex-start">Repair · ${n} word${n === 1 ? '' : 's'}</button>`
-    : `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${broken.some(w => rec(w).rp) ? 'Scaffolding is up · finish the repair tomorrow' : 'Practised today · repair it tomorrow'}</div>`);
+    : `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${broken.some(w => rec(w).rp) ? 'Half repaired · finish tomorrow' : 'Practised today · repair it tomorrow'}</div>`);
   if (gold.length) h += line('Won back', list(gold));
   return h;
 }
