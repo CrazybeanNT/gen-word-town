@@ -1,18 +1,18 @@
-import { esc, ic, nav } from '../ui.js';
-import { plan } from '../session.js';
-import { bossWords, bossOpen } from '../boss.js';
-import { C } from '../constants.js';
-import { status } from '../scheduler.js';
-import { streak } from '../streak.js';
-import { weekday } from '../days.js';
-import { titleAt, titleName } from '../xp.js';
-import { scene } from '../map.js';
-import { choices } from '../village.js';
-import { backupDue } from '../store.js';
-import { exportSave } from './stats.js';
-import { openTab } from './bank.js';
-import { unlock } from '../audio.js';
-import { shownLevel, nextText, quillName, quillHtml, pauseOffscreen } from '../quill.js';
+import { esc, ic, nav } from '../ui.js?v=26';
+import { plan } from '../session.js?v=26';
+import { bossWords, bossOpen } from '../boss.js?v=26';
+import { C } from '../constants.js?v=26';
+import { status } from '../scheduler.js?v=26';
+import { streak } from '../streak.js?v=26';
+import { weekday } from '../days.js?v=26';
+import { titleAt, titleName } from '../xp.js?v=26';
+import { scene } from '../map.js?v=26';
+import { choices } from '../village.js?v=26';
+import { backupDue } from '../store.js?v=26';
+import { exportSave } from './stats.js?v=26';
+import { openTab } from './bank.js?v=26';
+import { unlock } from '../audio.js?v=26';
+import { shownLevel, nextText, quillName, quillHtml, pauseOffscreen } from '../quill.js?v=26';
 
 export function counts(state, data) {
   const c = { mastered: 0, learning: 0, known: 0, new: 0 };
