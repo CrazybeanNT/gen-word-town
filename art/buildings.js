@@ -364,7 +364,9 @@ var BUILD = {}, BNAME = {};
     if (T > 3) plinth(g, 22, 4);
     if (T > 2) { var wx = 20, wy = 8; box(g, wx, wy, 3, 11, 20, PAPER); var cw = cor(wx, wy, 3, 11); add(g, 'k', P(g, ['M', cw.Fx + 7, cw.Fy - 7 * K, 'L', cw.Fx + 7, cw.Fy - 7 * K - 9, 'Q', cw.Fx + 11, cw.Fy - 11 * K - 18, cw.Fx + 15, cw.Fy - 15 * K - 9, 'L', cw.Fx + 15, cw.Fy - 15 * K, 'z'])); add(g, PAPER, pg(g, [cw.Lx, cw.Ly - 20, cw.Fx, cw.Fy - 20, cw.Rx - 6, cw.Ry - 6 * K - 14, cw.Rx, cw.Ry - 8, cw.Bx, cw.By - 12])); }
     var c = ruin(g, 0, 0, a, h, [1, 0.9, 0.7, 0.82, 0.5, 0.62, 0.92], [0.92, 0.6, 0.74, 0.4, 0.55, 0.85]);
-    var b = [0, 0, a, a]; archL(g, c, a - 3, a + 3, 9); if (T > 1) { wl(g, b, 0.3, h * 0.45, 3, 7, lit); wr(g, b, 0.3, h * 0.35, 3, 7, lit); ln(g, [c.Fx + 2, c.Fy - h * 0.6, c.Fx + 5, c.Fy - h * 0.45, c.Fx + 3, c.Fy - h * 0.3, c.Fx + 6, c.Fy - h * 0.15]); }
+    var b = [0, 0, a, a]; g.lit += archL(g, c, a - 3, a + 3, 9); flame(g, c.Lx + a, c.Ly + a * K + 1, 0.55); // someone camps in the ruin: firelight in the arch, dark windows
+    if (T > 3) ln(g, [12, 20, 15, 17.5, 17, 20, 20, 17.5, 23, 19]);
+    if (T > 1) { wl(g, b, 0.3, h * 0.45, 3, 7); wr(g, b, 0.3, h * 0.35, 3, 7); ln(g, [c.Fx + 2, c.Fy - h * 0.6, c.Fx + 5, c.Fy - h * 0.45, c.Fx + 3, c.Fy - h * 0.3, c.Fx + 6, c.Fy - h * 0.15]); }
     if (T > 2) add(g, TREE, el(g, c.Lx + 3, c.Ly - h * 0.4, 4, 6) + el(g, c.Lx + 6, c.Ly + 3 * K - h * 0.2, 4, 5) + el(g, c.Fx + 2 * a - 4, c.Fy - (2 * a - 4) * K - h * 0.3, 3.5, 5));
     at(g, -18, 14, 0.6, rock); at(g, -10, 18, 0.45, rock); if (T > 1) at(g, 14, 20, 0.5, rock);
   });
@@ -631,7 +633,7 @@ var BUILD = {}, BNAME = {};
     ln(g, [-w * 0.3, -h - rh * 0.4, -w * 0.3, -h - rh - 2]); ln(g, [w * 0.3, -h - rh * 0.4, w * 0.3, -h - rh - 2]);
     badge(g, 0, -h - rh - 2, w, w * 0.64);
   });
-  function knife(g, x, y, L) { add(g, PAPER, pg(g, [x, y, x + L * 0.3, y - L * 0.25, x + L * 0.3, y - L, x - 1, y - L])); add(g, DIRT, pg(g, [x - 0.5, y - L, x + L * 0.3 - 0.5, y - L, x + L * 0.3 - 0.5, y - L * 1.45, x - 0.5, y - L * 1.45])); add(g, 'k', el(g, x + L * 0.15, y - L * 1.15, 1, 1) + el(g, x + L * 0.15, y - L * 1.3, 1, 1)); }
+  function knife(g, x, y, L) { add(g, '#B9B4AE', pg(g, [x, y, x + L * 0.3, y - L * 0.25, x + L * 0.3, y - L, x - 1, y - L])); add(g, PAPER, pg(g, [x + 0.4, y - 2, x + 1.8, y - 2.6, x + 0.8, y - L + 1, x - 0.4, y - L + 1])); add(g, DIRT, pg(g, [x - 0.5, y - L, x + L * 0.3 - 0.5, y - L, x + L * 0.3 - 0.5, y - L * 1.45, x - 0.5, y - L * 1.45])); add(g, 'k', el(g, x + L * 0.15, y - L * 1.15, 1, 1) + el(g, x + L * 0.15, y - L * 1.3, 1, 1)); }
   def('tome', 'split house', function (g, T, R, lit) {
     var au = [5, 7, 8, 9][T - 1], av = [7, 9, 11, 12][T - 1], h = [10, 16, 26, 36][T - 1], gap = 3 + T, u = au + gap / 2;
     if (T > 3) plinth(g, 22, 4);
@@ -639,8 +641,8 @@ var BUILD = {}, BNAME = {};
       var cx = uu, cy = K * uu, b = [cx, cy, au, av]; box(g, cx, cy, au, av, h, PAPER);
       if (i) door(g, b, 0.45); wl(g, b, i ? 0.8 : 0.5, h * 0.45, 4, 6, lit); if (!i) wr(g, b, 0.5, h * 0.45, 4, 6, lit); if (T > 2) wl(g, b, 0.5, h * 0.75, 4, 6, lit);
       gable(g, cx, cy, au, av, h, 8 + 2 * T, R, PAPER, 2);
-      if (!i) knife(g, 0, -h * 0.45, 14 + 6 * T);
     });
+    knife(g, 0, -h * 0.2, 14 + 6 * T); // a cleaver driven through the ridge, in front of the split
   });
   def('theatre', 'open-air theatre', function (g, T, R, lit) {
     var n = [1, 2, 4, 5][T - 1], r0 = [14, 22, 30, 38][T - 1], y = 0, i;
@@ -810,8 +812,9 @@ var BUILD = {}, BNAME = {};
   def('frwar', 'star fort', function (g, T, R, lit) {
     var n = [4, 4, 5, 6][T - 1], R1 = [14, 21, 26, 31][T - 1], R2 = [10, 11, 15, 19][T - 1], h = [5, 6, 7, 8][T - 1];
     starfort(g, n, R1, R2, h, GRASS);
-    if (T > 1) cab(g, -2, -h - 2, [0, 7, 8, 9][T - 1], 6, 9, R, lit);
-    if (T > 2) { var tx = 10, ty = -h + 4; box(g, tx, ty, 4, 4, 20 + 4 * T, PAPER); teeth(g, tx, ty, 4, 4, 20 + 4 * T, PAPER); if (T > 3) pflag(g, tx, ty - 32 - 6, 12, BLUE); }
+    if (T === 1) { ln(g, [-4, -h, -4, -h - 12, 0, -h - 12]); lantern(g, 0, -h - 12, lit); }
+    if (T > 1) { cab(g, -2, -h - 2, [0, 7, 8, 9][T - 1], 6, 9, R, lit); wr(g, [-2, -h - 2, [0, 7, 8, 9][T - 1], 6], 0.5, 3, 4, 4, lit); }
+    if (T > 2) { var tx = 10, ty = -h + 4; box(g, tx, ty, 4, 4, 20 + 4 * T, PAPER); teeth(g, tx, ty, 4, 4, 20 + 4 * T, PAPER); wl(g, [tx, ty, 4, 4], 0.5, (20 + 4 * T) * 0.75, 2, 5, lit); if (T > 3) pflag(g, tx, ty - 32 - 6, 12, BLUE); }
     cannon(g, -R1 * 0.55, -h + R1 * 0.3); if (T > 2) cannon(g, R1 * 0.4, -h + R1 * 0.42); if (T > 3) cannon(g, -R1 * 0.95, -h - 2);
   });
   function swan(g, x, y, s) {
@@ -1230,19 +1233,26 @@ var BUILD = {}, BNAME = {};
     tent(g, -6, 6, 1.3, PAPER);
     if (T > 1) { tent(g, 16, 16, 0.9, RED); pflag(g, -6, -18, 12, R); }
     if (T > 2) { var d = '', i; for (i = 0; i < 9; i++) d += pg(g, [-28 + i * 4, 22 + i * 2, -28 + i * 4, 14 + i * 2, -26 + i * 4, 11 + i * 2, -24 + i * 4, 14 + i * 2, -24 + i * 4, 22 + i * 2]); add(g, DIRT, d); }
-    if (T > 3) { box(g, 20, -12, 6, 6, 30, DIRT); var c = cor(20, -12, 6, 6), e = '', k; for (k = 1; k < 5; k++) e += pl(g, [c.Lx, c.Ly - k * 6, c.Fx, c.Fy - k * 6]); add(g, 'ln', e); top(g, 20, -12, 7, 7, 30, R); }
-    flame(g, 4, 23, 0.8);
+    if (T > 3) { // a siege tower facing the broken tower, its ramp ready to drop
+      box(g, 20, -12, 6, 6, 30, DIRT); teeth(g, 20, -12, 6, 6, 30, DIRT); var c = cor(20, -12, 6, 6), e = '', k;
+      function rf(t, z) { return [c.Fx + (c.Rx - c.Fx) * t, c.Fy + (c.Ry - c.Fy) * t - z]; }
+      e += pl(g, rf(0.35, 0).concat(rf(0.35, 27))) + pl(g, rf(0.65, 0).concat(rf(0.65, 27))); for (k = 1; k < 7; k++) e += pl(g, rf(0.35, k * 4).concat(rf(0.65, k * 4))); add(g, 'ln', e);
+      add(g, DIRT, pg(g, [c.Lx, c.Ly - 26, c.Fx, c.Fy - 26, c.Fx - 6, c.Fy - 34, c.Lx - 6, c.Ly - 34]));
+      disc(g, INK, c.Lx + 3, c.Ly + 3 * K - 1, 2.6); disc(g, INK, c.Fx - 3, c.Fy - 3 * K - 1, 2.6);
+    }
+    flame(g, 4, 23, 0.8); g.lit += el(g, 4, 16, 4, 6);
   }));
   def('caed', 'hewn stockade', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     axe(g, 18, 18); at(g, -24, 18, T > 1 ? 1 : 1.5, function (g) { logs(g, 0, 0, T > 1 ? 6 : 3); });
+    if (T < 3) { add(g, DIRT, pg(g, [-4, 24, -2, 24, -2, 5, -4, 4])); ln(g, [-3, 4.5, 1, 4]); lantern(g, 1, 4, lit); } // a crooked post a crack or gold can sit on
     if (T === 1) return;
-    if (T > 2) cab(g, 2, -6, 9, 8, 12, R, lit, 'g');
+    if (T > 2) cab(g, 2, -6, 9, 8, 14, R, lit, 'g');
     var d = '', i, n = T > 2 ? 8 : 6;
     function stake(x, y) { return pg(g, [x, y + 14, x, y, x + 2, y - 4, x + 4, y, x + 4, y + 14]); }
     for (i = 0; i < n; i++) d += stake(-22 + i * 4, -6 - i * 2);
     if (T > 2) for (i = 1; i < n; i++) d += stake(-22 + (n - 1 + i) * 4, -6 - (n - 1) * 2 + i * 2);
     add(g, DIRT, d);
-    if (T > 3) { box(g, -26, 2, 5, 5, 26, DIRT); top(g, -26, 2, 6, 6, 26, R); }
+    if (T > 3) { box(g, -26, 2, 5, 5, 26, DIRT); top(g, -26, 2, 6, 6, 26, R); wl(g, [-26, 2, 5, 5], 0.5, 19, 3, 5, lit); }
   }));
   def('farflung', 'caravanserai', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     if (T === 1) { tent(g, -2, 8, 1.1, '#E9C98B'); if (lit) g.lit += pg(g, [-5.3, 8, -2, 0.3, 1.3, 8]); camel(g, 18, 18); return; } // a lamp in the tent door
