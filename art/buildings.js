@@ -440,6 +440,7 @@ var BUILD = {}, BNAME = {};
       [[-st, 'W', YELLOW, 0], [0, 'O', BLUE, 0], [st, 'R', RED, 0], [0, 'D', PAPER, 1]],
       [[-st, 'W', YELLOW, 0], [0, 'O', BLUE, 0], [st, 'R', RED, 0], [-st / 2, 'D', PAPER, 1], [st / 2, 'S', YELLOW, 1], [0, '!', RED, 2]]][T - 1];
     L.forEach(function (q) { block(g, q[0], K * q[0] - q[3] * hh, a, q[2], q[1]); });
+    if (T > 3) { var o = g.q, f = el(g, -9, 16, 2.4, 1.6) + el(g, 9, 16, 2.4, 1.6); g.q = 1; add(g, YELLOW, f); g.q = o; g.lit += f; } // footlights on the plinth
   });
   function heart(g, x, y, s, col) { add(g, col || RED, P(g, ['M', x, y, 'Q', x - 11 * s, y - 8 * s, x - 9.5 * s, y - 14 * s, 'Q', x - 7 * s, y - 19 * s, x, y - 14 * s, 'Q', x + 7 * s, y - 19 * s, x + 9.5 * s, y - 14 * s, 'Q', x + 11 * s, y - 8 * s, x, y, 'z'])); }
   def('path', 'heart pavilion', function (g, T, R, lit) {
@@ -666,8 +667,9 @@ var BUILD = {}, BNAME = {};
     add(g, 'k', el(g, x + 5 * s, y - 6 * s, 1.8 * s, 3.2 * s));
     add(g, 'ln', P(g, ['M', x - 4 * s, y - 11 * s, 'Q', x - 3 * s, y - 6 * s, x - 4 * s, y - 1 * s, 'M', x + 1 * s, y - 11 * s, 'Q', x + 2 * s, y - 6 * s, x + 1 * s, y - 1 * s]));
   }
+  function dlamp(g, x, y) { var o = g.q, d = el(g, x, y - 16, 2.2, 2.6); g.q = 1; ln(g, [x, y, x, y - 14]); add(g, YELLOW, d); g.q = o; g.lit += d; } // Diogenes' lamp, looking for an honest man
   def('schools', 'stoa and barrel', function (g, T, R, lit) {
-    if (T === 1) { barrel(g, 0, 8, 0.9); ln(g, [14, 8, 14, -6]); add(g, YELLOW, el(g, 14, -8, 2.2, 2.6)); tr(g, -16, -2, 0.8); return; }
+    if (T === 1) { barrel(g, 0, 8, 0.9); dlamp(g, 14, 8); tr(g, -16, -2, 0.8); return; }
     var au = [0, 13, 17, 19][T - 1], av = [0, 5, 6, 7][T - 1], h = [0, 13, 16, 24][T - 1], c = cor(0, -6, au, av), d = '', i, j;
     if (T > 3) { plinth(g, 22, 4); tr(g, -34, -10, 0.8); tr(g, 32, -16, 0.8); }
     box(g, 0, -6, au, av, h, PAPER);
@@ -675,7 +677,8 @@ var BUILD = {}, BNAME = {};
     fl.forEach(function (f) { add(g, 'sh', lq(g, c, 2, 2 * au - 2, f[0], f[1])); });
     for (j = 0; j < fl.length; j++) for (i = 1; i < 2 * au / 4.5; i++) d += lq(g, c, i * 4.5 - 1, i * 4.5 + 1, fl[j][0], fl[j][1]); add(g, PAPER, d);
     gable(g, 0, -6, au, av, h, 8, R, PAPER, 2);
-    barrel(g, -8, 20, T > 3 ? 1.2 : 1); if (T > 2) { box(g, 18, 14, 6, 2, 3, DIRT); top(g, 18, 14, 6, 2, 3, DIRT); }
+    var bs = T > 3 ? 1.2 : 1; barrel(g, -8, 20, bs); dlamp(g, -8 + 12 * bs, 21);
+    if (T > 2) { at(g, -8 + 7.5 * bs, 19, 0.7, function (g) { person(g, BLUE); }); box(g, 18, 14, 6, 2, 3, DIRT); top(g, 18, 14, 6, 2, 3, DIRT); }
   });
   def('mythb', 'promethean torch', function (g, T, R, lit) {
     if (T === 1) { ln(g, [-5, 8, 0, -8]); ln(g, [5, 8, 0, -8]); ln(g, [0, 10, 0, -8]); add(g, DIRT, half(g, 0, -8, 6, 3.5)); flame(g, 0, -8, 0.8); if (lit) g.lit += el(g, 0, -14.4, 2.8, 4); return; }
