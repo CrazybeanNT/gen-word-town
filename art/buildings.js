@@ -131,9 +131,28 @@ var BUILD = {}, BNAME = {};
     stones(g, 18, 14);
     if (T > 2) { disc(g, PAPER, 26, -58 - 6 * T, 3.5); ln(g, [12, -50 - 6 * T, 20, -55 - 6 * T]); ln(g, [10, -44 - 6 * T, 19, -51 - 6 * T]); }
   });
+  // scenery, so damage leaves it be. Local units: x across, y down the screen
+  function ravine(g) {
+    var o = g.q, L = 21, D = 4, n = 30, i, y, w, lft = [], rgt = [], wl = [], wr = [];
+    var mid = function (y) { return 2 + 2.5 * Math.sin((y + L) * 0.2) * Math.max(0, Math.min(1, (8 - y) / 10)); };
+    var half = function (y) { var t = (y + L) / 4, p = 1 - Math.pow((y - 12.5) / 8, 2); return Math.max(y < 8 ? 5.5 * Math.sqrt(Math.max(0, Math.min(1, t))) : 0, p > 0 ? 13 * Math.sqrt(p) : 0); };
+    for (i = 0; i <= n; i++) { y = -L + (L + 20.5) * i / n; lft.push(mid(y) - half(y), y); rgt.unshift(mid(y) + half(y), y); }
+    for (i = 0; i <= n; i++) { y = -L + D + (L + 19 - D) * i / n; w = Math.min(half(y), half(y - D)) - 1.6; if (w > 0) { wl.push(mid(y) - w, y); wr.unshift(mid(y) + w, y); } } // the far bank's cut shows above the water
+    g.q = 1;
+    add(g, DIRT, pg(g, lft.concat(rgt))); add(g, 'sh', pg(g, lft.concat(rgt)));
+    add(g, WATER, pg(g, wl.concat(wr)));
+    [[-8, 0], [-1, 0.5], [11, -4], [15, 3], [17, -2.5]].forEach(function (r) { var x = mid(r[0]) + r[1], y = r[0]; add(g, 'p', pg(g, [x - 2.6, y + 0.4, x, y - 0.9, x + 2.6, y + 0.4, x, y - 0.1])); }); // ripples
+    [[2, -L + 1.5, 3], [-2.5, -L + 4, 2.4], [6, -L + 4.5, 2.2], [-9, -6, 3.2], [-11.5, -2.5, 2.4], [-8, 0.5, 2], [11, 17.5, 2.4], [14.5, 14.5, 2.2], [-12, 14.5, 3], [-8.5, 18, 2.4], [-1, 21, 3.2], [5, 20, 2.6]]
+      .sort(function (a, b) { return a[1] - b[1]; }).forEach(function (r) {
+        var m = function (a) { return a.map(function (v, j) { return (j % 2 ? r[1] : r[0]) + v * r[2] / 9; }); };
+        add(g, PAPER, pg(g, m([-8, 1, -5, -7, 3, -9, 9, -3, 7, 2]))); add(g, 'sh', pg(g, m([3, -9, 9, -3, 7, 2, 2, 2])));
+      });
+    g.q = o;
+  }
   def('pend', 'rope bridge', function (g, T, R, lit) {
     var h = [16, 20, 30, 40][T - 1], a = [2, 5, 6, 7][T - 1], x0 = -22, y0 = -10, x1 = 22, y1 = 10;
     if (T > 3) plinth(g, 22, 4);
+    ravine(g);
     function tower(x, y) { if (T === 1) { box(g, x, y, a, a, h, DIRT); top(g, x, y, a, a, h, DIRT); return; } var b = [x, y, a, a]; box(g, x, y, a, a, h, PAPER); door(g, b, 0.5); top(g, x, y, a, a, h, DIRT); if (T < 3) return;
       var c = cor(x, y - h, a, a); [[c.Lx, c.Ly], [c.Rx, c.Ry], [c.Fx, c.Fy]].forEach(function (p) { ln(g, [p[0], p[1], p[0], p[1] - 7]); }); hip(g, x, y, a, a, h + 7, 9, R, 2); }
     tower(x0, y0);

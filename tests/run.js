@@ -956,6 +956,9 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(a1 && b1 && shape(a1) !== shape(b1));
     for (const id of ['0-1', '0-2', '0-3']) assert.ok(area(cracks(id, 2)) > area(cracks(id, 1)), id);
   });
+  test('art: the rope bridge crosses a stream at every size, and it stays when the bridge is damaged', () => {
+    for (const lv of [1, 7, 12, 20]) for (const worn of [0, 1, 4]) assert.ok(Art.familyLandmarkPicture('pend', { lv, worn }).includes('fill="#5DB8EA"'), lv + ' worn ' + worn);
+  });
   test('cracks: tapping a damaged building lists the words that broke it, and Repair practises just those', () => {
     const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30); one(st, bw[2], false, T + 30);
     const h = Tn.fixHtml(st, data, g0, T + 31);
