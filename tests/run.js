@@ -574,6 +574,15 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.deepStrictEqual(a('ask', 'realfake', true), []); assert.deepStrictEqual(a('done', 'realfake', true), ['word']);
     assert.deepStrictEqual(a('done', 'realfake', false), []);
   });
+  test('play: a session loads every word\'s audio when it starts, so autoplay plays inside the tap', () => {
+    const urls = [], f0 = globalThis.fetch; globalThis.fetch = u => { urls.push(String(u)); return new Promise(() => {}); };
+    try {
+      const st = store.blank(), run = S.startRun(st, data, 100, () => 0.3);
+      Pl.render({ run, data, state: st });
+      const ws = [...new Set(run.items.map(x => x.w).filter(w => data.byW[w]))];
+      for (const w of ws) assert.ok(urls.includes('audio/' + encodeURIComponent(w) + '.mp3'), w);
+    } finally { globalThis.fetch = f0; }
+  });
   test('reward: words mastered this session group by building, most first', () => {
     const g = data.groups[0].id, h = data.groups[1].id, wg = data.byGroup[g].map(w => w.w), wh = data.byGroup[h].map(w => w.w);
     assert.deepStrictEqual(Rw.byBuilding([wh[0], wg[0], wg[1]], data), [{ gid: g, words: [wg[0], wg[1]] }, { gid: h, words: [wh[0]] }]);
