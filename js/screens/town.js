@@ -1,5 +1,5 @@
 import { esc, nav } from '../ui.js';
-import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, tagSpot, clampPan, nearestArea, AREAS } from '../map.js';
+import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, tagSpot, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js';
 import { status, repairable } from '../scheduler.js';
 import { unlock } from '../audio.js';
 import { W, H, INK, PAPER, YELLOW, BLUE, MUTED } from '../art.js';
@@ -37,34 +37,61 @@ export function render(ctx) {
 export function mount(ctx) {
   const map = document.getElementById('map');
   map.addEventListener('scroll', () => { map.scrollLeft = 0; map.scrollTop = 0; }); // a focused hit target must not scroll the clipped map
-  let drag = null, dragged = false;
-  map.addEventListener('pointerdown', e => { dragged = false; drag = ui.view === 'area' && e.isPrimary ? { x: e.clientX, y: e.clientY, id: e.pointerId } : null; });
-  map.addEventListener('pointermove', e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!dragged && Math.hypot(dx, dy) < 8) return;
-    if (!dragged) { dragged = true; map.setPointerCapture(e.pointerId); map.classList.add('pan'); }
-    ui.at = clampPan(here.areas, here.ax - dx, here.ay - dy);
-    const sx = here.ax - ui.at[0], sy = here.ay - ui.at[1];
-    map.querySelectorAll('.world').forEach(w => { w.style.transform = `translate(${here.tx + sx}px, ${here.ty + sy}px) scale(1)`; });
-    document.getElementById('pin').style.translate = `${sx}px ${sy}px`;
-  });
-  const drop = e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    drag = null; if (!dragged) return;
+  const pts = new Map();
+  let g = null, dragged = false, rest;
+  const local = (x, y) => { const r = map.getBoundingClientRect(); return [x - r.left - map.clientLeft - here.VW / 2, y - r.top - map.clientTop - here.VH * 0.52]; };
+  const fingers = () => { const [a, b = a] = [...pts.values()]; return { c: local((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), d: Math.hypot(a[0] - b[0], a[1] - b[1]) }; };
+  // each finger that lands or lifts restarts the gesture from where the map is, so the fingers still down keep their hold
+  const start = () => { g = pts.size && ui.view === 'area' ? { at: [here.ax, here.ay, here.z], ...fingers() } : null; };
+  const settle = () => {
     map.classList.remove('pan');
-    const a = nearestArea(here.areas, ...ui.at);
+    const a = nearestArea(here.areas, here.ax, here.ay);
     if (a !== here.shown) { ui.area = a; ui.sel = ''; }
     update(ctx);
   };
+  map.addEventListener('pointerdown', e => {
+    if (!pts.size) dragged = false;
+    if (ui.view !== 'area') return;
+    pts.set(e.pointerId, [e.clientX, e.clientY]); start();
+    if (pts.size > 1) dragged = true; // a pinch is never a tap
+  });
+  map.addEventListener('pointermove', e => {
+    if (!g || !pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, [e.clientX, e.clientY]);
+    const f = fingers(), z = g.at[2];
+    if (!dragged && Math.hypot(f.c[0] - g.c[0], f.c[1] - g.c[1]) < 8) return;
+    dragged = true; map.setPointerCapture(e.pointerId); map.classList.add('pan');
+    aim(map, panZoom(here.areas, g.at, z, g.d ? zoomLimit(z * f.d / g.d, here.VW, here.VH) : z, g.c, f.c));
+  });
+  const drop = e => {
+    if (!pts.delete(e.pointerId)) return;
+    start();
+    if (!pts.size && dragged) settle();
+  };
   map.addEventListener('pointerup', drop); map.addEventListener('pointercancel', drop);
   map.addEventListener('click', e => { if (dragged) { dragged = false; e.stopPropagation(); } }, true); // a drag is never a tap
+  // a trackpad pinch arrives as ctrl+wheel
+  map.addEventListener('wheel', e => {
+    if (!e.ctrlKey || ui.view !== 'area') return;
+    e.preventDefault(); map.classList.add('pan');
+    const c = local(e.clientX, e.clientY);
+    aim(map, panZoom(here.areas, [here.ax, here.ay], here.z, zoomLimit(here.z * Math.exp(-e.deltaY / 100), here.VW, here.VH), c, c));
+    clearTimeout(rest); rest = setTimeout(settle, 250);
+  }, { passive: false });
   if (!ctx.state.toured) ui.tour = 0;
   ui.at = null;
   update(ctx);
   clearInterval(tick); // a minute timer, not animation frames: the light moves slowly and the battery lasts
   tick = setInterval(() => { const L = sky(); if (!L) clearInterval(tick); else if (L.phase !== ui.phase) update(ctx); }, 60000);
 }
+function aim(map, at) {
+  ui.at = at; [here.ax, here.ay, here.z] = at;
+  const [tx, ty] = origin(here, at), pin = document.getElementById('pin');
+  map.querySelectorAll('.world').forEach(w => { w.style.transform = `translate(${tx}px, ${ty}px) scale(${at[2]})`; });
+  map.style.setProperty('--k', 1 / at[2]);
+  if (here.spot) { pin.style.left = tx + here.spot.x * at[2] + 'px'; pin.style.top = ty + here.spot.y * at[2] + 'px'; }
+}
+const origin = ({ VW, VH }, [ax, ay, z]) => [Math.round(VW / 2 - ax * z), Math.round(VH * 0.52 - ay * z)];
 const SUN = c => `<circle cx="16" cy="16" r="7" fill="${c}"/><path d="M16 2.5v3.5M16 26v3.5M2.5 16H6M26 16h3.5M6.5 6.5L9 9M23 23l2.5 2.5M6.5 25.5L9 23M23 9l2.5-2.5"/>`;
 const MOON = `<path d="M19 4.5A11.5 11.5 0 1 0 27.5 21A9.5 9.5 0 0 1 19 4.5z" fill="${PAPER}"/>`;
 const look = () => light(clockMin(), sunTimes());
@@ -136,26 +163,26 @@ function update(ctx) {
     <div style="font-size:14px;line-height:19px;font-weight:500">${info.words}</div>
     ${info.note ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.note)}</div>` : ''}`;
   // measure after #info is filled: a tall card shrinks the map
-  const VW = map.clientWidth, VH = map.clientHeight, sc = island ? Math.min(VW / W, VH / H) : 1;
-  const [ax, ay] = ui.at || [A.x, A.y];
-  const tx = island ? Math.round((VW - W * sc) / 2) : Math.round(VW / 2 - ax), ty = island ? Math.round((VH - H * sc) / 2) : Math.round(VH * 0.52 - ay);
-  here = { areas: v.areas, shown, ax, ay, tx, ty };
+  const VW = map.clientWidth, VH = map.clientHeight, [ax, ay, z = 1] = ui.at || [A.x, A.y], sc = island ? Math.min(VW / W, VH / H) : zoomLimit(z, VW, VH);
+  here = { areas: v.areas, shown, ax, ay, z: sc, VW, VH };
+  const [tx, ty] = island ? [Math.round((VW - W * sc) / 2), Math.round((VH - H * sc) / 2)] : origin(here, [ax, ay, sc]);
   map.querySelectorAll('.world').forEach(w => { w.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`; });
+  map.style.setProperty('--k', island ? 1 : 1 / sc);
   sky(VW, VH);
   document.getElementById('hits').innerHTML = hits;
   // a long picked label can spill past the map edge; nudge it back in, again once the font has loaded and widened it
   const keepIn = () => {
     const lab = map.querySelector('.hit[aria-pressed="true"] span'); if (!lab) return;
-    lab.style.transform = '';
+    lab.style.translate = '';
     // measured where the world is heading, not where its transition has got to
     const m = map.getBoundingClientRect(), r = lab.getBoundingClientRect(), w = document.getElementById('world').getBoundingClientRect(), k = sc * W / w.width, pad = 6;
     const left = m.left + tx + (r.left - w.left) * k, right = left + r.width * k;
     const dx = left < m.left + pad ? m.left + pad - left : right > m.right - pad ? m.right - pad - right : 0;
-    if (dx) lab.style.transform = `translateX(${dx / sc}px)`;
+    if (dx) lab.style.translate = `${dx / sc}px`;
   };
   keepIn(); if (document.fonts) document.fonts.ready.then(keepIn);
   const pin = document.getElementById('pin'), at = secret || sel;
-  pin.hidden = island || !at; pin.style.translate = '';
+  pin.hidden = island || !at;
   if (at && !island) {
     pin.textContent = secret ? 'secret' : bname(data, sel.a, sel.k);
     const place = () => {
@@ -166,8 +193,8 @@ function update(ctx) {
         const t = tagSpot(secret ? [at.x - 14, at.y - 22, at.x + 14, at.y + 22] : sel.box, pr.width / sc, pr.height / sc, tags);
         memo.set(key, { x: t.x, y: t.y, hide: t.hide.map(h => h.id) });
       }
-      const spot = memo.get(key);
-      pin.style.left = (tx + spot.x) + 'px'; pin.style.top = (ty + spot.y) + 'px';
+      const spot = here.spot = memo.get(key);
+      pin.style.left = (tx + spot.x * sc) + 'px'; pin.style.top = (ty + spot.y * sc) + 'px';
       map.querySelectorAll('.hit[data-act=plot]').forEach(e => e.classList.toggle('under', spot.hide.includes(e.dataset.id)));
     };
     place(); if (document.fonts) document.fonts.ready.then(place);

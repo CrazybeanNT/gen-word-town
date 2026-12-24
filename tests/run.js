@@ -656,6 +656,15 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(Mp.nearestArea(as, 290, 210), 0);
     assert.strictEqual(Mp.nearestArea(as, 210, 500), 2);
   });
+  test('town zoom: between the Island scale and 2x, and the map point under the fingers stays under them', () => {
+    const as = [{ i: 0, x: 100, y: 200, state: 'cur' }, { i: 1, x: 300, y: 200, state: 'fog' }, { i: 2, x: 200, y: 600, state: 'done' }];
+    assert.strictEqual(Mp.zoomLimit(0.1, 390, 600), Math.min(390 / Art.W, 600 / Art.H));
+    assert.strictEqual(Mp.zoomLimit(5, 390, 600), 2);
+    assert.strictEqual(Mp.zoomLimit(1.3, 390, 600), 1.3);
+    assert.deepStrictEqual(Mp.panZoom(as, [200, 400], 1, 2, [50, 0], [50, 0]), [225, 400, 2]);
+    assert.deepStrictEqual(Mp.panZoom(as, [200, 400], 1, 1, [0, 0], [30, -20]), [170, 420, 1]); // a drag
+    assert.deepStrictEqual(Mp.panZoom(as, [100, 600], 0.5, 0.5, [0, 0], [100, -100]), [100, 600, 0.5]); // clamped
+  });
   test('store: autoplay setting defaults on, and old saves without it get the default', () => {
     assert.strictEqual(store.blank().auto, true);
     const old = store.blank(); delete old.auto; old.xp = 7;

@@ -77,6 +77,9 @@ export function groupLabel(data, gid) {
 }
 const within = (as, k, n) => Math.min(Math.max(n, Math.min(...as.map(a => a[k]))), Math.max(...as.map(a => a[k])));
 export const clampPan = (areas, x, y) => [within(areas, 'x', x), within(areas, 'y', y)];
+export const zoomLimit = (z, VW, VH) => Math.min(2, Math.max(Math.min(VW / W, VH / H), z));
+// p and q: the gesture's centre at its start and now, in screen px from the view's anchor; the map point under p ends up under q
+export const panZoom = (areas, [ax, ay], z0, z1, [px, py], [qx, qy]) => [...clampPan(areas, ax + px / z0 - qx / z1, ay + py / z0 - qy / z1), z1];
 export const nearestArea = (areas, x, y) => areas.filter(a => a.state !== 'fog').reduce((b, a) => Math.hypot(a.x - x, a.y - y) < Math.hypot(b.x - x, b.y - y) ? a : b).i;
 export const bname = (data, a, k) => BNAME[data.areas[a][k]] || HOME[AREAS[a].sec];
 export function badge(b) {
