@@ -76,6 +76,9 @@ export function groupLabel(data, gid) {
   const g = data.groupById[gid];
   return !g ? gid : /^Themed/.test(g.note) ? g.name : g.name.split(' · ')[0];
 }
+const within = (as, k, n) => Math.min(Math.max(n, Math.min(...as.map(a => a[k]))), Math.max(...as.map(a => a[k])));
+export const clampPan = (areas, x, y) => [within(areas, 'x', x), within(areas, 'y', y)];
+export const nearestArea = (areas, x, y) => areas.filter(a => a.state !== 'fog').reduce((b, a) => Math.hypot(a.x - x, a.y - y) < Math.hypot(b.x - x, b.y - y) ? a : b).i;
 export const bname = (data, a, k) => BNAME[data.areas[a][k]] || KIND[AREAS[a].plots[k].type] || HOME[AREAS[a].sec];
 export function badge(b) {
   const [state, bg, color] = b.worn > b.scaf ? ['Damaged', RED, PAPER] : b.scaf ? ['Being repaired', YELLOW, INK]

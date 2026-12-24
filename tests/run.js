@@ -645,6 +645,13 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const lum = c => { const v = [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16) / 255).map(x => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
     for (const x of st) { const [l1, l2] = [lum(x.bg), lum(x.color)].sort((p, q) => q - p); assert.ok((l1 + 0.05) / (l2 + 0.05) >= 4.5, x.state + ' contrast'); }
   });
+  test('town pan: the centre stays over the island and the card follows the nearest open area, never a fog one', () => {
+    const as = [{ i: 0, x: 100, y: 200, state: 'cur' }, { i: 1, x: 300, y: 200, state: 'fog' }, { i: 2, x: 200, y: 600, state: 'done' }];
+    assert.deepStrictEqual(Mp.clampPan(as, -50, 900), [100, 600]);
+    assert.deepStrictEqual(Mp.clampPan(as, 250, 300), [250, 300]);
+    assert.strictEqual(Mp.nearestArea(as, 290, 210), 0);
+    assert.strictEqual(Mp.nearestArea(as, 210, 500), 2);
+  });
   test('store: autoplay setting defaults on, and old saves without it get the default', () => {
     assert.strictEqual(store.blank().auto, true);
     const old = store.blank(); delete old.auto; old.xp = 7;

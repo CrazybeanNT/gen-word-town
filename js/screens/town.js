@@ -1,11 +1,11 @@
 import { esc, nav } from '../ui.js';
-import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, tagSpot, AREAS } from '../map.js';
+import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, tagSpot, clampPan, nearestArea, AREAS } from '../map.js';
 import { status, repairable } from '../scheduler.js';
 import { unlock } from '../audio.js';
 import { W, H, INK, PAPER, YELLOW, BLUE, MUTED } from '../art.js';
 import { C } from '../constants.js';
-const ui = { view: 'area', area: -1, sel: '', phase: '', tour: -1 };
-let RAIN = '', tick;
+const ui = { view: 'area', area: -1, sel: '', phase: '', tour: -1, at: null };
+let RAIN = '', tick, here = {};
 const STARS = [[18, 52, 1.6], [31, 96, 1.2], [44, 44, 1.2], [57, 80, 1.8], [69, 40, 1.2], [80, 112, 1.4], [92, 62, 1.6], [8, 128, 1.2], [63, 132, 1.2]].map(([x, y, r]) => `<circle cx="${x}%" cy="${y}" r="${r}"/>`).join('');
 for (let y = 16; y < 1400; y += 44) for (let x = 20 + (y % 88 ? 26 : 0); x < 600; x += 52) RAIN += 'M' + x + ' ' + y + 'l-5 12';
 
@@ -37,7 +37,30 @@ export function render(ctx) {
 export function mount(ctx) {
   const map = document.getElementById('map');
   map.addEventListener('scroll', () => { map.scrollLeft = 0; map.scrollTop = 0; }); // a focused hit target must not scroll the clipped map
+  let drag = null, dragged = false;
+  map.addEventListener('pointerdown', e => { dragged = false; drag = ui.view === 'area' && e.isPrimary ? { x: e.clientX, y: e.clientY, id: e.pointerId } : null; });
+  map.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!dragged && Math.hypot(dx, dy) < 8) return;
+    if (!dragged) { dragged = true; map.setPointerCapture(e.pointerId); map.classList.add('pan'); }
+    ui.at = clampPan(here.areas, here.ax - dx, here.ay - dy);
+    const sx = here.ax - ui.at[0], sy = here.ay - ui.at[1];
+    map.querySelectorAll('.world').forEach(w => { w.style.transform = `translate(${here.tx + sx}px, ${here.ty + sy}px) scale(1)`; });
+    document.getElementById('pin').style.translate = `${sx}px ${sy}px`;
+  });
+  const drop = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag = null; if (!dragged) return;
+    map.classList.remove('pan');
+    const a = nearestArea(here.areas, ...ui.at);
+    if (a !== here.shown) { ui.area = a; ui.sel = ''; }
+    update(ctx);
+  };
+  map.addEventListener('pointerup', drop); map.addEventListener('pointercancel', drop);
+  map.addEventListener('click', e => { if (dragged) { dragged = false; e.stopPropagation(); } }, true); // a drag is never a tap
   if (!ctx.state.toured) ui.tour = 0;
+  ui.at = null;
   update(ctx);
   clearInterval(tick); // a minute timer, not animation frames: the light moves slowly and the battery lasts
   tick = setInterval(() => { const L = sky(); if (!L) clearInterval(tick); else if (L.phase !== ui.phase) update(ctx); }, 60000);
@@ -114,7 +137,9 @@ function update(ctx) {
     ${info.note ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.note)}</div>` : ''}`;
   // measure after #info is filled: a tall card shrinks the map
   const VW = map.clientWidth, VH = map.clientHeight, sc = island ? Math.min(VW / W, VH / H) : 1;
-  const tx = island ? Math.round((VW - W * sc) / 2) : Math.round(VW / 2 - A.x), ty = island ? Math.round((VH - H * sc) / 2) : Math.round(VH * 0.52 - A.y);
+  const [ax, ay] = ui.at || [A.x, A.y];
+  const tx = island ? Math.round((VW - W * sc) / 2) : Math.round(VW / 2 - ax), ty = island ? Math.round((VH - H * sc) / 2) : Math.round(VH * 0.52 - ay);
+  here = { areas: v.areas, shown, ax, ay, tx, ty };
   map.querySelectorAll('.world').forEach(w => { w.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`; });
   sky(VW, VH);
   document.getElementById('hits').innerHTML = hits;
@@ -130,7 +155,7 @@ function update(ctx) {
   };
   keepIn(); if (document.fonts) document.fonts.ready.then(keepIn);
   const pin = document.getElementById('pin'), at = secret || sel;
-  pin.hidden = island || !at;
+  pin.hidden = island || !at; pin.style.translate = '';
   if (at && !island) {
     pin.textContent = secret ? 'secret' : bname(data, sel.a, sel.k);
     const place = () => {
@@ -161,6 +186,7 @@ const TOUR = [
   ['#banner', 'Master enough and the fog lifts'],
   ['[data-act=view][data-v=island]', 'Island shows every area'],
   ['#info', 'Tap a building to see its words'],
+  ['#map', 'Drag to look around'],
 ];
 function tour() {
   const app = document.getElementById('app'); if (!app) return;
@@ -195,10 +221,10 @@ export function roots(name) {
   return esc(name);
 }
 export const act = {
-  tour: () => { ui.view = 'area'; ui.tour = 0; tour(); },
+  tour: ctx => { ui.view = 'area'; ui.tour = 0; ui.at = null; update(ctx); },
   tnext: ctx => { const b = document.querySelector('.coach .btn'); if (b && b.textContent !== 'Got it') ui.tour++; else { ui.tour = -1; ctx.state.toured = 1; ctx.save(); } tour(); },
-  view: (ctx, d) => { ui.view = d.v; update(ctx); },
-  area: (ctx, d) => { ui.area = +d.a; ui.sel = ''; update(ctx); },
+  view: (ctx, d) => { ui.view = d.v; ui.at = null; update(ctx); },
+  area: (ctx, d) => { ui.area = +d.a; ui.sel = ''; ui.at = null; update(ctx); },
   repair: (ctx, d) => { unlock(); ctx.startSession(false, d.g); },
   plot: (ctx, d) => { ui.sel = d.id; ui.area = +d.id.replace('s', '').split('-')[0]; update(ctx); }
 };

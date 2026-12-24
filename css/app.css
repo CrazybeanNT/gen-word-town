@@ -74,7 +74,8 @@ nav.main button[aria-current]{border-color:var(--ink);background:var(--blue);col
 .list>div{flex-shrink:0}
 .scrollbar-none{scrollbar-width:none}.scrollbar-none::-webkit-scrollbar{display:none}
 .st-m{font-weight:800}.st-l{font-weight:500}.st-k{font-weight:500;text-decoration:underline dotted}.st-n{font-weight:500;color:var(--muted);opacity:.7}
-.map{flex-grow:1;min-height:0;position:relative;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#5DB8EA}
+.map{flex-grow:1;min-height:0;position:relative;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#5DB8EA;touch-action:none}
+.map.pan .world{transition:none}
 .world{position:absolute;left:0;top:0;width:865px;height:1100px;transform-origin:0 0;transition:transform .45s ease}
 .world img{position:absolute;left:0;top:0;width:865px;height:1100px;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
 .hit{position:absolute;border:0;border-radius:14px;background:transparent;padding:0;display:flex;align-items:flex-end;justify-content:center}
