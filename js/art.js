@@ -1942,12 +1942,12 @@ var BUILD = {}, BNAME = {};
   function anvil(g, x, y, s) { add(g, '#B9B4AE', pg(g, [x - 9 * s, y - 9 * s, x + 9 * s, y - 9 * s, x + 6 * s, y - 5 * s, x + 3 * s, y - 5 * s, x + 4 * s, y, x - 4 * s, y, x - 3 * s, y - 5 * s, x - 6 * s, y - 5 * s])); }
   def('fac', 'smithy', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     anvil(g, 16, 18, 1); add(g, YELLOW, el(g, 20, 6, 1.5, 1.5) + el(g, 24, 9, 1.2, 1.2) + el(g, 13, 4, 1.2, 1.2));
-    if (T === 1) { flame(g, -6, 8, 0.9); add(g, 'k', pg(g, [-12, 9, 0, 9, -2, 4, -10, 4])); return; }
+    if (T === 1) { flame(g, -6, 8, 0.9); add(g, 'k', pg(g, [-12, 9, 0, 9, -2, 4, -10, 4])); if (lit) g.lit += el(g, -6, 2, 4, 5); return; }
     var b = [-6, -8, 14, 11], c = cor(-6, -8, 14, 11), h = T > 2 ? 17 : 13;
     box(g, -6, -8, 14, 11, h, PAPER); add(g, 'k', lq(g, c, 6, 18, 0, 10)); var gl = lq(g, c, 8, 16, 0, 7); add(g, '#FF6A1A', gl); g.lit += gl;
     wr(g, b, 0.5, h * 0.45, 5, 6, lit); gable(g, -6, -8, 14, 11, h, 10, R, PAPER, 2);
     chimney(g, -14, -12, h + 8, 16); smoke(g, -14, -12 - h - 30);
-    if (T > 2) { chimney(g, 2, -12, h + 5, 12); flame(g, 26, 10, 0.6); }
+    if (T > 2) { chimney(g, 2, -12, h + 5, 12); add(g, 'k', pg(g, [20, 11, 32, 11, 30, 7, 22, 7])); flame(g, 26, 10, 0.6); if (lit) g.lit += el(g, 26, 6, 3, 4); } // a second fire, on its own hearth
   }));
   def('torq', 'rope walk', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     var len = [12, 18, 22, 24][T - 1], b = [-2, -4, len, 6], i, d = '';
@@ -1958,26 +1958,31 @@ var BUILD = {}, BNAME = {};
     var n = [5, 9, 12, 12][T - 1]; for (i = 1; i < n; i++) { var t = i / n, x = c.Lx + (c.Rx - c.Lx) * t, y = c.Ly + (c.Ry - c.Ly) * t; d += pl(g, [x - 1.5, y - 5.5, x + 1.5, y - 9]); }
     add(g, 'ln', d);
     add(g, YELLOW, el(g, c.Lx - 4, c.Ly + 4, 6, 3) + el(g, c.Lx - 4, c.Ly + 1, 4, 2)); // coil
-    if (T > 2) { add(g, DIRT, el(g, c.Rx + 4, c.Ry - 8, 2, 7)); ln(g, [c.Rx + 4, c.Ry - 15, c.Rx + 4, c.Ry - 1]); }
+    if (T > 2) { box(g, c.Rx + 3, c.Ry - 2, 3, 5, 12, DIRT); top(g, c.Rx + 3, c.Ry - 2, 3, 5, 12, DIRT); add(g, YELLOW, el(g, c.Rx + 1.5, c.Ry - 7.5, 1.3, 1.3) + el(g, c.Rx + 1.5, c.Ry - 10.5, 1.3, 1.3) + el(g, c.Rx + 1.5, c.Ry - 4.5, 1.3, 1.3)); ln(g, [c.Rx + 6, c.Ry - 9, c.Rx + 11, c.Ry - 11.5, c.Rx + 11, c.Ry - 6.5]); } // the jack that twists the strands, turned by its crank
   }));
   function nail(g, x, y, H, w) { add(g, PAPER, pg(g, [x - w, y - H, x + w, y - H, x + w, y - w * 2, x, y + w * 2, x - w, y - w * 2])); add(g, MUTED, el(g, x, y - H, w * 2.6, w * 1.2)); add(g, 'sh', pg(g, [x, y - H, x + w, y - H, x + w, y - w * 2, x, y + w * 2])); }
   def('pung', 'nail works', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
-    if (T > 1) { var h = T > 2 ? 18 : 13; cab(g, -6, -4, 13, 11, h, R, lit, 'h'); chimney(g, -12, -6, h + 6, 12); }
-    nail(g, 18, 16, T > 2 ? 34 : 24, 2.4);
-    if (T > 3) nail(g, 26, 4, 26, 2);
+    if (T > 1) { var h = T > 2 ? 18 : 13, c = cor(-6, -4, 13, 11), gl = lq(g, c, 3, 9, 0, 6); cab(g, -6, -4, 13, 11, h, R, lit, 'h'); chimney(g, -12, -6, h + 6, 12); add(g, '#FF6A1A', gl); if (lit) g.lit += gl; } // the forge mouth
+    g.q = 1; cyl(g, 18, 18, 5, 3.5, 4, DIRT); if (T > 3) cyl(g, 26, 6, 4.4, 3, 4, DIRT); g.q = 0; // the sign nails are driven into stumps
+    nail(g, 18, 14, T > 2 ? 34 : 24, 2.4);
+    if (T > 3) nail(g, 26, 2, 26, 2);
   }));
   def('acer', 'grindstone mill', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     if (T > 1) cab(g, -10, -10, 11, 10, T > 2 ? 18 : 13, R, lit, 'g');
     var x = 12, y = 14, r = T > 2 ? 15 : 13;
+    if (T > 2) { var cc = cor(-10, -10, 11, 10); ln(g, [cc.Fx + 10, cc.Fy - 10 * K - 9, x, y - r - 3]); ln(g, [cc.Fx + 10, cc.Fy - 10 * K - 5, x, y - r + 3]); } // a belt from the mill inside drives it
+    box(g, x - 1, y + 2, 10, 4, 3, DIRT); add(g, WATER, pg(g, (function (c) { return [c.Lx + 1, c.Ly - 3, c.Bx, c.By - 2.5, c.Rx - 1, c.Ry - 3, c.Fx, c.Fy - 3.5]; })(cor(x - 1, y + 2, 10, 4)))); // grindstones run wet
     add(g, DIRT, pg(g, [x - 9, y + 3, x - 7, y + 3, x + 1, y - r, x - 1, y - r]) + pg(g, [x + 9, y + 3, x + 7, y + 3, x - 1, y - r, x + 1, y - r]));
     add(g, '#B9B4AE', el(g, x, y - r, r * 0.45, r)); add(g, 'sh', el(g, x + r * 0.12, y - r, r * 0.3, r * 0.9)); add(g, 'k', el(g, x, y - r, r * 0.12, r * 0.22));
     add(g, YELLOW, el(g, x + 7, y - 4, 1.6, 1.6) + el(g, x + 11, y - 7, 1.3, 1.3) + el(g, x + 9, y - 1, 1.2, 1.2));
+    ln(g, [x, y - r, x + 6, y - r - 2, x + 6, y - r + 4]); // its crank
     if (T > 2) sword(g, x - 16, y + 9, 0.9);
   }));
   def('morph', 'casting foundry', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     if (T > 1) { var r = T > 2 ? 10 : 8, h = T > 2 ? 24 : 18; cyl(g, -8, -6, r, r * 0.7, h, PAPER); add(g, 'k', el(g, -8, -6 - h, r * 0.7, r * 0.7 * K)); smoke(g, -6, -6 - h - 8); var gl = pg(g, [-11, -6 + r * K, -5, -6 + r * K, -5, -6 + r * K - 7, -11, -6 + r * K - 7]); add(g, '#FF6A1A', gl); g.lit += gl; }
     // a crucible pours into moulds shaped like a star, a heart and a disc
-    add(g, MUTED, pg(g, [4, 0, 12, 0, 11, 6, 5, 6])); add(g, '#FF6A1A', P(g, ['M', 12, 1, 'Q', 16, 2, 15, 12, 'L', 13, 12, 'Q', 14, 4, 11, 3, 'z']));
+    g.q = 2; ln(g, [0, 12, 8, -12, 16, 12]); ln(g, [8, -12, 8, 0]); g.q = 0; // on a chain from an A-frame
+    var pour = P(g, ['M', 12, 1, 'Q', 16, 2, 15, 12, 'L', 13, 12, 'Q', 14, 4, 11, 3, 'z']); add(g, MUTED, pg(g, [4, 0, 12, 0, 11, 6, 5, 6])); add(g, '#FF6A1A', pour); if (lit) g.lit += pour;
     var y = 16; add(g, DIRT, pg(g, [-6, y, 12, y + 18 * K * 0.5, 26, y, 8, y - 18 * K * 0.5]));
     star(g, '#FF6A1A', 9, y - 1, 3.2, 1.4, 5); heart(g, 17, y + 2, 0.28, '#FF6A1A'); disc(g, '#FF6A1A', 1, y + 1, 2);
     if (T > 3) cab(g, 18, -14, 8, 7, 12, R, lit, 'g');
