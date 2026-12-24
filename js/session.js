@@ -4,7 +4,7 @@ import { levelMap, updateAreas } from './village.js';
 import { streak, earnFreezes } from './streak.js';
 import { quillLevel, shownLevel } from './quill.js';
 import { sessionXp, titleAt } from './xp.js';
-import { newSeals } from './seals.js';
+import { newSeals, rootParts } from './seals.js';
 import { weekStart } from './days.js';
 
 export function shuffle(a, rnd = Math.random) {
@@ -68,9 +68,14 @@ export function banned(w, data) {
 }
 const unrelated = (w, data, ban) => data.words.filter(o => o.group !== w.group && !ban.has(o.w));
 
-export function buildQuestion(it, data, rnd = Math.random) {
+export function buildQuestion(it, data, rnd = Math.random, words = {}) {
   if (it.type === 'realfake') return { real: it.real, m: it.real ? data.byW[it.w].m : 'not a real word' };
   const w = data.byW[it.w];
+  if (it.type === 'root') {
+    const seen = o => words[o.w] && words[o.w].seen ? 1 : 0;
+    const wrong = shuffle(data.words.filter(o => o.group !== w.group), rnd).sort((a, b) => seen(b) - seen(a)).slice(0, 3);
+    return Object.assign(rootParts(data.groupById[w.group].name), { opts: shuffle([w, ...wrong], rnd).map(o => ({ w: o.w, m: o.m, ok: o === w })) });
+  }
   const ban = banned(w, data);
   if (it.type === 'intro' || it.type === 'quickfire') {
     const pool = unrelated(w, data, ban), other = pickOne(pool.filter(o => o.pos === w.pos), rnd) || pickOne(pool, rnd);

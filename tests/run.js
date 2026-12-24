@@ -204,6 +204,22 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     sch.grade(r, true, 'listen', T); r.f.S = 30; sch.grade(r, true, 'listen', T + 30);
     assert.ok(!r.gp && !sch.isMastered(r));
   });
+  test('root: only for stage-3 reviews and mastered checks, never passes Fill the gap, wrong options prefer seen words from other groups', () => {
+    const w = data.words[0], rnd = seeded(8), seen = new Set();
+    const at = s => ({ seen: 1, s, f: { D: 5, S: 3, I: 3 }, last: T - 3, due: T });
+    for (let i = 0; i < 200; i++) seen.add(sch.typeFor(i % 2 ? at(3) : { seen: 1, s: 3, gp: 1, f: { D: 5, S: 30, I: 30 }, last: T, due: T }, w, rnd));
+    assert.ok(seen.has('root') && seen.has('gap'));
+    for (let i = 0; i < 100; i++) for (const r of [{}, { k: 1, due: T }, at(0), at(1), at(2)]) assert.notStrictEqual(sch.typeFor(r, w, rnd), 'root');
+    const st = store.blank(), other = data.words.filter(o => o.group !== w.group).slice(0, 3);
+    other.forEach(o => { st.words[o.w] = { seen: 1 }; });
+    const q = S.buildQuestion({ w: w.w, type: 'root' }, data, rnd, st.words);
+    assert.deepStrictEqual([q.root, q.meaning], ['loqui', 'to speak']);
+    assert.deepStrictEqual(q.opts.filter(o => o.ok).map(o => o.w), [w.w]);
+    assert.deepStrictEqual(q.opts.filter(o => !o.ok).map(o => o.w).sort(), other.map(o => o.w).sort());
+    assert.strictEqual(S.buildQuestion({ w: w.w, type: 'root' }, data, rnd).opts.filter(o => data.byW[o.w].group === w.group).length, 1);
+    const r = at(2); sch.grade(r, true, 'root', T); r.f.S = 30; sch.grade(r, true, 'root', T + 30);
+    assert.ok(!r.gp && !sch.isMastered(r));
+  });
   test('session: finishing awards XP and builds levels', () => {
     const st = store.blank(), run = S.startRun(st, data, T, seeded(9));
     const w = areaWords(0)[0];
@@ -701,7 +717,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const a = (phase, type, real) => Pl.autoClips({ phase, type, q: { real } });
     assert.deepStrictEqual(a('intro'), ['word', 'ex']);
     for (const t of ['quickfire', 'pick', 'listen']) for (const ph of ['ask', 'done']) assert.deepStrictEqual(a(ph, t), ['word'], t + ' ' + ph);
-    assert.deepStrictEqual(a('ask', 'gap'), []); assert.deepStrictEqual(a('done', 'gap'), ['word']);
+    for (const t of ['gap', 'root']) { assert.deepStrictEqual(a('ask', t), []); assert.deepStrictEqual(a('done', t), ['word']); }
     assert.deepStrictEqual(a('ask', 'realfake', true), []); assert.deepStrictEqual(a('done', 'realfake', true), ['word']);
     assert.deepStrictEqual(a('done', 'realfake', false), []);
   });

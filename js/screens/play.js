@@ -10,7 +10,7 @@ const fetched = new WeakSet(); // runs whose audio is loading; a run restored af
 function item(ctx) {
   const run = ctx.run, it = run.items[run.i];
   if (!it.q) {
-    it.q = buildQuestion(it, ctx.data);
+    it.q = buildQuestion(it, ctx.data, Math.random, ctx.state.words);
     it.phase = it.type === 'intro' ? 'intro' : 'ask';
     it.sel = {};
   }
@@ -90,7 +90,7 @@ function pick(ctx, run, it, w) {
   </div>`;
 }
 function choose(ctx, run, it, w) {
-  const done = it.phase === 'done', q = it.q, listen = it.type === 'listen';
+  const done = it.phase === 'done', q = it.q, listen = it.type === 'listen', root = it.type === 'root';
   const blank = `<span style="display:inline-block;min-width:116px;padding:0 10px;border:2px ${done ? 'solid' : 'dashed'} var(--ink);border-radius:14px;background:${!done ? 'var(--g)' : it.ok ? 'var(--right)' : 'var(--wrong)'};color:${done ? 'var(--paper)' : 'var(--ink)'};line-height:30px;font-weight:800;text-align:center;transform:rotate(${done ? '-2deg' : '0deg'})">${done ? esc(it.pick) : '&nbsp;'}</span>`;
   const opts = q.opts.map((o, i) => {
     if (done && !o.ok && o.w !== it.pick) return '';
@@ -98,9 +98,10 @@ function choose(ctx, run, it, w) {
     return `<button class="tile ${cls}${done ? ' flat' : ''}" data-act="opt" data-i="${i}"><span class="w">${esc(listen && !done ? o.m : o.w)}</span>${done ? `<span class="m">${esc(o.m)}</span>` : ''}</button>`;
   }).join('');
   return `<div class="scr${done ? ' g12 scroll' : ''}">${top(run, `<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px">Level ${w.lvl}</div>`)}
-    <div style="font-size:15px;line-height:20px;font-weight:600" class="muted">${listen ? 'What does this word mean?' : 'Which word fits?'}</div>
+    <div style="font-size:15px;line-height:20px;font-weight:600" class="muted">${listen ? 'What does this word mean?' : root ? 'Which word comes from' : 'Which word fits?'}</div>
     ${listen ? `<div class="card" style="padding:${done ? '12px 14px' : '20px'};display:flex;align-items:center;justify-content:center;gap:12px">${done ? `<h1 class="stamp" style="font-size:${fit(w.w, 26, 250)}px;line-height:1.2">${esc(w.w)}</h1>`
       : `<button class="btn big blue" data-act="hear" data-w="${esc(w.w)}" style="width:auto;flex-grow:1">${ic('sound', 28)}Play</button>${autoBtn(ctx.state.auto)}`}</div>`
+    : root ? `<div class="card" style="padding:${done ? '12px 14px' : '20px'};display:flex;flex-direction:column;align-items:flex-start;gap:10px"><h1 class="stamp" style="font-size:${fit(q.root, done ? 26 : 34, 250)}px;line-height:1.25">${esc(q.root)}</h1>${q.meaning ? `<div style="font-size:18px;line-height:24px;font-weight:700">${esc(q.meaning)}</div>` : ''}</div>`
     : `<div class="card" style="padding:${done ? '12px 14px' : '20px'}"><p style="font-size:${done ? '18px;line-height:34px' : '22px;line-height:38px'};font-weight:600">${esc(q.before)}${blank}${esc(q.after)}</p></div>`}
     <div class="${listen ? 'g12' : 'grid2'}"${listen ? ' style="display:flex;flex-direction:column"' : ''}>${opts}</div>
     ${done ? fb(ctx, it, it.ok, it.ok ? 'Correct' : 'Not quite · it’s ' + w.w) : ''}
@@ -111,12 +112,12 @@ function answer(ctx, it, ok, g) {
   answerItem(ctx.run, ctx.state, ok, g);
   ctx.save(); ctx.render();
 }
-// What autoplay says on a screen. Asking Fill the gap would give the answer away, and asking Real-or-fake would
+// What autoplay says on a screen. Asking Fill the gap or Root would give the answer away, and asking Real-or-fake would
 // tell a fake by its synthetic voice, so those two speak only once answered (and a fake never does).
 export function autoClips(it) {
   if (it.phase === 'intro') return ['word', 'ex'];
   if (it.type === 'realfake') return it.phase === 'done' && it.q.real ? ['word'] : [];
-  if (it.type === 'gap') return it.phase === 'done' ? ['word'] : [];
+  if (it.type === 'gap' || it.type === 'root') return it.phase === 'done' ? ['word'] : [];
   return ['word'];
 }
 export function mount(ctx) {

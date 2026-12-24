@@ -39,12 +39,12 @@ export function typeFor(r, w, rnd = Math.random) {
   if (!r.seen) return 'gap'; // placement check
   const quick = 'quickfire', pick = canPick(w) ? 'pick' : quick; // fewer than 2 synonyms: never Pick
   const listen = w.stub ? pick : 'listen'; // stub words have no audio clip
-  if (isMastered(r)) { const x = rnd(); return x < 0.6 ? 'gap' : x < 0.8 ? pick : listen; }
+  if (isMastered(r)) { const x = rnd(); return x < 0.6 ? 'gap' : x < 0.75 ? pick : x < 0.9 ? listen : 'root'; }
   const s = r.s || 0;
   if (s === 0) return quick;
   if (s === 1) return pick;
   if (s === 2) return 'gap';
   const x = rnd();
-  return x < 0.5 ? 'gap' : x < 0.7 ? pick : x < 0.85 ? quick : listen;
+  return x < 0.5 ? 'gap' : x < 0.65 ? pick : x < 0.8 ? quick : x < 0.9 ? listen : 'root';
 }
 export const repairable = (r, today) => !!(r && r.rl && r.last < today); // once a day, so a repair can't be replayed for XP
