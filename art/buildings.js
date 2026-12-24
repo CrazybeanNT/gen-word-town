@@ -678,13 +678,13 @@ var BUILD = {}, BNAME = {};
     barrel(g, -8, 20, T > 3 ? 1.2 : 1); if (T > 2) { box(g, 18, 14, 6, 2, 3, DIRT); top(g, 18, 14, 6, 2, 3, DIRT); }
   });
   def('mythb', 'promethean torch', function (g, T, R, lit) {
-    if (T === 1) { ln(g, [-5, 8, 0, -8]); ln(g, [5, 8, 0, -8]); ln(g, [0, 10, 0, -8]); add(g, DIRT, half(g, 0, -8, 6, 3.5)); flame(g, 0, -8, 0.8); return; }
+    if (T === 1) { ln(g, [-5, 8, 0, -8]); ln(g, [5, 8, 0, -8]); ln(g, [0, 10, 0, -8]); add(g, DIRT, half(g, 0, -8, 6, 3.5)); flame(g, 0, -8, 0.8); if (lit) g.lit += el(g, 0, -14.4, 2.8, 4); return; }
     var h = [0, 22, 34, 46][T - 1], r0 = [0, 3.5, 4, 4.5][T - 1], r1 = [0, 4, 6, 7][T - 1], s = [0, 1, 1.5, 2.2][T - 1];
-    if (T > 3) { plinth(g, 22, 4); [-26, 26].forEach(function (x) { ln(g, [x - 4, 10, x, -4]); ln(g, [x + 4, 10, x, -4]); add(g, DIRT, half(g, x, -4, 5, 3)); flame(g, x, -4, 0.6); }); }
+    if (T > 3) { plinth(g, 22, 4); [-26, 26].forEach(function (x) { ln(g, [x - 4, 10, x, -4]); ln(g, [x + 4, 10, x, -4]); add(g, DIRT, half(g, x, -4, 5, 3)); flame(g, x, -4, 0.6); if (lit) g.lit += el(g, x, -9, 2.5, 3.5); }); }
     if (T > 2) { box(g, 0, 0, 9, 9, 6, PAPER); top(g, 0, 0, 9, 9, 6, DIRT); lift(g, -6); }
     cyl(g, 0, 0, r0, r1, h, T > 2 ? DIRT : PAPER); if (T === 2) { ln(g, [-1.5, 1, -1.5, -h + 1]); ln(g, [1.5, 1, 1.5, -h + 1]); }
     cyl(g, 0, -h, r1 + 1, r1 + 3, 5, YELLOW); add(g, 'k', el(g, 0, -h - 5, r1 + 3, (r1 + 3) * K));
-    flame(g, 0, -h - 4, s);
+    flame(g, 0, -h - 4, s); if (lit) g.lit += el(g, 0, -h - 4 - 6 * s, 3.5 * s, 5 * s); // the torch burns at night
   });
 
   function tophat(g, x, y, r, h, lit) {
@@ -852,7 +852,7 @@ var BUILD = {}, BNAME = {};
   function turret(g, x, y, r, h, lit) { cyl(g, x, y, r, r, h, PAPER); var w = pg(g, [x - 1, y + r * K - h * 0.7, x + 1, y + r * K - h * 0.7, x + 1, y + r * K - h * 0.7 - 5, x - 1, y + r * K - h * 0.7 - 5]); add(g, 'k', w); if (lit) g.lit += w; cone(g, x, y, r + 1.5, h, r * 3.2, BLUE); }
   def('deculture', 'fairy-tale castle', function (g, T, R, lit) {
     if (T === 1) { cab(g, -8, 2, 8, 6, 10, R, lit); turret(g, 10, 0, 5, 22, lit); return; }
-    if (T > 3) { g.q = 1; add(g, PAPER, pg(g, [-42, 8, -34, -10, -10, -16, 18, -14, 40, -6, 44, 8, 0, 16])); add(g, 'sh', pg(g, [18, -14, 40, -6, 44, 8, 14, 14])); g.q = 0; lift(g, -12); }
+    if (T > 3) { g.q = 1; add(g, '#B9B4AE', pg(g, [-42, 8, -34, -10, -10, -16, 18, -14, 40, -6, 44, 8, 0, 16])); add(g, 'sh', pg(g, [18, -14, 40, -6, 44, 8, 14, 14])); g.q = 0; lift(g, -12); }
     turret(g, 14, -14, 4, T > 2 ? 34 : 30, lit);
     if (T > 2) turret(g, -4, -12, 6, T > 3 ? 50 : 42, lit);
     var b = [0, 0, 12, 8]; box(g, 0, 0, 12, 8, 18, PAPER); door(g, b, 0.5); wl(g, b, 0.2, 9, 3, 6, lit); wl(g, b, 0.8, 9, 3, 6, lit); gable(g, 0, 0, 12, 8, 18, 10, R, PAPER, 1.5);
@@ -938,18 +938,18 @@ var BUILD = {}, BNAME = {};
     if (T > 3) cart(g, -26, 16);
   });
 
-  function orrery(g, x, y, s) {
+  function orrery(g, x, y, s, lit) {
     add(g, 'ln', el(g, x, y, 18 * s, 6 * s) + el(g, x, y, 11 * s, 3.8 * s) + pl(g, [x, y + 4.5 * s, x, y + 14 * s]));
-    disc(g, YELLOW, x, y, 4.5 * s);
+    disc(g, YELLOW, x, y, 4.5 * s); if (lit) g.lit += el(g, x, y, 4.5 * s, 4.5 * s); // its sun is a lamp
     disc(g, RED, x + 11 * s * Math.cos(2.4), y + 3.8 * s * Math.sin(2.4), 2 * s); disc(g, BLUE, x + 18 * s * Math.cos(-0.3), y + 6 * s * Math.sin(-0.3), 2.4 * s);
     var sx = x + 18 * s * Math.cos(3.5), sy = y + 6 * s * Math.sin(3.5); disc(g, PAPER, sx, sy, 2.6 * s); add(g, 'ln', el(g, sx, sy, 4.8 * s, 1.3 * s));
   }
   def('mytha', 'orrery hall', function (g, T, R, lit) {
-    if (T === 1) { box(g, 0, 6, 5, 5, 7, DIRT); top(g, 0, 6, 5, 5, 7, DIRT); orrery(g, 0, -12, 0.55); return; }
+    if (T === 1) { box(g, 0, 6, 5, 5, 7, DIRT); top(g, 0, 6, 5, 5, 7, DIRT); orrery(g, 0, -12, 0.55, lit); return; }
     var au = [0, 12, 15, 17][T - 1], av = [0, 10, 12, 13][T - 1], h = [0, 14, 20, 24][T - 1], s = [0, 0.8, 1.15, 1.6][T - 1];
     if (T > 3) plinth(g, 22, 4);
     cab(g, 0, 0, au, av, h, R, lit);
-    orrery(g, 0, -h - 8 - au * 0.35 - 14 * s, s);
+    orrery(g, 0, -h - 8 - au * 0.35 - 14 * s, s, lit);
   });
   function statueOn(g, x, y, s, hat) {
     box(g, x, y, 3.5 * s, 3.5 * s, 7 * s, PAPER); top(g, x, y, 3.5 * s, 3.5 * s, 7 * s, PAPER); var yb = y - 7 * s;
@@ -972,7 +972,7 @@ var BUILD = {}, BNAME = {};
     var x = cx + au + 3, y = cy + K * (au + 3) - h - 2 - rh; add(g, RED, pg(g, [x - 1, y, x + 2, y + 1, x + 2, y + 16, x + 0.5, y + 13, x - 1, y + 16]));
   }
   def('fiction', 'storybook house', function (g, T, R, lit) {
-    if (T === 1) { bookroof(g, 0, 2, 9, 10, 0, 14, R); return; }
+    if (T === 1) { bookroof(g, 0, 2, 9, 10, 0, 14, R); var w = el(g, 9, 1.5, 2, 2.6); add(g, YELLOW, w); if (lit) g.lit += w; return; } // a round window in the book's end
     var au = [0, 11, 14, 16][T - 1], av = [0, 10, 11, 12][T - 1], h = [0, 12, 18, 22][T - 1];
     if (T > 3) plinth(g, 22, 4);
     if (T > 2) chimney(g, -8, -8, h + 10, 14);
@@ -1257,9 +1257,10 @@ var BUILD = {}, BNAME = {};
   def('bestiary', 'beast den', grow([0.62, 0.78, 0.94, 1], function (g, T, R, lit) {
     add(g, '#9B7A5A', P(g, ['M', -26, 18, 'Q', -26, -10, -4, -16, 'Q', 20, -20, 26, 2, 'Q', 30, 14, 22, 20, 'z'])); add(g, 'sh', P(g, ['M', 4, -17, 'Q', 22, -18, 26, 2, 'Q', 30, 14, 22, 20, 'L', 10, 20, 'z']));
     add(g, 'k', P(g, ['M', -12, 20, 'Q', -12, 2, -2, 0, 'Q', 8, 2, 8, 20, 'z']));
-    var e = el(g, -5, 10, 1.4, 1) + el(g, 1, 10, 1.4, 1); add(g, YELLOW, e); g.lit += e;
-    if (T > 1) lion(g, 18, 18, 0.9);
+    var e = el(g, -5, 10, 1.4, 1) + el(g, 1, 10, 1.4, 1); add(g, YELLOW, e); if (lit) g.lit += e;
+    function guard(x, y) { var c = cor(x, y, 3.5, 3.5), o = g.q; g.q = 1; add(g, '#B9B4AE', pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, c.Fx, c.Fy - 7, c.Lx, c.Ly - 7]) + pg(g, [c.Fx, c.Fy, c.Rx, c.Ry, c.Rx, c.Ry - 7, c.Fx, c.Fy - 7])); add(g, '#B9B4AE', pg(g, [c.Lx, c.Ly - 7, c.Fx, c.Fy - 7, c.Rx, c.Ry - 7, c.Bx, c.By - 7])); g.q = o; lion(g, x, y - 9, 1.15); } // a stone lion guarding the den: plain shapes, so it gives the sign no wall
+    if (T > 1) guard(18, 20);
     if (T > 2) { g.q = 1; add(g, TREE, el(g, -22, -6, 7, 6) + el(g, 20, -14, 6, 5)); g.q = 0; }
-    if (T > 3) at(g, -24, 22, 0.8, function (g) { lion(g, 0, 0, 0.9); });
+    if (T > 3) at(g, -24, 22, 0.8, function () { guard(0, 0); });
   }));
 })();
