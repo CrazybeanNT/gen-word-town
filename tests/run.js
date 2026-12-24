@@ -683,11 +683,52 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     }
     assert.deepStrictEqual([...new Set(bad)].slice(0, 12), []);
   });
-  test('first area: its lane is still ground and the windmill stands on solid footing; liquids elsewhere still flow', () => {
+  test('first area: its lane is still ground and leads into the barn\'s yard; liquids elsewhere still flow', () => {
     const first = Art.hamlet({ done: 0 }).env, all = Art.hamlet({ done: 20 }).env;
     assert.ok(!/style="animation:envflow/.test(first), 'nothing in the first area slides');
-    assert.ok(first.includes('mask="url(#ft0)"'), 'footing under the centre building');
+    assert.ok(!first.includes('mask="url(#ft0)"') && /a40 18 0 1 0 80 0/.test(first), 'a yard under the centre building, in the lane\'s colours');
     assert.ok(/style="animation:envflow/.test(all), 'flowing liquids keep moving');
+  });
+  // each next area beside an open one, as the game allows
+  const nbOf = a => Object.fromEntries(Object.entries(Art.SIDES).map(([s, d]) => [s, Art.CELLS.findIndex(c => c[0] === Art.CELLS[a][0] + d[0] && c[1] === Art.CELLS[a][1] + d[1])]));
+  const orders = [...Array(5)].map((_, n) => { const rnd = seeded(97 + n * 31), o = [0]; while (o.length < 20) { const can = Art.AREAS.map((_, b) => b).filter(b => !o.includes(b) && o.some(a => Object.values(nbOf(a)).includes(b))); o.push(can[Math.floor(rnd() * can.length)]); } return o; });
+  const centre = a => { const c = Art.CELLS[a], cu = (c[0] + c[1]) / 2 * Art.STEP, cv = (c[1] - c[0]) / 2 * Art.STEP; return [355 + (cu - cv) * 62, 630 + (cu + cv) * 34]; };
+  const uvOf = (a, x, y) => { const [cx, cy] = centre(a); return [((x - cx) / 62 + (y - cy) / 34) / 2, ((y - cy) / 34 - (x - cx) / 62) / 2]; };
+  test('area links: every link stays on open ground or runs out to sea; nothing reaches into fog, in any opening order', () => {
+    const bad = [];
+    for (const open of orders) for (let done = 0; done < 20; done++) {
+      const v = Art.hamlet({ done, open }), fog = new Set(open.slice(done + 1));
+      for (const m of v.links.matchAll(/d="M(-?[\d.]+) (-?[\d.]+)L(-?[\d.]+) (-?[\d.]+)"/g)) for (const [x, y] of [[+m[1], +m[2]], [+m[3], +m[4]]]) {
+        if ([...fog].some(f => { const [u, w] = uvOf(f, x, y); return Math.max(Math.abs(u), Math.abs(w)) < 1.24; })) bad.push(open.join(',') + ' done ' + done + ' at ' + x + ',' + y);
+      }
+    }
+    assert.deepStrictEqual(bad.slice(0, 5), []);
+  });
+  test('area links: every pair of open neighbours is linked from both sides, a liquid only meets a liquid, and the look depends on which areas are open, not the order', () => {
+    const bad = [], seen = new Map();
+    for (const open of orders) for (let done = 0; done < 20; done++) {
+      const on = open.slice(0, done + 1), land = b => b >= 0 && on.includes(b) ? Art.AREAS[b].land : b < 0 ? 'sea' : 'fog';
+      for (const a of on) {
+        const nb = Object.fromEntries(Object.entries(nbOf(a)).map(([s, b]) => [s, land(b)])), mine = Art.ENVS[Art.AREAS[a].land].edges(nb);
+        const native = Art.ENVS[Art.AREAS[a].land].edges(Object.fromEntries(Object.keys(nb).map(k => [k, 'fog']))); // what it draws with every side in fog
+        for (const [s, b] of Object.entries(nbOf(a))) {
+          if (b < 0 || !on.includes(b)) { if ((mine[s] || []).some(e => !e.mouth && !e.coast && !native[s])) bad.push((a + 1) + ' ' + s + ': an open-only link toward ' + nb[s]); continue; }
+          const theirs = Art.ENVS[Art.AREAS[b].land].edges(Object.fromEntries(Object.entries(nbOf(b)).map(([k, c]) => [k, land(c)])))[{ 'u-': 'u+', 'u+': 'u-', 'v-': 'v+', 'v+': 'v-' }[s]] || [];
+          if (!mine[s] || !mine[s].length) bad.push((a + 1) + ' ' + s + ' to ' + (b + 1) + ': no link');
+          if ((mine[s] || []).some(e => e.water) && !theirs.some(e => e.water)) bad.push((a + 1) + ' ' + s + ' to ' + (b + 1) + ': water into dry ground');
+        }
+      }
+      const key = on.slice().sort((p, q) => p - q).join(','), v = Art.hamlet({ done, open }), look = v.env + v.links + JSON.stringify(v.posts);
+      if (done < 19 && seen.has(key) && seen.get(key) !== look) bad.push('order changes the look of ' + key); else seen.set(key, look);
+    }
+    assert.deepStrictEqual([...new Set(bad)].slice(0, 8), []);
+  });
+  test('area links: a lamp post steps off a dry crossing along its edge, and the drawn posts, glow dots and sign room use one list', () => {
+    const v = Art.hamlet({ done: 1, open: [0, 1] }), mid = [Math.round(355 - 77.5), Math.round(630 - 42.5)]; // the first area and the wharf share its back-left edge: a dry lane crosses
+    assert.ok(v.posts.some(([x, y]) => x === mid[0] - 26 && y === mid[1] + 14.3) && !v.posts.some(([x, y]) => x === mid[0] && y === mid[1]));
+    const f = Art.hamlet({ done: 0, open: [0, 1] }); // the wharf still in fog: the post keeps the middle of the edge
+    assert.ok(f.posts.some(([x, y]) => x === mid[0] && y === mid[1]));
+    v.posts.forEach(([x, y]) => assert.ok(v.lamps.includes('M' + (Math.round((x - 2.5) * 10) / 10) + ' ' + (Math.round((y - 5) * 10) / 10) + 'a2.5'), 'glow dot at ' + x + ',' + y));
   });
   test('first area: sheep walk on legs and graze, nothing glides, and they keep clear of the windmill', () => {
     const v = Art.hamlet({ done: 0 }), env = v.env, mill = v.plots.find(p => p.group === 'vert');
