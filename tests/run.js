@@ -101,6 +101,19 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(items.filter(i => i.type === 'intro').length, C.NEW_MAX);
     assert.strictEqual(items.length, C.NEW_MAX);
   });
+  test('session: no more than NEW_PER_DAY new words a day; past it, sessions are reviews only', () => {
+    const st = store.blank();
+    let intros = 0;
+    for (let k = 0; k < 10; k++) {
+      const run = S.startRun(st, data, T, seeded(20 + k));
+      while (run.i < run.items.length) { if (run.items[run.i].type === 'intro') intros++; S.answerItem(run, st, true); run.i++; }
+      S.finish(run, st, data, T);
+    }
+    assert.strictEqual(intros, C.NEW_PER_DAY);
+    const p = S.plan(st, data, T, seeded(40));
+    assert.ok(p.capped && p.items.length > 0 && !p.items.some(i => i.type === 'intro'));
+    assert.ok(S.plan(st, data, T + 1, seeded(41)).items.some(i => i.type === 'intro'));
+  });
   test('session: a missed word comes back later in the same session, once', () => {
     const st = store.blank(), run = S.startRun(st, data, T, seeded(6));
     const first = run.items[0].w, len = run.items.length;

@@ -41,10 +41,11 @@ export function plan(state, data, today, rnd = Math.random) {
   due.sort((a, b) => !!rec(b).rp - !!rec(a).rp || area(a) - area(b) || (rec(b).k || 0) - (rec(a).k || 0) || rec(a).due - rec(b).due);
   checks.sort(by(w => rec(w).last));
   ahead.sort((a, b) => area(a) - area(b) || rec(a).due - rec(b).due);
-  const low = state.lastAcc !== null && state.lastAcc < C.LOW_ACC, nNew = low ? C.NEW_WHEN_LOW : Math.round(L * C.MIX.fresh);
+  const left = Math.max(0, C.NEW_PER_DAY - ((state.days[today] || {}).fresh || 0));
+  const low = state.lastAcc !== null && state.lastAcc < C.LOW_ACC, nNew = Math.min(left, low ? C.NEW_WHEN_LOW : Math.round(L * C.MIX.fresh));
   const nCheck = Math.min(Math.round(L * C.MIX.check), checks.length), nDue = L - nNew - nCheck; // unused check slots go to due words
   const d = due.slice(0, nDue);
-  const fresh = newWords(state, data, Math.min(low ? nNew : C.NEW_MAX, nNew + nDue - d.length)); // a struggling learner gets no top-up
+  const fresh = newWords(state, data, Math.min(left, low ? nNew : C.NEW_MAX, nNew + nDue - d.length)); // a struggling learner gets no top-up
   const c = checks.slice(0, L - d.length - fresh.length);
   const extra = ahead.slice(0, L - d.length - fresh.length - c.length);
   const reviews = shuffle([...d, ...c, ...extra], rnd).map(w => ({ w: w.w, type: typeFor(rec(w), w, rnd) }));
@@ -55,7 +56,7 @@ export function plan(state, data, today, rnd = Math.random) {
     const real = seen.length && rnd() < 0.5;
     items.splice(3 + Math.floor(rnd() * (items.length - 3)), 0, { w: real ? pickOne(seen, rnd).w : pickOne(data.fakes, rnd), type: 'realfake', real: !!real });
   }
-  return { items, counts: { due: due.length, fresh: fresh.length, checks: c.length } };
+  return { items, counts: { due: due.length, fresh: fresh.length, checks: c.length }, capped: !left };
 }
 
 // Never offered as a wrong answer for w: a wrong answer that also fits would be unfair.
@@ -116,6 +117,7 @@ export function answerItem(run, state, ok, g) {
     const r = state.words[w] = state.words[w] || {}, rl = r.rl, rp = r.rp;
     grade(r, ok, it.type === 'intro' ? 'quickfire' : it.type, run.today, g);
     run.graded[w] = 1;
+    if (it.type === 'intro') { const day = state.days[run.today] = state.days[run.today] || { sessions: 0, answers: 0, correct: 0, xp: 0 }; day.fresh = (day.fresh || 0) + 1; }
     it.bld = !rl && r.rl ? 'crack' : rl && !r.rl ? 'mend' : r.rp && !rp ? 'scaf' : undefined; // what the answer did to its building
   }
   if (!ok && it.type !== 'realfake' && !it.retry) state.words[w].wr = (state.words[w].wr || 0) + 1; // misses feed the weekly boss

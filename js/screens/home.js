@@ -35,7 +35,7 @@ export function render(ctx) {
       <div class="row" style="gap:18px">
         <div style="flex-shrink:0;padding:2px 18px;border:2px solid var(--ink);border-radius:14px;background:var(--blue);color:var(--paper);font-size:68px;line-height:76px;font-weight:800;transform:rotate(-2deg)">${p.counts.due + p.counts.fresh}</div>
         <div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:24px;line-height:28px;font-weight:800">words due</div>
-        <div style="font-size:15px;line-height:20px;font-weight:600" class="muted">${p.counts.due} to review · ${p.counts.fresh} new</div></div>
+        <div style="font-size:15px;line-height:20px;font-weight:600" class="muted">${p.counts.due} to review · ${p.capped ? 'New words done for today' : p.counts.fresh + ' new'}</div></div>
       </div>
       <div class="pb4"><button class="btn huge blue" data-act="start" style="height:72px;font-size:24px">${ic('bolt', 24)}Start</button></div>
     </div>
