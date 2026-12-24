@@ -135,13 +135,13 @@ function update(ctx) {
       const on = a.i === picked, bg = a.state === 'done' ? BLUE : a.state === 'cur' ? INK : PAPER, color = a.state === 'done' ? PAPER : a.state === 'cur' ? YELLOW : MUTED;
       return hit(a.x - 100, a.y - 75, 200, 124, on, on && a.state !== 'fog' ? AREAS[a.i].name : '', 32, 44, a.state === 'fog' ? 'Area in the fog' : AREAS[a.i].name, bg, color, `data-act="area" data-a="${a.i}"`);
     }).join('');
-    const st = v.areas[picked].state, ar = vs.area(picked), next = AREAS[picked + 1], left = ar.left;
+    const st = v.areas[picked].state, ar = vs.area(picked), r = state.open.indexOf(picked), next = AREAS[state.open[r + 1]], left = ar.left;
     info = st === 'fog' ? { title: 'In the fog', chip: 'Surprise', chipBg: PAPER, chipColor: INK, words: '', note: 'Nobody knows what waits here' } : { title: AREAS[picked].name,
       chip: st === 'done' ? 'Complete' : st === 'cur' ? Math.min(ar.mastered, ar.need) + ' / ' + ar.need + ' words' : 'In the fog',
       chipBg: st === 'done' ? BLUE : st === 'cur' ? INK : PAPER, chipColor: st === 'done' ? PAPER : st === 'cur' ? YELLOW : INK,
       sub: AREAS[picked].meaning || '',
       words: esc(data.areas[picked].map(short).join(' · ')),
-      note: next ? (st === 'done' ? 'Lifted the fog on ' + next.name : left + ' more word' + (left === 1 ? '' : 's') + ' lift the next fog') : 'The last area on the island' };
+      note: r === data.areas.length - 1 ? 'The last area on the island' : st === 'done' ? (next ? 'Lifted the fog on ' + next.name : 'The next fog is yours to choose') : left + ' more word' + (left === 1 ? '' : 's') + ' lift the next fog' };
   } else {
     const near = v.plots.slice().sort((p, q) => p.y - q.y);
     hits = v.plots.map(p => {
@@ -207,7 +207,7 @@ function update(ctx) {
   }
   const ar = vs.area(vs.cur), left = ar.left;
   document.getElementById('banner').textContent = !s.alive ? 'Rain · play today to bring them back out' : night ? 'Night · lit windows were reviewed today' :
-    vs.done >= data.areas.length ? 'All 20 areas complete' : 'Area ' + (vs.cur + 1) + ' of 20 · ' + left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog';
+    vs.done >= data.areas.length ? 'All 20 areas complete' : vs.done === state.open.length ? 'Pick the next area on the Practice tab' : 'Area ' + (vs.done + 1) + ' of 20 · ' + left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog';
   map.querySelectorAll('[data-act=view]').forEach(b => { const on = b.dataset.v === ui.view; b.classList.toggle('on', on); b.classList.toggle('blue', on); b.setAttribute('aria-pressed', on); });
   tour(); if (document.fonts) document.fonts.ready.then(tour);
   map.querySelector('.world').addEventListener('transitionend', tour, { once: true }); // ring the map only where it has zoomed to

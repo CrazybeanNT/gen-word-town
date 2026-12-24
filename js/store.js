@@ -1,11 +1,13 @@
 import { dayNum } from './days.js';
 import { C } from './constants.js';
-export const KEY = 'wordtown', VERSION = 1;
+export const KEY = 'wordtown', VERSION = 2;
 export function blank() {
-  return { v: VERSION, created: dayNum(), words: {}, xp: 0, days: {}, placement: null, areasDone: 0, lastAcc: null, freezes: 0, frozen: [], exported: null, persist: null, auto: true, quillBest: 0, seals: {}, boss: null };
+  return { v: VERSION, created: dayNum(), words: {}, xp: 0, days: {}, placement: null, areasDone: 0, open: [0], lastAcc: null, freezes: 0, frozen: [], exported: null, persist: null, auto: true, quillBest: 0, seals: {}, boss: null };
 }
 // MIGRATIONS[n] turns a version-n save into version n+1. Add one whenever the shape changes; never drop fields users have.
-const MIGRATIONS = {};
+const MIGRATIONS = {
+  1: s => Object.assign(s, { v: 2, open: Array.from({ length: Math.min((s.areasDone || 0) + 1, 20) }, (x, i) => i) }) // areas opened in the old fixed order
+};
 const BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 // a save file is outside input: keys like __proto__ would reach Object.assign and swap the state's prototype
 export const parseSave = raw => JSON.parse(raw, (k, v) => BAD_KEYS.has(k) ? undefined : v);

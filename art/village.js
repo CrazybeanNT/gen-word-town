@@ -620,23 +620,23 @@ function hangOps(b, t) {
     { st: 'p', d: para(b.x, b.y, b.w, b.h, b.k) }, { st: 'k', d: digits(t, b.x, b.y + CAP * FS / 2, FS, b.k) }];
 }
 
-// st: { done: areas complete, cur: [levels of the 5 buildings in the area being built], fresh: {k: 1}, jump: k, worn/scaf/gold: {id: n}, alive, lift,
+// st: { done: areas complete, open: areas in the order their fog lifted (default 0, 1, 2...), cur: [levels of the 5 buildings in the area being built], fresh: {k: 1}, jump: k, worn/scaf/gold: {id: n}, alive, lift,
 //   sign: {id: [number, board colour, text colour]} }
 function hamlet(st) {
   function gid(a, k) { var t = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : st.groups; return t ? t[a][k] : ''; }
-  var done = st.done || 0, cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], rise = [], lift = [], clouds = [];
+  var done = st.done || 0, open = st.open || AREAS.map(function (A, i) { return i; }), cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], rise = [], lift = [], clouds = [];
   var env = '', air = '', css = {}, lit = '', marks = '', road = '', lamps = '', land = '', tuft = '', flowerY = '', flowerP = '', ripple = '', i;
   function thing(x, y, draw, fog) { things.push({ x: x, y: y, draw: draw, fog: fog }); }
   AREAS.forEach(function (A, a) {
-    var cell = CELLS[a], cu = (cell[0] + cell[1]) / 2 * STEP, cv = (cell[1] - cell[0]) / 2 * STEP, c = gp(cu, cv), h = STEP / 2, sum = 0;
+    var rank = open.indexOf(a) < 0 ? 99 : open.indexOf(a), cell = CELLS[a], cu = (cell[0] + cell[1]) / 2 * STEP, cv = (cell[1] - cell[0]) / 2 * STEP, c = gp(cu, cv), h = STEP / 2, sum = 0;
     var dia = [gp(cu - h, cv - h), gp(cu + h, cv - h), gp(cu + h, cv + h), gp(cu - h, cv + h)], dpath = 'M' + dia.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
     land += dpath;
-    if (a > done || (a === done && st.lift)) { // one cloud per area: ink rim first, then the paper, so the puffs merge
+    if (rank > done || (rank === done && st.lift)) { // one cloud per area: ink rim first, then the paper, so the puffs merge
       var rim = '', body = '';
-      puffs(cu, cv).forEach(function (p) { rim += CI(p[0], p[1], p[2] + 2.5); body += CI(p[0], p[1], p[2]); if (a > done) clouds.push([p[0], p[1], p[2] + 2.5]); });
-      if (a === done) lift.push({ st: 'k', d: rim }, { st: 'p', d: body }); else thing(c[0], c[1] + DY, function (g) { add(g, 'k', rim); add(g, 'p', body); }, 1);
+      puffs(cu, cv).forEach(function (p) { rim += CI(p[0], p[1], p[2] + 2.5); body += CI(p[0], p[1], p[2]); if (rank > done) clouds.push([p[0], p[1], p[2] + 2.5]); });
+      if (rank === done) lift.push({ st: 'k', d: rim }, { st: 'p', d: body }); else thing(c[0], c[1] + DY, function (g) { add(g, 'k', rim); add(g, 'p', body); }, 1);
     }
-    if (a > done) {
+    if (rank > done) {
       areas.push({ i: a, name: A.name, land: A.land, x: Math.round(c[0]), y: Math.round(c[1]), state: 'fog', words: 0 });
       return;
     }
@@ -645,14 +645,14 @@ function hamlet(st) {
     if (E) { env += E.ground(c, a); air += E.air(c, a); E.things(c, thing); css[E.css] = 1; if (E.glow) lamps += E.glow(c); }
     dia.forEach(function (p, k) { var q = dia[(k + 1) % 4]; lamps += CI(n1((p[0] + q[0]) / 2), n1((p[1] + q[1]) / 2 - 5), 2.5); });
     A.plots.forEach(function (P, k) {
-      var q = gp(cu + PLOT[k][0], cv + PLOT[k][1]), id = a + '-' + k, lv = st.lv ? st.lv[a][k] : a < done ? 20 : cur[k] || 0, fresh = !!(st.fresh && (st.fresh[id] || (a === done && st.fresh[k])));
-      var isLit = lv > 0 && (st.lit ? !!st.lit[id] : fresh || (a < done && (a + k) % 3 === 0)), worn = (st.worn && st.worn[id]) || 0;
+      var q = gp(cu + PLOT[k][0], cv + PLOT[k][1]), id = a + '-' + k, lv = st.lv ? st.lv[a][k] : rank < done ? 20 : cur[k] || 0, fresh = !!(st.fresh && (st.fresh[id] || (rank === done && st.fresh[k])));
+      var isLit = lv > 0 && (st.lit ? !!st.lit[id] : fresh || (rank < done && (a + k) % 3 === 0)), worn = (st.worn && st.worn[id]) || 0;
       var scaf = (st.scaf && st.scaf[id]) || 0, gold = (st.gold && st.gold[id]) || 0;
       function draw(g) { drawPlot(g, P.type, A.sec, lv, isLit, worn, gid(a, k), scaf, gold); }
       sum += lv;
       var tk = things.length, r0 = rise.length;
       if (lv > 0) {
-        if (st.jump === id || (a === done && st.jump === k)) { var rg = pen(q[0], q[1], 1, rise); draw(rg); lit += rg.lit; } else thing(q[0], q[1], draw);
+        if (st.jump === id || (rank === done && st.jump === k)) { var rg = pen(q[0], q[1], 1, rise); draw(rg); lit += rg.lit; } else thing(q[0], q[1], draw);
       } else {
         var o = PLOT[k], m = [gp(cu + o[0] - 0.36, cv + o[1] - 0.36), gp(cu + o[0] + 0.36, cv + o[1] - 0.36), gp(cu + o[0] + 0.36, cv + o[1] + 0.36), gp(cu + o[0] - 0.36, cv + o[1] + 0.36)];
         marks += 'M' + m.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
@@ -666,8 +666,8 @@ function hamlet(st) {
     (LAND[A.land] || LAND.plain).forEach(function (deco, k) {
       var q = gp(cu + DECO[k][0], cv + DECO[k][1]);
       if (k === 2 && A.secret) { // a secret lot: found once the area is complete
-        secrets.push({ a: a, x: Math.round(q[0]), y: Math.round(q[1]), found: a < done });
-        thing(q[0], q[1], a < done ? function (g) { g.s *= 0.8; SPECIAL.folly(g); } : sign);
+        secrets.push({ a: a, x: Math.round(q[0]), y: Math.round(q[1]), found: rank < done });
+        thing(q[0], q[1], rank < done ? function (g) { g.s *= 0.8; SPECIAL.folly(g); } : sign);
       } else if (k === 0 && A.camp && sum === 0) thing(q[0], q[1], tent);
       else if (deco && !E) thing(q[0], q[1], function (g) { deco(g); });
       if (E) return; // an area's environment brings its own props and ground
@@ -677,7 +677,7 @@ function hamlet(st) {
     if (!E && st.alive && (sum > 0 || a === 0)) [[0.32, 0.3, BLUE], [-0.3, -0.36, RED]].forEach(function (f, k) {
       if ((a + k) % 3 !== 2) { var q = gp(cu + f[0], cv + f[1]); thing(q[0], q[1], function (g) { person(g, f[2]); }); }
     });
-    areas.push({ i: a, name: A.name, land: A.land, x: Math.round(c[0]), y: Math.round(c[1]), state: a < done ? 'done' : 'cur', words: sum });
+    areas.push({ i: a, name: A.name, land: A.land, x: Math.round(c[0]), y: Math.round(c[1]), state: rank < done ? 'done' : 'cur', words: sum });
   });
   for (i = 0; i < 70; i++) ripple += 'M' + Math.round(hash(i, 21) * W) + ' ' + Math.round(hash(i, 23) * H) + 'l9 4';
   things.sort(function (a, b) { return a.y - b.y; });
@@ -698,7 +698,7 @@ function hamlet(st) {
   if (st.sign) {
     // where the signs go depends only on what is drawn and where the fog is, not on the numbers, lit windows or the hour
     var size = drawn.reduce(function (n, t) { return t.ops.reduce(function (m, o) { return m + (typeof o.d === 'string' ? o.d.length : 0); }, n + 1); }, 0); // what the signs keep clear of
-    var pkey = JSON.stringify([done, !!st.alive, size, plots.map(function (p) { var s = st.sign[p.id]; return [p.group, p.n, p.worn, (st.scaf && st.scaf[p.id]) || 0, (st.gold && st.gold[p.id]) || 0, s ? s[0].length : -1]; })]);
+    var pkey = JSON.stringify([done, open, !!st.alive, size, plots.map(function (p) { var s = st.sign[p.id]; return [p.group, p.n, p.worn, (st.scaf && st.scaf[p.id]) || 0, (st.gold && st.gold[p.id]) || 0, s ? s[0].length : -1]; })]);
     var placed = PLACED.get(pkey);
     if (!placed) {
       plots.forEach(function (p, i) { if (p.rops) drawn.push({ own: i, ops: p.rops }); });
@@ -749,7 +749,7 @@ function hamlet(st) {
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= AREAS.length;
   function nz(s) { return s || 'M0 0'; }
   return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), land: land, ripple: ripple, clouds: clouds,
-    tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: Math.min(done, AREAS.length - 1), words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all };
+    tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all };
 }
 function SOLID(st) { return st !== 'sh' && st !== 'ln' && st !== 'lb' && st !== 'clip' && st !== 'end'; }
 function sty(st) {

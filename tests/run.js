@@ -353,7 +353,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   test('village: building level = round(20 x mastered / size)', () => {
     assert.deepStrictEqual([V.levelOf(10, 10), V.levelOf(5, 10), V.levelOf(1, 10), V.levelOf(10, 20), V.levelOf(19, 20)], [20, 10, 2, 10, 19]);
   });
-  test('village: fog lifts only when the area is complete, in order, and never comes back', () => {
+  test('village: fog lifts only when the area is complete and the next is picked, and never comes back', () => {
     const st = store.blank();
     masterAll(st, areaWords(2)); // area 3 done before area 1
     assert.deepStrictEqual(V.updateAreas(st, data, T), []);
@@ -365,7 +365,11 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.deepStrictEqual(V.updateAreas(st, data, T), [1]);
     masterAll(st, a0);
     masterAll(st, areaWords(1));
-    assert.deepStrictEqual(V.updateAreas(st, data, T), [2, 3]); // area 3 was already complete
+    assert.deepStrictEqual(V.updateAreas(st, data, T), []); // area 2 waits to be picked
+    V.chooseArea(st, 1);
+    assert.deepStrictEqual(V.updateAreas(st, data, T), [2]);
+    V.chooseArea(st, 2);
+    assert.deepStrictEqual(V.updateAreas(st, data, T), [3]); // area 3 was already complete
     sch.grade(st.words[a0[0].w], false, 'gap', T + 30); // relapse in area 1
     const b = V.buildingInfo(st, data, a0[0].group, T + 30);
     assert.strictEqual(b.level, 20); assert.strictEqual(b.worn, 1); // damaged, but it keeps its level
@@ -373,6 +377,26 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(st.areasDone, 3);
   });
 
+  test('areas: the player picks the next area from the fog beside an open one, new words come from it, old saves keep their areas', () => {
+    const st = store.blank();
+    assert.deepStrictEqual(V.choices(st), []); // area 1 is still being built
+    masterAll(st, areaWords(0)); V.updateAreas(st, data, T);
+    assert.deepStrictEqual(V.choices(st), [1, 2, 3, 4]);
+    V.chooseArea(st, 9); V.chooseArea(st, 3); V.chooseArea(st, 1); // 9 is not beside an open area; one pick, then none until it is complete
+    assert.deepStrictEqual([st.open, V.curArea(st), V.choices(st)], [[0, 3], 3, []]);
+    const a3 = new Set(areaWords(3).map(w => w.w)), fresh = S.plan(st, data, T, seeded(5)).items.filter(i => i.type === 'intro');
+    assert.ok(fresh.length > 0 && fresh.every(i => a3.has(i.w)));
+    assert.deepStrictEqual(Art.hamlet({ done: 1, open: st.open }).areas.map(a => a.state).slice(0, 5), ['done', 'fog', 'fog', 'cur', 'fog']);
+    masterAll(st, areaWords(3));
+    assert.deepStrictEqual(V.updateAreas(st, data, T), [2]);
+    assert.deepStrictEqual(V.choices(st), [1, 2, 4, 6, 7, 13]);
+    const old = Object.assign(store.blank(), { v: 1, areasDone: 3 }), all = Object.assign(store.blank(), { v: 1, areasDone: 20 });
+    delete old.open; delete all.open;
+    const m = store.migrate(store.parseSave(JSON.stringify(old)));
+    assert.deepStrictEqual([m.v, m.open, V.curArea(m), V.choices(m)], [2, [0, 1, 2, 3], 3, []]);
+    assert.deepStrictEqual(Art.hamlet({ done: m.areasDone, open: m.open }).areas.map(a => a.state).slice(0, 5), ['done', 'done', 'done', 'cur', 'fog']);
+    assert.deepStrictEqual([store.migrate(all).open.length, V.choices(store.migrate(all))], [20, []]);
+  });
   test('store: a save file cannot swap the state prototype and must hold word objects', () => {
     const s = store.migrate(store.parseSave('{"words":{},"__proto__":{"hacked":1},"constructor":{"prototype":{"x":1}}}'));
     assert.strictEqual(Object.getPrototypeOf(s), Object.prototype); assert.strictEqual(s.hacked, undefined); assert.strictEqual({}.x, undefined);
@@ -407,7 +431,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(at >= 1000 && at <= 2000);
   });
 
-  test('playthrough: all 1,000 words mastered, every area unlocks in order, no Pick for words with < 2 synonyms', () => {
+  test('playthrough: all 1,000 words mastered, every area unlocks on a random pick, no Pick for words with < 2 synonyms', () => {
     const st = store.blank(), rnd = seeded(21), opened = [];
     let day = T, sessions = 0;
     for (; day < T + 1500 && st.areasDone < data.areas.length; day++) {
@@ -420,6 +444,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
           S.answerItem(run, st, rnd() < 0.95); run.i++;
         }
         opened.push(...S.finish(run, st, data, day).opened); sessions++;
+        const c = V.choices(st); if (c.length) V.chooseArea(st, c[Math.floor(rnd() * c.length)]);
       }
     }
     assert.deepStrictEqual(opened, Array.from({ length: 20 }, (_, i) => i + 1));

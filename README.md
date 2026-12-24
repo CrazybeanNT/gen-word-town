@@ -1,6 +1,6 @@
 # Word Town
 
-A personal vocabulary app: 1,000 words in 100 root groups. Every word you master builds a village of 20 areas × 5 buildings, one building per group. When an area's five buildings all reach level 20, the fog lifts off the next area. It's a static site, made for an iPhone home screen and served from GitHub Pages.
+A personal vocabulary app: 1,000 words in 100 root groups. Every word you master builds a village of 20 areas × 5 buildings, one building per group. When an area's five buildings all reach level 20, you choose which neighbouring area the fog lifts off next. It's a static site, made for an iPhone home screen and served from GitHub Pages.
 
 ## Run locally
 

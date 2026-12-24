@@ -7,6 +7,7 @@ import { streak } from '../streak.js';
 import { weekday } from '../days.js';
 import { titleAt, titleName } from '../xp.js';
 import { scene } from '../map.js';
+import { choices } from '../village.js';
 import { backupDue } from '../store.js';
 import { exportSave } from './stats.js';
 import { openTab } from './bank.js';
@@ -26,8 +27,8 @@ export function render(ctx) {
     return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="font-size:12px;line-height:14px;font-weight:700" class="muted">${l}</div>
       <div role="img" aria-label="${done ? 'Done' : isToday ? 'Today, not done yet' : d < today ? 'Missed' : 'Coming up'}" style="width:36px;height:36px;border:2px ${isToday && !done ? 'dashed' : 'solid'} var(--ink);border-radius:14px;background:${done ? 'var(--blue)' : 'transparent'};color:var(--paper);display:flex;align-items:center;justify-content:center">${done ? ic('check', 18) : ''}</div></div>`;
   }).join('');
-  const t = titleAt(state.xp), left = a.left;
-  const where = s.vs.done >= data.areas.length ? 'All 20 areas complete' : `Area ${cur + 1} of 20 · ${left} word${left === 1 ? '' : 's'} to lift the fog`;
+  const t = titleAt(state.xp), left = a.left, pick = choices(state).length;
+  const where = s.vs.done >= data.areas.length ? 'All 20 areas complete' : pick ? `Area ${s.vs.done} of 20 complete · choose the next` : `Area ${s.vs.done + 1} of 20 · ${left} word${left === 1 ? '' : 's'} to lift the fog`;
   return `<div class="scr tabbed scroll">
     <div class="between" style="align-items:center"><h1 style="font-size:26px;line-height:32px;font-weight:800">Today</h1>${data.stub ? '<span class="chip" style="background:var(--wrong);color:var(--paper)">Stub word data</span>' : ''}</div>
     <div class="card" style="flex-grow:1;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:18px">
@@ -52,7 +53,7 @@ export function render(ctx) {
     </div>
     ${ctx.update ? `<div class="card pad row"><div class="grow" style="font-size:17px;line-height:22px;font-weight:800">New version ready</div><button class="btn mid blue" data-act="update" style="padding:0 14px">Update</button></div>` : ''}
     ${backupDue(state, today) ? `<div class="card pad row"><div class="grow" style="font-size:17px;line-height:22px;font-weight:800">Back up your progress</div><button class="btn mid" data-act="export" style="padding:0 14px">${ic('down')}Export</button></div>` : ''}
-    <div class="pb4"><button class="btn" data-act="tab" data-to="town" style="width:100%;padding:10px 14px;justify-content:flex-start;gap:14px;text-align:left">
+    <div class="pb4"><button class="btn" data-act="${pick ? 'choose' : 'tab'}" data-to="town" style="width:100%;padding:10px 14px;justify-content:flex-start;gap:14px;text-align:left">
       <span style="flex-shrink:0;width:96px;height:80px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:block"><img src="${s.thumb}" alt="" width="92" height="76" style="display:block"></span>
       <span style="flex-grow:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start">
         <span style="font-size:17px;line-height:22px;font-weight:800">Word Town</span>
@@ -74,4 +75,6 @@ const quillSheet = (state, q, n) => `<div class="qwrap" data-act="qclose"><div c
     <div class="pb4"><button class="btn big">Close</button></div></div></div>`;
 export function mount(ctx, app) { pauseOffscreen(app); if (ui.quill) app.querySelector('.qwrap .btn').focus(); }
 const ui = { quill: false };
-export const act = { quill: ctx => { ui.quill = true; ctx.render(); }, qclose: ctx => { ui.quill = false; ctx.render(); }, start: ctx => { unlock(); ctx.startSession(); }, boss: ctx => { unlock(); ctx.startSession(true); }, bank: (ctx, d) => { openTab(d.t); ctx.go('bank'); }, export: async ctx => { await exportSave(ctx); ctx.render(); } };
+const choose = ctx => ctx.go('unlock', { n: ctx.state.areasDone });
+// new words come from the chosen area, so a waiting pick comes before the session
+export const act = { choose, quill: ctx => { ui.quill = true; ctx.render(); }, qclose: ctx => { ui.quill = false; ctx.render(); }, start: ctx => { unlock(); if (choices(ctx.state).length) choose(ctx); else ctx.startSession(); }, boss: ctx => { unlock(); ctx.startSession(true); }, bank: (ctx, d) => { openTab(d.t); ctx.go('bank'); }, export: async ctx => { await exportSave(ctx); ctx.render(); } };

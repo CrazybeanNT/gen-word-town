@@ -1,6 +1,6 @@
 import { C } from './constants.js';
 import { status, grade, typeFor, isMastered, repairable } from './scheduler.js';
-import { levelMap, updateAreas } from './village.js';
+import { levelMap, updateAreas, curArea, rankOf } from './village.js';
 import { streak, earnFreezes } from './streak.js';
 import { quillLevel, shownLevel } from './quill.js';
 import { sessionXp, titleAt } from './xp.js';
@@ -14,10 +14,11 @@ export function shuffle(a, rnd = Math.random) {
 }
 const pickOne = (a, rnd) => a[Math.floor(rnd() * a.length)];
 
-// New words come from the area being built first, easiest first, so areas can be finished.
+// New words come from the area being built first, easiest first, so areas can be finished; then from the fog.
 export function newWords(state, data, n) {
-  const out = [];
-  for (let a = Math.min(state.areasDone, data.areas.length - 1); a < data.areas.length && out.length < n; a++) {
+  const out = [], next = data.areas.map((gs, a) => a).filter(a => rankOf(state, a) >= state.areasDone).sort((a, b) => rankOf(state, a) - rankOf(state, b));
+  for (const a of next) {
+    if (out.length >= n) break;
     const ws = data.areas[a].flatMap(g => data.byGroup[g] || []).filter(w => status(state.words[w.w]) === 'new');
     out.push(...ws.sort((x, y) => x.lvl - y.lvl).slice(0, n - out.length));
   }
@@ -29,14 +30,14 @@ export function plan(state, data, today, rnd = Math.random) {
   for (const w of data.words) {
     const r = state.words[w.w], st = status(r);
     // placement-known words wait for their area to open, so the village builds outward from the open area
-    if (st === 'new' || (st === 'known' && data.areaOf[w.group] > state.areasDone)) continue;
+    if (st === 'new' || (st === 'known' && !state.open.includes(data.areaOf[w.group]))) continue;
     if (r.due <= today) due.push(w);
     else if (st === 'mastered') checks.push(w);
     else if (st === 'learning') ahead.push(w);
   }
   const by = f => (a, b) => f(a) - f(b), rec = w => state.words[w.w];
-  // mastery-earning picks go to the open area first, then outward in fog order, so the village builds from the start
-  const area = w => data.areaOf[w.group];
+  // mastery-earning picks go to the open areas first, in the order they opened, so the village builds from the start
+  const area = w => rankOf(state, data.areaOf[w.group]);
   // half-repaired words first, so the second repair answer comes the next day; then within an area, placement checks first: a pass masters the word at once
   due.sort((a, b) => !!rec(b).rp - !!rec(a).rp || area(a) - area(b) || (rec(b).k || 0) - (rec(a).k || 0) || rec(a).due - rec(b).due);
   checks.sort(by(w => rec(w).last));
@@ -156,6 +157,6 @@ export function finish(run, state, data, today) {
   const after = levelMap(state, data, today);
   const levelUps = Object.keys(after).filter(g => after[g] > run.before[g]).map(g => ({ gid: g, from: run.before[g], to: after[g] }));
   const mastered = Object.keys(run.graded).filter(w => run.st0[w] !== 'mastered' && isMastered(state.words[w]) && state.words[w].md === today); // a mended word is not new
-  const area = Math.min(state.areasDone, data.areas.length - 1), opened = updateAreas(state, data, today);
+  const area = curArea(state), opened = updateAreas(state, data, today);
   return { area, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, seals, boss, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
 }
