@@ -230,7 +230,7 @@ function survey(body) {
   return v;
 }
 // buildings whose damage sits by hand: fractions of the whole picture's box. The barn's look is the one the rest follow
-var WEAR = { grex: { cracks: [[0.36, 0.84], [0.72, 0.76]], hole: [0.45, 0.36] }, pend: { tilt: 0.42 }, vert: { wall: 1 }, frmanner: { wall: 1 }, norse: { cut: 0.3 }, morph: { cut: 0.4 }, ten: { cut: 0.42 }, frplace: { wall: 1 }, mythb: { wall: 1 }, caput: { wall: 1 } };
+var WEAR = { grex: { cracks: [[0.36, 0.84], [0.72, 0.76]], hole: [0.45, 0.36] }, pend: { tilt: 0.42 }, vert: { wall: 1 }, frmanner: { wall: 1 }, norse: { cut: 0.3 }, bible: { cut: 0.66 }, morph: { cut: 0.4 }, ten: { cut: 0.42 }, frplace: { wall: 1 }, mythb: { wall: 1 }, caput: { wall: 1 } };
 function P2(a) { var s = 'M' + n1(a[0]) + ' ' + n1(a[1]); for (var i = 2; i < a.length; i += 2) s += 'L' + n1(a[i]) + ' ' + n1(a[i + 1]); return s; }
 function rng(seed) { var i = 0; return function (a, b) { return a + (b - a) * hash(seed, ++i); }; }
 function jag(R, x, y, a, len, n, wob) { // a broken line of n steps, each turned off the heading a by up to wob
@@ -476,11 +476,10 @@ function puffs(cu, cv) {
   return out;
 }
 // a landmark's flag stands on the plot's left corner, clear of the door, unless something already stands there
-var FLAGS = { grex: [-27, 6], pend: [-16, 15], frmanner: [40, 2] };
+var FLAGS = { grex: [-27, 6], pend: [-16, 15], frmanner: [40, 2], bible: [38, 0] };
 // where a building with no window of its own gets a lamp post rather than a new window: one spot, or one per size (null: no post at that size)
 var LAMP = {
-  demos: [[-28, 4], [-36, 0], [-38, -1], [38, -1]], theos: [[-28, 4], [-34, 4], [-40, 0], [36, 4]],
-  fid: [[-28, 4], [-28, 4], [-28, 4], [-18, 14]],
+  demos: [[-28, 4], [-36, 0], [-38, -1], [38, -1]],
   mythb: [[-28, 4], [-28, 4], [-28, 4], [-16, 15]], plac: [[-28, 4], [-28, 4], [-28, 4], [8, 19]],
   emere: [[-28, 4], [-28, 4], [-36, 4], [6, 19]], oeverb: [[-28, 4], [-28, 4], [-42, 0], [1, 22]], caed: [[-28, 4], [-34, 2], [-28, 4], [-22, 11]],
   oecharacter: [[-34, 2], [-38, 0], [-28, 4], [-22, 11]], archy: [[-30, 4], [-36, 2], [-28, 4], [-22, 11]],

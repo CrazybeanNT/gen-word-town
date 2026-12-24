@@ -330,7 +330,7 @@ var BUILD = {}, BNAME = {};
     if (T > 3) plinth(g, 22, 4);
     box(g, -4, -4, au, av, h, PAPER); for (i = 0; i < 3; i++) archL(g, c, au * (0.35 + i * 0.5) - 2, au * (0.35 + i * 0.5) + 2, h * 0.55);
     gable(g, -4, -4, au, av, h, 10 + T, R, PAPER, 2);
-    if (T < 4) { var sx = -4 + au + 5, sy = -4 + K * (au + 5), sa = 5 + T * 0.5; spire(g, sx, sy, sa, h + 8 + T * 6, 14 + T * 3, R, lit); if (T > 2) { var rc = cor(sx, sy, sa, sa); add(g, PAPER, el(g, rc.Lx + sa, rc.Ly + sa * K - h * 0.7, 3.2, 3.6)); rays(rc.Lx + sa, rc.Ly + sa * K - h * 0.7); } }
+    if (T < 4) { var sx = -4 + au + 5, sy = -4 + K * (au + 5), sa = 5 + T * 0.5; spire(g, sx, sy, sa, h + 8 + T * 6, 14 + T * 3, R, lit); if (T > 2) { var rc = cor(sx, sy, sa, sa); var rw = el(g, rc.Lx + sa, rc.Ly + sa * K - h * 0.7, 3.2, 3.6); add(g, PAPER, rw); g.lit += rw; rays(rc.Lx + sa, rc.Ly + sa * K - h * 0.7); } }
     else { var gx = -4 + au, gy = -4 + K * au - h - 5; add(g, PAPER, el(g, gx, gy, 5, 5)); rays(gx, gy); var cc = cor(-4, -4, au, av); spire(g, cc.Rx, cc.Ry, 5, 38, 24, R, lit); spire(g, cc.Fx + 2, cc.Fy - 1, 5, 38, 24, R, lit); }
     function rays(x, y) { ln(g, [x - 4, y, x + 4, y]); ln(g, [x, y - 4, x, y + 4]); }
   });
@@ -503,10 +503,11 @@ var BUILD = {}, BNAME = {};
     cyl(g, x, y, r, r, h, PAPER); add(g, 'ln', ring(g, x, y - h + 3, r));
     dome(g, x, y, r, h, PAPER); add(g, 'ln', P(g, ['M', x - r * 0.95, y - h - r * 0.28, 'Q', x, y - h - r * 0.05, x + r * 0.95, y - h - r * 0.28]));
     if (T > 2) add(g, 'k', el(g, x, y - h - r * 0.9, r * 0.2, r * 0.08));
-    if (T === 1) { add(g, 'k', pg(g, [x - 2.5, y + r * K, x + 2.5, y + r * K, x + 2.5, y + r * K - 7, x - 2.5, y + r * K - 7])); return; }
+    if (T === 1) { var dr = pg(g, [x - 2.5, y + r * K, x + 2.5, y + r * K, x + 2.5, y + r * K - 7, x - 2.5, y + r * K - 7]); add(g, 'k', dr); g.lit += dr; return; }
     var pu = [0, 5, 6, 7][T - 1], pv = [0, 7, 9, 10][T - 1], ph = h + 3, px = x + r * 0.55 + 4, py = y + r * 0.55 + 4, c = cor(px, py, pu, pv), d = '', i;
     box(g, px, py, pu, pv, ph, PAPER); add(g, 'sh', rq(g, c, 1, 2 * pv - 1, 0, ph - 3));
     for (i = 1; i < 2 * pv / 4; i++) d += rq(g, c, i * 4 - 0.9, i * 4 + 0.9, 0, ph - 3); add(g, PAPER, d);
+    for (i = 0; i * 4 + 4.9 < 2 * pv; i++) g.lit += rq(g, c, Math.max(1, i * 4 + 0.9), i * 4 + 3.1, 0, ph - 3); // lamplight between the columns
     gable(g, px, py, pu, pv, ph, 6, R, PAPER, 1.5);
   });
   function face(g, x, y, r, col, happy) {
@@ -535,17 +536,19 @@ var BUILD = {}, BNAME = {};
     hip(g, 0, 0, a, a, hh + ph, 12 + 2 * T, R === YELLOW ? RED : R, 0);
     if (T > 2) { var t = cor(0, -hh - ph, 0, 0); ln(g, [0, t.Fy - 12 - 2 * T, 0, t.Fy - 22 - 2 * T]); }
   });
-  function temple(g, R) { box(g, 0, 0, 7, 5, 7, PAPER); var c = cor(0, 0, 7, 5), d = '', i; for (i = 1; i < 4; i++) d += pl(g, [c.Lx + i * 3.5, c.Ly + i * 3.5 * K, c.Lx + i * 3.5, c.Ly + i * 3.5 * K - 7]); add(g, 'ln', d); gable(g, 0, 0, 7, 5, 7, 4, R, PAPER, 1); }
+  function temple(g, R) { box(g, 0, 0, 7, 5, 7, PAPER); var c = cor(0, 0, 7, 5), d = '', i, dr = rq(g, c, 3.4, 6.6, 0, 5); for (i = 1; i < 4; i++) d += pl(g, [c.Lx + i * 3.5, c.Ly + i * 3.5 * K, c.Lx + i * 3.5, c.Ly + i * 3.5 * K - 7]); add(g, 'ln', d); add(g, 'k', dr); g.lit += dr; gable(g, 0, 0, 7, 5, 7, 4, R, PAPER, 1); }
   function cloud(g, x, y, s, col) { add(g, col, P(g, ['M', x - 14 * s, y + 4 * s, 'Q', x - 18 * s, y - 4 * s, x - 8 * s, y - 4 * s, 'Q', x - 6 * s, y - 12 * s, x + 2 * s, y - 10 * s, 'Q', x + 8 * s, y - 14 * s, x + 11 * s, y - 5 * s, 'Q', x + 18 * s, y - 3 * s, x + 14 * s, y + 4 * s, 'z'])); }
   def('theos', 'mountain temple', function (g, T, R, lit) {
-    if (T === 1) { mound(g); box(g, 2, -4, 5, 4, 6, PAPER); top(g, 2, -4, 5, 4, 6, DIRT); flame(g, 2, -10, 0.6); return; }
+    if (T === 1) { mound(g); box(g, 2, -4, 5, 4, 6, PAPER); top(g, 2, -4, 5, 4, 6, DIRT); flame(g, 2, -10, 0.6); g.lit += el(g, 2, -14, 2.2, 3); return; }
     var w = [0, 28, 36, 44][T - 1], h = [0, 30, 44, 60][T - 1], s = [0, 0.75, 0.95, 1.15][T - 1];
     add(g, PAPER, pg(g, [-w, 8, -w * 0.3, -h * 0.6, 0, -h, w * 0.45, -h * 0.55, w, 8])); add(g, 'sh', pg(g, [0, -h, w * 0.45, -h * 0.55, w, 8, w * 0.2, 8]));
-    g.q = 1; add(g, TREE, pg(g, [-w, 8, -w * 0.6, -h * 0.3, -w * 0.25, -h * 0.25, w * 0.3, -h * 0.2, w * 0.7, -h * 0.15, w, 8])); g.q = 0;
+    g.q = 1; add(g, TREE, pg(g, [-w, 8, -w * 0.6, -h * 0.3, -w * 0.25, -h * 0.25, w * 0.3, -h * 0.2, w * 0.7, -h * 0.15, w, 8]));
+    g.q = 0; var tp = [[w * 0.6, 8], [w * 0.25, -h * 0.2], [w * 0.42, -h * 0.42], [w * 0.15, -h * 0.65], [w * 0.05, -h + 4]]; // the pilgrims' switchback up to the temple
+    add(g, DIRT, pg(g, [].concat.apply([], tp.map(function (q) { return [q[0] - 1.6, q[1]]; }).concat(tp.slice().reverse().map(function (q) { return [q[0] + 1.6, q[1]]; })))));
     if (T > 2) cloud(g, -w * 0.45, -h * 0.45, 0.7, PAPER);
     at(g, 0, -h + 3, s, function (g) { temple(g, T > 3 ? YELLOW : R); });
     if (T > 2) cloud(g, w * 0.5, -h * 0.35, 0.8, PAPER);
-    if (T > 3) { cloud(g, -22, -h - 8, 0.8, MUTED); g.q = 2; add(g, YELLOW, pg(g, [-24, -h - 6, -18, -h - 6, -22, -h + 6, -16, -h + 6, -28, -h + 22, -24, -h + 8, -29, -h + 8])); g.q = 0; }
+    if (T > 3) { cloud(g, -22, -h - 8, 0.8, MUTED); g.q = 2; var bt = pg(g, [-24, -h - 6, -18, -h - 6, -22, -h + 6, -16, -h + 6, -28, -h + 22, -24, -h + 8, -29, -h + 8]); add(g, YELLOW, bt); g.lit += bt; g.q = 0; }
   });
   function amphora(g, x, y, h) {
     var w = h * 0.36;
@@ -1209,17 +1212,18 @@ var BUILD = {}, BNAME = {};
   def('fid', 'oath stone', grow([0.9, 1, 1.15, 1.3], function (g, T, R, lit) {
     var h = [16, 22, 26, 30][T - 1];
     add(g, '#B9B4AE', P(g, ['M', -8, 10, 'L', -9, 10 - h, 'Q', 0, 4 - h - 6, 9, 10 - h, 'L', 8, 10, 'z'])); add(g, 'sh', P(g, ['M', 2, 10, 'L', 3, 4 - h, 'Q', 6, 6 - h, 9, 10 - h, 'L', 8, 10, 'z']));
-    add(g, 'p', el(g, 0, 12 - h * 0.7, 2.6, 3.2)); // the hole lovers swore through
-    if (T > 1) add(g, 'ln', P(g, ['M', -4, 6, 'Q', 0, 2, 4, 6]));
+    var hy = 12 - h * 0.7, ho = el(g, 0, hy, 2.6, 3.2); add(g, 'p', ho); g.lit += ho; // the hole lovers swore through, a candle behind it
+    if (T > 1) { var o = g.q; g.q = 2; add(g, RED, pg(g, [2, hy - 1, 6.5, hy + 6, 4.6, hy + 7, 1.6, hy + 1]) + pg(g, [2.4, hy, 9, hy + 3.5, 8, hy + 5.2, 2, hy + 1.8])); g.q = o; } // and a ribbon tied through it
     if (T > 2) { at(g, -20, 12, 0.5, function (g) { add(g, '#B9B4AE', pg(g, [-6, 10, -7, -14, 0, -20, 7, -14, 6, 10])); }); at(g, 20, 13, 0.5, function (g) { add(g, '#B9B4AE', pg(g, [-6, 10, -7, -14, 0, -20, 7, -14, 6, 10])); }); }
     if (T > 3) heart(g, 0, 12 - h - 6, 0.35, RED);
   }));
   def('bible', 'abbey', grow([0.74, 0.78, 0.92, 1], function (g, T, R, lit) {
     var au = T > 1 ? 15 : 10, av = 8, h = T > 1 ? 15 : 11, b = [-2, 2, au, av], c = cor(-2, 2, au, av), i;
-    box(g, -2, 2, au, av, h, PAPER); for (i = 0; i < (T > 1 ? 3 : 2); i++) archL(g, c, 4 + i * 8, 8 + i * 8, h * 0.6);
+    if (T > 2) { var c2 = cor(-24.5, 4.7, 9, 5); box(g, -24.5, 4.7, 9, 5, 5, PAPER); for (i = 0; i < 4; i++) archL(g, c2, 2 + i * 4, 4.6 + i * 4, 3.2); top(g, -24.5, 4.7, 9, 5, 5, R); top(g, -24.5, 4.7, 6, 2.6, 5, TREE); } // a cloister round its garth
+    box(g, -2, 2, au, av, h, PAPER); for (i = 0; i < (T > 1 ? 3 : 2); i++) archL(g, c, 4 + i * 8, 8 + i * 8, h * 0.6); wr(g, b, 0.5, h * 0.4, 3, 5, lit);
     gable(g, -2, 2, au, av, h, 10, R, PAPER, 2);
-    if (T > 1) spire(g, 14, -10, 6, h + 14, 14, R, lit);
-    if (T > 2) { var c2 = cor(-14, 18, 8, 6); box(g, -14, 18, 8, 6, 9, PAPER); for (i = 0; i < 2; i++) archL(g, c2, 3 + i * 6, 6 + i * 6, 5); top(g, -14, 18, 9, 7, 9, R); }
+    if (T === 1) at(g, -2 + au, 2 + K * au - h - 9, 1, function (g) { box(g, 0, 0, 2, 2, 5, PAPER); add(g, 'k', pg(g, [-2.6, -0.4, -1, 0.5, -1, -3, -2.6, -3.9])); top(g, 0, 0, 2.6, 2.6, 5, R); cross(g, 0, -7); }); // a bell-cote on the gable
+    else at(g, -2, 2 - h - 3, 1, function (g) { var tb = [0, 0, 6, 6]; box(g, 0, 0, 6, 6, 13, PAPER); wl(g, tb, 0.5, 6, 3, 5, lit); wr(g, tb, 0.5, 6, 3, 5, lit); hip(g, 0, 0, 6, 6, 13, 5, R, 1); cross(g, 0, -18); }); // a squat crossing tower, not a second chapel spire
   }));
   function tent(g, x, y, s, col) { add(g, col, pg(g, [x - 12 * s, y, x, y - 18 * s, x + 12 * s, y])); add(g, 'sh', pg(g, [x, y - 18 * s, x + 12 * s, y, x + 3 * s, y])); add(g, 'k', pg(g, [x - 3 * s, y, x, y - 7 * s, x + 3 * s, y])); }
   def('pugn', 'siege camp', grow([0.74, 0.82, 0.94, 1], function (g, T, R, lit) {
