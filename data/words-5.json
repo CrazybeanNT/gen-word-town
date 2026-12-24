@@ -114,6 +114,26 @@
     {
      "w": "anger",
      "m": "strong annoyance"
+    },
+    {
+     "w": "malaise",
+     "m": "a vague sense of unease or decline"
+    },
+    {
+     "w": "dysphoria",
+     "m": "a deep state of unease or discontent"
+    },
+    {
+     "w": "ennui",
+     "m": "listless boredom and dissatisfaction"
+    },
+    {
+     "w": "unease",
+     "m": "anxious discomfort"
+    },
+    {
+     "w": "disquiet",
+     "m": "worry, unrest"
     }
    ],
    "gaps": [
@@ -278,6 +298,10 @@
     {
      "w": "zeitgeist",
      "m": "spirit of an era"
+    },
+    {
+     "w": "phantasm",
+     "m": "an illusion or ghostly figure of the mind"
     }
    ],
    "gaps": [
@@ -398,6 +422,22 @@
     {
      "w": "camp",
      "m": "deliberately over-the-top style"
+    },
+    {
+     "w": "schmaltz",
+     "m": "excessive sentimentality"
+    },
+    {
+     "w": "corniness",
+     "m": "trite sentimentality"
+    },
+    {
+     "w": "sentimentality",
+     "m": "excessive tender emotion"
+    },
+    {
+     "w": "mawkishness",
+     "m": "sickly sentimentality"
     }
    ],
    "gaps": [
@@ -555,6 +595,18 @@
     {
      "w": "heartland",
      "m": "central, core region"
+    },
+    {
+     "w": "boondocks",
+     "m": "remote, rough country far from towns"
+    },
+    {
+     "w": "backwoods",
+     "m": "remote, undeveloped area"
+    },
+    {
+     "w": "backblocks",
+     "m": "Aus: remote country"
     }
    ],
    "gaps": [
@@ -606,6 +658,10 @@
     {
      "w": "verbose",
      "m": "using too many words"
+    },
+    {
+     "w": "sacrosanct",
+     "m": "too important to be changed or touched"
     }
    ],
    "gaps": [
@@ -737,6 +793,10 @@
     {
      "w": "savant",
      "m": "person of deep learning"
+    },
+    {
+     "w": "protege",
+     "m": "a person guided and helped by an older mentor"
     }
    ],
    "gaps": [
@@ -1155,7 +1215,20 @@
      "m": "in control of oneself"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "doolally",
+     "m": "mad; crazy (British and Aus slang)"
+    },
+    {
+     "w": "crazy",
+     "m": "mad"
+    },
+    {
+     "w": "bonkers",
+     "m": "slang: mad"
+    }
+   ],
    "gaps": [
     "The toddler went ___ in the supermarket, screaming, kicking and hurling grapes down the aisle.",
     "The old Viking sagas describe warriors who went ___ and fought like wild animals, feeling no pain."
@@ -1359,6 +1432,14 @@
     {
      "w": "maudlin",
      "m": "tearfully self-pitying"
+    },
+    {
+     "w": "fulsome",
+     "m": "excessively flattering; overdone"
+    },
+    {
+     "w": "gushing",
+     "m": "overly enthusiastic"
     }
    ],
    "gaps": [
@@ -1459,6 +1540,18 @@
     {
      "w": "unscathed",
      "m": "not hurt or harmed"
+    },
+    {
+     "w": "incisive",
+     "m": "sharp, clear and to the point"
+    },
+    {
+     "w": "cutting",
+     "m": "hurtfully sharp"
+    },
+    {
+     "w": "mordant",
+     "m": "sharply sarcastic"
     }
    ],
    "gaps": [
@@ -1868,6 +1961,18 @@
     {
      "w": "belie",
      "m": "give a false idea of"
+    },
+    {
+     "w": "impugn",
+     "m": "to challenge as false or wrong"
+    },
+    {
+     "w": "hector",
+     "m": "bully or browbeat with words"
+    },
+    {
+     "w": "discredit",
+     "m": "cause to be doubted"
     }
    ],
    "gaps": [
@@ -2036,6 +2141,34 @@
     {
      "w": "uncanny",
      "m": "strangely eerie"
+    },
+    {
+     "w": "impolitic",
+     "m": "unwise; likely to cause trouble"
+    },
+    {
+     "w": "gauche",
+     "m": "socially awkward and tactless"
+    },
+    {
+     "w": "churlish",
+     "m": "rude and ungracious"
+    },
+    {
+     "w": "obnoxious",
+     "m": "extremely unpleasant or annoying"
+    },
+    {
+     "w": "presumptuous",
+     "m": "overstepping limits; too bold"
+    },
+    {
+     "w": "rude",
+     "m": "impolite"
+    },
+    {
+     "w": "impolite",
+     "m": "not polite"
     }
    ],
    "gaps": [
@@ -2087,6 +2220,10 @@
     {
      "w": "stolid",
      "m": "calm, showing little feeling"
+    },
+    {
+     "w": "refractory",
+     "m": "stubborn and hard to control"
     }
    ],
    "gaps": [
@@ -2184,6 +2321,26 @@
     {
      "w": "wholesome",
      "m": "good for you"
+    },
+    {
+     "w": "mawkish",
+     "m": "sickly, over-sweet sentimental"
+    },
+    {
+     "w": "obsequious",
+     "m": "too eager to please or obey"
+    },
+    {
+     "w": "sycophantic",
+     "m": "flattering to win favour"
+    },
+    {
+     "w": "fawning",
+     "m": "grovelling, flattering"
+    },
+    {
+     "w": "saccharine",
+     "m": "sickly sweet"
     }
    ],
    "gaps": [
@@ -2235,6 +2392,10 @@
     {
      "w": "wise",
      "m": "having good judgement"
+    },
+    {
+     "w": "cadaverous",
+     "m": "very pale and thin, like a corpse"
     }
    ],
    "gaps": [
@@ -2286,6 +2447,14 @@
     {
      "w": "wholesome",
      "m": "healthy, morally good"
+    },
+    {
+     "w": "suave",
+     "m": "smoothly charming and polished"
+    },
+    {
+     "w": "debonair",
+     "m": "stylish, confident and charming (of a man)"
     }
    ],
    "gaps": [
@@ -2375,7 +2544,28 @@
      "m": "feeling pleasure"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "dejected",
+     "m": "sad and dispirited"
+    },
+    {
+     "w": "pensive",
+     "m": "deep in thought, often sadly"
+    },
+    {
+     "w": "downcast",
+     "m": "low in spirits"
+    },
+    {
+     "w": "despondent",
+     "m": "hopeless and sad"
+    },
+    {
+     "w": "crestfallen",
+     "m": "sad after a let-down"
+    }
+   ],
    "gaps": [
     "The ___ puppy sat in the rain outside the shut shop, waiting for owners who never came.",
     "She stood ___ at the empty station, with no one to meet her and no one to call."
@@ -2425,6 +2615,18 @@
     {
      "w": "wayfarer",
      "m": "traveller on foot"
+    },
+    {
+     "w": "rebellious",
+     "m": "resisting authority or control"
+    },
+    {
+     "w": "defiant",
+     "m": "openly resisting"
+    },
+    {
+     "w": "insubordinate",
+     "m": "disobeying orders"
     }
    ],
    "gaps": [
@@ -2589,6 +2791,34 @@
     {
      "w": "childish",
      "m": "immature"
+    },
+    {
+     "w": "impolitic",
+     "m": "unwise; likely to cause trouble"
+    },
+    {
+     "w": "gauche",
+     "m": "socially awkward and tactless"
+    },
+    {
+     "w": "impertinent",
+     "m": "rude and disrespectful; cheeky"
+    },
+    {
+     "w": "uncouth",
+     "m": "rude and lacking good manners"
+    },
+    {
+     "w": "boorish",
+     "m": "rough and bad-mannered"
+    },
+    {
+     "w": "loutish",
+     "m": "rough and aggressive"
+    },
+    {
+     "w": "crude",
+     "m": "rude and offensive"
     }
    ],
    "gaps": [
@@ -2698,6 +2928,18 @@
     {
      "w": "housewife",
      "m": "woman who runs a home"
+    },
+    {
+     "w": "coquette",
+     "m": "a woman who flirts playfully"
+    },
+    {
+     "w": "tease",
+     "m": "one who teases"
+    },
+    {
+     "w": "flirt",
+     "m": "one who flirts"
     }
    ],
    "gaps": [
@@ -2768,6 +3010,10 @@
     {
      "w": "mute",
      "m": "silent"
+    },
+    {
+     "w": "inconsequential",
+     "m": "not important; trivial"
     }
    ],
    "gaps": [
@@ -3242,7 +3488,32 @@
      "m": "stillness, peace"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "melee",
+     "m": "a confused, chaotic fight or crowd"
+    },
+    {
+     "w": "bedlam",
+     "m": "noisy chaos and uproar"
+    },
+    {
+     "w": "cacophony",
+     "m": "a harsh, jarring mix of sounds"
+    },
+    {
+     "w": "chaos",
+     "m": "complete disorder"
+    },
+    {
+     "w": "mayhem",
+     "m": "violent chaos"
+    },
+    {
+     "w": "pandemonium",
+     "m": "wild, noisy disorder"
+    }
+   ],
    "gaps": [
     "The tiny boat was sucked into a ___ that spun it round and round like a toy in a drain.",
     "The shop in the first week of sales was a ___ of shouting, shoving and flying coat-hangers."
@@ -3388,6 +3659,10 @@
     {
      "w": "boor",
      "m": "rude, ill-mannered person"
+    },
+    {
+     "w": "ignoramus",
+     "m": "an ignorant or foolish person"
     }
    ],
    "gaps": [
@@ -3468,6 +3743,18 @@
     {
      "w": "furlong",
      "m": "an eighth of a mile"
+    },
+    {
+     "w": "respite",
+     "m": "a short break from something hard"
+    },
+    {
+     "w": "break",
+     "m": "interruption"
+    },
+    {
+     "w": "rest",
+     "m": "time to relax"
     }
    ],
    "gaps": [
@@ -3555,6 +3842,42 @@
     {
      "w": "bookish",
      "m": "fond of reading"
+    },
+    {
+     "w": "impolitic",
+     "m": "unwise; likely to cause trouble"
+    },
+    {
+     "w": "gauche",
+     "m": "socially awkward and tactless"
+    },
+    {
+     "w": "churlish",
+     "m": "rude and ungracious"
+    },
+    {
+     "w": "obnoxious",
+     "m": "extremely unpleasant or annoying"
+    },
+    {
+     "w": "presumptuous",
+     "m": "overstepping limits; too bold"
+    },
+    {
+     "w": "rude",
+     "m": "impolite"
+    },
+    {
+     "w": "impolite",
+     "m": "not polite"
+    },
+    {
+     "w": "vulgar",
+     "m": "lacking taste or manners"
+    },
+    {
+     "w": "ungracious",
+     "m": "lacking courtesy"
     }
    ],
    "gaps": [
@@ -3606,6 +3929,22 @@
     {
      "w": "uprising",
      "m": "a revolt"
+    },
+    {
+     "w": "cacophony",
+     "m": "a harsh, jarring mix of sounds"
+    },
+    {
+     "w": "clamour",
+     "m": "loud, confused noise"
+    },
+    {
+     "w": "din",
+     "m": "loud, unpleasant noise"
+    },
+    {
+     "w": "racket",
+     "m": "loud noise"
     }
    ],
    "gaps": [
@@ -3796,7 +4135,20 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "pathos",
+     "m": "a quality that stirs pity or sadness"
+    },
+    {
+     "w": "kitsch",
+     "m": "tacky art or decor in poor taste"
+    },
+    {
+     "w": "schlock",
+     "m": "cheap, shoddy goods"
+    }
+   ],
    "gaps": [
     "The film was pure ___: slow-motion hugs, violin swells and a dying grandmother's last words.",
     "I like a love song, but this one is so full of ___ that I gag on the chorus."
@@ -3843,6 +4195,14 @@
     {
      "w": "shtick",
      "m": "a routine or gimmick"
+    },
+    {
+     "w": "bravado",
+     "m": "a bold show of courage, often hiding fear"
+    },
+    {
+     "w": "arrogance",
+     "m": "an exaggerated sense of your own importance"
     }
    ],
    "gaps": [
@@ -4076,6 +4436,14 @@
     {
      "w": "jocular",
      "m": "given to joking"
+    },
+    {
+     "w": "gregarious",
+     "m": "fond of company; sociable"
+    },
+    {
+     "w": "convivial",
+     "m": "friendly and lively"
     }
    ],
    "gaps": [
@@ -4178,6 +4546,10 @@
     {
      "w": "protein",
      "m": "food nutrient"
+    },
+    {
+     "w": "promethean",
+     "m": "daringly original and creative"
     }
    ],
    "gaps": [
@@ -4267,6 +4639,10 @@
     {
      "w": "pneumonic",
      "m": "of the lungs"
+    },
+    {
+     "w": "acronym",
+     "m": "a word formed from the first letters of others"
     }
    ],
    "gaps": [
@@ -4353,6 +4729,10 @@
     {
      "w": "titillate",
      "m": "excite pleasantly"
+    },
+    {
+     "w": "captivate",
+     "m": "hold someone's full attention by charm"
     }
    ],
    "gaps": [
@@ -4548,6 +4928,14 @@
     {
      "w": "chemical",
      "m": "of chemistry"
+    },
+    {
+     "w": "quixotic",
+     "m": "noble but wildly unrealistic"
+    },
+    {
+     "w": "utopian",
+     "m": "aiming for a perfect but unlikely world"
     }
    ],
    "gaps": [
@@ -4782,6 +5170,10 @@
     {
      "w": "heckle",
      "m": "interrupt with jeers"
+    },
+    {
+     "w": "belittle",
+     "m": "make someone or something seem unimportant"
     }
    ],
    "gaps": [
@@ -4895,7 +5287,12 @@
      "m": "gentle, not severe"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "implacable",
+     "m": "unable to be calmed or appeased"
+    }
+   ],
    "gaps": [
     "The school's ___ rules banned talking at lunch, and any smile was punished with detention.",
     "Critics called the fines ___: a month's wages for dropping a sweet wrapper."
@@ -4971,6 +5368,14 @@
     {
      "w": "maven",
      "m": "an expert"
+    },
+    {
+     "w": "malcontent",
+     "m": "a person always dissatisfied and ready to rebel"
+    },
+    {
+     "w": "provocateur",
+     "m": "someone who deliberately stirs up trouble"
     }
    ],
    "gaps": [
@@ -5301,6 +5706,14 @@
     {
      "w": "quizzical",
      "m": "puzzled, questioning"
+    },
+    {
+     "w": "fanciful",
+     "m": "imaginative but unrealistic"
+    },
+    {
+     "w": "chimerical",
+     "m": "wildly fanciful; imaginary"
     }
    ],
    "gaps": [
@@ -5335,6 +5748,10 @@
     {
      "w": "eggcorn",
      "m": "misheard phrase that makes sense"
+    },
+    {
+     "w": "faux-pas",
+     "m": "an embarrassing social blunder"
     }
    ],
    "gaps": [
@@ -5422,6 +5839,14 @@
     {
      "w": "utilitarian",
      "m": "practical rather than pretty"
+    },
+    {
+     "w": "fanciful",
+     "m": "imaginative but unrealistic"
+    },
+    {
+     "w": "chimerical",
+     "m": "wildly fanciful; imaginary"
     }
    ],
    "gaps": [
@@ -5510,7 +5935,20 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "cad",
+     "m": "a man who treats others, esp. women, badly"
+    },
+    {
+     "w": "bounder",
+     "m": "a dishonourable man (dated)"
+    },
+    {
+     "w": "rotter",
+     "m": "a nasty, unkind person"
+    }
+   ],
    "gaps": [
     "The office ___ flirted with every new employee and had a different date each Friday.",
     "Everyone warned her about the old ___ who charmed women, then dropped them within a week."
@@ -5561,6 +5999,10 @@
     {
      "w": "gargoyle",
      "m": "carved stone monster"
+    },
+    {
+     "w": "capacious",
+     "m": "having lots of space inside; roomy"
     }
    ],
    "gaps": [
@@ -5642,6 +6084,10 @@
     {
      "w": "ponder",
      "m": "think carefully"
+    },
+    {
+     "w": "kowtow",
+     "m": "act too humbly and obediently"
     }
    ],
    "gaps": [
@@ -5729,6 +6175,14 @@
     {
      "w": "iconic",
      "m": "famous and symbolic"
+    },
+    {
+     "w": "cryptic",
+     "m": "mysterious and hard to understand"
+    },
+    {
+     "w": "gnomic",
+     "m": "short, wise and often puzzling"
     }
    ],
    "gaps": [
@@ -5784,6 +6238,10 @@
     {
      "w": "sparse",
      "m": "thinly spread"
+    },
+    {
+     "w": "abstinent",
+     "m": "refraining, esp. from alcohol or sex"
     }
    ],
    "gaps": [
@@ -5882,6 +6340,18 @@
     {
      "w": "beldam",
      "m": "an old hag"
+    },
+    {
+     "w": "maelstrom",
+     "m": "a violent whirlpool; wild turmoil"
+    },
+    {
+     "w": "turmoil",
+     "m": "state of great confusion"
+    },
+    {
+     "w": "tumult",
+     "m": "uproar, confused disorder"
     }
    ],
    "gaps": [
@@ -5917,6 +6387,10 @@
     {
      "w": "philander",
      "m": "have casual love affairs"
+    },
+    {
+     "w": "gravitate",
+     "m": "be drawn steadily toward something"
     }
    ],
    "gaps": [
@@ -5952,6 +6426,10 @@
     {
      "w": "hijack",
      "m": "seize control of a vehicle"
+    },
+    {
+     "w": "manipulate",
+     "m": "control or influence someone cleverly or unfairly"
     }
    ],
    "gaps": [
@@ -6044,6 +6522,10 @@
     {
      "w": "bizarre",
      "m": "very strange"
+    },
+    {
+     "w": "cryptic",
+     "m": "mysterious and hard to understand"
     }
    ],
    "gaps": [
@@ -6133,6 +6615,22 @@
     {
      "w": "sartorial",
      "m": "about tailoring or clothes"
+    },
+    {
+     "w": "acerbic",
+     "m": "sharp and biting in tone or wit"
+    },
+    {
+     "w": "caustic",
+     "m": "bitingly critical"
+    },
+    {
+     "w": "mordant",
+     "m": "sharply sarcastic"
+    },
+    {
+     "w": "cutting",
+     "m": "hurtfully sharp"
     }
    ],
    "gaps": [
@@ -6308,6 +6806,22 @@
     {
      "w": "jeremiah",
      "m": "a prophet of doom"
+    },
+    {
+     "w": "polemic",
+     "m": "a fierce spoken or written attack on an idea"
+    },
+    {
+     "w": "monologue",
+     "m": "a long speech by one person"
+    },
+    {
+     "w": "diatribe",
+     "m": "bitter verbal attack"
+    },
+    {
+     "w": "tirade",
+     "m": "long angry speech"
     }
    ],
    "gaps": [
@@ -6342,7 +6856,12 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "coquette",
+     "m": "a woman who flirts playfully"
+    }
+   ],
    "gaps": [
     "In the old story, the scheming queen was cast as a wicked ___, plotting behind the king's back.",
     "The gossip columnist branded her a ___ for flirting, lying and stealing her sister's boyfriend."
@@ -6389,6 +6908,10 @@
     {
      "w": "prodigy",
      "m": "a young genius"
+    },
+    {
+     "w": "munificent",
+     "m": "very generous in giving"
     }
    ],
    "gaps": [
@@ -6549,7 +7072,12 @@
      "m": "small, weak player"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "cryptid",
+     "m": "a creature whose existence is unproven"
+    }
+   ],
    "gaps": [
     "The shipping ___ blocked the entire harbour, towering over the tugboats like a floating skyscraper.",
     "The cargo ship was a ___, longer than three football fields and so heavy it took six tugs to turn."
@@ -6832,6 +7360,14 @@
     {
      "w": "atlas",
      "m": "book of maps"
+    },
+    {
+     "w": "compendium",
+     "m": "a collection of information in one book"
+    },
+    {
+     "w": "compilation",
+     "m": "things gathered together"
     }
    ],
    "gaps": [
@@ -6867,7 +7403,12 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "grotto",
+     "m": "a small, picturesque cave"
+    }
+   ],
    "gaps": [
     "A small desk sat in the ___ by the window, tucked away from the rest of the room.",
     "The statue stood in a shallow ___ in the wall, lit by a single lamp."
@@ -6902,7 +7443,12 @@
      "m": "pure accident"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "synchronicity",
+     "m": "a meaningful coincidence of events"
+    }
+   ],
    "gaps": [
     "When our paths crossed in a foreign airport after ten years, we called it ___.",
     "Was it ___ or coincidence, she wondered, that she met her husband at the one party she nearly skipped?"
@@ -7088,6 +7634,10 @@
     {
      "w": "satyr",
      "m": "lustful woodland god"
+    },
+    {
+     "w": "grandee",
+     "m": "a person of high rank or influence"
     }
    ],
    "gaps": [
@@ -7136,6 +7686,18 @@
     {
      "w": "dilly-dally",
      "m": "dawdle, waste time"
+    },
+    {
+     "w": "berserk",
+     "m": "wild with uncontrolled rage or frenzy"
+    },
+    {
+     "w": "crazed",
+     "m": "wildly mad"
+    },
+    {
+     "w": "frenzied",
+     "m": "wildly out of control"
     }
    ],
    "gaps": [
@@ -7207,6 +7769,18 @@
     {
      "w": "apparatchik",
      "m": "loyal party official"
+    },
+    {
+     "w": "grandee",
+     "m": "a person of high rank or influence"
+    },
+    {
+     "w": "dignitary",
+     "m": "person of high rank"
+    },
+    {
+     "w": "bigwig",
+     "m": "important person"
     }
    ],
    "gaps": [
@@ -7281,7 +7855,16 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "honcho",
+     "m": "the person in charge; the boss"
+    },
+    {
+     "w": "bigwig",
+     "m": "important person"
+    }
+   ],
    "gaps": [
     "The film ___ owned six studios and could make or break any actor's career.",
     "Starting from one corner shop, she became a property ___ with a skyline of towers."
@@ -7364,7 +7947,12 @@
      "m": "stand up against"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "pander",
+     "m": "indulge someone's base wishes to please"
+    }
+   ],
    "gaps": [
     "I won't ___ to anyone, bowing and scraping and laughing at the boss's every joke.",
     "The courtiers had to ___ before the emperor, pressing their foreheads to the floor."
@@ -7410,6 +7998,10 @@
     {
      "w": "totem",
      "m": "a sacred emblem"
+    },
+    {
+     "w": "sacrosanct",
+     "m": "too important to be changed or touched"
     }
    ],
    "gaps": [
@@ -7454,6 +8046,14 @@
     {
      "w": "boondoggle",
      "m": "wasteful, pointless project"
+    },
+    {
+     "w": "hinterland",
+     "m": "the remote area behind a coast or city"
+    },
+    {
+     "w": "backcountry",
+     "m": "remote, thinly settled area"
     }
    ],
    "gaps": [
@@ -7615,6 +8215,10 @@
     {
      "w": "poncho",
      "m": "blanket-like cloak"
+    },
+    {
+     "w": "mogul",
+     "m": "a very rich, powerful business person"
     }
    ],
    "gaps": [
@@ -7781,6 +8385,10 @@
     {
      "w": "debutante",
      "m": "young woman entering society"
+    },
+    {
+     "w": "poseur",
+     "m": "someone who puts on airs to impress"
     }
    ],
    "gaps": [
@@ -7865,6 +8473,18 @@
     {
      "w": "piccolo",
      "m": "small flute"
+    },
+    {
+     "w": "frailty",
+     "m": "weakness of body or character"
+    },
+    {
+     "w": "infraction",
+     "m": "a breaking of a rule or law"
+    },
+    {
+     "w": "faux-pas",
+     "m": "an embarrassing social blunder"
     }
    ],
    "gaps": [
@@ -7916,6 +8536,26 @@
     {
      "w": "grandeur",
      "m": "splendour"
+    },
+    {
+     "w": "doyen",
+     "m": "the most respected senior member of a field"
+    },
+    {
+     "w": "mandarin",
+     "m": "a powerful senior official"
+    },
+    {
+     "w": "plutocrat",
+     "m": "a person with power because of wealth"
+    },
+    {
+     "w": "satrap",
+     "m": "a provincial governor under a higher ruler"
+    },
+    {
+     "w": "magnate",
+     "m": "wealthy, powerful businessperson"
     }
    ],
    "gaps": [
@@ -7984,6 +8624,10 @@
     {
      "w": "bravura",
      "m": "brilliant skill and flair"
+    },
+    {
+     "w": "chutzpah",
+     "m": "shameless nerve; cheeky boldness"
     }
    ],
    "gaps": [
@@ -8126,6 +8770,18 @@
     {
      "w": "bravado",
      "m": "bold show to impress"
+    },
+    {
+     "w": "aplomb",
+     "m": "calm self-assurance, esp. when tested"
+    },
+    {
+     "w": "verve",
+     "m": "energy and enthusiasm, esp. in art"
+    },
+    {
+     "w": "elan",
+     "m": "energy, style and enthusiasm"
     }
    ],
    "gaps": [

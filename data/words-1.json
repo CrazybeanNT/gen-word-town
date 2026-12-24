@@ -439,6 +439,26 @@
     {
      "w": "malignant",
      "m": "very harmful; cancerous"
+    },
+    {
+     "w": "diabolical",
+     "m": "devilishly wicked; or appallingly bad"
+    },
+    {
+     "w": "despicable",
+     "m": "deserving hatred and contempt"
+    },
+    {
+     "w": "obnoxious",
+     "m": "extremely unpleasant or annoying"
+    },
+    {
+     "w": "wicked",
+     "m": "evil, morally wrong"
+    },
+    {
+     "w": "fiendish",
+     "m": "cruel and wicked"
     }
    ],
    "gaps": [
@@ -615,6 +635,10 @@
     {
      "w": "malpractice",
      "m": "negligence by a professional"
+    },
+    {
+     "w": "perfidy",
+     "m": "deliberate betrayal of trust"
     }
    ],
    "gaps": [
@@ -743,6 +767,22 @@
     {
      "w": "discontent",
      "m": "feeling of dissatisfaction"
+    },
+    {
+     "w": "maverick",
+     "m": "an independent thinker who goes against the group"
+    },
+    {
+     "w": "provocateur",
+     "m": "someone who deliberately stirs up trouble"
+    },
+    {
+     "w": "agitator",
+     "m": "one who stirs up unrest"
+    },
+    {
+     "w": "troublemaker",
+     "m": "one who causes trouble"
     }
    ],
    "gaps": [
@@ -790,6 +830,18 @@
     {
      "w": "beneficial",
      "m": "having a good effect"
+    },
+    {
+     "w": "magnanimous",
+     "m": "generous and forgiving, esp. to a rival"
+    },
+    {
+     "w": "gracious",
+     "m": "kind and courteous"
+    },
+    {
+     "w": "big-hearted",
+     "m": "kind and generous"
     }
    ],
    "gaps": [
@@ -1125,6 +1177,14 @@
     {
      "w": "adverse",
      "m": "harmful or unfavourable"
+    },
+    {
+     "w": "fractious",
+     "m": "irritable and quarrelsome"
+    },
+    {
+     "w": "quarrelsome",
+     "m": "often arguing"
     }
    ],
    "gaps": [
@@ -1247,6 +1307,10 @@
     {
      "w": "vertical",
      "m": "straight up and down"
+    },
+    {
+     "w": "serpentine",
+     "m": "winding and twisting like a snake"
     }
    ],
    "gaps": [
@@ -1299,6 +1363,22 @@
     {
      "w": "controversial",
      "m": "causing heated debate"
+    },
+    {
+     "w": "unequivocal",
+     "m": "leaving no doubt; clear and absolute"
+    },
+    {
+     "w": "unambiguous",
+     "m": "having only one meaning"
+    },
+    {
+     "w": "categorical",
+     "m": "absolute, without exception"
+    },
+    {
+     "w": "clear-cut",
+     "m": "plain and definite"
     }
    ],
    "gaps": [
@@ -1351,6 +1431,10 @@
     {
      "w": "insidious",
      "m": "spreading harm subtly"
+    },
+    {
+     "w": "despicable",
+     "m": "deserving hatred and contempt"
     }
    ],
    "gaps": [
@@ -1697,6 +1781,10 @@
     {
      "w": "perjury",
      "m": "lying under oath"
+    },
+    {
+     "w": "malfeasance",
+     "m": "wrongdoing, esp. by a public official"
     }
    ],
    "gaps": [
@@ -1850,6 +1938,18 @@
     {
      "w": "munificent",
      "m": "very generous with money"
+    },
+    {
+     "w": "benevolent",
+     "m": "kind and well-meaning"
+    },
+    {
+     "w": "kind",
+     "m": "caring and considerate"
+    },
+    {
+     "w": "altruistic",
+     "m": "selflessly caring for others"
     }
    ],
    "gaps": [
@@ -1901,6 +2001,10 @@
     {
      "w": "equity",
      "m": "fairness"
+    },
+    {
+     "w": "gravitas",
+     "m": "dignified seriousness"
     }
    ],
    "gaps": [
@@ -1977,6 +2081,10 @@
     {
      "w": "animation",
      "m": "liveliness"
+    },
+    {
+     "w": "displeasure",
+     "m": "annoyance or disapproval"
     }
    ],
    "gaps": [
@@ -2114,6 +2222,10 @@
     {
      "w": "anonymity",
      "m": "being unknown by name"
+    },
+    {
+     "w": "displeasure",
+     "m": "annoyance or disapproval"
     }
    ],
    "gaps": [
@@ -2238,6 +2350,10 @@
     {
      "w": "obsequies",
      "m": "funeral rites"
+    },
+    {
+     "w": "fulsome",
+     "m": "excessively flattering; overdone"
     }
    ],
    "gaps": [
@@ -2293,6 +2409,18 @@
     {
      "w": "inconsiderate",
      "m": "thoughtless of others"
+    },
+    {
+     "w": "moot",
+     "m": "no longer worth debating; academic"
+    },
+    {
+     "w": "innocuous",
+     "m": "harmless; inoffensive"
+    },
+    {
+     "w": "superfluous",
+     "m": "more than is needed; unnecessary"
     }
    ],
    "gaps": [
@@ -2413,6 +2541,10 @@
     {
      "w": "secular",
      "m": "not religious"
+    },
+    {
+     "w": "internecine",
+     "m": "(of conflict) within a group, harming it"
     }
    ],
    "gaps": [
@@ -2765,6 +2897,10 @@
     {
      "w": "verdict",
      "m": "decision in a court case"
+    },
+    {
+     "w": "precept",
+     "m": "a rule or principle for behaviour"
     }
    ],
    "gaps": [
@@ -2919,6 +3055,26 @@
     {
      "w": "edict",
      "m": "official order"
+    },
+    {
+     "w": "tenet",
+     "m": "a core belief or principle"
+    },
+    {
+     "w": "truism",
+     "m": "a statement so obvious it's hardly worth saying"
+    },
+    {
+     "w": "epigram",
+     "m": "a short, witty saying"
+    },
+    {
+     "w": "aphorism",
+     "m": "short, wise saying"
+    },
+    {
+     "w": "platitude",
+     "m": "dull, overused remark"
     }
    ],
    "gaps": [
@@ -3318,6 +3474,18 @@
     {
      "w": "retrospective",
      "m": "looking back on the past"
+    },
+    {
+     "w": "antediluvian",
+     "m": "ridiculously old-fashioned"
+    },
+    {
+     "w": "antiquated",
+     "m": "old-fashioned, outdated"
+    },
+    {
+     "w": "outmoded",
+     "m": "no longer in fashion"
     }
    ],
    "gaps": [
@@ -3569,6 +3737,10 @@
     {
      "w": "precise",
      "m": "exact and accurate"
+    },
+    {
+     "w": "gnomic",
+     "m": "short, wise and often puzzling"
     }
    ],
    "gaps": [
@@ -3743,6 +3915,18 @@
     {
      "w": "decisive",
      "m": "settling things firmly"
+    },
+    {
+     "w": "acerbic",
+     "m": "sharp and biting in tone or wit"
+    },
+    {
+     "w": "scathing",
+     "m": "harshly, bitterly critical"
+    },
+    {
+     "w": "cutting",
+     "m": "hurtfully sharp"
     }
    ],
    "gaps": [
@@ -3816,6 +4000,10 @@
     {
      "w": "exorcise",
      "m": "drive out an evil spirit"
+    },
+    {
+     "w": "jettison",
+     "m": "to throw away or abandon"
     }
    ],
    "gaps": [
@@ -3914,6 +4102,30 @@
     {
      "w": "rejected",
      "m": "turned down"
+    },
+    {
+     "w": "forlorn",
+     "m": "lonely, sad and abandoned"
+    },
+    {
+     "w": "pensive",
+     "m": "deep in thought, often sadly"
+    },
+    {
+     "w": "aggrieved",
+     "m": "resentful at being treated unfairly"
+    },
+    {
+     "w": "desolate",
+     "m": "lonely and miserable"
+    },
+    {
+     "w": "woebegone",
+     "m": "looking sad"
+    },
+    {
+     "w": "wretched",
+     "m": "in a very unhappy state"
     }
    ],
    "gaps": [
@@ -4087,6 +4299,10 @@
     {
      "w": "jetsam",
      "m": "goods thrown overboard"
+    },
+    {
+     "w": "excise",
+     "m": "to cut out, esp. surgically or from a text"
     }
    ],
    "gaps": [
@@ -4276,6 +4492,14 @@
     {
      "w": "apprehensive",
      "m": "anxious about what's coming"
+    },
+    {
+     "w": "dejected",
+     "m": "sad and dispirited"
+    },
+    {
+     "w": "forlorn",
+     "m": "lonely, sad and abandoned"
     }
    ],
    "gaps": [
@@ -4315,6 +4539,14 @@
     {
      "w": "addendum",
      "m": "extra section added to a text"
+    },
+    {
+     "w": "almanac",
+     "m": "a yearly book of calendars, data and forecasts"
+    },
+    {
+     "w": "tome",
+     "m": "a large, heavy, usually scholarly book"
     }
    ],
    "gaps": [
@@ -4853,6 +5085,10 @@
     {
      "w": "simile",
      "m": "comparison using like or as"
+    },
+    {
+     "w": "anthropoid",
+     "m": "resembling a human in form"
     }
    ],
    "gaps": [
@@ -5028,6 +5264,14 @@
     {
      "w": "reptilian",
      "m": "like a reptile; cold"
+    },
+    {
+     "w": "vertiginous",
+     "m": "dizzyingly high or steep"
+    },
+    {
+     "w": "precipitous",
+     "m": "dangerously steep or sudden"
     }
    ],
    "gaps": [
@@ -5083,6 +5327,14 @@
     {
      "w": "egregious",
      "m": "outstandingly bad"
+    },
+    {
+     "w": "jovial",
+     "m": "cheerful and friendly"
+    },
+    {
+     "w": "genial",
+     "m": "friendly and cheerful"
     }
    ],
    "gaps": [
@@ -5135,6 +5387,54 @@
     {
      "w": "gregarious",
      "m": "fond of company"
+    },
+    {
+     "w": "execrable",
+     "m": "extremely bad or unpleasant"
+    },
+    {
+     "w": "despicable",
+     "m": "deserving hatred and contempt"
+    },
+    {
+     "w": "unconscionable",
+     "m": "outrageously unfair or immoral"
+    },
+    {
+     "w": "diabolical",
+     "m": "devilishly wicked; or appallingly bad"
+    },
+    {
+     "w": "repugnant",
+     "m": "extremely distasteful; disgusting"
+    },
+    {
+     "w": "obnoxious",
+     "m": "extremely unpleasant or annoying"
+    },
+    {
+     "w": "grievous",
+     "m": "very serious and causing great harm"
+    },
+    {
+     "w": "appalling",
+     "m": "shockingly bad"
+    },
+    {
+     "w": "inexcusable",
+     "m": "too bad to be excused"
+    },
+    {
+     "w": "indefensible",
+     "m": "cannot be defended"
+    },
+    {
+     "w": "grave",
+     "m": "very serious"
+    },
+    {
+     "w": "serious",
+     "m": "significant and worrying"
     }
    ],
    "gaps": [
@@ -5453,6 +5753,18 @@
     {
      "w": "pecuniary",
      "m": "relating to money"
+    },
+    {
+     "w": "preternatural",
+     "m": "beyond what is normal or natural"
+    },
+    {
+     "w": "endemic",
+     "m": "native to, or common in, one place"
+    },
+    {
+     "w": "grotesque",
+     "m": "comically or repulsively ugly or distorted"
     }
    ],
    "gaps": [
@@ -5593,6 +5905,50 @@
     {
      "w": "pungent",
      "m": "sharp, strong (smell)"
+    },
+    {
+     "w": "execrable",
+     "m": "extremely bad or unpleasant"
+    },
+    {
+     "w": "despicable",
+     "m": "deserving hatred and contempt"
+    },
+    {
+     "w": "unconscionable",
+     "m": "outrageously unfair or immoral"
+    },
+    {
+     "w": "egregious",
+     "m": "outstandingly bad; shocking"
+    },
+    {
+     "w": "diabolical",
+     "m": "devilishly wicked; or appallingly bad"
+    },
+    {
+     "w": "obnoxious",
+     "m": "extremely unpleasant or annoying"
+    },
+    {
+     "w": "odious",
+     "m": "hateful"
+    },
+    {
+     "w": "offensive",
+     "m": "causing offence"
+    },
+    {
+     "w": "vile",
+     "m": "wicked and disgusting"
+    },
+    {
+     "w": "objectionable",
+     "m": "unpleasant, offensive"
+    },
+    {
+     "w": "loathsome",
+     "m": "causing hatred"
     }
    ],
    "gaps": [
@@ -5644,6 +6000,14 @@
     {
      "w": "impute",
      "m": "attribute blame to"
+    },
+    {
+     "w": "belittle",
+     "m": "make someone or something seem unimportant"
+    },
+    {
+     "w": "disparage",
+     "m": "speak of as worthless"
     }
    ],
    "gaps": [
@@ -5695,6 +6059,38 @@
     {
      "w": "belligerent",
      "m": "hostile, eager to fight"
+    },
+    {
+     "w": "refractory",
+     "m": "stubborn and hard to control"
+    },
+    {
+     "w": "fractious",
+     "m": "irritable and quarrelsome"
+    },
+    {
+     "w": "wayward",
+     "m": "hard to control; straying from what is right"
+    },
+    {
+     "w": "recalcitrant",
+     "m": "resisting authority"
+    },
+    {
+     "w": "unruly",
+     "m": "disorderly"
+    },
+    {
+     "w": "wilful",
+     "m": "deliberate"
+    },
+    {
+     "w": "disobedient",
+     "m": "refusing to obey"
+    },
+    {
+     "w": "obstinate",
+     "m": "stubborn"
     }
    ],
    "gaps": [
@@ -5807,7 +6203,16 @@
      "m": "kind and pleasant"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "aggrieved",
+     "m": "resentful at being treated unfairly"
+    },
+    {
+     "w": "obnoxious",
+     "m": "extremely unpleasant or annoying"
+    }
+   ],
    "gaps": [
     "A ___ customer shouted at the staff and slammed his fist on the counter.",
     "The ___ toddler hit and kicked everyone at the party."
@@ -5934,6 +6339,10 @@
     {
      "w": "homily",
      "m": "moral lecture or sermon"
+    },
+    {
+     "w": "jeremiad",
+     "m": "a long, mournful complaint or lament"
     }
    ],
    "gaps": [
@@ -6040,6 +6449,10 @@
     {
      "w": "circumscribe",
      "m": "limit, restrict"
+    },
+    {
+     "w": "conscientious",
+     "m": "careful to do work thoroughly and well"
     }
    ],
    "gaps": [
@@ -6176,6 +6589,14 @@
     {
      "w": "specious",
      "m": "plausible but false"
+    },
+    {
+     "w": "apocryphal",
+     "m": "widely told but probably untrue"
+    },
+    {
+     "w": "fanciful",
+     "m": "imaginative but unrealistic"
     }
    ],
    "gaps": [
@@ -6227,6 +6648,14 @@
     {
      "w": "spacious",
      "m": "having lots of room"
+    },
+    {
+     "w": "apocryphal",
+     "m": "widely told but probably untrue"
+    },
+    {
+     "w": "erroneous",
+     "m": "wrong; based on a mistake"
     }
    ],
    "gaps": [
@@ -6346,6 +6775,14 @@
     {
      "w": "despite",
      "m": "in spite of"
+    },
+    {
+     "w": "furlough",
+     "m": "leave of absence, esp. for soldiers"
+    },
+    {
+     "w": "leave",
+     "m": "give in a will"
     }
    ],
    "gaps": [
@@ -6394,6 +6831,50 @@
     {
      "w": "despotic",
      "m": "ruling with cruel total power"
+    },
+    {
+     "w": "malevolent",
+     "m": "wishing harm on others"
+    },
+    {
+     "w": "execrable",
+     "m": "extremely bad or unpleasant"
+    },
+    {
+     "w": "unconscionable",
+     "m": "outrageously unfair or immoral"
+    },
+    {
+     "w": "egregious",
+     "m": "outstandingly bad; shocking"
+    },
+    {
+     "w": "diabolical",
+     "m": "devilishly wicked; or appallingly bad"
+    },
+    {
+     "w": "repugnant",
+     "m": "extremely distasteful; disgusting"
+    },
+    {
+     "w": "obnoxious",
+     "m": "extremely unpleasant or annoying"
+    },
+    {
+     "w": "perfidious",
+     "m": "deceitful and disloyal"
+    },
+    {
+     "w": "wicked",
+     "m": "evil, morally wrong"
+    },
+    {
+     "w": "odious",
+     "m": "hateful"
+    },
+    {
+     "w": "abhorrent",
+     "m": "hateful, disgusting"
     }
    ],
    "gaps": [
@@ -6496,6 +6977,26 @@
     {
      "w": "pertinent",
      "m": "relevant to the matter"
+    },
+    {
+     "w": "impolitic",
+     "m": "unwise; likely to cause trouble"
+    },
+    {
+     "w": "gauche",
+     "m": "socially awkward and tactless"
+    },
+    {
+     "w": "churlish",
+     "m": "rude and ungracious"
+    },
+    {
+     "w": "rude",
+     "m": "impolite"
+    },
+    {
+     "w": "impolite",
+     "m": "not polite"
     }
    ],
    "gaps": [
@@ -6582,6 +7083,10 @@
     {
      "w": "tenant",
      "m": "person who rents a place"
+    },
+    {
+     "w": "dictum",
+     "m": "a formal pronouncement or saying"
     }
    ],
    "gaps": [
@@ -6625,6 +7130,10 @@
     {
      "w": "abstemious",
      "m": "eats and drinks sparingly"
+    },
+    {
+     "w": "spartan",
+     "m": "plain and simple, without comfort"
     }
    ],
    "gaps": [
@@ -6753,6 +7262,10 @@
     {
      "w": "revenue",
      "m": "income"
+    },
+    {
+     "w": "coterie",
+     "m": "a small, exclusive group of people"
     }
    ],
    "gaps": [
@@ -6791,6 +7304,10 @@
     {
      "w": "subsistence",
      "m": "bare minimum to live on"
+    },
+    {
+     "w": "succour",
+     "m": "help and support in hard times"
     }
    ],
    "gaps": [
@@ -6880,6 +7397,10 @@
     {
      "w": "innocent",
      "m": "not guilty"
+    },
+    {
+     "w": "inconsequential",
+     "m": "not important; trivial"
     }
    ],
    "gaps": [
@@ -6931,6 +7452,14 @@
     {
      "w": "obnoxious",
      "m": "extremely unpleasant"
+    },
+    {
+     "w": "pungent",
+     "m": "having a sharp, strong smell or taste"
+    },
+    {
+     "w": "acrid",
+     "m": "harsh and bitter to smell or taste"
     }
    ],
    "gaps": [
@@ -6986,6 +7515,62 @@
     {
      "w": "noxious",
      "m": "harmful or poisonous"
+    },
+    {
+     "w": "malevolent",
+     "m": "wishing harm on others"
+    },
+    {
+     "w": "belligerent",
+     "m": "hostile; or (of a nation) engaged in war"
+    },
+    {
+     "w": "execrable",
+     "m": "extremely bad or unpleasant"
+    },
+    {
+     "w": "despicable",
+     "m": "deserving hatred and contempt"
+    },
+    {
+     "w": "unconscionable",
+     "m": "outrageously unfair or immoral"
+    },
+    {
+     "w": "egregious",
+     "m": "outstandingly bad; shocking"
+    },
+    {
+     "w": "diabolical",
+     "m": "devilishly wicked; or appallingly bad"
+    },
+    {
+     "w": "repugnant",
+     "m": "extremely distasteful; disgusting"
+    },
+    {
+     "w": "presumptuous",
+     "m": "overstepping limits; too bold"
+    },
+    {
+     "w": "uncouth",
+     "m": "rude and lacking good manners"
+    },
+    {
+     "w": "boorish",
+     "m": "rough and bad-mannered"
+    },
+    {
+     "w": "repulsive",
+     "m": "causing disgust"
+    },
+    {
+     "w": "disgusting",
+     "m": "causing strong dislike"
+    },
+    {
+     "w": "loathsome",
+     "m": "causing hatred"
     }
    ],
    "gaps": [
@@ -7030,6 +7615,10 @@
     {
      "w": "insidious",
      "m": "spreading harm by stealth"
+    },
+    {
+     "w": "invidious",
+     "m": "unfair and likely to cause resentment"
     }
    ],
    "gaps": [
@@ -7060,7 +7649,20 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "fractious",
+     "m": "irritable and quarrelsome"
+    },
+    {
+     "w": "sectarian",
+     "m": "rigidly loyal to one sect and hostile to others"
+    },
+    {
+     "w": "factional",
+     "m": "of a faction in conflict"
+    }
+   ],
    "gaps": [
     "The party's ___ feuds destroyed it from within, with members attacking one another.",
     "The ___ battles between departments wasted more time than any competitor ever did."
@@ -7548,6 +8150,10 @@
     {
      "w": "mortality",
      "m": "being subject to death"
+    },
+    {
+     "w": "chagrin",
+     "m": "annoyed embarrassment or disappointment"
     }
    ],
    "gaps": [
@@ -7688,6 +8294,10 @@
     {
      "w": "elicit",
      "m": "draw out a response"
+    },
+    {
+     "w": "recapitulate",
+     "m": "sum up the main points again"
     }
    ],
    "gaps": [
@@ -7743,6 +8353,10 @@
     {
      "w": "pallid",
      "m": "pale, lacking colour"
+    },
+    {
+     "w": "diaphanous",
+     "m": "so fine and light it's almost see-through"
     }
    ],
    "gaps": [
@@ -7876,6 +8490,10 @@
     {
      "w": "luminous",
      "m": "giving off light"
+    },
+    {
+     "w": "doyen",
+     "m": "the most respected senior member of a field"
     }
    ],
    "gaps": [
@@ -8033,6 +8651,10 @@
     {
      "w": "lacklustre",
      "m": "dull, lacking energy"
+    },
+    {
+     "w": "cachet",
+     "m": "prestige that makes something admired"
     }
    ],
    "gaps": [
@@ -8423,6 +9045,14 @@
     {
      "w": "aphorism",
      "m": "short witty saying"
+    },
+    {
+     "w": "dictum",
+     "m": "a formal pronouncement or saying"
+    },
+    {
+     "w": "saying",
+     "m": "well-known phrase"
     }
    ],
    "gaps": [

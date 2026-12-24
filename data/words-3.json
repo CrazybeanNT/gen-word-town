@@ -41,6 +41,26 @@
     {
      "w": "acrid",
      "m": "harsh and bitter in smell"
+    },
+    {
+     "w": "sardonic",
+     "m": "grimly mocking or cynical"
+    },
+    {
+     "w": "incisive",
+     "m": "sharp, clear and to the point"
+    },
+    {
+     "w": "pungent",
+     "m": "having a sharp, strong smell or taste"
+    },
+    {
+     "w": "sharp",
+     "m": "quick and perceptive"
+    },
+    {
+     "w": "sarcastic",
+     "m": "cuttingly mocking"
     }
    ],
    "gaps": [
@@ -263,6 +283,10 @@
     {
      "w": "arid",
      "m": "very dry"
+    },
+    {
+     "w": "noxious",
+     "m": "harmful or poisonous; very unpleasant"
     }
    ],
    "gaps": [
@@ -530,6 +554,18 @@
     {
      "w": "erratic",
      "m": "unpredictable, irregular"
+    },
+    {
+     "w": "apocryphal",
+     "m": "widely told but probably untrue"
+    },
+    {
+     "w": "specious",
+     "m": "seemingly true but actually false"
+    },
+    {
+     "w": "fallacious",
+     "m": "based on false reasoning"
     }
    ],
    "gaps": [
@@ -782,6 +818,10 @@
     {
      "w": "extraneous",
      "m": "irrelevant; from outside"
+    },
+    {
+     "w": "decadent",
+     "m": "self-indulgent; luxurious to excess"
     }
    ],
    "gaps": [
@@ -955,6 +995,18 @@
     {
      "w": "placate",
      "m": "calm someone's anger"
+    },
+    {
+     "w": "stoic",
+     "m": "enduring pain or hardship without complaint"
+    },
+    {
+     "w": "philosophical",
+     "m": "calm and accepting about setbacks"
+    },
+    {
+     "w": "unruffled",
+     "m": "calm, not upset"
     }
    ],
    "gaps": [
@@ -1045,6 +1097,14 @@
     {
      "w": "impeccable",
      "m": "flawless"
+    },
+    {
+     "w": "draconian",
+     "m": "extremely harsh and severe (of rules)"
+    },
+    {
+     "w": "peremptory",
+     "m": "insisting on instant obedience; brusque"
     }
    ],
    "gaps": [
@@ -1310,6 +1370,34 @@
     {
      "w": "dismay",
      "m": "shock and distress"
+    },
+    {
+     "w": "pique",
+     "m": "irritation from wounded pride"
+    },
+    {
+     "w": "animosity",
+     "m": "strong hostility or dislike"
+    },
+    {
+     "w": "animus",
+     "m": "strong dislike or hostility"
+    },
+    {
+     "w": "antipathy",
+     "m": "a deep-seated dislike"
+    },
+    {
+     "w": "chagrin",
+     "m": "annoyed embarrassment or disappointment"
+    },
+    {
+     "w": "resentment",
+     "m": "bitterness at unfair treatment"
+    },
+    {
+     "w": "vexation",
+     "m": "irritation, frustration"
     }
    ],
    "gaps": [
@@ -1446,6 +1534,10 @@
     {
      "w": "explicit",
      "m": "stated clearly and openly"
+    },
+    {
+     "w": "epithet",
+     "m": "a descriptive nickname; or an insulting word"
     }
    ],
    "gaps": [
@@ -1744,6 +1836,10 @@
     {
      "w": "pleonasm",
      "m": "using more words than needed"
+    },
+    {
+     "w": "panoply",
+     "m": "an impressive, complete range or display"
     }
    ],
    "gaps": [
@@ -1778,6 +1874,22 @@
     {
      "w": "manhandle",
      "m": "handle roughly"
+    },
+    {
+     "w": "shanghai",
+     "m": "trick or force someone into doing something"
+    },
+    {
+     "w": "distort",
+     "m": "twist out of shape; give a false account of"
+    },
+    {
+     "w": "twist",
+     "m": "a bending out of shape"
+    },
+    {
+     "w": "coerce",
+     "m": "force by pressure"
     }
    ],
    "gaps": [
@@ -2077,6 +2189,10 @@
     {
      "w": "transcript",
      "m": "written copy of speech"
+    },
+    {
+     "w": "chronicle",
+     "m": "a record of events in time order"
     }
    ],
    "gaps": [
@@ -2167,6 +2283,18 @@
     {
      "w": "monolith",
      "m": "large single upright stone"
+    },
+    {
+     "w": "jeremiad",
+     "m": "a long, mournful complaint or lament"
+    },
+    {
+     "w": "chronology",
+     "m": "the order in which events happened"
+    },
+    {
+     "w": "epistemology",
+     "m": "the philosophy of what knowledge is"
     }
    ],
    "gaps": [
@@ -2210,6 +2338,14 @@
     {
      "w": "apologiser",
      "m": "one who says sorry"
+    },
+    {
+     "w": "chronology",
+     "m": "the order in which events happened"
+    },
+    {
+     "w": "epistemology",
+     "m": "the philosophy of what knowledge is"
     }
    ],
    "gaps": [
@@ -2257,6 +2393,14 @@
     {
      "w": "elegy",
      "m": "mournful poem for the dead"
+    },
+    {
+     "w": "chronology",
+     "m": "the order in which events happened"
+    },
+    {
+     "w": "epistemology",
+     "m": "the philosophy of what knowledge is"
     }
    ],
    "gaps": [
@@ -2308,6 +2452,14 @@
     {
      "w": "anomalous",
      "m": "abnormal, irregular"
+    },
+    {
+     "w": "chronology",
+     "m": "the order in which events happened"
+    },
+    {
+     "w": "epistemology",
+     "m": "the philosophy of what knowledge is"
     }
    ],
    "gaps": [
@@ -2333,6 +2485,14 @@
     {
      "w": "solecism",
      "m": "grammatical mistake"
+    },
+    {
+     "w": "chronology",
+     "m": "the order in which events happened"
+    },
+    {
+     "w": "epistemology",
+     "m": "the philosophy of what knowledge is"
     }
    ],
    "gaps": [
@@ -2376,6 +2536,14 @@
     {
      "w": "oxymoron",
      "m": "phrase joining opposites"
+    },
+    {
+     "w": "chronology",
+     "m": "the order in which events happened"
+    },
+    {
+     "w": "epistemology",
+     "m": "the philosophy of what knowledge is"
     }
    ],
    "gaps": [
@@ -2411,7 +2579,16 @@
      "m": "old word no longer used"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "chronology",
+     "m": "the order in which events happened"
+    },
+    {
+     "w": "epistemology",
+     "m": "the philosophy of what knowledge is"
+    }
+   ],
    "gaps": [
     "'Hangry' started life as a ___ before everyone began using it.",
     "Every year the dictionary adds a ___ from internet slang, a word nobody used ten years ago."
@@ -2457,6 +2634,14 @@
     {
      "w": "epigraph",
      "m": "quote set at the start of a book"
+    },
+    {
+     "w": "chronology",
+     "m": "the order in which events happened"
+    },
+    {
+     "w": "epistemology",
+     "m": "the philosophy of what knowledge is"
     }
    ],
    "gaps": [
@@ -2504,6 +2689,22 @@
     {
      "w": "epitaph",
      "m": "words on a gravestone"
+    },
+    {
+     "w": "denouement",
+     "m": "the final resolution of a plot"
+    },
+    {
+     "w": "conclusion",
+     "m": "an ending"
+    },
+    {
+     "w": "chronology",
+     "m": "the order in which events happened"
+    },
+    {
+     "w": "epistemology",
+     "m": "the philosophy of what knowledge is"
     }
    ],
    "gaps": [
@@ -2525,7 +2726,16 @@
    "gap": "A professor of ___, she traced how Old English changed across centuries of manuscripts.",
    "syn": [],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "chronology",
+     "m": "the order in which events happened"
+    },
+    {
+     "w": "epistemology",
+     "m": "the philosophy of what knowledge is"
+    }
+   ],
    "gaps": [
     "She studied ___, tracing how words changed through old manuscripts and ancient texts.",
     "A professor of ___ spent years comparing medieval texts to work out how the language had changed."
@@ -2571,6 +2781,18 @@
     {
      "w": "antipathy",
      "m": "strong dislike"
+    },
+    {
+     "w": "nonchalance",
+     "m": "a relaxed, unconcerned manner"
+    },
+    {
+     "w": "malaise",
+     "m": "a vague sense of unease or decline"
+    },
+    {
+     "w": "insouciance",
+     "m": "carefree unconcern"
     }
    ],
    "gaps": [
@@ -2614,6 +2836,10 @@
     {
      "w": "sympathy",
      "m": "pity for someone's trouble"
+    },
+    {
+     "w": "camaraderie",
+     "m": "trust and friendship within a group"
     }
    ],
    "gaps": [
@@ -2665,6 +2891,10 @@
     {
      "w": "apathy",
      "m": "lack of interest"
+    },
+    {
+     "w": "displeasure",
+     "m": "annoyance or disapproval"
     }
    ],
    "gaps": [
@@ -2699,6 +2929,10 @@
     {
      "w": "bathos",
      "m": "sudden fall to the trivial"
+    },
+    {
+     "w": "schmaltz",
+     "m": "excessive sentimentality"
     }
    ],
    "gaps": [
@@ -3047,6 +3281,26 @@
     {
      "w": "sophisticated",
      "m": "worldly and refined"
+    },
+    {
+     "w": "stoic",
+     "m": "enduring pain or hardship without complaint"
+    },
+    {
+     "w": "placid",
+     "m": "calm and not easily upset"
+    },
+    {
+     "w": "insouciant",
+     "m": "casually unconcerned; carefree"
+    },
+    {
+     "w": "calm",
+     "m": "not agitated"
+    },
+    {
+     "w": "uncomplaining",
+     "m": "not complaining"
     }
    ],
    "gaps": [
@@ -3315,6 +3569,10 @@
     {
      "w": "serendipity",
      "m": "happy chance discovery"
+    },
+    {
+     "w": "kismet",
+     "m": "fate; destiny"
     }
    ],
    "gaps": [
@@ -3404,6 +3662,10 @@
     {
      "w": "chronology",
      "m": "order of events"
+    },
+    {
+     "w": "manuscript",
+     "m": "a book or document before printing"
     }
    ],
    "gaps": [
@@ -3661,6 +3923,14 @@
     {
      "w": "kleptocracy",
      "m": "rule by thieves"
+    },
+    {
+     "w": "oligarchy",
+     "m": "rule by a small, powerful group"
+    },
+    {
+     "w": "polity",
+     "m": "an organised society or state"
     }
    ],
    "gaps": [
@@ -3686,6 +3956,14 @@
     {
      "w": "plutocracy",
      "m": "rule by the rich"
+    },
+    {
+     "w": "oligarchy",
+     "m": "rule by a small, powerful group"
+    },
+    {
+     "w": "polity",
+     "m": "an organised society or state"
     }
    ],
    "gaps": [
@@ -3729,6 +4007,10 @@
     {
      "w": "autocrat",
      "m": "ruler with total power"
+    },
+    {
+     "w": "grandee",
+     "m": "a person of high rank or influence"
     }
    ],
    "gaps": [
@@ -3763,6 +4045,10 @@
     {
      "w": "theology",
      "m": "study of religion"
+    },
+    {
+     "w": "polity",
+     "m": "an organised society or state"
     }
    ],
    "gaps": [
@@ -3806,6 +4092,14 @@
     {
      "w": "autonomy",
      "m": "self-government"
+    },
+    {
+     "w": "monarchy",
+     "m": "rule by a king or queen"
+    },
+    {
+     "w": "polity",
+     "m": "an organised society or state"
     }
    ],
    "gaps": [
@@ -3849,6 +4143,10 @@
     {
      "w": "autocracy",
      "m": "rule by one person"
+    },
+    {
+     "w": "oligarchy",
+     "m": "rule by a small, powerful group"
     }
    ],
    "gaps": [
@@ -3913,6 +4211,10 @@
     {
      "w": "aristocracy",
      "m": "rule by a hereditary elite"
+    },
+    {
+     "w": "polity",
+     "m": "an organised society or state"
     }
    ],
    "gaps": [
@@ -3938,6 +4240,10 @@
     {
      "w": "gerontology",
      "m": "study of ageing"
+    },
+    {
+     "w": "polity",
+     "m": "an organised society or state"
     }
    ],
    "gaps": [
@@ -3963,6 +4269,10 @@
     {
      "w": "technocrat",
      "m": "expert holding power"
+    },
+    {
+     "w": "polity",
+     "m": "an organised society or state"
     }
    ],
    "gaps": [
@@ -3993,6 +4303,22 @@
     {
      "w": "oligopoly",
      "m": "market run by a few firms"
+    },
+    {
+     "w": "plutocracy",
+     "m": "rule by the wealthy"
+    },
+    {
+     "w": "aristocracy",
+     "m": "the noble, highest social class"
+    },
+    {
+     "w": "kleptocracy",
+     "m": "rule by leaders who steal from the state"
+    },
+    {
+     "w": "polity",
+     "m": "an organised society or state"
     }
    ],
    "gaps": [
@@ -4096,6 +4422,10 @@
     {
      "w": "matrimony",
      "m": "marriage"
+    },
+    {
+     "w": "polity",
+     "m": "an organised society or state"
     }
    ],
    "gaps": [
@@ -4134,6 +4464,10 @@
     {
      "w": "stereotype",
      "m": "oversimplified idea of a type"
+    },
+    {
+     "w": "trope",
+     "m": "a familiar theme or device; a figure of speech"
     }
    ],
    "gaps": [
@@ -4293,6 +4627,14 @@
     {
      "w": "oligarchy",
      "m": "rule by a few"
+    },
+    {
+     "w": "autocracy",
+     "m": "rule by one person with total power"
+    },
+    {
+     "w": "polity",
+     "m": "an organised society or state"
     }
    ],
    "gaps": [
@@ -4328,6 +4670,10 @@
     {
      "w": "patrimony",
      "m": "inheritance from a father"
+    },
+    {
+     "w": "polity",
+     "m": "an organised society or state"
     }
    ],
    "gaps": [
@@ -4367,6 +4713,10 @@
     {
      "w": "cartography",
      "m": "map-making"
+    },
+    {
+     "w": "chronograph",
+     "m": "a watch with a built-in stopwatch"
     }
    ],
    "gaps": [
@@ -4405,6 +4755,26 @@
     {
      "w": "epigraph",
      "m": "quote at the start of a book"
+    },
+    {
+     "w": "dictum",
+     "m": "a formal pronouncement or saying"
+    },
+    {
+     "w": "paradox",
+     "m": "a statement that seems to contradict itself"
+    },
+    {
+     "w": "maxim",
+     "m": "short rule for conduct"
+    },
+    {
+     "w": "saying",
+     "m": "well-known phrase"
+    },
+    {
+     "w": "chronograph",
+     "m": "a watch with a built-in stopwatch"
     }
    ],
    "gaps": [
@@ -4430,6 +4800,10 @@
     {
      "w": "epigram",
      "m": "short witty saying"
+    },
+    {
+     "w": "chronograph",
+     "m": "a watch with a built-in stopwatch"
     }
    ],
    "gaps": [
@@ -4460,6 +4834,10 @@
     {
      "w": "historiography",
      "m": "the writing of history"
+    },
+    {
+     "w": "chronograph",
+     "m": "a watch with a built-in stopwatch"
     }
    ],
    "gaps": [
@@ -4485,6 +4863,10 @@
     {
      "w": "lexicon",
      "m": "vocabulary of a language"
+    },
+    {
+     "w": "chronograph",
+     "m": "a watch with a built-in stopwatch"
     }
    ],
    "gaps": [
@@ -4519,6 +4901,14 @@
     {
      "w": "monogram",
      "m": "initials woven into a design"
+    },
+    {
+     "w": "tome",
+     "m": "a large, heavy, usually scholarly book"
+    },
+    {
+     "w": "chronograph",
+     "m": "a watch with a built-in stopwatch"
     }
    ],
    "gaps": [
@@ -4554,6 +4944,10 @@
     {
      "w": "orthodoxy",
      "m": "accepted belief"
+    },
+    {
+     "w": "chronograph",
+     "m": "a watch with a built-in stopwatch"
     }
    ],
    "gaps": [
@@ -4584,6 +4978,10 @@
     {
      "w": "calligraphy",
      "m": "the art of fine handwriting"
+    },
+    {
+     "w": "chronograph",
+     "m": "a watch with a built-in stopwatch"
     }
    ],
    "gaps": [
@@ -4618,6 +5016,10 @@
     {
      "w": "topography",
      "m": "the shape of the land"
+    },
+    {
+     "w": "chronograph",
+     "m": "a watch with a built-in stopwatch"
     }
    ],
    "gaps": [
@@ -4656,6 +5058,10 @@
     {
      "w": "typography",
      "m": "the style of printed type"
+    },
+    {
+     "w": "chronograph",
+     "m": "a watch with a built-in stopwatch"
     }
    ],
    "gaps": [
@@ -4766,6 +5172,18 @@
     {
      "w": "anthropocentric",
      "m": "seeing humans as central"
+    },
+    {
+     "w": "anthropoid",
+     "m": "resembling a human in form"
+    },
+    {
+     "w": "humanoid",
+     "m": "humanlike in shape"
+    },
+    {
+     "w": "manlike",
+     "m": "resembling a human"
     }
    ],
    "gaps": [
@@ -5115,6 +5533,10 @@
     {
      "w": "panorama",
      "m": "wide, sweeping view"
+    },
+    {
+     "w": "plethora",
+     "m": "too much of something; an excess"
     }
    ],
    "gaps": [
@@ -5216,6 +5638,14 @@
     {
      "w": "epidemic",
      "m": "disease spread through one region"
+    },
+    {
+     "w": "outbreak",
+     "m": "sudden spread of disease"
+    },
+    {
+     "w": "plague",
+     "m": "deadly widespread disease"
     }
    ],
    "gaps": [
@@ -5343,6 +5773,10 @@
     {
      "w": "pantheon",
      "m": "all the gods of a people"
+    },
+    {
+     "w": "animism",
+     "m": "belief that objects and nature have souls"
     }
    ],
    "gaps": [
@@ -5424,6 +5858,10 @@
     {
      "w": "dysphoria",
      "m": "deep unease"
+    },
+    {
+     "w": "catharsis",
+     "m": "release of pent-up emotion"
     }
    ],
    "gaps": [
@@ -5604,6 +6042,14 @@
     {
      "w": "dysphonia",
      "m": "difficulty speaking"
+    },
+    {
+     "w": "angst",
+     "m": "deep, vague anxiety or dread"
+    },
+    {
+     "w": "ennui",
+     "m": "listless boredom and dissatisfaction"
     }
    ],
    "gaps": [
@@ -5778,6 +6224,14 @@
     {
      "w": "symphony",
      "m": "long orchestral piece"
+    },
+    {
+     "w": "maelstrom",
+     "m": "a violent whirlpool; wild turmoil"
+    },
+    {
+     "w": "uproar",
+     "m": "loud, angry public protest or noise"
     }
    ],
    "gaps": [
@@ -6080,6 +6534,14 @@
     {
      "w": "agnosticism",
      "m": "view that God can't be known"
+    },
+    {
+     "w": "pantheon",
+     "m": "all the gods of a people"
+    },
+    {
+     "w": "pantheism",
+     "m": "belief that God and nature are one"
     }
    ],
    "gaps": [
@@ -6110,6 +6572,14 @@
     {
      "w": "theosophy",
      "m": "mystical path to God"
+    },
+    {
+     "w": "pantheon",
+     "m": "all the gods of a people"
+    },
+    {
+     "w": "pantheism",
+     "m": "belief that God and nature are one"
     }
    ],
    "gaps": [
@@ -6157,6 +6627,14 @@
     {
      "w": "apostasy",
      "m": "abandoning one's faith"
+    },
+    {
+     "w": "pantheon",
+     "m": "all the gods of a people"
+    },
+    {
+     "w": "pantheism",
+     "m": "belief that God and nature are one"
     }
    ],
    "gaps": [
@@ -6187,6 +6665,10 @@
     {
      "w": "pantheism",
      "m": "belief that God is everything"
+    },
+    {
+     "w": "pantheon",
+     "m": "all the gods of a people"
     }
    ],
    "gaps": [
@@ -6217,6 +6699,14 @@
     {
      "w": "monism",
      "m": "all is one substance"
+    },
+    {
+     "w": "pantheon",
+     "m": "all the gods of a people"
+    },
+    {
+     "w": "pantheism",
+     "m": "belief that God and nature are one"
     }
    ],
    "gaps": [
@@ -6242,6 +6732,14 @@
     {
      "w": "theocracy",
      "m": "rule by priests"
+    },
+    {
+     "w": "pantheon",
+     "m": "all the gods of a people"
+    },
+    {
+     "w": "pantheism",
+     "m": "belief that God and nature are one"
     }
    ],
    "gaps": [
@@ -6281,6 +6779,14 @@
     {
      "w": "deism",
      "m": "belief in a god who doesn't intervene"
+    },
+    {
+     "w": "pantheon",
+     "m": "all the gods of a people"
+    },
+    {
+     "w": "pantheism",
+     "m": "belief that God and nature are one"
     }
    ],
    "gaps": [
@@ -6320,6 +6826,14 @@
     {
      "w": "deify",
      "m": "worship as a god"
+    },
+    {
+     "w": "pantheon",
+     "m": "all the gods of a people"
+    },
+    {
+     "w": "pantheism",
+     "m": "belief that God and nature are one"
     }
    ],
    "gaps": [
@@ -6345,6 +6859,14 @@
     {
      "w": "theology",
      "m": "study of God and religion"
+    },
+    {
+     "w": "pantheon",
+     "m": "all the gods of a people"
+    },
+    {
+     "w": "pantheism",
+     "m": "belief that God and nature are one"
     }
    ],
    "gaps": [
@@ -6388,6 +6910,14 @@
     {
      "w": "defy",
      "m": "openly resist"
+    },
+    {
+     "w": "pantheon",
+     "m": "all the gods of a people"
+    },
+    {
+     "w": "pantheism",
+     "m": "belief that God and nature are one"
     }
    ],
    "gaps": [
@@ -6478,6 +7008,10 @@
     {
      "w": "epidemic",
      "m": "sudden widespread outbreak"
+    },
+    {
+     "w": "peculiar",
+     "m": "belonging only to one person, place or group"
     }
    ],
    "gaps": [
@@ -6705,6 +7239,14 @@
     {
      "w": "endemic",
      "m": "regularly found in an area"
+    },
+    {
+     "w": "pandemic",
+     "m": "a disease spreading across the whole world"
+    },
+    {
+     "w": "global epidemic",
+     "m": "worldwide outbreak"
     }
    ],
    "gaps": [
@@ -6974,6 +7516,14 @@
     {
      "w": "gnome",
      "m": "small garden figure"
+    },
+    {
+     "w": "laconic",
+     "m": "using very few words"
+    },
+    {
+     "w": "concise",
+     "m": "brief but complete; using few words"
     }
    ],
    "gaps": [
@@ -7050,6 +7600,18 @@
     {
      "w": "procrastinate",
      "m": "put off doing something"
+    },
+    {
+     "w": "envisage",
+     "m": "imagine as a future possibility"
+    },
+    {
+     "w": "foresee",
+     "m": "see ahead of time"
+    },
+    {
+     "w": "envision",
+     "m": "picture in the mind"
     }
    ],
    "gaps": [
@@ -7093,6 +7655,10 @@
     {
      "w": "ignominy",
      "m": "public disgrace"
+    },
+    {
+     "w": "bumpkin",
+     "m": "an awkward, unsophisticated country person"
     }
    ],
    "gaps": [
@@ -7163,6 +7729,10 @@
     {
      "w": "misogynist",
      "m": "hater of women"
+    },
+    {
+     "w": "cynic",
+     "m": "someone who believes people act only from self-interest"
     }
    ],
    "gaps": [
@@ -7325,6 +7895,22 @@
     {
      "w": "android",
      "m": "humanlike robot"
+    },
+    {
+     "w": "anthropomorphic",
+     "m": "giving human traits to non-humans"
+    },
+    {
+     "w": "simian",
+     "m": "of or like apes or monkeys"
+    },
+    {
+     "w": "humanlike",
+     "m": "resembling a human"
+    },
+    {
+     "w": "apelike",
+     "m": "like an ape"
     }
    ],
    "gaps": [
