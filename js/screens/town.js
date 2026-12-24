@@ -70,20 +70,20 @@ function update(ctx) {
   const sel = mine.find(p => p.id === ui.sel) || mine.find(p => p.n < C.LEVELS) || mine[0];
   const short = g => groupLabel(data, g);
   const hit = (x, y, w, h, on, mark, fs, lh, aria, bg, color, data, at) =>
-    `<button class="hit" ${data} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" aria-label="${esc(aria)}" aria-pressed="${on}"><span style="background:${bg};color:${color};font-size:${fs}px;line-height:${lh}px${at ? `;position:absolute;left:${at.x - x}px;top:${at.y - y}px;translate:-50% -50%` : ''}">${esc(mark)}</span></button>`;
+    `<button class="hit" ${data} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" aria-label="${esc(aria)}" aria-pressed="${on}">${mark ? `<span style="background:${bg};color:${color};font-size:${fs}px;line-height:${lh}px${at ? `;position:absolute;left:${at.x - x}px;top:${at.y - y}px;translate:-50% -50%` : ''}">${esc(mark)}</span>` : ''}</button>`;
   let hits, info;
   if (island) {
     hits = v.areas.map(a => {
       const on = a.i === picked, bg = a.state === 'done' ? BLUE : a.state === 'cur' ? INK : PAPER, color = a.state === 'done' ? PAPER : a.state === 'cur' ? YELLOW : MUTED;
-      return hit(a.x - 100, a.y - 75, 200, 124, on, on ? (a.i + 1) + ' · ' + AREAS[a.i].name : String(a.i + 1), 32, 44, 'Area ' + (a.i + 1) + ', ' + AREAS[a.i].name, bg, color, `data-act="area" data-a="${a.i}"`);
+      return hit(a.x - 100, a.y - 75, 200, 124, on, on && a.state !== 'fog' ? AREAS[a.i].name : '', 32, 44, a.state === 'fog' ? 'Area in the fog' : AREAS[a.i].name, bg, color, `data-act="area" data-a="${a.i}"`);
     }).join('');
     const st = v.areas[picked].state, ar = vs.area(picked), next = AREAS[picked + 1], left = ar.left;
-    info = { title: (picked + 1) + ' · ' + AREAS[picked].name,
+    info = st === 'fog' ? { title: 'In the fog', chip: 'Surprise', chipBg: PAPER, chipColor: INK, words: '', note: 'Nobody knows what waits here' } : { title: AREAS[picked].name,
       chip: st === 'done' ? 'Complete' : st === 'cur' ? Math.min(ar.mastered, ar.need) + ' / ' + ar.need + ' words' : 'In the fog',
       chipBg: st === 'done' ? BLUE : st === 'cur' ? INK : PAPER, chipColor: st === 'done' ? PAPER : st === 'cur' ? YELLOW : INK,
-      sub: 'Area ' + (picked + 1) + ' of 20' + (AREAS[picked].meaning ? ' · ' + AREAS[picked].meaning : ''),
+      sub: AREAS[picked].meaning || '',
       words: esc(data.areas[picked].map(short).join(' · ')),
-      note: st === 'fog' ? 'Opens when ' + AREAS[picked - 1].name + ' is complete' : next ? (st === 'done' ? 'Lifted the fog on ' + next.name : left + ' more word' + (left === 1 ? '' : 's') + ' lift the fog on ' + next.name) : 'The last area on the island' };
+      note: next ? (st === 'done' ? 'Lifted the fog on ' + next.name : left + ' more word' + (left === 1 ? '' : 's') + ' lift the next fog') : 'The last area on the island' };
   } else {
     hits = v.plots.map(p => {
       const b = vs.b[p.a][p.k], bd = badge(b);
