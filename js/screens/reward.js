@@ -160,7 +160,7 @@ function leave(ctx) { const st = ctx.state; ctx.unlockQueue = [...ctx.reward.sea
 function nextUnlock(ctx) { const p = ctx.unlockQueue && ctx.unlockQueue.shift(); if (p) ctx.go(p.seal ? 'seal' : 'unlock', p); else ctx.go('home'); }
 export const seal = {
   render(ctx, p) {
-    const { state, data } = ctx, g = data.groupById[p.seal], got = data.groups.filter(x => state.seals[x.id]).length;
+    const { state, data } = ctx, g = data.groupById[p.seal], got = data.groups.filter(x => state.seals[x.id]).length - (ctx.unlockQueue || []).filter(x => x.seal).length; // seals still to show are not counted yet
     return `<div class="scr g14 scroll">${head('Root seal · ' + got + ' of ' + data.groups.length, 'Family complete')}
       <div class="card pad" style="flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
         ${sealHtml(g, 180)}${sealText(g)}

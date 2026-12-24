@@ -1212,6 +1212,13 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const quiet = S.startRun(st, data, T + 32, seeded(2), [{ w: bw[3].w, type: 'gap' }]); S.answerItem(quiet, st, true);
     assert.ok(Rw.city.render({ state: st, data, today: T + 32, reward: S.finish(quiet, st, data, T + 32) }).includes('No new buildings yet'));
   });
+  test('seals: two seals won in one session count up, 1 of 100 then 2 of 100', () => {
+    const st = store.blank(), [ga, gb] = data.areas[0]; st.seals[ga] = T; st.seals[gb] = T;
+    const ctx = { state: st, data, unlockQueue: [{ seal: gb }] };
+    assert.ok(Rw.seal.render(ctx, { seal: ga }).includes('Root seal · 1 of 100'));
+    ctx.unlockQueue = [];
+    assert.ok(Rw.seal.render(ctx, { seal: gb }).includes('Root seal · 2 of 100'));
+  });
   test('cracks: old saves load; a broken word, even one half way through the old two-day repair (rp), is damaged and one repair round mends it', () => {
     const old = store.blank(); masterAll(old, bw); Object.assign(old.words[bw[1].w], { rl: 1, gp: 0, md: T }, { rl: 1, gp: 0, md: T, rp: T }); Object.assign(old.words[bw[3].w], { rl: 1, gp: 0, md: T });
     const st = store.migrate(store.parseSave(JSON.stringify(old))), b = V.buildingInfo(st, data, g0, T + 1);
