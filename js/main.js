@@ -1,20 +1,20 @@
-import { index } from './data.js';
-import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js';
-import { latest, isNewer, applyUpdate } from './update.js';
-import { dayNum } from './days.js';
-import { applyFreezes } from './streak.js';
-import { startRun, startRepair } from './session.js';
-import { startBoss } from './boss.js';
-import { startEpic, epicState, readyAreas } from './epic.js';
-import { play as playAudio, stop as stopAudio } from './audio.js';
-import * as home from './screens/home.js';
-import * as town from './screens/town.js';
-import * as bank from './screens/bank.js';
-import * as stats from './screens/stats.js';
-import * as play from './screens/play.js';
-import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js';
-import * as collection from './screens/collection.js';
-import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js';
+import { index } from './data.js?v=27';
+import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=27';
+import { latest, isNewer, applyUpdate } from './update.js?v=27';
+import { dayNum } from './days.js?v=27';
+import { applyFreezes } from './streak.js?v=27';
+import { startRun, startRepair } from './session.js?v=27';
+import { startBoss } from './boss.js?v=27';
+import { startEpic, epicState, readyAreas } from './epic.js?v=27';
+import { play as playAudio, stop as stopAudio } from './audio.js?v=27';
+import * as home from './screens/home.js?v=27';
+import * as town from './screens/town.js?v=27';
+import * as bank from './screens/bank.js?v=27';
+import * as stats from './screens/stats.js?v=27';
+import * as play from './screens/play.js?v=27';
+import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=27';
+import * as collection from './screens/collection.js?v=27';
+import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=27';
 
 const SCREENS = { home, quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, placeIntro, place, placeDone };
 const app = document.getElementById('app');
@@ -47,7 +47,7 @@ app.addEventListener('click', e => {
   const a = el.dataset.act;
   if (a === 'tab') return ctx.go(el.dataset.to);
   if (a === 'auto') { ctx.state.auto = !ctx.state.auto; ctx.save(); if (!ctx.state.auto) stopAudio(); return ctx.render(); }
-  if (a === 'update') { el.disabled = true; return applyUpdate(); }
+  if (a === 'update') { el.disabled = true; el.textContent = 'Updating…'; return applyUpdate(); }
   if (a === 'undo') { ctx.undo = false; ctx.state = undoDelete(); return ctx.go(ctx.state.placement ? 'home' : 'placeIntro'); }
   if (a === 'hear') { const w = ctx.data.byW[el.dataset.w]; return playAudio(el.dataset.w, !!el.dataset.ex, el.dataset.ex && w ? w.ex : el.dataset.w); }
   const S = SCREENS[ctx.screen];

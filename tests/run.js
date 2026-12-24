@@ -1,6 +1,8 @@
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const { pathToFileURL } = require('url');
-const R = f => import(pathToFileURL(path.join(__dirname, '..', 'js', f)).href);
+// same ?v= as the app's own imports, or a module would load twice and its state split
+const V = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'version.json'), 'utf8')).v;
+const R = f => import(pathToFileURL(path.join(__dirname, '..', 'js', f)).href + '?v=' + V);
 let passed = 0;
 function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } catch (e) { console.log('FAIL ' + name + '\n  ' + String(e.stack || e).split('\n').slice(0, 8).join('\n  ')); process.exitCode = 1; } }
 
@@ -536,14 +538,25 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   test('update: bump-version moves version.json, APP_VERSION and the worker cache name together', () => {
     const os = require('os'), { execFileSync } = require('child_process'), root = path.join(__dirname, '..');
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wt-bump-')); fs.mkdirSync(path.join(tmp, 'js'));
-    ['version.json', 'sw.js', 'js/constants.js'].forEach(f => fs.copyFileSync(path.join(root, f), path.join(tmp, f)));
+    ['version.json', 'sw.js', 'js/constants.js', 'js/main.js', 'index.html'].forEach(f => fs.copyFileSync(path.join(root, f), path.join(tmp, f)));
     const v = JSON.parse(fs.readFileSync(path.join(root, 'version.json'), 'utf8')).v;
     execFileSync(process.execPath, [path.join(root, 'tools', 'bump-version.js'), tmp]);
     assert.strictEqual(JSON.parse(fs.readFileSync(path.join(tmp, 'version.json'), 'utf8')).v, v + 1);
     assert.ok(fs.readFileSync(path.join(tmp, 'js/constants.js'), 'utf8').includes('APP_VERSION = ' + (v + 1) + ';'));
     assert.ok(fs.readFileSync(path.join(tmp, 'sw.js'), 'utf8').includes(`CACHE = 'wordtown-v${v + 1}'`));
+    assert.ok(fs.readFileSync(path.join(tmp, 'js/main.js'), 'utf8').includes(`from './data.js?v=${v + 1}'`));
+    assert.ok(fs.readFileSync(path.join(tmp, 'index.html'), 'utf8').includes(`src="js/main.js?v=${v + 1}"`));
     assert.ok(U.isNewer(APP_VERSION + 1) && !U.isNewer(APP_VERSION) && !U.isNewer(null));
     fs.rmSync(tmp, { recursive: true });
+  });
+  test('update: every module URL carries ?v=APP_VERSION and the worker installs past the HTTP cache', () => {
+    // Safari reuses modules it already holds when Update reloads the page, so the old code would keep running
+    const root = path.join(__dirname, '..'), walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+    const urls = [...walk(path.join(root, 'js')).filter(f => f.endsWith('.js')), path.join(root, 'index.html')]
+      .flatMap(f => fs.readFileSync(f, 'utf8').match(/(?:from|import)\s*\(?\s*['"]\.{1,2}\/[^'"]+['"]|(?:src|href)="js\/[^"]+"/g) || []);
+    assert.ok(urls.length > 50);
+    assert.deepStrictEqual(urls.filter(u => !u.includes('.js?v=' + APP_VERSION)), []);
+    assert.ok(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes("new Request(u, { cache: 'reload' })"));
   });
   test('load: index.html preloads every module the worker caches', () => {
     const mods = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8').match(/js\/[\w\/-]+\.js/g).sort();
