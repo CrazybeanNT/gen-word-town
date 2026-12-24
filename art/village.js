@@ -139,12 +139,14 @@ var SPECIAL = {
     gable(g, 0, 0, a, a - 3, h, 13, R, PAPER, 3); chimney(g, -6, -6, h + 8, 16);
     add(g, PAPER, el(g, -4, -h - 38, 5, 5) + el(g, 3, -h - 47, 4, 4));
   },
-  crane: function (g, T, R) { // wright, maker: a shipyard
+  crane: function (g, T, R, lit) { // wright, maker: a shipyard
     var hh = 40 + 8 * T, jy = -hh + 2;
     if (T < 4) top(g, 0, 0, 28, 20, 0, DIRT);
-    g.q = 1; add(g, BLUE, pg(g, [-32, 2, 4, 2, -2, 14, -25, 14])); add(g, PAPER, pg(g, [-34, -2, 6, -2, 4, 3, -32, 3])); g.q = 0; // a boat on the slip
+    g.q = 1; var tl = function (a) { return a.map(function (v, i) { return i % 2 ? v - 3 - 4 * (a[i - 1] + 34) / 40 : v; }); }; // a boat on the slip: on stocks, its stern raised up the rails
+    [[-23, 12], [-7, 10.5]].forEach(function (q) { box(g, q[0], q[1], 3, 2.5, 4, DIRT); top(g, q[0], q[1], 3, 2.5, 4, DIRT); }); // the chocks it stands on
+    add(g, BLUE, pg(g, tl([-32, 2, 4, 2, -2, 14, -25, 14]))); add(g, PAPER, pg(g, tl([-34, -2, 6, -2, 4, 3, -32, 3]))); g.q = 0;
     box(g, 18, -2, 2.5, 2.5, hh, DIRT); top(g, 18, -2, 2.5, 2.5, hh, DIRT);
-    box(g, 18, 0, 7, 7, 11, PAPER); wl(g, [18, 0, 7, 7], 0.5, 3, 5, 5); top(g, 18, 0, 8, 8, 11, R);
+    box(g, 18, 0, 7, 7, 11, PAPER); wl(g, [18, 0, 7, 7], 0.5, 3, 5, 5, lit); top(g, 18, 0, 8, 8, 11, R);
     ln(g, [18, jy + 18, 2, jy + 9]); ln(g, [-14, jy + 13, -14, -23]);
     add(g, R, pg(g, [28, jy - 8, 28, jy - 4, -18, jy + 17, -18, jy + 13])); box(g, 27, jy - 1, 3, 3, 7, MUTED); top(g, 27, jy - 1, 3, 3, 7, MUTED);
     box(g, -14, -14, 4.5, 4.5, 7, DIRT); top(g, -14, -14, 4.5, 4.5, 7, DIRT); // what it has seized

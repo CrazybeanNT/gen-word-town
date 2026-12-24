@@ -1029,12 +1029,14 @@ var BUILD = {}, BNAME = {};
     if (T > 1) cab(g, -10, -10, 11, 9, 13, R, lit, 'g');
     if (T > 2) { var c = cor(16, -4, 8, 6); box(g, 16, -4, 8, 6, 9, DIRT); top(g, 16, -4, 8, 6, 9, DIRT); add(g, 'ln', pl(g, [c.Lx + 2, c.Ly - 9, c.Rx - 2, c.Ry - 9])); }
     add(g, MUTED, el(g, -18, 18, 7, 3.5)); add(g, 'p', el(g, -18, 17, 3, 1.4)); // coiled chain
-    anchorS(g, 6, 18, T > 3 ? 1.2 : 1);
+    var as = T > 3 ? 1.2 : 1; anchorS(g, 6, 18, as);
+    g.q = 1; var ch = '', ci; for (ci = 0; ci <= 8; ci++) { var t = ci / 8, u = 1 - t, cx = u * u * -12 + 2 * t * u * -2 + t * t * (6 - 3.6 * as), cy = u * u * 17 + 2 * t * u * 18 + t * t * (18 - 30 * as); ch += ci % 2 ? el(g, cx, cy, 1.2, 2) : el(g, cx, cy, 2, 1.2); } add(g, MUTED, ch); g.q = 0; // the chain runs from the coil up to the anchor's ring
   }));
   def('manus', 'capstan house', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     if (T > 1) cab(g, -8, -10, 13, 10, T > 2 ? 18 : 13, R, lit, 'h');
     var x = 12, y = 14, i, d = '';
-    add(g, 'lb', P(g, ['M', x - 6, y - 8, 'Q', -12, y + 10, -26, y + 4]));
+    g.q = 1; ln(g, [-36, y + 9, -21, y + 17]); ln(g, [-33, y + 6, -18, y + 14]); box(g, -27, y + 9, 5, 5, 8, DIRT); top(g, -27, y + 9, 5, 5, 8, DIRT); g.q = 0; // the crate it hauls, on a sledge
+    add(g, 'lb', P(g, ['M', x - 6, y - 8, 'Q', -8, y + 10, -22, y + 8]));
     for (i = 0; i < 4; i++) { var t = i * Math.PI / 2 + 0.4; d += P(g, ['M', x + Math.cos(t) * 7, y - 16 + Math.sin(t) * 3.5, 'L', x + Math.cos(t) * 20, y - 16 + Math.sin(t) * 10]); }
     cyl(g, x, y, 8, 6.5, 16, DIRT); add(g, 'ln', ring(g, x, y - 5, 7.6) + ring(g, x, y - 10, 7)); add(g, MUTED, el(g, x, y - 16, 6.5, 6.5 * K)); add(g, 'ln', d);
     if (T > 3) pflag(g, -8, -36, 12, YELLOW);
@@ -1049,7 +1051,8 @@ var BUILD = {}, BNAME = {};
     for (i = 0; i < (T > 1 ? 3 : 2); i++) fish(g, c.Lx + 5 + i * 8, c.Ly + (5 + i * 8) * K - 7, 0.8, [BLUE, WATER, MUTED][i]);
     fish(g, -4 + au * 0.5, -4 + au * 0.5 * K - h - 8 - au * 0.3, 1.6, BLUE); // the sign on the ridge
     if (T > 1) { cyl(g, 20, 14, 5, 5, 5, DIRT); fish(g, 18, 9, 0.6, WATER); fish(g, 22, 10, 0.6, BLUE); }
-    if (T > 3) stall(g, -26, 12, R);
+    if (T > 3) { stall(g, -26, 12, R); var cs = cor(-26, 12, 7, 4); if (g.w < 4) lantern(g, cs.Fx + 1, cs.Fy - 15, lit); }
+    if (T > 1 && g.w < 4) lantern(g, c.Fx, c.Fy - h + 1, lit); // a lantern under the front eave for the early catch
   }));
   def('levgrav', 'weigh house', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     if (T === 1) { scales(g, 0, 10, 1.1); add(g, DIRT, el(g, -12, 16, 4, 3) + el(g, 12, 16, 3, 2.4)); return; }
