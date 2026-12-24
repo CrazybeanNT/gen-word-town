@@ -33,7 +33,7 @@ export function render(ctx) {
         <label class="btn big" style="cursor:pointer">${ic('up')}Import<input type="file" accept="application/json,.json" data-in="import" hidden></label></div>
     </div>
     <div class="card pad row" style="flex-shrink:0"><div class="grow" style="font-size:15px;line-height:20px;font-weight:700">Version ${APP_VERSION}${ctx.update === 0 ? ' · Up to date' : ''}</div>
-      ${ctx.update ? `<button class="btn mid blue" data-act="update" style="padding:0 14px">Update to ${ctx.update}</button>` : ctx.update === 0 ? '' : '<button class="btn mid" data-act="check" style="padding:0 14px">Check for updates</button>'}</div>
+      ${ctx.update ? `<button class="btn mid blue" data-act="update" style="padding:0 14px">Update to ${ctx.update}</button>` : `<button class="btn sq" data-act="check" aria-label="Check for updates">${ic('refresh')}</button>`}</div>
     ${ui.del ? `<div class="sheet" id="delsheet" role="dialog" aria-label="Delete progress" style="flex-shrink:0">
       <div class="res no">${ic('x')}Delete progress?</div>
       <div style="font-size:15px;line-height:21px;font-weight:600" class="muted">This wipes every word, building, streak and XP saved on this device. Export first if you might want it back.</div>

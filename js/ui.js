@@ -7,7 +7,7 @@ const P = {
   flame: 'M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1 1.5 2 3 2 0-3-1-5 0-7z',
   search: 'M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0zM16 16l4.5 4.5',
   rank: 'M4 19h16M5 16L4 7l5 4 3-6 3 6 5-4-1 9z', freeze: 'M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9',
-  down: 'M12 4v11M7 10.5l5 5 5-5M5 20h14', up: 'M12 20V9M7 13.5l5-5 5 5M5 4h14'
+  down: 'M12 4v11M7 10.5l5 5 5-5M5 20h14', refresh: 'M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5', up: 'M12 20V9M7 13.5l5-5 5 5M5 4h14'
 };
 export const ic = (n, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"></path></svg>`;
 export const ICON_PATH = P;
