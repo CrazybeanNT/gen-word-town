@@ -17,7 +17,7 @@ export function render(ctx) {
   return `<div class="scr tabbed g14" style="overflow-y:auto">
     <h1 style="font-size:26px;line-height:32px;font-weight:800">Stats</h1>
     <div class="grid2" style="gap:10px">${tile(streak(state, today), 'day streak')}${tile(answers ? Math.round(correct / answers * 100) + '%' : '–', 'accuracy')}${tile(fmt(state.xp), 'total XP')}${tile(mastered, 'mastered')}</div>
-    <button class="card pad row" data-act="seals" style="flex-shrink:0;text-align:left"><span class="grow" style="font-size:17px;line-height:22px;font-weight:800">Root seals</span><span class="chip">${data.groups.filter(g => state.seals[g.id]).length} of ${data.groups.length}</span></button>
+    <button class="card pad row" data-act="seals" style="flex-shrink:0;text-align:left"><span class="grow" style="font-size:17px;line-height:22px;font-weight:800">Quills and root seals</span><span class="chip">${data.groups.filter(g => state.seals[g.id]).length} of ${data.groups.length}</span></button>
     <div class="card pad" style="display:flex;flex-direction:column;gap:10px;flex-shrink:0">
       <div style="font-size:17px;line-height:22px;font-weight:800">Words mastered per week</div>
       <div role="img" aria-label="Mastered per week, last 8 weeks: ${per.join(', ')}" style="height:120px;display:flex;align-items:flex-end;gap:8px">

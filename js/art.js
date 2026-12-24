@@ -599,11 +599,7 @@ function hamlet(st) {
       puffs(cu, cv).forEach(function (p) { rim += CI(p[0], p[1], p[2] + 2.5); body += CI(p[0], p[1], p[2]); });
       if (a === done) lift.push({ st: 'k', d: rim }, { st: 'p', d: body }); else thing(c[0], c[1] + DY, function (g) { add(g, 'k', rim); add(g, 'p', body); });
     }
-    if (a > done) { // what waits there shows through the fog as a shadow
-      var tmp = [], d = '';
-      A.plots.forEach(function (P, k) { var q = gp(cu + PLOT[k][0], cv + PLOT[k][1]); drawPlot(pen(q[0], q[1], 1, tmp), P.type, A.sec, 7, false, 0, gid(a, k)); });
-      tmp.forEach(function (o) { if (o.st !== 'ln' && o.st !== 'lb' && o.st !== 'sh') d += o.d; });
-      thing(c[0], c[1] + STEP * DY + 30, function (g) { add(g, 'sh', d); });
+    if (a > done) {
       areas.push({ i: a, name: A.name, land: A.land, x: Math.round(c[0]), y: Math.round(c[1]), state: 'fog', words: 0 });
       return;
     }
