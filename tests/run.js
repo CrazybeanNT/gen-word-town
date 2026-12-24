@@ -471,6 +471,10 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(U.isNewer(APP_VERSION + 1) && !U.isNewer(APP_VERSION) && !U.isNewer(null));
     fs.rmSync(tmp, { recursive: true });
   });
+  test('load: index.html preloads every module the worker caches', () => {
+    const mods = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8').match(/js\/[\w\/-]+\.js/g).sort();
+    assert.deepStrictEqual(mods('index.html'), mods('sw.js'));
+  });
   test('home: the mastered and learning counts open the word bank on that tab', () => {
     const st = store.blank(), html = B.render({ state: st, data, today: T });
     assert.ok(html.includes('data-t="mastered" aria-pressed="true"'));
