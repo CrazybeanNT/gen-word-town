@@ -755,7 +755,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
         if (hid && !b.tight) bad.push(tag + ' bracket hidden');
         if (v.plots.some((o, j) => j !== i && o.sign && pts.some(q => inside(o.sign.P, q[0], q[1])))) bad.push(tag + ' on another sign');
         if (qs.some(x => pts.some(([px, py]) => Math.abs(px - x.x) < 14 && py > x.y && py < x.y + 22))) bad.push(tag + ' on a ?');
-        if (hid || depth.some((D, j) => j !== me && D.some(P => pts.some(q => inside(P, q[0], q[1]))))) crowded++; // a neighbour, tree, tent or lamp
+        if (hid || depth.some((D, j) => j !== me && D.some(P => pts.some(q => inside(P, q[0], q[1]))))) crowded++; // a neighbour, tree or lamp
       });
     }
     assert.deepStrictEqual(bad, []);
