@@ -7,6 +7,8 @@ import { familyLandmarkPicture } from '../art.js?v=28';
 import { buildingInfo } from '../village.js?v=28';
 import { bname } from '../map.js?v=28';
 import { rootParts } from '../seals.js?v=28';
+import { C } from '../constants.js?v=28';
+const chipFirst = q => C.ROOT_CHIP !== 'after' || !q.clue; // a question saved before clues always shows its root
 const fetched = new WeakSet(); // runs whose audio is loading; a run restored after a reload is a new object, so it loads again
 function item(ctx) {
   const run = ctx.run, it = run.items[run.i];
@@ -22,7 +24,8 @@ function item(ctx) {
 const top = (run, right) => `<div class="top"><button class="btn sq" data-act="quit" aria-label="End session">${ic('x')}</button>${bar(run.i / run.items.length * 100)}${run.boss ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px;background:var(--wrong);color:var(--paper)">Boss</div>' : run.repair ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px">Repair</div>' : run.epic != null ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px;background:var(--blue);color:var(--paper)">Epic</div>' : ''}${right}</div>`;
 const pts = run => `<div class="pts">${run.pts} pts</div>`;
 const fb = (ctx, it, ok, title) => it.type === 'realfake' && !it.real ? sheet({ ok, title, fake: it.w }) :
-  sheet({ ok, title, word: ctx.data.byW[it.w], group: ctx.data.groupById[ctx.data.byW[it.w].group], note: bldNote(ctx, it) });
+  sheet({ ok, title, word: ctx.data.byW[it.w], group: ctx.data.groupById[ctx.data.byW[it.w].group], note: bldNote(ctx, it),
+    ...(it.type === 'root' && it.q.clue ? { rootq: it.q.root, chip: chipFirst(it.q) ? '' : it.q.root + (it.q.meaning ? ' · ' + it.q.meaning : '') } : {}) });
 function bldNote(ctx, it) {
   if (!it.bld) return '';
   const { data } = ctx, g = data.byW[it.w].group, b = buildingInfo(ctx.state, data, g, ctx.run.today), a = data.areaOf[g], bn = bname(data, a, data.areas[a].indexOf(g));
@@ -99,10 +102,10 @@ function choose(ctx, run, it, w) {
     return `<button class="tile ${cls}${done ? ' flat' : ''}" data-act="opt" data-i="${i}"><span class="w">${esc(listen && !done ? o.m : o.w)}</span>${done ? `<span class="m">${esc(o.m)}</span>` : ''}</button>`;
   }).join('');
   return `<div class="scr${done ? ' g12 scroll' : ''}">${top(run, `<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px">Level ${w.lvl}</div>`)}
-    <div style="font-size:15px;line-height:20px;font-weight:600" class="muted">${listen ? 'What does this word mean?' : root ? 'Which word comes from' : 'Which word fits?'}</div>
+    <div style="font-size:15px;line-height:20px;font-weight:600" class="muted">${listen ? 'What does this word mean?' : root ? (q.clue ? 'Which word fits this clue?' : 'Which word comes from') : 'Which word fits?'}</div>
     ${listen ? `<div class="card" style="padding:${done ? '12px 14px' : '20px'};display:flex;align-items:center;justify-content:center;gap:12px">${done ? `<h1 class="stamp" style="font-size:${fit(w.w, 26, 250)}px;line-height:1.2">${esc(w.w)}</h1>`
       : `<button class="btn big blue" data-act="hear" data-w="${esc(w.w)}" style="width:auto;flex-grow:1">${ic('sound', 28)}Play</button>${autoBtn(ctx.state.auto)}`}</div>`
-    : root ? `<div class="card" style="padding:${done ? '12px 14px' : '20px'};display:flex;flex-direction:column;align-items:flex-start;gap:10px"><h1 class="stamp" style="font-size:${fit(q.root, done ? 26 : 34, 250)}px;line-height:1.25">${esc(q.root)}</h1>${q.meaning ? `<div style="font-size:18px;line-height:24px;font-weight:700">${esc(q.meaning)}</div>` : ''}</div>`
+    : root ? `<div class="card" style="padding:${done ? '10px 14px' : '20px'};display:flex;flex-direction:column;align-items:flex-start;gap:${done ? 4 : 12}px">${chipFirst(q) ? `<div class="row" style="gap:12px;flex-wrap:wrap"><h1 class="stamp" style="font-size:${fit(q.root, done ? 22 : 34, 200)}px;line-height:${done ? 1.2 : 1.25}">${esc(q.root)}</h1>${q.meaning ? `<div style="font-size:18px;line-height:24px;font-weight:700">${esc(q.meaning)}</div>` : ''}</div>` : ''}${q.clue ? `<div style="font-size:${done ? '14px;line-height:18px' : '18px;line-height:25px'};font-weight:600">${esc(q.clue)}</div>` : ''}</div>`
     : `<div class="card" style="padding:${done ? '12px 14px' : '20px'}"><p style="font-size:${done ? '18px;line-height:34px' : '22px;line-height:38px'};font-weight:600">${esc(q.before)}${blank}${esc(q.after)}</p></div>`}
     <div class="${listen ? 'g12' : 'grid2'}"${listen ? ' style="display:flex;flex-direction:column"' : ''}>${opts}</div>
     ${done ? fb(ctx, it, it.ok, it.ok ? 'Correct' : 'Not quite · it’s ' + w.w) : ''}

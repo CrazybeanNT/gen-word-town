@@ -74,8 +74,10 @@ export function buildQuestion(it, data, rnd = Math.random, words = {}) {
   const w = data.byW[it.w];
   if (it.type === 'root') {
     const seen = o => words[o.w] && words[o.w].seen ? 1 : 0;
-    const wrong = shuffle(data.words.filter(o => o.group !== w.group), rnd).sort((a, b) => seen(b) - seen(a)).slice(0, 3);
-    return Object.assign(rootParts(data.groupById[w.group].name), { opts: shuffle([w, ...wrong], rnd).map(o => ({ w: o.w, m: o.m, ok: o === w })) });
+    const form = w.clue && rootParts(w.root).root.toLowerCase(); // a wrong option with the root's letters would also fit
+    const wrong = shuffle(data.words.filter(o => o.group !== w.group && !(form && o.w.toLowerCase().includes(form))), rnd).sort((a, b) => seen(b) - seen(a)).slice(0, 3);
+    // the family name is the fallback for a run saved before clues
+    return Object.assign(rootParts(w.root || data.groupById[w.group].name), { clue: w.clue, opts: shuffle([w, ...wrong], rnd).map(o => ({ w: o.w, m: o.m, ok: o === w })) });
   }
   const ban = banned(w, data);
   if (it.type === 'intro' || it.type === 'quickfire') {

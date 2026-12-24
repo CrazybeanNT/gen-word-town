@@ -16,6 +16,7 @@ export const C = {
   FREEZE_EVERY_XP: 250, FREEZE_MAX: 2,
   BOSS: { size: 10, min: 8, winAcc: 0.8, xp: 100 }, // weekly boss: round size, fewest words to run it, share right to win, XP for a win
   SEAL_XP: 50, // one-time bonus for a root seal (every word in a family mastered)
+  ROOT_CHIP: 'before', // a Root question's root chip ("greg · flock"): 'before' shows it with the clue; 'after' shows only the clue and puts the chip on the answer card, so letters can't be matched
   QUILL_KEEP_BEST: false, // false: the streak quill drops back when the streak resets; true: it keeps the best level reached
   BACKUP_EVERY_DAYS: 7, // Home nudges an export once the last one (or the first day) is older than this
   PLACEMENT: { items: 40, fakeEvery: 7, startLvl: 3, passAcc: 0.7, minItems: 3, guessFakes: 0.5 }
