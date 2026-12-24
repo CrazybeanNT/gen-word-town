@@ -497,7 +497,7 @@ function drawPlot(g, type, sec, lv, lit, worn, groupId, gold) {
   if (BUILD[groupId]) { BUILD[groupId](g, lv >= 15 ? 4 : T, ROOF[sec], true); g.ox = ox; g.oy = oy; s1 = s0; }
   var lp = LAMP[groupId] && lampAt(groupId, lv >= 15 ? 4 : T);
   if (!g.lit && g.w < 4) g.lit = g.dim || (!lp && wallWin(g)) || (g.lamp && !lp ? (add(g, 'ln', g.lamp[0]), add(g, YELLOW, g.lamp[1]), g.lamp[1]) : post(g, lp || lampAt('', lv >= 15 ? 4 : T)));
-  if (!lit) g.lit = '';
+  if (!lit) g.lit = g.w < 4 && g.on || ''; // g.on: what shines every night, unless the building has fallen
   g.s = s1; if (lv >= 15) { var fl = FLAGS[groupId] || [-40, 2]; flag(g, fl[0], fl[1]); }
   if (g.ops !== out) { var body = g.ops; g.ops = out; damage(g, body, worn, gold, (T > 1 || groupId !== 'grex') && WEAR[groupId]); g.w = 0; }
   g.s = s0;
@@ -1096,12 +1096,12 @@ var BUILD = {}, BNAME = {};
     var h = [20, 36, 48, 54][T - 1], r0 = [7, 8, 9, 10][T - 1], r1 = r0 * 0.68, n = Math.min(T, 3), i;
     function rz(z) { return r0 + (r1 - r0) * z / h; }
     if (T > 3) { var rk = pg(g, [-34, 8, -26, -10, -6, -18, 16, -16, 32, -4, 30, 8, 0, 14]); g.q = 1; add(g, PAPER, rk); add(g, 'sh', pg(g, [16, -16, 32, -4, 30, 8, 10, 12])); g.q = 0; lift(g, -12); }
-    if (T > 2) { var bz = -h - 6; g.q = 2; add(g, YELLOW, pg(g, [0, bz, -40, bz - 10, -40, bz + 4]) + pg(g, [0, bz, 40, bz - 10, 40, bz + 4])); g.q = 0; }
+    var on = ''; if (T > 2) { var bz = -h - 6; on = pg(g, [0, bz, -40, bz - 10, -40, bz + 4]) + pg(g, [0, bz, 40, bz - 10, 40, bz + 4]); g.q = 2; add(g, YELLOW, on); g.q = 0; }
     cyl(g, 0, 0, r0, r1, h, PAPER);
     for (i = 0; i < n; i++) { var z0 = h * (2 * i + 1) / (2 * n + 1), z1 = h * (2 * i + 2) / (2 * n + 1); band(g, 0, -z0, rz(z0), rz(z1), z1 - z0, RED); }
     add(g, 'k', pg(g, [-2.5, r0 * K, 2.5, r0 * K, 2.5, r0 * K - 8, -2.5, r0 * K - 8]));
     add(g, PAPER, el(g, 0, -h, r1 + 3, (r1 + 3) * K));
-    var lr = r1 * 0.75; cyl(g, 0, -h - 1, lr, lr, 8, YELLOW); if (lit) g.lit += el(g, 0, -h - 5, lr + 2, 5);
+    var lr = r1 * 0.75; cyl(g, 0, -h - 1, lr, lr, 8, YELLOW); on += el(g, 0, -h - 5, lr + 2, 5); g.lit += on; g.on = (g.on || '') + on; // the light and its beams shine every night
     cone(g, 0, -h - 1, r1 * 0.95, 8, 7, RED);
     if (T > 1) cab(g, 18, 10, 8, 7, 10, R, lit);
   });

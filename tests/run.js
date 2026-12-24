@@ -623,6 +623,16 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       assert.deepStrictEqual(f.plots.filter(p => flit[p.x + ',' + p.y]).map(p => p.group), [], 'fallen, level ' + L);
     }
   });
+  test('day and night: the lighthouse shines every night, not only when reviewed, and goes dark when it falls', () => {
+    const a = data.areas.findIndex(gs => gs.includes('lux')), k = data.areas[a].indexOf('lux'), id = a + '-' + k;
+    for (const L of [1, 12, 20]) {
+      const lv = data.areas.map(gs => gs.map(() => L)), at = (v, p) => v.depth.find(t => Math.round(t.x) === p.x && Math.round(t.y) === p.y);
+      const v = Art.hamlet({ done: 20, groups: data.areas, lv, lit: {} }), p = v.plots.find(q => q.id === id);
+      assert.ok(at(v, p).lit, 'unreviewed, level ' + L);
+      const f = Art.hamlet({ done: 20, groups: data.areas, lv, lit: { [id]: 1 }, worn: { [id]: 4 } });
+      assert.ok(!at(f, f.plots.find(q => q.id === id)).lit, 'fallen, level ' + L);
+    }
+  });
   test('day and night: dawn and sunset follow Melbourne through the year, daylight saving included', () => {
     const { sunTimes, light } = Mp, near = (m, hh, mm) => Math.abs(m - (hh * 60 + mm)) <= 4;
     const dec = sunTimes(new Date(2026, 11, 21)), jun = sunTimes(new Date(2027, 5, 21)), mar = sunTimes(new Date(2027, 2, 20)), sep = sunTimes(new Date(2027, 8, 22));
