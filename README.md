@@ -14,7 +14,7 @@ There is no build step. The app is plain ES modules and uses relative URLs only,
 ## Data
 
 - `data/groups.json`: 100 groups (id, name, origin, note).
-- `data/words-1.json` … `words-5.json`: the word entries (`w, group, lvl, pos, say, m, ex, gap, syn, ant, near`), plus 60 `fakes` per file.
+- `data/words-1.json` … `words-5.json`: the word entries (`w, group, lvl, pos, say, m, ex, gap, syn, ant, near`, and optionally `gaps` and `hook`: the memory hook a miss shows), plus 60 `fakes` per file.
 - `node tools/merge-words.js` merges them into `data/words.json`, the only file the app loads. The word files decide which words belong to each group, and the script rewrites the word lists in groups.json to match. It fails unless every group has exactly 10 words, no headword appears twice, and every word names a real group.
 - `node tools/merge-words.js --stub` is for development: it tops groups up with entries marked `[stub]` and leaves groups.json alone. While it's in use, Home shows a red "Stub word data" chip.
 

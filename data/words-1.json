@@ -833,7 +833,8 @@
    "gaps": [
     "An ___ press of 'reply all' sent my complaint about the boss to the entire company.",
     "It was an ___ insult; she hadn't realised he'd lost his job when she joked about it."
-   ]
+   ],
+   "hook": "Hit \"buy\" by mistake? In-AD-vertent: a total accident."
   },
   {
    "w": "subversive",
@@ -877,7 +878,8 @@
    "gaps": [
     "The ___ cartoonist mocked the king every week and slipped his drawings past the censors.",
     "Her ___ novel quietly encouraged readers to question every authority they'd ever trusted."
-   ]
+   ],
+   "hook": "SUB-versive: sneaking under the king's rules to topple him."
   },
   {
    "w": "perverse",
@@ -921,7 +923,8 @@
    "gaps": [
     "Told the path was closed, he took a ___ pleasure in climbing the fence anyway.",
     "He's so ___ that if you say the sky is blue, he'll insist it's green just to annoy you."
-   ]
+   ],
+   "hook": "Sings the wrong VERSE on purpose? Per-verse, just to annoy."
   },
   {
    "w": "conversant",
@@ -965,7 +968,8 @@
    "gaps": [
     "I'm not ___ with the rules of cricket, so please explain what 'leg before' means.",
     "She's ___ with four programming languages and can swap between them without a fuss."
-   ]
+   ],
+   "hook": "Know it enough to CONVERSE all day? You're con-versant."
   },
   {
    "w": "obverse",
@@ -1005,7 +1009,8 @@
    "gaps": [
     "Flip the coin over: the portrait is on the ___, and the other side shows an emu.",
     "The collector pointed to the ___ of the medal, the side showing the portrait, not the back."
-   ]
+   ],
+   "hook": "OB-verse: the OBvious side of a coin, the face."
   },
   {
    "w": "adversarial",
@@ -1053,7 +1058,8 @@
    "gaps": [
     "The two bosses' ___ relationship meant every meeting turned into a contest where one had to lose.",
     "Our debating team was drawn in a fierce, ___ round, with every point challenged by the other side."
-   ]
+   ],
+   "hook": "ADVERSARY-al: two sides glaring like enemies."
   },
   {
    "w": "traverse",
@@ -1084,7 +1090,8 @@
    "gaps": [
     "The ferry will ___ the strait in under an hour, going from island to mainland.",
     "To reach the hut, you must ___ a narrow ledge above the gorge."
-   ]
+   ],
+   "hook": "TRAV-erse: TRAVel right across the frozen lake."
   },
   {
    "w": "averse",
@@ -1128,7 +1135,8 @@
    "gaps": [
     "Not at all ___ to a free lunch, Jack was first in the queue.",
     "My dad is ___ to spicy food and winces at even a hint of chilli."
-   ]
+   ],
+   "hook": "A VERSE of his poetry? No thanks, I'm a-verse."
   },
   {
    "w": "vertiginous",
@@ -1163,7 +1171,8 @@
    "gaps": [
     "The ___ cliff path, with a sheer drop on either side, made even the guides nervous.",
     "A ___ rollercoaster plunge left us dizzy and clinging to our seats."
-   ]
+   ],
+   "hook": "VERTIGO-inous: a cliff so high your knees wobble."
   },
   {
    "w": "incontrovertible",
@@ -1211,7 +1220,8 @@
    "gaps": [
     "The DNA match was ___ proof; no clever lawyer could argue it away.",
     "Her alibi was ___: three hundred people saw her on stage at the exact time."
-   ]
+   ],
+   "hook": "Cake on the cat's whiskers: in-CONTRO-vertible, no denying it."
   },
   {
    "w": "perfidious",
@@ -3604,7 +3614,8 @@
    "gaps": [
     "He lived in ___ poverty, sleeping rough on sheets of cardboard.",
     "She made an ___ apology, grovelling and begging for forgiveness."
-   ]
+   ],
+   "hook": "AB-ject: utterly re-JECTED and left in hopeless misery."
   },
   {
    "w": "dejected",
@@ -3656,7 +3667,8 @@
    "gaps": [
     "The ___ players trudged off the field after losing by sixty points.",
     "Left behind at the station, the ___ child sat on his suitcase and sighed."
-   ]
+   ],
+   "hook": "De-JECTED: re-jected from the team, he trudges home sad."
   },
   {
    "w": "conjecture",
@@ -3704,7 +3716,8 @@
    "gaps": [
     "Whether life exists on other planets is mere ___ until we find proof.",
     "That the vase was a fake was pure ___ on his part; he'd never tested it."
-   ]
+   ],
+   "hook": "Con-JEST-ure: a half-joking guess without the facts."
   },
   {
    "w": "interject",
@@ -3735,7 +3748,8 @@
    "gaps": [
     "May I ___ here? I think the figures on page two are wrong.",
     "Sorry to ___ while you're mid-story, but dinner is getting cold."
-   ]
+   ],
+   "hook": "INTER-ject: you jump INTO the chat mid-sentence."
   },
   {
    "w": "trajectory",
@@ -3765,7 +3779,8 @@
    "gaps": [
     "Mapping the comet's ___, astronomers worked out when it would pass Earth.",
     "Her career ___ pointed steadily upward: a promotion every year."
-   ]
+   ],
+   "hook": "TRACK-jectory: track the ball's curving path through the air."
   },
   {
    "w": "jettison",
@@ -3813,7 +3828,8 @@
    "gaps": [
     "To lighten the balloon, the pilot had to ___ the sandbags.",
     "Time to ___ these old magazines; they've been clutter for years."
-   ]
+   ],
+   "hook": "Too heavy? Jet-tison the bags out the door."
   },
   {
    "w": "jetsam",
@@ -3835,7 +3851,8 @@
    "gaps": [
     "Sailors dumped the heavy crates as ___ to save the sinking ship.",
     "Along the beach lay ___, crates tossed from a vessel during the storm."
-   ]
+   ],
+   "hook": "JET-SAM: Sam jets junk overboard; it washes ashore."
   },
   {
    "w": "gist",
@@ -3870,7 +3887,8 @@
    "gaps": [
     "I skimmed the report and got the ___: sales are down.",
     "Don't tell me every detail; just give me the ___."
-   ]
+   ],
+   "hook": "Just the GIST: skip details, give the main point."
   },
   {
    "w": "projectile",
@@ -3901,7 +3919,8 @@
    "gaps": [
     "A stray ___, a stone flung up by the mower, broke the window.",
     "The cannon's iron ___ whistled across the field and thudded into the mud."
-   ]
+   ],
+   "hook": "PRO-JECT-ile: anything a pro pitcher fires through the air."
   },
   {
    "w": "eject",
@@ -3945,7 +3964,8 @@
    "gaps": [
     "Press the button to ___ the disc from the player.",
     "The umpire will ___ any fan who throws objects onto the pitch."
-   ]
+   ],
+   "hook": "E-JECT: the toaster jets your toast out."
   },
   {
    "w": "pensive",
@@ -3985,7 +4005,8 @@
    "gaps": [
     "Staring out at the rain, she looked ___, turning the problem over in her mind.",
     "A ___ silence passed before he answered, as if he were weighing every word."
-   ]
+   ],
+   "hook": "PEN-sive: chewing your pen, lost in sad thought."
   },
   {
    "w": "compendium",
@@ -4020,7 +4041,8 @@
    "gaps": [
     "The ___ of local recipes had everything from damper to lamingtons in one fat book.",
     "Her ___ of trivia included every capital city and every sporting record."
-   ]
+   ],
+   "hook": "COMPEND-ium: COMPress a whole library into one fat book."
   },
   {
    "w": "impending",
@@ -4068,7 +4090,8 @@
    "gaps": [
     "The ___ storm darkened the sky, and everyone raced to bring in the washing.",
     "With the ___ exam only days away, the whole class stopped going out."
-   ]
+   ],
+   "hook": "Im-PEND-ing: the piano hangs above you, about to drop."
   },
   {
    "w": "recompense",
@@ -4107,7 +4130,8 @@
    "gaps": [
     "He sought ___ for the damage the neighbour's tree did to his fence.",
     "The brave rescuer asked for no ___, only a thank-you."
-   ]
+   ],
+   "hook": "WRECK-ompense: wreck my bike, you pay me back."
   },
   {
    "w": "propensity",
@@ -4151,7 +4175,8 @@
    "gaps": [
     "The puppy has a ___ for chewing shoes, so we hide them every night.",
     "Her ___ to arrive late was legendary around the office."
-   ]
+   ],
+   "hook": "PRONE-sity: my cat is PRONE to knocking cups over."
   },
   {
    "w": "penchant",
@@ -4195,7 +4220,8 @@
    "gaps": [
     "He has a ___ for expensive socks, owning forty pairs.",
     "Her ___ for spicy food meant every meal at home came with chilli sauce."
-   ]
+   ],
+   "hook": "PEN-chant: so fond of pens he chants their names."
   },
   {
    "w": "stipend",
@@ -4226,7 +4252,8 @@
    "gaps": [
     "The research student lived on a small ___ from the university.",
     "Volunteer firefighters get a modest ___ for each shift."
-   ]
+   ],
+   "hook": "Sti-PEND: a STeady sum to sPEND each month."
   },
   {
    "w": "pendulous",
@@ -4270,7 +4297,8 @@
    "gaps": [
     "Beagles have long, ___ ears that hang down beside their cheeks.",
     "Grapes hung in ___ clusters from the vine, swaying in the breeze."
-   ]
+   ],
+   "hook": "PENDUL-ous: droopy, swinging low like a PENDULUM."
   },
   {
    "w": "dispensation",
@@ -4305,7 +4333,8 @@
    "gaps": [
     "He applied for special ___ to skip the compulsory course.",
     "The monks received ___ from fasting while they were ill."
-   ]
+   ],
+   "hook": "DISPENSE-ation: the boss hands you a skip-the-rule pass."
   },
   {
    "w": "indispensable",
@@ -4353,7 +4382,8 @@
    "gaps": [
     "A good map is ___ on a trek; without it you'd be lost.",
     "He's ___ to the team; they lose every game without him."
-   ]
+   ],
+   "hook": "IN-DISPENSABLE: the toilet roll dispenser? Can't live without it."
   },
   {
    "w": "aquiline",
@@ -4725,7 +4755,8 @@
    "gaps": [
     "Sheep are ___ animals, always staying together in a flock.",
     "A ___ host, he knew everyone at the party and dragged shy guests into chats."
-   ]
+   ],
+   "hook": "GREG-arious: Greg chats to everyone, loves a crowd."
   },
   {
    "w": "egregious",
@@ -4773,7 +4804,8 @@
    "gaps": [
     "It was an ___ error to charge the customer twice and then refuse a refund.",
     "The referee's ___ mistake, ignoring a blatant foul right in front of him, drew howls of outrage."
-   ]
+   ],
+   "hook": "Egg-regious: egging the mayor's car is shockingly bad."
   },
   {
    "w": "congregate",
@@ -4821,7 +4853,8 @@
    "gaps": [
     "Seagulls ___ around the chip shop on the pier, hoping for scraps.",
     "Students tend to ___ in the canteen at lunch to swap gossip."
-   ]
+   ],
+   "hook": "Con-GREG-ate: Greg's free pizza gathers the whole street."
   },
   {
    "w": "aggregate",
@@ -4861,7 +4894,8 @@
    "gaps": [
     "Gravel and sand, mixed with cement, form the ___ in concrete.",
     "Her ___ score from all four tests put her top of the class."
-   ]
+   ],
+   "hook": "ADD-gregate: add every coin in the jar for the total."
   },
   {
    "w": "segregate",
@@ -4904,7 +4938,8 @@
    "gaps": [
     "Nurses must ___ patients with contagious illnesses in a separate ward.",
     "Libraries ___ children's books from adult fiction by putting them on a separate floor."
-   ]
+   ],
+   "hook": "SEG-regate: SEParate the goats behind their own gate."
   },
   {
    "w": "pecuniary",
@@ -4935,7 +4970,8 @@
    "gaps": [
     "Her motive was not ___; she had never cared about earning money.",
     "Gifts of ___ value, such as cash or shares, must be declared by officials."
-   ]
+   ],
+   "hook": "PAY-cuniary: anything to do with pay and money."
   },
   {
    "w": "impecunious",
@@ -4983,7 +5019,8 @@
    "gaps": [
     "The ___ student lived on instant noodles because his wallet was always empty.",
     "An ___ young artist, he borrowed bus fare from friends every single week."
-   ]
+   ],
+   "hook": "Im-PECK-unious: so broke he pecks for coins."
   },
   {
    "w": "desegregation",
@@ -5023,7 +5060,8 @@
    "gaps": [
     "School ___ meant children of every race finally sat in the same classrooms.",
     "Marchers demanded the ___ of lunch counters, so all customers could sit together."
-   ]
+   ],
+   "hook": "De-SEG-regation: knock down the gate, everyone mixes."
   },
   {
    "w": "peculiar",
@@ -5063,7 +5101,8 @@
    "gaps": [
     "A flavour ___ to this island, found nowhere else, is the sea-salt toffee.",
     "That accent is ___ to the north coast; you won't hear it anywhere else."
-   ]
+   ],
+   "hook": "PECK-uliar: a woodpecker found only in this forest."
   },
   {
    "w": "congregant",
@@ -5093,7 +5132,8 @@
    "gaps": [
     "A ___ stood up during the service to read from the scripture.",
     "Every ___ brought a plate of food for the church picnic."
-   ]
+   ],
+   "hook": "Con-GREG-ant: Greg in the pew, one of the crowd."
   },
   {
    "w": "pugnacious",

@@ -9,7 +9,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
 (async () => {
   const { C, APP_VERSION } = await R('constants.js');
   const U = await R('update.js'), B = await R('screens/bank.js'), Tn = await R('screens/town.js'), Rw = await R('screens/reward.js'), Pl = await R('screens/play.js'), Col = await R('screens/collection.js'), St = await R('screens/stats.js');
-  const { index } = await R('data.js');
+  const { index } = await R('data.js'), { esc } = await R('ui.js');
   const store = await R('store.js');
   const sch = await R('scheduler.js');
   const S = await R('session.js');
@@ -792,6 +792,28 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       Pl.render({ run, data, state: st });
       const ws = [...new Set(run.items.map(x => x.w).filter(w => data.byW[w]))];
       for (const w of ws) assert.ok(urls.includes('audio/' + encodeURIComponent(w) + '.mp3'), w);
+    } finally { globalThis.fetch = f0; }
+  });
+  test('data: every first-area word has a memory hook of at most 10 words', () => {
+    const ws = areaWords(0);
+    assert.strictEqual(ws.length, 50);
+    for (const w of ws) assert.ok(w.hook && w.hook.trim().split(/\s+/).length <= 10, w.w + ': ' + w.hook);
+  });
+  test('play: a miss on a hooked word shows its memory hook instead of the example and Root; a correct answer and an unhooked word don\'t', () => {
+    const f0 = globalThis.fetch; globalThis.fetch = () => new Promise(() => {});
+    const card = (w, ok) => {
+      const st = store.blank(), run = S.startRun(st, data, T, seeded(5), [{ w, type: 'gap' }]), ctx = { run, data, state: st };
+      Pl.render(ctx);
+      Object.assign(run.items[0], { phase: 'done', ok, pick: ok ? w : run.items[0].q.opts.find(o => !o.ok).w });
+      return Pl.render(ctx).split('<div class="sheet"')[1];
+    };
+    try {
+      const w = data.byW.egregious, plain = data.words.find(x => !x.hook), hook = (h, x) => [h.includes('Memory hook'), !!x.hook && h.includes(esc(x.hook)), h.includes('Root ·'), h.includes(esc(x.ex))];
+      const miss = card(w.w, false);
+      assert.deepStrictEqual(hook(miss, w), [true, true, false, false]);
+      assert.ok(miss.indexOf('Memory hook') > miss.indexOf('class="res no"') && miss.indexOf('Memory hook') < miss.indexOf(esc(w.m)), 'hook sits right under the verdict');
+      assert.deepStrictEqual(hook(card(w.w, true), w), [false, false, true, true]);
+      assert.deepStrictEqual(hook(card(plain.w, false), plain), [false, false, true, true]);
     } finally { globalThis.fetch = f0; }
   });
   test('reward: words mastered this session group by building, most first', () => {

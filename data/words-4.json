@@ -34,7 +34,8 @@
    "gaps": [
     "Saying 'I've told you a million times' is ___: nobody has actually counted that high.",
     "When he said he'd waited 'a hundred years' for the bus, we all knew it was just ___."
-   ]
+   ],
+   "hook": "HYPER-bole: \"My bag weighs a TON!\" Hyped-up exaggeration."
   },
   {
    "w": "parable",
@@ -65,7 +66,8 @@
    "gaps": [
     "Our teacher told a ___ about a lost sheep to show that every single person matters.",
     "The short ___ about the farmer who buried gold in his field ended with a moral: work is the real treasure."
-   ]
+   ],
+   "hook": "Tortoise beats hare? A para-ble: a story with a lesson."
   },
   {
    "w": "diabolical",
@@ -104,7 +106,8 @@
    "gaps": [
     "He rubbed his hands and let out a ___ laugh, like a cartoon villain plotting to ruin the whole town.",
     "Delayed flights, lost bags and rude staff: the airline's service was ___, the worst we had ever had."
-   ]
+   ],
+   "hook": "DIABLO-ical: a plan so wicked the devil grins."
   },
   {
    "w": "emblematic",
@@ -144,7 +147,8 @@
    "gaps": [
     "The olive branch is ___ of peace in many cultures, appearing on flags and badges alike.",
     "The shuttered factory, once the town's pride, became ___ of its long decline."
-   ]
+   ],
+   "hook": "EMBLEM-atic: the eagle on the badge stands for the army."
   },
   {
    "w": "embolism",
@@ -179,7 +183,8 @@
    "gaps": [
     "Divers who surface too fast risk an air ___, a bubble that blocks blood flow to the brain.",
     "A tiny clot lodged in her artery; the ___ cut off the blood to her leg within minutes."
-   ]
+   ],
+   "hook": "EM-BALL-ism: a tiny ball stuck, blocking the artery."
   },
   {
    "w": "palaver",
@@ -209,7 +214,8 @@
    "gaps": [
     "Renting a flat meant references, bonds, inspections and endless emails: what a ___!",
     "Why make such a ___ over a ten-dollar mistake on the bill?"
-   ]
+   ],
+   "hook": "PAL-aver: my pal makes a huge fuss over coffee."
   },
   {
    "w": "anabolic",
@@ -236,7 +242,8 @@
    "gaps": [
     "Some athletes were banned for taking ___ steroids that bulk up muscle unnaturally fast.",
     "Sleep and protein put the body in an ___ state, building and repairing tissue overnight."
-   ]
+   ],
+   "hook": "ANA-bolic: Anna lifts weights and builds up muscle."
   },
   {
    "w": "parlance",
@@ -271,7 +278,8 @@
    "gaps": [
     "In sailors' ___, the left side of a ship is called 'port', never 'left'.",
     "In teenage ___, calling a film 'sick' usually means you loved it."
-   ]
+   ],
+   "hook": "PAR-lance: golfers' parlance is birdie, bogey and par."
   },
   {
    "w": "metabolism",
@@ -302,7 +310,8 @@
    "gaps": [
     "He eats constantly and never gains weight: he must have a very fast ___.",
     "As we age our ___ slows, so the same lunch burns off less energy than it did at twenty."
-   ]
+   ],
+   "hook": "META-BOIL-ism: your body boils lunch into energy."
   },
   {
    "w": "ballistic",
@@ -338,7 +347,8 @@
    "gaps": [
     "Dad went ___ when he found the dent in his new car, and the shouting lasted an hour.",
     "A ___ missile follows a high arc through space, then falls freely onto its target."
-   ]
+   ],
+   "hook": "BALL-istic: the ball flies, and so does Dad's temper."
   },
   {
    "w": "epiphany",
