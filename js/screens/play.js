@@ -1,12 +1,12 @@
-import { esc, ic, bar, hear, sheet, fit, autoBtn, WAVE } from '../ui.js?v=27';
-import { buildQuestion, answerItem, finish } from '../session.js?v=27';
-import { settle } from '../epic.js?v=27';
-import { Grade } from '../scheduler.js?v=27';
-import { prefetch, play, stop } from '../audio.js?v=27';
-import { familyLandmarkPicture } from '../art.js?v=27';
-import { buildingInfo } from '../village.js?v=27';
-import { bname } from '../map.js?v=27';
-import { rootParts } from '../seals.js?v=27';
+import { esc, ic, bar, hear, sheet, fit, autoBtn, WAVE } from '../ui.js?v=28';
+import { buildQuestion, answerItem, finish } from '../session.js?v=28';
+import { settle } from '../epic.js?v=28';
+import { Grade } from '../scheduler.js?v=28';
+import { prefetch, play, stop } from '../audio.js?v=28';
+import { familyLandmarkPicture } from '../art.js?v=28';
+import { buildingInfo } from '../village.js?v=28';
+import { bname } from '../map.js?v=28';
+import { rootParts } from '../seals.js?v=28';
 const fetched = new WeakSet(); // runs whose audio is loading; a run restored after a reload is a new object, so it loads again
 function item(ctx) {
   const run = ctx.run, it = run.items[run.i];
