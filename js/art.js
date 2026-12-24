@@ -2318,7 +2318,7 @@ var ENVS = (function () {
     river: RIVER,
     green: make({ ground: GRASS, speck: '#7DBB52', shape: '-', layers: [[INK, 30], ['#CFA36A', 26], ['#DDB884', 12]], isle: true,
       flock: [[[-1.05, 0.05, 4], [-0.62, 0.12, 3], [-0.8, 0.18, 5], [-0.95, 0, 2]], [[-0.6, 0.02, 5], [-0.9, 0.15, 3], [-1.1, 0.1, 4]]],
-      props: [[0, 0.72, 'hay'], [0.08, 1.02, 'tree'], [-0.05, 0.5, 'sheep'], [1.12, -0.6, 'tree'], [0.04, -0.55, 'pennant']] }),
+      props: [[0, 0.72, 'hay'], [0.08, 1.02, 'tree'], [-0.05, 0.5, 'sheep'], [1.12, -0.6, 'tree']] }),
     wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']],
       bead: { kind: 'crate', n: 5, dur: 20 }, props: [[0.78, 0.02, 'crate'], [-0.8, 0, 'barrel'], [-0.52, 0.04, 'bollard'], [1.04, 0, 'anchor'], [-1.06, 0.02, 'crate']] }),
     gorge: make({ isle: true, ground: '#D2693F', speck: '#B9552F', layers: [[INK, 44], ['#7A2E2A', 40], ['#A63F2E', 24]], flow: [['#FFE45C', 30, '3 17', 2.2, 'butt']],
