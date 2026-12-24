@@ -42,7 +42,10 @@
    "gaps": [
     "The ___ taxi driver chatted nonstop from the airport to our hotel and told us his whole life story.",
     "Quiet at work but ___ at parties, Dad talks without pausing for anyone else to get a word in."
-   ]
+   ],
+   "root": "loqu · speak",
+   "clue": "Always speaking, never short of words",
+   "parts": "loqu (speak) + -acious (inclined to) = given to speaking"
   },
   {
    "w": "eloquent",
@@ -86,7 +89,10 @@
    "gaps": [
     "The ___ speaker held the crowd spellbound, her words flowing so smoothly that nobody checked their phones.",
     "His ___ letter of thanks was so beautifully phrased that the committee read it aloud twice."
-   ]
+   ],
+   "root": "loqu · speak",
+   "clue": "Speaks out so well it wins people over",
+   "parts": "e- (out) + loqu (speak) + -ent (-ing) = speaking out"
   },
   {
    "w": "soliloquy",
@@ -118,7 +124,10 @@
    "gaps": [
     "In the school play, Mia stood alone under one spotlight and delivered a ___ to the empty seats.",
     "Thinking aloud with nobody else in the room, he gave a mournful ___ about his lost career."
-   ]
+   ],
+   "root": "loqu · speak",
+   "clue": "Speaking alone, to yourself, on a stage",
+   "parts": "soli (alone) + loqu (speak) + -y = speaking alone"
   },
   {
    "w": "colloquial",
@@ -162,7 +171,10 @@
    "gaps": [
     "Calling a mate 'mate' is ___ English, fine over a barbie but odd in a legal contract.",
     "The dictionary marks 'arvo' as ___, meaning you'd say it in a chat but not in an essay."
-   ]
+   ],
+   "root": "loqu · speak",
+   "clue": "How people speak together day to day",
+   "parts": "col- (together) + loqu (speak) + -ial = of talking together"
   },
   {
    "w": "circumlocution",
@@ -202,7 +214,10 @@
    "gaps": [
     "Her ___ wasted five minutes: she described 'the thing you cut bread with' instead of just saying knife.",
     "The contract's ___, pages of vague phrasing that never said what we owed, hid a very simple fee."
-   ]
+   ],
+   "root": "locu · speak",
+   "clue": "Speaking around the point instead of to it",
+   "parts": "circum- (around) + locu (speak) + -tion = speaking around"
   },
   {
    "w": "grandiloquent",
@@ -246,7 +261,10 @@
    "gaps": [
     "The ___ mayor opened the new bin shed with a booming, flowery speech about destiny and glory.",
     "Dad's ___ way of ordering a pie, using words like 'sustenance' and 'bountiful', made the waiter smirk."
-   ]
+   ],
+   "root": "loqu · speak",
+   "clue": "Speaking in big, pompous, showy words",
+   "parts": "grandi (grand) + loqu (speak) + -ent = speaking grandly"
   },
   {
    "w": "colloquium",
@@ -277,7 +295,10 @@
    "gaps": [
     "Researchers from six countries flew in to present papers at the weekend ___ on marine biology.",
     "Only invited experts attended the ___, where each gave a short paper and took questions from peers."
-   ]
+   ],
+   "root": "loqu · speak",
+   "clue": "Experts meet to speak together on a topic",
+   "parts": "col- (together) + loqu (speak) + -ium = a speaking together"
   },
   {
    "w": "ventriloquist",
@@ -308,7 +329,10 @@
    "gaps": [
     "The ___ made her dummy sneeze, argue and sing without anyone seeing her lips move.",
     "At the kids' party, a ___ had the toy parrot insult the birthday boy while her own mouth stayed shut."
-   ]
+   ],
+   "root": "loqu · speak",
+   "clue": "Seems to speak from the belly, voicing a puppet",
+   "parts": "ventri (belly) + loqu (speak) + -ist = belly-speaker"
   },
   {
    "w": "interlocutor",
@@ -335,7 +359,10 @@
    "gaps": [
     "The translator turned to each ___ in turn, repeating their words in the other language.",
     "At the dinner party, her ___ across the table, a retired pilot, talked about flying all night."
-   ]
+   ],
+   "root": "locu · speak",
+   "clue": "Someone speaking with you, back and forth",
+   "parts": "inter- (between) + locu (speak) + -tor = speaker between"
   },
   {
    "w": "elocution",
@@ -370,7 +397,10 @@
    "gaps": [
     "The actor's perfect ___ meant even the back row heard every syllable of the whispered lines.",
     "In Victorian schools, pupils practised ___ by reciting poems aloud with careful pronunciation."
-   ]
+   ],
+   "root": "locu · speak",
+   "clue": "The art of speaking out clearly",
+   "parts": "e- (out) + locu (speak) + -tion = speaking out"
   },
   {
    "w": "malevolent",
@@ -414,7 +444,10 @@
    "gaps": [
     "A ___ glare from the stranger made me cross the road, as if he wished me real harm.",
     "Her ___ smile as she nudged the cat towards the vase showed she hoped it would smash."
-   ]
+   ],
+   "root": "male · badly",
+   "clue": "Wishing bad things on other people",
+   "parts": "male (badly) + vol (wish) + -ent (-ing) = wishing badly"
   },
   {
    "w": "malefactor",
@@ -454,7 +487,10 @@
    "gaps": [
     "The sheriff's posters offered a reward for the ___ who had robbed the stagecoach.",
     "Catching the ___ who spray-painted the school wall took the caretaker three weeks."
-   ]
+   ],
+   "root": "male · badly",
+   "clue": "A person who does bad deeds: a criminal",
+   "parts": "male (badly) + fact (do) + -or (one who) = one who does bad"
   },
   {
    "w": "benefactor",
@@ -494,7 +530,10 @@
    "gaps": [
     "An anonymous ___ covered the whole cost of the orphanage's new roof.",
     "A wealthy ___ paid Tia's school fees all the way through university."
-   ]
+   ],
+   "root": "bene · well",
+   "clue": "A person who does good for you, often with money",
+   "parts": "bene (well) + fact (do) + -or (one who) = one who does good"
   },
   {
    "w": "maleficent",
@@ -538,7 +577,10 @@
    "gaps": [
     "The fairy tale's ___ queen cursed the baby to sleep for a hundred years.",
     "The ___ spell turned the village well to poison and spoiled every harvest."
-   ]
+   ],
+   "root": "male · badly",
+   "clue": "Doing bad things: causing harm or evil",
+   "parts": "male (badly) + fic (do) + -ent (-ing) = doing bad"
   },
   {
    "w": "malfeasance",
@@ -578,7 +620,10 @@
    "gaps": [
     "The mayor resigned after being charged with ___, having taken cash for planning approvals.",
     "Inspectors found the police chief guilty of ___ after he used department cars for his private business."
-   ]
+   ],
+   "root": "mal · bad",
+   "clue": "Bad doing by someone in public office",
+   "parts": "mal (bad) + feas (do) + -ance = bad doing"
   },
   {
    "w": "benediction",
@@ -618,7 +663,10 @@
    "gaps": [
     "With a raised hand the priest gave a ___, wishing the newly-weds a long and happy life.",
     "The elderly aunt's parting ___, 'God bless you and keep you', followed him down the path."
-   ]
+   ],
+   "root": "bene · well",
+   "clue": "Speaking good words over someone: a blessing",
+   "parts": "bene (well) + dict (say) + -ion = a saying well"
   },
   {
    "w": "beneficent",
@@ -662,7 +710,10 @@
    "gaps": [
     "The ___ queen opened her gardens to the poor and fed any hungry family that came.",
     "A ___ fund gave free glasses to every child in the district who needed them."
-   ]
+   ],
+   "root": "bene · well",
+   "clue": "Actively doing good for others; generous",
+   "parts": "bene (well) + fic (do) + -ent (-ing) = doing good"
   },
   {
    "w": "malcontent",
@@ -697,7 +748,10 @@
    "gaps": [
     "Every team has a ___ at the back, moaning about the boss and trying to stir others up.",
     "Sacked for the third time for grumbling, the ___ started a petition against every new rule."
-   ]
+   ],
+   "root": "mal · badly",
+   "clue": "Badly satisfied: always grumbling, ready to rebel",
+   "parts": "mal (badly) + content (satisfied) = badly satisfied"
   },
   {
    "w": "benevolent",
@@ -741,7 +795,10 @@
    "gaps": [
     "A ___ stranger paid for my train ticket, wanting nothing in return, just wishing me well.",
     "The ___ society raised money each Christmas to buy meals for elderly neighbours."
-   ]
+   ],
+   "root": "bene · well",
+   "clue": "Wishing others well; kind",
+   "parts": "bene (well) + vol (wish) + -ent (-ing) = wishing well"
   },
   {
    "w": "malign",
@@ -789,7 +846,10 @@
    "gaps": [
     "Don't ___ your sister behind her back; she never said any of those things.",
     "Rival shops began to ___ the bakery online, spreading rumours about rats in the kitchen."
-   ]
+   ],
+   "root": "mal · bad",
+   "clue": "To speak badly of someone, unfairly",
+   "parts": "mal (bad) + -ign (born) = evil by nature"
   },
   {
    "w": "inadvertent",
@@ -834,7 +894,10 @@
     "An ___ press of 'reply all' sent my complaint about the boss to the entire company.",
     "It was an ___ insult; she hadn't realised he'd lost his job when she joked about it."
    ],
-   "hook": "Hit \"buy\" by mistake? In-AD-vertent: a total accident."
+   "hook": "Hit \"buy\" by mistake? In-AD-vertent: a total accident.",
+   "root": "vert · turn",
+   "clue": "Done without turning your mind to it: accidental",
+   "parts": "in- (not) + ad- (to) + vert (turn) + -ent = not turning to"
   },
   {
    "w": "subversive",
@@ -879,7 +942,10 @@
     "The ___ cartoonist mocked the king every week and slipped his drawings past the censors.",
     "Her ___ novel quietly encouraged readers to question every authority they'd ever trusted."
    ],
-   "hook": "SUB-versive: sneaking under the king's rules to topple him."
+   "hook": "SUB-versive: sneaking under the king's rules to topple him.",
+   "root": "vers · turn",
+   "clue": "Out to overturn authority from below",
+   "parts": "sub- (under) + vers (turn) + -ive = turning from under"
   },
   {
    "w": "perverse",
@@ -924,7 +990,10 @@
     "Told the path was closed, he took a ___ pleasure in climbing the fence anyway.",
     "He's so ___ that if you say the sky is blue, he'll insist it's green just to annoy you."
    ],
-   "hook": "Sings the wrong VERSE on purpose? Per-verse, just to annoy."
+   "hook": "Sings the wrong VERSE on purpose? Per-verse, just to annoy.",
+   "root": "vers · turn",
+   "clue": "Turned the wrong way on purpose; contrary",
+   "parts": "per- (away) + vers (turn) = turned away from right"
   },
   {
    "w": "conversant",
@@ -1010,7 +1079,10 @@
     "Flip the coin over: the portrait is on the ___, and the other side shows an emu.",
     "The collector pointed to the ___ of the medal, the side showing the portrait, not the back."
    ],
-   "hook": "OB-verse: the OBvious side of a coin, the face."
+   "hook": "OB-verse: the OBvious side of a coin, the face.",
+   "root": "vers · turn",
+   "clue": "The side of a coin turned toward you: the front",
+   "parts": "ob- (toward) + vers (turn) = turned toward"
   },
   {
    "w": "adversarial",
@@ -1059,7 +1131,10 @@
     "The two bosses' ___ relationship meant every meeting turned into a contest where one had to lose.",
     "Our debating team was drawn in a fierce, ___ round, with every point challenged by the other side."
    ],
-   "hook": "ADVERSARY-al: two sides glaring like enemies."
+   "hook": "ADVERSARY-al: two sides glaring like enemies.",
+   "root": "vers · turn",
+   "clue": "Sides turned against each other, in conflict",
+   "parts": "ad- (toward) + vers (turn) = turned to face, opposed"
   },
   {
    "w": "traverse",
@@ -1091,7 +1166,10 @@
     "The ferry will ___ the strait in under an hour, going from island to mainland.",
     "To reach the hut, you must ___ a narrow ledge above the gorge."
    ],
-   "hook": "TRAV-erse: TRAVel right across the frozen lake."
+   "hook": "TRAV-erse: TRAVel right across the frozen lake.",
+   "root": "vers · turn",
+   "clue": "Turned crosswise: to travel across or through",
+   "parts": "tra- (across) + vers (turn) = turned across"
   },
   {
    "w": "averse",
@@ -1136,7 +1214,10 @@
     "Not at all ___ to a free lunch, Jack was first in the queue.",
     "My dad is ___ to spicy food and winces at even a hint of chilli."
    ],
-   "hook": "A VERSE of his poetry? No thanks, I'm a-verse."
+   "hook": "A VERSE of his poetry? No thanks, I'm a-verse.",
+   "root": "vers · turn",
+   "clue": "Turned away from something you dislike",
+   "parts": "a- (away) + vers (turn) = turned away"
   },
   {
    "w": "vertiginous",
@@ -1172,7 +1253,10 @@
     "The ___ cliff path, with a sheer drop on either side, made even the guides nervous.",
     "A ___ rollercoaster plunge left us dizzy and clinging to our seats."
    ],
-   "hook": "VERTIGO-inous: a cliff so high your knees wobble."
+   "hook": "VERTIGO-inous: a cliff so high your knees wobble.",
+   "root": "vert · turn",
+   "clue": "So high or steep your head starts spinning",
+   "parts": "vert (turn) + -iginous = of whirling, dizzy"
   },
   {
    "w": "incontrovertible",
@@ -1221,7 +1305,10 @@
     "The DNA match was ___ proof; no clever lawyer could argue it away.",
     "Her alibi was ___: three hundred people saw her on stage at the exact time."
    ],
-   "hook": "Cake on the cat's whiskers: in-CONTRO-vertible, no denying it."
+   "hook": "Cake on the cat's whiskers: in-CONTRO-vertible, no denying it.",
+   "root": "vert · turn",
+   "clue": "Can't be turned against or disputed: certain",
+   "parts": "in- (not) + contro- (against) + vert (turn) = unturnable"
   },
   {
    "w": "perfidious",
@@ -1269,7 +1356,10 @@
    "gaps": [
     "Dante placed the ___ traitors who betrayed their friends in the lowest circle of hell.",
     "The ___ friend smiled to my face while feeding my secrets to my rival."
-   ]
+   ],
+   "root": "fid · faith",
+   "clue": "False to your faith: treacherous, two-faced",
+   "parts": "per- (away from) + fid (faith) + -ious = faith-breaking"
   },
   {
    "w": "fidelity",
@@ -1317,7 +1407,10 @@
    "gaps": [
     "Dogs are famed for their ___: Hachiko waited at the station for years for an owner who never returned.",
     "The husband's ___ never wavered, though he spent years on ships far from home."
-   ]
+   ],
+   "root": "fid · faith",
+   "clue": "Keeping faith with someone; loyalty",
+   "parts": "fid (faith) + -elity (quality) = faithfulness"
   },
   {
    "w": "diffident",
@@ -1365,7 +1458,10 @@
    "gaps": [
     "A ___ boy, he whispered his answer and hid behind his mother.",
     "She was too ___ to ask for a raise, certain her boss would say no."
-   ]
+   ],
+   "root": "fid · trust",
+   "clue": "Lacking trust in yourself; shy",
+   "parts": "dif- (not) + fid (trust) + -ent (-ing) = not trusting"
   },
   {
    "w": "infidel",
@@ -1405,7 +1501,10 @@
    "gaps": [
     "In the old novel, the villagers called the newcomer an ___ because he skipped church every Sunday.",
     "Branded an ___ for doubting the temple's teachings, the scholar was shunned by his whole town."
-   ]
+   ],
+   "root": "fid · faith",
+   "clue": "Someone without the faith of a given religion",
+   "parts": "in- (not) + fid (faith) + -el = unfaithful"
   },
   {
    "w": "fiduciary",
@@ -1436,7 +1535,10 @@
    "gaps": [
     "Legally bound to put her client's savings first, the adviser acted as a ___ for the whole family.",
     "A ___ who invests an orphan's inheritance in her own business has broken the law."
-   ]
+   ],
+   "root": "fid · trust",
+   "clue": "Someone trusted to manage money for another",
+   "parts": "fid (trust) + -uciary (of) = of trust"
   },
   {
    "w": "fealty",
@@ -1480,7 +1582,10 @@
    "gaps": [
     "The knight kept his ___ to the duke through every war, never once switching sides.",
     "In the film, the outlaw refused to swear ___ to the cruel baron."
-   ]
+   ],
+   "root": "feal · faithful",
+   "clue": "Sworn faithfulness to a lord or ruler",
+   "parts": "feal (faithful) + -ty (state) = faithfulness"
   },
   {
    "w": "affidavit",
@@ -1511,7 +1616,10 @@
    "gaps": [
     "The bank asked for a signed ___ confirming under oath that the document was real.",
     "Before the visa was approved, her sponsor signed an ___ in front of a justice of the peace."
-   ]
+   ],
+   "root": "fid · faith",
+   "clue": "A written statement pledged on your faith",
+   "parts": "af- (to) + fid (faith) + -avit = he has pledged on faith"
   },
   {
    "w": "confidant",
@@ -1543,7 +1651,10 @@
    "gaps": [
     "After a bad day she'd ring her sister, her closest ___, and tell her everything.",
     "The prince's loyal ___ kept every one of his secrets locked away."
-   ]
+   ],
+   "root": "fid · trust",
+   "clue": "A friend you trust with your secrets",
+   "parts": "con- (fully) + fid (trust) + -ant (one) = one fully trusted"
   },
   {
    "w": "perfidy",
@@ -1591,7 +1702,10 @@
    "gaps": [
     "Selling the plans to the enemy was an act of ___ that her comrades never forgave.",
     "He wept at his brother's ___ after the man he'd trusted vanished with the family savings."
-   ]
+   ],
+   "root": "fid · faith",
+   "clue": "An act of broken faith: betrayal",
+   "parts": "per- (away from) + fid (faith) + -y = faith-breaking"
   },
   {
    "w": "bona-fide",
@@ -1639,7 +1753,10 @@
    "gaps": [
     "Before lending her the car, check she's a ___ driver with a real licence.",
     "The shop sells ___ vintage guitars, each checked and proven to be the real thing."
-   ]
+   ],
+   "root": "fide · faith",
+   "clue": "Made in good faith; the real thing",
+   "parts": "bona (good) + fide (faith) = in good faith"
   },
   {
    "w": "pusillanimous",
@@ -1687,7 +1804,10 @@
    "gaps": [
     "The ___ guard fled at the first sound of footsteps, abandoning the gate.",
     "Too ___ to speak up against the bully, the whole class stayed silent."
-   ]
+   ],
+   "root": "anim · spirit",
+   "clue": "Having a tiny spirit; cowardly",
+   "parts": "pusill (very small) + anim (spirit) + -ous = small-spirited"
   },
   {
    "w": "magnanimous",
@@ -1735,7 +1855,10 @@
    "gaps": [
     "The ___ winner shared the prize money with the runner-up he'd just beaten.",
     "He was ___ enough to forgive the friend who'd borrowed his car and dented it."
-   ]
+   ],
+   "root": "anim · spirit",
+   "clue": "Great in spirit; generous to a rival",
+   "parts": "magn (great) + anim (spirit) + -ous = great-spirited"
   },
   {
    "w": "equanimity",
@@ -1783,7 +1906,10 @@
    "gaps": [
     "She accepted the bad news with ___, not a flicker of panic on her face.",
     "Meditation helps him meet traffic jams and angry emails with ___."
-   ]
+   ],
+   "root": "anim · mind",
+   "clue": "An even, level mind, calm under stress",
+   "parts": "equ (even) + anim (mind) + -ity = evenness of mind"
   },
   {
    "w": "animism",
@@ -1805,7 +1931,10 @@
    "gaps": [
     "Under ___, a sacred mountain has its own spirit, just as a stream does.",
     "Anthropologists found ___ in the village: each ancient oak was believed to hold a spirit."
-   ]
+   ],
+   "root": "anim · soul",
+   "clue": "Belief that rocks and trees have souls",
+   "parts": "anim (soul) + -ism (belief) = belief in souls"
   },
   {
    "w": "animus",
@@ -1853,7 +1982,10 @@
    "gaps": [
     "There was real ___ in his voice whenever he spoke of his old business partner.",
     "Critics sensed personal ___ behind the review, since the writer had once been sacked by the director."
-   ]
+   ],
+   "root": "anim · spirit",
+   "clue": "Ill spirit held against someone; hostility",
+   "parts": "anim (spirit) + -us = spirit, temper"
   },
   {
    "w": "unanimous",
@@ -1893,7 +2025,10 @@
    "gaps": [
     "Rare for a family, the vote on pizza toppings was ___: everyone wanted pepperoni.",
     "All twelve jurors raised their hands together; the verdict was ___."
-   ]
+   ],
+   "root": "anim · mind",
+   "clue": "Everyone of one mind; all agreed",
+   "parts": "un (one) + anim (mind) + -ous = of one mind"
   },
   {
    "w": "inanimate",
@@ -1933,7 +2068,10 @@
    "gaps": [
     "Toddlers sometimes talk to ___ things like spoons and rocks, as if they could answer.",
     "The mannequin was so lifelike that I forgot it was an ___ object."
-   ]
+   ],
+   "root": "anim · life",
+   "clue": "With no breath of life in it",
+   "parts": "in- (not) + anim (life) + -ate = not given life"
   },
   {
    "w": "animosity",
@@ -1981,7 +2119,10 @@
    "gaps": [
     "The two neighbours' ___ over the fence boiled over into shouting every weekend.",
     "No ___ remained between the two players; they hugged after the match."
-   ]
+   ],
+   "root": "anim · spirit",
+   "clue": "Bitter, heated spirit between people",
+   "parts": "anim (spirit) + -osity (fullness) = high spirit"
   },
   {
    "w": "animatronic",
@@ -2012,7 +2153,10 @@
    "gaps": [
     "The ___ dinosaur at the museum roared and swung its head, though it was all hidden machinery.",
     "Kids shrieked at the ___ shark that lunged from the water on a hidden arm."
-   ]
+   ],
+   "root": "anim · life",
+   "clue": "A machine-driven puppet that seems alive",
+   "parts": "anim (life) + -atronic (electronic) = lifelike by machine"
   },
   {
    "w": "reanimate",
@@ -2052,7 +2196,10 @@
    "gaps": [
     "In the story, the scientist tries to ___ a lifeless body using lightning.",
     "A new boss and fresh ideas might ___ the sleepy suburban club."
-   ]
+   ],
+   "root": "anim · life",
+   "clue": "To give life again",
+   "parts": "re- (again) + anim (life) + -ate (make) = make alive again"
   },
   {
    "w": "obsequious",
@@ -2096,7 +2243,10 @@
    "gaps": [
     "The waiter was so ___, bowing and fussing every few seconds, that we couldn't talk.",
     "Her ___ emails, full of flattery and 'whatever you wish', made the client uneasy."
-   ]
+   ],
+   "root": "sequ · follow",
+   "clue": "Follows others too eagerly, keen to please",
+   "parts": "ob- (toward) + sequ (follow) + -ious = following after"
   },
   {
    "w": "inconsequential",
@@ -2148,7 +2298,10 @@
    "gaps": [
     "A spelling slip in a text to a mate is ___, but in a contract it can cost thousands.",
     "Whether we sit by the window or the aisle is ___; we'll land at the same time."
-   ]
+   ],
+   "root": "sequ · follow",
+   "clue": "Nothing important follows from it; trivial",
+   "parts": "in- (not) + con- (with) + sequ (follow) = not following on"
   },
   {
    "w": "non-sequitur",
@@ -2179,7 +2332,10 @@
    "gaps": [
     "He answered 'How was school?' with 'Penguins can't fly', a baffling ___.",
     "'I love tennis.' 'Well, my uncle owns a boat.' It was such a ___ that she laughed."
-   ]
+   ],
+   "root": "sequ · follow",
+   "clue": "A remark that doesn't follow on from the last",
+   "parts": "non (not) + sequ (follow) + -itur (it) = it does not follow"
   },
   {
    "w": "persecute",
@@ -2219,7 +2375,10 @@
    "gaps": [
     "Bullies began to ___ the new boy, hounding him daily because he looked different.",
     "The tyrant would ___ anyone who dared to read forbidden books, fining or jailing them."
-   ]
+   ],
+   "root": "secut · followed",
+   "clue": "To follow and hound people for their beliefs",
+   "parts": "per- (all the way) + secut (followed) = followed hard"
   },
   {
    "w": "sectarian",
@@ -2259,7 +2418,10 @@
    "gaps": [
     "The town was torn by ___ rivalry, with each church refusing to cooperate with the others.",
     "Pupils at the ___ school were taught that only their own branch of the faith was right."
-   ]
+   ],
+   "root": "sect · following",
+   "clue": "Loyal to one following, hostile to the others",
+   "parts": "sect (following) + -arian (one of) = one of a following"
   },
   {
    "w": "ensue",
@@ -2299,7 +2461,10 @@
    "gaps": [
     "If the lights fail during the grand final, panic is bound to ___.",
     "Open a bag of lollies in front of toddlers and a noisy scramble will ___."
-   ]
+   ],
+   "root": "sue · follow",
+   "clue": "To follow on as a result",
+   "parts": "en- (upon) + sue (follow) = follow upon"
   },
   {
    "w": "pursuant",
@@ -2414,7 +2579,10 @@
    "gaps": [
     "Chapter one introduces the hero; ___ chapters follow him overseas.",
     "The first test failed, but the ___ tests, run later that week, all passed."
-   ]
+   ],
+   "root": "sequ · follow",
+   "clue": "Following after; later in time",
+   "parts": "sub- (close after) + sequ (follow) + -ent = following after"
   },
   {
    "w": "consequential",
@@ -2462,7 +2630,10 @@
    "gaps": [
     "The coach's ___ decision to rest the star player changed the whole season.",
     "Quitting your job to travel is a ___ choice that will shape your finances for years."
-   ]
+   ],
+   "root": "sequ · follow",
+   "clue": "Big things follow from it; important",
+   "parts": "con- (with) + sequ (follow) + -ential = following with"
   },
   {
    "w": "indict",
@@ -2502,7 +2673,10 @@
    "gaps": [
     "Police hope there's enough evidence to ___ the gang's leader for the warehouse theft.",
     "A grand jury voted to ___ the mayor, accusing him of taking bribes."
-   ]
+   ],
+   "root": "dict · declare",
+   "clue": "To formally declare someone charged with a crime",
+   "parts": "in- (against) + dict (declare) = declared against"
   },
   {
    "w": "interdict",
@@ -2554,7 +2728,10 @@
    "gaps": [
     "The court moved to ___ the newspaper from printing the leaked memo.",
     "The council voted to ___ the use of noisy leaf-blowers before 8am."
-   ]
+   ],
+   "root": "dict · say",
+   "clue": "To forbid by official word, stepping in",
+   "parts": "inter- (between) + dict (say) = speak between"
   },
   {
    "w": "edict",
@@ -2593,7 +2770,10 @@
    "gaps": [
     "An ___ pinned to the town gate announced new taxes on grain.",
     "The emperor's ___ banned all drums in the city after dark."
-   ]
+   ],
+   "root": "dict · say",
+   "clue": "An order spoken out by an authority",
+   "parts": "e- (out) + dict (say) = spoken out"
   },
   {
    "w": "abdicate",
@@ -2633,7 +2813,10 @@
    "gaps": [
     "A good captain doesn't ___ responsibility when the team loses; she owns it.",
     "Refusing to ___ his duty, the tired lighthouse keeper kept the lamp lit all night."
-   ]
+   ],
+   "root": "dic · proclaim",
+   "clue": "To declare yourself rid of a throne or duty",
+   "parts": "ab- (away) + dic (proclaim) + -ate = proclaim away"
   },
   {
    "w": "predicate",
@@ -2703,7 +2886,10 @@
    "gaps": [
     "The poet agonised over ___, swapping 'stare' for 'gaze' until the word felt just right.",
     "The novelist's plain ___, with no long words where short ones would do, suits a children's story."
-   ]
+   ],
+   "root": "dict · say",
+   "clue": "How you say things: words chosen, clarity",
+   "parts": "dict (say) + -ion = a saying"
   },
   {
    "w": "dictum",
@@ -2738,7 +2924,10 @@
    "gaps": [
     "Her grandmother's ___, 'Never go to bed angry', guided her whole marriage.",
     "'Measure twice, cut once' is the carpenter's old ___."
-   ]
+   ],
+   "root": "dict · said",
+   "clue": "Something said formally; a saying",
+   "parts": "dict (said) + -um = a thing said"
   },
   {
    "w": "vindicate",
@@ -2822,7 +3011,10 @@
    "gaps": [
     "The ___ dinner for the retiring editor featured speeches, gifts and plenty of tears.",
     "The retiring captain's ___ remarks brought the club to tears as he said farewell."
-   ]
+   ],
+   "root": "dict · say",
+   "clue": "Saying farewell, as in a parting speech",
+   "parts": "vale (farewell) + dict (say) + -ory = saying farewell"
   },
   {
    "w": "jurisdiction",
@@ -2853,7 +3045,10 @@
    "gaps": [
     "The local police have no ___ outside their district, so they handed the case on.",
     "The council said the issue was outside its ___, so we had to ask the state government."
-   ]
+   ],
+   "root": "dict · say",
+   "clue": "Power to say what the law is in a place",
+   "parts": "juris (law) + dict (say) + -ion = a saying of law"
   },
   {
    "w": "egress",
@@ -2897,7 +3092,10 @@
    "gaps": [
     "Fire exits must give clear ___, so keep the corridor free of boxes.",
     "The only ___ from the cave was a tight crawl through the rocks."
-   ]
+   ],
+   "root": "gress · step",
+   "clue": "Stepping out: a way to leave",
+   "parts": "e- (out) + gress (step) = stepping out"
   },
   {
    "w": "regress",
@@ -2945,7 +3143,10 @@
    "gaps": [
     "Stop spoiling the puppy or he'll ___ to chewing shoes again.",
     "Under stress, some adults ___ into childish tantrums."
-   ]
+   ],
+   "root": "gress · step",
+   "clue": "To step back to a worse state",
+   "parts": "re- (back) + gress (step) = stepping back"
   },
   {
    "w": "ambulatory",
@@ -2972,7 +3173,10 @@
    "gaps": [
     "Guides led us along the ___ behind the high altar, past candlelit chapels in a slow loop.",
     "The monks strolled the stone ___ around the apse, sheltered from the rain."
-   ]
+   ],
+   "root": "ambul · walk",
+   "clue": "A covered place to walk round a church",
+   "parts": "ambul (walk) + -atory (place for) = place for walking"
   },
   {
    "w": "preamble",
@@ -3020,7 +3224,10 @@
    "gaps": [
     "The constitution's ___ sets out its goals before the first article begins.",
     "Her email had a long, apologetic ___ before it reached the actual request."
-   ]
+   ],
+   "root": "amble · walk",
+   "clue": "Words that walk in before the rest: an intro",
+   "parts": "pre- (before) + amble (walk) = walking before"
   },
   {
    "w": "amble",
@@ -3116,7 +3323,10 @@
    "gaps": [
     "Mercury appearing to move backward across the sky is called ___ motion.",
     "Critics called the new rule ___, dragging the school back to the 1950s."
-   ]
+   ],
+   "root": "grad · step",
+   "clue": "Stepping backward instead of forward",
+   "parts": "retro- (backward) + grad (step) + -e = stepping backward"
   },
   {
    "w": "digress",
@@ -3156,7 +3366,10 @@
    "gaps": [
     "Sorry to ___, but this reminds me of a story about my first car.",
     "The lecturer tended to ___ into tales about his holidays while the exam date crept closer."
-   ]
+   ],
+   "root": "gress · step",
+   "clue": "To step aside from the main subject",
+   "parts": "di- (apart) + gress (step) = stepping aside"
   },
   {
    "w": "ambulance-chaser",
@@ -3213,7 +3426,10 @@
    "gaps": [
     "The cyclist slowed on the 15% ___, her legs burning.",
     "In maths, a line with a ___ of 2 rises two units for every one across."
-   ]
+   ],
+   "root": "grad · step",
+   "clue": "A slope that climbs step by step",
+   "parts": "grad (step) + -ient (-ing) = stepping"
   },
   {
    "w": "transgress",
@@ -3257,7 +3473,10 @@
    "gaps": [
     "To ___ the speed limit in a school zone is to risk a heavy fine.",
     "The tribe believed anyone who would ___ the sacred law would suffer bad luck."
-   ]
+   ],
+   "root": "gress · step",
+   "clue": "To step across a line you shouldn't",
+   "parts": "trans- (across) + gress (step) = stepping across"
   },
   {
    "w": "regicide",
@@ -3279,7 +3498,10 @@
    "gaps": [
     "In the play, the usurper's ___ ends with the king dead and the crown stolen.",
     "Charles I's supporters called his execution ___, the murder of a lawful king."
-   ]
+   ],
+   "root": "cide · killing",
+   "clue": "The killing of a king",
+   "parts": "regi (king) + -cide (killing) = king-killing"
   },
   {
    "w": "fratricide",
@@ -3301,7 +3523,10 @@
    "gaps": [
     "Cain's murder of Abel is the Bible's first ___.",
     "In the soap opera, the ___ shocked viewers when one twin killed his brother over the farm."
-   ]
+   ],
+   "root": "cide · killing",
+   "clue": "The killing of your own brother or sister",
+   "parts": "fratri (brother) + -cide (killing) = brother-killing"
   },
   {
    "w": "concise",
@@ -3349,7 +3574,10 @@
    "gaps": [
     "A ___ email gets read; a rambling one gets ignored.",
     "Her ___ report covered everything in a single page."
-   ]
+   ],
+   "root": "cis · cut",
+   "clue": "Cut down to the essentials; brief",
+   "parts": "con- (fully) + cis (cut) + -e = cut short"
   },
   {
    "w": "homicidal",
@@ -3380,7 +3608,10 @@
    "gaps": [
     "Police warned the public that the escaped prisoner was ___ and should not be approached.",
     "The detective feared a ___ maniac was on the loose in the quiet village."
-   ]
+   ],
+   "root": "cid · killing",
+   "clue": "Bent on killing people",
+   "parts": "homi (person) + cid (killing) + -al = person-killing"
   },
   {
    "w": "infanticide",
@@ -3402,7 +3633,10 @@
    "gaps": [
     "Historians study ancient laws that punished ___, the killing of newborn babies.",
     "The court heard the rare charge of ___, since the victim was only days old."
-   ]
+   ],
+   "root": "cide · killing",
+   "clue": "The killing of a baby",
+   "parts": "infanti (infant) + -cide (killing) = infant-killing"
   },
   {
    "w": "incision",
@@ -3433,7 +3667,10 @@
    "gaps": [
     "The surgeon made a neat ___ just below the ribs.",
     "A tidy ___ with the craft knife along the dotted line opened the box."
-   ]
+   ],
+   "root": "cis · cut",
+   "clue": "A cut into the body by a surgeon",
+   "parts": "in- (into) + cis (cut) + -ion = a cutting into"
   },
   {
    "w": "genocide",
@@ -3464,7 +3701,10 @@
    "gaps": [
     "The museum honours the victims of the ___, the planned destruction of a whole people.",
     "Schools teach about ___ so that attempts to destroy an entire people are never repeated."
-   ]
+   ],
+   "root": "cide · killing",
+   "clue": "The killing of an entire people",
+   "parts": "geno (race, people) + -cide (killing) = race-killing"
   },
   {
    "w": "incisive",
@@ -3508,7 +3748,10 @@
    "gaps": [
     "Her ___ question exposed the flaw in his plan within seconds.",
     "An ___ editor trims a waffly article down to its sharp, essential core."
-   ]
+   ],
+   "root": "cis · cut",
+   "clue": "Cutting right into the point; sharp and clear",
+   "parts": "in- (into) + cis (cut) + -ive = cutting into"
   },
   {
    "w": "caesura",
@@ -3539,7 +3782,10 @@
    "gaps": [
     "The pianist left a brief ___ mid-phrase, a silence that felt deliberate.",
     "In the poem, a ___ falls after the third word, where you naturally pause to breathe."
-   ]
+   ],
+   "root": "caes · cut",
+   "clue": "A cut in a line of verse: a pause",
+   "parts": "caes (cut) + -ura (act of) = a cutting"
   },
   {
    "w": "excise",
@@ -3575,7 +3821,10 @@
    "gaps": [
     "The censor decided to ___ two scenes from the film before it reached cinemas.",
     "Editors had to ___ the offensive paragraph from the book before it was printed."
-   ]
+   ],
+   "root": "cis · cut",
+   "clue": "To cut something out",
+   "parts": "ex- (out) + cis (cut) + -e = cut out"
   },
   {
    "w": "abject",
@@ -3615,7 +3864,10 @@
     "He lived in ___ poverty, sleeping rough on sheets of cardboard.",
     "She made an ___ apology, grovelling and begging for forgiveness."
    ],
-   "hook": "AB-ject: utterly re-JECTED and left in hopeless misery."
+   "hook": "AB-ject: utterly re-JECTED and left in hopeless misery.",
+   "root": "ject · thrown",
+   "clue": "Cast off like rubbish: wretched, hopeless",
+   "parts": "ab- (away) + ject (thrown) = thrown away"
   },
   {
    "w": "dejected",
@@ -3668,7 +3920,10 @@
     "The ___ players trudged off the field after losing by sixty points.",
     "Left behind at the station, the ___ child sat on his suitcase and sighed."
    ],
-   "hook": "De-JECTED: re-jected from the team, he trudges home sad."
+   "hook": "De-JECTED: re-jected from the team, he trudges home sad.",
+   "root": "ject · thrown",
+   "clue": "Thrown down in spirit; sad",
+   "parts": "de- (down) + ject (thrown) + -ed = thrown down"
   },
   {
    "w": "conjecture",
@@ -3717,7 +3972,10 @@
     "Whether life exists on other planets is mere ___ until we find proof.",
     "That the vase was a fake was pure ___ on his part; he'd never tested it."
    ],
-   "hook": "Con-JEST-ure: a half-joking guess without the facts."
+   "hook": "Con-JEST-ure: a half-joking guess without the facts.",
+   "root": "ject · throw",
+   "clue": "Throwing ideas together into a guess",
+   "parts": "con- (together) + ject (throw) + -ure = a throwing together"
   },
   {
    "w": "interject",
@@ -3749,7 +4007,10 @@
     "May I ___ here? I think the figures on page two are wrong.",
     "Sorry to ___ while you're mid-story, but dinner is getting cold."
    ],
-   "hook": "INTER-ject: you jump INTO the chat mid-sentence."
+   "hook": "INTER-ject: you jump INTO the chat mid-sentence.",
+   "root": "ject · throw",
+   "clue": "To throw a remark in between others",
+   "parts": "inter- (between) + ject (throw) = throw between"
   },
   {
    "w": "trajectory",
@@ -3780,7 +4041,10 @@
     "Mapping the comet's ___, astronomers worked out when it would pass Earth.",
     "Her career ___ pointed steadily upward: a promotion every year."
    ],
-   "hook": "TRACK-jectory: track the ball's curving path through the air."
+   "hook": "TRACK-jectory: track the ball's curving path through the air.",
+   "root": "ject · throw",
+   "clue": "The path of something thrown across",
+   "parts": "tra- (across) + ject (throw) + -ory = thrown across"
   },
   {
    "w": "jettison",
@@ -3829,7 +4093,10 @@
     "To lighten the balloon, the pilot had to ___ the sandbags.",
     "Time to ___ these old magazines; they've been clutter for years."
    ],
-   "hook": "Too heavy? Jet-tison the bags out the door."
+   "hook": "Too heavy? Jet-tison the bags out the door.",
+   "root": "jett · throw",
+   "clue": "To throw away, like cargo from a ship",
+   "parts": "jett (throw) + -ison (act of) = a throwing"
   },
   {
    "w": "jetsam",
@@ -3852,7 +4119,10 @@
     "Sailors dumped the heavy crates as ___ to save the sinking ship.",
     "Along the beach lay ___, crates tossed from a vessel during the storm."
    ],
-   "hook": "JET-SAM: Sam jets junk overboard; it washes ashore."
+   "hook": "JET-SAM: Sam jets junk overboard; it washes ashore.",
+   "root": "jet · throw",
+   "clue": "Cargo thrown overboard that washes ashore",
+   "parts": "jet (throw) + -sam (from jetson) = what is thrown off"
   },
   {
    "w": "gist",
@@ -3920,7 +4190,10 @@
     "A stray ___, a stone flung up by the mower, broke the window.",
     "The cannon's iron ___ whistled across the field and thudded into the mud."
    ],
-   "hook": "PRO-JECT-ile: anything a pro pitcher fires through the air."
+   "hook": "PRO-JECT-ile: anything a pro pitcher fires through the air.",
+   "root": "ject · throw",
+   "clue": "Something thrown forward through the air",
+   "parts": "pro- (forward) + ject (throw) + -ile = thrown forward"
   },
   {
    "w": "eject",
@@ -3965,7 +4238,10 @@
     "Press the button to ___ the disc from the player.",
     "The umpire will ___ any fan who throws objects onto the pitch."
    ],
-   "hook": "E-JECT: the toaster jets your toast out."
+   "hook": "E-JECT: the toaster jets your toast out.",
+   "root": "ject · throw",
+   "clue": "To throw or force out",
+   "parts": "e- (out) + ject (throw) = throw out"
   },
   {
    "w": "pensive",
@@ -4006,7 +4282,10 @@
     "Staring out at the rain, she looked ___, turning the problem over in her mind.",
     "A ___ silence passed before he answered, as if he were weighing every word."
    ],
-   "hook": "PEN-sive: chewing your pen, lost in sad thought."
+   "hook": "PEN-sive: chewing your pen, lost in sad thought.",
+   "root": "pens · weigh, ponder",
+   "clue": "Weighing things up in your mind, often sadly",
+   "parts": "pens (weigh) + -ive (given to) = weighing in thought"
   },
   {
    "w": "compendium",
@@ -4042,7 +4321,10 @@
     "The ___ of local recipes had everything from damper to lamingtons in one fat book.",
     "Her ___ of trivia included every capital city and every sporting record."
    ],
-   "hook": "COMPEND-ium: COMPress a whole library into one fat book."
+   "hook": "COMPEND-ium: COMPress a whole library into one fat book.",
+   "root": "pend · weigh",
+   "clue": "Everything weighed together into one book",
+   "parts": "com- (together) + pend (weigh) + -ium = weighed together"
   },
   {
    "w": "impending",
@@ -4091,7 +4373,10 @@
     "The ___ storm darkened the sky, and everyone raced to bring in the washing.",
     "With the ___ exam only days away, the whole class stopped going out."
    ],
-   "hook": "Im-PEND-ing: the piano hangs above you, about to drop."
+   "hook": "Im-PEND-ing: the piano hangs above you, about to drop.",
+   "root": "pend · hang",
+   "clue": "Hanging over you, about to happen",
+   "parts": "im- (over) + pend (hang) + -ing = hanging over"
   },
   {
    "w": "recompense",
@@ -4131,7 +4416,10 @@
     "He sought ___ for the damage the neighbour's tree did to his fence.",
     "The brave rescuer asked for no ___, only a thank-you."
    ],
-   "hook": "WRECK-ompense: wreck my bike, you pay me back."
+   "hook": "WRECK-ompense: wreck my bike, you pay me back.",
+   "root": "pens · weigh, pay",
+   "clue": "Payment weighed out to balance a loss",
+   "parts": "re- (back) + com- (with) + pens (weigh) = weighed back"
   },
   {
    "w": "propensity",
@@ -4176,7 +4464,10 @@
     "The puppy has a ___ for chewing shoes, so we hide them every night.",
     "Her ___ to arrive late was legendary around the office."
    ],
-   "hook": "PRONE-sity: my cat is PRONE to knocking cups over."
+   "hook": "PRONE-sity: my cat is PRONE to knocking cups over.",
+   "root": "pens · hang",
+   "clue": "Hanging toward a way of acting; natural tendency",
+   "parts": "pro- (forward) + pens (hung) + -ity = a hanging forward"
   },
   {
    "w": "penchant",
@@ -4221,7 +4512,10 @@
     "He has a ___ for expensive socks, owning forty pairs.",
     "Her ___ for spicy food meant every meal at home came with chilli sauce."
    ],
-   "hook": "PEN-chant: so fond of pens he chants their names."
+   "hook": "PEN-chant: so fond of pens he chants their names.",
+   "root": "pench · lean",
+   "clue": "A leaning toward something you love",
+   "parts": "pench (lean, incline) + -ant = a leaning"
   },
   {
    "w": "stipend",
@@ -4253,7 +4547,10 @@
     "The research student lived on a small ___ from the university.",
     "Volunteer firefighters get a modest ___ for each shift."
    ],
-   "hook": "Sti-PEND: a STeady sum to sPEND each month."
+   "hook": "Sti-PEND: a STeady sum to sPEND each month.",
+   "root": "pend · weigh out, pay",
+   "clue": "Coins weighed out regularly; a fixed allowance",
+   "parts": "stip (coin) + pend (weigh out) = coins paid out"
   },
   {
    "w": "pendulous",
@@ -4298,7 +4595,10 @@
     "Beagles have long, ___ ears that hang down beside their cheeks.",
     "Grapes hung in ___ clusters from the vine, swaying in the breeze."
    ],
-   "hook": "PENDUL-ous: droopy, swinging low like a PENDULUM."
+   "hook": "PENDUL-ous: droopy, swinging low like a PENDULUM.",
+   "root": "pend · hang",
+   "clue": "Hanging down loosely and swaying",
+   "parts": "pend (hang) + -ulous (tending to) = hanging down"
   },
   {
    "w": "dispensation",
@@ -4334,7 +4634,10 @@
     "He applied for special ___ to skip the compulsory course.",
     "The monks received ___ from fasting while they were ill."
    ],
-   "hook": "DISPENSE-ation: the boss hands you a skip-the-rule pass."
+   "hook": "DISPENSE-ation: the boss hands you a skip-the-rule pass.",
+   "root": "pens · weigh",
+   "clue": "A special pass weighed out to skip a rule",
+   "parts": "dis- (out) + pens (weigh) + -ation = a weighing out"
   },
   {
    "w": "indispensable",
@@ -4383,7 +4686,10 @@
     "A good map is ___ on a trek; without it you'd be lost.",
     "He's ___ to the team; they lose every game without him."
    ],
-   "hook": "IN-DISPENSABLE: the toilet roll dispenser? Can't live without it."
+   "hook": "IN-DISPENSABLE: the toilet roll dispenser? Can't live without it.",
+   "root": "pens · weigh out",
+   "clue": "So needed it can't be weighed out and spared",
+   "parts": "in- (not) + dis- (out) + pens (weigh) + -able = not spared"
   },
   {
    "w": "aquiline",
@@ -4419,7 +4725,10 @@
    "gaps": [
     "The statue's proud, ___ face had a hooked nose and a hawk's stare.",
     "The professor's ___ profile, with its curved beak of a nose, looked striking on the old coin."
-   ]
+   ],
+   "root": "aquil · eagle",
+   "clue": "Hooked like an eagle's beak, said of a nose",
+   "parts": "aquil (eagle) + -ine (like) = like an eagle"
   },
   {
    "w": "bovine",
@@ -4450,7 +4759,10 @@
    "gaps": [
     "The vet specialises in ___ pregnancy, helping cows give birth.",
     "The commuters wore the same ___ calm as they shuffled onto the train like cattle."
-   ]
+   ],
+   "root": "bov · ox, cow",
+   "clue": "Like a cow: slow, dull and placid",
+   "parts": "bov (ox, cow) + -ine (like) = like cattle"
   },
   {
    "w": "porcine",
@@ -4481,7 +4793,10 @@
    "gaps": [
     "Truffle hunters rely on the ___ nose of a trained pig.",
     "With a flat pink snout and curly tail, the cartoon character was unmistakably ___."
-   ]
+   ],
+   "root": "porc · pig",
+   "clue": "Like a pig, in looks or habits",
+   "parts": "porc (pig) + -ine (like) = like a pig"
   },
   {
    "w": "canine",
@@ -4512,7 +4827,10 @@
    "gaps": [
     "Dentists check your ___ teeth, the sharp pointed ones next to the front ones.",
     "The police ___ unit sent a sniffer dog to search the warehouse."
-   ]
+   ],
+   "root": "can · dog",
+   "clue": "Of dogs and their kind",
+   "parts": "can (dog) + -ine (of) = of dogs"
   },
   {
    "w": "simian",
@@ -4543,7 +4861,10 @@
    "gaps": [
     "Zookeepers studied the ___ residents, the gorillas and chimps, as they groomed each other.",
     "The magician's helper wore a ___ costume, complete with fur, long arms and a banana."
-   ]
+   ],
+   "root": "simi · ape",
+   "clue": "Like an ape or monkey",
+   "parts": "simi (ape) + -an (of) = of apes"
   },
   {
    "w": "leonine",
@@ -4570,7 +4891,10 @@
    "gaps": [
     "The aged conductor's ___ mane of white hair shook as he led the orchestra.",
     "Ancient carvings show a ___ beast with a lion's head and a man's body."
-   ]
+   ],
+   "root": "leon · lion",
+   "clue": "Like a lion, as in a great mane of hair",
+   "parts": "leon (lion) + -ine (like) = like a lion"
   },
   {
    "w": "lupine",
@@ -4601,7 +4925,10 @@
    "gaps": [
     "The hunter followed ___ tracks across the snow towards the den.",
     "The film's werewolf had a ___ snout and glowing yellow eyes."
-   ]
+   ],
+   "root": "lup · wolf",
+   "clue": "Wolfish; of or like wolves",
+   "parts": "lup (wolf) + -ine (like) = like a wolf"
   },
   {
    "w": "feline",
@@ -4632,7 +4959,10 @@
    "gaps": [
     "The vet runs a ___ clinic that specialises in cats.",
     "With ___ stealth, the burglar slid through the window."
-   ]
+   ],
+   "root": "fel · cat",
+   "clue": "Like a cat, sleek and graceful",
+   "parts": "fel (cat) + -ine (like) = like a cat"
   },
   {
    "w": "equine",
@@ -4663,7 +4993,10 @@
    "gaps": [
     "She works as an ___ vet, treating racehorses and ponies.",
     "The festival showed off ___ talent: dressage, jumping and polo."
-   ]
+   ],
+   "root": "equ · horse",
+   "clue": "To do with horses",
+   "parts": "equ (horse) + -ine (of) = of horses"
   },
   {
    "w": "serpentine",
@@ -4703,7 +5036,10 @@
    "gaps": [
     "The ___ river looped through the valley in lazy bends.",
     "We drove up the ___ mountain road, hairpin after hairpin."
-   ]
+   ],
+   "root": "serpent · snake",
+   "clue": "Winding like a snake's path",
+   "parts": "serpent (snake) + -ine (like) = like a snake"
   },
   {
    "w": "gregarious",
@@ -4756,7 +5092,10 @@
     "Sheep are ___ animals, always staying together in a flock.",
     "A ___ host, he knew everyone at the party and dragged shy guests into chats."
    ],
-   "hook": "GREG-arious: Greg chats to everyone, loves a crowd."
+   "hook": "GREG-arious: Greg chats to everyone, loves a crowd.",
+   "root": "greg · flock",
+   "clue": "Likes being part of the flock; sociable",
+   "parts": "greg (flock) + -arious (belonging to) = of the flock"
   },
   {
    "w": "egregious",
@@ -4805,7 +5144,10 @@
     "It was an ___ error to charge the customer twice and then refuse a refund.",
     "The referee's ___ mistake, ignoring a blatant foul right in front of him, drew howls of outrage."
    ],
-   "hook": "Egg-regious: egging the mayor's car is shockingly bad."
+   "hook": "Egg-regious: egging the mayor's car is shockingly bad.",
+   "root": "greg · flock",
+   "clue": "Stands out from the flock, in a bad way",
+   "parts": "e- (out) + greg (flock) = out of the flock"
   },
   {
    "w": "congregate",
@@ -4854,7 +5196,10 @@
     "Seagulls ___ around the chip shop on the pier, hoping for scraps.",
     "Students tend to ___ in the canteen at lunch to swap gossip."
    ],
-   "hook": "Con-GREG-ate: Greg's free pizza gathers the whole street."
+   "hook": "Con-GREG-ate: Greg's free pizza gathers the whole street.",
+   "root": "greg · flock",
+   "clue": "To flock together in a crowd",
+   "parts": "con- (together) + greg (flock) + -ate = flock together"
   },
   {
    "w": "aggregate",
@@ -4895,7 +5240,10 @@
     "Gravel and sand, mixed with cement, form the ___ in concrete.",
     "Her ___ score from all four tests put her top of the class."
    ],
-   "hook": "ADD-gregate: add every coin in the jar for the total."
+   "hook": "ADD-gregate: add every coin in the jar for the total.",
+   "root": "greg · flock",
+   "clue": "Many parts flocked into one total",
+   "parts": "ag- (to) + greg (flock) + -ate = added to the flock"
   },
   {
    "w": "segregate",
@@ -4939,7 +5287,10 @@
     "Nurses must ___ patients with contagious illnesses in a separate ward.",
     "Libraries ___ children's books from adult fiction by putting them on a separate floor."
    ],
-   "hook": "SEG-regate: SEParate the goats behind their own gate."
+   "hook": "SEG-regate: SEParate the goats behind their own gate.",
+   "root": "greg · flock",
+   "clue": "To set apart from the flock",
+   "parts": "se- (apart) + greg (flock) + -ate = apart from the flock"
   },
   {
    "w": "pecuniary",
@@ -4971,7 +5322,10 @@
     "Her motive was not ___; she had never cared about earning money.",
     "Gifts of ___ value, such as cash or shares, must be declared by officials."
    ],
-   "hook": "PAY-cuniary: anything to do with pay and money."
+   "hook": "PAY-cuniary: anything to do with pay and money.",
+   "root": "pecuni · money, from cattle",
+   "clue": "To do with wealth once counted in cattle",
+   "parts": "pecuni (money, from cattle) + -ary (of) = of money"
   },
   {
    "w": "impecunious",
@@ -5020,7 +5374,10 @@
     "The ___ student lived on instant noodles because his wallet was always empty.",
     "An ___ young artist, he borrowed bus fare from friends every single week."
    ],
-   "hook": "Im-PECK-unious: so broke he pecks for coins."
+   "hook": "Im-PECK-unious: so broke he pecks for coins.",
+   "root": "pecuni · money, from cattle",
+   "clue": "With no herds to count as wealth; broke",
+   "parts": "im- (not) + pecuni (money) + -ous (having) = moneyless"
   },
   {
    "w": "desegregation",
@@ -5061,7 +5418,10 @@
     "School ___ meant children of every race finally sat in the same classrooms.",
     "Marchers demanded the ___ of lunch counters, so all customers could sit together."
    ],
-   "hook": "De-SEG-regation: knock down the gate, everyone mixes."
+   "hook": "De-SEG-regation: knock down the gate, everyone mixes.",
+   "root": "greg · flock",
+   "clue": "Bringing groups set apart back into one flock",
+   "parts": "de- (undo) + se- (apart) + greg (flock) = undo setting apart"
   },
   {
    "w": "peculiar",
@@ -5102,7 +5462,10 @@
     "A flavour ___ to this island, found nowhere else, is the sea-salt toffee.",
     "That accent is ___ to the north coast; you won't hear it anywhere else."
    ],
-   "hook": "PECK-uliar: a woodpecker found only in this forest."
+   "hook": "PECK-uliar: a woodpecker found only in this forest.",
+   "root": "pecul · one's own cattle",
+   "clue": "Yours alone, like your own private herd",
+   "parts": "pecul (one's own cattle) + -iar (of) = of one's own"
   },
   {
    "w": "congregant",
@@ -5133,7 +5496,10 @@
     "A ___ stood up during the service to read from the scripture.",
     "Every ___ brought a plate of food for the church picnic."
    ],
-   "hook": "Con-GREG-ant: Greg in the pew, one of the crowd."
+   "hook": "Con-GREG-ant: Greg in the pew, one of the crowd.",
+   "root": "greg · flock",
+   "clue": "One of the flock gathered for worship",
+   "parts": "con- (together) + greg (flock) + -ant (one) = one flocking"
   },
   {
    "w": "pugnacious",
@@ -5180,7 +5546,10 @@
    "gaps": [
     "The ___ little rooster flew at anything that crossed his path.",
     "A ___ drunk jabbed his finger at everyone who so much as looked at him."
-   ]
+   ],
+   "root": "pugn · fist fight",
+   "clue": "Eager to put up the fists; quarrelsome",
+   "parts": "pugn (fist fight) + -acious (given to) = given to fighting"
   },
   {
    "w": "repugnant",
@@ -5232,7 +5601,10 @@
    "gaps": [
     "The smell from the bin was so ___ that I held my nose.",
     "She found the idea of eating insects ___, though her friend loved it."
-   ]
+   ],
+   "root": "pugn · fight",
+   "clue": "So nasty you want to fight back against it",
+   "parts": "re- (back) + pugn (fight) + -ant = fighting back"
   },
   {
    "w": "impugn",
@@ -5280,7 +5652,10 @@
    "gaps": [
     "Don't ___ the referee's honesty just because you lost.",
     "The lawyer tried to ___ the witness's credibility by showing he'd lied before."
-   ]
+   ],
+   "root": "pugn · fight",
+   "clue": "To fight against a claim as false",
+   "parts": "im- (against) + pugn (fight) = fight against"
   },
   {
    "w": "rebellious",
@@ -5328,7 +5703,10 @@
    "gaps": [
     "The ___ puppy ignored every command and chewed the rules along with the couch.",
     "The ___ colonists dumped the tea into the harbour in protest."
-   ]
+   ],
+   "root": "bell · war",
+   "clue": "Making war again on those in charge",
+   "parts": "re- (again) + bell (war) + -ious = warring again"
   },
   {
    "w": "duel",
@@ -5394,7 +5772,10 @@
    "gaps": [
     "The ___ taped his fists and climbed into the ring.",
     "A retired ___, his nose had been broken three times."
-   ]
+   ],
+   "root": "pug · fist",
+   "clue": "Fights with the fists for a living",
+   "parts": "pug (fist) + -il + -ist (one who) = fist-fighter"
   },
   {
    "w": "belligerent",
@@ -5433,7 +5814,10 @@
    "gaps": [
     "A ___ customer shouted at the staff and slammed his fist on the counter.",
     "The ___ toddler hit and kicked everyone at the party."
-   ]
+   ],
+   "root": "bell · war",
+   "clue": "Carrying on a war, or acting openly hostile",
+   "parts": "bell (war) + ger (wage) + -ent = waging war"
   },
   {
    "w": "bellicose",
@@ -5476,7 +5860,10 @@
    "gaps": [
     "His ___ speeches, full of threats, made the neighbours nervous.",
     "Quarrelsome and ___, the old general never saw a dispute he didn't want to fight."
-   ]
+   ],
+   "root": "bell · war",
+   "clue": "Full of love for war; spoiling for a fight",
+   "parts": "bell (war) + -icose (full of) = full of war"
   },
   {
    "w": "antebellum",
@@ -5508,7 +5895,10 @@
    "gaps": [
     "In New Orleans, you can tour ___ houses built before the Civil War.",
     "Her costume designs copied ___ fashion, with hoop skirts from the years before the war."
-   ]
+   ],
+   "root": "bell · war",
+   "clue": "From the years before the war",
+   "parts": "ante- (before) + bell (war) + -um = before the war"
   },
   {
    "w": "polemic",
@@ -5552,7 +5942,10 @@
    "gaps": [
     "The newspaper column was a ___ against the new shopping centre, all fury and no balance.",
     "The professor's ___ attacked her rivals' theories with scorn."
-   ]
+   ],
+   "root": "polem · war",
+   "clue": "A war waged in words on an idea",
+   "parts": "polem (war) + -ic (of) = warlike"
   },
   {
    "w": "perspicacious",
@@ -5600,7 +5993,10 @@
    "gaps": [
     "A ___ detective noticed the mud on the butler's shoes.",
     "The ___ investor saw the crash coming years before everyone else."
-   ]
+   ],
+   "root": "spic · look",
+   "clue": "Sees right through things; sharp-witted",
+   "parts": "per- (through) + spic (look) + -acious = seeing through"
   },
   {
    "w": "circumspect",
@@ -5652,7 +6048,10 @@
    "gaps": [
     "He was ___ about lending money, checking every risk first.",
     "Being ___ near the cliff edge, she tested each step before putting her weight on it."
-   ]
+   ],
+   "root": "spect · look",
+   "clue": "Looks all around before acting",
+   "parts": "circum- (around) + spect (look) = looking around"
   },
   {
    "w": "conspicuous",
@@ -5696,7 +6095,10 @@
    "gaps": [
     "He felt ___ as the only person in shorts at the formal dinner.",
     "The ___ red car stood out among rows of grey ones in the car park."
-   ]
+   ],
+   "root": "spic · look",
+   "clue": "Draws every look; hard to miss",
+   "parts": "con- (fully) + spic (look) + -uous = fully seen"
   },
   {
    "w": "introspection",
@@ -5731,7 +6133,10 @@
    "gaps": [
     "Long walks give him time for ___ about what he wants from life.",
     "Journals encourage ___, since you have to look hard at your own thoughts."
-   ]
+   ],
+   "root": "spect · look",
+   "clue": "Looking inward at your own mind",
+   "parts": "intro- (inward) + spect (look) + -ion = looking inward"
   },
   {
    "w": "speculative",
@@ -5779,7 +6184,10 @@
    "gaps": [
     "The rumours about the CEO leaving are purely ___.",
     "A ___ investment, with no guarantee, could double your money or vanish."
-   ]
+   ],
+   "root": "specul · watch, spy out",
+   "clue": "Watching from afar and guessing, not proving",
+   "parts": "specul (watch, spy out) + -ative = given to watching"
   },
   {
    "w": "specious",
@@ -5827,7 +6235,10 @@
    "gaps": [
     "A ___ argument sounds clever but falls apart once you spot the trick.",
     "His ___ excuse, 'the dog ate my homework', fooled nobody."
-   ]
+   ],
+   "root": "spec · look, appearance",
+   "clue": "Looks true but is false",
+   "parts": "spec (look) + -ious (full of) = good-looking"
   },
   {
    "w": "auspicious",
@@ -5879,7 +6290,10 @@
    "gaps": [
     "A rainbow on the wedding day seemed an ___ sign for the marriage.",
     "The first sale of the day was an ___ beginning for the new shop."
-   ]
+   ],
+   "root": "spic · look",
+   "clue": "Looks like a good sign for the future",
+   "parts": "au (bird) + spic (look) + -ious = of bird-watching"
   },
   {
    "w": "frontispiece",
@@ -5988,7 +6402,10 @@
    "gaps": [
     "Stealing from a charity tin at Christmas is a truly ___ thing to do, however broke you are.",
     "The ___ bully tripped a small child and laughed."
-   ]
+   ],
+   "root": "spic · look",
+   "clue": "So bad everyone looks down on it",
+   "parts": "de- (down) + spic (look) + -able = to be looked down on"
   },
   {
    "w": "tenacious",
@@ -6036,7 +6453,10 @@
    "gaps": [
     "A ___ detective, she chased the lead for years and never gave up.",
     "Weeds can be ___, growing back even after being pulled out by the roots."
-   ]
+   ],
+   "root": "ten · hold",
+   "clue": "Holds on firmly and won't let go",
+   "parts": "ten (hold) + -acious (inclined to) = holding fast"
   },
   {
    "w": "impertinent",
@@ -6128,7 +6548,10 @@
    "gaps": [
     "The theory is ___: it can't be defended against the evidence.",
     "It's ___ to keep paying rent when you earn nothing."
-   ]
+   ],
+   "root": "ten · hold",
+   "clue": "Can't be held, like a lost position",
+   "parts": "un- (not) + ten (hold) + -able = not holdable"
   },
   {
    "w": "tenet",
@@ -6167,7 +6590,10 @@
    "gaps": [
     "A key ___ of the club is that everyone brings a plate.",
     "Honesty is a central ___ of her business, printed on every wall of the shop."
-   ]
+   ],
+   "root": "ten · hold",
+   "clue": "What a person holds to be true",
+   "parts": "ten (hold) + -et (he/she) = he holds"
   },
   {
    "w": "abstinent",
@@ -6207,7 +6633,10 @@
    "gaps": [
     "The monks live an ___ life, with no wine and no meat.",
     "He has stayed ___ from alcohol ever since his doctor warned him."
-   ]
+   ],
+   "root": "tin · hold",
+   "clue": "Holds off from drink, sex or other pleasures",
+   "parts": "abs- (away) + tin (hold) + -ent = holding away"
   },
   {
    "w": "pertinent",
@@ -6255,7 +6684,10 @@
    "gaps": [
     "That's a ___ question; it goes to the heart of the budget.",
     "Only include ___ details in your report and skip the rest."
-   ]
+   ],
+   "root": "tin · hold",
+   "clue": "Holds on to the matter at hand; relevant",
+   "parts": "per- (through) + tin (hold) + -ent = holding to, belonging"
   },
   {
    "w": "abstention",
@@ -6291,7 +6723,10 @@
    "gaps": [
     "Her ___ from the vote was noted in the minutes.",
     "The ___ of three members meant the motion barely passed."
-   ]
+   ],
+   "root": "ten · hold",
+   "clue": "Holding back your vote; not taking part",
+   "parts": "abs- (away) + ten (hold) + -tion = a holding back"
   },
   {
    "w": "retinue",
@@ -6326,7 +6761,10 @@
    "gaps": [
     "The celebrity arrived with a ___ of stylists, bodyguards and assistants.",
     "The travelling bishop moved with a ___ of servants carrying his trunks."
-   ]
+   ],
+   "root": "tin · hold",
+   "clue": "Attendants a VIP holds on to and keeps near",
+   "parts": "re- (back) + tin (hold) + -ue = those retained"
   },
   {
    "w": "sustenance",
@@ -6361,7 +6799,10 @@
    "gaps": [
     "Hikers need ___, like nuts and water, to keep going.",
     "Soup kitchens provide ___ for people who would otherwise go hungry."
-   ]
+   ],
+   "root": "ten · hold",
+   "clue": "Food that holds you up and keeps you going",
+   "parts": "sus- (up from under) + ten (hold) + -ance = a holding up"
   },
   {
    "w": "tenure",
@@ -6396,7 +6837,10 @@
    "gaps": [
     "After years as a lecturer, she was finally granted ___ and could not be sacked.",
     "His ___ at the company lasted just six months."
-   ]
+   ],
+   "root": "ten · hold",
+   "clue": "The time you hold an office or post",
+   "parts": "ten (hold) + -ure = a holding"
   },
   {
    "w": "innocuous",
@@ -6444,7 +6888,10 @@
    "gaps": [
     "Don't panic: the spider on the wall looks scary but is perfectly ___ and can't bite or sting.",
     "The ___ email about lunch had no hidden threat in it at all."
-   ]
+   ],
+   "root": "noc · harm",
+   "clue": "Does no harm at all",
+   "parts": "in- (not) + noc (harm) + -uous = not harmful"
   },
   {
    "w": "noxious",
@@ -6492,7 +6939,10 @@
    "gaps": [
     "Don't mix those cleaners: the ___ gas can make you sick.",
     "The ___ smell from the rubbish tip drifted across the whole town."
-   ]
+   ],
+   "root": "nox · harm",
+   "clue": "Full of harm; poisonous",
+   "parts": "nox (harm) + -ious (full of) = harmful"
   },
   {
    "w": "obnoxious",
@@ -6588,7 +7038,10 @@
    "gaps": [
     "The ___ rumour slowly poisoned the team's morale.",
     "Hidden mould is a ___ threat; it spreads for years before anyone notices."
-   ]
+   ],
+   "root": "nic · death",
+   "clue": "Harm that kills slowly and out of sight",
+   "parts": "per- (thoroughly) + nic (death) + -ious = thoroughly deadly"
   },
   {
    "w": "internecine",
@@ -6667,7 +7120,10 @@
    "gaps": [
     "In the game, the ___ raised an army of skeletons.",
     "The ___ in the tale claimed to speak with dead kings."
-   ]
+   ],
+   "root": "necro · corpse, the dead",
+   "clue": "Seeks secrets by talking to the dead",
+   "parts": "necro (corpse) + mancer (diviner) = diviner by the dead"
   },
   {
    "w": "nuisance",
@@ -6711,7 +7167,10 @@
    "gaps": [
     "That barking dog is such a ___ at night; the whole street is losing sleep.",
     "Mosquitoes are a real ___ on camping trips, buzzing around your ears all night."
-   ]
+   ],
+   "root": "nuis · harm",
+   "clue": "A small harm that keeps annoying you",
+   "parts": "nuis (harm) + -ance = a harming"
   },
   {
    "w": "necrosis",
@@ -6742,7 +7201,10 @@
    "gaps": [
     "Untreated, the infection spreads, causing ___ in the surrounding flesh.",
     "The doctor explained that ___ happens when tissue loses its blood supply and dies."
-   ]
+   ],
+   "root": "necr · dead",
+   "clue": "Death setting into living tissue",
+   "parts": "necr (dead) + -osis (condition) = a becoming dead"
   },
   {
    "w": "nocebo",
@@ -6764,7 +7226,10 @@
    "gaps": [
     "Expecting pain from a harmless injection, she felt it anyway: a ___ at work.",
     "A patient told a drug causes nausea feels sick even on a dummy pill: the ___ effect."
-   ]
+   ],
+   "root": "noc · harm",
+   "clue": "Harmless, yet does harm because you expect it",
+   "parts": "noc (harm) + -ebo (I will) = I will harm"
   },
   {
    "w": "moribund",
@@ -6812,7 +7277,10 @@
    "gaps": [
     "The ___ shop, with no customers and bare shelves, was clearly on its last legs.",
     "Her ___ campaign, down to a few supporters, was about to end."
-   ]
+   ],
+   "root": "mori · die",
+   "clue": "On the way to dying",
+   "parts": "mori (die) + -bund (about to) = about to die"
   },
   {
    "w": "mortify",
@@ -6847,7 +7315,10 @@
    "gaps": [
     "Don't ___ me by singing in front of all my friends; I'd want the floor to swallow me!",
     "Her blunder at the dinner would ___ her for years."
-   ]
+   ],
+   "root": "mort · death",
+   "clue": "To embarrass someone half to death",
+   "parts": "mort (death) + -ify (make) = make dead"
   },
   {
    "w": "mortuary",
@@ -6873,7 +7344,10 @@
    "gaps": [
     "The hospital's ___ is in the basement, cold and quiet.",
     "Funeral directors worked in the ___, where bodies lay awaiting burial."
-   ]
+   ],
+   "root": "mortu · dead",
+   "clue": "Where the dead are kept before burial",
+   "parts": "mortu (dead) + -ary (place) = place of the dead"
   },
   {
    "w": "rigor-mortis",
@@ -6904,7 +7378,10 @@
    "gaps": [
     "Detectives estimated time of death by how far ___ had set in the limbs.",
     "Because ___ had already come and gone, the doctor knew the body had lain there more than a day."
-   ]
+   ],
+   "root": "mort · death",
+   "clue": "The stiffening that follows death",
+   "parts": "rigor (stiffness) + mort (death) + -is = stiffness of death"
   },
   {
    "w": "amortise",
@@ -6935,7 +7412,10 @@
    "gaps": [
     "Businesses ___ the cost of expensive machinery over ten years.",
     "The company will ___ the loan with equal monthly payments."
-   ]
+   ],
+   "root": "mort · death",
+   "clue": "To kill off a debt bit by bit",
+   "parts": "a- (to) + mort (death) + -ise (make) = bring to death"
   },
   {
    "w": "post-mortem",
@@ -6966,7 +7446,10 @@
    "gaps": [
     "After losing the final, the team held a ___ on what went wrong.",
     "The vet performed a ___ to learn why the horse had died."
-   ]
+   ],
+   "root": "mort · death",
+   "clue": "An exam carried out after death",
+   "parts": "post- (after) + mort (death) + -em = after death"
   },
   {
    "w": "mortician",
@@ -6992,7 +7475,10 @@
    "gaps": [
     "The ___ dressed the body and applied makeup for the viewing.",
     "Training as a ___ takes a strong stomach and a gentle manner."
-   ]
+   ],
+   "root": "mort · death",
+   "clue": "Professional who cares for the dead",
+   "parts": "mort (death) + -ician (expert) = death expert"
   },
   {
    "w": "immortalise",
@@ -7027,7 +7513,10 @@
    "gaps": [
     "Statues ___ heroes in stone, so that their deeds are remembered long after they die.",
     "The painter hoped to ___ her grandmother in a portrait that would outlast them all."
-   ]
+   ],
+   "root": "mort · death",
+   "clue": "Make famous so a name never dies",
+   "parts": "im- (not) + mort (death) + -alise (make) = make deathless"
   },
   {
    "w": "mortification",
@@ -7067,7 +7556,10 @@
    "gaps": [
     "To his ___, he realised he'd been waving at a complete stranger.",
     "Her ___ peaked when her phone blasted a loud ringtone in the middle of the speech."
-   ]
+   ],
+   "root": "mort · death",
+   "clue": "Shame so deep you wish you were dead",
+   "parts": "mort (death) + -ific (making) + -ation = a making dead"
   },
   {
    "w": "memento-mori",
@@ -7098,7 +7590,10 @@
    "gaps": [
     "Old paintings of rotting fruit and burnt-out candles are a kind of ___, hinting that life is brief.",
     "A skull on the monk's desk served as a ___, keeping his own death in mind."
-   ]
+   ],
+   "root": "mori · to die",
+   "clue": "A keepsake reminding you that you must die",
+   "parts": "memento (remember) + mori (to die) = remember you must die"
   },
   {
    "w": "lucid",
@@ -7150,7 +7645,10 @@
    "gaps": [
     "A ___ summary of the law, free of jargon, helped every student follow it on the first read.",
     "The manual was so ___ that even I built the shelf without a single mistake."
-   ]
+   ],
+   "root": "luc · light",
+   "clue": "Clear as light; easy to follow",
+   "parts": "luc (light) + -id = full of light"
   },
   {
    "w": "elucidate",
@@ -7198,7 +7696,10 @@
    "gaps": [
     "Could you ___ what you meant by 'sort of fine'?",
     "Footnotes ___ obscure references in the poem."
-   ]
+   ],
+   "root": "luc · light",
+   "clue": "To shed light on; make clear",
+   "parts": "e- (out) + luc (light) + -idate (make) = bring into light"
   },
   {
    "w": "pellucid",
@@ -7250,7 +7751,10 @@
    "gaps": [
     "Her ___ prose could be read by a ten-year-old at a glance.",
     "His ___ explanation, as clear as glass, left nobody in the room confused."
-   ]
+   ],
+   "root": "luc · light",
+   "clue": "Light passes right through it; crystal clear",
+   "parts": "pel- (through) + luc (light) + -id = light right through"
   },
   {
    "w": "translucent",
@@ -7286,7 +7790,10 @@
    "gaps": [
     "A ___ shower curtain lets in sunlight but blurs the view.",
     "Frosted glass is ___: light passes through, but you can't see faces."
-   ]
+   ],
+   "root": "luc · shine, light",
+   "clue": "Lets light pass, but blurs the view",
+   "parts": "trans- (through) + luc (shine) + -ent = shining through"
   },
   {
    "w": "luminous",
@@ -7330,7 +7837,10 @@
    "gaps": [
     "The clock's ___ dial glowed in the dark so I could read the time.",
     "The ___ paint on the stars glowed on the bedroom ceiling all night."
-   ]
+   ],
+   "root": "lumin · light",
+   "clue": "Full of light; glowing",
+   "parts": "lumin (light) + -ous (full of) = full of light"
   },
   {
    "w": "luminary",
@@ -7374,7 +7884,10 @@
    "gaps": [
     "The film festival honoured a ___ of cinema, a legendary director.",
     "At the science dinner, each ___ in physics took the stage in turn."
-   ]
+   ],
+   "root": "lumin · light",
+   "clue": "A shining light in their field",
+   "parts": "lumin (light) + -ary = a light, a lamp"
   },
   {
    "w": "illuminati",
@@ -7404,7 +7917,10 @@
    "gaps": [
     "Conspiracy fans think a secret ___ controls the world from the shadows.",
     "In the novel, a society of ___ plots in a candlelit crypt."
-   ]
+   ],
+   "root": "lumin · light",
+   "clue": "The supposedly enlightened ones with secret lore",
+   "parts": "il- (in) + lumin (light) + -ati (ones) = enlightened ones"
   },
   {
    "w": "illustrious",
@@ -7448,7 +7964,10 @@
    "gaps": [
     "An ___ career in law led her all the way to the High Court.",
     "The school was proud of its ___ alumni, including Olympic champions and a famous author."
-   ]
+   ],
+   "root": "lustr · light up",
+   "clue": "Shining with fame for great deeds",
+   "parts": "il- (on) + lustr (light up) + -ious = lit up, brilliant"
   },
   {
    "w": "luminescent",
@@ -7479,7 +7998,10 @@
    "gaps": [
     "Glow-worms have a ___ tail that shines in the cave.",
     "The ___ jellyfish pulsed blue in the dark water."
-   ]
+   ],
+   "root": "lumin · light",
+   "clue": "Gives off cool light without heat",
+   "parts": "lumin (light) + -escent (becoming) = starting to glow"
   },
   {
    "w": "lustre",
@@ -7567,7 +8089,10 @@
    "gaps": [
     "The costumes and props gave the play a historical ___ that made the audience believe it.",
     "Real dirt on the actors' faces added ___ to the farm scenes."
-   ]
+   ],
+   "root": "veri · true",
+   "clue": "Looking like the truth; seeming real",
+   "parts": "veri (true) + simil (like) + -itude = likeness to truth"
   },
   {
    "w": "voir-dire",
@@ -7598,7 +8123,10 @@
    "gaps": [
     "The judge excused her after ___, where she admitted she knew the defendant.",
     "In ___, lawyers question possible jurors about their biases before the case starts."
-   ]
+   ],
+   "root": "voir · truly",
+   "clue": "Truth-telling questions for would-be jurors",
+   "parts": "voir (truly) + dire (to say) = to speak the truth"
   },
   {
    "w": "veracity",
@@ -7650,7 +8178,10 @@
    "gaps": [
     "I doubt the ___ of his tale; it changes every time he tells it.",
     "Police tested the ___ of the alibi by checking the bus timetable."
-   ]
+   ],
+   "root": "ver · true",
+   "clue": "The quality of telling the truth",
+   "parts": "ver (true) + -acity (quality) = truthfulness"
   },
   {
    "w": "verity",
@@ -7698,7 +8229,10 @@
    "gaps": [
     "To the old priest, the Bible was an eternal ___, true in every age and for every person.",
     "She searched through the lies and rumours for a single ___ she could rely on."
-   ]
+   ],
+   "root": "ver · true",
+   "clue": "A truth held as a lasting principle",
+   "parts": "ver (true) + -ity (state) = trueness"
   },
   {
    "w": "aver",
@@ -7746,7 +8280,10 @@
    "gaps": [
     "I ___ that I was home all night; ask my neighbours.",
     "Witnesses ___ that the car ran the red light."
-   ]
+   ],
+   "root": "ver · true",
+   "clue": "Declare to be true, firmly",
+   "parts": "a- (to) + ver (true) = affirm as true"
   },
   {
    "w": "verdict",
@@ -7781,7 +8318,10 @@
    "gaps": [
     "The critics' ___ on the new restaurant: overpriced but charming.",
     "After taste-testing, the kids gave their ___ on the soup: yuck."
-   ]
+   ],
+   "root": "ver · true",
+   "clue": "What a jury says is true",
+   "parts": "ver (true) + dict (said) = truly said"
   },
   {
    "w": "veritable",
@@ -7816,7 +8356,10 @@
    "gaps": [
     "She cooked a ___ feast: eight dishes for just two people.",
     "After the party there was a ___ mountain of dishes by the sink."
-   ]
+   ],
+   "root": "verit · truth",
+   "clue": "Truly deserving the name; real",
+   "parts": "verit (truth) + -able (fit for) = true, genuine"
   },
   {
    "w": "verily",
@@ -7850,7 +8393,10 @@
    "gaps": [
     "'Yea, ___ I tell you,' declared the actor in the old-fashioned play.",
     "'I say ___, the feast is ready!' boomed the knight, in the stiff language of the old tales."
-   ]
+   ],
+   "root": "ver · true",
+   "clue": "Truly, in old-fashioned speech",
+   "parts": "ver (true) + -ily (in a way) = in truth"
   },
   {
    "w": "truism",
@@ -7885,7 +8431,10 @@
    "gaps": [
     "'Time flies' is a ___; nobody argues, and it hardly needs saying.",
     "It's a ___ that older people have more experience."
-   ]
+   ],
+   "root": "tru · true",
+   "clue": "So plainly right it's hardly worth saying",
+   "parts": "tru (true) + -ism = a mere truth"
   },
   {
    "w": "betrothed",
@@ -7920,7 +8469,10 @@
    "gaps": [
     "The farmer's daughter met her ___ at the church door.",
     "Kings arranged marriages; the princess hadn't met her ___ until the wedding day."
-   ]
+   ],
+   "root": "troth · pledged faith",
+   "clue": "The one you have pledged your faith to marry",
+   "parts": "be- (make) + troth (pledged faith) + -ed = pledged in faith"
   }
  ],
  "fakes": [

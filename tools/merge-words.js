@@ -56,6 +56,10 @@ for (const w of words) {
   if (typeof w.gap === 'string' && w.gap.split('___').length !== 2) warnings.push(w.w + ': gap needs exactly one ___');
   if (w.gaps !== undefined && (!Array.isArray(w.gaps) || w.gaps.some(g => typeof g !== 'string' || g.split('___').length !== 2))) warnings.push(w.w + ': each of gaps needs one ___');
   if (w.hook !== undefined && (typeof w.hook !== 'string' || !w.hook.trim())) warnings.push(w.w + ': empty hook');
+  // a Root question needs all three: root "form · gloss" (form as spelt in the word), clue, parts; a word with none is left out of Root
+  const rq = ['root', 'clue', 'parts'].filter(k => w[k] !== undefined);
+  if (rq.length && (rq.length < 3 || rq.some(k => typeof w[k] !== 'string' || !w[k].trim()))) warnings.push(w.w + ': root, clue and parts go together');
+  else if (rq.length && (w.root.split(' · ').length !== 2 || ![...w.w].map(c => c.normalize('NFD')[0]).join('').toLowerCase().includes(w.root.split(' · ')[0]))) warnings.push(w.w + ': root form not in the word');
   for (const k of ['syn', 'ant', 'near']) if (!Array.isArray(w[k]) || w[k].some(x => !x || !x.w || !x.m)) warnings.push(w.w + ': bad ' + k);
 }
 if (new Set(fakes).size !== fakes.length) warnings.push('duplicate fakes');
