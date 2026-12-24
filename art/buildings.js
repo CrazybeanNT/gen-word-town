@@ -20,7 +20,7 @@ var BUILD = {}, BNAME = {};
   function door(g, b, t) { wl(g, b, t == null ? 0.72 : t, 0, 7, 11); }
   // roof: 'h' hip, 'g' gable, 'm' mansard, or a colour for a flat top
   function cab(g, x, y, au, av, h, R, lit, roof, rh) {
-    var b = [x, y, au, av]; box(g, x, y, au, av, h, PAPER); door(g, b); if (h > 13) wr(g, b, 0.5, h * 0.42, 5, 7, lit);
+    var b = [x, y, au, av]; box(g, x, y, au, av, h, PAPER); door(g, b); if (h >= 13) wr(g, b, 0.5, h * 0.42, 5, 7, lit);
     rh = rh || 8 + au * 0.35; roof = roof || 'h';
     if (roof === 'h') hip(g, x, y, au, av, h, rh, R, 2); else if (roof === 'g') gable(g, x, y, au, av, h, rh, R, PAPER, 2);
     else if (roof === 'm') mansard(g, x, y, au, av, h, rh, R, 2); else top(g, x, y, au, av, h, roof);
