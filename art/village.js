@@ -484,7 +484,7 @@ var LAMP = {
   mythb: [[-28, 4], [-28, 4], [-28, 4], [-16, 15]], plac: [[-28, 4], [-28, 4], [-28, 4], [8, 19]],
   emere: [[-28, 4], [-28, 4], [-36, 4], [6, 19]], oeverb: [[-28, 4], [-28, 4], [-42, 0], [1, 22]], caed: [[-28, 4], [-34, 2], [-28, 4], [-22, 11]],
   oecharacter: [[-34, 2], [-38, 0], [-28, 4], [-22, 11]], archy: [[-30, 4], [-36, 2], [-28, 4], [-22, 11]],
-  lav: [[-34, 2], null, null, null], logos: [[-36, 2], [-38, 2], [-44, 0], [4, 21]], anthrop: [[-24, 6], [-26, 6], [-34, 4], [-24, 12]], manus: [[-28, 4], null, null, null]
+  lav: [[-34, 2], null, null, null], logos: [[-36, 2], [-38, 2], [-44, 0], [4, 21]], manus: [[-28, 4], null, null, null]
 };
 function lampAt(gid, T) { var p = LAMP[gid]; return p ? (p[0] && p[0].length ? p[T - 1] : p) : T > 3 ? [-22, 11] : [-28, 4]; }
 // groupId picks the family's own building (buildings.js), which sizes its own landmark; without one, type picks a kit shape

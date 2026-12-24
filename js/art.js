@@ -487,7 +487,7 @@ var LAMP = {
   mythb: [[-28, 4], [-28, 4], [-28, 4], [-16, 15]], plac: [[-28, 4], [-28, 4], [-28, 4], [8, 19]],
   emere: [[-28, 4], [-28, 4], [-36, 4], [6, 19]], oeverb: [[-28, 4], [-28, 4], [-42, 0], [1, 22]], caed: [[-28, 4], [-34, 2], [-28, 4], [-22, 11]],
   oecharacter: [[-34, 2], [-38, 0], [-28, 4], [-22, 11]], archy: [[-30, 4], [-36, 2], [-28, 4], [-22, 11]],
-  lav: [[-34, 2], null, null, null], logos: [[-36, 2], [-38, 2], [-44, 0], [4, 21]], anthrop: [[-24, 6], [-26, 6], [-34, 4], [-24, 12]], manus: [[-28, 4], null, null, null]
+  lav: [[-34, 2], null, null, null], logos: [[-36, 2], [-38, 2], [-44, 0], [4, 21]], manus: [[-28, 4], null, null, null]
 };
 function lampAt(gid, T) { var p = LAMP[gid]; return p ? (p[0] && p[0].length ? p[T - 1] : p) : T > 3 ? [-22, 11] : [-28, 4]; }
 // groupId picks the family's own building (buildings.js), which sizes its own landmark; without one, type picks a kit shape
@@ -1170,7 +1170,7 @@ var BUILD = {}, BNAME = {};
     add(g, YELLOW, half(g, x - 11 * s, y - 6 * s, 4.5 * s, 2.8 * s) + half(g, x + 11 * s, y - 6 * s, 4.5 * s, 2.8 * s) + el(g, x, y - 19 * s, 2 * s, 2 * s));
   }
   def('jus', 'courthouse', function (g, T, R, lit) {
-    if (T === 1) { cab(g, 0, 2, 9, 8, 12, R, lit); scales(g, 0, -20, 0.6); return; }
+    if (T === 1) { cab(g, 0, 2, 9, 8, 14, R, lit); scales(g, 0, -22, 0.6); return; }
     var au = [0, 15, 18, 19][T - 1], av = [0, 11, 12, 14][T - 1], h = [0, 18, 22, 26][T - 1], b = [0, 0, au, av], c = cor(0, 0, au, av), d = '', i;
     if (T > 3) { plinth(g, 22, 3); plinth(g, 21, 3); }
     if (T > 2) { g.q = 1; box(g, 0, 0, au + 3, av + 3, 3, DIRT); top(g, 0, 0, au + 3, av + 3, 3, DIRT); g.q = 0; lift(g, -3); }
@@ -1435,7 +1435,11 @@ var BUILD = {}, BNAME = {};
     if (T > 3) plinth(g, 22, 4);
     if (T > 1) { box(g, 0, 0, 8, 8, 3, PAPER); top(g, 0, 0, 8, 8, 3, DIRT); }
     amphora(g, 0, T > 1 ? -2 : 2, h);
-    if (T > 2) { var dy = -2; add(g, 'k', P(g, ['M', -3, dy, 'L', -3, dy - 9, 'Q', 0, dy - 13, 3, dy - 9, 'L', 3, dy, 'z']) + el(g, -7, dy - h * 0.38, 1.8, 2.4) + el(g, 7, dy - h * 0.38, 1.8, 2.4)); }
+    var uy = T > 1 ? -2 : 2, uw = h * 0.36, zz = ['M'], k; // a meander band round its belly, and from level 10 a ballot slot in its neck with pebbles dropping in
+    for (k = 0; k <= 8; k++) zz.push(-uw * 0.8 + k * uw * 0.2, uy - h * (k % 2 ? 0.47 : 0.39), k < 8 ? 'L' : '');
+    add(g, 'ln', P(g, zz));
+    if (T > 2) { add(g, 'k', pg(g, [-4, uy - h * 0.86, 4, uy - h * 0.86, 4, uy - h * 0.86 + 1.6, -4, uy - h * 0.86 + 1.6])); var o = g.q; g.q = 2; add(g, PAPER, el(g, -1.5, uy - h - 5, 1.6, 1.6) + el(g, 2, uy - h - 11, 1.6, 1.6) + el(g, -0.5, uy - h - 17, 1.6, 1.6)); g.q = o; }
+    if (T > 3) { var fb = ''; [-26, 26].forEach(function (x) { g.q = 1; box(g, x, -6, 2.5, 2.5, 9, DIRT); top(g, x, -6, 3.5, 3.5, 9, MUTED); g.q = 0; flame(g, x, -15, 0.55); fb += el(g, x, -19, 3.5, 4.5); }); g.lit += fb; }
     var pts = [[-16, 10, 14, 8], [-20, 8, 20, 6, -10, 18, 12, 18], [-26, 6, 24, 4, -16, 18, 16, 18, -2, 22, 30, 14], [-30, 4, 30, 2, -20, 16, 20, 16, -8, 22, 8, 22, -34, 14, 34, 12]][T - 1];
     crowd(g, pts.filter(function (v, i) { return (i >> 1) % 2 === 0; }), BLUE); crowd(g, pts.filter(function (v, i) { return (i >> 1) % 2 === 1; }), RED);
   });
@@ -1461,11 +1465,11 @@ var BUILD = {}, BNAME = {};
       + pg(g, [x - 4.5 * s, y - 13 * s, x + 4.5 * s, y - 13 * s, x + 5 * s, y - 25 * s, x - 5 * s, y - 25 * s])
       + pg(g, [x + 4.5 * s, y - 25 * s, x + 11 * s, y - 34 * s, x + 9 * s, y - 36 * s, x + 3.5 * s, y - 22 * s])
       + pg(g, [x - 5 * s, y - 25 * s, x - 8 * s, y - 15 * s, x - 6 * s, y - 15 * s, x - 3.5 * s, y - 22 * s]);
-    add(g, col, d); g.q = 2; add(g, col, el(g, x, y - 29 * s, 3.3 * s, 3.8 * s)); g.q = 0; ln(g, [x + 10 * s, y - 35 * s, x + 12 * s, y - 47 * s]); flame(g, x + 12 * s, y - 46 * s, 0.35 * s);
+    add(g, col, d); g.q = 2; add(g, col, el(g, x, y - 29 * s, 3.3 * s, 3.8 * s)); g.q = 0; ln(g, [x + 10 * s, y - 35 * s, x + 12 * s, y - 47 * s]); flame(g, x + 12 * s, y - 46 * s, 0.35 * s); g.lit += el(g, x + 12 * s, y - 49 * s, 2.5 * s, 3 * s);
   }
   def('anthrop', 'colossus', function (g, T, R, lit) {
     if (T < 4) { var a = [5, 6, 8][T - 1], h = [8, 12, 16][T - 1]; if (T > 2) { g.q = 1; box(g, 0, 0, 13, 13, 3, DIRT); top(g, 0, 0, 13, 13, 3, DIRT); g.q = 0; lift(g, -3); } box(g, 0, 0, a, a, h, PAPER); top(g, 0, 0, a, a, h, DIRT); figure(g, 0, -h, [0.5, 0.75, 1.05][T - 1], PAPER); return; }
-    add(g, WATER, el(g, 0, 10, 16, 8));
+    g.q = 1; box(g, 0, 4, 7, 6, 3, DIRT); top(g, 0, 4, 7, 6, 3, DIRT); g.q = 0; // the paved gateway he straddles
     box(g, -22, 0, 5, 5, 20, PAPER); top(g, -22, 0, 5, 5, 20, DIRT); box(g, 22, 0, 5, 5, 20, PAPER); top(g, 22, 0, 5, 5, 20, DIRT);
     figure(g, 0, -20, 1.6, PAPER, 2.75);
   });
@@ -2074,8 +2078,8 @@ var BUILD = {}, BNAME = {};
     var l = el(g, 0, 13, 1.8, 2.4); add(g, '#F4FF9E', l); g.lit += l; // a will-o'-the-wisp in the doorway
   }));
   def('poly', 'tenement block', grow([0.74, 0.78, 0.92, 1], function (g, T, R, lit) {
-    var fl = [2, 3, 4, 5][T - 1], h = 8 + fl * 11, b = [-2, -2, 13, 11];
-    box(g, -2, -2, 13, 11, h, PAPER); door(g, b, 0.5); rows(g, b, 12, Math.max(1, fl - 1), lit); top(g, -2, -2, 14, 12, h, R);
+    var fl = [2, 3, 4, 4][T - 1], h = 8 + fl * 11, a = T > 3 ? 17 : 13, b = [-2, -2, a, 11]; // wider, not taller, so the courthouse behind still shows
+    box(g, -2, -2, a, 11, h, PAPER); door(g, b, 0.5); rows(g, b, 12, Math.max(1, fl - 1), lit); top(g, -2, -2, a + 1, 12, h, R);
     if (T > 2) { var b2 = [20, 14, 7, 6], h2 = h - 18; box(g, 20, 14, 7, 6, h2, '#F2D3A0'); wl(g, b2, 0.5, 6, 4, 6, lit); wl(g, b2, 0.5, 18, 4, 6, lit); top(g, 20, 14, 8, 7, h2, R); }
     washline(g, -20, 18, -6, 26, 12, [RED, BLUE, YELLOW]);
   }));
