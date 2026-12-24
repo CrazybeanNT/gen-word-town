@@ -61,15 +61,32 @@ function cone(g, cx, cy, r, h, rh, col) {
 function wl(g, b, t, z, w, h, lit) {
   var c = cor(b[0], b[1], b[2], b[3]), x = c.Lx + t * 2 * b[2] - w / 2, y = c.Ly + (t * 2 * b[2] - w / 2) * K - z;
   var d = pg(g, [x, y, x + w, y + w * K, x + w, y + w * K - h, x, y - h]); add(g, 'k', d); if (lit) g.lit += d;
+  spare(g, d, !z && h >= 9, x - 3, y - h - 3 * K - 2);
   hole(g, x + w / 2, y + w / 2 * K, w, h, K, !z && h >= 9);
 }
 function wr(g, b, t, z, w, h, lit) {
   var c = cor(b[0], b[1], b[2], b[3]), x = c.Fx + t * 2 * b[3] - w / 2, y = c.Fy - (t * 2 * b[3] - w / 2) * K - z;
   var d = pg(g, [x, y, x + w, y - w * K, x + w, y - w * K - h, x, y - h]); add(g, 'k', d); if (lit) g.lit += d;
+  spare(g, d, !z && h >= 9, x + w + 3, y - (w + 3) * K - h - 2);
   hole(g, x + w / 2, y - w / 2 * K, w, h, -K, !z && h >= 9);
 }
 // a window or door on a wall, in map pixels: the middle of its sill, its size and its wall's slope
 function hole(g, x, y, w, h, k, door) { (g.holes || (g.holes = [])).push({ x: g.ox + x * g.s, y: g.oy + y * g.s, w: w * g.s, h: h * g.s, k: k, door: door }); }
+// every building has a light for the night: one whose drawing lights nothing glows from its last window, or a lamp by its last door, or a lamp post (drawPlot)
+function spare(g, d, door, x, y) { if (!door) g.dim = d; else g.lamp = [pl(g, [x, y, x, y + 4]), pg(g, [x - 2, y + 4, x + 2, y + 4, x + 1.6, y + 9, x - 1.6, y + 9])]; }
+// a window on the right wall of the building's biggest box or the front of its biggest tower, drawn where that wall was drawn
+function wallWin(g) {
+  var o = [g.ox, g.oy, g.s, g.lit], best = null, area = 0;
+  (g.boxes || []).forEach(function (b) { if (b[4] >= 8 && b[3] >= 3.5 && b[3] * b[4] * b[7] * b[7] > area) { area = b[3] * b[4] * b[7] * b[7]; best = b; } });
+  (g.cyls || []).forEach(function (c) { if (c[4] >= 12 && c[2] >= 5 && c[2] * c[4] * c[7] * c[7] > area) { area = c[2] * c[4] * c[7] * c[7]; best = c; } });
+  if (!best) return '';
+  g.ox = best[5]; g.oy = best[6]; g.s = best[7]; g.lit = '';
+  if (best.length > 8) { var wh = Math.min(7, best[4] * 0.45); wr(g, best.slice(0, 4), 0.5, Math.min(best[4] * 0.45, best[4] - wh - 2), Math.min(5, best[3] * 1.2), wh, true); }
+  else { var c = best, z = c[4] * 0.5, rr = c[2] + (c[3] - c[2]) * 0.5, x = c[0] + rr * 0.4, y = c[1] + rr * K * 0.9 - z; var d = pg(g, [x - 2, y, x + 2, y, x + 2, y - 6, x - 2, y - 6]); add(g, 'k', d); g.lit = d; }
+  var lit = g.lit; g.ox = o[0]; g.oy = o[1]; g.s = o[2]; g.lit = o[3];
+  return lit;
+}
+function post(g, p) { var o = g.q, x = p[0], y = p[1], d = pg(g, [x - 2.2, y - 17, x + 2.2, y - 17, x + 1.8, y - 22, x - 1.8, y - 22]); g.q = 1; ln(g, [x, y, x, y - 17]); add(g, YELLOW, d); ln(g, [x - 2.6, y - 22, x + 2.6, y - 22]); g.q = o; return d; }
 function rows(g, b, z0, n, lit) { for (var i = 0; i < n; i++) { wl(g, b, 0.25, z0 + i * 13, 6, 8, lit); wl(g, b, 0.6, z0 + i * 13, 6, 8, lit); wr(g, b, 0.5, z0 + i * 13, 6, 8, lit); } }
 var flag = tagged(1, function (g, x, y) { ln(g, [x, y, x, y - 22]); add(g, BLUE, pg(g, [x, y - 22, x + 12, y - 18.5, x, y - 15])); });
 function chimney(g, x, y, z, h) { box(g, x, y - z, 3, 3, h, PAPER); top(g, x, y - z, 3, 3, h, INK); }
@@ -418,11 +435,24 @@ function puffs(cu, cv) {
 }
 // a landmark's flag stands on the plot's left corner, clear of the door, unless something already stands there
 var FLAGS = { grex: [-27, 6], pend: [-16, 15], frmanner: [40, 2] };
+// where a building with no window of its own gets a lamp post rather than a new window: one spot, or one per size (null: no post at that size)
+var LAMP = {
+  demos: [[-28, 4], [-36, 0], [-38, -1], [38, -1]], theos: [[-28, 4], [-34, 4], [-40, 0], [36, 4]], theatre: [[-28, 4], [-30, 6], [28, 8], [30, 8]],
+  errvag: [[-28, 4], [-28, 4], [-28, 4], [-24, 14]], ambul: [[-28, 4], [-28, 4], [-28, 4], [-32, 8]], fid: [[-28, 4], [-28, 4], [-28, 4], [-18, 14]],
+  mythb: [[-28, 4], [-28, 4], [-28, 4], [-16, 15]], plac: [[-28, 4], [-28, 4], [-28, 4], [8, 19]], mors: [[-28, 4], [-28, 4], [-36, 4], [-22, 12]],
+  emere: [[-28, 4], [-28, 4], [-36, 4], [6, 19]], schools: [-34, 2], oeverb: [[-28, 4], [-28, 4], [-42, 0], [1, 22]], caed: [[-28, 4], [-34, 2], [-28, 4], [-22, 11]],
+  oecharacter: [[-34, 2], [-38, 0], [-28, 4], [-22, 11]], archy: [[-30, 4], [-36, 2], [-28, 4], [-22, 11]],
+  lav: [[-34, 2], null, null, null], logos: [[-36, 2], [-38, 2], [-44, 0], [4, 21]], anthrop: [[-24, 6], [-26, 6], [-34, 4], [-24, 12]], manus: [[-28, 4], null, null, null]
+};
+function lampAt(gid, T) { var p = LAMP[gid]; return p ? (p[0] && p[0].length ? p[T - 1] : p) : T > 3 ? [-22, 11] : [-28, 4]; }
 // groupId picks the family's own building (buildings.js), which sizes its own landmark; without one, type picks a kit shape
 function drawPlot(g, type, sec, lv, lit, worn, groupId, gold) {
   var T = lv >= 10 ? 3 : lv >= 5 ? 2 : 1, s0 = g.s, s1 = lv >= 15 ? s0 * 1.14 : s0, ox = g.ox, oy = g.oy, out = g.ops;
   if (worn || gold) { g.ops = []; g.w = worn >= 4 ? 4 : worn > 1 ? 2 : worn; if (worn >= 4) lit = false; }
-  if (BUILD[groupId]) { BUILD[groupId](g, lv >= 15 ? 4 : T, ROOF[sec], lit); g.ox = ox; g.oy = oy; s1 = s0; }
+  if (BUILD[groupId]) { BUILD[groupId](g, lv >= 15 ? 4 : T, ROOF[sec], true); g.ox = ox; g.oy = oy; s1 = s0; }
+  var lp = LAMP[groupId] && lampAt(groupId, lv >= 15 ? 4 : T);
+  if (!g.lit && g.w < 4) g.lit = g.dim || (!lp && wallWin(g)) || (g.lamp && !lp ? (add(g, 'ln', g.lamp[0]), add(g, YELLOW, g.lamp[1]), g.lamp[1]) : post(g, lp || lampAt('', lv >= 15 ? 4 : T)));
+  if (!lit) g.lit = '';
   g.s = s1; if (lv >= 15) { var fl = FLAGS[groupId] || [-40, 2]; flag(g, fl[0], fl[1]); }
   if (g.ops !== out) { var body = g.ops; g.ops = out; damage(g, body, worn, gold, (T > 1 || groupId !== 'grex') && WEAR[groupId]); g.w = 0; }
   g.s = s0;

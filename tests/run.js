@@ -611,6 +611,18 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(v.depth.map(t => t.lit).join(''), v.lit);
     assert.ok(v.depth.filter(t => t.lit).length >= 2 && v.depth.every(t => !t.lit || t.body));
   });
+  test('day and night: every building reviewed today has a light at every size, and a fallen one stays dark', () => {
+    const ids = {}, worn = {}; data.areas.forEach((a, i) => a.forEach((g, k) => { ids[i + '-' + k] = 1; worn[i + '-' + k] = 4; }));
+    for (const L of [1, 7, 12, 20]) {
+      const v = Art.hamlet({ done: 20, groups: data.areas, lv: data.areas.map(a => a.map(() => L)), lit: ids }), at = t => Math.round(t.x) + ',' + Math.round(t.y), lit = {};
+      v.depth.forEach(t => { lit[at(t)] = t.lit; });
+      const dark = v.plots.filter(p => !lit[p.x + ',' + p.y]).map(p => p.group);
+      assert.deepStrictEqual(dark, [], 'level ' + L);
+      const f = Art.hamlet({ done: 20, groups: data.areas, lv: data.areas.map(a => a.map(() => L)), lit: ids, worn }), flit = {};
+      f.depth.forEach(t => { flit[at(t)] = t.lit; });
+      assert.deepStrictEqual(f.plots.filter(p => flit[p.x + ',' + p.y]).map(p => p.group), [], 'fallen, level ' + L);
+    }
+  });
   test('day and night: dawn and sunset follow Melbourne through the year, daylight saving included', () => {
     const { sunTimes, light } = Mp, near = (m, hh, mm) => Math.abs(m - (hh * 60 + mm)) <= 4;
     const dec = sunTimes(new Date(2026, 11, 21)), jun = sunTimes(new Date(2027, 5, 21)), mar = sunTimes(new Date(2027, 2, 20)), sep = sunTimes(new Date(2027, 8, 22));
