@@ -34,7 +34,7 @@ export function render(ctx) {
   if (it.phase === 'intro') return intro(run, w, ctx.data.groupById[w.group], ctx.state.auto);
   if (it.type === 'intro' || it.type === 'quickfire' || it.type === 'realfake') return quick(ctx, run, it, w);
   if (it.type === 'pick') return pick(ctx, run, it, w);
-  return gap(ctx, run, it, w);
+  return choose(ctx, run, it, w);
 }
 function intro(run, w, g, auto) {
   const { root, meaning: mean } = g ? rootParts(g.name) : {};
@@ -89,18 +89,20 @@ function pick(ctx, run, it, w) {
       : `<div class="pb4" style="margin-top:auto"><button class="btn big${any ? ' blue' : ''}" data-act="check"${any ? '' : ' disabled'}>Check</button></div>`}
   </div>`;
 }
-function gap(ctx, run, it, w) {
-  const done = it.phase === 'done', q = it.q;
+function choose(ctx, run, it, w) {
+  const done = it.phase === 'done', q = it.q, listen = it.type === 'listen';
   const blank = `<span style="display:inline-block;min-width:116px;padding:0 10px;border:2px ${done ? 'solid' : 'dashed'} var(--ink);border-radius:14px;background:${!done ? 'var(--g)' : it.ok ? 'var(--right)' : 'var(--wrong)'};color:${done ? 'var(--paper)' : 'var(--ink)'};line-height:30px;font-weight:800;text-align:center;transform:rotate(${done ? '-2deg' : '0deg'})">${done ? esc(it.pick) : '&nbsp;'}</span>`;
   const opts = q.opts.map((o, i) => {
     if (done && !o.ok && o.w !== it.pick) return '';
     const cls = done && o.ok ? 'good' : done && o.w === it.pick ? 'bad' : '';
-    return `<button class="tile ${cls}${done ? ' flat' : ''}" data-act="opt" data-i="${i}"><span class="w">${esc(o.w)}</span>${done ? `<span class="m">${esc(o.m)}</span>` : ''}</button>`;
+    return `<button class="tile ${cls}${done ? ' flat' : ''}" data-act="opt" data-i="${i}"><span class="w">${esc(listen && !done ? o.m : o.w)}</span>${done ? `<span class="m">${esc(o.m)}</span>` : ''}</button>`;
   }).join('');
   return `<div class="scr${done ? ' g12 scroll' : ''}">${top(run, `<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px">Level ${w.lvl}</div>`)}
-    <div style="font-size:15px;line-height:20px;font-weight:600" class="muted">Which word fits?</div>
-    <div class="card" style="padding:${done ? '12px 14px' : '20px'}"><p style="font-size:${done ? '18px;line-height:34px' : '22px;line-height:38px'};font-weight:600">${esc(q.before)}${blank}${esc(q.after)}</p></div>
-    <div class="grid2">${opts}</div>
+    <div style="font-size:15px;line-height:20px;font-weight:600" class="muted">${listen ? 'What does this word mean?' : 'Which word fits?'}</div>
+    ${listen ? `<div class="card" style="padding:${done ? '12px 14px' : '20px'};display:flex;align-items:center;justify-content:center;gap:12px">${done ? `<h1 class="stamp" style="font-size:${fit(w.w, 26, 250)}px;line-height:1.2">${esc(w.w)}</h1>`
+      : `<button class="btn big blue" data-act="hear" data-w="${esc(w.w)}" style="width:auto;flex-grow:1">${ic('sound', 28)}Play</button>${autoBtn(ctx.state.auto)}`}</div>`
+    : `<div class="card" style="padding:${done ? '12px 14px' : '20px'}"><p style="font-size:${done ? '18px;line-height:34px' : '22px;line-height:38px'};font-weight:600">${esc(q.before)}${blank}${esc(q.after)}</p></div>`}
+    <div class="${listen ? 'g12' : 'grid2'}"${listen ? ' style="display:flex;flex-direction:column"' : ''}>${opts}</div>
     ${done ? fb(ctx, it, it.ok, it.ok ? 'Correct' : 'Not quite · it’s ' + w.w) : ''}
   </div>`;
 }
