@@ -56,6 +56,8 @@ button.card:active{transform:translateY(2px);background:var(--g)}
 .tile.miss{border:2px dashed var(--right)}
 .tile.miss .tag{color:var(--right)}
 .sheet{margin-top:auto;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;animation:sheetUp .28s ease-out}
+/* clears the home bar; last in the flow, so the card's end scrolls above it */
+.pin{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));flex-shrink:0;z-index:2;margin:-4px -20px calc(-24px - env(safe-area-inset-bottom));padding:8px 20px calc(16px + env(safe-area-inset-bottom));background:var(--g)}
 @keyframes sheetUp{from{transform:translateY(24px);opacity:0}}
 .scr.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .scr.scroll>*{flex-shrink:0}
