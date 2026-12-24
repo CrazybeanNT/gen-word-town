@@ -42,10 +42,15 @@
 <link rel="modulepreload" href="js/screens/reward.js?v=33">
 <link rel="modulepreload" href="js/screens/stats.js?v=33">
 <link rel="modulepreload" href="js/screens/town.js?v=33">
-<link rel="stylesheet" href="css/app.css">
+<style>html{background:#FFC72C}#late{visibility:hidden;margin:auto;padding:20px;text-align:center;color:#17153B;font:700 17px/24px system-ui,sans-serif;animation:late 0s 7s forwards !important}#late.on{visibility:visible}@keyframes late{to{visibility:visible}}#late a{display:block;padding:16px;margin-top:16px;color:inherit}#late a.btn{display:flex;padding:0;color:#FFF9E8}</style>
 </head>
 <body>
-<div id="app"></div>
+<!-- the blank image makes Safari start painting; with nothing to draw it holds the whole page back while any file is stalled -->
+<div id="app"><img alt="" width="64" height="64" style="position:absolute" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E"><div id="late">Word Town did not load. Check your connection. Your progress is safe.<a class="btn big blue" href="./">Tap to reload</a></div></div>
+<!-- not async: Safari holds async scripts back until the first paint, which a stalled file can prevent -->
+<script src="js/guard.js?v=33"></script>
+<!-- down here so a stalled stylesheet cannot stop the message above from showing -->
+<link rel="stylesheet" href="css/app.css">
 <script type="module" src="js/main.js?v=33"></script>
 </body>
 </html>

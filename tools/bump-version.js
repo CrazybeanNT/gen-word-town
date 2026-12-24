@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
 const args = process.argv.slice(2), stampOnly = args.includes('--stamp');
 const root = args.find(a => a !== '--stamp') || path.join(__dirname, '..'), f = p => path.join(root, p);
 const v = JSON.parse(fs.readFileSync(f('version.json'), 'utf8')).v + (stampOnly ? 0 : 1);
-const edits = [['js/constants.js', /APP_VERSION = \d+/, 'APP_VERSION = ' + v], ['sw.js', /CACHE = 'wordtown-v\d+'/, `CACHE = 'wordtown-v${v}'`]]
+const edits = [['js/constants.js', /APP_VERSION = \d+/, 'APP_VERSION = ' + v], ['sw.js', /CACHE = 'wordtown_v\d+'/, `CACHE = 'wordtown_v${v}'`]]
   .map(([p, re, s]) => { const t = fs.readFileSync(f(p), 'utf8'); if (!re.test(t)) throw new Error(p + ': version pattern not found'); return [p, t.replace(re, s)]; });
 if (!stampOnly) { edits.forEach(([p, t]) => fs.writeFileSync(f(p), t)); fs.writeFileSync(f('version.json'), JSON.stringify({ v }) + '\n'); }
 const walk = d => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]) : [];
