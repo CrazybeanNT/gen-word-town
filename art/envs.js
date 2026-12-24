@@ -308,7 +308,7 @@ var ENVS = (function () {
     hold: make({ moves: true, isle: true, kind: 'water', ground: '#77738A', speck: '#66627A', lines: [[[0, 0], [0, 0.6], [0, E]]], mouth: { 'v+': 'wgate' }, layers: [[INK, 40], ['#9C98AE', 36], [INK, 26], ['#2E7BFF', 22]], flow: [['#BFE0FF', 3, '8 16', 2.5]],
       spur: { 'v-': { p: [[0, -E], [0.01, -0.7], [0.03, -0.36]], layers: [[INK, 20], ['#B9B4AE', 16]] }, 'u-': { p: [[-E, 0], [-0.62, 0], [-0.3, 0]], layers: [[INK, 20], ['#B9B4AE', 16]] } },
       props: [[-0.8, 0.24, 'pennant'], [0.55, 0, 'flagb'], [0.28, 0.9, 'flagb'], [-0.28, 0.9, 'pennant']] }),
-    sands: make({ isle: true, ground: '#EDB35E', speck: '#DC9E48', shape: '+', arms: ['u+'], only: ['u-', 'v+'], coast: { 'u+': '#18C2B0' }, layers: [[INK, 32], ['#18C2B0', 28], [YELLOW, 6]], bead: { kind: 'camel', n: 3, dur: 30 },
+    sands: make({ isle: true, ground: '#EDB35E', speck: '#DC9E48', shape: '+', arms: ['u+'], only: ['u-', 'v+'], coast: { 'u+': '#18C2B0' }, layers: [[INK, 32], ['#F4D9A2', 28], ['#18C2B0', 6, ' stroke-dasharray="5 7" stroke-linecap="butt"']], bead: { kind: 'camel', n: 3, dur: 30 },
       props: [[-0.3, 1.08, 'palm'], [0.02, -0.82, 'palm'], [0, -0.52, 'urn'], [0.3, 1.1, 'cactus'], [-0.24, 0.55, 'rug']] }),
     boulevard: make({ isle: true, ground: '#B5ADA0', speck: '#A29A8C', shape: '-', coast: { 'u+': BLUE }, layers: [[INK, 36], [BLUE, 32], [PAPER, 20], [RED, 10]], bead: { kind: 'person', n: 4, dur: 30 },
       props: [[0.02, -0.8, 'lamp'], [0, 0.8, 'lamp'], [0, -0.52, 'bench'], [1.04, 0.42, 'tree'], [1.04, -0.42, 'tree'], [0.04, 1.05, 'pot']] }),
