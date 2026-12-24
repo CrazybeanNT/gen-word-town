@@ -30,7 +30,7 @@ If a file is missing, the app falls back to the phone's speech voice (en-AU when
 
 ## Village art
 
-The drawing kit lives in `art/` as plain scripts: `village.js`, `towndata.js` (areas, names, meanings, `AREA_GROUPS`) and, once it lands, `buildings.js`. After changing any of them, run `node tools/build-art.js` to regenerate `js/art.js`. Until `AREA_GROUPS` exists, groups are placed easiest first.
+The drawing kit lives in `art/` as plain scripts: `village.js`, `towndata.js` (areas, names, meanings, `AREA_GROUPS`), `buildings.js`, `river.js` and `envs.js`. After changing any of them, run `node tools/build-art.js` to regenerate `js/art.js`.
 
 ## Other tools
 

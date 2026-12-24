@@ -2409,5 +2409,4 @@ var AREAS = AREA_ROWS.map(function (r, i) {
     }) };
 });
 
-var AREA_GROUPS_OR_NULL = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : null;
-export { shapes, inside, hamlet, AREAS, AREA_GROUPS_OR_NULL as AREA_GROUPS, W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED, WATER, HOME, BNAME, familyLandmarkPicture, opsSvg };
+export { shapes, inside, hamlet, AREAS, AREA_GROUPS, W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED, WATER, HOME, BNAME, familyLandmarkPicture, opsSvg };
