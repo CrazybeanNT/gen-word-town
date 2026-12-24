@@ -205,7 +205,7 @@ function survey(body) {
   if (some.length && v.b.w * v.b.h > all.w * all.h * 0.25) { v.main = []; pick(0); } else v.b = all; // a bench beside a big mirror is not the building
   v.last = v.main[v.main.length - 1];
   while (body[v.last + 1] && !body[v.last + 1].q && v.last + 1 < body.length) v.last++; // with its shading, doors and lines
-  v.seen = function (x, y, k) { for (var j = k + 1; j < v.polys.length; j++) if (v.polys[j].some(function (s) { return inside(s.p, x, y); })) return false; return true; };
+  v.seen = function (x, y, k) { for (var j = k + 1; j < v.polys.length; j++) if (v.polys[j].some(function (s) { var e = s.bx || (s.bx = spread([s])); return x >= e.x0 && x <= e.x1 && y >= e.y0 && y <= e.y1 && inside(s.p, x, y); })) return false; return true; };
   v.foot = function (x, polys) { var y = -1e9; (polys || v.own).forEach(function (s) { for (var i = 0, j = s.p.length - 1; i < s.p.length; j = i++) { var a = s.p[i], c = s.p[j]; if (a[0] <= x !== c[0] <= x) y = Math.max(y, a[1] + (c[1] - a[1]) * (x - a[0]) / (c[0] - a[0])); } }); return y; };
   v.ground = 0; body.forEach(function (o) { if (o.st === 'ln' && !o.q) v.ground = Math.max(v.ground, spread(shapes(o.d)).y1); }); if (v.ground < v.b.y1 + v.b.h * 0.2) v.ground = 0; // only for what stands on legs or poles
   // faces you can see, biggest first: cols = for each column [x, foot, height] of its longest clear run
@@ -444,11 +444,15 @@ function holeSpot(v, body, how, wear, b, s) {
   var big = v.faces[0].area, roof = function (k, m) { return v.faces.filter(function (q) { return q.k === k && q.area > big * m; })[0]; }, f = !how.wall && (roof('r', 0.12) || roof('t', 0.35)) || v.faces.filter(function (q) { return q.k !== 't'; })[0] || v.faces[0], hx, hy, rx, ry, holeAt;
   if (wear) { hx = b.x0 + b.w * wear.hole[0]; hy = b.y0 + b.h * wear.hole[1]; rx = Math.max(7 * s, b.w * 0.17); ry = Math.max(6 * s, b.h * 0.12); holeAt = v.last; }
   else {
-    var sp = spread([{ p: f.pts }]), far = -9;
-    f.pts.forEach(function (q) { // the spot with the most clear roof round it
+    var sp = spread([{ p: f.pts }]), far = -9, bi = 1e9;
+    f.pts.map(function (q, i) { // the spot with the most clear roof round it, the first such; best bound first, so the rest stop early
       var d = Math.min((q[0] - sp.x0) / sp.w, (sp.x1 - q[0]) / sp.w, (q[1] - sp.y0) / sp.h, (sp.y1 - q[1]) / sp.h), pen = 0.35 * Math.hypot((q[0] - sp.x0) / sp.w - 0.5, (q[1] - sp.y0) / sp.h - 0.5);
-      for (var t = 0; t < 12 && d - pen > far; t++) for (var u = 0.1; u < d; u += 0.08) if (!inside(f.s, q[0] + Math.cos(t * Math.PI / 6) * u * sp.w, q[1] + Math.sin(t * Math.PI / 6) * u * sp.h) || !v.seen(q[0] + Math.cos(t * Math.PI / 6) * u * sp.w, q[1] + Math.sin(t * Math.PI / 6) * u * sp.h, f.i)) d = u;
-      d -= pen; if (d > far) { far = d; hx = q[0]; hy = q[1]; } // d only shrinks: a spot that cannot win stops looking
+      return [d - pen, i, d, pen];
+    }).sort(function (a, c) { return c[0] - a[0] || a[1] - c[1]; }).forEach(function (o) {
+      var q = f.pts[o[1]], d = o[2], pen = o[3], tie = o[1] < bi;
+      if (o[0] < far || o[0] === far && !tie) return;
+      for (var t = 0; t < 12 && (d - pen > far || tie && d - pen === far); t++) for (var u = 0.1; u < d; u += 0.08) if (!inside(f.s, q[0] + Math.cos(t * Math.PI / 6) * u * sp.w, q[1] + Math.sin(t * Math.PI / 6) * u * sp.h) || !v.seen(q[0] + Math.cos(t * Math.PI / 6) * u * sp.w, q[1] + Math.sin(t * Math.PI / 6) * u * sp.h, f.i)) d = u;
+      d -= pen; if (d > far || d === far && tie) { far = d; bi = o[1]; hx = q[0]; hy = q[1]; } // d only shrinks: a spot that cannot win stops looking
     });
     rx = Math.max(4.5, Math.min(12 * s, sp.w * 0.32)); ry = Math.max(4, Math.min(9 * s, sp.h * 0.3)); holeAt = f.i; while (body[holeAt + 1] && body[holeAt + 1].st === 'sh') holeAt++;
   }
