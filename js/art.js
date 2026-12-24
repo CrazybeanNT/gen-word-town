@@ -97,7 +97,7 @@ var SPECIAL = {
     var hh = 44 + 12 * T;
     ln(g, [-22, 2, -13, -hh, -4, 8]); ln(g, [-19.5, -hh * 0.25, -6.5, -hh * 0.25 + 4, -17, -hh * 0.5, -9, -hh * 0.5 + 3, -15, -hh * 0.75]);
     add(g, 'lb', 'M' + X(g, -21) + ' ' + Y(g, -hh - 3) + arcTo(g, 9, 1, -5, -hh - 3) + 'M' + X(g, -27) + ' ' + Y(g, -hh - 5) + arcTo(g, 15, 1, 1, -hh - 5));
-    add(g, RED, el(g, -13, -hh, 3.5, 3.5));
+    add(g, RED, el(g, -13, -hh, 3.5, 3.5)); if (lit) g.lit += el(g, -13, -hh, 2.2, 2.2); // the warning light on top
     var b = [10, 2, 14, 13]; box(g, 10, 2, 14, 13, 16, PAPER); wl(g, b, 0.7, 0, 7, 12); wl(g, b, 0.3, 5, 6, 7, lit); hip(g, 10, 2, 14, 13, 16, 11, R, 2);
   },
   clock: function (g, T, R, lit) { // chron, time
@@ -982,14 +982,14 @@ var BUILD = {}, BNAME = {};
     var d = '', i; for (i = 1; i < 5; i++) d += pl(g, [x - w / 2 + 3, y + i * h / 5, x + w / 2 - 3 - (i % 2) * 3, y + i * h / 5]); add(g, 'ln', d);
   }
   def('dic', 'proclamation tower', function (g, T, R, lit) {
-    if (T === 1) { box(g, 0, 4, 9, 7, 7, DIRT); top(g, 0, 4, 9, 7, 7, DIRT); g.q = 2; at(g, -2, -2, 1, function (g) { person(g, RED); }); g.q = 0; scroll(g, 9, -20, 8, 11); return; }
+    if (T === 1) { box(g, 0, 4, 9, 7, 7, DIRT); top(g, 0, 4, 9, 7, 7, DIRT); g.q = 2; at(g, -2, -2, 1, function (g) { person(g, RED); }); ln(g, [0, -10, 5, -16]); g.q = 0; scroll(g, 8, -18, 8, 10); return; } // the crier holds it up
     var a = [0, 9, 11, 12][T - 1], v = [0, 8, 9, 10][T - 1], h = [0, 26, 38, 50][T - 1], b = [0, 0, a, v];
     if (T > 3) plinth(g, 22, 4);
     if (T > 2) cab(g, 16, -8, 9, 9, 14, R, lit, 'g');
     box(g, 0, 0, a, v, h, PAPER); door(g, b, 0.8); wr(g, b, 0.5, h * 0.55, 5, 7, lit);
     hip(g, 0, 0, a, v, h, 12, R, 2);
     box(g, -v - 2, K * v - h * 0.72, 6, 3, 2, DIRT); g.q = 2; at(g, -v - 2, K * v - h * 0.72 - 2, 0.8, function (g) { person(g, RED); }); g.q = 0;
-    scroll(g, -v - 13, K * v - h * 0.8, 10 + T * 2, h * 0.6);
+    if (g.w < 4) scroll(g, -v - 5, K * v - h * 0.72 + 2, 8 + T * 2, h * 0.55); // hung from the crier's balcony, down the wall
     if (T > 3) scroll(g, 15 + 4, -h * 0.3 + 4, 9, 18);
   });
   function logs(g, x, y, n) { var d = '', e = ''; [[0, 0], [7, 0], [3.5, -6], [14, 0], [10.5, -6], [7, -12]].slice(0, n).forEach(function (p) { d += el(g, x + p[0], y + p[1], 3.5, 3.5); e += el(g, x + p[0], y + p[1], 1.3, 1.3); }); add(g, DIRT, d); add(g, 'ln', e); }
@@ -1143,9 +1143,10 @@ var BUILD = {}, BNAME = {};
     var y = -h + 2, s = 0.6 + T * 0.15; horn(g, -a - 1, y - 2, -1, s); if (T > 2) horn(g, a + 1, y - 4, 1, s);
     if (T > 3) { horn(g, -a - 1, y + 14, -1, s * 0.8); horn(g, a + 1, y + 12, 1, s * 0.8); }
   });
-  function qmark(g, x, y, s) { // y = the top of the hook
-    add(g, YELLOW, P(g, ['M', x - 8 * s, y + 9 * s, 'Q', x - 8 * s, y, x, y, 'Q', x + 8 * s, y, x + 8 * s, y + 8 * s, 'Q', x + 8 * s, y + 13 * s, x + 2.5 * s, y + 16 * s, 'L', x + 2.5 * s, y + 21 * s, 'L', x - 2.5 * s, y + 21 * s, 'L', x - 2.5 * s, y + 13 * s,
+  function qmark(g, x, y, s, lit) { // y = the top of the hook; a lit sign
+    var d = (P(g, ['M', x - 8 * s, y + 9 * s, 'Q', x - 8 * s, y, x, y, 'Q', x + 8 * s, y, x + 8 * s, y + 8 * s, 'Q', x + 8 * s, y + 13 * s, x + 2.5 * s, y + 16 * s, 'L', x + 2.5 * s, y + 21 * s, 'L', x - 2.5 * s, y + 21 * s, 'L', x - 2.5 * s, y + 13 * s,
       'Q', x + 3 * s, y + 11 * s, x + 3 * s, y + 8 * s, 'Q', x + 3 * s, y + 5 * s, x, y + 5 * s, 'Q', x - 3 * s, y + 5 * s, x - 3 * s, y + 9 * s, 'z']) + el(g, x, y + 26 * s, 2.8 * s, 2.8 * s));
+    add(g, YELLOW, d); if (lit) g.lit += d;
   }
   def('rog', 'question tower', function (g, T, R, lit) {
     var s = [0.55, 0.8, 1, 1.3][T - 1], top0;
@@ -1156,7 +1157,7 @@ var BUILD = {}, BNAME = {};
       box(g, 0, 0, aa, aa, h, PAPER); door(g, b, 0.5); wl(g, b, 0.5, h * 0.6, 4, 7, lit); wr(g, b, 0.5, h * 0.4, 4, 7, lit); hip(g, 0, 0, aa, aa, h, 11, R, 2); top0 = -h - 11;
       if (T > 3) cab(g, 22, 10, 8, 7, 12, R, lit);
     }
-    ln(g, [0, top0 + 2, 0, top0 - 3]); qmark(g, 0, top0 - 3 - 29 * s, s);
+    ln(g, [0, top0 + 2, 0, top0 - 3]); qmark(g, 0, top0 - 3 - 29 * s, s, lit);
   });
   function scales(g, x, y, s) { // y = the foot of the post
     ln(g, [x, y, x, y - 18 * s]); ln(g, [x - 11 * s, y - 15 * s, x + 11 * s, y - 15 * s]);
@@ -1391,7 +1392,7 @@ var BUILD = {}, BNAME = {};
     var a = [9, 10, 11, 12][T - 1], hh = [14, 24, 34, 44][T - 1], ph = 30, b = [0, 0, a, a], c = cor(0, -hh, a, a);
     if (T > 3) { plinth(g, 22, 5); ln(g, [-34, 12, -34, -8]); ln(g, [-14, 22, -14, 2]); ln(g, [-36, -8, -12, 3]);
       var d = '', i; for (i = 0; i < 3; i++) { var x = -31 + i * 7.5, y = i * 3.6; d += P(g, ['M', x - 3, y, 'Q', x - 2.6, y - 6, x, y - 6, 'Q', x + 2.6, y - 6, x + 3, y, 'z']); } add(g, YELLOW, d); }
-    box(g, 0, 0, a, a, hh, PAPER); door(g, b, 0.5); if (T > 1) wr(g, b, 0.5, hh * 0.55, 4, 7, lit); top(g, 0, 0, a, a, hh, DIRT);
+    box(g, 0, 0, a, a, hh, PAPER); door(g, b, 0.5); wr(g, b, 0.5, hh * 0.55, 4, T > 1 ? 7 : 5, lit); top(g, 0, 0, a, a, hh, DIRT);
     ln(g, [c.Bx, c.By, c.Bx, c.By - ph]);
     var w = 5 + T, by = -hh - 2; add(g, YELLOW, P(g, ['M', -w, by, 'Q', -w + 1, by - 11 - T, 0, by - 11 - T, 'Q', w - 1, by - 11 - T, w, by, 'z'])); add(g, 'k', el(g, 0, by + 1, 1.8, 1.8));
     ln(g, [c.Lx, c.Ly, c.Lx, c.Ly - ph]); ln(g, [c.Rx, c.Ry, c.Rx, c.Ry - ph]); // no front post: it would cross the bell

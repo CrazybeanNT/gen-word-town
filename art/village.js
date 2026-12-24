@@ -94,7 +94,7 @@ var SPECIAL = {
     var hh = 44 + 12 * T;
     ln(g, [-22, 2, -13, -hh, -4, 8]); ln(g, [-19.5, -hh * 0.25, -6.5, -hh * 0.25 + 4, -17, -hh * 0.5, -9, -hh * 0.5 + 3, -15, -hh * 0.75]);
     add(g, 'lb', 'M' + X(g, -21) + ' ' + Y(g, -hh - 3) + arcTo(g, 9, 1, -5, -hh - 3) + 'M' + X(g, -27) + ' ' + Y(g, -hh - 5) + arcTo(g, 15, 1, 1, -hh - 5));
-    add(g, RED, el(g, -13, -hh, 3.5, 3.5));
+    add(g, RED, el(g, -13, -hh, 3.5, 3.5)); if (lit) g.lit += el(g, -13, -hh, 2.2, 2.2); // the warning light on top
     var b = [10, 2, 14, 13]; box(g, 10, 2, 14, 13, 16, PAPER); wl(g, b, 0.7, 0, 7, 12); wl(g, b, 0.3, 5, 6, 7, lit); hip(g, 10, 2, 14, 13, 16, 11, R, 2);
   },
   clock: function (g, T, R, lit) { // chron, time
