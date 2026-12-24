@@ -1,8 +1,7 @@
-import { esc, ic, bar, fit, hear, autoBtn } from '../ui.js';
+import { esc, ic, bar, fit, hear, autoBtn, WAVE } from '../ui.js';
 import { play, stop, unlock } from '../audio.js';
 import { createPlacement, nextItem, answer, result, applyResult } from '../placement.js';
 import { C } from '../constants.js';
-const WAVE = '<svg width="36" height="22" viewBox="0 0 32 20" fill="none" stroke="#17153B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7c4-4 8 4 12 0s8-4 12 0M4 15c4-4 8 4 12 0s8-4 12 0"></path></svg>';
 export const intro = {
   render: () => `<div class="scr">
     <div class="head" style="margin-top:auto"><div class="lbl">Word Town</div><h1 class="stamp" style="font-size:38px;line-height:46px">Find your level</h1></div>

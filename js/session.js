@@ -1,10 +1,10 @@
 import { C } from './constants.js';
 import { status, grade, typeFor, isMastered, repairable } from './scheduler.js';
-import { levelMap, updateAreas } from './village.js';
+import { levelMap, updateAreas, curArea, rankOf } from './village.js';
 import { streak, earnFreezes } from './streak.js';
 import { quillLevel, shownLevel } from './quill.js';
 import { sessionXp, titleAt } from './xp.js';
-import { newSeals } from './seals.js';
+import { newSeals, rootParts } from './seals.js';
 import { weekStart } from './days.js';
 
 export function shuffle(a, rnd = Math.random) {
@@ -14,10 +14,11 @@ export function shuffle(a, rnd = Math.random) {
 }
 const pickOne = (a, rnd) => a[Math.floor(rnd() * a.length)];
 
-// New words come from the area being built first, easiest first, so areas can be finished.
+// New words come from the area being built first, easiest first, so areas can be finished; then from the fog.
 export function newWords(state, data, n) {
-  const out = [];
-  for (let a = Math.min(state.areasDone, data.areas.length - 1); a < data.areas.length && out.length < n; a++) {
+  const out = [], next = data.areas.map((gs, a) => a).filter(a => rankOf(state, a) >= state.areasDone).sort((a, b) => rankOf(state, a) - rankOf(state, b));
+  for (const a of next) {
+    if (out.length >= n) break;
     const ws = data.areas[a].flatMap(g => data.byGroup[g] || []).filter(w => status(state.words[w.w]) === 'new');
     out.push(...ws.sort((x, y) => x.lvl - y.lvl).slice(0, n - out.length));
   }
@@ -29,22 +30,23 @@ export function plan(state, data, today, rnd = Math.random) {
   for (const w of data.words) {
     const r = state.words[w.w], st = status(r);
     // placement-known words wait for their area to open, so the village builds outward from the open area
-    if (st === 'new' || (st === 'known' && data.areaOf[w.group] > state.areasDone)) continue;
+    if (st === 'new' || (st === 'known' && !state.open.includes(data.areaOf[w.group]))) continue;
     if (r.due <= today) due.push(w);
     else if (st === 'mastered') checks.push(w);
     else if (st === 'learning') ahead.push(w);
   }
   const by = f => (a, b) => f(a) - f(b), rec = w => state.words[w.w];
-  // mastery-earning picks go to the open area first, then outward in fog order, so the village builds from the start
-  const area = w => data.areaOf[w.group];
+  // mastery-earning picks go to the open areas first, in the order they opened, so the village builds from the start
+  const area = w => rankOf(state, data.areaOf[w.group]);
   // half-repaired words first, so the second repair answer comes the next day; then within an area, placement checks first: a pass masters the word at once
   due.sort((a, b) => !!rec(b).rp - !!rec(a).rp || area(a) - area(b) || (rec(b).k || 0) - (rec(a).k || 0) || rec(a).due - rec(b).due);
   checks.sort(by(w => rec(w).last));
   ahead.sort((a, b) => area(a) - area(b) || rec(a).due - rec(b).due);
-  const low = state.lastAcc !== null && state.lastAcc < C.LOW_ACC, nNew = low ? C.NEW_WHEN_LOW : Math.round(L * C.MIX.fresh);
+  const left = Math.max(0, C.NEW_PER_DAY - ((state.days[today] || {}).fresh || 0));
+  const low = state.lastAcc !== null && state.lastAcc < C.LOW_ACC, nNew = Math.min(left, low ? C.NEW_WHEN_LOW : Math.round(L * C.MIX.fresh));
   const nCheck = Math.min(Math.round(L * C.MIX.check), checks.length), nDue = L - nNew - nCheck; // unused check slots go to due words
   const d = due.slice(0, nDue);
-  const fresh = newWords(state, data, Math.min(low ? nNew : C.NEW_MAX, nNew + nDue - d.length)); // a struggling learner gets no top-up
+  const fresh = newWords(state, data, Math.min(left, low ? nNew : C.NEW_MAX, nNew + nDue - d.length)); // a struggling learner gets no top-up
   const c = checks.slice(0, L - d.length - fresh.length);
   const extra = ahead.slice(0, L - d.length - fresh.length - c.length);
   const reviews = shuffle([...d, ...c, ...extra], rnd).map(w => ({ w: w.w, type: typeFor(rec(w), w, rnd) }));
@@ -55,7 +57,7 @@ export function plan(state, data, today, rnd = Math.random) {
     const real = seen.length && rnd() < 0.5;
     items.splice(3 + Math.floor(rnd() * (items.length - 3)), 0, { w: real ? pickOne(seen, rnd).w : pickOne(data.fakes, rnd), type: 'realfake', real: !!real });
   }
-  return { items, counts: { due: due.length, fresh: fresh.length, checks: c.length } };
+  return { items, counts: { due: due.length, fresh: fresh.length, checks: c.length }, capped: !left };
 }
 
 // Never offered as a wrong answer for w: a wrong answer that also fits would be unfair.
@@ -67,9 +69,14 @@ export function banned(w, data) {
 }
 const unrelated = (w, data, ban) => data.words.filter(o => o.group !== w.group && !ban.has(o.w));
 
-export function buildQuestion(it, data, rnd = Math.random) {
+export function buildQuestion(it, data, rnd = Math.random, words = {}) {
   if (it.type === 'realfake') return { real: it.real, m: it.real ? data.byW[it.w].m : 'not a real word' };
-  const w = data.byW[it.w], [before, after] = w.gap.split('___');
+  const w = data.byW[it.w];
+  if (it.type === 'root') {
+    const seen = o => words[o.w] && words[o.w].seen ? 1 : 0;
+    const wrong = shuffle(data.words.filter(o => o.group !== w.group), rnd).sort((a, b) => seen(b) - seen(a)).slice(0, 3);
+    return Object.assign(rootParts(data.groupById[w.group].name), { opts: shuffle([w, ...wrong], rnd).map(o => ({ w: o.w, m: o.m, ok: o === w })) });
+  }
   const ban = banned(w, data);
   if (it.type === 'intro' || it.type === 'quickfire') {
     const pool = unrelated(w, data, ban), other = pickOne(pool.filter(o => o.pos === w.pos), rnd) || pickOne(pool, rnd);
@@ -93,14 +100,20 @@ export function buildQuestion(it, data, rnd = Math.random) {
   const add = x => { if (opts.length < 4 && !taken.has(x.w)) { taken.add(x.w); opts.push({ w: x.w, m: x.m, ok: false }); } };
   const pool = unrelated(w, data, ban), like = pool.filter(o => o.pos === w.pos && Math.abs(o.lvl - w.lvl) <= 1);
   shuffle(like.length >= 3 ? like : pool, rnd).forEach(add);
-  return { opts: shuffle(opts, rnd), before, after: after || '' };
+  const gs = [w.gap, ...(w.gaps || [])], [before, after] = (gs.length > 1 ? pickOne(gs, rnd) : w.gap).split('___');
+  // "a ___" or "an ___" would hint at the answer's first letter
+  const shown = before.replace(/\b([Aa])n? $/, '$1(n) ');
+  return { opts: shuffle(opts, rnd), before: shown, after: after || '' };
 }
 
 export const repairWords = (state, data, gid, today) => (data.byGroup[gid] || []).filter(w => repairable(state.words[w.w], today));
-export function startRepair(state, data, gid, today, rnd = Math.random) {
-  const items = shuffle(repairWords(state, data, gid, today), rnd).map(w => ({ w: w.w, type: typeFor(state.words[w.w], w, rnd) }));
-  return Object.assign(startRun(state, data, today, rnd, items), { repair: gid });
+const startWords = (state, data, today, ws, rnd) => startRun(state, data, today, rnd, shuffle(ws, rnd).map(w => ({ w: w.w, type: typeFor(state.words[w.w], w, rnd) })));
+export const startRepair = (state, data, gid, today, rnd = Math.random) => Object.assign(startWords(state, data, today, repairWords(state, data, gid, today), rnd), { repair: gid });
+export function troubleWords(state, data, n = 5) {
+  const rec = w => state.words[w.w];
+  return data.words.filter(w => rec(w) && rec(w).seen && rec(w).wr > 0).sort((a, b) => rec(b).wr - rec(a).wr || rec(a).f.S - rec(b).f.S).slice(0, n);
 }
+export const startTrouble = (state, data, today, rnd = Math.random) => startWords(state, data, today, troubleWords(state, data), rnd);
 export function startRun(state, data, today, rnd = Math.random, items = plan(state, data, today, rnd).items) {
   const st0 = {};
   items.forEach(it => { st0[it.w] = status(state.words[it.w]); });
@@ -113,6 +126,7 @@ export function answerItem(run, state, ok, g) {
     const r = state.words[w] = state.words[w] || {}, rl = r.rl, rp = r.rp;
     grade(r, ok, it.type === 'intro' ? 'quickfire' : it.type, run.today, g);
     run.graded[w] = 1;
+    if (it.type === 'intro') { const day = state.days[run.today] = state.days[run.today] || { sessions: 0, answers: 0, correct: 0, xp: 0 }; day.fresh = (day.fresh || 0) + 1; }
     it.bld = !rl && r.rl ? 'crack' : rl && !r.rl ? 'mend' : r.rp && !rp ? 'scaf' : undefined; // what the answer did to its building
   }
   if (!epic && !ok && it.type !== 'realfake' && !it.retry) state.words[w].wr = (state.words[w].wr || 0) + 1; // misses feed the weekly boss
@@ -145,6 +159,6 @@ export function finish(run, state, data, today) {
   const after = levelMap(state, data, today);
   const levelUps = Object.keys(after).filter(g => after[g] > run.before[g]).map(g => ({ gid: g, from: run.before[g], to: after[g] }));
   const mastered = Object.keys(run.graded).filter(w => run.st0[w] !== 'mastered' && isMastered(state.words[w]) && state.words[w].md === today); // a mended word is not new
-  const area = Math.min(state.areasDone, data.areas.length - 1), opened = updateAreas(state, data, today);
+  const area = curArea(state), opened = updateAreas(state, data, today);
   return { area, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, seals, boss, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
 }

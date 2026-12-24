@@ -1,9 +1,10 @@
-export const APP_VERSION = 14; // bump with node tools/bump-version.js, never by hand
+export const APP_VERSION = 26; // bump with node tools/bump-version.js, never by hand
 export const C = {
   SESSION_LEN: 15,
   MIX: { due: 0.6, fresh: 0.25, check: 0.15 }, // share of a session: due reviews, new words, mastered checks
   LOW_ACC: 0.7, // last session under this accuracy: fewer new words
   NEW_WHEN_LOW: 2,
+  NEW_PER_DAY: 20, // past this, the day's sessions are reviews only
   NEW_MAX: 6, // new words never fill empty review slots past this; the session runs shorter instead
   REALFAKE_MIN_LEN: 10, // sessions this long get one real-or-fake item for variety
   RETRY_GAP: 3, // a missed word comes back this many items later, once

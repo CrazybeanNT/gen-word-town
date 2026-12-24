@@ -1,4 +1,4 @@
-import { esc, ic, bar, hear, sheet, fit, autoBtn } from '../ui.js';
+import { esc, ic, bar, hear, sheet, fit, autoBtn, WAVE } from '../ui.js';
 import { buildQuestion, answerItem, finish } from '../session.js';
 import { settle } from '../epic.js';
 import { Grade } from '../scheduler.js';
@@ -7,15 +7,16 @@ import { familyLandmarkPicture } from '../art.js';
 import { buildingInfo } from '../village.js';
 import { bname } from '../map.js';
 import { rootParts } from '../seals.js';
-const WAVE = '<svg width="36" height="22" viewBox="0 0 32 20" fill="none" stroke="#17153B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7c4-4 8 4 12 0s8-4 12 0M4 15c4-4 8 4 12 0s8-4 12 0"></path></svg>';
+const fetched = new WeakSet(); // runs whose audio is loading; a run restored after a reload is a new object, so it loads again
 function item(ctx) {
   const run = ctx.run, it = run.items[run.i];
   if (!it.phase) { // a challenge round can bring its own question
-    it.q = it.q || buildQuestion(it, ctx.data);
+    it.q = it.q || buildQuestion(it, ctx.data, Math.random, ctx.state.words);
     it.phase = it.type === 'intro' ? 'intro' : 'ask';
     it.sel = {};
-    if (ctx.data.byW[it.w]) prefetch(it.w);
   }
+  // load the whole session's audio up front: a clip that loads after the tap's grace period is blocked on iOS
+  if (!fetched.has(run)) { fetched.add(run); run.items.forEach(x => { if (ctx.data.byW[x.w]) prefetch(x.w); }); }
   return it;
 }
 const top = (run, right) => `<div class="top"><button class="btn sq" data-act="quit" aria-label="End session">${ic('x')}</button>${bar(run.i / run.items.length * 100)}${run.boss ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px;background:var(--wrong);color:var(--paper)">Boss</div>' : run.repair ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px">Repair</div>' : run.epic != null ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px;background:var(--blue);color:var(--paper)">Epic</div>' : ''}${right}</div>`;
@@ -34,20 +35,22 @@ export function render(ctx) {
   if (it.phase === 'intro') return intro(run, w, ctx.data.groupById[w.group], ctx.state.auto);
   if (it.type === 'intro' || it.type === 'quickfire' || it.type === 'realfake') return quick(ctx, run, it, w);
   if (it.type === 'pick') return pick(ctx, run, it, w);
-  return gap(ctx, run, it, w);
+  return choose(ctx, run, it, w);
 }
 function intro(run, w, g, auto) {
   const { root, meaning: mean } = g ? rootParts(g.name) : {};
   return `<div class="scr">${top(run, pts(run))}
     <div class="lbl">New word</div>
-    <div class="card" style="flex-grow:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px">
+    <div class="card" style="flex-grow:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px">
       ${g ? familyLandmarkPicture(g.id) : ''}
       <h1 class="stamp" style="align-self:flex-start;font-size:${fit(w.w, 34, 220)}px;line-height:1.25${g ? ';margin:-30px 0 0 8px' : ''}">${esc(w.w)}</h1>
-      ${g ? `<div style="font-size:16px;line-height:22px;font-weight:700"><b style="font-size:20px;font-weight:800">${esc(root)}</b>${mean ? ' · ' + esc(mean) : ''}</div>
-      ${g.pic ? `<div style="font-size:22px;line-height:28px;font-weight:800">${esc(g.pic)}</div>` : ''}` : ''}
-      <div class="${g ? 'muted' : ''}" style="font-size:${g ? '17px;line-height:23px;font-weight:600' : '22px;line-height:28px;font-weight:800'}">${esc(w.m)}</div>
+      <div style="font-size:24px;line-height:30px;font-weight:800">${esc(w.m)}</div>
       <div class="row" style="gap:8px"><div class="grow muted" style="font-size:14px;line-height:20px;font-weight:600">${esc(w.say)} · ${esc(w.pos)}</div>${hear(w.w, false, 'Hear ' + w.w)}${autoBtn(auto)}</div>
       <div class="row"><div class="grow muted" style="font-size:16px;line-height:23px">“${esc(w.ex)}”</div>${hear(w.w, true, 'Hear the example')}</div>
+      ${g ? `<div style="margin-top:auto;border-top:2px dashed #D8D0B8;padding-top:12px">
+        <div style="font-size:15px;line-height:21px;font-weight:700"><b style="font-size:17px;font-weight:800">${esc(root)}</b>${mean ? ' · ' + esc(mean) : ''}</div>
+        ${g.pic ? `<div class="muted" style="font-size:15px;line-height:21px;font-weight:600">${esc(g.pic)}</div>` : ''}
+      </div>` : ''}
     </div>
     <div class="pb4"><button class="btn big blue" data-act="gotit">Got it</button></div></div>`;
 }
@@ -87,18 +90,21 @@ function pick(ctx, run, it, w) {
       : `<div class="pb4" style="margin-top:auto"><button class="btn big${any ? ' blue' : ''}" data-act="check"${any ? '' : ' disabled'}>Check</button></div>`}
   </div>`;
 }
-function gap(ctx, run, it, w) {
-  const done = it.phase === 'done', q = it.q;
+function choose(ctx, run, it, w) {
+  const done = it.phase === 'done', q = it.q, listen = it.type === 'listen', root = it.type === 'root';
   const blank = `<span style="display:inline-block;min-width:116px;padding:0 10px;border:2px ${done ? 'solid' : 'dashed'} var(--ink);border-radius:14px;background:${!done ? 'var(--g)' : it.ok ? 'var(--right)' : 'var(--wrong)'};color:${done ? 'var(--paper)' : 'var(--ink)'};line-height:30px;font-weight:800;text-align:center;transform:rotate(${done ? '-2deg' : '0deg'})">${done ? esc(it.pick) : '&nbsp;'}</span>`;
   const opts = q.opts.map((o, i) => {
     if (done && !o.ok && o.w !== it.pick) return '';
     const cls = done && o.ok ? 'good' : done && o.w === it.pick ? 'bad' : '';
-    return `<button class="tile ${cls}${done ? ' flat' : ''}" data-act="opt" data-i="${i}"><span class="w">${esc(o.w)}</span>${done ? `<span class="m">${esc(o.m)}</span>` : ''}</button>`;
+    return `<button class="tile ${cls}${done ? ' flat' : ''}" data-act="opt" data-i="${i}"><span class="w">${esc(listen && !done ? o.m : o.w)}</span>${done ? `<span class="m">${esc(o.m)}</span>` : ''}</button>`;
   }).join('');
   return `<div class="scr${done ? ' g12 scroll' : ''}">${top(run, `<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px">Level ${w.lvl}</div>`)}
-    <div style="font-size:15px;line-height:20px;font-weight:600" class="muted">Which word fits?</div>
-    <div class="card" style="padding:${done ? '12px 14px' : '20px'}"><p style="font-size:${done ? '18px;line-height:34px' : '22px;line-height:38px'};font-weight:600">${esc(q.before)}${blank}${esc(q.after)}</p></div>
-    <div class="grid2">${opts}</div>
+    <div style="font-size:15px;line-height:20px;font-weight:600" class="muted">${listen ? 'What does this word mean?' : root ? 'Which word comes from' : 'Which word fits?'}</div>
+    ${listen ? `<div class="card" style="padding:${done ? '12px 14px' : '20px'};display:flex;align-items:center;justify-content:center;gap:12px">${done ? `<h1 class="stamp" style="font-size:${fit(w.w, 26, 250)}px;line-height:1.2">${esc(w.w)}</h1>`
+      : `<button class="btn big blue" data-act="hear" data-w="${esc(w.w)}" style="width:auto;flex-grow:1">${ic('sound', 28)}Play</button>${autoBtn(ctx.state.auto)}`}</div>`
+    : root ? `<div class="card" style="padding:${done ? '12px 14px' : '20px'};display:flex;flex-direction:column;align-items:flex-start;gap:10px"><h1 class="stamp" style="font-size:${fit(q.root, done ? 26 : 34, 250)}px;line-height:1.25">${esc(q.root)}</h1>${q.meaning ? `<div style="font-size:18px;line-height:24px;font-weight:700">${esc(q.meaning)}</div>` : ''}</div>`
+    : `<div class="card" style="padding:${done ? '12px 14px' : '20px'}"><p style="font-size:${done ? '18px;line-height:34px' : '22px;line-height:38px'};font-weight:600">${esc(q.before)}${blank}${esc(q.after)}</p></div>`}
+    <div class="${listen ? 'g12' : 'grid2'}"${listen ? ' style="display:flex;flex-direction:column"' : ''}>${opts}</div>
     ${done ? fb(ctx, it, it.ok, it.ok ? 'Correct' : 'Not quite · it’s ' + w.w) : ''}
   </div>`;
 }
@@ -107,13 +113,21 @@ function answer(ctx, it, ok, g) {
   answerItem(ctx.run, ctx.state, ok, g);
   ctx.save(); ctx.render();
 }
-// Autoplay once per screen; never on Fill the gap (gives the answer away) or Real-or-fake (a fake has no clip, so the voice would tell)
+// What autoplay says on a screen. Asking Fill the gap or Root would give the answer away, and asking Real-or-fake would
+// tell a fake by its synthetic voice, so those two speak only once answered (and a fake never does).
+export function autoClips(it) {
+  if (it.phase === 'intro') return ['word', 'ex'];
+  if (it.type === 'realfake') return it.phase === 'done' && it.q.real ? ['word'] : [];
+  if (it.type === 'gap' || it.type === 'root') return it.phase === 'done' ? ['word'] : [];
+  return ['word'];
+}
 export function mount(ctx) {
   const run = ctx.run, it = run.items[run.i], key = run.i + it.phase;
   if (run.heard === key) return;
   if (run.heardI !== run.i) { stop(); run.heardI = run.i; }
   run.heard = key;
-  if (ctx.state.auto && (it.phase === 'intro' || (it.phase === 'ask' && it.type !== 'gap' && it.type !== 'realfake'))) play(it.w, false, it.w);
+  const say = ctx.state.auto ? autoClips(it) : [], w = ctx.data.byW[it.w];
+  if (say.length) play(it.w, false, it.w, say[1] && w ? () => play(it.w, true, w.ex) : null);
 }
 export function end(ctx) {
   stop();

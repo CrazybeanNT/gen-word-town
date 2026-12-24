@@ -1,5 +1,6 @@
 import { C } from './constants.js';
 import { status } from './scheduler.js';
+import { CELLS } from './art.js';
 export function levelOf(mastered, size) { return size ? Math.round(C.LEVELS * mastered / size) : 0; }
 export function buildingInfo(state, data, gid, today) {
   const ws = data.byGroup[gid] || [];
@@ -17,22 +18,28 @@ export function buildingInfo(state, data, gid, today) {
 export function villageState(state, data, today) {
   const b = data.areas.map(gs => gs.map(g => buildingInfo(state, data, g, today)));
   const area = a => {
-    const words = b[a].reduce((n, x) => n + x.size, 0), mastered = b[a].reduce((n, x) => n + x.mastered, 0), need = needOf(a, words);
+    // a broken word still counts: a slip cracks its building but never holds back the fog
+    const words = b[a].reduce((n, x) => n + x.size, 0), mastered = b[a].reduce((n, x) => n + x.mastered + x.worn, 0), need = needOf(a, words);
     return { words, mastered, need, left: Math.max(0, need - mastered), complete: mastered >= need };
   };
-  return { b, area, done: state.areasDone, cur: Math.min(state.areasDone, data.areas.length - 1) };
+  return { b, area, done: state.areasDone, cur: curArea(state) };
 }
+// the area being built: the last one opened, or the last one finished while the next waits to be chosen
+export const curArea = state => state.open[Math.min(state.areasDone, state.open.length - 1)];
+export const rankOf = (state, a) => { const i = state.open.indexOf(a); return i < 0 ? state.open.length + a : i; };
 // so the first reward comes in about a week
 export const needOf = (a, words) => a === 0 ? Math.ceil(words / 2) : words;
-// Fog only lifts in order: area n+1 opens when area n is complete. Never closes again.
+// state.open: the areas whose fog has lifted, in order; the first areasDone of them are complete. Fog never comes back.
 export function updateAreas(state, data, today) {
   const vs = villageState(state, data, today), opened = [];
-  while (state.areasDone < data.areas.length && vs.area(state.areasDone).complete) opened.push(++state.areasDone);
-  return opened; // indexes of areas whose fog just lifted (== count of completed areas)
+  while (state.areasDone < state.open.length && vs.area(state.open[state.areasDone]).complete) opened.push(++state.areasDone);
+  return opened; // the count of completed areas after each one just finished
 }
 export function levelMap(state, data, today) {
   const m = {};
   data.areas.forEach(gs => gs.forEach(g => { m[g] = buildingInfo(state, data, g, today).level; }));
   return m;
 }
-export const wordsBefore = (data, a) => data.areas.slice(0, a).reduce((n, gs, i) => n + needOf(i, gs.reduce((m, g) => m + (data.byGroup[g] || []).length, 0)), 0);
+const beside = (a, b) => Math.abs(CELLS[a][0] - CELLS[b][0]) === 1 && Math.abs(CELLS[a][1] - CELLS[b][1]) === 1; // diamonds sharing an edge
+export const choices = state => state.areasDone < state.open.length ? [] : CELLS.map((c, a) => a).filter(a => !state.open.includes(a) && state.open.some(b => beside(a, b)));
+export function chooseArea(state, a) { if (choices(state).includes(a)) state.open.push(a); }

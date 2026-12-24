@@ -1,10 +1,10 @@
 import { esc, ICON_PATH } from '../ui.js';
 import { TIERS, need, titleName, fmt } from '../xp.js';
 import { C } from '../constants.js';
-import { scene, bname, badge, epicName, AREAS } from '../map.js';
+import { scene, bname, epicName, AREAS } from '../map.js';
 import { EPICS } from '../art.js';
 import { status } from '../scheduler.js';
-import { wordsBefore } from '../village.js';
+import { choices, chooseArea } from '../village.js';
 import { INK, PAPER, YELLOW, BLUE } from '../art.js';
 import { sealHtml, sealText } from './collection.js';
 import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js';
@@ -38,7 +38,7 @@ export const epicEnd = {
     const s = scene(state, data, today, { epicRise: a });
     return `<div class="scr g14 scroll">${head(label, epicName(state, a), 34)}
       <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
-        <div class="between" style="align-items:center"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div><div class="chip">Epic · area ${a + 1}</div></div>
+        <div class="between" style="align-items:center"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div><div class="chip">Epic · area ${state.open.indexOf(a) + 1}</div></div>
         ${mapBox(s, a, 330, 240, 'e' + a)}
         <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${esc(EPICS[a].line)}</div></div>
       <div class="pb4" style="margin-top:auto"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
@@ -110,8 +110,7 @@ export const titles = {
 // added: plot id -> words mastered there this session
 function mapBox(s, a, h, cy, jump, added = {}) {
   const v = s.v, A = v.areas[a], mine = v.plots.filter(p => p.a === a);
-  const badges = mine.map(p => { const bd = badge(s.vs.b[p.a][p.k]), k = added[p.id];
-    return `<div class="badge${k || !p.built ? ' drop' : ''}" style="left:${p.x}px;top:${p.y + 4}px;background:${k ? BLUE : bd.bg};color:${k ? PAPER : bd.color}">${k ? '+' + k : bd.text}</div>`; }).join('');
+  const badges = mine.filter(p => added[p.id] && p.sign).map(p => `<div class="badge drop" style="left:${p.sign.x}px;top:${p.sign.y - 9}px;background:${BLUE};color:${PAPER}">+${added[p.id]}</div>`).join(''); // the session's gain, over the sign board
   const hot = (!s.lift && (mine.find(p => p.id === jump) || v.epics.find(e => 'e' + e.a === jump))) || A, origin = hot.x + 'px ' + (hot.y + 6) + 'px';
   return `<div style="position:relative;height:${h}px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#5DB8EA">
     <div class="world" style="left:50%;top:${cy}px;transform:translate(${-A.x}px, ${-A.y}px);transition:none"><img src="${s.base}" alt="">
@@ -135,7 +134,7 @@ export const city = {
     const learning = data.words.filter(w => status(state.words[w.w]) === 'learning').length;
     return `<div class="scr g14 scroll">${head('Session done · Word Town', '+' + n + ' word' + (n === 1 ? '' : 's'))}
       <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
-        <div class="between" style="align-items:center"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div><div class="chip">Area ${a + 1} of 20</div></div>
+        <div class="between" style="align-items:center"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div><div class="chip">Area ${state.open.indexOf(a) + 1} of 20</div></div>
         ${mapBox(s, a, 268, 150, jump, added)}
       </div>
       <div class="card pad" style="display:flex;flex-direction:column;gap:5px"><div class="lbl s">Today</div>
@@ -148,7 +147,7 @@ export const city = {
   },
   act: {
     see: ctx => ctx.go('town'),
-    cont: ctx => { ctx.unlockQueue = [...ctx.reward.seals.map(seal => ({ seal })), ...ctx.reward.opened.map(n => ({ n }))]; nextUnlock(ctx); }
+    cont: ctx => { const st = ctx.state; ctx.unlockQueue = [...ctx.reward.seals.map(seal => ({ seal })), ...(ctx.reward.opened.length || choices(st).length ? [{ n: st.areasDone }] : [])]; nextUnlock(ctx); }
   }
 };
 export function byBuilding(mastered, data) {
@@ -171,21 +170,29 @@ export const seal = {
 };
 export const unlock = {
   render(ctx, p) {
-    const { state, data, today } = ctx, n = p.n, all = n >= 20, a = all ? 19 : n;
-    // n areas complete: area n's fog lifts (drawn as still lifting, then animated away)
-    const s = scene(Object.assign({}, state, { areasDone: a }), data, today, { lift: !all });
-    const mastered = data.words.filter(w => status(state.words[w.w]) === 'mastered').length, next = AREAS[a + 1];
+    const { state, data, today } = ctx, n = p.n, all = n >= 20, a = state.open[all ? 19 : n], pick = choices(state);
+    const mastered = data.words.filter(w => status(state.words[w.w]) === 'mastered').length;
+    if (pick.length) {
+      const b = state.open[n - 1];
+      return `<div class="scr g14 scroll">${head('Area ' + n + ' of 20 complete · ' + mastered + ' words', 'Where next?')}
+      <div class="card pad" style="display:flex;flex-direction:column;gap:8px"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[b].name)}</div>${mapBox(scene(state, data, today), b, 200, 110)}</div>
+      <div class="card pad" style="display:flex;flex-direction:column;gap:10px"><div class="lbl s">Choose the fog to lift</div>
+        ${pick.map(i => `<button class="btn" data-act="pick" data-a="${i}" style="min-height:52px;padding:8px 14px;justify-content:flex-start;text-align:left;font-size:16px;line-height:21px">${esc(AREAS[i].hint)}</button>`).join('')}</div>
+      <div class="pb4" style="margin-top:auto"><button class="btn big" data-act="see">See village</button></div></div>`;
+    }
+    // the chosen area's fog is drawn still lifting, then animated away
+    const s = scene(Object.assign({}, state, { areasDone: all ? 19 : n }), data, today, { lift: !all });
     const names = [0, 1, 2, 3, 4].map(k => bname(data, a, k));
     return `<div class="scr g14 scroll">${head('Area ' + n + ' of 20 complete · ' + mastered + ' words', all ? 'Island complete' : 'Fog lifted')}
       <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
         <div class="between" style="align-items:center"><div style="min-width:0"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div>
-          ${AREAS[a].meaning ? `<div class="muted" style="font-size:13px;line-height:17px;font-weight:700">${esc(AREAS[a].meaning)}</div>` : ''}</div><div class="chip">${all ? 'All 20 areas' : 'Area ' + (a + 1) + ' · 5 new plots'}</div></div>
+          ${AREAS[a].meaning ? `<div class="muted" style="font-size:13px;line-height:17px;font-weight:700">${esc(AREAS[a].meaning)}</div>` : ''}</div><div class="chip">${all ? 'All 20 areas' : 'Area ' + (n + 1) + ' · 5 new plots'}</div></div>
         ${mapBox(s, a, 330, 185)}
       </div>
       ${all ? '' : `<div class="card pad" style="display:flex;flex-direction:column;gap:5px"><div class="lbl s">Now open to build</div>
         <div style="font-size:15px;line-height:20px;font-weight:800">${esc(names.slice(0, 2).join(' · ') + ' · 3 more')}</div>
-        ${next ? pair('Next in the fog', next.name + ' · at ' + wordsBefore(data, a + 1) + ' words') : pair('The last area', 'on the island')}</div>`}
+        ${n === 19 ? pair('The last area', 'on the island') : ''}</div>`}
       <div class="grid2 pb4" style="margin-top:auto"><button class="btn big" data-act="see">See village</button><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
-  act: { see: ctx => ctx.go('town'), cont: nextUnlock }
+  act: { see: ctx => ctx.go('town'), cont: nextUnlock, pick: (ctx, d) => { chooseArea(ctx.state, +d.a); ctx.save(); ctx.render(); } }
 };

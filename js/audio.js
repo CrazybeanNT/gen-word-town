@@ -14,22 +14,25 @@ function pickVoice() {
   voice = au.find(v => /william/i.test(v.name)) || au[0] || vs.find(v => /^en/.test(v.lang)) || null;
 }
 if (typeof speechSynthesis !== 'undefined') { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); }
-export function speak(text) {
+export function speak(text, then) {
   if (typeof speechSynthesis === 'undefined') return;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'en-AU'; if (voice) u.voice = voice;
+  if (then) u.onend = then;
   speechSynthesis.cancel(); speechSynthesis.speak(u);
 }
-function start(url, text) {
+function start(url, text, then) {
   player.src = url;
-  player.play().catch(e => { if (e.name !== 'AbortError') speak(text); }); // AbortError: stop() or a newer clip cut it off
+  player.onended = then || null;
+  player.play().catch(e => { if (e.name !== 'AbortError') speak(text, then); }); // AbortError: stop() or a newer clip cut it off
 }
 let seq = 0; // a clip still loading when the question changes must not start late
-export function play(w, ex, text) {
-  const url = src(w, ex), my = ++seq;
-  if (ready.has(url)) return ready.get(url) ? start(ready.get(url), text) : speak(text);
+// then: runs when this clip finishes, unless stop() or another play() came first
+export function play(w, ex, text, then) {
+  const url = src(w, ex), my = ++seq, next = then && (() => { if (my === seq) then(); });
+  if (ready.has(url)) return ready.get(url) ? start(ready.get(url), text, next) : speak(text, next);
   if (typeof speechSynthesis !== 'undefined') speechSynthesis.speak(new SpeechSynthesisUtterance('')); // unlock TTS inside the tap for the async fallback
-  get(url).then(u => { if (my === seq) u ? start(u, text) : speak(text); });
+  get(url).then(u => { if (my === seq) u ? start(u, text, next) : speak(text, next); });
 }
 export function stop() {
   seq++;

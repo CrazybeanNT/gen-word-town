@@ -6,7 +6,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
 
 (async () => {
   const { C, APP_VERSION } = await R('constants.js');
-  const U = await R('update.js'), B = await R('screens/bank.js'), Tn = await R('screens/town.js'), Rw = await R('screens/reward.js');
+  const U = await R('update.js'), B = await R('screens/bank.js'), Tn = await R('screens/town.js'), Rw = await R('screens/reward.js'), Pl = await R('screens/play.js'), Col = await R('screens/collection.js'), St = await R('screens/stats.js');
   const { index } = await R('data.js');
   const store = await R('store.js');
   const sch = await R('scheduler.js');
@@ -101,6 +101,19 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(items.filter(i => i.type === 'intro').length, C.NEW_MAX);
     assert.strictEqual(items.length, C.NEW_MAX);
   });
+  test('session: no more than NEW_PER_DAY new words a day; past it, sessions are reviews only', () => {
+    const st = store.blank();
+    let intros = 0;
+    for (let k = 0; k < 10; k++) {
+      const run = S.startRun(st, data, T, seeded(20 + k));
+      while (run.i < run.items.length) { if (run.items[run.i].type === 'intro') intros++; S.answerItem(run, st, true); run.i++; }
+      S.finish(run, st, data, T);
+    }
+    assert.strictEqual(intros, C.NEW_PER_DAY);
+    const p = S.plan(st, data, T, seeded(40));
+    assert.ok(p.capped && p.items.length > 0 && !p.items.some(i => i.type === 'intro'));
+    assert.ok(S.plan(st, data, T + 1, seeded(41)).items.some(i => i.type === 'intro'));
+  });
   test('session: a missed word comes back later in the same session, once', () => {
     const st = store.blank(), run = S.startRun(st, data, T, seeded(6));
     const first = run.items[0].w, len = run.items.length;
@@ -123,6 +136,19 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       assert.strictEqual(gap.opts.length, 4);
       assert.strictEqual(gap.opts.filter(o => o.ok).length, 1);
     }
+  });
+  test('session: Fill the gap rotates through every sentence a word has', () => {
+    const w = data.words[0], keep = w.gaps;
+    w.gaps = ['First extra ___ here.', 'Second extra ___ here.'];
+    try {
+      const seen = new Set();
+      for (let i = 0; i < 60; i++) { const q = S.buildQuestion({ w: w.w, type: 'gap' }, data); seen.add(q.before + '|' + q.after); }
+      assert.strictEqual(seen.size, 3);
+      assert.ok(seen.has('First extra | here.') && seen.has(w.gap.split('___').join('|')));
+      w.gaps = ['She signed an ___ today.', 'A ___ came.'];
+      const fronts = new Set(); for (let i = 0; i < 60; i++) fronts.add(S.buildQuestion({ w: w.w, type: 'gap' }, data).before);
+      assert.ok(fronts.has('She signed a(n) ') && fronts.has('A(n) ')); // the article never hints at the answer
+    } finally { if (keep === undefined) delete w.gaps; else w.gaps = keep; }
   });
   test('session: wrong answers never include synonyms of the target (noxious / nocuous)', () => {
     // fixture pair (the word lists may change): nocuous lists noxious as a synonym and both share "harmful"
@@ -160,6 +186,39 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(S.banned(w, d2).has(w.w));
     r.f.S = 30; sch.grade(r, true, 'gap', T + 30);
     assert.strictEqual(sch.status(r), 'mastered');
+  });
+  test('listen: only for practised words with audio, never on intro, and never passes Fill the gap', () => {
+    const w = data.words[0], stub = Object.assign({}, w, { stub: true }), rnd = seeded(21), seen = new Set();
+    const at = s => ({ seen: 1, s, f: { D: 5, S: 3, I: 3 }, last: T - 3, due: T });
+    for (let i = 0; i < 300; i++) {
+      const r = i % 2 ? at(i % 4) : { seen: 1, s: 3, gp: 1, f: { D: 5, S: 30, I: 30 }, last: T, due: T };
+      seen.add(sch.typeFor(r, w, rnd));
+      assert.notStrictEqual(sch.typeFor(r, stub, rnd), 'listen');
+    }
+    assert.ok(['listen', 'gap', 'pick', 'quickfire'].every(t => seen.has(t)), [...seen].join());
+    assert.strictEqual(sch.typeFor({}, w, rnd), 'intro');
+    for (const s of [0, 1, 2]) assert.notStrictEqual(sch.typeFor(at(s), w, rnd), 'listen'); // early stages keep their own type
+    const r = at(2), q = S.buildQuestion({ w: w.w, type: 'listen' }, data, rnd);
+    assert.strictEqual(q.opts.length, 4);
+    assert.deepStrictEqual(q.opts.filter(o => o.ok).map(o => o.m), [w.m]);
+    sch.grade(r, true, 'listen', T); r.f.S = 30; sch.grade(r, true, 'listen', T + 30);
+    assert.ok(!r.gp && !sch.isMastered(r));
+  });
+  test('root: only for stage-3 reviews and mastered checks, never passes Fill the gap, wrong options prefer seen words from other groups', () => {
+    const w = data.words[0], rnd = seeded(8), seen = new Set();
+    const at = s => ({ seen: 1, s, f: { D: 5, S: 3, I: 3 }, last: T - 3, due: T });
+    for (let i = 0; i < 200; i++) seen.add(sch.typeFor(i % 2 ? at(3) : { seen: 1, s: 3, gp: 1, f: { D: 5, S: 30, I: 30 }, last: T, due: T }, w, rnd));
+    assert.ok(seen.has('root') && seen.has('gap'));
+    for (let i = 0; i < 100; i++) for (const r of [{}, { k: 1, due: T }, at(0), at(1), at(2)]) assert.notStrictEqual(sch.typeFor(r, w, rnd), 'root');
+    const st = store.blank(), other = data.words.filter(o => o.group !== w.group).slice(0, 3);
+    other.forEach(o => { st.words[o.w] = { seen: 1 }; });
+    const q = S.buildQuestion({ w: w.w, type: 'root' }, data, rnd, st.words);
+    assert.deepStrictEqual([q.root, q.meaning], ['loqui', 'to speak']);
+    assert.deepStrictEqual(q.opts.filter(o => o.ok).map(o => o.w), [w.w]);
+    assert.deepStrictEqual(q.opts.filter(o => !o.ok).map(o => o.w).sort(), other.map(o => o.w).sort());
+    assert.strictEqual(S.buildQuestion({ w: w.w, type: 'root' }, data, rnd).opts.filter(o => data.byW[o.w].group === w.group).length, 1);
+    const r = at(2); sch.grade(r, true, 'root', T); r.f.S = 30; sch.grade(r, true, 'root', T + 30);
+    assert.ok(!r.gp && !sch.isMastered(r));
   });
   test('session: finishing awards XP and builds levels', () => {
     const st = store.blank(), run = S.startRun(st, data, T, seeded(9));
@@ -202,6 +261,22 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const run = S.startRun(st, data, T, seeded(2), [{ w: ws[0].w, type: 'gap' }, { w: ws[0].w, type: 'gap', retry: true }, { w: ws[1].w, type: 'gap' }]);
     S.answerItem(run, st, false); run.i++; S.answerItem(run, st, false); run.i++; S.answerItem(run, st, true);
     assert.deepStrictEqual([st.words[ws[0].w].wr, st.words[ws[1].w].wr], [2, 2]); // a retry doesn't count
+  });
+  test('trouble words: most missed first, weakest on a tie, never unpractised; practising them keeps the boss miss counts', () => {
+    const st = store.blank(), ws = data.words.slice(0, 8);
+    learn(st, ws.slice(0, 7), 3, { wr: 1 });
+    Object.assign(st.words[ws[2].w], { wr: 4 }); Object.assign(st.words[ws[5].w], { wr: 2 }); st.words[ws[6].w].f.S = 1;
+    learn(st, [ws[7]]); // practised, never missed
+    st.words[data.words[20].w] = { k: 1, wr: 9 };
+    assert.deepStrictEqual(S.troubleWords(st, data).map(w => w.w), [ws[2], ws[5], ws[6], ws[0], ws[1]].map(w => w.w));
+    assert.deepStrictEqual(S.troubleWords(store.blank(), data), []);
+    const wr = ws.map(w => st.words[w.w].wr), run = S.startTrouble(st, data, T, seeded(3));
+    assert.deepStrictEqual(run.items.map(i => i.w).sort(), S.troubleWords(st, data).map(w => w.w).sort());
+    assert.ok(!run.boss && !run.repair && run.items.every(i => i.type !== 'intro'));
+    while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; }
+    const res = S.finish(run, st, data, T);
+    assert.ok(res.xp.total >= 5 * C.XP.correct);
+    assert.deepStrictEqual(ws.map(w => st.words[w.w].wr), wr);
   });
   test('boss: under 8 missed words, the round fills with the weakest due or learning words', () => {
     const st = store.blank(), missed = data.words.slice(0, 3), weak = data.words.slice(10, 22);
@@ -247,7 +322,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   });
   test('areas: the 20 areas open in the planned order, five families each', () => {
     assert.deepStrictEqual(data.areas, [
-      ['grex', 'ballein', 'vert', 'jac', 'pend'], ['capere', 'ten', 'manus', 'emere', 'levgrav'], ['loqui', 'voc', 'dic', 'rog', 'phone'],
+      ['vert', 'ballein', 'grex', 'jac', 'pend'], ['capere', 'ten', 'manus', 'emere', 'levgrav'], ['loqui', 'voc', 'dic', 'rog', 'phone'],
       ['flu', 'plen', 'cad', 'lav', 'curr'], ['fac', 'torq', 'pung', 'acer', 'morph'], ['vid', 'spec', 'lux', 'phanein', 'krypt'],
       ['ambul', 'errvag', 'sequi', 'ped', 'oeadverb'], ['logos', 'graph', 'onym', 'schools', 'chron'], ['mors', 'noc', 'benemale', 'eudys', 'dutch'],
       ['theatre', 'rhetoric', 'frwit', 'path', 'frmood'], ['polis', 'demos', 'jus', 'anthrop', 'poly'], ['theos', 'sacer', 'fid', 'bible', 'pan'],
@@ -278,7 +353,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   test('village: building level = round(20 x mastered / size)', () => {
     assert.deepStrictEqual([V.levelOf(10, 10), V.levelOf(5, 10), V.levelOf(1, 10), V.levelOf(10, 20), V.levelOf(19, 20)], [20, 10, 2, 10, 19]);
   });
-  test('village: fog lifts only when the area is complete, in order, and never comes back', () => {
+  test('village: fog lifts only when the area is complete and the next is picked, and never comes back', () => {
     const st = store.blank();
     masterAll(st, areaWords(2)); // area 3 done before area 1
     assert.deepStrictEqual(V.updateAreas(st, data, T), []);
@@ -290,7 +365,11 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.deepStrictEqual(V.updateAreas(st, data, T), [1]);
     masterAll(st, a0);
     masterAll(st, areaWords(1));
-    assert.deepStrictEqual(V.updateAreas(st, data, T), [2, 3]); // area 3 was already complete
+    assert.deepStrictEqual(V.updateAreas(st, data, T), []); // area 2 waits to be picked
+    V.chooseArea(st, 1);
+    assert.deepStrictEqual(V.updateAreas(st, data, T), [2]);
+    V.chooseArea(st, 2);
+    assert.deepStrictEqual(V.updateAreas(st, data, T), [3]); // area 3 was already complete
     sch.grade(st.words[a0[0].w], false, 'gap', T + 30); // relapse in area 1
     const b = V.buildingInfo(st, data, a0[0].group, T + 30);
     assert.strictEqual(b.level, 20); assert.strictEqual(b.worn, 1); // damaged, but it keeps its level
@@ -298,6 +377,26 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(st.areasDone, 3);
   });
 
+  test('areas: the player picks the next area from the fog beside an open one, new words come from it, old saves keep their areas', () => {
+    const st = store.blank();
+    assert.deepStrictEqual(V.choices(st), []); // area 1 is still being built
+    masterAll(st, areaWords(0)); V.updateAreas(st, data, T);
+    assert.deepStrictEqual(V.choices(st), [1, 2, 3, 4]);
+    V.chooseArea(st, 9); V.chooseArea(st, 3); V.chooseArea(st, 1); // 9 is not beside an open area; one pick, then none until it is complete
+    assert.deepStrictEqual([st.open, V.curArea(st), V.choices(st)], [[0, 3], 3, []]);
+    const a3 = new Set(areaWords(3).map(w => w.w)), fresh = S.plan(st, data, T, seeded(5)).items.filter(i => i.type === 'intro');
+    assert.ok(fresh.length > 0 && fresh.every(i => a3.has(i.w)));
+    assert.deepStrictEqual(Art.hamlet({ done: 1, open: st.open }).areas.map(a => a.state).slice(0, 5), ['done', 'fog', 'fog', 'cur', 'fog']);
+    masterAll(st, areaWords(3));
+    assert.deepStrictEqual(V.updateAreas(st, data, T), [2]);
+    assert.deepStrictEqual(V.choices(st), [1, 2, 4, 6, 7, 13]);
+    const old = Object.assign(store.blank(), { v: 1, areasDone: 3 }), all = Object.assign(store.blank(), { v: 1, areasDone: 20 });
+    delete old.open; delete all.open;
+    const m = store.migrate(store.parseSave(JSON.stringify(old)));
+    assert.deepStrictEqual([m.v, m.open, V.curArea(m), V.choices(m)], [2, [0, 1, 2, 3], 3, []]);
+    assert.deepStrictEqual(Art.hamlet({ done: m.areasDone, open: m.open }).areas.map(a => a.state).slice(0, 5), ['done', 'done', 'done', 'cur', 'fog']);
+    assert.deepStrictEqual([store.migrate(all).open.length, V.choices(store.migrate(all))], [20, []]);
+  });
   test('store: a save file cannot swap the state prototype and must hold word objects', () => {
     const s = store.migrate(store.parseSave('{"words":{},"__proto__":{"hacked":1},"constructor":{"prototype":{"x":1}}}'));
     assert.strictEqual(Object.getPrototypeOf(s), Object.prototype); assert.strictEqual(s.hacked, undefined); assert.strictEqual({}.x, undefined);
@@ -332,7 +431,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(at >= 1000 && at <= 2000);
   });
 
-  test('playthrough: all 1,000 words mastered, every area unlocks in order, no Pick for words with < 2 synonyms', () => {
+  test('playthrough: all 1,000 words mastered, every area unlocks on a random pick, no Pick for words with < 2 synonyms', () => {
     const st = store.blank(), rnd = seeded(21), opened = [];
     let day = T, sessions = 0;
     for (; day < T + 1500 && st.areasDone < data.areas.length; day++) {
@@ -345,6 +444,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
           S.answerItem(run, st, rnd() < 0.95); run.i++;
         }
         opened.push(...S.finish(run, st, data, day).opened); sessions++;
+        const c = V.choices(st); if (c.length) V.chooseArea(st, c[Math.floor(rnd() * c.length)]);
       }
     }
     assert.deepStrictEqual(opened, Array.from({ length: 20 }, (_, i) => i + 1));
@@ -445,6 +545,10 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(U.isNewer(APP_VERSION + 1) && !U.isNewer(APP_VERSION) && !U.isNewer(null));
     fs.rmSync(tmp, { recursive: true });
   });
+  test('load: index.html preloads every module the worker caches', () => {
+    const mods = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8').match(/js\/[\w\/-]+\.js/g).sort();
+    assert.deepStrictEqual(mods('index.html'), mods('sw.js'));
+  });
   test('home: the mastered and learning counts open the word bank on that tab', () => {
     const st = store.blank(), html = B.render({ state: st, data, today: T });
     assert.ok(html.includes('data-t="mastered" aria-pressed="true"'));
@@ -486,6 +590,122 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(Math.abs(before.set - after.set - 60) <= 3);
     assert.deepStrictEqual([light(19 * 60 + 30, dec).phase, light(19 * 60 + 30, jun).phase, light(20 * 60 + 40, dec).phase, light(6 * 60, jun).phase], ['day', 'night', 'sunset', 'night']);
   });
+  // pulled in 10% so a shared edge is not a clash
+  const signPts = b => b.P.map(([x, y]) => [x * 0.9 + b.x * 0.1, y * 0.9 + b.y * 0.1]).concat([[b.x, b.y]], b.arm ? [0.4, 0.7, 1].map(t => [b.arm[0][0] + (b.arm[2][0] - b.arm[0][0]) * t, b.arm[0][1] + 0.6 + (b.arm[2][1] - 0.6 - b.arm[0][1] - 0.6) * t]) : []);
+  const R3 = (i, k, s) => { const x = Math.sin(i * 12.9898 + k * 78.233 + s) * 43758.5453; return x - Math.floor(x); };
+  const allSigns = n => { const s = {}; Art.AREAS.forEach((A, a) => [0, 1, 2, 3, 4].forEach(k => { s[a + '-' + k] = [n, '#2A3FDB', '#FFF9E8']; })); return s; };
+  test('village signs: each sign hangs from a bracket on its own building, in sight; none covers another sign or the "?", and few touch another building, tree or lamp, at every level and damage state', () => {
+    const polys = d => Art.shapes(d).map(s => s.p), inside = Art.inside, sign = allSigns('12'), bad = [], runs = [];
+    let crowded = 0, all = 0; // a building behind its neighbours, with no clear wall, takes the least bad spot
+    for (let L = 0; L <= 20; L++) runs.push([Art.AREAS.map(() => [L, L, L, L, L]), 0]);
+    for (const L of [1, 5, 10, 15, 20]) for (const w of [2, 4]) runs.push([Art.AREAS.map(() => [L, L, L, L, L]), w]);
+    for (const s of [1, 2, 3]) runs.push([Art.AREAS.map((_, i) => [0, 1, 2, 3, 4].map(k => Math.floor(R3(i, k, s) * 21))), 0]);
+    for (const [lv, w] of runs) {
+      const worn = {}; if (w) Object.keys(sign).forEach(id => { worn[id] = w; });
+      const v = Art.hamlet({ done: 19, lv, worn, sign }), depth = v.depth.map(t => polys(t.body || '')), qs = v.secrets.filter(x => !x.found);
+      const at = p => v.depth.findIndex(t => Math.round(t.x) === p.x && Math.round(t.y) === p.y);
+      v.plots.forEach((p, i) => {
+        const b = p.sign, me = at(p), tag = p.id + ' lv' + p.n + ' w' + w; if (!b) { bad.push(p.id + ' has no sign'); return; }
+        if (!p.n) return; // an empty lot keeps its signpost
+        all++;
+        if (!depth[me].some(P => inside(P, b.ax, b.foot))) bad.push(tag + " bracket off its building");
+        const pts = signPts(b), hid = depth.slice(me + 1).some(D => D.some(P => inside(P, b.ax, b.foot)));
+        if (hid && !b.tight) bad.push(tag + ' bracket hidden');
+        if (v.plots.some((o, j) => j !== i && o.sign.P && pts.some(q => inside(o.sign.P, q[0], q[1])))) bad.push(tag + ' on another sign');
+        if (qs.some(x => pts.some(([px, py]) => Math.abs(px - x.x) < 14 && py > x.y && py < x.y + 22))) bad.push(tag + ' on a ?');
+        if (hid || depth.some((D, j) => j !== me && D.some(P => pts.some(q => inside(P, q[0], q[1]))))) crowded++; // a neighbour, tree, tent or lamp
+      });
+    }
+    assert.deepStrictEqual(bad, []);
+    assert.ok(crowded < all * 0.03, crowded + ' of ' + all + ' signs touch another building or thing');
+  });
+  test('village signs: on grown buildings most boards hang clear of the ground', () => {
+    const sign = allSigns('12'), low = [];
+    let n = 0;
+    for (const L of [10, 15, 20]) for (const p of Art.hamlet({ done: 19, lv: Art.AREAS.map(() => [L, L, L, L, L]), sign }).plots) {
+      const b = p.sign; if (b.tight) continue;
+      n++; if (b.y + b.h / 2 + 1 > b.gy + 3) low.push(L + ' ' + p.id); // gy: the ground under the board
+    }
+    assert.ok(low.length < n * 0.2, low.length + ' of ' + n + ' boards reach into the ground: ' + low.slice(0, 8).join(', '));
+  });
+  test('village signs: no sign touches the fog, at every stage of the island', () => {
+    const sign = allSigns('12'), bad = [];
+    const mixes = [0, 4, 12, 20].map(L => Art.AREAS.map(() => [L, L, L, L, L])).concat([1, 2].map(s => Art.AREAS.map((_, i) => [0, 1, 2, 3, 4].map(k => Math.floor(R3(i, k, s) * 21)))));
+    for (let done = 0; done < 19; done++) for (const lv of mixes) {
+      const v = Art.hamlet({ done, lv, sign });
+      assert.ok(v.clouds.length > 0);
+      for (const p of v.plots) {
+        const b = p.sign, pts = b.P.concat(b.arm || []);
+        if (pts.some(([x, y]) => v.clouds.some(([cx, cy, r]) => Math.hypot(x - cx, y - cy) < r))) bad.push('done ' + done + ' ' + p.id + ' lv' + p.n);
+      }
+    }
+    assert.deepStrictEqual([...new Set(bad)].slice(0, 12), []);
+  });
+  test('first area: its lane is still ground and the windmill stands on solid footing; liquids elsewhere still flow', () => {
+    const first = Art.hamlet({ done: 0 }).env, all = Art.hamlet({ done: 20 }).env;
+    assert.ok(!/style="animation:envflow/.test(first), 'nothing in the first area slides');
+    assert.ok(first.includes('mask="url(#ft0)"'), 'footing under the centre building');
+    assert.ok(/style="animation:envflow/.test(all), 'flowing liquids keep moving');
+  });
+  test('first area: sheep walk on legs and graze, nothing glides, and they keep clear of the windmill', () => {
+    const v = Art.hamlet({ done: 0 }), env = v.env, mill = v.plots.find(p => p.group === 'vert');
+    assert.ok(!env.includes('animateMotion'), 'nothing slides along the lane');
+    const starts = [...env.matchAll(/<g transform="translate\(([\d.]+) ([\d.]+)\)"><g class="(fl0_\d)p">/g)];
+    assert.strictEqual(starts.length, 2);
+    for (const [, x0, y0, id] of starts) {
+      assert.ok(env.includes('@keyframes ' + id + 'l{') && env.includes('skewX(') && env.includes('@keyframes ' + id + 'h{'), 'legs step and heads graze');
+      const kf = env.slice(env.indexOf('@keyframes ' + id + 'p{'));
+      for (const m of kf.slice(0, kf.indexOf('}}')).matchAll(/translate\((-?[\d.]+)px,(-?[\d.]+)px\)/g))
+        assert.ok(Math.hypot(+x0 + +m[1] - mill.x, +y0 + +m[2] - mill.y) > 40, id + ' too near the windmill');
+    }
+  });
+  test('village: damaged, scaffolded and mended buildings draw at every level without error', () => {
+    for (const L of [1, 5, 10, 15, 20]) for (const n of [1, 2, 4]) for (const key of ['worn', 'scaf', 'gold']) {
+      const m = {}; Art.AREAS.forEach((_, a) => [0, 1, 2, 3, 4].forEach(k => { m[a + '-' + k] = n; }));
+      const st = { done: 20, lv: Art.AREAS.map(() => [L, L, L, L, L]), worn: m }; st[key] = m;
+      assert.strictEqual(Art.hamlet(st).plots.length, 100);
+    }
+  });
+  test('village taps: a tap on a building\'s board or on any part of it that shows picks that building, at every progress level', () => {
+    const polys = d => Art.shapes(d).map(s => s.p), inside = Art.inside;
+    const R = (i, k, s) => { const x = Math.sin(i * 12.9898 + k * 78.233 + s) * 43758.5453; return x - Math.floor(x); }, bad = [];
+    const sign = {}; Art.AREAS.forEach((A, a) => [0, 1, 2, 3, 4].forEach(k => { sign[a + '-' + k] = ['10', '#2A3FDB', '#FFF9E8']; }));
+    const mixes = [20, 8, 2].map(L => Art.AREAS.map(() => [L, L, L, L, L])).concat([1, 2].map(s => Art.AREAS.map((_, i) => [0, 1, 2, 3, 4].map(k => Math.floor(R(i, k, s) * 21)))));
+    for (const lv of mixes) {
+      const v = Art.hamlet({ done: 19, lv, sign }), order = v.plots.slice().sort((p, q) => p.y - q.y), shape = new Map(order.map(p => [p, polys(p.body || '')]));
+      const qs = v.secrets.filter(x => !x.found).map(x => ({ id: 's' + x.a, x0: x.x - 14, x1: x.x + 14, y0: x.y, y1: x.y + 22 }));
+      // a sign is part of its building's outline, so the board picks its own building wherever nothing stands in front of it
+      const pick = (x, y) => { const t = qs.find(r => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1); if (t) return t.id; const b = order.slice().reverse().find(p => shape.get(p).some(P => inside(P, x, y))); return b ? b.id : ''; };
+      for (const p of order) {
+        const front = order.slice(order.indexOf(p) + 1).some(o => shape.get(o).some(Q => inside(Q, p.sign.x, p.sign.y)));
+        if (!front && pick(p.sign.x, p.sign.y) !== p.id) bad.push(p.id + ' board -> ' + pick(p.sign.x, p.sign.y));
+        for (const P of shape.get(p)) for (const [px, py] of P) {
+          const x = px * 0.8 + p.x * 0.2, y = py * 0.8 + (p.y - 10) * 0.2; // a point just inside each corner of its drawing
+          if (!shape.get(p).some(Q => inside(Q, x, y)) || order.slice(order.indexOf(p) + 1).some(o => shape.get(o).some(Q => inside(Q, x, y)))) continue;
+          const who = pick(x, y); if (who !== p.id) bad.push(p.id + ' body -> ' + who);
+        }
+      }
+    }
+    assert.deepStrictEqual([...new Set(bad)].slice(0, 10), []);
+  });
+  test('village name tag: a picked building\'s name sits within 33px of its own drawing, never over its own sign, and over a neighbour\'s only when nothing nearer is clear', () => {
+    const { tagSpot } = Mp, bad = [], R2 = (i, k, s) => { const x = Math.sin(i * 12.9898 + k * 78.233 + s) * 43758.5453; return x - Math.floor(x); };
+    const sign = {}; Art.AREAS.forEach((A, a) => [0, 1, 2, 3, 4].forEach(k => { sign[a + '-' + k] = ['10', '#2A3FDB', '#FFF9E8']; }));
+    const mixes = [20, 8, 2, 0].map(L => Art.AREAS.map(() => [L, L, L, L, L])).concat([1, 2].map(s => Art.AREAS.map((_, i) => [0, 1, 2, 3, 4].map(k => Math.floor(R2(i, k, s) * 21)))));
+    let covers = 0, touching = 0, n = 0;
+    for (const lv of mixes) {
+      const v = Art.hamlet({ done: 19, lv, sign });
+      for (const p of v.plots) {
+        const tags = v.plots.map(o => ({ cost: o === p ? 1e8 : 1000, x0: o.sign.face[0], y0: o.sign.face[1], x1: o.sign.face[2], y1: o.sign.box[3] + 1, P: o.sign.P, post: o.sign.post }))
+          .concat(v.secrets.filter(x => !x.found).map(x => ({ x0: x.x - 14, x1: x.x + 14, y0: x.y, y1: x.y + 22 })));
+        const w = 8 * Art.BNAME[p.group].length + 24, s = tagSpot(p.box, w, 26, tags);
+        n++; covers += s.hide.length ? 1 : 0; touching += s.gap ? 0 : 1;
+        if (s.n >= 1e8) bad.push(p.id + ' over its own sign'); if (s.gap > 33) bad.push(p.id + ' ' + Math.round(s.gap) + 'px away');
+      }
+    }
+    assert.deepStrictEqual(bad, []);
+    assert.ok(touching > n * 0.83 && covers < n * 0.1, touching + ' touching, ' + covers + ' covering of ' + n);
+  });
   test('answer card: every building at every level fits inside the card', () => {
     const out = [];
     for (const g of data.groups) for (let lv = 1; lv <= 20; lv++) for (const worn of [0, 2, 5]) {
@@ -503,6 +723,22 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const lum = c => { const v = [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16) / 255).map(x => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
     for (const x of st) { const [l1, l2] = [lum(x.bg), lum(x.color)].sort((p, q) => q - p); assert.ok((l1 + 0.05) / (l2 + 0.05) >= 4.5, x.state + ' contrast'); }
   });
+  test('town pan: the centre stays over the island and the card follows the nearest open area, never a fog one', () => {
+    const as = [{ i: 0, x: 100, y: 200, state: 'cur' }, { i: 1, x: 300, y: 200, state: 'fog' }, { i: 2, x: 200, y: 600, state: 'done' }];
+    assert.deepStrictEqual(Mp.clampPan(as, -50, 900), [100, 600]);
+    assert.deepStrictEqual(Mp.clampPan(as, 250, 300), [250, 300]);
+    assert.strictEqual(Mp.nearestArea(as, 290, 210), 0);
+    assert.strictEqual(Mp.nearestArea(as, 210, 500), 2);
+  });
+  test('town zoom: between the Island scale and 2x, and the map point under the fingers stays under them', () => {
+    const as = [{ i: 0, x: 100, y: 200, state: 'cur' }, { i: 1, x: 300, y: 200, state: 'fog' }, { i: 2, x: 200, y: 600, state: 'done' }];
+    assert.strictEqual(Mp.zoomLimit(0.1, 390, 600), Math.min(390 / Art.W, 600 / Art.H));
+    assert.strictEqual(Mp.zoomLimit(5, 390, 600), 2);
+    assert.strictEqual(Mp.zoomLimit(1.3, 390, 600), 1.3);
+    assert.deepStrictEqual(Mp.panZoom(as, [200, 400], 1, 2, [50, 0], [50, 0]), [225, 400, 2]);
+    assert.deepStrictEqual(Mp.panZoom(as, [200, 400], 1, 1, [0, 0], [30, -20]), [170, 420, 1]); // a drag
+    assert.deepStrictEqual(Mp.panZoom(as, [100, 600], 0.5, 0.5, [0, 0], [100, -100]), [100, 600, 0.5]); // clamped
+  });
   test('store: autoplay setting defaults on, and old saves without it get the default', () => {
     assert.strictEqual(store.blank().auto, true);
     const old = store.blank(); delete old.auto; old.xp = 7;
@@ -510,6 +746,40 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(m.auto, true); assert.strictEqual(m.xp, 7);
     const off = store.blank(); off.auto = false;
     assert.strictEqual(store.migrate(JSON.parse(JSON.stringify(off))).auto, false); // an export with it off imports off
+  });
+  test('play: autoplay says the word on most screens, never giving a gap or a fake away', () => {
+    const a = (phase, type, real) => Pl.autoClips({ phase, type, q: { real } });
+    assert.deepStrictEqual(a('intro'), ['word', 'ex']);
+    for (const t of ['quickfire', 'pick', 'listen']) for (const ph of ['ask', 'done']) assert.deepStrictEqual(a(ph, t), ['word'], t + ' ' + ph);
+    for (const t of ['gap', 'root']) { assert.deepStrictEqual(a('ask', t), []); assert.deepStrictEqual(a('done', t), ['word']); }
+    assert.deepStrictEqual(a('ask', 'realfake', true), []); assert.deepStrictEqual(a('done', 'realfake', true), ['word']);
+    assert.deepStrictEqual(a('done', 'realfake', false), []);
+  });
+  test('stats: the mastered graph is rebuilt from each word\'s md, cumulative by week; reviews due tomorrow', () => {
+    const st = store.blank(), mon = D.weekStart(T), ws = data.words.slice(0, 6);
+    masterAll(st, ws);
+    [mon - 50, mon - 14, mon - 13, mon - 7, mon + 1].forEach((d, i) => { st.words[ws[i].w].md = d; });
+    Object.assign(st.words[ws[1].w], { rl: 1 }); // broken: not mastered now
+    const h = St.masteredHistory(st, data, T);
+    assert.deepStrictEqual(h.map(x => x.s), Array.from({ length: 8 }, (_, i) => mon - (7 - i) * 7));
+    assert.deepStrictEqual(h.map(x => x.n), [2, 2, 2, 2, 2, 3, 4, 5]);
+    assert.ok(St.masteredHistory(store.blank(), data, T).every(x => x.n === 0));
+    learn(st, data.words.slice(10, 13)); st.words[data.words[10].w].due = T + 1; st.words[data.words[11].w].due = T - 2; st.words[data.words[20].w] = { k: 1, due: T };
+    assert.strictEqual(St.dueTomorrow(st, T), 2);
+  });
+  test('collection: shows every quill level already reached and none beyond it', () => {
+    const st = store.blank(); st.quillBest = 3;
+    const h = Col.render({ state: st, data, today: T });
+    assert.deepStrictEqual(['Level 1', 'Level 3', 'Level 4'].map(x => h.includes('>' + x + '<')), [true, true, false]);
+  });
+  test('play: a session loads every word\'s audio when it starts, so autoplay plays inside the tap', () => {
+    const urls = [], f0 = globalThis.fetch; globalThis.fetch = u => { urls.push(String(u)); return new Promise(() => {}); };
+    try {
+      const st = store.blank(), run = S.startRun(st, data, 100, () => 0.3);
+      Pl.render({ run, data, state: st });
+      const ws = [...new Set(run.items.map(x => x.w).filter(w => data.byW[w]))];
+      for (const w of ws) assert.ok(urls.includes('audio/' + encodeURIComponent(w) + '.mp3'), w);
+    } finally { globalThis.fetch = f0; }
   });
   test('reward: words mastered this session group by building, most first', () => {
     const g = data.groups[0].id, h = data.groups[1].id, wg = data.byGroup[g].map(w => w.w), wh = data.byGroup[h].map(w => w.w);
@@ -623,6 +893,17 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(all.plots.filter(p => p.a === 0 && p.built).length, 5);
     assert.ok(!Art.opsSvg(all.ops).includes('undefined'));
   });
+  test('cracks: every building cracks its own way, and more broken words crack it further', () => {
+    const cracks = (id, worn) => { // crack ink is the lone fill between a clip and its end; a roof hole adds a paper fill
+      const ops = Art.hamlet({ done: 0, cur: [12, 9, 14, 7, 11], worn: { [id]: worn } }).ops;
+      return ops.filter((o, i) => (o.st === 'k' || o.st === 'p') && ops[i - 1] && ops[i - 1].st === 'clip' && ops[i + 1] && ops[i + 1].st === 'end').map(o => o.d).join('');
+    };
+    const shape = d => { const n = d.match(/-?[\d.]+/g).map(Number); return n.map((v, i) => Math.round(v - n[i % 2])).join(); };
+    const area = d => d.split('z').filter(Boolean).reduce((t, s) => { const n = s.match(/-?[\d.]+/g).map(Number); let a = 0; for (let i = 0; i < n.length; i += 2) { const j = (i + 2) % n.length; a += n[i] * n[j + 1] - n[j] * n[i + 1]; } return t + Math.abs(a) / 2; }, 0);
+    const a1 = cracks('0-1', 1), b1 = cracks('0-3', 1);
+    assert.ok(a1 && b1 && shape(a1) !== shape(b1));
+    for (const id of ['0-1', '0-2', '0-3']) assert.ok(area(cracks(id, 2)) > area(cracks(id, 1)), id);
+  });
   test('cracks: tapping a damaged building lists the words that broke it, and Repair practises just those', () => {
     const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30); one(st, bw[2], false, T + 30);
     const h = Tn.fixHtml(st, data, g0, T + 31);
@@ -654,11 +935,11 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const b = V.buildingInfo(st, data, g0, T + 50);
     assert.deepStrictEqual([b.gold, b.worn], [1, 1]);
   });
-  test('cracks: a mended word with low stability keeps the level and counts for its area; a broken one does not', () => {
+  test('cracks: a mended word with low stability keeps the level and counts for its area; a broken one still counts', () => {
     const st = store.blank(), a0 = areaWords(0), need = V.needOf(0, a0.length);
     masterAll(st, a0.slice(0, need)); st.words[a0[0].w].f.S = 7;
     one(st, a0[0], false, T + 30);
-    assert.strictEqual(V.villageState(st, data, T + 30).area(0).complete, false);
+    assert.strictEqual(V.villageState(st, data, T + 30).area(0).complete, true); // a slip never holds back the fog
     one(st, a0[0], true, T + 31); one(st, a0[0], true, T + 32);
     const r = st.words[a0[0].w];
     assert.ok(r.f.S < C.MASTER_STABILITY, 'stability ' + r.f.S);
@@ -686,7 +967,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const res = S.finish(run, st, data, T + 31);
     assert.deepStrictEqual([st.days[T + 31].sessions, res.streak, res.mastered], [1, 1, []]);
     assert.strictEqual(S.startRepair(st, data, g0, T + 31).items.length, 0);
-    assert.ok(Tn.fixHtml(st, data, g0, T + 31).includes('Scaffolding is up · finish the repair tomorrow'));
+    assert.ok(Tn.fixHtml(st, data, g0, T + 31).includes('Half repaired · finish tomorrow'));
   });
   test('cracks: old saves load; words marked rl become damaged with no repair steps done', () => {
     const old = store.blank(); masterAll(old, bw); Object.assign(old.words[bw[1].w], { rl: 1, gp: 0, md: T });
@@ -717,7 +998,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     S.finish(run, st, data, day);
     return { st, run, e: Ep.settle(run, st, data, day) };
   };
-  const readyAt = a => { const st = store.blank(); st.placement = { level: 2 }; for (let i = 0; i <= a; i++) masterAll(st, areaWords(i)); V.updateAreas(st, data, T); for (let i = 0; i < a; i++) st.epics[i] = { won: true }; return st; }; // the ones before it already built
+  const readyAt = a => { const st = store.blank(); st.placement = { level: 2 }; st.open = [...Array(Math.min(a + 2, 20)).keys()]; for (let i = 0; i <= a; i++) masterAll(st, areaWords(i)); V.updateAreas(st, data, T); for (let i = 0; i < a; i++) st.epics[i] = { won: true }; return st; }; // the ones before it already built
   const a0 = areaWords(0), epicReady = () => readyAt(0);
   // how each challenge is won, by number from 1: the wins below are the only way the tests know the rules
   const WIN = {
@@ -737,8 +1018,17 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     Object.assign(st.words[a0[7].w], { rl: 1, gp: 0, md: T });
     assert.ok(V.buildingInfo(st, data, data.areas[0][0], T).worn);
     assert.strictEqual(Ep.epicState(st, data, 0, T), 'locked');
-    for (let a = 2; a < 20; a++) assert.strictEqual(Ep.epicState(st, data, a, T), '', 'area ' + (a + 1) + ' is still in the fog');
-    assert.strictEqual(Ep.epicState(st, data, 1, T), 'locked');
+    for (let a = 1; a < 20; a++) assert.strictEqual(Ep.epicState(st, data, a, T), '', 'area ' + (a + 1) + ' is still in the fog');
+    const next = V.choices(st)[0]; V.chooseArea(st, next);
+    assert.strictEqual(Ep.epicState(st, data, next, T), 'locked');
+  });
+  test('epics: rounds that draw on the areas so far use the areas in the order they opened, never one still in fog', () => {
+    [8, 12, 16, 19].forEach(a => {
+      const st = store.blank(); st.placement = { level: 2 }; st.open = [0, a]; masterAll(st, a0); masterAll(st, areaWords(a)); V.updateAreas(st, data, T);
+      assert.strictEqual(Ep.epicState(st, data, a, T), 'ready', 'area ' + (a + 1));
+      const run = Ep.startEpic(st, data, a, T, seeded(4));
+      assert.ok(run.items.length && run.items.every(it => it.type === 'realfake' || [0, a].includes(data.areaOf[data.byW[it.w].group])), 'area ' + (a + 1));
+    });
   });
   test('epics: 20 challenges, each with its own riddle in three tiers, and no two built the same way', () => {
     assert.strictEqual(Ep.CHALLENGES.length, 20);
@@ -829,14 +1119,15 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(/ep0f/.test(Art.opsSvg(up.rise)) && !/ep0f/.test(Art.opsSvg(up.ops)));
     assert.ok(/ep0f/.test(Art.opsSvg(Mp.scene(st, data, T).v.ops)));
   });
-  await test('epics: every epic stands clear: no fog cloud is drawn over it, even with every later area still in fog', () => {
+  await test('epics: every epic stands clear: no fog cloud is drawn over it, even with every other area still in fog', () => {
     const cell = b => [(Art.CELLS[b][0] + Art.CELLS[b][1]) / 2 * Art.STEP, (Art.CELLS[b][1] - Art.CELLS[b][0]) / 2 * Art.STEP];
     assert.strictEqual(Art.EPICS.length, 20);
     Art.EPICS.forEach((E, a) => {
-      const v = Art.hamlet({ done: a, groups: data.areas, cur: [20, 20, 20, 20, 20], epics: { [a]: 'lit' }, epicRise: a }), ep = v.epics.find(e => e.a === a);
+      const v = Art.hamlet({ done: 1, open: [a], groups: data.areas, cur: [20, 20, 20, 20, 20], epics: { [a]: 'lit' }, epicRise: a }), ep = v.epics.find(e => e.a === a);
       const pts = [...Art.opsSvg(v.rise).matchAll(/[ML](-?[\d.]+)[ ,](-?[\d.]+)/g)].map(m => [+m[1], +m[2]]);
       assert.ok(pts.length > 20 && pts.some(p => p[1] < ep.y - 100), 'area ' + (a + 1) + ' draws a tall epic');
-      for (let b = a + 1; b < 20; b++) {
+      for (let b = 0; b < 20; b++) { // areas open in any order, so any other area can still be in fog
+        if (b === a) continue;
         const [cu, cv] = cell(b);
         if (630 + (cu + cv) * 34 + 34 <= ep.y) continue; // drawn before the epic, so behind it
         Art.puffs(cu, cv).forEach(p => pts.forEach(q => assert.ok(Math.hypot(q[0] - p[0], q[1] - p[1]) > p[2] + 2.5, 'area ' + (b + 1) + "'s fog covers epic " + (a + 1))));

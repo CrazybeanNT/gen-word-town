@@ -9,6 +9,7 @@ for (const w of data.words) {
   for (const k of list) if (!Array.isArray(w[k]) || w[k].some(x => !x || !x.w || !x.m)) errs.push(w.w + ': bad ' + k);
   if (!(w.lvl >= 1 && w.lvl <= 4)) errs.push(w.w + ': lvl ' + w.lvl);
   if (typeof w.gap === 'string' && w.gap.split('___').length !== 2) errs.push(w.w + ': gap needs one ___');
+  if (w.gaps !== undefined && (!Array.isArray(w.gaps) || w.gaps.some(g => typeof g !== 'string' || g.split('___').length !== 2))) errs.push(w.w + ': each of gaps needs one ___');
   if (seen.has(w.w)) errs.push('duplicate headword ' + w.w);
   seen.add(w.w); per[w.group] = (per[w.group] || 0) + 1;
   for (const f of ['.mp3', '.ex.mp3']) {

@@ -1,6 +1,6 @@
 # Word Town
 
-A personal vocabulary app: 1,000 words in 100 root groups. Every word you master builds a village of 20 areas × 5 buildings, one building per group. When an area's five buildings all reach level 20, the fog lifts off the next area. It's a static site, made for an iPhone home screen and served from GitHub Pages.
+A personal vocabulary app: 1,000 words in 100 root groups. Every word you master builds a village of 20 areas × 5 buildings, one building per group. When an area's five buildings all reach level 20, you choose which neighbouring area the fog lifts off next. It's a static site, made for an iPhone home screen and served from GitHub Pages.
 
 ## Run locally
 
@@ -30,7 +30,7 @@ If a file is missing, the app falls back to the phone's speech voice (en-AU when
 
 ## Village art
 
-The drawing kit lives in `art/` as plain scripts: `village.js`, `towndata.js` (areas, names, meanings, `AREA_GROUPS`) and, once it lands, `buildings.js`. After changing any of them, run `node tools/build-art.js` to regenerate `js/art.js`. Until `AREA_GROUPS` exists, groups are placed easiest first.
+The drawing kit lives in `art/` as plain scripts: `village.js`, `towndata.js` (areas, names, meanings, `AREA_GROUPS`), `buildings.js`, `river.js` and `envs.js`. After changing any of them, run `node tools/build-art.js` to regenerate `js/art.js`.
 
 ## Other tools
 

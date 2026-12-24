@@ -6,7 +6,8 @@ import { EPICS } from './art.js';
 // A round challenge is played from the plot, once per game day. A watch challenge is done in normal play.
 // Challenge play never grades words, so a miss there cracks nothing. state.epics[a] = { won, t: day of the last try, o: first day open, p: progress }
 const areaWords = (data, a) => data.areas[a].flatMap(g => data.byGroup[g] || []);
-const openWords = (state, data, a) => data.areas.slice(0, a + 1).flatMap((x, i) => areaWords(data, i));
+const upTo = (state, a) => state.open.slice(0, state.open.indexOf(a) + 1); // the areas opened so far, a the last of them
+const openWords = (state, data, a) => upTo(state, a).flatMap(i => areaWords(data, i));
 const pickOne = (xs, rnd) => xs[Math.floor(rnd() * xs.length)];
 const misses = run => run.answers.filter(x => !x.ok).length;
 const done = run => run.answers.length === run.items.length;
@@ -95,7 +96,7 @@ export const CHALLENGES = [
     items: (state, data, a, today, rnd) => ({ items: shuffle(areaWords(data, a).filter(quizzable), rnd).slice(0, 8).map(as('gap')), again: true, lives: 3 }),
     judge: run => done(run) && misses(run) <= 3 ? 'won' : 'lost' },
   { riddle: ['Fly over every land you have opened, landing once in each', 'One word from every area, in order, none missed', 'Get one word from each area right, from the first area on'],
-    items: (state, data, a, today, rnd) => ({ items: data.areas.slice(0, a + 1).map((x, i) => item(state, pickOne(areaWords(data, i), rnd), rnd)), lives: 0 }),
+    items: (state, data, a, today, rnd) => ({ items: upTo(state, a).map(i => item(state, pickOne(areaWords(data, i), rnd), rnd)), lives: 0 }),
     judge: run => done(run) && !misses(run) ? 'won' : 'lost' },
   { riddle: ['Every style on one column: each kind of question, round and round', 'Get through every kind of question, more than once, without a miss', 'Answer each kind of question right, round after round'],
     items: (state, data, a, today, rnd) => ({ items: cycle(state, data, shuffle(areaWords(data, a).filter(quizzable), rnd).slice(0, 12), rnd, ['quickfire', 'pick', 'gap', 'realfake']) }),
@@ -104,13 +105,13 @@ export const CHALLENGES = [
     items: (state, data, a, today, rnd) => ({ items: cycle(state, data, shuffle(areaWords(data, a).filter(quizzable), rnd).slice(0, 10), rnd, ['quickfire', 'gap', 'means', 'realfake', 'same']) }),
     judge: run => done(run) && run.answers.every(x => !x.ok) ? 'won' : 'lost' },
   { riddle: ['Every tale on the island lives somewhere in its branches', 'Words from every area, in every kind of question', 'A long round from all twenty areas, with two misses at most'],
-    items: (state, data, a, today, rnd) => ({ items: cycle(state, data, data.areas.flatMap((x, i) => shuffle(areaWords(data, i).filter(quizzable), rnd).slice(0, i % 2 ? 1 : 2)), rnd, ['gap', 'same', 'pick', 'means', 'family', 'realfake']), lives: 2 }),
+    items: (state, data, a, today, rnd) => ({ items: cycle(state, data, state.open.flatMap((b, i) => shuffle(areaWords(data, b).filter(quizzable), rnd).slice(0, i % 2 ? 1 : 2)), rnd, ['gap', 'same', 'pick', 'means', 'family', 'realfake']), lives: 2 }),
     judge: run => done(run) && misses(run) <= 2 ? 'won' : 'lost' }
 ];
 
 // '' (no epic here, or the area is still in the fog), 'locked', 'ready', 'wait' (tried today: again the next game day) or 'built'
 export function epicState(state, data, a, today) {
-  if (!EPICS[a] || a > state.areasDone) return '';
+  if (!EPICS[a] || !state.open.includes(a)) return '';
   if (epicBuilt(state, a)) return 'built';
   // a broken word is not mastered, so this also means no building in the area is damaged
   if (!areaWords(data, a).every(w => status(state.words[w.w]) === 'mastered')) return 'locked';
