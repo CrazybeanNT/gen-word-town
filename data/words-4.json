@@ -6369,7 +6369,7 @@
    "group": "frfood",
    "lvl": 3,
    "pos": "noun",
-   "say": "uh-MYOOZ-boosh",
+   "say": "uh-MOOZ-boosh",
    "m": "a tiny free bite served before a meal",
    "ex": "The chef sent out an amuse-bouche of beetroot foam.",
    "gap": "Before we'd even ordered, the waiter brought a complimentary ___: one oyster on a spoon.",
@@ -6803,7 +6803,7 @@
    "near": [],
    "gaps": [
     "She rose from the lowest ___ of the company to sit among its senior managers.",
-    "Only the upper ___ of the army were allowed into the planning room."
+    "Only the upper ___ of the army was allowed into the planning room."
    ],
    "root": "echel · ladder",
    "clue": "A rung on the ladder of rank",
