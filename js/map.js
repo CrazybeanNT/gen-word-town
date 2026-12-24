@@ -34,10 +34,18 @@ function glowLayer(v, p) {
     masks += `<mask id="m${i}" maskUnits="userSpaceOnUse" x="${lb[0]}" y="${lb[1]}" width="${lb[2] - lb[0]}" height="${lb[3] - lb[1]}"><rect x="${lb[0]}" y="${lb[1]}" width="${lb[2] - lb[0]}" height="${lb[3] - lb[1]}" fill="#fff" stroke="none"/><path d="${front}" fill="#000" stroke="none"/></mask>`;
     hidden += `<g mask="url(#m${i})">${shine(t.lit)}</g>`;
   });
+  let gold = '', gi = 0;
+  things.forEach((t, i) => (t.gs || []).forEach(e => {
+    const id = 'g' + gi++, eb = box(e.d + e.sh); let front = e.f;
+    for (let j = i + 1; j < things.length && things[j].y - t.y < 220; j++) { const f = things[j]; if (near(t, f) && meets(eb, f.b || (f.b = box(f.body)))) front += f.body; }
+    gold += (e.c ? `<clipPath id="${id}c"><path d="${e.c}"/></clipPath>` : '') +
+      (front || e.l ? `<mask id="${id}" maskUnits="userSpaceOnUse" x="${eb[0]}" y="${eb[1]}" width="${eb[2] - eb[0]}" height="${eb[3] - eb[1]}"><rect x="${eb[0]}" y="${eb[1]}" width="${eb[2] - eb[0]}" height="${eb[3] - eb[1]}" fill="#fff" stroke="none"/><path d="${front}" fill="#000" stroke="#000"/><path d="${e.l}" stroke="#000"/></mask>` : '') +
+      `<g${e.c ? ` clip-path="url(#${id}c)"` : ''}${front || e.l ? ` mask="url(#${id})"` : ''}><path d="${e.d}" fill="#FFC23A" fill-opacity=".75" stroke="none"/><path d="${e.sh}" fill="#C0933A" fill-opacity=".8" stroke="none"/></g>`;
+  }));
   return `<defs><radialGradient id="pool"><stop offset="0" stop-color="#FFD66B" stop-opacity=".8"/><stop offset="1" stop-color="#FFD66B" stop-opacity="0"/></radialGradient>` +
     `<filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>${masks}</defs>` +
     p.map(([x, y]) => `<ellipse cx="${x}" cy="${y + 4}" rx="30" ry="15" fill="url(#pool)" stroke="none"/>`).join('') +
-    `<path d="${HEAD(p, 7)}" fill="${YELLOW}" stroke="none" filter="url(#halo)"/>` + shine(free) + hidden;
+    `<path d="${HEAD(p, 7)}" fill="${YELLOW}" stroke="none" filter="url(#halo)"/>` + gold + shine(free) + hidden;
 }
 
 const cache = new Map();

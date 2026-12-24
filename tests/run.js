@@ -1107,9 +1107,12 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       assert.ok(c1 !== pic(g, {}) && c1 !== c2 && c2 === c3 && c3 !== c4 && c4 === c9, g);
       assert.ok(c4.includes('<clipPath'), g); // the fallen half is cut away, the rest stays
       for (const lv of [3, 8, 12, 20]) for (const d of [{ worn: 1 }, { worn: 2 }, { worn: 4 }, { gold: 4 }]) assert.ok(!/NaN|undefined|Infinity|\de\d/.test(pic(g, Object.assign({ lv }, d))), g + lv); // sound at every size
-      const gold = k => ((pic(g, { gold: k }).match(/<path d="([^"]*)" fill="#F2A100" stroke="none"/) || [])[1] || '').split('z').length - 1;
-      for (const lv of [2, 7, 12]) assert.ok(pic(g, { lv, gold: 1 }).includes('#F2A100'), g + lv); // always somewhere to put it
-      assert.ok(gold(1) >= 1 && gold(5) >= gold(1) && !pic(g, { gold: 1 }).includes('clipPath'), g); // gold edges, no cracks
+      const GOLD = /"#(F2A100|FFCF4D|D98A00)"/g, gold = (lv, k, worn) => (pic(g, { lv, gold: k, worn }).match(GOLD) || []).length;
+      for (const lv of [1, 2, 3, 5, 7, 12, 20]) {
+        assert.strictEqual(gold(lv, 0), 0, g + lv); // never mended: no gold
+        assert.ok(gold(lv, 1) >= 1 && gold(lv, 5) >= gold(lv, 1), g + lv); // gold from the first mend, more with more
+      }
+      assert.ok(gold(20, 2, 5) >= 1, g); // fallen, its mends show on what still stands
     }
     const st = store.blank(); masterAll(st, areaWords(0)); V.updateAreas(st, data, T);
     areaWords(0).forEach(w => one(st, w, false, T + 30));
@@ -1118,6 +1121,8 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(V.villageState(st, data, T + 30).b[0].every(b => b.level === 20 && b.worn === b.size));
     const all = Art.hamlet({ done: 1, groups: data.areas, lv: data.areas.map(a => a.map(() => 20)), worn: { '0-0': 1, '0-1': 3, '0-2': 5 }, gold: { '0-3': 2 } });
     assert.strictEqual(all.plots.filter(p => p.a === 0 && p.built).length, 5);
+    const gs = all.depth.filter(t => t.gs && t.gs.length); // at night only the mended one keeps a gold sheen
+    assert.ok(gs.length === 1 && gs[0].gs.every(e => e.d || e.sh));
     assert.ok(!Art.opsSvg(all.ops).includes('undefined'));
   });
   test('cracks: every building cracks its own way, and more broken words crack it further', () => {
