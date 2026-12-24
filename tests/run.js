@@ -6,7 +6,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
 
 (async () => {
   const { C, APP_VERSION } = await R('constants.js');
-  const U = await R('update.js'), B = await R('screens/bank.js'), Tn = await R('screens/town.js'), Rw = await R('screens/reward.js'), Pl = await R('screens/play.js'), Col = await R('screens/collection.js');
+  const U = await R('update.js'), B = await R('screens/bank.js'), Tn = await R('screens/town.js'), Rw = await R('screens/reward.js'), Pl = await R('screens/play.js'), Col = await R('screens/collection.js'), St = await R('screens/stats.js');
   const { index } = await R('data.js');
   const store = await R('store.js');
   const sch = await R('scheduler.js');
@@ -187,6 +187,39 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     r.f.S = 30; sch.grade(r, true, 'gap', T + 30);
     assert.strictEqual(sch.status(r), 'mastered');
   });
+  test('listen: only for practised words with audio, never on intro, and never passes Fill the gap', () => {
+    const w = data.words[0], stub = Object.assign({}, w, { stub: true }), rnd = seeded(21), seen = new Set();
+    const at = s => ({ seen: 1, s, f: { D: 5, S: 3, I: 3 }, last: T - 3, due: T });
+    for (let i = 0; i < 300; i++) {
+      const r = i % 2 ? at(i % 4) : { seen: 1, s: 3, gp: 1, f: { D: 5, S: 30, I: 30 }, last: T, due: T };
+      seen.add(sch.typeFor(r, w, rnd));
+      assert.notStrictEqual(sch.typeFor(r, stub, rnd), 'listen');
+    }
+    assert.ok(['listen', 'gap', 'pick', 'quickfire'].every(t => seen.has(t)), [...seen].join());
+    assert.strictEqual(sch.typeFor({}, w, rnd), 'intro');
+    for (const s of [0, 1, 2]) assert.notStrictEqual(sch.typeFor(at(s), w, rnd), 'listen'); // early stages keep their own type
+    const r = at(2), q = S.buildQuestion({ w: w.w, type: 'listen' }, data, rnd);
+    assert.strictEqual(q.opts.length, 4);
+    assert.deepStrictEqual(q.opts.filter(o => o.ok).map(o => o.m), [w.m]);
+    sch.grade(r, true, 'listen', T); r.f.S = 30; sch.grade(r, true, 'listen', T + 30);
+    assert.ok(!r.gp && !sch.isMastered(r));
+  });
+  test('root: only for stage-3 reviews and mastered checks, never passes Fill the gap, wrong options prefer seen words from other groups', () => {
+    const w = data.words[0], rnd = seeded(8), seen = new Set();
+    const at = s => ({ seen: 1, s, f: { D: 5, S: 3, I: 3 }, last: T - 3, due: T });
+    for (let i = 0; i < 200; i++) seen.add(sch.typeFor(i % 2 ? at(3) : { seen: 1, s: 3, gp: 1, f: { D: 5, S: 30, I: 30 }, last: T, due: T }, w, rnd));
+    assert.ok(seen.has('root') && seen.has('gap'));
+    for (let i = 0; i < 100; i++) for (const r of [{}, { k: 1, due: T }, at(0), at(1), at(2)]) assert.notStrictEqual(sch.typeFor(r, w, rnd), 'root');
+    const st = store.blank(), other = data.words.filter(o => o.group !== w.group).slice(0, 3);
+    other.forEach(o => { st.words[o.w] = { seen: 1 }; });
+    const q = S.buildQuestion({ w: w.w, type: 'root' }, data, rnd, st.words);
+    assert.deepStrictEqual([q.root, q.meaning], ['loqui', 'to speak']);
+    assert.deepStrictEqual(q.opts.filter(o => o.ok).map(o => o.w), [w.w]);
+    assert.deepStrictEqual(q.opts.filter(o => !o.ok).map(o => o.w).sort(), other.map(o => o.w).sort());
+    assert.strictEqual(S.buildQuestion({ w: w.w, type: 'root' }, data, rnd).opts.filter(o => data.byW[o.w].group === w.group).length, 1);
+    const r = at(2); sch.grade(r, true, 'root', T); r.f.S = 30; sch.grade(r, true, 'root', T + 30);
+    assert.ok(!r.gp && !sch.isMastered(r));
+  });
   test('session: finishing awards XP and builds levels', () => {
     const st = store.blank(), run = S.startRun(st, data, T, seeded(9));
     const w = areaWords(0)[0];
@@ -228,6 +261,22 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const run = S.startRun(st, data, T, seeded(2), [{ w: ws[0].w, type: 'gap' }, { w: ws[0].w, type: 'gap', retry: true }, { w: ws[1].w, type: 'gap' }]);
     S.answerItem(run, st, false); run.i++; S.answerItem(run, st, false); run.i++; S.answerItem(run, st, true);
     assert.deepStrictEqual([st.words[ws[0].w].wr, st.words[ws[1].w].wr], [2, 2]); // a retry doesn't count
+  });
+  test('trouble words: most missed first, weakest on a tie, never unpractised; practising them keeps the boss miss counts', () => {
+    const st = store.blank(), ws = data.words.slice(0, 8);
+    learn(st, ws.slice(0, 7), 3, { wr: 1 });
+    Object.assign(st.words[ws[2].w], { wr: 4 }); Object.assign(st.words[ws[5].w], { wr: 2 }); st.words[ws[6].w].f.S = 1;
+    learn(st, [ws[7]]); // practised, never missed
+    st.words[data.words[20].w] = { k: 1, wr: 9 };
+    assert.deepStrictEqual(S.troubleWords(st, data).map(w => w.w), [ws[2], ws[5], ws[6], ws[0], ws[1]].map(w => w.w));
+    assert.deepStrictEqual(S.troubleWords(store.blank(), data), []);
+    const wr = ws.map(w => st.words[w.w].wr), run = S.startTrouble(st, data, T, seeded(3));
+    assert.deepStrictEqual(run.items.map(i => i.w).sort(), S.troubleWords(st, data).map(w => w.w).sort());
+    assert.ok(!run.boss && !run.repair && run.items.every(i => i.type !== 'intro'));
+    while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; }
+    const res = S.finish(run, st, data, T);
+    assert.ok(res.xp.total >= 5 * C.XP.correct);
+    assert.deepStrictEqual(ws.map(w => st.words[w.w].wr), wr);
   });
   test('boss: under 8 missed words, the round fills with the weakest due or learning words', () => {
     const st = store.blank(), missed = data.words.slice(0, 3), weak = data.words.slice(10, 22);
@@ -676,10 +725,22 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   test('play: autoplay says the word on most screens, never giving a gap or a fake away', () => {
     const a = (phase, type, real) => Pl.autoClips({ phase, type, q: { real } });
     assert.deepStrictEqual(a('intro'), ['word', 'ex']);
-    for (const t of ['quickfire', 'pick']) for (const ph of ['ask', 'done']) assert.deepStrictEqual(a(ph, t), ['word'], t + ' ' + ph);
-    assert.deepStrictEqual(a('ask', 'gap'), []); assert.deepStrictEqual(a('done', 'gap'), ['word']);
+    for (const t of ['quickfire', 'pick', 'listen']) for (const ph of ['ask', 'done']) assert.deepStrictEqual(a(ph, t), ['word'], t + ' ' + ph);
+    for (const t of ['gap', 'root']) { assert.deepStrictEqual(a('ask', t), []); assert.deepStrictEqual(a('done', t), ['word']); }
     assert.deepStrictEqual(a('ask', 'realfake', true), []); assert.deepStrictEqual(a('done', 'realfake', true), ['word']);
     assert.deepStrictEqual(a('done', 'realfake', false), []);
+  });
+  test('stats: the mastered graph is rebuilt from each word\'s md, cumulative by week; reviews due tomorrow', () => {
+    const st = store.blank(), mon = D.weekStart(T), ws = data.words.slice(0, 6);
+    masterAll(st, ws);
+    [mon - 50, mon - 14, mon - 13, mon - 7, mon + 1].forEach((d, i) => { st.words[ws[i].w].md = d; });
+    Object.assign(st.words[ws[1].w], { rl: 1 }); // broken: not mastered now
+    const h = St.masteredHistory(st, data, T);
+    assert.deepStrictEqual(h.map(x => x.s), Array.from({ length: 8 }, (_, i) => mon - (7 - i) * 7));
+    assert.deepStrictEqual(h.map(x => x.n), [2, 2, 2, 2, 2, 3, 4, 5]);
+    assert.ok(St.masteredHistory(store.blank(), data, T).every(x => x.n === 0));
+    learn(st, data.words.slice(10, 13)); st.words[data.words[10].w].due = T + 1; st.words[data.words[11].w].due = T - 2; st.words[data.words[20].w] = { k: 1, due: T };
+    assert.strictEqual(St.dueTomorrow(st, T), 2);
   });
   test('collection: shows every quill level already reached and none beyond it', () => {
     const st = store.blank(); st.quillBest = 3;
