@@ -15,14 +15,12 @@ export function shuffle(a, rnd = Math.random) {
 const pickOne = (a, rnd) => a[Math.floor(rnd() * a.length)];
 
 // New words come from the area being built first, easiest first, so areas can be finished; then from the fog.
+// A finished area's unseen words (the first area finishes at half) take up to half the slots, or its epic could never open.
 export function newWords(state, data, n) {
-  const out = [], next = data.areas.map((gs, a) => a).filter(a => rankOf(state, a) >= state.areasDone).sort((a, b) => rankOf(state, a) - rankOf(state, b));
-  for (const a of next) {
-    if (out.length >= n) break;
-    const ws = data.areas[a].flatMap(g => data.byGroup[g] || []).filter(w => status(state.words[w.w]) === 'new');
-    out.push(...ws.sort((x, y) => x.lvl - y.lvl).slice(0, n - out.length));
-  }
-  return out;
+  const fresh = a => data.areas[a].flatMap(g => data.byGroup[g] || []).filter(w => status(state.words[w.w]) === 'new').sort((x, y) => x.lvl - y.lvl);
+  const from = done => data.areas.map((gs, a) => a).filter(a => rankOf(state, a) < state.areasDone === done).sort((a, b) => rankOf(state, a) - rankOf(state, b)).flatMap(fresh);
+  const old = from(true), cur = from(false).slice(0, n - Math.min(old.length, Math.floor(n / 2)));
+  return [...cur, ...old.slice(0, n - cur.length)];
 }
 
 export function plan(state, data, today, rnd = Math.random) {

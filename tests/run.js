@@ -1057,6 +1057,21 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const next = V.choices(st)[0]; V.chooseArea(st, next);
     assert.strictEqual(Ep.epicState(st, data, next, T), 'locked');
   });
+  test('epics: area 1 finished at half still introduces its other words, so its epic opens, while the next area keeps getting new words', () => {
+    const st = store.blank(), rnd = seeded(31); masterAll(st, a0.slice(0, 25)); V.updateAreas(st, data, T);
+    const next = V.choices(st)[0]; V.chooseArea(st, next);
+    const nextIds = new Set(areaWords(next).map(w => w.w)), unseen = () => a0.filter(w => sch.status(st.words[w.w]) === 'new').length;
+    let day = T;
+    for (; day < T + 120 && Ep.epicState(st, data, 0, day) !== 'ready'; day++) {
+      const run = S.startRun(st, data, day, rnd), had = unseen();
+      if (had) assert.ok(run.items.some(it => it.type === 'intro' && nextIds.has(it.w)), 'day ' + (day - T) + ': no new word from the next area');
+      while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; }
+      S.finish(run, st, data, day);
+      if (had) assert.ok(unseen() < had, 'day ' + (day - T) + ': no leftover introduced');
+    }
+    assert.strictEqual(unseen(), 0);
+    assert.strictEqual(Ep.epicState(st, data, 0, day), 'ready');
+  });
   test('epics: rounds that draw on the areas so far use the areas in the order they opened, never one still in fog', () => {
     [8, 12, 16, 19].forEach(a => {
       const st = store.blank(); st.placement = { level: 2 }; st.open = [0, a]; masterAll(st, a0); masterAll(st, areaWords(a)); V.updateAreas(st, data, T);
