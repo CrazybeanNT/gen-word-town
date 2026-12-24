@@ -92,7 +92,7 @@ function mapBox(s, a, h, cy, jump, added = {}) {
   const badges = mine.filter(p => added[p.id] && p.sign).map(p => `<div class="badge drop" style="left:${p.sign.x}px;top:${p.sign.y - 9}px;background:${BLUE};color:${PAPER}">+${added[p.id]}</div>`).join(''); // the session's gain, over the sign board
   const hot = (!s.lift && mine.find(p => p.id === jump)) || A, origin = hot.x + 'px ' + (hot.y + 6) + 'px';
   return `<div style="position:relative;height:${h}px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#5DB8EA">
-    <div class="world" style="left:50%;top:${cy}px;transform:translate(${-A.x}px, ${-A.y}px);transition:none"><img src="${s.base}" alt=""><img src="${s.signs}" alt="">
+    <div class="world" style="left:50%;top:${cy}px;transform:translate(${-A.x}px, ${-A.y}px);transition:none"><img src="${s.base}" alt="">
       ${s.rise ? `<img class="rise" src="${s.rise}" alt="" style="transform-origin:${origin}">` : ''}${s.lift ? `<img class="lift" src="${s.lift}" alt="" style="transform-origin:${origin}">` : ''}${badges}</div></div>`;
 }
 export const city = {

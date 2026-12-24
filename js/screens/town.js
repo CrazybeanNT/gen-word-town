@@ -91,13 +91,9 @@ function update(ctx) {
       return hit(p.x - 28, p.y - 48, 56, 68, p === sel && !secret, '', 12, 18, // the number is on the building's own sign board
         bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`);
     }).join('') + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, x === secret, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('') +
-      // over the tap boxes: each building's own drawing, back to front, then the sign boards, so a tap on what shows picks what shows
+      // over the tap boxes: each building's own drawing with its sign, back to front, so a tap on what shows picks what shows
       `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="#000" fill-opacity="0" stroke="none">` +
-      near.map(p => p.body ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.body}"/>` : '').join('') +
-      near.map(p => p.sign ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.sign.d}"/>` : '').join('') + '</svg>' +
-      // the boards themselves: over the night wash, so they read the same at any hour, and each can hide under a name tag
-      `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round">` +
-      near.map(p => p.sign ? `<g class="sgn" data-act="plot" data-id="${p.id}" pointer-events="visiblePainted">${p.sign.svg}</g>` : '').join('') + '</svg>';
+      near.map(p => p.body ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.body}"/>` : '').join('') + '</svg>';
     if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[shown].name, words: 'Something stands here once the area is complete', note: '' };
     else {
       const g = data.groupById[sel.group] || { name: sel.name }, b = vs.b[sel.a][sel.k], bn = bname(data, sel.a, sel.k);
@@ -144,7 +140,7 @@ function update(ctx) {
       }
       const spot = memo.get(key);
       pin.style.left = (tx + spot.x) + 'px'; pin.style.top = (ty + spot.y) + 'px';
-      map.querySelectorAll('.hit[data-act=plot], .sgn').forEach(e => e.classList.toggle('under', spot.hide.includes(e.dataset.id)));
+      map.querySelectorAll('.hit[data-act=plot]').forEach(e => e.classList.toggle('under', spot.hide.includes(e.dataset.id)));
     };
     place(); if (document.fonts) document.fonts.ready.then(place);
   }

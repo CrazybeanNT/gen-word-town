@@ -1,4 +1,4 @@
-import { hamlet, inside, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, KIND, HOME, BNAME } from './art.js';
+import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, KIND, HOME, BNAME } from './art.js';
 import { villageState } from './village.js';
 import { alive } from './streak.js';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
@@ -57,18 +57,17 @@ export function scene(state, data, today, opts = {}) {
   st.sign = {}; vs.b.forEach((a, i) => a.forEach((b, k) => { const bd = badge(b); st.sign[i + '-' + k] = [String(b.mastered), bd.bg, bd.color]; }));
   const key = JSON.stringify(st) + still();
   if (cache.has(key)) return cache.get(key);
-  const v = hamlet(st), A = v.areas[v.cur], lp = posts(v), inSigns = new Set(v.signs);
+  const v = hamlet(st), A = v.areas[v.cur], lp = posts(v);
   const s = {
     v, vs, alive: st.alive,
-    base: blobUrl(svg(ground(v) + paths(v.ops.filter(o => !inSigns.has(o))) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air, { water: true })),
+    base: blobUrl(svg(ground(v) + paths(v.ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air, { water: true })),
     night: blobUrl(svg(glowLayer(v, lp))),
-    signs: blobUrl(svg(paths(v.signs))),
     rise: v.rise.length ? blobUrl(svg(paths(v.rise))) : '',
     lift: v.lift.length ? blobUrl(svg(`<path d="${v.lift[0].d}" fill="${INK}" stroke="none"/><path d="${v.lift[1].d}" fill="${PAPER}" stroke="none"/>`)) : '',
-    thumb: blobUrl(svg(ground(v) + paths(v.ops.filter(o => !inSigns.has(o))), { vb: `${A.x - 190} ${A.y - 175} 380 314`, w: 92, h: 76, sw: 5, water: true }))
+    thumb: blobUrl(svg(ground(v) + paths(v.ops), { vb: `${A.x - 190} ${A.y - 175} 380 314`, w: 92, h: 76, sw: 5, water: true }))
   };
   cache.set(key, s);
-  if (cache.size > 4) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'night', 'signs', 'rise', 'lift', 'thumb'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
+  if (cache.size > 4) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'night', 'rise', 'lift', 'thumb'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
   return s;
 }
 export const layers = (s, extra = '') => `<img src="${s.base}" alt="">${extra}`;
