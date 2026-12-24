@@ -7,20 +7,13 @@ const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 const still = () => !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const ground = v => `<path d="${v.ripple}" stroke="${PAPER}"/><path d="${v.land}" stroke-width="40"/><path d="${v.land}" stroke="${DIRT}" stroke-width="34"/>` +
   `<path d="${v.land}" fill="${GRASS}" stroke="${GRASS}" stroke-width="14"/>${still() ? v.env.replace(/<style>[\s\S]*?<\/style>/g, '') : v.env}<path d="${v.tuft}" stroke="${TREE}"/><path d="${v.flowerY}" fill="${YELLOW}" stroke="none"/>` +
-  `<path d="${v.flowerP}" fill="${PAPER}" stroke="none"/><path d="${v.road}" stroke-width="12"/><path d="${v.road}" stroke="${DIRT}" stroke-width="8"/>` +
+  `<path d="${v.flowerP}" fill="${PAPER}" stroke="none"/><path d="${v.road}" stroke-width="12"/><path d="${v.road}" stroke="${DIRT}" stroke-width="8"/>${v.links}` +
   `<path d="${v.marks}" stroke-dasharray="4 4"/>`;
 const paths = opsSvg;
 const svg = (inner, { vb = `0 0 ${W} ${H}`, w = W, h = H, sw = 2, water = false } = {}) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">` +
   (water ? `<rect x="-50" y="-50" width="${W + 100}" height="${H + 100}" fill="${WATER}" stroke="none"/>` : '') + inner + '</svg>';
 const blobUrl = s => URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' }));
-// a lamp post at each edge of an open area, unless a fog cloud in front would cover it
-function posts(v) {
-  const at = {};
-  v.areas.forEach(a => [[1, 1], [-1, 1], [-1, -1], [1, -1]].forEach(([sx, sy]) => { const k = Math.round(a.x + sx * 77.5) + ' ' + Math.round(a.y + sy * 42.5); (at[k] = at[k] || []).push(a); }));
-  return Object.entries(at).filter(([, as]) => as.some(a => a.state !== 'fog') && !as.some(f => f.state === 'fog' && as.some(a => a.state !== 'fog' && f.y > a.y)))
-    .map(([k]) => k.split(' ').map(Number));
-}
 const POST = p => p.map(([x, y]) => `M${x} ${y + 4}v-14`).join('');
 const HEAD = (p, r) => p.map(([x, y]) => `M${x - r} ${y - 12}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`).join('');
 const box = d => { // rough bounds from the M/L points, padded for arcs and the halo
@@ -58,7 +51,7 @@ export function scene(state, data, today, opts = {}) {
   st.sign = {}; vs.b.forEach((a, i) => a.forEach((b, k) => { const bd = badge(b); st.sign[i + '-' + k] = [String(b.mastered), bd.bg, bd.color]; }));
   const key = JSON.stringify(st) + still();
   if (cache.has(key)) return cache.get(key);
-  const v = hamlet(st), A = v.areas[v.cur], lp = posts(v);
+  const v = hamlet(st), A = v.areas[v.cur], lp = v.posts; // a lamp post at each edge of an open area, unless a fog cloud in front would cover it; the signs keep off the same list
   const s = {
     v, vs, alive: st.alive,
     base: blobUrl(svg(ground(v) + paths(v.ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air, { water: true })),

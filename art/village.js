@@ -402,7 +402,43 @@ function tree(g, pine) {
 }
 function rock(g) { var d = pg(g, [-8, 1, -5, -7, 3, -9, 9, -3, 7, 2]); add(g, PAPER, d); add(g, 'sh', pg(g, [3, -9, 9, -3, 7, 2, 2, 2])); }
 function person(g, col) { add(g, col, el(g, 0, -5, 3.5, 5)); add(g, PAPER, el(g, 0, -12.5, 3.2, 3.2)); }
-function boat(g) { add(g, DIRT, pg(g, [-12, -3, 12, -3, 8, 3, -8, 3])); ln(g, [0, -3, 0, -21]); add(g, PAPER, pg(g, [1.5, -20, 1.5, -5, 11, -6])); }
+function boat(g, sail) { add(g, DIRT, pg(g, [-12, -3, 12, -3, 8, 3, -8, 3])); ln(g, [0, -3, 0, -21]); add(g, sail || PAPER, pg(g, [1.5, -20, 1.5, -5, 11, -6])); }
+// an area's four sides: the neighbour's cell offset [column, row], the side's axis in the area's own u, v (0 u, 1 v) and its sign
+var SIDES = { 'u-': [-1, -1, 0, -1], 'u+': [1, 1, 0, 1], 'v-': [1, -1, 1, -1], 'v+': [-1, 1, 1, 1] };
+function edgeUV(s, t, d) { var S = SIDES[s]; return S[2] ? [t, S[3] * d] : [S[3] * d, t]; } // d along the side's axis, t along its edge
+function uvPx(c, q) { return [c[0] + (q[0] - q[1]) * DX, c[1] + (q[0] + q[1]) * DY]; }
+function uvLocal(g, du, dv) { return [(du - dv) * DX / g.s, (du + dv) * DY / g.s]; } // a uv step in a pen's own units
+function bridge(g, half, alongV) {
+  var d = '', top = [], bot = [], i, n = 6, f = alongV ? -1 : 1;
+  for (i = 0; i <= n; i++) { var t = i / n * 2 - 1, x = t * half * f, y = t * half * K, z = (1 - t * t) * 7 + 2; top.push(x, y - z); bot.push(x, y - z + 4); }
+  var deck = top.slice(); for (i = n; i >= 0; i--) deck.push(bot[i * 2], bot[i * 2 + 1]);
+  add(g, DIRT, pg(g, deck));
+  for (i = 0; i <= n; i += 2) d += pl(g, [top[i * 2], top[i * 2 + 1], top[i * 2], top[i * 2 + 1] - 7]);
+  add(g, 'ln', d + pl(g, top.map(function (v, j) { return j % 2 ? v - 7 : v; })));
+}
+function jetty(g, s, sail) {
+  var S = SIDES[s], o = edgeUV(s, 0, 1), w = edgeUV(s, 1, 0), out = function (d, t) { return uvLocal(g, o[0] * d + w[0] * t, o[1] * d + w[1] * t); };
+  var a = out(0, -0.07), b = out(0.55, -0.07), c = out(0.55, 0.07), e = out(0, 0.07);
+  add(g, DIRT, pg(g, [a[0], a[1], b[0], b[1], c[0], c[1], e[0], e[1]]));
+  var m = out(0.2, -0.07), n = out(0.2, 0.07), p = out(0.38, -0.07), q = out(0.38, 0.07);
+  add(g, 'ln', pl(g, [m[0], m[1], n[0], n[1]]) + pl(g, [p[0], p[1], q[0], q[1]]) + pl(g, [b[0], b[1], b[0], b[1] + 6]) + pl(g, [c[0], c[1], c[0], c[1] + 6]));
+  if (sail !== false) { var bt = out(0.42, S[2] ? 0.26 : -0.26), ox = g.ox, oy = g.oy; g.ox += bt[0] * g.s; g.oy += bt[1] * g.s; boat(g, sail); g.ox = ox; g.oy = oy; }
+}
+function mix(c, a, nb) {
+  var s = '';
+  Object.keys(SIDES).forEach(function (k, j) {
+    var N = nb && ENVS[nb[k]], d = '', f = '', i; if (!N || !N.speck) return;
+    for (i = 0; i < 12; i++) {
+      var t = (hash(a * 31 + j, i) - 0.5) * 2.3, q = uvPx(c, edgeUV(k, t, 1.25 - 0.03 - hash(i, a * 31 + j) * 0.15)), r = 1.5 + hash(i, a + j) * 1.6;
+      if (Math.abs(t) < 0.2) continue;
+      d += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z';
+      if (N.fringe && i % 3 === 0) f += N.fringe[1] ? 'M' + n1(q[0] - 3) + ' ' + n1(q[1]) + 'l2 -5l1.5 5l1.5 -6l1.5 6l1.5 -4' : CI(n1(q[0] + 3), n1(q[1] - 2), 2.2);
+    }
+    s += '<path d="' + d + '" fill="' + N.speck + '" stroke="none"/>';
+    if (f) s += N.fringe[1] ? '<path d="' + f + '" stroke="' + N.fringe[0] + '" fill="none"/>' : '<path d="' + f + '" fill="' + N.fringe[0] + '" stroke="none"/>';
+  });
+  return s;
+}
 
 function tent(g) {
   add(g, PAPER, pg(g, [-20, 8, 0, -28, 20, 8])); add(g, 'sh', pg(g, [0, -28, 20, 8, 5, 8])); add(g, 'k', pg(g, [-6, 8, 0, -9, 6, 8]));
@@ -520,12 +556,12 @@ function digits(t, x, y, fs, k) { // centred on x with its baseline at y there, 
   return s;
 }
 var FS = 9.5, CAP = 0.7; // the number on a sign: its size, and a digit's height in ems
-// none where a fog cloud in front would cover it
-function lampPosts(areas) {
+// none where a fog cloud in front would cover it; moved: {key: [dx, dy]}
+function lampPosts(areas, moved) {
   var at = {};
   areas.forEach(function (a) { [[1, 1], [-1, 1], [-1, -1], [1, -1]].forEach(function (d) { var k = Math.round(a.x + d[0] * 77.5) + ' ' + Math.round(a.y + d[1] * 42.5); (at[k] = at[k] || []).push(a); }); });
   return Object.keys(at).filter(function (k) { var as = at[k]; return as.some(function (a) { return a.state !== 'fog'; }) && !as.some(function (f) { return f.state === 'fog' && as.some(function (a) { return a.state !== 'fog' && f.y > a.y; }); }); })
-    .map(function (k) { return k.split(' ').map(Number); });
+    .map(function (k) { var m = (moved && moved[k]) || [0, 0]; return k.split(' ').map(function (n, i) { return n1(+n + m[i]); }); });
 }
 // 3px cells, each marked a cell wider all round; tk also holds the "?" spans
 function roomGrid(drawn, clouds, lamps, air, env) {
@@ -644,6 +680,11 @@ function hamlet(st) {
   var done = st.done || 0, open = st.open || AREAS.map(function (A, i) { return i; }), cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], epics = [], rise = [], lift = [], clouds = [];
   var env = '', air = '', css = {}, lit = '', marks = '', road = '', lamps = '', land = '', tuft = '', flowerY = '', flowerP = '', ripple = '', i;
   function thing(x, y, draw, fog) { things.push({ x: x, y: y, draw: draw, fog: fog }); }
+  // each side's neighbour: 'sea' (no cell), 'fog' (not open yet) or its land
+  var cellAt = {}, ends = {}, mid = {}; CELLS.forEach(function (q, b) { cellAt[q] = b; });
+  function rankOf(b) { var r = open.indexOf(b); return r < 0 ? 99 : r; }
+  function across(a, s) { var b = cellAt[[CELLS[a][0] + SIDES[s][0], CELLS[a][1] + SIDES[s][1]]]; return b == null ? -1 : b; }
+  function sides(a) { var nb = {}; Object.keys(SIDES).forEach(function (s) { var b = across(a, s); nb[s] = b < 0 ? 'sea' : rankOf(b) > done ? 'fog' : AREAS[b].land; }); return nb; }
   AREAS.forEach(function (A, a) {
     var rank = open.indexOf(a) < 0 ? 99 : open.indexOf(a), cell = CELLS[a], cu = (cell[0] + cell[1]) / 2 * STEP, cv = (cell[1] - cell[0]) / 2 * STEP, c = gp(cu, cv), h = STEP / 2, sum = 0;
     var dia = [gp(cu - h, cv - h), gp(cu + h, cv - h), gp(cu + h, cv + h), gp(cu - h, cv + h)], dpath = 'M' + dia.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
@@ -658,9 +699,8 @@ function hamlet(st) {
       return;
     }
     road += dpath;
-    var E = ENVS[A.land];
-    if (E) { env += E.ground(c, a); air += E.air(c, a); E.things(c, thing); css[E.css] = 1; if (E.glow) lamps += E.glow(c); }
-    dia.forEach(function (p, k) { var q = dia[(k + 1) % 4]; lamps += CI(n1((p[0] + q[0]) / 2), n1((p[1] + q[1]) / 2 - 5), 2.5); });
+    var E = ENVS[A.land], nb = sides(a); mid[a] = c;
+    if (E) { env += E.ground(c, a, nb); air += E.air(c, a); E.things(c, thing, nb); css[E.css] = 1; if (E.glow) lamps += E.glow(c, nb); if (E.edges) ends[a] = E.edges(nb); }
     A.plots.forEach(function (P, k) {
       var q = gp(cu + PLOT[k][0], cv + PLOT[k][1]), id = a + '-' + k, lv = st.lv ? st.lv[a][k] : rank < done ? 20 : cur[k] || 0, fresh = !!(st.fresh && (st.fresh[id] || (rank === done && st.fresh[k])));
       var isLit = lv > 0 && (st.lit ? !!st.lit[id] : fresh || (rank < done && (a + k) % 3 === 0)), worn = (st.worn && st.worn[id]) || 0;
@@ -704,6 +744,38 @@ function hamlet(st) {
     });
     areas.push({ i: a, name: A.name, land: A.land, x: Math.round(c[0]), y: Math.round(c[1]), state: rank < done ? 'done' : 'cur', words: sum });
   });
+  // toward fog a lane covers only the road's inner rim, so it joins the road and stops; toward the sea a liquid runs out onto the beach
+  var links = '', moved = {};
+  function bar(c, s, t, d0, d1, layers, last) {
+    var p = uvPx(c, edgeUV(s, t, 1.25 - d0)), q = uvPx(c, edgeUV(s, t, 1.25 - d1)), d = 'M' + n1(p[0]) + ' ' + n1(p[1]) + 'L' + n1(q[0]) + ' ' + n1(q[1]);
+    return layers.map(function (L, i) { return '<path d="' + d + '" stroke="' + (last && i === layers.length - 1 ? last : L[0]) + '" stroke-width="' + L[1] + '"' + (L[2] || '') + (/linecap/.test(L[2] || '') ? '' : ' stroke-linecap="butt"') + '/>'; }).join('');
+  }
+  Object.keys(ends).forEach(function (a) {
+    a = +a; var c = mid[a];
+    Object.keys(ends[a]).forEach(function (s) {
+      var b = across(a, s), st = b < 0 ? 'sea' : rankOf(b) > done ? 'fog' : 'land', es = ends[a][s], S = SIDES[s];
+      es.forEach(function (e) {
+        if (e.stones) return;
+        if (st === 'sea') {
+          if (e.coast) links += bar(c, s, e.t, 0.14, -0.14, e.layers);
+          if (!e.mouth) return;
+          var w = e.layers[1][1];
+          links += bar(c, s, e.t, 0.14, -0.3, e.layers);
+          if (e.water) links += bar(c, s, e.t, -0.12, -0.42, [[INK, w], [WATER, w - 4]]); // it widens into the sea
+          else { links += bar(c, s, e.t, -0.16, -0.3, [[INK, w], [e.layers[1][0], w - 4]]); var q = uvPx(c, edgeUV(s, e.t, 1.62)); links += '<path d="' + CI(n1(q[0] - 6), n1(q[1] - 8), 5) + CI(n1(q[0] + 4), n1(q[1] - 13), 6) + CI(n1(q[0] - 1), n1(q[1] - 21), 4) + '" fill="' + PAPER + '" stroke-width="1.5"/>'; } // lava cools to a crust and steams
+          return;
+        }
+        links += st === 'land' || e.water ? bar(c, s, e.t, 0.14, 0, e.layers) : bar(c, s, e.t, 0.23, 0.07, e.layers);
+      });
+      var mine = ends[a][s], theirs = b >= 0 && ends[b] ? ends[b][{ 'u-': 'u+', 'u+': 'u-', 'v-': 'v+', 'v+': 'v-' }[s]] || [] : [];
+      if (st === 'land' && !mine.concat(theirs).some(function (e) { return e.water; }) && mine.concat(theirs).some(function (e) { return Math.abs(e.t) < 0.1; })) {
+        var sx = S[2] ? -S[3] : S[3], sy = S[3];
+        moved[Math.round(Math.round(c[0]) + sx * 77.5) + ' ' + Math.round(Math.round(c[1]) + sy * 42.5)] = S[2] ? [26, 14.3] : [-26, 14.3];
+      }
+    });
+  });
+  var lp = lampPosts(areas, moved);
+  lp.forEach(function (q) { lamps += CI(q[0], n1(q[1] - 5), 2.5); });
   for (i = 0; i < 70; i++) ripple += 'M' + Math.round(hash(i, 21) * W) + ' ' + Math.round(hash(i, 23) * H) + 'l9 4';
   things.sort(function (a, b) { return a.y - b.y; });
   var ops = [];
@@ -727,7 +799,7 @@ function hamlet(st) {
     var placed = PLACED.get(pkey);
     if (!placed) {
       plots.forEach(function (p, i) { if (p.rops) drawn.push({ own: i, ops: p.rops }); });
-      var room = roomGrid(drawn, clouds, lampPosts(areas), air, env);
+      var room = roomGrid(drawn, clouds, lp, air, env);
       secrets.forEach(function (x) { if (!x.found) room.take([[[x.x - 16, x.y - 2], [x.x + 16, x.y - 2], [x.x + 16, x.y + 24], [x.x - 16, x.y + 24]]]); });
       epics.forEach(function (e) { if (!e.built) for (var ty = e.y - 34; ty <= e.y - 12; ty++) for (var tx = e.x - 11; tx <= e.x + 11; tx++) { var tc = room.at(tx, ty); if (tc >= 0) room.hard[tc] = 1; } }); // the map's "?" tag sits there: signs keep off it where they can
       placed = {};
@@ -774,7 +846,7 @@ function hamlet(st) {
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= AREAS.length;
   function nz(s) { return s || 'M0 0'; }
-  return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), land: land, ripple: ripple, clouds: clouds,
+  return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, posts: lp, land: land, ripple: ripple, clouds: clouds,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all };
 }
 function SOLID(st) { return st !== 'sh' && st !== 'ln' && st !== 'lb' && st !== 'clip' && st !== 'end' && st !== 'raw'; }
