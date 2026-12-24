@@ -1232,6 +1232,16 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     ctx.reward.seals = []; Rw.city.act.see(ctx); Rw.city.act.cont(ctx);
     assert.deepStrictEqual(went.slice(2), ['town', 'home']);
   });
+  await (async () => {
+    const did = [], ctx = { state: store.blank(), save: () => did.push('save'), render: () => did.push('render'), toast: m => did.push(m) };
+    const had = globalThis.confirm, ls = Object.getOwnPropertyDescriptor(globalThis, 'localStorage'); globalThis.confirm = () => true; Object.defineProperty(globalThis, 'localStorage', { value: { setItem() {} }, configurable: true });
+    await St.change(ctx, { target: { dataset: { in: 'import' }, files: [{ text: async () => JSON.stringify(Object.assign(store.blank(), { xp: 77 })) }] } });
+    globalThis.confirm = had; if (ls) Object.defineProperty(globalThis, 'localStorage', ls); else delete globalThis.localStorage;
+    test('backup: "Backup imported" shows after the screen redraws, so the redraw cannot wipe it', () => {
+      assert.strictEqual(ctx.state.xp, 77);
+      assert.deepStrictEqual(did, ['save', 'render', 'Backup imported']);
+    });
+  })();
   test('cracks: old saves load; a broken word, even one half way through the old two-day repair (rp), is damaged and one repair round mends it', () => {
     const old = store.blank(); masterAll(old, bw); Object.assign(old.words[bw[1].w], { rl: 1, gp: 0, md: T }, { rl: 1, gp: 0, md: T, rp: T }); Object.assign(old.words[bw[3].w], { rl: 1, gp: 0, md: T });
     const st = store.migrate(store.parseSave(JSON.stringify(old))), b = V.buildingInfo(st, data, g0, T + 1);
