@@ -4,7 +4,7 @@ import { status, repairable } from '../scheduler.js';
 import { unlock } from '../audio.js';
 import { W, H, INK, PAPER, YELLOW, BLUE, MUTED } from '../art.js';
 import { C } from '../constants.js';
-const ui = { view: 'area', area: -1, sel: '', phase: '' };
+const ui = { view: 'area', area: -1, sel: '', phase: '', tour: -1 };
 let RAIN = '', tick;
 const STARS = [[18, 52, 1.6], [31, 96, 1.2], [44, 44, 1.2], [57, 80, 1.8], [69, 40, 1.2], [80, 112, 1.4], [92, 62, 1.6], [8, 128, 1.2], [63, 132, 1.2]].map(([x, y, r]) => `<circle cx="${x}%" cy="${y}" r="${r}"/>`).join('');
 for (let y = 16; y < 1400; y += 44) for (let x = 20 + (y % 88 ? 26 : 0); x < 600; x += 52) RAIN += 'M' + x + ' ' + y + 'l-5 12';
@@ -24,7 +24,8 @@ export function render(ctx) {
       <div class="world" id="world"><img class="nightimg" src="${s.night}" alt=""><div id="hits"></div></div>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
       <div id="pin" style="position:absolute;transform:translate(-50%,-100%);padding:0 10px;border:2px solid var(--paper);border-radius:14px;background:var(--ink);color:var(--g);font-size:13px;line-height:22px;font-weight:800;white-space:nowrap;pointer-events:none"></div>
-      <div id="banner" style="position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);padding:0 10px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);font-size:12px;line-height:20px;font-weight:800;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+      <div id="banner" style="position:absolute;left:8px;top:8px;max-width:calc(100% - 64px);padding:0 10px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);font-size:12px;line-height:20px;font-weight:800;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+      <button class="btn" data-act="tour" aria-label="How the village works" style="position:absolute;right:8px;top:8px;width:40px;height:40px;font-size:18px">?</button>
       <div style="position:absolute;right:8px;bottom:12px;display:flex;gap:8px">
         <button class="btn" data-act="view" data-v="area" style="width:76px;height:44px;font-size:15px">Area</button>
         <button class="btn" data-act="view" data-v="island" style="width:76px;height:44px;font-size:15px">Island</button>
@@ -36,6 +37,7 @@ export function render(ctx) {
 export function mount(ctx) {
   const map = document.getElementById('map');
   map.addEventListener('scroll', () => { map.scrollLeft = 0; map.scrollTop = 0; }); // a focused hit target must not scroll the clipped map
+  if (!ctx.state.toured) ui.tour = 0;
   update(ctx);
   clearInterval(tick); // a minute timer, not animation frames: the light moves slowly and the battery lasts
   tick = setInterval(() => { const L = sky(); if (!L) clearInterval(tick); else if (L.phase !== ui.phase) update(ctx); }, 60000);
@@ -144,6 +146,31 @@ function update(ctx) {
   document.getElementById('banner').textContent = !s.alive ? 'Rain · play today to bring them back out' : night ? 'Night · lit windows were reviewed today' :
     vs.done >= data.areas.length ? 'All 20 areas complete' : 'Area ' + (vs.cur + 1) + ' of 20 · ' + left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog';
   map.querySelectorAll('[data-act=view]').forEach(b => { const on = b.dataset.v === ui.view; b.classList.toggle('on', on); b.classList.toggle('blue', on); b.setAttribute('aria-pressed', on); });
+  tour(); if (document.fonts) document.fonts.ready.then(tour);
+  map.querySelector('.world').addEventListener('transitionend', tour, { once: true }); // ring the map only where it has zoomed to
+}
+const TOUR = [
+  ['.hit[data-act=plot]:not([data-id^=s])', 'Each building is a word family'],
+  ['.hit[data-act=plot]:not([data-id^=s]) span', 'Master its words and it grows'],
+  ['.hit[data-act=plot][aria-label$=Damaged]', 'Miss a word and it cracks · two right answers fix it'],
+  ['#banner', 'Master enough and the fog lifts'],
+  ['[data-act=view][data-v=island]', 'Island shows every area'],
+  ['#info', 'Tap a building to see its words'],
+];
+function tour() {
+  const app = document.getElementById('app'); if (!app) return;
+  app.querySelectorAll('.coach').forEach(e => e.remove());
+  const M = document.getElementById('map').getBoundingClientRect(), seen = e => { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return x > M.left && x < M.right && y > M.top && y < M.bottom; };
+  const steps = ui.view === 'area' ? TOUR.map(([q, t]) => [[...document.querySelectorAll(q)].find(e => q[0] !== '.' || seen(e)), t]).filter(x => x[0]) : []; // a map thing counts only once it is on screen
+  if (ui.tour < 0 || ui.tour >= steps.length) return;
+  const [el, text] = steps[ui.tour], A = app.getBoundingClientRect(), r = el.getBoundingClientRect(), x = r.left - A.left - 6, y = r.top - A.top - 6, last = ui.tour === steps.length - 1;
+  const below = r.top - A.top < A.height / 2;
+  app.insertAdjacentHTML('beforeend', `<div class="coach" data-act="tnext" style="position:absolute;inset:0;z-index:20"></div>
+    <div class="coach" style="position:absolute;left:${x}px;top:${y}px;width:${r.width + 12}px;height:${r.height + 12}px;z-index:21;border:3px solid var(--g);border-radius:16px;box-shadow:0 0 0 9999px rgba(23,21,59,.6);pointer-events:none"></div>
+    <div class="coach card" role="dialog" aria-label="Village tour" style="position:absolute;left:16px;right:16px;${below ? 'top:' + Math.round(r.bottom - A.top + 18) : 'bottom:' + Math.round(A.bottom - r.top + 18)}px;z-index:22;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:20px;line-height:26px;font-weight:800">${text}</div>
+      <div class="row"><span class="grow muted" style="font-size:14px;font-weight:700">${ui.tour + 1} of ${steps.length}</span><button class="btn mid blue" data-act="tnext" style="padding:0 22px">${last ? 'Got it' : 'Next'}</button></div></div>`);
+  app.querySelector('.coach .btn').focus();
 }
 export function fixHtml(state, data, gid, today) {
   const ws = data.byGroup[gid] || [], rec = w => state.words[w.w], list = a => esc(a.map(w => w.w).join(' · '));
@@ -163,6 +190,8 @@ export function roots(name) {
   return esc(name);
 }
 export const act = {
+  tour: () => { ui.view = 'area'; ui.tour = 0; tour(); },
+  tnext: ctx => { const b = document.querySelector('.coach .btn'); if (b && b.textContent !== 'Got it') ui.tour++; else { ui.tour = -1; ctx.state.toured = 1; ctx.save(); } tour(); },
   view: (ctx, d) => { ui.view = d.v; update(ctx); },
   area: (ctx, d) => { ui.area = +d.a; ui.sel = ''; update(ctx); },
   repair: (ctx, d) => { unlock(); ctx.startSession(false, d.g); },
