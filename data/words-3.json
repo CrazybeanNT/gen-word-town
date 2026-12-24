@@ -5938,7 +5938,7 @@
    "gap": "Nigeria and Ghana are ___ nations, where English is the language of law and school.",
    "syn": [
     {
-     "w": "english-speaking",
+     "w": "English-speaking",
      "m": "speaking English"
     }
    ],
@@ -5980,8 +5980,8 @@
     }
    ],
    "gaps": [
-    "The word 'cat' has three ___: the sounds /k/, /a/ and /t/.",
-    "Linguists note that 'b' and 'p' are separate ___ in English, since swapping them changes 'bat' to 'pat'."
+    "The word 'cat' has three sounds, and each one, such as the /k/, is a ___.",
+    "Linguists count 'b' as a separate ___ from 'p' in English, since swapping them changes 'bat' to 'pat'."
    ],
    "root": "phon · sound",
    "clue": "Smallest unit of speech sound",
@@ -5998,7 +5998,7 @@
    "gap": "In ___ Quebec, shopkeepers greet you with 'Bonjour' before 'Hello'.",
    "syn": [
     {
-     "w": "french-speaking",
+     "w": "French-speaking",
      "m": "speaking French"
     }
    ],

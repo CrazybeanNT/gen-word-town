@@ -5468,7 +5468,7 @@
    "say": "PUNK-cher",
    "m": "a small hole made by something sharp",
    "ex": "The snake's bite left two tiny punctures on his ankle.",
-   "gap": "A nail on the highway left a slow ___ in the rear tire, and by morning it was flat.",
+   "gap": "A nail on the highway left a slow ___ in the rear tyre, and by morning it was flat.",
    "syn": [
     {
      "w": "perforation",
@@ -5954,7 +5954,7 @@
      "m": "thick skin preparation"
     },
     {
-     "w": "moisturizer",
+     "w": "moisturiser",
      "m": "cream that softens skin"
     }
    ],
@@ -7441,7 +7441,7 @@
    "lvl": 2,
    "pos": "noun",
    "say": "in-SEP-shun",
-   "m": "the start of an organization or activity",
+   "m": "the start of an organisation or activity",
    "ex": "From its inception, the project was short of money and time.",
    "gap": "Since its ___ in 1998, the charity has rebuilt more than two hundred schools.",
    "syn": [
