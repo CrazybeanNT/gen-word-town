@@ -17,7 +17,8 @@ export function buildingInfo(state, data, gid, today) {
 export function villageState(state, data, today) {
   const b = data.areas.map(gs => gs.map(g => buildingInfo(state, data, g, today)));
   const area = a => {
-    const words = b[a].reduce((n, x) => n + x.size, 0), mastered = b[a].reduce((n, x) => n + x.mastered, 0), need = needOf(a, words);
+    // a broken word still counts: a slip cracks its building but never holds back the fog
+    const words = b[a].reduce((n, x) => n + x.size, 0), mastered = b[a].reduce((n, x) => n + x.mastered + x.worn, 0), need = needOf(a, words);
     return { words, mastered, need, left: Math.max(0, need - mastered), complete: mastered >= need };
   };
   return { b, area, done: state.areasDone, cur: Math.min(state.areasDone, data.areas.length - 1) };

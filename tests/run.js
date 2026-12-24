@@ -737,11 +737,11 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const b = V.buildingInfo(st, data, g0, T + 50);
     assert.deepStrictEqual([b.gold, b.worn], [1, 1]);
   });
-  test('cracks: a mended word with low stability keeps the level and counts for its area; a broken one does not', () => {
+  test('cracks: a mended word with low stability keeps the level and counts for its area; a broken one still counts', () => {
     const st = store.blank(), a0 = areaWords(0), need = V.needOf(0, a0.length);
     masterAll(st, a0.slice(0, need)); st.words[a0[0].w].f.S = 7;
     one(st, a0[0], false, T + 30);
-    assert.strictEqual(V.villageState(st, data, T + 30).area(0).complete, false);
+    assert.strictEqual(V.villageState(st, data, T + 30).area(0).complete, true); // a slip never holds back the fog
     one(st, a0[0], true, T + 31); one(st, a0[0], true, T + 32);
     const r = st.words[a0[0].w];
     assert.ok(r.f.S < C.MASTER_STABILITY, 'stability ' + r.f.S);
