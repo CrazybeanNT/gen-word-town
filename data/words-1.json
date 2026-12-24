@@ -849,7 +849,7 @@
    ],
    "root": "mal · bad",
    "clue": "To speak badly of someone, unfairly",
-   "parts": "mal (bad) + -ign (born) = evil by nature"
+   "parts": "mal (bad) + -ign (kind) = of a bad kind"
   },
   {
    "w": "inadvertent",
@@ -993,7 +993,7 @@
    "hook": "Sings the wrong VERSE on purpose? Per-verse, just to annoy.",
    "root": "vers · turn",
    "clue": "Turned the wrong way on purpose; contrary",
-   "parts": "per- (away) + vers (turn) = turned away from right"
+   "parts": "per- (thoroughly) + vers (turn) = thoroughly turned"
   },
   {
    "w": "conversant",
@@ -1359,7 +1359,7 @@
    ],
    "root": "fid · faith",
    "clue": "False to your faith: treacherous, two-faced",
-   "parts": "per- (away from) + fid (faith) + -ious = faith-breaking"
+   "parts": "per- (through) + fid (faith) + -ious = deceit via trust"
   },
   {
    "w": "fidelity",
@@ -1538,7 +1538,7 @@
    ],
    "root": "fid · trust",
    "clue": "Someone trusted to manage money for another",
-   "parts": "fid (trust) + -uciary (of) = of trust"
+   "parts": "fid (trust) + -uci- + -ary (of) = held in trust"
   },
   {
    "w": "fealty",
@@ -1705,7 +1705,7 @@
    ],
    "root": "fid · faith",
    "clue": "An act of broken faith: betrayal",
-   "parts": "per- (away from) + fid (faith) + -y = faith-breaking"
+   "parts": "per- (through) + fid (faith) + -y = deceit via trust"
   },
   {
    "w": "bona-fide",
@@ -2156,7 +2156,7 @@
    ],
    "root": "anim · life",
    "clue": "A machine-driven puppet that seems alive",
-   "parts": "anim (life) + -atronic (electronic) = lifelike by machine"
+   "parts": "animate (give life) + electronic = lifelike by machine"
   },
   {
    "w": "reanimate",
@@ -2676,7 +2676,7 @@
    ],
    "root": "dict · declare",
    "clue": "To formally declare someone charged with a crime",
-   "parts": "in- (against) + dict (declare) = declared against"
+   "parts": "in- (upon) + dict (declare) = declared upon"
   },
   {
    "w": "interdict",
@@ -4419,7 +4419,7 @@
    "hook": "WRECK-ompense: wreck my bike, you pay me back.",
    "root": "pens · weigh, pay",
    "clue": "Payment weighed out to balance a loss",
-   "parts": "re- (back) + com- (with) + pens (weigh) = weighed back"
+   "parts": "re- (again) + com- (together) + pens (weigh) = balanced out"
   },
   {
    "w": "propensity",
@@ -4549,8 +4549,8 @@
    ],
    "hook": "Sti-PEND: a STeady sum to sPEND each month.",
    "root": "pend · weigh out, pay",
-   "clue": "Coins weighed out regularly; a fixed allowance",
-   "parts": "stip (coin) + pend (weigh out) = coins paid out"
+   "clue": "Dues weighed out regularly; a fixed allowance",
+   "parts": "stip (dues) + pend (weigh out, pay) = dues paid out"
   },
   {
    "w": "pendulous",
@@ -4637,7 +4637,7 @@
    "hook": "DISPENSE-ation: the boss hands you a skip-the-rule pass.",
    "root": "pens · weigh",
    "clue": "A special pass weighed out to skip a rule",
-   "parts": "dis- (out) + pens (weigh) + -ation = a weighing out"
+   "parts": "dis- (apart) + pens (weigh) + -ation = a weighing out"
   },
   {
    "w": "indispensable",
@@ -4686,10 +4686,7 @@
     "A good map is ___ on a trek; without it you'd be lost.",
     "He's ___ to the team; they lose every game without him."
    ],
-   "hook": "IN-DISPENSABLE: the toilet roll dispenser? Can't live without it.",
-   "root": "pens · weigh out",
-   "clue": "So needed it can't be weighed out and spared",
-   "parts": "in- (not) + dis- (out) + pens (weigh) + -able = not spared"
+   "hook": "IN-DISPENSABLE: the toilet roll dispenser? Can't live without it."
   },
   {
    "w": "aquiline",
@@ -5465,7 +5462,7 @@
    "hook": "PECK-uliar: a woodpecker found only in this forest.",
    "root": "pecul · one's own cattle",
    "clue": "Yours alone, like your own private herd",
-   "parts": "pecul (one's own cattle) + -iar (of) = of one's own"
+   "parts": "pecul (private property, from cattle) + -iar = own"
   },
   {
    "w": "congregant",
@@ -8126,7 +8123,7 @@
    ],
    "root": "voir · truly",
    "clue": "Truth-telling questions for would-be jurors",
-   "parts": "voir (truly) + dire (to say) = to speak the truth"
+   "parts": "voir (true) + dire (to say) = to say the truth"
   },
   {
    "w": "veracity",
