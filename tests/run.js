@@ -1242,6 +1242,17 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       assert.deepStrictEqual(did, ['save', 'render', 'Backup imported']);
     });
   })();
+  test('cracks: the answer card says the building is mended only once its last broken word is', () => {
+    const f0 = globalThis.fetch; globalThis.fetch = () => new Promise(() => {});
+    try {
+      const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30); one(st, bw[2], false, T + 30);
+      const run = S.startRun(st, data, T + 31, seeded(3), [{ w: bw[0].w, type: 'gap' }, { w: bw[2].w, type: 'gap' }]), ctx = { run, data, state: st };
+      const card = () => { Pl.render(ctx); S.answerItem(run, st, true); Object.assign(run.items[run.i], { phase: 'done', ok: true, pick: run.items[run.i].w }); return Pl.render(ctx); };
+      const first = card(); run.i++; const second = card();
+      assert.ok(first.includes('is mended · 1 left') && !first.includes('mended with gold'));
+      assert.ok(second.includes('is mended with gold'));
+    } finally { globalThis.fetch = f0; }
+  });
   test('cracks: old saves load; a broken word, even one half way through the old two-day repair (rp), is damaged and one repair round mends it', () => {
     const old = store.blank(); masterAll(old, bw); Object.assign(old.words[bw[1].w], { rl: 1, gp: 0, md: T }, { rl: 1, gp: 0, md: T, rp: T }); Object.assign(old.words[bw[3].w], { rl: 1, gp: 0, md: T });
     const st = store.migrate(store.parseSave(JSON.stringify(old))), b = V.buildingInfo(st, data, g0, T + 1);

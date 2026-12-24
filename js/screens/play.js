@@ -29,7 +29,7 @@ const fb = (ctx, it, ok, title) => it.type === 'realfake' && !it.real ? sheet({ 
 function bldNote(ctx, it) {
   if (!it.bld) return '';
   const { data } = ctx, g = data.byW[it.w].group, b = buildingInfo(ctx.state, data, g, ctx.run.today), a = data.areaOf[g], bn = bname(data, a, data.areas[a].indexOf(g));
-  const t = { crack: `Your ${bn} cracked`, mend: `Your ${bn} is mended with gold` }[it.bld];
+  const t = { crack: `Your ${bn} cracked`, mend: b.worn ? `A crack in your ${bn} is mended · ${b.worn} left` : `Your ${bn} is mended with gold` }[it.bld]; // other broken words keep it damaged
   return `<div class="bld ${it.bld}">${familyLandmarkPicture(g, { lv: b.level, worn: b.worn, gold: b.gold, vb: '70 4 160 124' })}<div>${esc(t)}</div></div>`;
 }
 
