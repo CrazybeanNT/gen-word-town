@@ -1,11 +1,11 @@
-import { C } from './constants.js?v=30';
-import { status, grade, typeFor, isMastered } from './scheduler.js?v=30';
-import { levelMap, updateAreas, curArea, rankOf } from './village.js?v=30';
-import { streak, earnFreezes } from './streak.js?v=30';
-import { quillLevel, shownLevel } from './quill.js?v=30';
-import { sessionXp, titleAt } from './xp.js?v=30';
-import { newSeals, rootParts } from './seals.js?v=30';
-import { weekStart } from './days.js?v=30';
+import { C } from './constants.js?v=31';
+import { status, grade, typeFor, isMastered } from './scheduler.js?v=31';
+import { levelMap, updateAreas, curArea, rankOf } from './village.js?v=31';
+import { streak, earnFreezes } from './streak.js?v=31';
+import { quillLevel, shownLevel } from './quill.js?v=31';
+import { sessionXp, titleAt } from './xp.js?v=31';
+import { newSeals, rootParts } from './seals.js?v=31';
+import { weekStart } from './days.js?v=31';
 
 export function shuffle(a, rnd = Math.random) {
   a = a.slice();
@@ -43,8 +43,9 @@ export function plan(state, data, today, rnd = Math.random) {
   checks.sort(by(w => rec(w).last));
   ahead.sort((a, b) => area(a) - area(b) || rec(a).due - rec(b).due);
   const left = Math.max(0, C.NEW_PER_DAY - ((state.days[today] || {}).fresh || 0));
-  const low = state.lastAcc !== null && state.lastAcc < C.LOW_ACC, nNew = Math.min(left, low ? C.NEW_WHEN_LOW : Math.round(L * C.MIX.fresh));
-  const nCheck = Math.min(Math.round(L * C.MIX.check), checks.length), nDue = L - nNew - nCheck; // unused check slots go to due words
+  const low = state.lastAcc !== null && state.lastAcc < C.LOW_ACC, paused = due.filter(w => rec(w).seen).length > L; // more reviews due than one session holds: no new words or early checks until caught up
+  const nNew = paused ? 0 : Math.min(left, low ? C.NEW_WHEN_LOW : Math.round(L * C.MIX.fresh));
+  const nCheck = paused ? 0 : Math.min(Math.round(L * C.MIX.check), checks.length), nDue = L - nNew - nCheck; // unused check slots go to due words
   const d = due.slice(0, nDue);
   const fresh = newWords(state, data, Math.min(left, low ? nNew : C.NEW_MAX, nNew + nDue - d.length)); // a struggling learner gets no top-up
   const c = checks.slice(0, L - d.length - fresh.length);
@@ -57,7 +58,7 @@ export function plan(state, data, today, rnd = Math.random) {
     const real = seen.length && rnd() < 0.5;
     items.splice(3 + Math.floor(rnd() * (items.length - 3)), 0, { w: real ? pickOne(seen, rnd).w : pickOne(data.fakes, rnd), type: 'realfake', real: !!real });
   }
-  return { items, counts: { due: due.length, fresh: fresh.length, checks: c.length }, capped: !left };
+  return { items, counts: { due: due.length, fresh: fresh.length, checks: c.length }, capped: !left, paused };
 }
 
 // Never offered as a wrong answer for w: a wrong answer that also fits would be unfair.

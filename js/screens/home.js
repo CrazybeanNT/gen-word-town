@@ -1,19 +1,19 @@
-import { esc, ic, nav } from '../ui.js?v=30';
-import { plan } from '../session.js?v=30';
-import { bossWords, bossOpen } from '../boss.js?v=30';
-import { C } from '../constants.js?v=30';
-import { status } from '../scheduler.js?v=30';
-import { streak } from '../streak.js?v=30';
-import { weekday } from '../days.js?v=30';
-import { titleAt, titleName } from '../xp.js?v=30';
-import { scene, AREAS } from '../map.js?v=30';
-import { epicState, riddle, isRound } from '../epic.js?v=30';
-import { choices } from '../village.js?v=30';
-import { backupDue } from '../store.js?v=30';
-import { exportSave } from './stats.js?v=30';
-import { openTab } from './bank.js?v=30';
-import { unlock } from '../audio.js?v=30';
-import { shownLevel, nextText, quillHtml, pauseOffscreen, streakChip, quillActs } from '../quill.js?v=30';
+import { esc, ic, nav } from '../ui.js?v=31';
+import { plan } from '../session.js?v=31';
+import { bossWords, bossOpen } from '../boss.js?v=31';
+import { C } from '../constants.js?v=31';
+import { status } from '../scheduler.js?v=31';
+import { streak } from '../streak.js?v=31';
+import { weekday } from '../days.js?v=31';
+import { titleAt, titleName } from '../xp.js?v=31';
+import { scene, AREAS } from '../map.js?v=31';
+import { epicState, riddle, isRound } from '../epic.js?v=31';
+import { choices } from '../village.js?v=31';
+import { backupDue } from '../store.js?v=31';
+import { exportSave } from './stats.js?v=31';
+import { openTab } from './bank.js?v=31';
+import { unlock } from '../audio.js?v=31';
+import { shownLevel, nextText, quillHtml, pauseOffscreen, streakChip, quillActs } from '../quill.js?v=31';
 
 export function counts(state, data) {
   const c = { mastered: 0, learning: 0, known: 0, new: 0 };
@@ -37,7 +37,7 @@ export function render(ctx) {
       <div class="row" style="gap:18px">
         <div style="flex-shrink:0;padding:2px 18px;border:2px solid var(--ink);border-radius:14px;background:var(--blue);color:var(--paper);font-size:68px;line-height:76px;font-weight:800;transform:rotate(-2deg)">${p.counts.due + p.counts.fresh}</div>
         <div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:24px;line-height:28px;font-weight:800">words due</div>
-        <div style="font-size:15px;line-height:20px;font-weight:600" class="muted">${p.counts.due} to review · ${p.capped ? 'New words done for today' : p.counts.fresh + ' new'}</div></div>
+        <div style="font-size:15px;line-height:20px;font-weight:600" class="muted">${p.counts.due} to review · ${p.paused ? 'catching up, new words paused' : p.capped ? 'New words done for today' : p.counts.fresh + ' new'}</div></div>
       </div>
       <div class="pb4"><button class="btn huge blue" data-act="start" style="height:72px;font-size:24px">${ic('bolt', 24)}Start</button></div>
     </div>

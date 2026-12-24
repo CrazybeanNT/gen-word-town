@@ -1,6 +1,6 @@
-import { C } from './constants.js?v=30';
-import { status } from './scheduler.js?v=30';
-import { CELLS } from './art.js?v=30';
+import { C } from './constants.js?v=31';
+import { status } from './scheduler.js?v=31';
+import { CELLS } from './art.js?v=31';
 export function levelOf(mastered, size) { return size ? Math.round(C.LEVELS * mastered / size) : 0; }
 export function buildingInfo(state, data, gid, today) {
   const ws = data.byGroup[gid] || [];
@@ -42,4 +42,10 @@ export function levelMap(state, data, today) {
 }
 const beside = (a, b) => Math.abs(CELLS[a][0] - CELLS[b][0]) === 1 && Math.abs(CELLS[a][1] - CELLS[b][1]) === 1; // diamonds sharing an edge
 export const choices = state => state.areasDone < state.open.length ? [] : CELLS.map((c, a) => a).filter(a => !state.open.includes(a) && state.open.some(b => beside(a, b)));
+// how hard an area's words are, for the choice of the next one: hard = words of level 3 and up
+export function areaLevel(data, a) {
+  const l = data.areas[a].flatMap(g => data.byGroup[g] || []).map(w => w.lvl), avg = l.reduce((n, x) => n + x, 0) / l.length;
+  const dots = avg < 2.3 ? 1 : avg < 2.7 ? 2 : 3;
+  return { dots, name: ['Gentle', 'Medium', 'Hard'][dots - 1], hard: l.filter(x => x > 2).length, of: l.length };
+}
 export function chooseArea(state, a) { if (choices(state).includes(a)) state.open.push(a); }

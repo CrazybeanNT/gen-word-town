@@ -74,7 +74,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(sch.status(b), 'learning');
   });
 
-  const withDue = st => data.words.slice(500, 540).forEach(w => { st.words[w.w] = { seen: 1, s: 1, f: { D: 5, S: 3, I: 3 }, last: T - 5, due: T - 1 }; });
+  const withDue = st => data.words.slice(500, 515).forEach(w => { st.words[w.w] = { seen: 1, s: 1, f: { D: 5, S: 3, I: 3 }, last: T - 5, due: T - 1 }; });
   test('session: mix is ~60% due, ~25% new, ~15% checks', () => {
     const st = store.blank();
     withDue(st); masterAll(st, data.words.slice(600, 640), T - 3);
@@ -1239,6 +1239,40 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     19: (st, a, day, cut) => round(st, a, day, () => false, cut)
   };
   const win = (st, a, day = T, cut = -1) => (WIN[a + 1] || ((s, x, d, c) => round(s, x, d, undefined, c)))(st, a, day, cut);
+  test('where next: a tap only looks, the button lifts the fog, and every choice shows how hard it is', () => {
+    const st = store.blank(); masterAll(st, a0); V.updateAreas(st, data, T);
+    let saved = 0; const pick = V.choices(st), ctx = { state: st, data, today: T, p: { n: 1 }, save() { saved++; }, render() {} };
+    const html = Rw.unlock.render(ctx, ctx.p);
+    assert.ok(/data-act="pick" disabled/.test(html) && !html.includes('aria-pressed="true"'));
+    for (const a of pick) { const l = V.areaLevel(data, a); assert.ok(html.includes(`${l.name} · ${l.hard} of ${l.of} words are harder`)); assert.ok(!html.includes(esc(Mp.AREAS[a].name)), 'the name stays hidden'); }
+    Rw.unlock.act.pick(ctx, {}); assert.deepStrictEqual([st.open, saved], [[0], 0], 'nothing chosen yet');
+    ctx.p.sel = pick[1];
+    const on = Rw.unlock.render(ctx, ctx.p);
+    assert.ok(!/data-act="pick" disabled/.test(on) && (on.match(/aria-pressed="true"/g) || []).length === 1); assert.deepStrictEqual(st.open, [0]);
+    Rw.unlock.act.pick(ctx, {}); assert.deepStrictEqual([st.open, saved], [[0, pick[1]], 1]);
+    assert.ok(Rw.unlock.render(ctx, ctx.p).includes('Fog lifted'));
+    assert.strictEqual(new Set(data.areas.map((g, a) => V.areaLevel(data, a).name)).size, 3);
+  });
+  test('where next: every choice is in view on the map, whatever is open', () => {
+    const rnd = seeded(8), areas = Mp.scene(store.blank(), data, T).v.areas;
+    for (let i = 0; i < 40; i++) {
+      const st = store.blank();
+      for (let n = 1; n < 20; n++) {
+        st.areasDone = n; const pick = V.choices(st);
+        Rw.choiceView(areas, pick, st.open[n - 1], -1).pins.forEach(p => { const [x, y] = p.match(/-?[\d.]+/g).map(Number); assert.ok(Math.abs(x) <= 136 && Math.abs(y) <= 91, p); });
+        V.chooseArea(st, pick[Math.floor(rnd() * pick.length)]);
+      }
+    }
+  });
+  test('session: over a session of reviews due pauses new words until caught up; placement checks do not count', () => {
+    const st = store.blank(), ws = data.words.slice(0, 60), set = (n, rec) => ws.slice(0, n).forEach(w => { st.words[w.w] = rec(); });
+    const seen = () => ({ seen: 1, s: 2, f: { D: 5, S: 2, I: 2 }, last: T - 3, due: T - 1 });
+    set(15, seen); let p = S.plan(st, data, T, seeded(2)); assert.ok(!p.paused && p.counts.fresh > 0);
+    set(16, seen); p = S.plan(st, data, T, seeded(2)); assert.ok(p.paused && p.counts.fresh === 0 && p.counts.checks === 0);
+    assert.ok(p.items.filter(it => it.type !== 'realfake').length === 15 && p.items.every(it => it.type !== 'intro'));
+    const kn = store.blank(); a0.slice(0, 30).forEach(w => { kn.words[w.w] = { k: 1, due: T }; });
+    p = S.plan(kn, data, T, seeded(2)); assert.ok(!p.paused && p.counts.fresh > 0);
+  });
   test('epics: the "?" plot opens only once every word in the area is mastered, not at the fog line, and never while a building is damaged', () => {
     const st = store.blank(); masterAll(st, a0.slice(0, 25)); V.updateAreas(st, data, T);
     assert.strictEqual(st.areasDone, 1); // the fog lifted at half

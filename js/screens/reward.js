@@ -1,13 +1,13 @@
-import { esc, ICON_PATH } from '../ui.js?v=30';
-import { TIERS, need, titleName, fmt } from '../xp.js?v=30';
-import { C } from '../constants.js?v=30';
-import { scene, bname, epicName, AREAS } from '../map.js?v=30';
-import { EPICS } from '../art.js?v=30';
-import { status } from '../scheduler.js?v=30';
-import { choices, chooseArea } from '../village.js?v=30';
-import { INK, PAPER, YELLOW, BLUE } from '../art.js?v=30';
-import { sealHtml, sealText } from './collection.js?v=30';
-import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js?v=30';
+import { esc, ICON_PATH } from '../ui.js?v=31';
+import { TIERS, need, titleName, fmt } from '../xp.js?v=31';
+import { C } from '../constants.js?v=31';
+import { scene, bname, epicName, AREAS } from '../map.js?v=31';
+import { EPICS } from '../art.js?v=31';
+import { status } from '../scheduler.js?v=31';
+import { choices, chooseArea, areaLevel } from '../village.js?v=31';
+import { INK, PAPER, YELLOW, BLUE } from '../art.js?v=31';
+import { sealHtml, sealText } from './collection.js?v=31';
+import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js?v=31';
 const tabsUi = { tab: 'next', open: -1 };
 const icon = k => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="${ICON_PATH[k]}"></path></svg>`;
 const head = (label, title, size = 34) => `<div class="head"><div class="lbl">${esc(label)}</div><h1 class="stamp" style="font-size:${size}px;line-height:${size + 10}px">${esc(title)}</h1></div>`;
@@ -168,17 +168,34 @@ export const seal = {
   },
   act: { cont: nextUnlock }
 };
+// the map's place on the choice screen: all the choices in view, or closer in on the one picked. Pins keep their size, so they sit outside the scaled map
+const PICK_NOTE = 'You’ll finish this area before choosing another';
+export function choiceView(areas, pick, home, sel) {
+  const xs = [home, ...pick].map(i => areas[i].x), ys = [home, ...pick].map(i => areas[i].y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const on = pick.includes(sel), z = on ? 0.72 : Math.min(0.56, 270 / Math.max(1, x1 - x0), 180 / Math.max(1, y1 - y0));
+  const cx = on ? areas[sel].x : (x0 + x1) / 2, cy = on ? areas[sel].y : (y0 + y1) / 2, r = v => +v.toFixed(1);
+  return { world: `scale(${+z.toFixed(3)}) translate(${r(-cx)}px, ${r(-cy)}px)`, pins: pick.map(i => `translate(${r((areas[i].x - cx) * z)}px, ${r((areas[i].y - cy) * z)}px)`) };
+}
+function choiceScreen(ctx, p, pick) {
+  const { state, data, today } = ctx, s = scene(state, data, today), sel = pick.includes(p.sel) ? p.sel : -1, view = choiceView(s.v.areas, pick, state.open[p.n - 1], sel);
+  const mastered = data.words.filter(w => status(state.words[w.w]) === 'mastered').length;
+  return `<div class="scr g14 scroll">${head('Area ' + p.n + ' of 20 complete · ' + mastered + ' words', 'Where next?')}
+      <div class="choicemap"><div class="world" style="transform:${view.world}"><img src="${s.base}" alt="">
+        ${pick.map(i => `<svg class="ring${i === sel ? ' on' : ''}" data-a="${i}" style="left:${s.v.areas[i].x}px;top:${s.v.areas[i].y}px" viewBox="0 0 310 170" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M155 6L304 85L155 164L6 85z" stroke="${INK}" stroke-width="12"/><path d="M155 6L304 85L155 164L6 85z" stroke="${YELLOW}" stroke-width="7"/></svg>`).join('')}</div>
+        ${pick.map((i, k) => `<button class="cpin${i === sel ? ' on' : ''}" data-act="look" data-a="${i}" aria-label="Choice ${k + 1}" style="transform:${view.pins[k]}"><span>${k + 1}</span></button>`).join('')}</div>
+      <div style="display:flex;flex-direction:column;gap:12px">${pick.map((i, k) => { const l = areaLevel(data, i);
+        return `<button class="btn choice${i === sel ? ' on blue' : ''}" data-act="look" data-a="${i}" aria-pressed="${i === sel}"><span class="cnum">${k + 1}</span><span class="grow"><span style="display:block;font-size:16px;line-height:21px">${esc(AREAS[i].hint)}</span>
+          <span class="clv"><span class="dots" aria-hidden="true">${[1, 2, 3].map(d => `<i${d <= l.dots ? ' class="f"' : ''}></i>`).join('')}</span>${l.name} · ${l.hard} of ${l.of} words are harder</span>
+          <span class="cmix" aria-hidden="true"><i style="width:${100 * l.hard / l.of}%"></i></span></span></button>`; }).join('')}</div>
+      <div class="pin" style="margin-top:auto"><div data-note role="status" style="font-size:14px;line-height:19px;font-weight:700;text-align:center;margin-bottom:8px">${sel < 0 ? 'Tap an area to look at it first' : PICK_NOTE}</div>
+        <div class="grid2"><button class="btn big" data-act="see">See village</button><button class="btn big${sel < 0 ? '' : ' blue'}" data-act="pick"${sel < 0 ? ' disabled' : ''}>Lift this fog</button></div></div></div>`;
+}
 export const unlock = {
   render(ctx, p) {
     const { state, data, today } = ctx, n = p.n, all = n >= 20, a = state.open[all ? 19 : n], pick = choices(state);
     const mastered = data.words.filter(w => status(state.words[w.w]) === 'mastered').length;
     if (pick.length) {
-      const b = state.open[n - 1];
-      return `<div class="scr g14 scroll">${head('Area ' + n + ' of 20 complete · ' + mastered + ' words', 'Where next?')}
-      <div class="card pad" style="display:flex;flex-direction:column;gap:8px"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[b].name)}</div>${mapBox(scene(state, data, today), b, 200, 110)}</div>
-      <div class="card pad" style="display:flex;flex-direction:column;gap:10px"><div class="lbl s">Choose the fog to lift</div>
-        ${pick.map(i => `<button class="btn" data-act="pick" data-a="${i}" style="min-height:52px;padding:8px 14px;justify-content:flex-start;text-align:left;font-size:16px;line-height:21px">${esc(AREAS[i].hint)}</button>`).join('')}</div>
-      <div class="pb4" style="margin-top:auto"><button class="btn big" data-act="see">See village</button></div></div>`;
+      return choiceScreen(ctx, p, pick);
     }
     // the chosen area's fog is drawn still lifting, then animated away
     const s = scene(Object.assign({}, state, { areasDone: all ? 19 : n }), data, today, { lift: !all });
@@ -194,5 +211,15 @@ export const unlock = {
         ${n === 19 ? pair('The last area', 'on the island') : ''}</div>`}
       <div class="grid2 pb4" style="margin-top:auto"><button class="btn big" data-act="see">See village</button><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
-  act: { see: ctx => ctx.go('town'), cont: nextUnlock, pick: (ctx, d) => { chooseArea(ctx.state, +d.a); ctx.save(); ctx.render(); } }
+  act: { see: ctx => ctx.go('town'), cont: nextUnlock, 
+    // changed in place, so the map glides and the list keeps its scroll
+    look: (ctx, d, el) => {
+      const pick = choices(ctx.state), scr = el.closest('.scr'), view = choiceView(scene(ctx.state, ctx.data, ctx.today).v.areas, pick, ctx.state.open[ctx.p.n - 1], ctx.p.sel = +d.a);
+      scr.querySelector('.world').style.transform = view.world;
+      scr.querySelectorAll('.cpin').forEach((e, k) => { e.style.transform = view.pins[k]; });
+      scr.querySelectorAll('[data-a]').forEach(e => { const on = +e.dataset.a === ctx.p.sel; e.classList.toggle('on', on); if (e.matches('.choice')) { e.classList.toggle('blue', on); e.setAttribute('aria-pressed', on); } });
+      const go = scr.querySelector('[data-act=pick]'); go.disabled = false; go.classList.add('blue');
+      scr.querySelector('[data-note]').textContent = PICK_NOTE;
+    },
+    pick: ctx => { if (!choices(ctx.state).includes(ctx.p.sel)) return; chooseArea(ctx.state, ctx.p.sel); ctx.save(); ctx.render(); } }
 };
