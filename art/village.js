@@ -418,9 +418,9 @@ function bridge(g, half, alongV) {
 }
 function jetty(g, s, sail) {
   var S = SIDES[s], o = edgeUV(s, 0, 1), w = edgeUV(s, 1, 0), out = function (d, t) { return uvLocal(g, o[0] * d + w[0] * t, o[1] * d + w[1] * t); };
-  var a = out(0, -0.07), b = out(0.55, -0.07), c = out(0.55, 0.07), e = out(0, 0.07);
-  add(g, DIRT, pg(g, [a[0], a[1], b[0], b[1], c[0], c[1], e[0], e[1]]));
-  var m = out(0.2, -0.07), n = out(0.2, 0.07), p = out(0.38, -0.07), q = out(0.38, 0.07);
+  var a = out(0, -0.07), b = out(0.62, -0.07), c = out(0.62, 0.07), e = out(0, 0.07);
+  add(g, '#B98A55', pg(g, [a[0], a[1], b[0], b[1], c[0], c[1], e[0], e[1]]));
+  var m = out(0.22, -0.07), n = out(0.22, 0.07), p = out(0.42, -0.07), q = out(0.42, 0.07);
   add(g, 'ln', pl(g, [m[0], m[1], n[0], n[1]]) + pl(g, [p[0], p[1], q[0], q[1]]) + pl(g, [b[0], b[1], b[0], b[1] + 6]) + pl(g, [c[0], c[1], c[0], c[1] + 6]));
   if (sail !== false) { var bt = out(0.42, S[2] ? 0.26 : -0.26), ox = g.ox, oy = g.oy; g.ox += bt[0] * g.s; g.oy += bt[1] * g.s; boat(g, sail); g.ox = ox; g.oy = oy; }
 }

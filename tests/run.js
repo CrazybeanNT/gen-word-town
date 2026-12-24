@@ -686,7 +686,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   test('first area: its lane is still ground and leads into the barn\'s yard; liquids elsewhere still flow', () => {
     const first = Art.hamlet({ done: 0 }).env, all = Art.hamlet({ done: 20 }).env;
     assert.ok(!/style="animation:envflow/.test(first), 'nothing in the first area slides');
-    assert.ok(!first.includes('mask="url(#ft0)"') && /a40 18 0 1 0 80 0/.test(first), 'a yard under the centre building, in the lane\'s colours');
+    assert.ok(!first.includes('mask="url(#ft0)"') && /a34 15 0 1 0 68 0/.test(first), 'a yard under the centre building, in the lane\'s colours');
     assert.ok(/style="animation:envflow/.test(all), 'flowing liquids keep moving');
   });
   // each next area beside an open one, as the game allows
