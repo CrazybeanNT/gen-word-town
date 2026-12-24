@@ -484,7 +484,7 @@ var FLAGS = { grex: [-27, 6], pend: [-16, 15], frmanner: [40, 2] };
 var LAMP = {
   demos: [[-28, 4], [-36, 0], [-38, -1], [38, -1]], theos: [[-28, 4], [-34, 4], [-40, 0], [36, 4]], theatre: [[-28, 4], [-30, 6], [28, 8], [30, 8]],
   fid: [[-28, 4], [-28, 4], [-28, 4], [-18, 14]],
-  mythb: [[-28, 4], [-28, 4], [-28, 4], [-16, 15]], plac: [[-28, 4], [-28, 4], [-28, 4], [8, 19]], mors: [[-28, 4], [-28, 4], [-36, 4], [-22, 12]],
+  mythb: [[-28, 4], [-28, 4], [-28, 4], [-16, 15]], plac: [[-28, 4], [-28, 4], [-28, 4], [8, 19]],
   emere: [[-28, 4], [-28, 4], [-36, 4], [6, 19]], oeverb: [[-28, 4], [-28, 4], [-42, 0], [1, 22]], caed: [[-28, 4], [-34, 2], [-28, 4], [-22, 11]],
   oecharacter: [[-34, 2], [-38, 0], [-28, 4], [-22, 11]], archy: [[-30, 4], [-36, 2], [-28, 4], [-22, 11]],
   lav: [[-34, 2], null, null, null], logos: [[-36, 2], [-38, 2], [-44, 0], [4, 21]], anthrop: [[-24, 6], [-26, 6], [-34, 4], [-24, 12]], manus: [[-28, 4], null, null, null]
@@ -953,6 +953,7 @@ var BUILD = {}, BNAME = {};
     cyl(g, x, y, r, r, 7, PAPER); add(g, WATER, el(g, x, t, r - 2, (r - 2) * K));
     ln(g, [x - r + 1, t, x - r + 1, t - p]); ln(g, [x + r - 1, t, x + r - 1, t - p]); ln(g, [x - r - 1, t - p + 4, x + r + 1, t - p + 4]); ln(g, [x, t - p + 4, x, t - 5]);
     add(g, YELLOW, pg(g, [x - 2.5, t - 5, x + 2.5, t - 5, x + 2, t, x - 2, t]));
+    if (T === 1) lantern(g, x + r - 1, t - p + 4, lit);
     if (T > 3) dome(g, x, t, r + 3, p, R); else add(g, R, pg(g, [x - r - 4, t - p + 2, x, t - p - 6 - T, x + r + 4, t - p + 2]));
     if (T > 2) add(g, YELLOW, el(g, x - r - 7, y + 6, 2.2, 2.2) + el(g, x + r + 5, y + 4, 2.2, 2.2) + el(g, x - 2, y + r * K + 5, 2.2, 2.2));
   });
@@ -1082,7 +1083,7 @@ var BUILD = {}, BNAME = {};
   });
   function shroom(g, x, y, r, h, lit, house) {
     cyl(g, x, y, r * 0.42, r * 0.36, h, PAPER);
-    if (house) { var w = r * 0.13; add(g, 'k', pg(g, [x - w, y + r * 0.42 * K, x + w, y + r * 0.42 * K, x + w, y + r * 0.42 * K - h * 0.55, x - w, y + r * 0.42 * K - h * 0.55])); if (h > 20) cwin(g, x, y, r * 0.4, h * 0.65, 2, 3, 4, lit); }
+    if (house) { var w = r * 0.13; add(g, 'k', pg(g, [x - w, y + r * 0.42 * K, x + w, y + r * 0.42 * K, x + w, y + r * 0.42 * K - h * 0.55, x - w, y + r * 0.42 * K - h * 0.55])); if (h > 12) cwin(g, x, y, r * 0.4, h * 0.65, h > 20 ? 2 : 1, 3, 4, lit); }
     var t = y - h;
     add(g, RED, P(g, ['M', x - r, t + 2, 'Q', x - r, t - r * 0.95, x, t - r * 0.95, 'Q', x + r, t - r * 0.95, x + r, t + 2, 'Q', x, t + 2 + r * 0.4, x - r, t + 2, 'z'])); kind(g, 'r');
     var o = g.q; g.q = o || 2; add(g, PAPER, el(g, x - r * 0.5, t - r * 0.25, r * 0.17, r * 0.12) + el(g, x + r * 0.15, t - r * 0.55, r * 0.2, r * 0.14) + el(g, x + r * 0.6, t - r * 0.1, r * 0.13, r * 0.1) + el(g, x - r * 0.1, t - r * 0.05, r * 0.12, r * 0.09)); g.q = o;
@@ -1090,8 +1091,9 @@ var BUILD = {}, BNAME = {};
   def('noc', 'toadstool house', function (g, T, R, lit) {
     var r = [12, 16, 19, 23][T - 1], h = [9, 16, 26, 38][T - 1];
     if (T > 3) { shroom(g, -26, -6, 8, 8); }
-    shroom(g, 2, 0, r, h, lit, T > 1);
-    if (T > 3) { add(g, MUTED, el(g, -10, -h - r, 1.5, 1.5) + el(g, 16, -h - r - 4, 1.8, 1.8) + el(g, 4, -h - r - 10, 1.4, 1.4)); }
+    shroom(g, 2, 0, r, h, lit, true);
+    if (T === 1) { ln(g, [-6, 12, -6, -2, -3, -2]); lantern(g, -3, -2, lit); }
+    if (T > 3) { var o = g.q, sp = el(g, -10, -h - r, 2, 2) + el(g, 16, -h - r - 4, 2.4, 2.4) + el(g, 4, -h - r - 10, 1.8, 1.8); g.q = 2; add(g, '#F4FF9E', sp); g.q = o; g.lit += sp; } // its spores glow
     shroom(g, -16, 12, 6 + T, 4 + T);
     if (T > 1) shroom(g, 20, 14, 5 + T * 0.5, 3 + T);
   });
@@ -1389,12 +1391,13 @@ var BUILD = {}, BNAME = {};
   }
   def('eudys', 'two-faced gate', function (g, T, R, lit) {
     var u = [8, 11, 13, 15][T - 1], h = [14, 18, 24, 30][T - 1], r = [5, 7, 9, 11][T - 1], a = [2, 3.5, 4, 5][T - 1];
+    if (T > 2) top(g, -6, 3.3, 4, 32, 0, DIRT); // the path through the gate runs on to the shore road
     if (T > 3) plinth(g, 22, 4);
-    if (T > 2) { top(g, 0, 0, 4, 26, 0, DIRT); }
     if (T === 1) { ln(g, [-u, -u * K, -u, -u * K - h]); ln(g, [u, u * K, u, u * K - h]); }
     else { box(g, -u, -u * K, a, a, h, PAPER); box(g, u, u * K, a, a, h, PAPER); box(g, 0, -h, u + a, a, 5, PAPER); top(g, 0, -h, u + a, a, 5, R); }
     face(g, -u, -u * K - h - (T === 1 ? 0 : 5) - r, r, YELLOW, true); face(g, u, u * K - h - (T === 1 ? 0 : 5) - r, r, BLUE, false);
-    if (T > 3) { flame(g, -u, -u * K - h - 5 - 2 * r - 1, 0.7); flame(g, u, u * K - h - 5 - 2 * r - 1, 0.7); }
+    if (T > 1 && T < 4) lantern(g, 0, -h + 1, lit);
+    if (T > 3) { flame(g, -u, -u * K - h - 5 - 2 * r - 1, 0.7); flame(g, u, u * K - h - 5 - 2 * r - 1, 0.7); g.lit += el(g, -u, -u * K - h - 5 - 2 * r - 7, 4, 5) + el(g, u, u * K - h - 5 - 2 * r - 7, 4, 5); }
   });
   // own campanile, not the kit's bell: there the roof eave hides the bell. Red roof so the yellow bell shows in Greek areas
   def('phone', 'bell tower', function (g, T, R, lit) {
@@ -1800,7 +1803,9 @@ var BUILD = {}, BNAME = {};
     var hx = c.Lx + au, hy = c.Ly + au * K - h - gh * 0.8; ln(g, [hx, hy, hx - 5, hy + 5 * K]); ln(g, [hx - 5, hy + 5 * K, hx - 5, hy + 5 * K + 5]);
   }
   def('dutch', 'canal houses', function (g, T, R, lit) {
-    if (T > 2) { top(g, -16, 9, 24, 3.5, 0, WATER); }
+    var a1 = [-2, 6, 14, 22][T - 1], o = g.q, Q = function (a0, a, v0, v1) { return pg(g, [a0 + v0, K * (a0 - v0), a + v0, K * (a - v0), a + v1, K * (a - v1), a0 + v1, K * (a0 - v1)]); };
+    g.q = 1; add(g, '#2E4F4A', Q(-42, a1, -19.7, -12.7)); add(g, '#3C6A60', Q(-42, a1, -17.2, -15.2)); // an inlet of the mere, to the houses' doors
+    ln(g, [-24 - 19.7, K * (-24 + 19.7), a1 - 19.7, K * (a1 + 19.7), a1 - 12.7, K * (a1 + 12.7), -24 - 12.7, K * (-24 + 12.7)]); g.q = o;
     var H = [[[0, 18, RED]], [[0, 30, RED]], [[-7, 26, BLUE], [7, 34, RED]], [[-14, 30, YELLOW], [0, 40, RED], [14, 34, BLUE]]][T - 1];
     H.forEach(function (p) { canalhouse(g, p[0], K * p[0], 6.5, T > 1 ? 10 : 8, p[1], p[2], R, lit); });
     if (T > 3) at(g, -26, 6, 0.55, boat);
@@ -2063,7 +2068,7 @@ var BUILD = {}, BNAME = {};
     add(g, '#B9B4AE', pg(g, [-9, 19, -9, 4, 9, 4, 9, 19])); add(g, 'k', pg(g, [-5, 19, -5, 8, 5, 8, 5, 19]));
     if (T > 1) { add(g, '#B9B4AE', pg(g, [-11, 4, 11, 4, 11, 1, -11, 1])); }
     if (T > 2) { add(g, '#B9B4AE', pg(g, [22, 20, 22, 6, 26, 4, 27, 20]) + pg(g, [-26, 20, -26, 8, -22, 6, -21, 20])); }
-    if (T > 3) { var l = el(g, 0, 13, 1.8, 2.4); add(g, '#F4FF9E', l); g.lit += l; }
+    var l = el(g, 0, 13, 1.8, 2.4); add(g, '#F4FF9E', l); g.lit += l; // a will-o'-the-wisp in the doorway
   }));
   def('poly', 'tenement block', grow([0.74, 0.78, 0.92, 1], function (g, T, R, lit) {
     var fl = [2, 3, 4, 5][T - 1], h = 8 + fl * 11, b = [-2, -2, 13, 11];
