@@ -13,6 +13,8 @@ export function shuffle(a, rnd = Math.random) {
   return a;
 }
 const pickOne = (a, rnd) => a[Math.floor(rnd() * a.length)];
+// one Root question per word family a round: every word in a family gets the same Root prompt
+const typed = (state, ws, rnd, fam = new Set()) => ws.map(w => { const type = typeFor(state.words[w.w], w, rnd, !fam.has(w.group)); if (type === 'root') fam.add(w.group); return { w: w.w, type }; });
 
 // New words come from the area being built first, easiest first, so areas can be finished; then from the fog.
 // A finished area's unseen words (the first area finishes at half) take up to half the slots, or its epic could never open.
@@ -47,7 +49,7 @@ export function plan(state, data, today, rnd = Math.random) {
   const fresh = newWords(state, data, Math.min(left, low ? nNew : C.NEW_MAX, nNew + nDue - d.length)); // a struggling learner gets no top-up
   const c = checks.slice(0, L - d.length - fresh.length);
   const extra = ahead.slice(0, L - d.length - fresh.length - c.length);
-  const reviews = shuffle([...d, ...c, ...extra], rnd).map(w => ({ w: w.w, type: typeFor(rec(w), w, rnd) }));
+  const reviews = typed(state, shuffle([...d, ...c, ...extra], rnd), rnd);
   const items = reviews.slice(), step = (reviews.length + fresh.length) / Math.max(1, fresh.length);
   fresh.forEach((w, i) => items.splice(Math.min(items.length, Math.floor(i * step) + 1), 0, { w: w.w, type: 'intro' }));
   if (items.length >= C.REALFAKE_MIN_LEN && data.fakes.length) {
@@ -105,7 +107,7 @@ export function buildQuestion(it, data, rnd = Math.random, words = {}) {
 }
 
 export const repairWords = (state, data, gid, today) => (data.byGroup[gid] || []).filter(w => repairable(state.words[w.w], today));
-const startWords = (state, data, today, ws, rnd) => startRun(state, data, today, rnd, shuffle(ws, rnd).map(w => ({ w: w.w, type: typeFor(state.words[w.w], w, rnd) })));
+const startWords = (state, data, today, ws, rnd) => startRun(state, data, today, rnd, typed(state, shuffle(ws, rnd), rnd));
 export const startRepair = (state, data, gid, today, rnd = Math.random) => Object.assign(startWords(state, data, today, repairWords(state, data, gid, today), rnd), { repair: gid });
 export function troubleWords(state, data, n = 5) {
   const rec = w => state.words[w.w];

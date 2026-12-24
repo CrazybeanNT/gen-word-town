@@ -222,6 +222,17 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const r = at(2); sch.grade(r, true, 'root', T); r.f.S = 30; sch.grade(r, true, 'root', T + 30);
     assert.ok(!r.gp && !sch.isMastered(r));
   });
+  test('root: at most one Root question per word family in a round, the others get another type they are ready for', () => {
+    const g = data.groups.find(x => (data.byGroup[x.id] || []).length >= 4).id, ws = data.byGroup[g], always = () => 0.95; // 0.95 picks Root whenever a word can have it
+    const roots = items => items.filter(it => it.type === 'root' && data.byW[it.w].group === g).length;
+    const st = store.blank(); masterAll(st, ws); ws.forEach(w => { st.words[w.w].due = T; });
+    const run = S.startRun(st, data, T, always), mine = run.items.filter(it => it.type !== 'realfake' && data.byW[it.w].group === g);
+    assert.strictEqual(mine.length, ws.length);
+    assert.strictEqual(roots(mine), 1);
+    assert.ok(mine.every(it => ['root', 'gap', 'pick', 'listen'].includes(it.type)), mine.map(it => it.type).join());
+    const br = store.blank(); ws.forEach(w => { br.words[w.w] = { seen: 1, s: 3, rl: 1, md: T - 9, f: { D: 5, S: 3, I: 3 }, last: T - 1, due: T, n: 5, ok: 4 }; });
+    assert.strictEqual(roots(S.startRepair(br, data, g, T, always).items), 1);
+  });
   test('session: finishing awards XP and builds levels', () => {
     const st = store.blank(), run = S.startRun(st, data, T, seeded(9));
     const w = areaWords(0)[0];

@@ -34,17 +34,18 @@ export function grade(r, ok, type, today, g = ok ? Grade.GOOD : Grade.AGAIN) {
   return r;
 }
 export const canPick = w => (w.syn || []).length >= 2;
-export function typeFor(r, w, rnd = Math.random) {
+export function typeFor(r, w, rnd = Math.random, root = true) {
   if (!r || (!r.seen && !r.k)) return 'intro';
   if (!r.seen) return 'gap'; // placement check
   const quick = 'quickfire', pick = canPick(w) ? 'pick' : quick; // fewer than 2 synonyms: never Pick
   const listen = w.stub ? pick : 'listen'; // stub words have no audio clip
-  if (isMastered(r)) { const x = rnd(); return x < 0.6 ? 'gap' : x < 0.75 ? pick : x < 0.9 ? listen : 'root'; }
+  const top = root ? 1 : 0.9; // root is the last tenth of each mix
+  if (isMastered(r)) { const x = rnd() * top; return x < 0.6 ? 'gap' : x < 0.75 ? pick : x < 0.9 ? listen : 'root'; }
   const s = r.s || 0;
   if (s === 0) return quick;
   if (s === 1) return pick;
   if (s === 2) return 'gap';
-  const x = rnd();
+  const x = rnd() * top;
   return x < 0.5 ? 'gap' : x < 0.65 ? pick : x < 0.8 ? quick : x < 0.9 ? listen : 'root';
 }
 export const repairable = (r, today) => !!(r && r.rl && r.last < today); // once a day, so a repair can't be replayed for XP
