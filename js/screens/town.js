@@ -1,11 +1,11 @@
-import { esc, nav } from '../ui.js?v=32';
-import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, epicName, tagSpot, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=32';
-import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=32';
-import { status } from '../scheduler.js?v=32';
-import { unlock } from '../audio.js?v=32';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=32';
-import { C } from '../constants.js?v=32';
-import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=32';
+import { esc, nav } from '../ui.js?v=33';
+import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, epicName, tagSpot, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=33';
+import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=33';
+import { status } from '../scheduler.js?v=33';
+import { unlock } from '../audio.js?v=33';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=33';
+import { C } from '../constants.js?v=33';
+import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=33';
 const ui = { view: 'area', area: -1, sel: '', phase: '', tour: -1, at: null };
 let RAIN = '', tick, here = {};
 const STARS = [[18, 52, 1.6], [31, 96, 1.2], [44, 44, 1.2], [57, 80, 1.8], [69, 40, 1.2], [80, 112, 1.4], [92, 62, 1.6], [8, 128, 1.2], [63, 132, 1.2]].map(([x, y, r]) => `<circle cx="${x}%" cy="${y}" r="${r}"/>`).join('');
@@ -255,7 +255,7 @@ export function epicInfo(state, data, a, today, dark) {
     words: esc(dark ? 'Dark until every building here is repaired' : EPICS[a].line) };
   const p = epicProgress(state, data, a);
   if (st === 'locked') return { title: 'Mystery plot', chip: '?', chipBg: INK, chipColor: YELLOW, sub,
-    words: `Master all ${p.n} words here, with no building damaged, to open it`, note: p.mastered + ' of ' + p.n + ' mastered' };
+    words: `Master all ${p.n} words here, with no building damaged, to open it. Then solve its riddle to build what’s hidden here`, note: p.mastered + ' of ' + p.n + ' mastered' };
   return { title: 'Mystery plot', chip: 'Riddle', chipBg: INK, chipColor: YELLOW, sub, words: '“' + esc(riddle(state, a, today)) + '”',
     note: [steps(state, a), st === 'wait' ? 'Tried today · again the next game day' : ''].filter(Boolean).join(' · '),
     act: st === 'ready' && isRound(a) ? `<button class="btn mid blue" data-act="epic" data-a="${a}" style="padding:0 14px;align-self:flex-start">Try</button>` : '' };
