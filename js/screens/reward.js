@@ -103,7 +103,8 @@ export const titles = {
   act: {
     rtab: (ctx, d) => { tabsUi.tab = d.t; ctx.render(); },
     tier: (ctx, d) => { tabsUi.open = tabsUi.open === +d.i ? -2 : +d.i; ctx.render(); },
-    cont: ctx => { tabsUi.tab = 'next'; tabsUi.open = -1; ctx.go('city'); }
+    // a challenge round grades no words, so the town screen would show the area being built with nothing gained; its own end screen has said what happened
+    cont: ctx => { tabsUi.tab = 'next'; tabsUi.open = -1; if (ctx.reward.round) leave(ctx); else ctx.go('city'); }
   }
 };
 
@@ -147,7 +148,7 @@ export const city = {
   },
   act: {
     see: ctx => ctx.go('town'),
-    cont: ctx => { const st = ctx.state; ctx.unlockQueue = [...ctx.reward.seals.map(seal => ({ seal })), ...(ctx.reward.opened.length || choices(st).length ? [{ n: st.areasDone }] : [])]; nextUnlock(ctx); }
+    cont: ctx => leave(ctx)
   }
 };
 export function byBuilding(mastered, data) {
@@ -155,6 +156,7 @@ export function byBuilding(mastered, data) {
   mastered.forEach(w => { const g = data.byW[w].group; (m[g] = m[g] || []).push(w); });
   return Object.keys(m).map(gid => ({ gid, words: m[gid] })).sort((x, y) => y.words.length - x.words.length);
 }
+function leave(ctx) { const st = ctx.state; ctx.unlockQueue = [...ctx.reward.seals.map(seal => ({ seal })), ...(ctx.reward.opened.length || choices(st).length ? [{ n: st.areasDone }] : [])]; nextUnlock(ctx); }
 function nextUnlock(ctx) { const p = ctx.unlockQueue && ctx.unlockQueue.shift(); if (p) ctx.go(p.seal ? 'seal' : 'unlock', p); else ctx.go('home'); }
 export const seal = {
   render(ctx, p) {

@@ -166,5 +166,5 @@ export function finish(run, state, data, today) {
   const did = k => run.items.filter(it => it.bld === k).map(it => it.w), mended = did('mend'), cracked = did('crack');
   const repair = run.repair ? { gid: run.repair, left: repairWords(state, data, run.repair).map(w => w.w) } : null;
   const area = repair ? data.areaOf[run.repair] : curArea(state), opened = updateAreas(state, data, today);
-  return { area, repair, mended, cracked, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, seals, boss, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
+  return { area, repair, mended, cracked, round: run.epic != null, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, seals, boss, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
 }

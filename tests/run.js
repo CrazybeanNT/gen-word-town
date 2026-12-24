@@ -1375,6 +1375,17 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.strictEqual(Tn.epicInfo(s, data, 0, T).title, E0.name);
     assert.ok(!/Mystery plot ·/.test(Hm.render({ state: s, data, today: T + 1 })));
   });
+  test('epics: a challenge round ends after its own screen and the titles, never on the town screen of the area being built', () => {
+    const st = epicReady(); st.open = [0, 1]; st.areasDone = 1; data.groups.forEach(g => { st.seals[g.id] = T; });
+    const run = Ep.startEpic(st, data, 0, T, seeded(5)); S.answerItem(run, st, true);
+    const went = [], ctx = { state: st, data, today: T, reward: S.finish(run, st, data, T), go: n => went.push(n) };
+    assert.strictEqual(ctx.reward.round, true);
+    Rw.titles.act.cont(ctx);
+    assert.deepStrictEqual(went, ['home']);
+    const normal = S.startRun(st, data, T, seeded(5)); S.answerItem(normal, st, true);
+    ctx.reward = S.finish(normal, st, data, T); Rw.titles.act.cont(ctx);
+    assert.deepStrictEqual(went, ['home', 'city']);
+  });
   test('epics: the win screen raises the epic on its own layer; the map draws it in place', () => {
     const { st } = win(epicReady(), 0);
     const up = Mp.scene(st, data, T, { epicRise: 0 }).v;
