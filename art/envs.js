@@ -65,30 +65,97 @@ var ENVS = (function () {
     pot: function (g) { cyl(g, 0, 0, 5, 6, 7, '#C2683A'); add(g, TREE, el(g, 0, -10, 6, 4.5)); },
     bird: function (g) { add(g, 'ln', 'M' + X(g, -6) + ' ' + Y(g, -30) + 'Q' + X(g, -3) + ' ' + Y(g, -34) + ' ' + X(g, 0) + ' ' + Y(g, -30) + 'Q' + X(g, 3) + ' ' + Y(g, -34) + ' ' + X(g, 6) + ' ' + Y(g, -30)); }
   };
-  // routes: loops of [u, v, seconds grazing]; CSS only, so the map can stand them still
-  function flock(c, a, routes) {
-    var V = 7, css = '', out = '';
-    routes.forEach(function (r, n) {
-      var P = r.map(function (w) { var q = sp(c, w[0], w[1]); return { x: q[0], y: q[1], g: w[2] }; }), T = 0, pos = [], legs = [[0, 'none']], head = [], id = 'fl' + a + '_' + n;
-      P.forEach(function (p, k) { var q = P[(k + 1) % P.length]; p.walk = Math.hypot(q.x - p.x, q.y - p.y) / V; p.face = q.x < p.x ? -1 : 1; T += p.g + p.walk; });
-      var t = 0;
-      P.forEach(function (p, k) {
-        var was = P[(k + P.length - 1) % P.length].face, at = 'translate(' + n1(p.x - P[0].x) + 'px,' + n1(p.y - P[0].y) + 'px) scaleX(';
-        pos.push([t, at + was + ')'], [t + p.g - 0.3, at + was + ')'], [t + p.g, at + p.face + ')']);
-        head.push([t, 'none'], [t + 0.4, 'translate(0.8px,3.6px)'], [t + p.g - 0.4, 'translate(0.8px,3.6px)'], [t + p.g, 'none']);
-        for (var w = 0; w < p.walk; w += 0.25) legs.push([t + p.g + w, 'skewX(' + (w * 4 % 2 ? -22 : 22) + 'deg)']);
-        legs.push([t + p.g + p.walk, 'none']); t += p.g + p.walk;
-      });
-      function keys(name, list) {
-        css += '@keyframes ' + name + '{' + list.map(function (f) { return n1(Math.max(0, f[0]) / T * 100) + '%{transform:' + f[1] + '}'; }).join('') + '100%{transform:' + list[0][1] + '}}.' + name + '{animation:' + name + ' ' + n1(T) + 's linear infinite}';
+  // n sheep wander the whole area on closed walks, each its own way round, stopping to graze. clear(x, y): may one stand here; shown(x, y): would it be seen;
+  // ys: the depths of what stands there, so a sheep has one copy per layer it walks through and only the right one shows. CSS only, so the map can stand them still
+  function flock(c, a, n, props, clear, shown, ys) {
+    var V = 7, G = 25, M = 2 * G + 1, ok = [], xy = [], spots = [], css = '', layers = [], best = null, i, j, k;
+    function dist(p, q) { var x = p[0] - q[0], y = p[1] - q[1]; return Math.sqrt(x * x + y * y); }
+    function open(x, y) {
+      var u = ((x - c[0]) / DX + (y - c[1]) / DY) / 2, v = ((y - c[1]) / DY - (x - c[0]) / DX) / 2;
+      return clear(x, y) && !(props || []).some(function (p) { return /^fence/.test(p[2]) ? Math.abs(u - p[0]) < 0.42 && v > p[1] - 0.2 : Math.abs(u - p[0]) * DX + Math.abs(v - p[1]) * DY < 14; });
+    }
+    for (i = 0; i < M * M; i++) { // a grid of the ground, 20 cells to a plot
+      var q = xy[i] = sp(c, (Math.floor(i / M) - G) / 20, (i % M - G) / 20);
+      ok[i] = open(q[0], q[1]); if (ok[i] && i % 5 === 0 && shown(q[0], q[1])) spots.push(i);
+    }
+    function reach(s) { // the way back to s from everywhere it can walk to
+      var from = [], todo = [s], h, d, e; from[s] = s;
+      for (h = 0; h < todo.length; h++) for (d = -1; d <= 1; d++) for (e = -1; e <= 1; e++) {
+        var y = todo[h] % M + e, t = todo[h] + d * M + e;
+        if (y >= 0 && y < M && ok[t] && from[t] == null) { from[t] = todo[h]; todo.push(t); }
       }
-      keys(id + 'p', pos); keys(id + 'h', head); keys(id + 'l', legs);
-      out += '<g transform="translate(' + n1(P[0].x) + ' ' + n1(P[0].y) + ')"><g class="' + id + 'p">' +
-        '<ellipse rx="6" ry="1.8" fill="' + INK + '" fill-opacity="0.16" stroke="none"/>' +
-        '<g transform="translate(0 -3.6)"><path class="' + id + 'l" d="M-4 0v3.6M-1.6 0v3.6M2 0v3.6M4.2 0v3.6" stroke-width="1.6"/></g>' +
-        '<ellipse cy="-7" rx="6.5" ry="4.4" fill="' + PAPER + '" stroke-width="1.6"/><g class="' + id + 'h"><ellipse cx="6.4" cy="-8.2" rx="2.3" ry="2.8" fill="' + INK + '" stroke="none"/></g></g></g>';
+      return from;
+    }
+    function straight(p, q) { for (var L = dist(p, q), t = 2; t < L; t += 2) { var x = (p[0] + (q[0] - p[0]) * t / L - c[0]) / DX, y = (p[1] + (q[1] - p[1]) * t / L - c[1]) / DY; if (!ok[Math.round((x + y) * 10 + G) * M + Math.round((y - x) * 10 + G)]) return false; } return true; }
+    function walk(start, seed, apart) { // apart: each keeps to its own end
+      var near = spots.map(function (t) { return dist(xy[t], xy[start]); }), pts = [], cur = start, s = 0, i, j; // near: from each spot to the closest stop so far
+      do {
+        var from = reach(cur), to = start, top = 0;
+        if (s++ < 12) spots.forEach(function (t, k) { // on to somewhere new, not too far off
+          if (from[t] == null || near[k] < 10 || apart && starts.some(function (o) { return dist(xy[o], xy[t]) < dist(xy[start], xy[t]); })) return;
+          var w = 40 + Math.min(near[k], 80) * (0.5 + hash(k + seed, s)) - dist(xy[cur], xy[t]) * 0.35;
+          if (w > top) { top = w; to = t; }
+        });
+        var way = [to]; while (way[way.length - 1] !== cur) way.push(from[way[way.length - 1]]);
+        way = way.reverse().map(function (t) { return xy[t]; });
+        pts.push({ x: way[0][0], y: way[0][1], g: 4 + 6 * hash(s, seed) });
+        for (i = 0; i < way.length - 1; i = j) { for (j = way.length - 1; j > i + 1 && !straight(way[i], way[j]); j--); if (j < way.length - 1) pts.push({ x: way[j][0], y: way[j][1], g: 0 }); }
+        near = near.map(function (d, k) { return Math.min(d, dist(xy[spots[k]], xy[to])); }); cur = to;
+      } while (cur !== start);
+      return pts;
+    }
+    function time(P, T) { // when it is where; T: stretch the grazing so the walk lasts this long
+      var face = 1, t = 0, k;
+      P.forEach(function (p, k) { var q = P[(k + 1) % P.length]; p.len = dist([p.x, p.y], [q.x, q.y]) / V; p.dx = q.x - p.x; });
+      for (k = 0; k < 2; k++) P.forEach(function (p) { p.was = face; if (Math.abs(p.dx) > 3) face = p.dx < 0 ? -1 : 1; p.face = face; if (p.g < 1) p.g = p.was === face ? 0 : 0.3; });
+      if (T) { var graze = 0, all = 0; P.forEach(function (p) { all += p.g + p.len; if (p.g > 1) graze += p.g; }); P.forEach(function (p) { if (p.g > 1) p.g *= 1 + (T - all) / graze; }); }
+      P.forEach(function (p) { p.t = t; t += p.g + p.len; });
+      P.T = t; return P;
+    }
+    function where(P, t) { for (var k = P.length - 1; P[k].t > t; k--); var p = P[k], q = P[(k + 1) % P.length], f = p.len ? Math.max(0, t - p.t - p.g) / p.len : 0; return [p.x + (q.x - p.x) * f, p.y + (q.y - p.y) * f]; }
+    // the fold may be cut in parts by buildings and fog: the first starts in the largest, the next as far off as it can in any part worth walking
+    var part = {}, starts = []; spots.forEach(function (s) { if (part[s]) return; var f = reach(s), in_ = spots.filter(function (t) { return f[t] != null; }); in_.forEach(function (t) { part[t] = in_.length; }); });
+    if (!spots.length) return { css: '', layers: [] };
+    var big = Math.max.apply(null, spots.map(function (s) { return part[s]; })), home = spots.filter(function (s) { return part[s] > big / 3; });
+    for (i = 0; i < n; i++) starts.push(home.reduce(function (b, s) { var v = starts.length ? Math.min.apply(null, starts.map(function (o) { return dist(xy[o], xy[s]); })) : part[s] + hash(s, 5); return v > b[1] ? [s, v] : b; }, [home[0], -1])[0]);
+    for (k = 0; k < 13 && !(best && best.gap > 17 - k * 1.3); k++) { // all take the same time round, so how near two ever come is known: each sets off when that keeps it furthest from the ones before
+      var W = starts.map(function (s, i) { return time(walk(s, k * 10 + i, k > 9)); }), T = Math.max.apply(null, W.map(function (P) { return P.T; })), gap = 1e9;
+      var seen = W.map(function (P) { time(P, T); P.late = 0; for (var t = 0, w = []; t < T; t += 0.5) w.push(where(P, t)); return w; });
+      for (i = 1; i < n; i++) {
+        var top = -1;
+        for (var late = 0; late < seen[i].length; late += 6) {
+          var g = 1e9; for (j = 0; j < i; j++) seen[j].forEach(function (p, t) { g = Math.min(g, dist(p, seen[i][(t + late) % seen[i].length])); });
+          if (g > top) { top = g; W[i].late = late / 2; }
+        }
+        seen[i] = seen[i].slice(W[i].late * 2).concat(seen[i].slice(0, W[i].late * 2)); gap = Math.min(gap, top);
+      }
+      if (!best || gap > best.gap) best = { W: W, T: T, gap: gap };
+    }
+    function keys(name, list, how, late) {
+      css += '@keyframes ' + name + '{' + list.map(function (f) { return +(f[0] / best.T * 100).toFixed(3) + '%{transform:' + f[1] + '}'; }).join('') + '100%{transform:' + list[0][1] + '}}.' + name + '{animation:' + name + ' ' + n1(best.T) + 's ' + how + ' calc(var(--clock,0s) - ' + late + 's) infinite}';
+    }
+    function layer(y) { for (var i = 0; i < ys.length && ys[i] <= y; i++); return i; }
+    best.W.forEach(function (P, n) {
+      var id = 'fl' + a + '_' + n, pos = [], head = [], go = [], rest = [], on = [];
+      P.forEach(function (p, k) {
+        var q = P[(k + 1) % P.length], t = p.t, xy = 'translate(' + n1(p.x) + 'px,' + n1(p.y) + 'px) scaleX(', cross = [0];
+        pos.push([t, xy + p.was + ')']);
+        if (p.g) pos.push([t + p.g - 0.3, xy + p.was + ')'], [t + p.g, xy + p.face + ')']);
+        if (p.g > 1) { head.push([t, 'none'], [t + 0.4, 'translate(0.8px,3.6px)'], [t + p.g - 0.4, 'translate(0.8px,3.6px)'], [t + p.g, 'none']); go.push([t, 'scale(0)'], [t + p.g, 'none']); rest.push([t, 'none'], [t + p.g, 'scale(0)']); }
+        ys.forEach(function (y) { if ((y - p.y) * (y - q.y) < 0) cross.push((y - p.y) / (q.y - p.y)); });
+        on.push([t, layer(p.y)]);
+        cross.sort(function (e, f) { return e - f; }).forEach(function (f, i) { on.push([t + p.g + p.len * f, layer(p.y + (q.y - p.y) * (f + (cross[i + 1] || 1)) / 2)]); });
+      });
+      keys(id + 'p', pos, 'linear', P.late); keys(id + 'h', head, 'linear', P.late); keys(id + 'w', go, 'step-end', P.late); keys(id + 's', rest, 'step-end', P.late);
+      on.map(function (o) { return o[1]; }).filter(function (l, i, all) { return all.indexOf(l) === i; }).forEach(function (l) {
+        keys(id + 'z' + l, on.filter(function (o, i) { return !i || (o[1] === l) !== (on[i - 1][1] === l); }).map(function (o) { return [o[0], o[1] === l ? 'none' : 'scale(0)']; }), 'step-end', P.late);
+        layers[l] = (layers[l] || '') + '<g class="' + id + 'z' + l + '"' + (on[0][1] === l ? '' : ' transform="scale(0)"') + '><g class="' + id + 'p" transform="translate(' + n1(P[0].x) + ' ' + n1(P[0].y) + ')">' +
+          '<ellipse rx="6" ry="1.8" fill="' + INK + '" fill-opacity="0.16" stroke="none"/><g transform="translate(0 -3.6)" stroke-width="1.6"><path class="' + id + 's" d="M-4 0v3.6M-1.6 0v3.6M2 0v3.6M4.2 0v3.6"/>' +
+          '<g class="' + id + 'w" transform="scale(0)"><path class="flstep" d="M-4 0v3.6M2 0v3.6"/><path class="flstep" style="animation-direction:alternate-reverse" d="M-1.6 0v3.6M4.2 0v3.6"/></g></g>' +
+          '<ellipse cy="-7" rx="6.5" ry="4.4" fill="' + PAPER + '" stroke-width="1.6"/><g class="' + id + 'h"><ellipse cx="6.4" cy="-8.2" rx="2.3" ry="2.8" fill="' + INK + '" stroke="none"/></g></g></g>';
+      });
     });
-    return '<style>' + css + '</style>' + out;
+    return { css: '<style>@keyframes flstep{0%{transform:skewX(-24deg)}100%{transform:skewX(24deg)}}.flstep{animation:flstep .4s ease-in-out infinite alternate}' + css + '</style>', layers: layers };
   }
   // beads: SVG drawn at the origin; animateMotion carries it along the feature
   var B = {
@@ -213,7 +280,6 @@ var ENVS = (function () {
           s += '<mask id="ft' + a + '">' + stroke(m, '#fff', o.layers[0][1]) + '</mask>';
           s += '<path d="M' + n1(c[0] - 44) + ' ' + n1(c[1]) + 'a44 24 0 1 0 88 0a44 24 0 1 0 -88 0z" fill="' + o.ground + '" mask="url(#ft' + a + ')"/>';
         }
-        if (o.flock) s += flock(c, a, o.flock);
         if (o.bead) ms.forEach(function (d) { // split along the lines, so a junction adds no walkers
           var k = Math.ceil(o.bead.n / ms.length);
           for (i = 0; i < k; i++) s += '<g stroke-width="2">' + B[o.bead.kind](i) + '<animateMotion dur="' + o.bead.dur + 's" begin="-' + n1((i + 0.5) * o.bead.dur / k) + 's" repeatCount="indefinite" path="' + d + '"/></g>';
@@ -221,6 +287,7 @@ var ENVS = (function () {
         return s + '</g>';
       },
       air: function () { return ''; },
+      flock: o.flock ? function (c, a, clear, shown, ys) { return flock(c, a, o.flock, o.props, clear, shown, ys); } : null,
       things: function (c, thing, nb) {
         function at(q, fn) { var p = sp(c, q[0], q[1]); thing(p[0], p[1], fn); }
         (o.props || []).forEach(function (p) {
@@ -261,7 +328,7 @@ var ENVS = (function () {
     river: RIVER,
     green: make({ ground: GRASS, speck: '#7DBB52', fringe: [TREE, 1], shape: '-', layers: [[INK, 30], ['#CFA36A', 26], ['#DDB884', 12]], hub: [0, 0, 34, 15],
       spur: { 'v-': { p: [[0, -E], [-0.04, -1.08], [-0.18, -0.88]], layers: FOOT }, 'v+': { p: [[0, E], [0.04, 1.0], [-0.04, 0.72], [0, 0.42]], layers: FOOT } },
-      flock: [[[-0.98, 0.05, 4], [-0.62, 0.12, 3], [-0.8, 0.18, 5], [-0.95, 0, 2]], [[-0.6, 0.02, 5], [-0.9, 0.15, 3], [-1.0, 0.1, 4]]],
+      flock: 2,
       props: [[0.22, 0.62, 'hay'], [-0.26, 0.95, 'tree'], [1.12, -0.6, 'tree'], [0, 1.1, 'fence', 'v+'], [0, 1.1, 'fenceo', '+v+']] }),
     wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']], fogCut: { 'v-': 0.92 }, coast: { 'v+': PAPER },
       spur: { 'u+': { p: [[E, 0], [0.6, 0], [0.3, 0]], layers: LANE_GREEN } },
