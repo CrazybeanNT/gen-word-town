@@ -128,7 +128,7 @@ var SPECIAL = {
     var hh = 16 + 5 * T, r = 16 + 2 * T;
     cyl(g, 0, 0, r, r, hh, PAPER); add(g, 'k', pg(g, [-4, r * K, 4, r * K, 4, r * K - 12, -4, r * K - 12]));
     add(g, BLUE, 'M' + X(g, -r) + ' ' + Y(g, -hh) + 'A' + n1(r * g.s) + ' ' + n1(r * g.s) + ' 0 0 1 ' + X(g, r) + ' ' + Y(g, -hh) + arcTo(g, r, 1, -r, -hh) + 'z'); kind(g, 'r');
-    add(g, PAPER, pg(g, [-5, -hh - r + 2, 1, -hh - r + 0.5, 4, -hh - 4, -3, -hh - 2])); ln(g, [-1, -hh - r * 0.6, 14, -hh - r - 9]);
+    var sl = pg(g, [-5, -hh - r + 2, 1, -hh - r + 0.5, 4, -hh - 4, -3, -hh - 2]); add(g, PAPER, sl); if (lit) g.lit += sl; ln(g, [-1, -hh - r * 0.6, 14, -hh - r - 9]);
     add(g, YELLOW, el(g, 14, -hh - r - 9, 3, 3));
   },
   printing: function (g, T, R, lit) { // graph, to write

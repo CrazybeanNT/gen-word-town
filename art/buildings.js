@@ -31,7 +31,8 @@ var BUILD = {}, BNAME = {};
   function rq(g, c, d0, d1, z0, z1) { return pg(g, [c.Fx + d0, c.Fy - d0 * K - z0, c.Fx + d1, c.Fy - d1 * K - z0, c.Fx + d1, c.Fy - d1 * K - z1, c.Fx + d0, c.Fy - d0 * K - z1]); }
   function archL(g, c, d0, d1, h, col) {
     var m = (d0 + d1) / 2;
-    add(g, col || 'k', P(g, ['M', c.Lx + d0, c.Ly + d0 * K, 'L', c.Lx + d0, c.Ly + d0 * K - h, 'Q', c.Lx + m, c.Ly + m * K - h - (d1 - d0) * 0.9, c.Lx + d1, c.Ly + d1 * K - h, 'L', c.Lx + d1, c.Ly + d1 * K, 'z']));
+    var d = P(g, ['M', c.Lx + d0, c.Ly + d0 * K, 'L', c.Lx + d0, c.Ly + d0 * K - h, 'Q', c.Lx + m, c.Ly + m * K - h - (d1 - d0) * 0.9, c.Lx + d1, c.Ly + d1 * K - h, 'L', c.Lx + d1, c.Ly + d1 * K, 'z']);
+    add(g, col || 'k', d); return d;
   }
   function teeth(g, cx, cy, au, av, h, col) {
     var c = cor(cx, cy, au, av);
@@ -986,11 +987,10 @@ var BUILD = {}, BNAME = {};
   }
   def('places', 'globe house', function (g, T, R, lit) {
     if (T === 1) { box(g, 0, 6, 4, 4, 6, PAPER); top(g, 0, 6, 4, 4, 6, DIRT); globe(g, 0, -10, 6); return; }
-    var au = [0, 12, 15, 17][T - 1], av = [0, 10, 11, 12][T - 1], h = [0, 15, 18, 22][T - 1], r = [0, 8, 10, 16][T - 1], rh = 8 + au * 0.35;
+    var au = [0, 12, 15, 17][T - 1], av = [0, 10, 11, 12][T - 1], h = [0, 15, 18, 22][T - 1], r = [0, 8, 9, 11][T - 1], rh = 8 + au * 0.35;
     if (T > 3) { plinth(g, 22, 4); star(g, YELLOW, -26, 12, 7, 2.5, 4, 0); }
-    if (T === 3) { box(g, 18, -8, 6, 6, 34, PAPER); top(g, 18, -8, 6, 6, 34, DIRT); }
     cab(g, -4, 0, au, av, h, R, lit);
-    if (T === 3) globe(g, 18, -8 - 34 - 6 - r, r); else globe(g, -4, -h - rh - 6 - r, r);
+    if (T > 2) { var px = T > 3 ? 34 : 30, ph = T > 3 ? 8 : 6; box(g, px, 2, 4, 4, ph, PAPER); top(g, px, 2, 4, 4, ph, DIRT); globe(g, px, 2 - ph - 6 - r, r); } else globe(g, -4, -h - rh - 6 - r, r); // a big globe stands in the yard, clear of the caravanserai behind
   });
   def('arabic', 'observatory', sp('observatory', [0.8, 0.92, 1, 1], 4, function (g) {
     cyl(g, 27, 10, 3.5, 3, 50, PAPER); add(g, 'ln', ring(g, 27, -26, 4.5)); dome(g, 27, 10, 3, 50, BLUE); ln(g, [27, -43, 27, -48]);
@@ -1000,7 +1000,7 @@ var BUILD = {}, BNAME = {};
   def('southasia', 'onion-dome palace', function (g, T, R, lit) {
     if (T === 1) { box(g, 0, 4, 8, 8, 4, PAPER); top(g, 0, 4, 8, 8, 4, DIRT); var c = cor(0, 0, 7, 7); ln(g, [c.Lx, c.Ly, c.Lx, c.Ly - 12]); ln(g, [c.Fx, c.Fy, c.Fx, c.Fy - 12]); ln(g, [c.Rx, c.Ry, c.Rx, c.Ry - 12]); top(g, 0, 0, 8, 8, 14, PAPER); onion(g, 0, -12, 6, YELLOW); return; }
     var au = [0, 14, 14, 16][T - 1], av = [0, 11, 11, 12][T - 1], h = [0, 16, 16, 18][T - 1], r = [0, 9, 10, 13][T - 1], c2;
-    if (T > 3) { plinth(g, 22, 4); top(g, -24, 12, 3, 14, 0, WATER); }
+    if (T > 3) { plinth(g, 22, 4); top(g, -15, 5, 3, 9, 0, WATER); } // a pool kept on the plinth
     if (T > 2) minaret(g, T > 3 ? 14 : 16, T > 3 ? -24 : -22, 40);
     if (T > 3) minaret(g, -32, -6, 40);
     box(g, 0, 0, au, av, h, PAPER); c2 = cor(0, 0, au, av); for (var i = 0; i < 3; i++) archL(g, c2, au * (0.35 + i * 0.65) - 2.5, au * (0.35 + i * 0.65) + 2.5, h * 0.55); wr(g, [0, 0, au, av], 0.5, h * 0.4, 4, 7, lit);
@@ -1015,7 +1015,7 @@ var BUILD = {}, BNAME = {};
     if (T === 1) { box(g, 0, 4, 7, 6, 10, PAPER); door(g, [0, 4, 7, 6], 0.6); top(g, 0, 4, 7, 6, 10, DIRT); ln(g, [-4, -6, -4, -16]); ln(g, [4, -2, 4, -12]); add(g, 'ln', P(g, ['M', -4, -16, 'Q', 0, -20, 4, -12])); add(g, YELLOW, P(g, ['M', -2, -9, 'Q', -1.5, -14, 0, -14, 'Q', 1.5, -14, 2, -9, 'z'])); cactus(g, 14, 12, 0.6); return; }
     var au = [0, 11, 13, 15][T - 1], av = [0, 10, 11, 12][T - 1], h = [0, 15, 17, 20][T - 1], gh = [0, 12, 16, 24][T - 1], b = [0, 0, au, av], c = cor(0, 0, au, av), i;
     if (T > 3) plinth(g, 22, 4);
-    box(g, 0, 0, au, av, h, PAPER); hip(g, 0, 0, au, av, h, 6, R, 1.5);
+    box(g, 0, 0, au, av, h, PAPER); wr(g, b, 0.5, h * 0.5, 4, 6, lit); hip(g, 0, 0, au, av, h, 6, R, 1.5);
     function W(d, z) { return [c.Lx + d, c.Ly + d * K - z]; }
     var p = [].concat(W(0, h), W(0, h + gh * 0.45), W(au * 0.5, h + gh * 0.5), W(au * 0.75, h + gh * 0.62), W(au * 0.8, h + gh), W(au * 1.2, h + gh), W(au * 1.25, h + gh * 0.62), W(au * 1.5, h + gh * 0.5), W(2 * au, h + gh * 0.45), W(2 * au, h));
     add(g, PAPER, P(g, ['M', p[0], p[1], 'Q', p[2], p[3], p[4], p[5], 'Q', p[6], p[7], p[8], p[9], 'L', p[10], p[11], 'Q', p[12], p[13], p[14], p[15], 'Q', p[16], p[17], p[18], p[19], 'z']));
@@ -1224,9 +1224,9 @@ var BUILD = {}, BNAME = {};
     if (T > 3) { box(g, -26, 2, 5, 5, 26, DIRT); top(g, -26, 2, 6, 6, 26, R); }
   }));
   def('farflung', 'caravanserai', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
-    if (T === 1) { tent(g, -2, 8, 1.1, '#E9C98B'); camel(g, 18, 18); return; }
+    if (T === 1) { tent(g, -2, 8, 1.1, '#E9C98B'); if (lit) g.lit += pg(g, [-5.3, 8, -2, 0.3, 1.3, 8]); camel(g, 18, 18); return; } // a lamp in the tent door
     var a = T > 2 ? 18 : 14, h = 10, c = cor(0, 0, a, a), i;
-    box(g, 0, 0, a, a, h, '#F2D3A0'); for (i = 0; i < 3; i++) archL(g, c, 4 + i * (a * 2 - 8) / 3, 4 + i * (a * 2 - 8) / 3 + 6, 5, 'k');
+    box(g, 0, 0, a, a, h, '#F2D3A0'); for (i = 0; i < 3; i++) { var ad = archL(g, c, 4 + i * (a * 2 - 8) / 3, 4 + i * (a * 2 - 8) / 3 + 6, 5, 'k'); if (lit && i === 1) g.lit += ad; } // the gateway glows
     top(g, 0, 0, a, a, h, '#E9C98B'); add(g, '#F2D3A0', el(g, 0, -h, a * 0.6, a * 0.6 * K));
     if (T > 2) { dome(g, 0, 0, 8, h + 4, YELLOW); }
     if (T > 3) minaret(g, c.Rx - 2, c.Ry, 34);
