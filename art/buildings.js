@@ -297,7 +297,7 @@ var BUILD = {}, BNAME = {};
   function cross(g, x, y) { ln(g, [x, y, x, y - 9]); ln(g, [x - 3, y - 6, x + 3, y - 6]); }
   function spire(g, x, y, a, h, rh, R, lit) { var b = [x, y, a, a]; box(g, x, y, a, a, h, PAPER); wl(g, b, 0.5, h - 10, 3, 6, lit); hip(g, x, y, a, a, h, rh, R, 1); cross(g, x, y - h - rh); }
   def('sacer', 'chapel', function (g, T, R, lit) {
-    if (T === 1) { var b1 = [0, 4, 6, 5], c1 = cor(0, 4, 6, 5); box(g, 0, 4, 6, 5, 13, PAPER); archL(g, c1, 3.5, 8.5, 6); gable(g, 0, 4, 6, 5, 13, 8, R, PAPER, 2); cross(g, 6, 4 + 6 * K - 13 - 8); return; }
+    if (T === 1) { var c1 = cor(0, 4, 6, 5); box(g, 0, 4, 6, 5, 13, PAPER); archL(g, c1, 3.5, 8.5, 6); gable(g, 0, 4, 6, 5, 13, 8, R, PAPER, 2); cross(g, 6, 4 + 6 * K - 13 - 8); return; }
     var au = [0, 13, 15, 16][T - 1], av = [0, 8, 9, 10][T - 1], h = [0, 14, 17, 20][T - 1], b = [-4, -4, au, av], c = cor(-4, -4, au, av), i;
     if (T > 3) plinth(g, 22, 4);
     box(g, -4, -4, au, av, h, PAPER); for (i = 0; i < 3; i++) archL(g, c, au * (0.35 + i * 0.5) - 2, au * (0.35 + i * 0.5) + 2, h * 0.55);
@@ -876,7 +876,6 @@ var BUILD = {}, BNAME = {};
     if (T > 2) smoke(g, 2, -h - rh - 14);
     if (T > 3) { flame(g, 24, 18, 0.7); pflag(g, -30, 14, 26, RED); }
   });
-  function reeds(g, pts) { var d = '', e = '', i; for (i = 0; i < pts.length; i += 2) { d += pl(g, [pts[i], pts[i + 1], pts[i] + 1, pts[i + 1] - 12]); e += el(g, pts[i] + 1, pts[i + 1] - 12, 1.2, 2.6); } add(g, 'ln', d); add(g, DIRT, e); }
   function canalhouse(g, cx, cy, au, av, h, col, R, lit) {
     var c = cor(cx, cy, au, av), b = [cx, cy, au, av], gh = au * 1.5, ax = c.Lx + au, ay = c.Ly + au * K - h - gh, i;
     box(g, cx, cy, au, av, h, col);
@@ -961,21 +960,6 @@ var BUILD = {}, BNAME = {};
     if (T === 3) { box(g, 18, -8, 6, 6, 34, PAPER); top(g, 18, -8, 6, 6, 34, DIRT); }
     cab(g, -4, 0, au, av, h, R, lit);
     if (T === 3) globe(g, 18, -8 - 34 - 6 - r, r); else globe(g, -4, -h - rh - 6 - r, r);
-  });
-  function ark(g, x, y, L, s, n, lit) {
-    add(g, DIRT, P(g, ['M', x - L, y - 12 * s, 'L', x + L, y - 12 * s, 'L', x + L * 0.82, y, 'Q', x, y + 4 * s, x - L * 0.82, y, 'z'])); add(g, 'ln', pl(g, [x - L * 0.95, y - 8 * s, x + L * 0.95, y - 8 * s]) + pl(g, [x - L * 0.88, y - 4 * s, x + L * 0.88, y - 4 * s]));
-    var au = L * 0.42, av = 5 * s, h = 7 * s * n, b = [x, y - 12 * s - av * K, au, av]; box(g, b[0], b[1], au, av, h, PAPER);
-    var i; for (i = 0; i < n; i++) { wl(g, b, 0.25, 2 * s + i * 7 * s, 3 * s, 3.5 * s, lit); wl(g, b, 0.55, 2 * s + i * 7 * s, 3 * s, 3.5 * s, lit); }
-    gable(g, b[0], b[1], au, av, h, 5 * s, RED, PAPER, 1.5);
-  }
-  function rainbow(g, x, y, R0) { [RED, YELLOW, BLUE].forEach(function (col, i) { var r1 = R0 - i * 4, r2 = r1 - 4; add(g, col, 'M' + X(g, x - r1) + ' ' + Y(g, y) + 'A' + n1(r1 * g.s) + ' ' + n1(r1 * g.s) + ' 0 0 1 ' + X(g, x + r1) + ' ' + Y(g, y) + 'L' + X(g, x + r2) + ' ' + Y(g, y) + 'A' + n1(r2 * g.s) + ' ' + n1(r2 * g.s) + ' 0 0 0 ' + X(g, x - r2) + ' ' + Y(g, y) + 'z'); }); }
-  def('bible', "Noah's ark", function (g, T, R, lit) {
-    if (T > 3) { rainbow(g, 0, -6, 42); mound(g); add(g, TREE, P(g, ['M', -44, 8, 'Q', -24, -12, 0, -10, 'Q', 24, -12, 44, 8, 'z'])); lift(g, -8); }
-    if (T === 1) { box(g, -6, 8, 3, 3, 4, DIRT); box(g, 8, 8, 3, 3, 4, DIRT); }
-    var L = [14, 20, 24, 30][T - 1], s = [0.7, 0.85, 1, 1.15][T - 1];
-    ark(g, 0, T === 1 ? 4 : 8, L, s, T > 2 ? 2 : 1, lit);
-    if (T > 1) { add(g, DIRT, pg(g, [L * 0.8, 8 - 8 * s, L + 10, 16, L + 13, 15, L * 0.82, 8 - 5 * s])); add(g, PAPER, el(g, L + 14, 12, 3, 2)); add(g, DIRT, el(g, L + 20, 14, 3, 2)); }
-    if (T > 2) { add(g, PAPER, el(g, -L * 0.6, -36 - 6 * T, 3, 2) + pg(g, [-L * 0.6 - 1, -37 - 6 * T, -L * 0.6 + 3, -42 - 6 * T, -L * 0.6 + 2, -36 - 6 * T])); add(g, TREE, el(g, -L * 0.6 + 4.5, -35 - 6 * T, 2, 1.2)); }
   });
   def('arabic', 'observatory', sp('observatory', [0.8, 0.92, 1, 1], 4, function (g) {
     cyl(g, 27, 10, 3.5, 3, 50, PAPER); add(g, 'ln', ring(g, 27, -26, 4.5)); dome(g, 27, 10, 3, 50, BLUE); ln(g, [27, -43, 27, -48]);

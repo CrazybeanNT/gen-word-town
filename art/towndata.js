@@ -55,13 +55,3 @@ var AREAS = AREA_ROWS.map(function (r, i) {
       return { type: '', group: id, roots: [p.length > 1 ? [p.slice(0, -1).join(' · '), p[p.length - 1]] : [n.slice(0, sp), n.slice(sp + 1)]] };
     }) };
 });
-var STATES = {
-  day1: { done: 0, cur: [0, 0, 0, 0, 0], alive: true },
-  // day 30: three areas complete, area 4 at 38 of 100 after today's three words
-  day30: { done: 3, cur: [12, 10, 9, 4, 3], fresh: { 0: 1, 1: 1, 4: 1 }, alive: true },
-  reward: { done: 3, cur: [12, 10, 9, 4, 3], fresh: { 0: 1, 1: 1, 4: 1 }, jump: 1, alive: true },
-  unlock: { done: 4, cur: [0, 0, 0, 0, 0], alive: true, lift: true },
-  // mid-game: eight areas complete, area 9 half built (50 of 100)
-  mid: { done: 8, cur: [20, 14, 9, 7, 0], alive: true },
-  day150: { done: 15, cur: [20, 17, 11, 6, 0], worn: { '6-3': 2, '11-0': 1 }, alive: true }
-};

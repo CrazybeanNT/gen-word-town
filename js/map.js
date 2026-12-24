@@ -1,4 +1,4 @@
-import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, KIND, HOME, BNAME } from './art.js';
+import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME } from './art.js';
 import { villageState } from './village.js';
 import { alive } from './streak.js';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
@@ -79,7 +79,7 @@ export function groupLabel(data, gid) {
 const within = (as, k, n) => Math.min(Math.max(n, Math.min(...as.map(a => a[k]))), Math.max(...as.map(a => a[k])));
 export const clampPan = (areas, x, y) => [within(areas, 'x', x), within(areas, 'y', y)];
 export const nearestArea = (areas, x, y) => areas.filter(a => a.state !== 'fog').reduce((b, a) => Math.hypot(a.x - x, a.y - y) < Math.hypot(b.x - x, b.y - y) ? a : b).i;
-export const bname = (data, a, k) => BNAME[data.areas[a][k]] || KIND[AREAS[a].plots[k].type] || HOME[AREAS[a].sec];
+export const bname = (data, a, k) => BNAME[data.areas[a][k]] || HOME[AREAS[a].sec];
 export function badge(b) {
   const [state, bg, color] = b.worn > b.scaf ? ['Damaged', RED, PAPER] : b.scaf ? ['Being repaired', YELLOW, INK]
     : b.mastered >= b.size ? ['Complete', BLUE, PAPER] : b.level ? ['Growing', INK, YELLOW] : ['Not started', PAPER, INK];

@@ -75,45 +75,6 @@ var flag = tagged(1, function (g, x, y) { ln(g, [x, y, x, y - 22]); add(g, BLUE,
 function chimney(g, x, y, z, h) { box(g, x, y - z, 3, 3, h, PAPER); top(g, x, y - z, 3, 3, h, INK); }
 
 var ROOF = [RED, BLUE, YELLOW, TREE, YELLOW];
-// T = 1 hut, 2 house, 3 grand
-function house(g, sec, T, lit) {
-  var a = 16 + 3 * T, h, b;
-  if (sec === 0) { // Latin: plaster villa, terracotta hip roof, a corner tower when grand
-    h = 14 + 7 * T;
-    if (T === 3) { box(g, -15, -12, 8, 8, h + 22, PAPER); wl(g, [-15, -12, 8, 8], 0.5, h + 8, 5, 8, lit); hip(g, -15, -12, 8, 8, h + 22, 14, RED, 2); }
-    b = [2, 0, a, a]; box(g, 2, 0, a, a, h, PAPER); wl(g, b, 0.78, 0, 8, 13); rows(g, b, T === 1 ? 6 : 16, T === 1 ? 0 : T - 1, lit);
-    if (T === 1) wl(g, b, 0.3, 6, 6, 8, lit);
-    hip(g, 2, 0, a, a, h, 12 + 2 * T, RED, 3);
-  } else if (sec === 1) { // French: tall narrow townhouse, blue mansard, chimney
-    a = 15 + 2 * T; h = 18 + 12 * T; b = [0, 0, a, a];
-    box(g, 0, 0, a, a, h, PAPER); wl(g, b, 0.75, 0, 8, 13); rows(g, b, 17, T, lit);
-    mansard(g, 0, 0, a, a, h, 14, BLUE, 2); chimney(g, 5, -2, h + 5, 13);
-    if (T === 3) wl(g, [0, 0, a + 2, a + 2], 0.5, h + 3, 6, 7, lit);
-  } else if (sec === 2) { // Old English: timber frame, thatch gable, a second wing when grand
-    h = 14 + 4 * T; b = [0, 0, a + 3, a - 3];
-    box(g, 0, 0, a + 3, a - 3, h, PAPER);
-    var c = cor(0, 0, a + 3, a - 3); ln(g, [c.Lx, c.Ly - h, c.Lx + 10, c.Ly + 10 * K, c.Lx + 20, c.Ly + 20 * K - h]); ln(g, [c.Lx, c.Ly - h / 2, c.Fx, c.Fy - h / 2]);
-    wl(g, b, 0.75, 0, 8, 12); wl(g, b, 0.45, h / 2 + 1, 6, 6, lit); wr(g, b, 0.5, 5, 6, 7, lit);
-    gable(g, 0, 0, a + 3, a - 3, h, 14 + 2 * T, YELLOW, PAPER, 3);
-    if (T > 1) chimney(g, -6, -4, h + 9, 12);
-    if (T === 3) { box(g, 16, 12, 9, 9, 14, PAPER); wl(g, [16, 12, 9, 9], 0.5, 4, 6, 7, lit); gable(g, 16, 12, 9, 9, 14, 10, YELLOW, PAPER, 2); }
-  } else if (sec === 3) { // Norse: low longhouse, steep turf roof, crossed beams
-    var len = 18 + 5 * T; b = [0, 0, len, 13];
-    box(g, 0, 0, len, 13, 8, PAPER); wr(g, b, 0.5, 0, 7, 11, lit);
-    gable(g, 0, 0, len, 13, 8, 20 + 2 * T, TREE, PAPER, 3);
-    var mx = len + 3, my = K * (len + 3) - 28 - 2 * T; ln(g, [mx - 6, my + 4, mx + 5, my - 9]); ln(g, [mx + 6, my + 3, mx - 5, my - 10]);
-    if (T === 3) for (var i = 0; i < 3; i++) add(g, YELLOW, el(g, -len + 6 + i * 14, K * (i * 14 - len + 13 + 6) - 4, 3, 3));
-  } else { // Greek: stone steps, columns, low pediment
-    a = 17 + 3 * T; h = 16 + 4 * T; b = [0, -4, a, a - 4];
-    box(g, 0, 0, a + 5, a + 1, 4, DIRT); top(g, 0, 0, a + 5, a + 1, 4, DIRT);
-    if (T === 3) { box(g, 0, -4, a + 2, a - 2, 3, DIRT); b[1] = -7; }
-    box(g, 0, b[1], a, a - 4, h, PAPER);
-    var q = cor(0, b[1], a, a - 4);
-    for (var j = 1; j < 2 * a / 7; j++) ln(g, [q.Lx + j * 7, q.Ly + j * 7 * K, q.Lx + j * 7, q.Ly + j * 7 * K - h]);
-    wr(g, b, 0.5, 0, 8, 13, lit);
-    gable(g, 0, b[1], a, a - 4, h, 9 + T, PAPER, YELLOW, 2);
-  }
-}
 var SPECIAL = {
   radio: function (g, T, R, lit) { // loqui, to speak
     var hh = 44 + 12 * T;
@@ -128,15 +89,6 @@ var SPECIAL = {
     box(g, 0, -9, 13, 13, hh, PAPER); wl(g, b, 0.5, 0, 8, 12); wr(g, b, 0.5, hh * 0.4, 5, 8, lit);
     add(g, PAPER, el(g, -6.5, -hh + 17, 5.8, 6.4)); ln(g, [-6.5, -hh + 13, -6.5, -hh + 17, -4, -hh + 19]);
     hip(g, 0, -9, 13, 13, hh, 18, R, 3);
-  },
-  aqueduct: function (g, T, R) { // aqua, water
-    var len = 18 + 4 * T, n = T, c = cor(0, 0, len, 6), w = 2 * len / n;
-    box(g, 0, 0, len, 6, 34, PAPER);
-    for (var i = 0; i < n; i++) {
-      var x = c.Lx + i * w + 4, y = c.Ly + (i * w + 4) * K, x2 = x + w - 8, y2 = y + (w - 8) * K;
-      add(g, 'k', 'M' + X(g, x) + ' ' + Y(g, y) + 'L' + X(g, x) + ' ' + Y(g, y - 14) + 'Q' + X(g, (x + x2) / 2) + ' ' + Y(g, (y + y2) / 2 - 32) + ' ' + X(g, x2) + ' ' + Y(g, y2 - 14) + 'L' + X(g, x2) + ' ' + Y(g, y2) + 'z');
-    }
-    top(g, 0, 0, len, 6, 34, WATER);
   },
   windmill: function (g, T, R, lit) { // vert, to turn
     var hh = 34 + 8 * T, hx = -5, hy = -hh + 4;
@@ -168,22 +120,6 @@ var SPECIAL = {
     gable(g, 0, 0, a, a - 3, h, 13, R, PAPER, 3); chimney(g, -6, -6, h + 8, 16);
     add(g, PAPER, el(g, -4, -h - 38, 5, 5) + el(g, 3, -h - 47, 4, 4));
   },
-  greenhouse: function (g, T, R) { // bio, life
-    var len = 18 + 4 * T, c = cor(0, 0, len, 13);
-    add(g, TREE, el(g, -8, -4, 8, 8) + el(g, 6, 2, 7, 7));
-    box(g, 0, 0, len, 13, 12, WATER); gable(g, 0, 0, len, 13, 12, 15, WATER, WATER, 1);
-    for (var i = 1; i < 2 * len / 9; i++) ln(g, [c.Lx + i * 9, c.Ly + i * 9 * K, c.Lx + i * 9, c.Ly + i * 9 * K - 12, c.Lx + i * 9 + 13, c.Ly + i * 9 * K - 12 - 15 - 13 * K]);
-    add(g, 'k', pg(g, [c.Fx + 9, c.Fy - 9 * K, c.Fx + 16, c.Fy - 16 * K, c.Fx + 16, c.Fy - 16 * K - 11, c.Fx + 9, c.Fy - 9 * K - 11]));
-  },
-  bell: function (g, T, R, lit) { // phon, sound
-    var hh = 24 + 9 * T, b = [0, 0, 12, 12], c = cor(0, -hh, 12, 12);
-    box(g, 0, 0, 12, 12, hh, PAPER); wl(g, b, 0.5, 0, 8, 12); wr(g, b, 0.5, hh * 0.5, 5, 8, lit); top(g, 0, 0, 12, 12, hh, DIRT);
-    ln(g, [c.Bx, c.By, c.Bx, c.By - 20]);
-    add(g, YELLOW, 'M' + X(g, -7) + ' ' + Y(g, -hh - 3) + 'Q' + X(g, -6) + ' ' + Y(g, -hh - 18) + ' ' + X(g, 0) + ' ' + Y(g, -hh - 18) + 'Q' + X(g, 6) + ' ' + Y(g, -hh - 18) + ' ' + X(g, 7) + ' ' + Y(g, -hh - 3) + 'z');
-    add(g, 'k', el(g, 0, -hh - 1, 2, 2));
-    ln(g, [c.Lx, c.Ly, c.Lx, c.Ly - 20]); ln(g, [c.Rx, c.Ry, c.Rx, c.Ry - 20]); ln(g, [c.Fx, c.Fy, c.Fx, c.Fy - 20]);
-    hip(g, 0, 0, 12, 12, hh + 20, 15, R, 3);
-  },
   crane: function (g, T, R) { // wright, maker: a shipyard
     var hh = 40 + 8 * T, jy = -hh + 2;
     if (T < 4) top(g, 0, 0, 28, 20, 0, DIRT);
@@ -193,14 +129,6 @@ var SPECIAL = {
     ln(g, [18, jy + 18, 2, jy + 9]); ln(g, [-14, jy + 13, -14, -23]);
     add(g, R, pg(g, [28, jy - 8, 28, jy - 4, -18, jy + 17, -18, jy + 13])); box(g, 27, jy - 1, 3, 3, 7, MUTED); top(g, 27, jy - 1, 3, 3, 7, MUTED);
     box(g, -14, -14, 4.5, 4.5, 7, DIRT); top(g, -14, -14, 4.5, 4.5, 7, DIRT); // what it has seized
-  },
-  ship: function (g, T, R) { // fare, to travel: a slipway with a ship on it
-    var m = 40 + 8 * T;
-    add(g, WATER, el(g, 0, 4, 38, 15));
-    add(g, DIRT, 'M' + X(g, -30) + ' ' + Y(g, -8) + 'L' + X(g, 32) + ' ' + Y(g, -8) + 'L' + X(g, 22) + ' ' + Y(g, 6) + 'L' + X(g, -20) + ' ' + Y(g, 6) + 'z');
-    ln(g, [-26, -3, 28, -3]); ln(g, [0, -8, 0, -m - 10]);
-    add(g, PAPER, pg(g, [2, -m - 6, 2, -13, 26, -15]) + pg(g, [-2, -m, -2, -13, -20, -14]));
-    add(g, R, pg(g, [0, -m - 10, 10, -m - 7, 0, -m - 4]));
   },
   folly: function (g, T, R, lit) { // the secret one
     cyl(g, 0, 0, 11, 9, 40, PAPER); add(g, 'k', pg(g, [-3, 6, 3, 6.5, 3, -5, -3, -5.5]) + pg(g, [-4, -22, 1, -21, 1, -29, -4, -30]));
@@ -482,11 +410,8 @@ function tent(g) {
 function sign(g) { ln(g, [0, 2, 0, -13]); add(g, PAPER, pg(g, [-9, -22, 9, -22, 9, -12, -9, -12])); }
 
 tree = tagged(1, tree); rock = tagged(1, rock); person = tagged(1, person); boat = tagged(1, boat); mound = tagged(1, mound);
-var KIND = { radio: 'radio mast', clock: 'clock tower', bell: 'bell tower', observatory: 'observatory', aqueduct: 'aqueduct', printing: 'printing house',
-  greenhouse: 'greenhouse', windmill: 'windmill', crane: 'shipyard', ship: 'slipway', hall: 'town hall' };
 var HOME = ['villa', 'townhouse', 'cottage', 'longhouse', 'temple'];
 // a building has 20 levels, one per word mastered in its roots; its look changes every 5
-var STAGES = ['empty plot', 'hut', 'house', 'grand house', 'landmark'];
 function stageOf(lv) { return lv >= 15 ? 4 : lv >= 10 ? 3 : lv >= 5 ? 2 : lv >= 1 ? 1 : 0; }
 // each area is a diamond block of 5 plots; blocks tile the island, STEP plots across
 var STEP = 2.5, PLOT = [[-0.7, -0.7], [0.7, -0.7], [0, 0], [-0.7, 0.7], [0.7, 0.7]], DECO = [[0, -0.9], [-0.9, 0], [0.9, 0], [0, 0.9]];
@@ -511,9 +436,6 @@ function drawPlot(g, type, sec, lv, lit, worn, groupId, scaf, gold) {
   var T = lv >= 10 ? 3 : lv >= 5 ? 2 : 1, s0 = g.s, s1 = lv >= 15 ? s0 * 1.14 : s0, ox = g.ox, oy = g.oy, out = g.ops;
   if (worn || gold) { g.ops = []; g.w = worn >= 4 ? 4 : worn > 1 ? 2 : worn; if (worn >= 4) lit = false; }
   if (BUILD[groupId]) { BUILD[groupId](g, lv >= 15 ? 4 : T, ROOF[sec], lit); g.ox = ox; g.oy = oy; s1 = s0; }
-  else if (type === 'hall') { g.s = s1 * (0.4 + 0.08 * T); hall(g, lit); }
-  else if (SPECIAL[type]) { g.s = s1 * [0.88, 1, 1.1][T - 1]; SPECIAL[type](g, T, ROOF[sec], lit); }
-  else { g.s = s1; house(g, sec, T, lit); }
   g.s = s1; if (lv >= 15) { var fl = FLAGS[groupId] || [-40, 2]; flag(g, fl[0], fl[1]); }
   if (g.ops !== out) { var body = g.ops; g.ops = out; damage(g, body, worn, scaf, gold, (T > 1 || groupId !== 'grex') && WEAR[groupId]); g.w = 0; }
   g.s = s0;
@@ -739,7 +661,7 @@ function hamlet(st) {
         marks += 'M' + m.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
         thing(q[0], q[1] - 6, function (g) { sign(g); if (st.sign && st.sign[id]) add(g, 'k', digits(st.sign[id][0], X(g, 0), Y(g, -17) + CAP * FS / 2, FS, 0)); }); // an empty lot's number on its own signpost
       }
-      var group = gid(a, k), kind = KIND[P.type] || P.roots[0][0] + ' ' + HOME[A.sec];
+      var group = gid(a, k), kind = P.roots[0][0] + ' ' + HOME[A.sec];
       plots.push({ id: id, group: group, a: a, k: k, name: kind.charAt(0).toUpperCase() + kind.slice(1), type: P.type, roots: P.roots, n: lv, stage: stageOf(lv), built: lv > 0, done: lv >= 20,
         lit: isLit, worn: worn, fresh: fresh, x: Math.round(q[0]), y: Math.round(q[1]), area: A.name });
       if (things.length > tk) things[tk].own = plots[plots.length - 1]; else { var rp = plots[plots.length - 1]; rp.rops = rise.slice(r0); rp.paint = paintGrid(rise.slice(r0)); rp.risen = 1; rp.holes = rg.holes; rp.boxes = rg.boxes; rp.cyls = rg.cyls; rp.body = rise.slice(r0).filter(function (o) { return typeof o.d === 'string' && SOLID(o.st); }).map(function (o) { return o.d; }).join(''); }
@@ -842,17 +764,6 @@ function sty(st) {
   if (st === GOLD) return ['#F2A100', 1, 'none']; // deeper than the yellow roofs, so it shows on them
   if (st === SHEEN) return ['#FFF0A3', 1, 'none']; if (st === GLINT) return ['#FFFFFF', 1, 'none'];
   return [st, 1, INK];
-}
-// the paint list cut into groups of SLOTS steps, one <svg> each in the artboards
-var SLOTS = 16;
-function chunks(ops) {
-  var out = [], i, j;
-  for (i = 0; i < ops.length; i += SLOTS) {
-    var c = {};
-    for (j = 0; j < SLOTS; j++) { var o = ops[i + j], s = o ? sty(o.st) : ['none', 1, 'none']; c['d' + j] = o ? o.d : 'M0 0'; c['f' + j] = s[0]; c['o' + j] = s[1]; c['k' + j] = s[2]; }
-    out.push(c);
-  }
-  return out;
 }
 
 // ---- art/buildings.js
@@ -1155,7 +1066,7 @@ var BUILD = {}, BNAME = {};
   function cross(g, x, y) { ln(g, [x, y, x, y - 9]); ln(g, [x - 3, y - 6, x + 3, y - 6]); }
   function spire(g, x, y, a, h, rh, R, lit) { var b = [x, y, a, a]; box(g, x, y, a, a, h, PAPER); wl(g, b, 0.5, h - 10, 3, 6, lit); hip(g, x, y, a, a, h, rh, R, 1); cross(g, x, y - h - rh); }
   def('sacer', 'chapel', function (g, T, R, lit) {
-    if (T === 1) { var b1 = [0, 4, 6, 5], c1 = cor(0, 4, 6, 5); box(g, 0, 4, 6, 5, 13, PAPER); archL(g, c1, 3.5, 8.5, 6); gable(g, 0, 4, 6, 5, 13, 8, R, PAPER, 2); cross(g, 6, 4 + 6 * K - 13 - 8); return; }
+    if (T === 1) { var c1 = cor(0, 4, 6, 5); box(g, 0, 4, 6, 5, 13, PAPER); archL(g, c1, 3.5, 8.5, 6); gable(g, 0, 4, 6, 5, 13, 8, R, PAPER, 2); cross(g, 6, 4 + 6 * K - 13 - 8); return; }
     var au = [0, 13, 15, 16][T - 1], av = [0, 8, 9, 10][T - 1], h = [0, 14, 17, 20][T - 1], b = [-4, -4, au, av], c = cor(-4, -4, au, av), i;
     if (T > 3) plinth(g, 22, 4);
     box(g, -4, -4, au, av, h, PAPER); for (i = 0; i < 3; i++) archL(g, c, au * (0.35 + i * 0.5) - 2, au * (0.35 + i * 0.5) + 2, h * 0.55);
@@ -1734,7 +1645,6 @@ var BUILD = {}, BNAME = {};
     if (T > 2) smoke(g, 2, -h - rh - 14);
     if (T > 3) { flame(g, 24, 18, 0.7); pflag(g, -30, 14, 26, RED); }
   });
-  function reeds(g, pts) { var d = '', e = '', i; for (i = 0; i < pts.length; i += 2) { d += pl(g, [pts[i], pts[i + 1], pts[i] + 1, pts[i + 1] - 12]); e += el(g, pts[i] + 1, pts[i + 1] - 12, 1.2, 2.6); } add(g, 'ln', d); add(g, DIRT, e); }
   function canalhouse(g, cx, cy, au, av, h, col, R, lit) {
     var c = cor(cx, cy, au, av), b = [cx, cy, au, av], gh = au * 1.5, ax = c.Lx + au, ay = c.Ly + au * K - h - gh, i;
     box(g, cx, cy, au, av, h, col);
@@ -1819,21 +1729,6 @@ var BUILD = {}, BNAME = {};
     if (T === 3) { box(g, 18, -8, 6, 6, 34, PAPER); top(g, 18, -8, 6, 6, 34, DIRT); }
     cab(g, -4, 0, au, av, h, R, lit);
     if (T === 3) globe(g, 18, -8 - 34 - 6 - r, r); else globe(g, -4, -h - rh - 6 - r, r);
-  });
-  function ark(g, x, y, L, s, n, lit) {
-    add(g, DIRT, P(g, ['M', x - L, y - 12 * s, 'L', x + L, y - 12 * s, 'L', x + L * 0.82, y, 'Q', x, y + 4 * s, x - L * 0.82, y, 'z'])); add(g, 'ln', pl(g, [x - L * 0.95, y - 8 * s, x + L * 0.95, y - 8 * s]) + pl(g, [x - L * 0.88, y - 4 * s, x + L * 0.88, y - 4 * s]));
-    var au = L * 0.42, av = 5 * s, h = 7 * s * n, b = [x, y - 12 * s - av * K, au, av]; box(g, b[0], b[1], au, av, h, PAPER);
-    var i; for (i = 0; i < n; i++) { wl(g, b, 0.25, 2 * s + i * 7 * s, 3 * s, 3.5 * s, lit); wl(g, b, 0.55, 2 * s + i * 7 * s, 3 * s, 3.5 * s, lit); }
-    gable(g, b[0], b[1], au, av, h, 5 * s, RED, PAPER, 1.5);
-  }
-  function rainbow(g, x, y, R0) { [RED, YELLOW, BLUE].forEach(function (col, i) { var r1 = R0 - i * 4, r2 = r1 - 4; add(g, col, 'M' + X(g, x - r1) + ' ' + Y(g, y) + 'A' + n1(r1 * g.s) + ' ' + n1(r1 * g.s) + ' 0 0 1 ' + X(g, x + r1) + ' ' + Y(g, y) + 'L' + X(g, x + r2) + ' ' + Y(g, y) + 'A' + n1(r2 * g.s) + ' ' + n1(r2 * g.s) + ' 0 0 0 ' + X(g, x - r2) + ' ' + Y(g, y) + 'z'); }); }
-  def('bible', "Noah's ark", function (g, T, R, lit) {
-    if (T > 3) { rainbow(g, 0, -6, 42); mound(g); add(g, TREE, P(g, ['M', -44, 8, 'Q', -24, -12, 0, -10, 'Q', 24, -12, 44, 8, 'z'])); lift(g, -8); }
-    if (T === 1) { box(g, -6, 8, 3, 3, 4, DIRT); box(g, 8, 8, 3, 3, 4, DIRT); }
-    var L = [14, 20, 24, 30][T - 1], s = [0.7, 0.85, 1, 1.15][T - 1];
-    ark(g, 0, T === 1 ? 4 : 8, L, s, T > 2 ? 2 : 1, lit);
-    if (T > 1) { add(g, DIRT, pg(g, [L * 0.8, 8 - 8 * s, L + 10, 16, L + 13, 15, L * 0.82, 8 - 5 * s])); add(g, PAPER, el(g, L + 14, 12, 3, 2)); add(g, DIRT, el(g, L + 20, 14, 3, 2)); }
-    if (T > 2) { add(g, PAPER, el(g, -L * 0.6, -36 - 6 * T, 3, 2) + pg(g, [-L * 0.6 - 1, -37 - 6 * T, -L * 0.6 + 3, -42 - 6 * T, -L * 0.6 + 2, -36 - 6 * T])); add(g, TREE, el(g, -L * 0.6 + 4.5, -35 - 6 * T, 2, 1.2)); }
   });
   def('arabic', 'observatory', sp('observatory', [0.8, 0.92, 1, 1], 4, function (g) {
     cyl(g, 27, 10, 3.5, 3, 50, PAPER); add(g, 'ln', ring(g, 27, -26, 4.5)); dome(g, 27, 10, 3, 50, BLUE); ln(g, [27, -43, 27, -48]);
@@ -2156,13 +2051,6 @@ var RIVER = (function () {
     for (i = 0; i < n; i += 2) { var cx = (i - (n - 1) / 2) * 4.8 + 1, ch = 14 + hash(n, i) * 4; sk += pl(g, [cx, -4, cx + 0.5, -ch]); ct += el(g, cx + 0.5, -ch - 2, 1.6, 3.6); }
     add(g, 'ln', sk); add(g, CATTAIL, ct);
   }
-  function heron(g) {
-    ln(g, [-1, 0, 0, -9]); ln(g, [2, 0, 1, -9]);
-    add(g, PAPER, 'M' + X(g, -7) + ' ' + Y(g, -11) + 'Q' + X(g, 0) + ' ' + Y(g, -17) + ' ' + X(g, 6) + ' ' + Y(g, -12) + 'Q' + X(g, 1) + ' ' + Y(g, -7) + ' ' + X(g, -7) + ' ' + Y(g, -11) + 'z');
-    add(g, 'ln', 'M' + X(g, 4) + ' ' + Y(g, -13) + 'Q' + X(g, 9) + ' ' + Y(g, -18) + ' ' + X(g, 5) + ' ' + Y(g, -22) + 'Q' + X(g, 2) + ' ' + Y(g, -25) + ' ' + X(g, 6) + ' ' + Y(g, -27));
-    add(g, PAPER, el(g, 6.5, -27, 2.4, 2.2)); add(g, YELLOW, pg(g, [8.5, -28, 15, -26.5, 8.5, -25.5]));
-    add(g, FOAM, el(g, 0.5, 0.5, 6, 1.6));
-  }
   // local units
   function bridge(g, half) {
     var d = '', top = [], bot = [], i, n = 6;
@@ -2185,7 +2073,6 @@ var RIVER = (function () {
   function fisher(g) {
     person(g, BLUE); ln(g, [2, -10, 20, -26]); add(g, 'lb', pl(g, [20, -26, 22, -4])); add(g, RED, el(g, 22, -3, 1.6, 1.6));
   }
-  function rocks(g) { add(g, SLATE, pg(g, [-9, 2, -7, -6, 0, -8, 6, -4, 5, 2]) + pg(g, [4, 4, 7, -1, 13, 0, 13, 4])); add(g, 'sh', pg(g, [0, -8, 6, -4, 5, 2, 1, 2])); }
   function things(c, thing) {
     function at(u, v, fn) { var q = sp(c, u, v); thing(q[0], q[1], fn); }
     var e = STEP / 2;
@@ -2521,16 +2408,6 @@ var AREAS = AREA_ROWS.map(function (r, i) {
       return { type: '', group: id, roots: [p.length > 1 ? [p.slice(0, -1).join(' · '), p[p.length - 1]] : [n.slice(0, sp), n.slice(sp + 1)]] };
     }) };
 });
-var STATES = {
-  day1: { done: 0, cur: [0, 0, 0, 0, 0], alive: true },
-  // day 30: three areas complete, area 4 at 38 of 100 after today's three words
-  day30: { done: 3, cur: [12, 10, 9, 4, 3], fresh: { 0: 1, 1: 1, 4: 1 }, alive: true },
-  reward: { done: 3, cur: [12, 10, 9, 4, 3], fresh: { 0: 1, 1: 1, 4: 1 }, jump: 1, alive: true },
-  unlock: { done: 4, cur: [0, 0, 0, 0, 0], alive: true, lift: true },
-  // mid-game: eight areas complete, area 9 half built (50 of 100)
-  mid: { done: 8, cur: [20, 14, 9, 7, 0], alive: true },
-  day150: { done: 15, cur: [20, 17, 11, 6, 0], worn: { '6-3': 2, '11-0': 1 }, alive: true }
-};
 
 var AREA_GROUPS_OR_NULL = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : null;
-export { shapes, inside, hamlet, sty, AREAS, AREA_GROUPS_OR_NULL as AREA_GROUPS, W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED, WATER, STAGES, stageOf, KIND, HOME, BNAME, familyLandmarkPicture, opsSvg };
+export { shapes, inside, hamlet, AREAS, AREA_GROUPS_OR_NULL as AREA_GROUPS, W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED, WATER, HOME, BNAME, familyLandmarkPicture, opsSvg };

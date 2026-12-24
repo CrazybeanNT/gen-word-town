@@ -68,13 +68,6 @@ var RIVER = (function () {
     for (i = 0; i < n; i += 2) { var cx = (i - (n - 1) / 2) * 4.8 + 1, ch = 14 + hash(n, i) * 4; sk += pl(g, [cx, -4, cx + 0.5, -ch]); ct += el(g, cx + 0.5, -ch - 2, 1.6, 3.6); }
     add(g, 'ln', sk); add(g, CATTAIL, ct);
   }
-  function heron(g) {
-    ln(g, [-1, 0, 0, -9]); ln(g, [2, 0, 1, -9]);
-    add(g, PAPER, 'M' + X(g, -7) + ' ' + Y(g, -11) + 'Q' + X(g, 0) + ' ' + Y(g, -17) + ' ' + X(g, 6) + ' ' + Y(g, -12) + 'Q' + X(g, 1) + ' ' + Y(g, -7) + ' ' + X(g, -7) + ' ' + Y(g, -11) + 'z');
-    add(g, 'ln', 'M' + X(g, 4) + ' ' + Y(g, -13) + 'Q' + X(g, 9) + ' ' + Y(g, -18) + ' ' + X(g, 5) + ' ' + Y(g, -22) + 'Q' + X(g, 2) + ' ' + Y(g, -25) + ' ' + X(g, 6) + ' ' + Y(g, -27));
-    add(g, PAPER, el(g, 6.5, -27, 2.4, 2.2)); add(g, YELLOW, pg(g, [8.5, -28, 15, -26.5, 8.5, -25.5]));
-    add(g, FOAM, el(g, 0.5, 0.5, 6, 1.6));
-  }
   // local units
   function bridge(g, half) {
     var d = '', top = [], bot = [], i, n = 6;
@@ -97,7 +90,6 @@ var RIVER = (function () {
   function fisher(g) {
     person(g, BLUE); ln(g, [2, -10, 20, -26]); add(g, 'lb', pl(g, [20, -26, 22, -4])); add(g, RED, el(g, 22, -3, 1.6, 1.6));
   }
-  function rocks(g) { add(g, SLATE, pg(g, [-9, 2, -7, -6, 0, -8, 6, -4, 5, 2]) + pg(g, [4, 4, 7, -1, 13, 0, 13, 4])); add(g, 'sh', pg(g, [0, -8, 6, -4, 5, 2, 1, 2])); }
   function things(c, thing) {
     function at(u, v, fn) { var q = sp(c, u, v); thing(q[0], q[1], fn); }
     var e = STEP / 2;
