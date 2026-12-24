@@ -1,9 +1,9 @@
-import { esc, nav } from '../ui.js?v=26';
-import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, tagSpot, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=26';
-import { status, repairable } from '../scheduler.js?v=26';
-import { unlock } from '../audio.js?v=26';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED } from '../art.js?v=26';
-import { C } from '../constants.js?v=26';
+import { esc, nav } from '../ui.js?v=27';
+import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, tagSpot, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=27';
+import { status, repairable } from '../scheduler.js?v=27';
+import { unlock } from '../audio.js?v=27';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED } from '../art.js?v=27';
+import { C } from '../constants.js?v=27';
 const ui = { view: 'area', area: -1, sel: '', phase: '', tour: -1, at: null };
 let RAIN = '', tick, here = {};
 const STARS = [[18, 52, 1.6], [31, 96, 1.2], [44, 44, 1.2], [57, 80, 1.8], [69, 40, 1.2], [80, 112, 1.4], [92, 62, 1.6], [8, 128, 1.2], [63, 132, 1.2]].map(([x, y, r]) => `<circle cx="${x}%" cy="${y}" r="${r}"/>`).join('');

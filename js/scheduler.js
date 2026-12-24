@@ -1,5 +1,5 @@
-import { createDeck, Grade } from './vendor/femto-fsrs.js?v=26';
-import { C } from './constants.js?v=26';
+import { createDeck, Grade } from './vendor/femto-fsrs.js?v=27';
+import { C } from './constants.js?v=27';
 // One record per word in state.words:
 // { seen, k (placement says known), s (stage: 0 quickfire, 1 pick, 2 gap, 3 mixed), f: FSRS card {D,S,I}, due, last, n, ok, gp (passed a gap), rl (broken: a mastered word missed), rp (day of its first repair answer, 0 = none), gold (times mended), md (day first mastered) }
 const deck = createDeck({ requestedRetentionRate: C.RETENTION });
