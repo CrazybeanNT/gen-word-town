@@ -147,7 +147,7 @@ export const city = {
       <div class="grid2 pb4" style="margin-top:auto"><button class="btn big" data-act="see">See village</button><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
   act: {
-    see: ctx => ctx.go('town'),
+    see: ctx => leave(ctx, 'town'), // a seal won this session still shows on the way to the village
     cont: ctx => leave(ctx)
   }
 };
@@ -156,8 +156,9 @@ export function byBuilding(mastered, data) {
   mastered.forEach(w => { const g = data.byW[w].group; (m[g] = m[g] || []).push(w); });
   return Object.keys(m).map(gid => ({ gid, words: m[gid] })).sort((x, y) => y.words.length - x.words.length);
 }
-function leave(ctx) { const st = ctx.state; ctx.unlockQueue = [...ctx.reward.seals.map(seal => ({ seal })), ...(ctx.reward.opened.length || choices(st).length ? [{ n: st.areasDone }] : [])]; nextUnlock(ctx); }
-function nextUnlock(ctx) { const p = ctx.unlockQueue && ctx.unlockQueue.shift(); if (p) ctx.go(p.seal ? 'seal' : 'unlock', p); else ctx.go('home'); }
+// to 'town': the area choice is not queued; Home still asks for it
+function leave(ctx, to = 'home') { const st = ctx.state; ctx.unlockTo = to; ctx.unlockQueue = [...ctx.reward.seals.map(seal => ({ seal })), ...(to === 'home' && (ctx.reward.opened.length || choices(st).length) ? [{ n: st.areasDone }] : [])]; nextUnlock(ctx); }
+function nextUnlock(ctx) { const p = ctx.unlockQueue && ctx.unlockQueue.shift(); if (p) return ctx.go(p.seal ? 'seal' : 'unlock', p); const to = ctx.unlockTo || 'home'; ctx.unlockTo = null; ctx.go(to); }
 export const seal = {
   render(ctx, p) {
     const { state, data } = ctx, g = data.groupById[p.seal], got = data.groups.filter(x => state.seals[x.id]).length - (ctx.unlockQueue || []).filter(x => x.seal).length; // seals still to show are not counted yet

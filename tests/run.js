@@ -1225,6 +1225,13 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(html(top - 10, top).includes('<span>' + X.fmt(top) + ' XP</span>') && !html(top - 10, top).includes(X.fmt(X.need(100) + 1)));
     assert.ok(html(100, 110).includes('110 / 240 XP'));
   });
+  test('seals: "See village" on the end screen still shows a seal won this session, then the village', () => {
+    const st = store.blank(), went = [], ctx = { state: st, data, reward: { seals: [g0], opened: [] }, go: (n, p) => went.push(p && p.seal ? n + ':' + p.seal : n) };
+    Rw.city.act.see(ctx); Rw.seal.act.cont(ctx);
+    assert.deepStrictEqual(went, ['seal:' + g0, 'town']);
+    ctx.reward.seals = []; Rw.city.act.see(ctx); Rw.city.act.cont(ctx);
+    assert.deepStrictEqual(went.slice(2), ['town', 'home']);
+  });
   test('cracks: old saves load; a broken word, even one half way through the old two-day repair (rp), is damaged and one repair round mends it', () => {
     const old = store.blank(); masterAll(old, bw); Object.assign(old.words[bw[1].w], { rl: 1, gp: 0, md: T }, { rl: 1, gp: 0, md: T, rp: T }); Object.assign(old.words[bw[3].w], { rl: 1, gp: 0, md: T });
     const st = store.migrate(store.parseSave(JSON.stringify(old))), b = V.buildingInfo(st, data, g0, T + 1);
