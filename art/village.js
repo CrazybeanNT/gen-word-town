@@ -449,7 +449,7 @@ function mix(c, a, nb) {
 
 function tent(g) {
   add(g, PAPER, pg(g, [-20, 8, 0, -28, 20, 8])); add(g, 'sh', pg(g, [0, -28, 20, 8, 5, 8])); add(g, 'k', pg(g, [-6, 8, 0, -9, 6, 8]));
-  ln(g, [0, -28, 0, -42]); add(g, RED, pg(g, [0, -42, 12, -38.5, 0, -35])); add(g, YELLOW, pg(g, [24, 10, 29, -3, 34, 10]));
+  add(g, YELLOW, pg(g, [24, 10, 29, -3, 34, 10]));
 }
 function sign(g) { ln(g, [0, 2, 0, -13]); add(g, PAPER, pg(g, [-9, -22, 9, -22, 9, -12, -9, -12])); }
 
