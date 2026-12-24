@@ -1,16 +1,26 @@
-// Offline support. App files and data: served from cache, refreshed in the background (new versions show on next launch).
+// Offline support. Each version's app files are cached whole when its worker installs, and always served from there.
 // Audio: cached the first time it plays, then served from cache.
-const CACHE = 'wordtown-v33', AUDIO = 'wordtown-audio';
+// The cache name has an underscore because v33's Update button deletes every "wordtown-" cache except the audio.
+const CACHE = 'wordtown_v34', AUDIO = 'wordtown-audio', V = CACHE.split('_v')[1];
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'fonts/bricolage-latin.woff2', 'fonts/bricolage-latin-ext.woff2',
   'data/words.json', 'data/groups.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
-  'js/main.js', 'js/art.js', 'js/audio.js', 'js/constants.js', 'js/data.js', 'js/days.js', 'js/map.js', 'js/placement.js', 'js/scheduler.js',
+  'js/guard.js', 'js/main.js', 'js/art.js', 'js/audio.js', 'js/constants.js', 'js/data.js', 'js/days.js', 'js/map.js', 'js/placement.js', 'js/scheduler.js',
   'js/session.js', 'js/update.js', 'js/store.js', 'js/streak.js', 'js/ui.js', 'js/village.js', 'js/xp.js', 'js/quill.js', 'js/seals.js', 'js/boss.js', 'js/epic.js', 'js/vendor/femto-fsrs.js',
   'js/screens/bank.js', 'js/screens/collection.js', 'js/screens/home.js', 'js/screens/placement.js', 'js/screens/play.js', 'js/screens/reward.js', 'js/screens/stats.js', 'js/screens/town.js'];
+// Safari kills the old worker's unfinished requests when a new one takes over, which left a loading page blank. So a new
+// worker waits until the app is closed or the Update button asks for it. One missing file fails the install: the old version stays.
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    // ?v= also gets past GitHub's edge cache, which can hold an old file for ten minutes after a release
+    await (await caches.open(CACHE)).addAll(SHELL.map(u => new Request(u + '?v=' + V, { cache: 'reload' })));
+    // v33 and older reload without asking a waiting worker. Their cache still holding index.html means Update has not been
+    // pressed, so nothing is loading: take over now, and the press then loads everything from this cache.
+    for (const k of await caches.keys()) if (k.startsWith('wordtown-v') && await (await caches.open(k)).match('index.html')) return self.skipWaiting();
+  })());
 });
+self.addEventListener('message', e => { if (e.data === 'activate') self.skipWaiting(); });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('wordtown-') && k !== CACHE && k !== AUDIO).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^wordtown[-_]v\d/.test(k) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
@@ -19,10 +29,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(AUDIO).then(c => c.match(req).then(hit => hit || fetch(req).then(res => { if (res.ok) c.put(req, res.clone()); return res; }))));
     return;
   }
-  e.respondWith(caches.open(CACHE).then(c => c.match(req, { ignoreSearch: true }).then(hit => {
-    // revalidate past the HTTP cache, so the Update button's reload gets the new files at once
-    const net = fetch(req.url, { cache: 'no-cache' }).then(res => { if (res.ok) c.put(req, res.clone()); return res; });
-    if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
-    return net;
-  })));
+  const v = url.searchParams.get('v'), net = () => fetch(req.url, { cache: 'no-cache' });
+  if (v && v !== V) return e.respondWith(net()); // a page of another version never gets this version's files
+  e.respondWith(caches.open(CACHE).then(c => c.match(req, { ignoreSearch: true })).then(hit => hit || net()));
 });

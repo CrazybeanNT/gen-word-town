@@ -45,7 +45,8 @@
    ],
    "root": "fac · to do",
    "clue": "Too easily done to have real depth",
-   "parts": "fac (do) + -ile (able) = easy to do"
+   "parts": "fac (do) + -ile (able) = easy to do",
+   "hook": "FAST-ile: a fast answer that skips the hard part."
   },
   {
    "w": "factotum",
@@ -71,6 +72,10 @@
     {
      "w": "facsimile",
      "m": "an exact copy"
+    },
+    {
+     "w": "peon",
+     "m": "a lowly, unskilled worker"
     }
    ],
    "gaps": [
@@ -79,7 +84,8 @@
    ],
    "root": "fac · to do",
    "clue": "Hired to do every kind of job",
-   "parts": "fac (do) + totum (all) = do all"
+   "parts": "fac (do) + totum (all) = do all",
+   "hook": "Fac-TOTE-um: totes bags, fixes taps, walks the dog, everything."
   },
   {
    "w": "munificent",
@@ -122,6 +128,14 @@
     {
      "w": "magnificent",
      "m": "impressive and splendid"
+    },
+    {
+     "w": "lavish",
+     "m": "rich, costly and plentiful"
+    },
+    {
+     "w": "prodigal",
+     "m": "wastefully extravagant with money"
     }
    ],
    "gaps": [
@@ -130,7 +144,8 @@
    ],
    "root": "fic · making",
    "clue": "Makes gifts freely and lavishly",
-   "parts": "muni (gift) + fic (making) = gift-making"
+   "parts": "muni (gift) + fic (making) = gift-making",
+   "hook": "MONEY + magNIFICENT: the MU-NIFICENT man gives away sackfuls."
   },
   {
    "w": "prolific",
@@ -177,7 +192,8 @@
    ],
    "root": "fic · making",
    "clue": "Makes offspring or work in great numbers",
-   "parts": "proli (offspring) + fic (making) = making offspring"
+   "parts": "proli (offspring) + fic (making) = making offspring",
+   "hook": "PROLIFIC rabbits: two on Monday, twenty by June."
   },
   {
    "w": "soporific",
@@ -224,7 +240,8 @@
    ],
    "root": "fic · making",
    "clue": "Makes you drowsy and ready to nod off",
-   "parts": "sopor (deep sleep) + fic (making) = sleep-making"
+   "parts": "sopor (deep sleep) + fic (making) = sleep-making",
+   "hook": "SOFA-rific: one minute on the sofa and you're asleep."
   },
   {
    "w": "efficacious",
@@ -267,7 +284,8 @@
    ],
    "root": "fic · to do",
    "clue": "Does what it was meant to do",
-   "parts": "ef- (out) + fic (do) = able to bring about"
+   "parts": "ef- (out) + fic (do) = able to bring about",
+   "hook": "One spoonful and the hiccups stop: what an EFF-icacious EFFect!"
   },
   {
    "w": "artifice",
@@ -314,7 +332,8 @@
    ],
    "root": "fic · making",
    "clue": "Skilled making used to trick people",
-   "parts": "arti (skill) + fic (making) = skilled making"
+   "parts": "arti (skill) + fic (making) = skilled making",
+   "hook": "ART-if-ICE: \"Diamonds!\" he says. It's painted ice."
   },
   {
    "w": "counterfeit",
@@ -361,7 +380,8 @@
    ],
    "root": "feit · made",
    "clue": "Made as a copy to pass for the real thing",
-   "parts": "counter- (against) + feit (made) = made in imitation"
+   "parts": "counter- (against) + feit (made) = made in imitation",
+   "hook": "COUNTER-feit: held up at the shop counter, it's fake."
   },
   {
    "w": "surfeit",
@@ -408,7 +428,8 @@
    ],
    "root": "feit · done",
    "clue": "Something overdone; far too much",
-   "parts": "sur- (over) + feit (done) = overdone"
+   "parts": "sur- (over) + feit (done) = overdone",
+   "hook": "SURF-eit: drowning under a wave of leftover pizza. Too much!"
   },
   {
    "w": "rarefied",
@@ -452,7 +473,8 @@
    "gaps": [
     "At the summit, the thin, ___ air left the climbers gasping with every step.",
     "She moved in ___ circles of private jets, exclusive clubs and invitation-only dinners."
-   ]
+   ],
+   "hook": "RARE-fied: rare air at the top, rare people too."
   },
   {
    "w": "omniscient",
@@ -499,7 +521,8 @@
    ],
    "root": "sci · to know",
    "clue": "Knows all there is to know",
-   "parts": "omni (all) + sci (knowing) = all-knowing"
+   "parts": "omni (all) + sci (knowing) = all-knowing",
+   "hook": "\"OM,\" hums the guru who knows everything: OM-niscient."
   },
   {
    "w": "prescient",
@@ -533,7 +556,8 @@
    ],
    "root": "sci · to know",
    "clue": "Knows what's coming before it happens",
-   "parts": "pre- (before) + sci (knowing) = knowing beforehand"
+   "parts": "pre- (before) + sci (knowing) = knowing beforehand",
+   "hook": "PRESS-cient: she read tomorrow's press today."
   },
   {
    "w": "subconscious",
@@ -576,7 +600,8 @@
    ],
    "root": "sci · to know",
    "clue": "Below what the mind knows it knows",
-   "parts": "sub- (below) + con- (with) + sci (know) = below awareness"
+   "parts": "sub- (below) + con- (with) + sci (know) = below awareness",
+   "hook": "SUB-CONSCIOUS: a SUBmarine of thoughts under your waking mind."
   },
   {
    "w": "conscientious",
@@ -615,6 +640,14 @@
     {
      "w": "conscious",
      "m": "aware; awake"
+    },
+    {
+     "w": "prudent",
+     "m": "wise and careful about the future"
+    },
+    {
+     "w": "circumspect",
+     "m": "cautious; careful to weigh risks"
     }
    ],
    "gaps": [
@@ -623,7 +656,8 @@
    ],
    "root": "sci · to know",
    "clue": "Led by inner knowing to do work well",
-   "parts": "con- (with) + sci (know) = knowing within oneself"
+   "parts": "con- (with) + sci (know) = knowing within oneself",
+   "hook": "CONSCIENCE-tious: her conscience makes her dust behind fridges."
   },
   {
    "w": "pseudoscience",
@@ -662,7 +696,8 @@
    ],
    "root": "scien · knowledge",
    "clue": "Fake knowledge dressed up as real research",
-   "parts": "pseudo- (false) + scien (knowledge) = false knowledge"
+   "parts": "pseudo- (false) + scien (knowledge) = false knowledge",
+   "hook": "SUE-do-SCIENCE: \"Sue's crystals cure everything!\" Any proof?"
   },
   {
    "w": "plebiscite",
@@ -692,7 +727,8 @@
    ],
    "root": "scit · decree",
    "clue": "A decree voted on by all the common people",
-   "parts": "plebi (common people) + scit (decree) = people's decree"
+   "parts": "plebi (common people) + scit (decree) = people's decree",
+   "hook": "PLEB-iscite: every last pleb gets a vote on it."
   },
   {
    "w": "conscience-stricken",
@@ -743,7 +779,8 @@
    ],
    "root": "sci · to know",
    "clue": "Struck by an inner knowing that you did wrong",
-   "parts": "con- (with) + sci (know) + stricken = hit by inner knowledge"
+   "parts": "con- (with) + sci (know) + stricken = hit by inner knowledge",
+   "hook": "STRUCK by his CONSCIENCE, he returns the stolen biscuit, crying."
   },
   {
    "w": "unconscionable",
@@ -782,6 +819,38 @@
     {
      "w": "unconscious",
      "m": "not awake or aware"
+    },
+    {
+     "w": "execrable",
+     "m": "extremely bad or unpleasant"
+    },
+    {
+     "w": "despicable",
+     "m": "deserving hatred and contempt"
+    },
+    {
+     "w": "egregious",
+     "m": "outstandingly bad; shocking"
+    },
+    {
+     "w": "diabolical",
+     "m": "devilishly wicked; or appallingly bad"
+    },
+    {
+     "w": "repugnant",
+     "m": "extremely distasteful; disgusting"
+    },
+    {
+     "w": "obnoxious",
+     "m": "extremely unpleasant or annoying"
+    },
+    {
+     "w": "outrageous",
+     "m": "shockingly bad"
+    },
+    {
+     "w": "shocking",
+     "m": "causing outrage"
     }
    ],
    "gaps": [
@@ -790,7 +859,8 @@
    ],
    "root": "sci · to know",
    "clue": "No one who knows right from wrong would allow it",
-   "parts": "un- (not) + con- (with) + sci (know) = against inner knowing"
+   "parts": "un- (not) + con- (with) + sci (know) = against inner knowing",
+   "hook": "Un-CONSCIENCE-able: $50 for water in a heatwave. Shameless!"
   },
   {
    "w": "stream-of-consciousness",
@@ -824,7 +894,8 @@
    ],
    "root": "sci · to know",
    "clue": "Writing that tracks the knowing mind's flow",
-   "parts": "stream of + con- (with) + sci (know) = flow of awareness"
+   "parts": "stream of + con- (with) + sci (know) = flow of awareness",
+   "hook": "\"Tea... rain... did I lock up...\" A STREAM of thoughts."
   },
   {
    "w": "scientism",
@@ -849,7 +920,8 @@
    ],
    "root": "scien · knowledge",
    "clue": "Belief that lab knowledge can answer everything",
-   "parts": "scien (knowledge) + -ism (belief) = belief in knowledge"
+   "parts": "scien (knowledge) + -ism (belief) = belief in knowledge",
+   "hook": "SCIENCE-ism: he wants a lab test for true love."
   },
   {
    "w": "equivocate",
@@ -887,7 +959,8 @@
    ],
    "root": "voc · to call",
    "clue": "Calls it both ways to avoid committing",
-   "parts": "equi (equal) + voc (call) = call equally both ways"
+   "parts": "equi (equal) + voc (call) = call equally both ways",
+   "hook": "E-QUIVER-cate: he quivers, \"Maybe, sort of, it depends...\""
   },
   {
    "w": "vociferous",
@@ -934,7 +1007,8 @@
    ],
    "root": "voci · voice",
    "clue": "Brings out a loud voice for their views",
-   "parts": "voci (voice) + fer (carry) = carrying the voice"
+   "parts": "voci (voice) + fer (carry) = carrying the voice",
+   "hook": "VOICE-iferous: a voice so loud the pigeons leave."
   },
   {
    "w": "irrevocable",
@@ -981,7 +1055,8 @@
    ],
    "root": "voc · to call",
    "clue": "Can never be called back",
-   "parts": "ir- (not) + re- (back) + voc (call) = not to be called back"
+   "parts": "ir- (not) + re- (back) + voc (call) = not to be called back",
+   "hook": "Ir-REV-ocable: you've revved off the cliff. No reversing."
   },
   {
    "w": "evocative",
@@ -1011,6 +1086,10 @@
     {
      "w": "provocative",
      "m": "meant to cause a reaction"
+    },
+    {
+     "w": "poignant",
+     "m": "deeply moving; touchingly sad"
     }
    ],
    "gaps": [
@@ -1019,7 +1098,8 @@
    ],
    "root": "voc · to call",
    "clue": "Calls up strong memories or pictures",
-   "parts": "e- (out) + voc (call) = calling out"
+   "parts": "e- (out) + voc (call) = calling out",
+   "hook": "One sniff of sunscreen EVOKES childhood beaches: so EVOC-ative."
   },
   {
    "w": "avocation",
@@ -1050,14 +1130,20 @@
      "m": "your main calling or career"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "metier",
+     "m": "a calling or field you excel in"
+    }
+   ],
    "gaps": [
     "He worked as an accountant, but fixing old clocks was his true ___, done for love not money.",
     "For her weekend ___, the surgeon built model ships, a pastime she'd had since childhood."
    ],
    "root": "voc · to call",
    "clue": "Something that calls you away from work",
-   "parts": "a- (away) + voc (call) = a calling away"
+   "parts": "a- (away) + voc (call) = a calling away",
+   "hook": "AVO-cation: growing avocados at weekends, just for fun."
   },
   {
    "w": "convocation",
@@ -1086,7 +1172,8 @@
    ],
    "root": "voc · to call",
    "clue": "A big formal gathering called together",
-   "parts": "con- (together) + voc (call) = calling together"
+   "parts": "con- (together) + voc (call) = calling together",
+   "hook": "CONVOY-cation: a convoy of graduates fills the great hall."
   },
   {
    "w": "vocation",
@@ -1121,7 +1208,8 @@
    ],
    "root": "voc · to call",
    "clue": "Work you feel called to do",
-   "parts": "voc (call) + -ation (act of) = a calling"
+   "parts": "voc (call) + -ation (act of) = a calling",
+   "hook": "Rhymes with VACATION: a VOCATION never feels like work."
   },
   {
    "w": "unequivocal",
@@ -1160,6 +1248,30 @@
     {
      "w": "equivocate",
      "m": "speak vaguely to dodge"
+    },
+    {
+     "w": "incontrovertible",
+     "m": "impossible to deny or dispute"
+    },
+    {
+     "w": "peremptory",
+     "m": "insisting on instant obedience; brusque"
+    },
+    {
+     "w": "indisputable",
+     "m": "cannot be questioned"
+    },
+    {
+     "w": "irrefutable",
+     "m": "cannot be proved wrong"
+    },
+    {
+     "w": "undeniable",
+     "m": "cannot be denied"
+    },
+    {
+     "w": "unquestionable",
+     "m": "beyond doubt"
     }
    ],
    "gaps": [
@@ -1168,7 +1280,8 @@
    ],
    "root": "voc · to call",
    "clue": "Called one way only; leaves no doubt",
-   "parts": "un- (not) + equi (equal) + voc (call) = not called two ways"
+   "parts": "un- (not) + equi (equal) + voc (call) = not called two ways",
+   "hook": "Un-e-QUIVER-cal: not one quiver in her voice: \"No.\""
   },
   {
    "w": "vouchsafe",
@@ -1215,7 +1328,8 @@
    ],
    "root": "vouch · guarantee",
    "clue": "Grant as a favour, as if guaranteeing it",
-   "parts": "vouch (guarantee) + safe = guarantee as safe"
+   "parts": "vouch (guarantee) + safe = guarantee as safe",
+   "hook": "VOUCHER-safe: his lordship kindly grants you a voucher."
   },
   {
    "w": "invocation",
@@ -1249,7 +1363,8 @@
    ],
    "root": "voc · to call",
    "clue": "Calling on a god or power for help",
-   "parts": "in- (on) + voc (call) = calling upon"
+   "parts": "in- (on) + voc (call) = calling upon",
+   "hook": "IN-vocation: \"Come IN, Zeus, we need a hand!\""
   },
   {
    "w": "inquisitive",
@@ -1296,7 +1411,8 @@
    ],
    "root": "quis · to seek",
    "clue": "Always seeking to find things out",
-   "parts": "in- (into) + quis (seek) = seeking into"
+   "parts": "in- (into) + quis (seek) = seeking into",
+   "hook": "In-QUIZ-itive: every chat with her is a quiz."
   },
   {
    "w": "abrogate",
@@ -1351,7 +1467,8 @@
    ],
    "root": "rog · to ask",
    "clue": "Formally ask a law away; cancel it",
-   "parts": "ab- (away) + rog (ask) = ask away; repeal"
+   "parts": "ab- (away) + rog (ask) = ask away; repeal",
+   "hook": "Abro-GATE: the old law gets thrown out the gate."
   },
   {
    "w": "derogatory",
@@ -1395,7 +1512,8 @@
    "gaps": [
     "The coach apologised for his ___ remarks about the young goalkeeper's size and skill.",
     "The ___ nickname mocked his accent and his weight, and the boy went red with shame."
-   ]
+   ],
+   "hook": "De-ROGUE-atory: calls everyone a rogue, a rat, a nobody."
   },
   {
    "w": "prerogative",
@@ -1428,7 +1546,8 @@
    ],
    "root": "rog · to ask",
    "clue": "The right to be asked first; a privilege",
-   "parts": "pre- (before) + rog (ask) = asked first"
+   "parts": "pre- (before) + rog (ask) = asked first",
+   "hook": "PRE-rogative: the queen boards PRE everybody else. Her right."
   },
   {
    "w": "exquisite",
@@ -1463,6 +1582,18 @@
     {
      "w": "requisite",
      "m": "required, needed"
+    },
+    {
+     "w": "sumptuous",
+     "m": "splendid and expensive-looking"
+    },
+    {
+     "w": "decadent",
+     "m": "self-indulgent; luxurious to excess"
+    },
+    {
+     "w": "epicurean",
+     "m": "devoted to fine food and pleasure"
     }
    ],
    "gaps": [
@@ -1471,7 +1602,8 @@
    ],
    "root": "quisit · sought",
    "clue": "So finely made it's sought out above all",
-   "parts": "ex- (out) + quisit (sought) = sought out"
+   "parts": "ex- (out) + quisit (sought) = sought out",
+   "hook": "Have a SQUIZ at this vase: ex-QUIS-ite!"
   },
   {
    "w": "surrogate",
@@ -1504,7 +1636,8 @@
    ],
    "root": "rog · to ask",
    "clue": "Asked to stand in for someone else",
-   "parts": "sur- (under, from sub-) + rog (ask) = chosen as stand-in"
+   "parts": "sur- (under, from sub-) + rog (ask) = chosen as stand-in",
+   "hook": "SORRY-gate: \"Sorry, the star's ill. I'm her stand-in.\""
   },
   {
    "w": "arrogance",
@@ -1543,6 +1676,10 @@
     {
      "w": "self-confidence",
      "m": "trust in your own abilities"
+    },
+    {
+     "w": "chutzpah",
+     "m": "shameless nerve; cheeky boldness"
     }
    ],
    "gaps": [
@@ -1551,7 +1688,8 @@
    ],
    "root": "rog · to ask, claim",
    "clue": "Asking for yourself far more than your due",
-   "parts": "ar- (to) + rog (ask, claim) = claiming for oneself"
+   "parts": "ar- (to) + rog (ask, claim) = claiming for oneself",
+   "hook": "ARROW-gance: a man with arrows pointing at himself."
   },
   {
    "w": "requisite",
@@ -1598,7 +1736,8 @@
    ],
    "root": "quisit · sought",
    "clue": "Sought because the job can't do without it",
-   "parts": "re- (again) + quisit (sought) = sought for, needed"
+   "parts": "re- (again) + quisit (sought) = sought for, needed",
+   "hook": "REQUI-SITE: the building SITE REQUIres a hard hat."
   },
   {
    "w": "prorogue",
@@ -1637,7 +1776,8 @@
    ],
    "root": "rog · to ask",
    "clue": "Ask parliament to pause, not to dissolve",
-   "parts": "pro- (forward) + rog (ask) = ask to put off; defer"
+   "parts": "pro- (forward) + rog (ask) = ask to put off; defer",
+   "hook": "Pro-ROGUE: a rogue leader presses pause on parliament."
   },
   {
    "w": "interrogate",
@@ -1675,7 +1815,8 @@
    ],
    "root": "rog · to ask",
    "clue": "Ask again and again, close and hard",
-   "parts": "inter- (between) + rog (ask) = to question"
+   "parts": "inter- (between) + rog (ask) = to question",
+   "hook": "In-TERROR-gate: in terror under the lamp: \"Where were you?\""
   },
   {
    "w": "abjure",
@@ -1726,7 +1867,8 @@
    ],
    "root": "jur · to swear",
    "clue": "Swear off a belief or claim for good",
-   "parts": "ab- (away) + jur (swear) = swear away"
+   "parts": "ab- (away) + jur (swear) = swear away",
+   "hook": "Ab-JURY: before the jury, he swears off his old claim."
   },
   {
    "w": "perjury",
@@ -1756,7 +1898,8 @@
    ],
    "root": "jur · to swear",
    "clue": "Swearing an oath in court, then lying",
-   "parts": "per- (wrongly) + jur (swear) = false swearing"
+   "parts": "per- (wrongly) + jur (swear) = false swearing",
+   "hook": "PURR-JURY: the cat swears in court: \"What fish?\""
   },
   {
    "w": "jurist",
@@ -1790,7 +1933,8 @@
    ],
    "root": "jur · law",
    "clue": "Someone deeply learned in the law",
-   "parts": "jur (law) + -ist (expert) = law expert"
+   "parts": "jur (law) + -ist (expert) = law expert",
+   "hook": "JURY-ist: she knows more law than twelve juries."
   },
   {
    "w": "sub-judice",
@@ -1815,7 +1959,8 @@
    ],
    "root": "judic · judge",
    "clue": "Still under a judge, so not for public talk",
-   "parts": "sub (under) + judic (judge) = under a judge"
+   "parts": "sub (under) + judic (judge) = under a judge",
+   "hook": "Sub-JUD-ICE: on ice until the JUDge decides, so hush."
   },
   {
    "w": "jurisprudence",
@@ -1840,7 +1985,8 @@
    ],
    "root": "juris · of law",
    "clue": "Wisdom about the law itself; its theory",
-   "parts": "juris (of law) + prudence (wisdom) = wisdom of law"
+   "parts": "juris (of law) + prudence (wisdom) = wisdom of law",
+   "hook": "JURY'S-PRUDENCE: Prudence ponders why we have juries at all."
   },
   {
    "w": "injurious",
@@ -1891,7 +2037,8 @@
    ],
    "root": "jur · right, law",
    "clue": "Against what's right, so causing harm",
-   "parts": "in- (not) + jur (right) = against right"
+   "parts": "in- (not) + jur (right) = against right",
+   "hook": "INJURY-ous: juggling knives in the bath."
   },
   {
    "w": "conjure",
@@ -1934,7 +2081,8 @@
    ],
    "root": "jur · to swear",
    "clue": "Call up by a sworn spell, as if by magic",
-   "parts": "con- (together) + jur (swear) = swear together"
+   "parts": "con- (together) + jur (swear) = swear together",
+   "hook": "CON-jure: a con man pulls a rabbit from nothing."
   },
   {
    "w": "juridical",
@@ -1968,7 +2116,8 @@
    ],
    "root": "juri · law",
    "clue": "To do with the law and how it is carried out",
-   "parts": "juri (law) + dic (say) = declaring the law"
+   "parts": "juri (law) + dic (say) = declaring the law",
+   "hook": "JURI-dical: if it wears a wig and bangs a gavel."
   },
   {
    "w": "adjudicate",
@@ -1997,7 +2146,8 @@
    ],
    "root": "judic · judge",
    "clue": "Act as judge to settle a dispute",
-   "parts": "ad- (to) + judic (judge) = to judge"
+   "parts": "ad- (to) + judic (judge) = to judge",
+   "hook": "A-JUDGE-icate: two kids, one swing, Mum plays judge."
   },
   {
    "w": "judicious",
@@ -2044,7 +2194,8 @@
    ],
    "root": "judic · judge",
    "clue": "Shows the sound sense of a good judge",
-   "parts": "judic (judge) + -ious (full of) = full of judgement"
+   "parts": "judic (judge) + -ious (full of) = full of judgement",
+   "hook": "Ju-DISH-ious: wisely picks the one safe dish on the menu."
   },
   {
    "w": "mellifluous",
@@ -2090,7 +2241,8 @@
    ],
    "root": "flu · to flow",
    "clue": "Flowing like honey; sweet to hear",
-   "parts": "melli (honey) + flu (flow) = flowing like honey"
+   "parts": "melli (honey) + flu (flow) = flowing like honey",
+   "hook": "MELLOW-fluous: a mellow voice that flows like warm honey."
   },
   {
    "w": "superfluous",
@@ -2129,6 +2281,10 @@
     {
      "w": "superficial",
      "m": "on the surface; shallow"
+    },
+    {
+     "w": "inconsequential",
+     "m": "not important; trivial"
     }
    ],
    "gaps": [
@@ -2137,7 +2293,8 @@
    ],
    "root": "flu · to flow",
    "clue": "Overflowing; more than is needed",
-   "parts": "super- (over) + flu (flow) = overflowing"
+   "parts": "super- (over) + flu (flow) = overflowing",
+   "hook": "Super-FLOW-ous: the cup's full and you're still pouring."
   },
   {
    "w": "affluent",
@@ -2176,6 +2333,10 @@
     {
      "w": "effluent",
      "m": "liquid waste"
+    },
+    {
+     "w": "bourgeois",
+     "m": "middle-class and conventional"
     }
    ],
    "gaps": [
@@ -2184,7 +2345,8 @@
    ],
    "root": "flu · to flow",
    "clue": "With money flowing in freely; well off",
-   "parts": "af- (to) + flu (flow) = flowing towards"
+   "parts": "af- (to) + flu (flow) = flowing towards",
+   "hook": "Af-LOO-ent: so rich that even the loo is gold."
   },
   {
    "w": "fluidity",
@@ -2227,7 +2389,8 @@
    ],
    "root": "flu · to flow",
    "clue": "Flowing ease; ready to change shape",
-   "parts": "flu (flow) + -idity (state) = flowing state"
+   "parts": "flu (flow) + -idity (state) = flowing state",
+   "hook": "FLUID-ity: the dancer pours across the floor like water."
   },
   {
    "w": "confluence",
@@ -2266,7 +2429,8 @@
    ],
    "root": "flu · to flow",
    "clue": "Where two rivers or things run into one",
-   "parts": "con- (together) + flu (flow) = flowing together"
+   "parts": "con- (together) + flu (flow) = flowing together",
+   "hook": "Con-FLOW-ence: two rivers meet and flow as one."
   },
   {
    "w": "influx",
@@ -2308,7 +2472,8 @@
    ],
    "root": "flux · a flowing",
    "clue": "A big inward flow of people or things",
-   "parts": "in- (in) + flux (a flowing) = a flowing in"
+   "parts": "in- (in) + flux (a flowing) = a flowing in",
+   "hook": "IN-FLOCKS: the gates open and tourists pour in."
   },
   {
    "w": "flux",
@@ -2343,7 +2508,8 @@
    "gaps": [
     "Plans were in a state of ___, changing from one hour to the next.",
     "With the rules changing weekly, the whole industry was in ___ and nobody could plan ahead."
-   ]
+   ],
+   "hook": "FLUX: the menu FLips, shifts and changes every hour."
   },
   {
    "w": "fluctuate",
@@ -2381,7 +2547,8 @@
    ],
    "root": "fluct · wave",
    "clue": "Rise and fall like waves",
-   "parts": "fluct (wave) + -uate = move like a wave"
+   "parts": "fluct (wave) + -uate = move like a wave",
+   "hook": "Hot, cold, hot: the shower can't stop FLUC-tuating."
   },
   {
    "w": "fluvial",
@@ -2415,7 +2582,8 @@
    ],
    "root": "fluvi · river",
    "clue": "Of rivers and their flowing water",
-   "parts": "fluvi (river) + -al (of) = of a river"
+   "parts": "fluvi (river) + -al (of) = of a river",
+   "hook": "FLU-VIAL: a little vial of river water, tadpole included."
   },
   {
    "w": "effluent",
@@ -2453,7 +2621,8 @@
    ],
    "root": "flu · to flow",
    "clue": "Waste liquid that flows out",
-   "parts": "ef- (out) + flu (flow) = flowing out"
+   "parts": "ef- (out) + flu (flow) = flowing out",
+   "hook": "Ef-LOO-ent: what leaves the loo and fouls the river."
   },
   {
    "w": "nascent",
@@ -2504,7 +2673,8 @@
    ],
    "root": "nasc · to be born",
    "clue": "Being born; just starting to grow",
-   "parts": "nasc (be born) + -ent (-ing) = being born"
+   "parts": "nasc (be born) + -ent (-ing) = being born",
+   "hook": "NEIGH-scent: a newborn foal's first wobbly neigh."
   },
   {
    "w": "renaissance",
@@ -2547,7 +2717,8 @@
    ],
    "root": "naiss · birth",
    "clue": "A rebirth; a fresh flourishing",
-   "parts": "re- (again) + naiss (birth) = rebirth"
+   "parts": "re- (again) + naiss (birth) = rebirth",
+   "hook": "Re-NAY-sance: \"Vinyl's dead?\" \"Nay!\" It's back."
   },
   {
    "w": "innate",
@@ -2594,7 +2765,8 @@
    ],
    "root": "nat · born",
    "clue": "Born in you; part of you from the start",
-   "parts": "in- (in) + nat (born) = inborn"
+   "parts": "in- (in) + nat (born) = inborn",
+   "hook": "In-NATE: Nate was born with it IN him."
   },
   {
    "w": "cognate",
@@ -2637,7 +2809,8 @@
    ],
    "root": "gnat · born",
    "clue": "Born of the same parent; related",
-   "parts": "co- (together) + gnat (born) = born together"
+   "parts": "co- (together) + gnat (born) = born together",
+   "hook": "COG-nate: \"night\" and \"Nacht\", two cogs from one machine."
   },
   {
    "w": "nativity",
@@ -2676,7 +2849,8 @@
    ],
    "root": "nat · born",
    "clue": "A birth, above all the birth of Jesus",
-   "parts": "nat (born) + -ivity (state) = birth"
+   "parts": "nat (born) + -ivity (state) = birth",
+   "hook": "NATIVITY play: a tea-towel shepherd, a doll in the hay."
   },
   {
    "w": "naivete",
@@ -2723,7 +2897,8 @@
    ],
    "root": "naiv · natural, as born",
    "clue": "Fresh-born innocence; no worldly wisdom",
-   "parts": "naiv (natural, as born) + -ete (state) = natural state"
+   "parts": "naiv (natural, as born) + -ete (state) = natural state",
+   "hook": "Na-EVE-te: Eve believes the nice snake. Oh dear."
   },
   {
    "w": "neonatal",
@@ -2753,7 +2928,8 @@
    ],
    "root": "nat · born",
    "clue": "Of babies just born, in their first weeks",
-   "parts": "neo- (new) + nat (born) = newborn"
+   "parts": "neo- (new) + nat (born) = newborn",
+   "hook": "NEO-natal: brand-NEW babies, a whole ward wailing."
   },
   {
    "w": "nativism",
@@ -2778,7 +2954,8 @@
    ],
    "root": "nat · born",
    "clue": "Favouring those born here over newcomers",
-   "parts": "nat (born) + -ive (of) + -ism (policy) = native-first policy"
+   "parts": "nat (born) + -ive (of) + -ism (policy) = native-first policy",
+   "hook": "NATIVE-ism: \"Natives first! Newcomers, back on the boat.\""
   },
   {
    "w": "prenatal",
@@ -2817,7 +2994,8 @@
    ],
    "root": "nat · born",
    "clue": "Before the baby is born",
-   "parts": "pre- (before) + nat (born) = before birth"
+   "parts": "pre- (before) + nat (born) = before birth",
+   "hook": "PRE-natal: kicking Mum before even being born."
   },
   {
    "w": "preternatural",
@@ -2852,6 +3030,10 @@
     {
      "w": "supernatural",
      "m": "beyond the laws of nature"
+    },
+    {
+     "w": "peculiar",
+     "m": "belonging only to one person, place or group"
     }
    ],
    "gaps": [
@@ -2860,7 +3042,8 @@
    ],
    "root": "natur · nature",
    "clue": "Beyond what's normal in the world",
-   "parts": "preter- (beyond) + natur (nature) = beyond nature"
+   "parts": "preter- (beyond) + natur (nature) = beyond nature",
+   "hook": "Beyond NATURAL: the preter-NATURAL child never blinks."
   },
   {
    "w": "sanctimonious",
@@ -2898,7 +3081,8 @@
    ],
    "root": "sanct · holy",
    "clue": "Acting holier than everyone else",
-   "parts": "sanct (holy) + -imony (state) + -ous = full of holiness"
+   "parts": "sanct (holy) + -imony (state) + -ous = full of holiness",
+   "hook": "Sancti-MOANY-ous: moans about your sins from a high horse."
   },
   {
    "w": "sacrosanct",
@@ -2928,6 +3112,18 @@
     {
      "w": "sanctimonious",
      "m": "acting morally superior"
+    },
+    {
+     "w": "verboten",
+     "m": "forbidden; strictly not allowed"
+    },
+    {
+     "w": "taboo",
+     "m": "forbidden by social custom"
+    },
+    {
+     "w": "off-limits",
+     "m": "not to be touched or discussed"
     }
    ],
    "gaps": [
@@ -2936,7 +3132,8 @@
    ],
    "root": "sanct · made holy",
    "clue": "So holy no one may touch or change it",
-   "parts": "sacro (by a rite) + sanct (made holy) = holy by rite"
+   "parts": "sacro (by a rite) + sanct (made holy) = holy by rite",
+   "hook": "SACK-rosanct: touch it and you get the sack."
   },
   {
    "w": "sanctum",
@@ -2962,14 +3159,28 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "boudoir",
+     "m": "a woman's private bedroom or sitting room"
+    },
+    {
+     "w": "atelier",
+     "m": "an artist's or designer's workshop"
+    },
+    {
+     "w": "chamber",
+     "m": "a private room"
+    }
+   ],
    "gaps": [
     "Dad's shed is his private ___, and nobody dares enter without knocking.",
     "The inner ___ of the temple was closed to all but the high priest."
    ],
    "root": "sanct · holy",
    "clue": "A holy inner room; a private retreat",
-   "parts": "sanct (holy) + -um = a holy place"
+   "parts": "sanct (holy) + -um = a holy place",
+   "hook": "SANK-tum: he sank into his private den and locked it."
   },
   {
    "w": "sacrilege",
@@ -3016,7 +3227,8 @@
    ],
    "root": "sacri · sacred",
    "clue": "Stealing from or abusing what is holy",
-   "parts": "sacri (sacred) + leg (gather, steal) = stealing the sacred"
+   "parts": "sacri (sacred) + leg (gather, steal) = stealing the sacred",
+   "hook": "SACK-rilege: stuffing the holy candles into a sack."
   },
   {
    "w": "consecrate",
@@ -3058,7 +3270,8 @@
    ],
    "root": "secr · holy",
    "clue": "Declare something holy in a formal rite",
-   "parts": "con- (fully) + secr (holy) = make wholly holy"
+   "parts": "con- (fully) + secr (holy) = make wholly holy",
+   "hook": "Conse-CRATE: bless that crate and it becomes an altar."
   },
   {
    "w": "sanctify",
@@ -3105,7 +3318,8 @@
    ],
    "root": "sanct · holy",
    "clue": "Make holy, or treat as morally right",
-   "parts": "sanct (holy) + -ify (make) = make holy"
+   "parts": "sanct (holy) + -ify (make) = make holy",
+   "hook": "SAINT-ify: a sprinkle, a prayer, and now it's holy."
   },
   {
    "w": "execrable",
@@ -3144,12 +3358,61 @@
     {
      "w": "execrate",
      "m": "feel or express hatred for"
+    },
+    {
+     "w": "despicable",
+     "m": "deserving hatred and contempt"
+    },
+    {
+     "w": "unconscionable",
+     "m": "outrageously unfair or immoral"
+    },
+    {
+     "w": "egregious",
+     "m": "outstandingly bad; shocking"
+    },
+    {
+     "w": "diabolical",
+     "m": "devilishly wicked; or appallingly bad"
+    },
+    {
+     "w": "repugnant",
+     "m": "extremely distasteful; disgusting"
+    },
+    {
+     "w": "obnoxious",
+     "m": "extremely unpleasant or annoying"
+    },
+    {
+     "w": "vile",
+     "m": "wicked and disgusting"
+    },
+    {
+     "w": "loathsome",
+     "m": "causing hatred"
+    },
+    {
+     "w": "revolting",
+     "m": "causing disgust"
+    },
+    {
+     "w": "repulsive",
+     "m": "causing disgust"
+    },
+    {
+     "w": "abhorrent",
+     "m": "hateful, disgusting"
+    },
+    {
+     "w": "disgusting",
+     "m": "causing strong dislike"
     }
    ],
    "gaps": [
     "The hotel food was ___: the soup was cold, the fish was raw and the rice was burnt.",
     "His singing was ___; the audience winced and covered their ears."
-   ]
+   ],
+   "hook": "EGGS-ecrable: eggs boiled in cola. Truly terrible."
   },
   {
    "w": "sacristy",
@@ -3179,7 +3442,8 @@
    ],
    "root": "sacr · sacred",
    "clue": "The room where holy vessels are kept",
-   "parts": "sacr (sacred) + -isty (place) = room for sacred things"
+   "parts": "sacr (sacred) + -isty (place) = room for sacred things",
+   "hook": "SACKS-risty: sacks of holy robes and cups, backstage at church."
   },
   {
    "w": "sacrament",
@@ -3213,7 +3477,8 @@
    ],
    "root": "sacr · sacred",
    "clue": "A holy rite, like baptism",
-   "parts": "sacr (sacred) + -ament (means) = a sacred act"
+   "parts": "sacr (sacred) + -ament (means) = a sacred act",
+   "hook": "SACRA-MENT: the SACRed moMENT water touches the baby's head."
   },
   {
    "w": "desecrate",
@@ -3260,7 +3525,8 @@
    ],
    "root": "secr · holy",
    "clue": "Strip the holiness from something; spoil it",
-   "parts": "de- (undo) + secr (holy) = un-make holy"
+   "parts": "de- (undo) + secr (holy) = un-make holy",
+   "hook": "De-SACRED-ate: someone's spray-painted the tombs."
   },
   {
    "w": "cadence",
@@ -3298,7 +3564,8 @@
    ],
    "root": "cad · to fall",
    "clue": "The falling and rising of a voice or beat",
-   "parts": "cad (fall) + -ence = a falling"
+   "parts": "cad (fall) + -ence = a falling",
+   "hook": "KAY-DANCE: Kay's voice dances up and down."
   },
   {
    "w": "decadent",
@@ -3337,6 +3604,18 @@
     {
      "w": "decedent",
      "m": "a person who has died"
+    },
+    {
+     "w": "sumptuous",
+     "m": "splendid and expensive-looking"
+    },
+    {
+     "w": "extravagant",
+     "m": "spending or using far too much"
+    },
+    {
+     "w": "exquisite",
+     "m": "extremely beautiful and finely made"
     }
    ],
    "gaps": [
@@ -3345,7 +3624,8 @@
    ],
    "root": "cad · to fall",
    "clue": "Fallen into luxury and self-indulgence",
-   "parts": "de- (down) + cad (fall) = falling away"
+   "parts": "de- (down) + cad (fall) = falling away",
+   "hook": "DECK-adent: champagne on deck, chocolate in the bath."
   },
   {
    "w": "deciduous",
@@ -3375,7 +3655,8 @@
    ],
    "root": "cid · to fall",
    "clue": "Lets its leaves fall each year",
-   "parts": "de- (off) + cid (fall) = falling off"
+   "parts": "de- (off) + cid (fall) = falling off",
+   "hook": "De-SID-uous: every autumn, Sid the oak drops his leaves."
   },
   {
    "w": "casuistry",
@@ -3402,7 +3683,8 @@
    "gaps": [
     "His ___ was impressive: he twisted the rules until stealing the biscuits seemed like a kindness.",
     "The lawyer's ___ made a clear wrong sound acceptable, with clever arguments full of fine distinctions."
-   ]
+   ],
+   "hook": "CASE-uistry: the slick lawyer makes a case for stealing."
   },
   {
    "w": "occident",
@@ -3437,7 +3719,8 @@
    ],
    "root": "cid · to fall",
    "clue": "Where the sun falls: the West",
-   "parts": "oc- (toward) + cid (fall) = where the sun falls"
+   "parts": "oc- (toward) + cid (fall) = where the sun falls",
+   "hook": "By OCCIDENT, not ACCIDENT, the sun sets in the West."
   },
   {
    "w": "occidental",
@@ -3476,7 +3759,8 @@
    ],
    "root": "cid · to fall",
    "clue": "Western, from the lands of the setting sun",
-   "parts": "oc- (toward) + cid (fall) + -al = of the sunset"
+   "parts": "oc- (toward) + cid (fall) + -al = of the sunset",
+   "hook": "OX-idental: oxen pulling wagons out West."
   },
   {
    "w": "cadaverous",
@@ -3519,6 +3803,14 @@
     {
      "w": "cavernous",
      "m": "huge and hollow"
+    },
+    {
+     "w": "wizened",
+     "m": "shrivelled and wrinkled with age"
+    },
+    {
+     "w": "consumptive",
+     "m": "suffering from tuberculosis (old use)"
     }
    ],
    "gaps": [
@@ -3527,7 +3819,8 @@
    ],
    "root": "cad · to fall",
    "clue": "Pale and thin, like one fallen dead",
-   "parts": "cad (fall) + -averous = like a fallen body"
+   "parts": "cad (fall) + -averous = like a fallen body",
+   "hook": "CADAVER-ous: so pale the undertaker measured him up."
   },
   {
    "w": "recidivist",
@@ -3556,7 +3849,8 @@
    ],
    "root": "cid · to fall",
    "clue": "Keeps falling back into crime",
-   "parts": "re- (back) + cid (fall) = falling back"
+   "parts": "re- (back) + cid (fall) = falling back",
+   "hook": "Re-SID-ivist: Sid's out of jail. Sid's back in jail."
   },
   {
    "w": "cascade",
@@ -3587,6 +3881,18 @@
     {
      "w": "cadence",
      "m": "rhythm of rise and fall"
+    },
+    {
+     "w": "deluge",
+     "m": "a heavy flood or downpour"
+    },
+    {
+     "w": "barrage",
+     "m": "a heavy burst of gunfire; or a flood of something"
+    },
+    {
+     "w": "flood",
+     "m": "an overwhelming amount"
     }
    ],
    "gaps": [
@@ -3595,7 +3901,8 @@
    ],
    "root": "casc · to fall",
    "clue": "Water falling in steps; a rush of things",
-   "parts": "casc (fall) + -ade = a falling"
+   "parts": "casc (fall) + -ade = a falling",
+   "hook": "CASK-ade: one cask tips, then all tumble downstairs."
   },
   {
    "w": "cadenza",
@@ -3620,7 +3927,8 @@
    ],
    "root": "cad · to fall",
    "clue": "A showy solo just before the tune's final fall",
-   "parts": "cad (fall) + -enza = the falling close"
+   "parts": "cad (fall) + -enza = the falling close",
+   "hook": "Ca-FRENZY-a: the orchestra stops while the violinist goes wild."
   },
   {
    "w": "levity",
@@ -3655,14 +3963,20 @@
      "m": "formal seriousness"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
+    }
+   ],
    "gaps": [
     "A little ___ helped at the funeral, when his joke about Grandpa's socks made everyone smile.",
     "The judge frowned on any ___ in his courtroom and told the jokers to be serious."
    ],
    "root": "lev · light",
    "clue": "Lightness about serious things; humour",
-   "parts": "lev (light) + -ity (state) = lightness"
+   "parts": "lev (light) + -ity (state) = lightness",
+   "hook": "LEV-ity: Uncle Lev gets the giggles at funerals."
   },
   {
    "w": "alleviate",
@@ -3701,6 +4015,10 @@
     {
      "w": "elevate",
      "m": "raise up"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
     }
    ],
    "gaps": [
@@ -3709,7 +4027,8 @@
    ],
    "root": "lev · to lighten",
    "clue": "Lighten a pain or problem",
-   "parts": "al- (to) + lev (lighten) = to lighten"
+   "parts": "al- (to) + lev (lighten) = to lighten",
+   "hook": "Al-LEAVE-iate: take a pill and the headache leaves."
   },
   {
    "w": "leaven",
@@ -3731,14 +4050,20 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
+    }
+   ],
    "gaps": [
     "She added a few jokes to ___ the heavy speech and lift the mood.",
     "Yeast will ___ the dough, making the bread rise and turn light and airy."
    ],
    "root": "leav · to raise, lighten",
    "clue": "Lighten, as yeast lifts dough",
-   "parts": "leav (raise) + -en = a raising agent"
+   "parts": "leav (raise) + -en = a raising agent",
+   "hook": "eLEVEN jokes LEAVEN a boring speech."
   },
   {
    "w": "grievous",
@@ -3773,14 +4098,24 @@
      "m": "of little importance"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "egregious",
+     "m": "outstandingly bad; shocking"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
+    }
+   ],
    "gaps": [
     "He suffered ___ injuries in the crash and spent months in hospital.",
     "Forgetting to lock the vault was a ___ mistake that cost the bank millions."
    ],
    "root": "griev · weigh down",
    "clue": "Heavy with harm; very serious",
-   "parts": "griev (weigh down) + -ous (full of) = full of heaviness"
+   "parts": "griev (weigh down) + -ous (full of) = full of heaviness",
+   "hook": "GRIEVE-ous: a blow so bad the whole town grieves."
   },
   {
    "w": "levee",
@@ -3806,6 +4141,10 @@
     {
      "w": "levy",
      "m": "a tax or charge"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
     }
    ],
    "gaps": [
@@ -3814,7 +4153,8 @@
    ],
    "root": "lev · to raise",
    "clue": "A raised bank holding back a flood",
-   "parts": "lev (raise) + -ee (-ed) = a raised thing"
+   "parts": "lev (raise) + -ee (-ed) = a raised thing",
+   "hook": "LEVEL-ee: river level rising? The wall keeps us dry."
   },
   {
    "w": "gravitas",
@@ -3849,14 +4189,32 @@
      "m": "lack of seriousness"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "equanimity",
+     "m": "calmness, esp. under stress"
+    },
+    {
+     "w": "aplomb",
+     "m": "calm self-assurance, esp. when tested"
+    },
+    {
+     "w": "cachet",
+     "m": "prestige that makes something admired"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
+    }
+   ],
    "gaps": [
     "With his deep voice and silver hair, the old presenter spoke with real ___.",
     "A grey suit and a calm manner gave the new principal the ___ she needed to quiet the hall."
    ],
    "root": "grav · heavy",
    "clue": "Weighty, dignified seriousness",
-   "parts": "grav (heavy) + -itas (quality) = heaviness"
+   "parts": "grav (heavy) + -itas (quality) = heaviness",
+   "hook": "GRAVE-itas: face like a grave, voice like a judge."
   },
   {
    "w": "gravitate",
@@ -3882,6 +4240,14 @@
     {
      "w": "gravitas",
      "m": "serious, dignified manner"
+    },
+    {
+     "w": "meander",
+     "m": "follow a winding course; wander aimlessly"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
     }
    ],
    "gaps": [
@@ -3890,7 +4256,8 @@
    ],
    "root": "grav · heavy",
    "clue": "Be pulled toward, as weight is to earth",
-   "parts": "grav (heavy) + -itate = move by weight"
+   "parts": "grav (heavy) + -itate = move by weight",
+   "hook": "GRAVITY-tate: as if by gravity, parties drift to the kitchen."
   },
   {
    "w": "aggravate",
@@ -3933,6 +4300,10 @@
     {
      "w": "aggrieved",
      "m": "resentful at unfair treatment"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
     }
    ],
    "gaps": [
@@ -3941,7 +4312,8 @@
    ],
    "root": "grav · heavy",
    "clue": "Make a problem heavier; make it worse",
-   "parts": "ag- (to) + grav (heavy) = make heavier"
+   "parts": "ag- (to) + grav (heavy) = make heavier",
+   "hook": "AGGRO-vate: scratch that bite and it gets aggro."
   },
   {
    "w": "aggrieved",
@@ -3976,6 +4348,18 @@
     {
      "w": "aggravated",
      "m": "made worse; annoyed"
+    },
+    {
+     "w": "belligerent",
+     "m": "hostile; or (of a nation) engaged in war"
+    },
+    {
+     "w": "dejected",
+     "m": "sad and dispirited"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
     }
    ],
    "gaps": [
@@ -3984,7 +4368,8 @@
    ],
    "root": "griev · weigh down",
    "clue": "Weighed down by unfair treatment; resentful",
-   "parts": "ag- (to) + griev (weigh down) = weighed down"
+   "parts": "ag- (to) + griev (weigh down) = weighed down",
+   "hook": "A-GRIEVED: still grieving the promotion they gave his cousin."
   },
   {
    "w": "levitate",
@@ -4010,6 +4395,10 @@
     {
      "w": "levity",
      "m": "joking at a serious time"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
     }
    ],
    "gaps": [
@@ -4018,7 +4407,8 @@
    ],
    "root": "lev · light",
    "clue": "Become light enough to float in the air",
-   "parts": "lev (light) + -itate = make light"
+   "parts": "lev (light) + -itate = make light",
+   "hook": "LEVITATE: going up like an eLEVATor, minus the elevator."
   },
   {
    "w": "pedestrian",
@@ -4069,7 +4459,8 @@
    ],
    "root": "ped · foot",
    "clue": "Plodding on foot, so dull and ordinary",
-   "parts": "ped (foot) + -estrian (of) = going on foot, not riding"
+   "parts": "ped (foot) + -estrian (of) = going on foot, not riding",
+   "hook": "A PEDESTRIAN film: like watching someone walk to work."
   },
   {
    "w": "impede",
@@ -4116,7 +4507,8 @@
    ],
    "root": "ped · foot",
    "clue": "Tangles the feet, so blocks progress",
-   "parts": "im- (in) + ped (foot) = shackle the feet"
+   "parts": "im- (in) + ped (foot) = shackle the feet",
+   "hook": "The opposite of SPEED: im-PEDE, a cow in the road."
   },
   {
    "w": "expedite",
@@ -4158,7 +4550,8 @@
    ],
    "root": "ped · foot",
    "clue": "Free the feet so things move faster",
-   "parts": "ex- (out) + ped (foot) = free the feet"
+   "parts": "ex- (out) + ped (foot) = free the feet",
+   "hook": "Send it EXPress, by toNIGHT: EXP-e-DITE it!"
   },
   {
    "w": "expedient",
@@ -4201,7 +4594,8 @@
    ],
    "root": "ped · foot",
    "clue": "Gets your feet free: handy, if not quite right",
-   "parts": "ex- (out) + ped (foot) + -ient (-ing) = freeing the feet"
+   "parts": "ex- (out) + ped (foot) + -ient (-ing) = freeing the feet",
+   "hook": "Ex-SPEEDY-ent: the speedy fix: tape over the crack."
   },
   {
    "w": "pedestal",
@@ -4239,7 +4633,8 @@
    ],
    "root": "ped · foot",
    "clue": "The foot block a statue stands on",
-   "parts": "ped (foot) + e (of) + stal (stall) = foot of a stall"
+   "parts": "ped (foot) + e (of) + stal (stall) = foot of a stall",
+   "hook": "PEDESTAL: statue's gone, so the cat climbs up for worship."
   },
   {
    "w": "impediment",
@@ -4282,7 +4677,8 @@
    ],
    "root": "ped · foot",
    "clue": "A shackle on the feet; any obstacle",
-   "parts": "im- (in) + ped (foot) + -iment (thing) = a foot shackle"
+   "parts": "im- (in) + ped (foot) + -iment (thing) = a foot shackle",
+   "hook": "IMP-ediment: an imp blocks the path. Nobody passes."
   },
   {
    "w": "peon",
@@ -4316,12 +4712,21 @@
     {
      "w": "peony",
      "m": "a large garden flower"
+    },
+    {
+     "w": "factotum",
+     "m": "an employee who does all kinds of jobs"
+    },
+    {
+     "w": "dogsbody",
+     "m": "person given all the menial jobs"
     }
    ],
    "gaps": [
     "The boss treated the new intern like a ___, handing him the coffee orders and the photocopying.",
     "In the old estate, a ___ toiled in the fields for pennies while the owner lived in a mansion."
-   ]
+   ],
+   "hook": "PEA-on: the lowliest pea in the pod, peeling potatoes."
   },
   {
    "w": "quadruped",
@@ -4360,7 +4765,8 @@
    ],
    "root": "ped · foot",
    "clue": "Walks on four feet, like a dog or a horse",
-   "parts": "quadru- (four) + ped (foot) = four-footed"
+   "parts": "quadru- (four) + ped (foot) = four-footed",
+   "hook": "QUAD-ruped: a quad bike with four legs. Hello, horse."
   },
   {
    "w": "expeditious",
@@ -4407,7 +4813,8 @@
    ],
    "root": "ped · foot",
    "clue": "Quick and efficient, no fetters on the feet",
-   "parts": "ex- (out) + ped (foot) + -itious = freeing the feet"
+   "parts": "ex- (out) + ped (foot) + -itious = freeing the feet",
+   "hook": "Expe-DISH-ious: every dish washed and dried in two minutes."
   },
   {
    "w": "pedigree",
@@ -4437,12 +4844,17 @@
     {
      "w": "pedagogy",
      "m": "the method of teaching"
+    },
+    {
+     "w": "cachet",
+     "m": "prestige that makes something admired"
     }
    ],
    "gaps": [
     "The show dog's ___ went back ten generations, every ancestor a champion.",
     "The restaurant has a fine ___, run by chefs trained in the world's top kitchens."
-   ]
+   ],
+   "hook": "PEDI-TREE: the poodle's family tree is longer than yours."
   },
   {
    "w": "refractory",
@@ -4485,6 +4897,26 @@
     {
      "w": "refraction",
      "m": "bending of light"
+    },
+    {
+     "w": "rebellious",
+     "m": "resisting authority or control"
+    },
+    {
+     "w": "steadfast",
+     "m": "firm and unwavering in loyalty or purpose"
+    },
+    {
+     "w": "defiant",
+     "m": "openly resisting"
+    },
+    {
+     "w": "insubordinate",
+     "m": "disobeying orders"
+    },
+    {
+     "w": "mutinous",
+     "m": "refusing to obey"
     }
    ],
    "gaps": [
@@ -4493,7 +4925,8 @@
    ],
    "root": "fract · broken",
    "clue": "Breaks back against every order: stubborn",
-   "parts": "re- (back) + fract (broken) = broken back, resisting"
+   "parts": "re- (back) + fract (broken) = broken back, resisting",
+   "hook": "Re-FACTORY: this stubborn robot should go back to the factory."
   },
   {
    "w": "fractious",
@@ -4532,6 +4965,18 @@
     {
      "w": "factious",
      "m": "causing division"
+    },
+    {
+     "w": "rebellious",
+     "m": "resisting authority or control"
+    },
+    {
+     "w": "adversarial",
+     "m": "involving opposition or conflict between sides"
+    },
+    {
+     "w": "internecine",
+     "m": "(of conflict) within a group, harming it"
     }
    ],
    "gaps": [
@@ -4540,7 +4985,8 @@
    ],
    "root": "fract · break",
    "clue": "Quick to break the peace; quarrelsome",
-   "parts": "fract (break) + -ious (full of) = given to breaking peace"
+   "parts": "fract (break) + -ious (full of) = given to breaking peace",
+   "hook": "FRACTION-ous: one cake, nine kids, squabbling over each fraction."
   },
   {
    "w": "infraction",
@@ -4579,6 +5025,14 @@
     {
      "w": "infarction",
      "m": "tissue death from blockage"
+    },
+    {
+     "w": "peccadillo",
+     "m": "a small, forgivable sin or fault"
+    },
+    {
+     "w": "misdemeanour",
+     "m": "minor wrongdoing"
     }
    ],
    "gaps": [
@@ -4587,7 +5041,8 @@
    ],
    "root": "fract · break",
    "clue": "A break in the rules or the law",
-   "parts": "in- (in) + fract (break) + -ion (act) = a breaking"
+   "parts": "in- (in) + fract (break) + -ion (act) = a breaking",
+   "hook": "In-FRACTION: parked a fraction over the line. Fined!"
   },
   {
    "w": "fragile",
@@ -4638,7 +5093,8 @@
    ],
    "root": "frag · break",
    "clue": "Can break or be damaged at a touch",
-   "parts": "frag (break) + -ile (able to) = breakable"
+   "parts": "frag (break) + -ile (able to) = breakable",
+   "hook": "FRAG-ile: one sneeze and it's in FRAGments."
   },
   {
    "w": "fracture",
@@ -4672,7 +5128,8 @@
    ],
    "root": "fract · break",
    "clue": "A crack or break, often in a bone",
-   "parts": "fract (break) + -ure (result) = a breaking"
+   "parts": "fract (break) + -ure (result) = a breaking",
+   "hook": "F-CRACK-ture: hear that crack? There goes your arm."
   },
   {
    "w": "infringe",
@@ -4715,7 +5172,8 @@
    ],
    "root": "fring · break",
    "clue": "Break a law, or break in on a right",
-   "parts": "in- (into) + fring (break) = break into"
+   "parts": "in- (into) + fring (break) = break into",
+   "hook": "In-FRINGE: your hedge's fringe hangs into my garden."
   },
   {
    "w": "fragmentary",
@@ -4761,7 +5219,8 @@
    ],
    "root": "frag · break",
    "clue": "In broken bits, never complete",
-   "parts": "frag (break) + -ment (result) + -ary (of) = in broken pieces"
+   "parts": "frag (break) + -ment (result) + -ary (of) = in broken pieces",
+   "hook": "FRAGMENT-ary: half a map, two bones and a button."
   },
   {
    "w": "frailty",
@@ -4800,12 +5259,17 @@
     {
      "w": "foible",
      "m": "a minor quirk"
+    },
+    {
+     "w": "peccadillo",
+     "m": "a small, forgivable sin or fault"
     }
    ],
    "gaps": [
     "Age had brought ___ to her body, and she now needed a stick to walk.",
     "Her one ___ was chocolate; she could never walk past a shop without buying a block."
-   ]
+   ],
+   "hook": "F-RAIL-ty: Grandpa grips the rail on every stair."
   },
   {
    "w": "diffraction",
@@ -4830,7 +5294,8 @@
    ],
    "root": "fract · break",
    "clue": "Waves breaking apart around an edge",
-   "parts": "dif- (apart) + fract (break) + -ion (act) = breaking apart"
+   "parts": "dif- (apart) + fract (break) + -ion (act) = breaking apart",
+   "hook": "DIFF-raction: waves go DIFFerent ways round the harbour wall."
   },
   {
    "w": "fractal",
@@ -4855,7 +5320,8 @@
    ],
    "root": "fract · broken",
    "clue": "A broken-looking pattern repeating at all scales",
-   "parts": "fract (broken) + -al (like) = broken, irregular"
+   "parts": "fract (broken) + -al (like) = broken, irregular",
+   "hook": "FRACTAL: a fern made of ferns made of ferns."
   },
   {
    "w": "tortuous",
@@ -4902,7 +5368,8 @@
    ],
    "root": "tort · twisted",
    "clue": "Twisting and turning; far too complicated",
-   "parts": "tort (twisted) + -uous (full of) = full of twists"
+   "parts": "tort (twisted) + -uous (full of) = full of twists",
+   "hook": "TORTOISE-uous: the tortoise takes the long, winding road home."
   },
   {
    "w": "contortion",
@@ -4940,7 +5407,8 @@
    ],
    "root": "tort · twist",
    "clue": "Twisted together into a strange shape",
-   "parts": "con- (together) + tort (twist) + -ion = twisting together"
+   "parts": "con- (together) + tort (twist) + -ion = twisting together",
+   "hook": "Con-TORSO-tion: torso in a knot, foot behind ear."
   },
   {
    "w": "extort",
@@ -4978,7 +5446,8 @@
    ],
    "root": "tort · twist",
    "clue": "Twist it out of someone with threats",
-   "parts": "ex- (out) + tort (twist) = twist out"
+   "parts": "ex- (out) + tort (twist) = twist out",
+   "hook": "EX-tort: \"Pay up or I'll tell your ex!\""
   },
   {
    "w": "retort",
@@ -5011,7 +5480,8 @@
    ],
    "root": "tort · twist",
    "clue": "A sharp reply that twists back at the speaker",
-   "parts": "re- (back) + tort (twist) = twist back"
+   "parts": "re- (back) + tort (twist) = twist back",
+   "hook": "TAUNTED? Re-TORT: fire a sharper taunt right back."
   },
   {
    "w": "torque",
@@ -5033,7 +5503,8 @@
    "gaps": [
     "Tighten the wheel nuts to the right ___ with a special wrench, or they could work loose.",
     "The truck's engine has huge ___, so it can pull a heavy trailer up a steep hill from a standstill."
-   ]
+   ],
+   "hook": "Don't TALK, TORQUE: twist that stubborn jar lid."
   },
   {
    "w": "torsion",
@@ -5067,7 +5538,8 @@
    ],
    "root": "tors · twisted",
    "clue": "Twisting strain from forces turning opposite ways",
-   "parts": "tors (twisted) + -ion (act) = a twisting"
+   "parts": "tors (twisted) + -ion (act) = a twisting",
+   "hook": "TORSION: two hands wring a towel in opposite ways."
   },
   {
    "w": "extortionate",
@@ -5105,7 +5577,8 @@
    ],
    "root": "tort · twist",
    "clue": "Priced as if twisted out of you by force",
-   "parts": "ex- (out) + tort (twist) + -ion + -ate = like wrung out"
+   "parts": "ex- (out) + tort (twist) + -ion + -ate = like wrung out",
+   "hook": "Extortion-ATE: I ate one airport sandwich. Forty dollars!"
   },
   {
    "w": "tort",
@@ -5136,7 +5609,8 @@
    "gaps": [
     "Slipping on a wet shop floor can lead to a claim in ___ if the owner was careless.",
     "Law students learn that negligence is the most common ___, giving a right to sue for damages."
-   ]
+   ],
+   "hook": "Bad TORTE? Sue the baker for your chipped tooth: TORT."
   },
   {
    "w": "distort",
@@ -5170,6 +5644,10 @@
     {
      "w": "extort",
      "m": "get by force or threats"
+    },
+    {
+     "w": "manipulate",
+     "m": "control or influence someone cleverly or unfairly"
     }
    ],
    "gaps": [
@@ -5178,7 +5656,8 @@
    ],
    "root": "tort · twist",
    "clue": "Twist out of shape, or twist the facts",
-   "parts": "dis- (apart) + tort (twist) = twist apart"
+   "parts": "dis- (apart) + tort (twist) = twist apart",
+   "hook": "DIS-TORT: the funhouse mirror gives you giraffe legs."
   },
   {
    "w": "torturous",
@@ -5225,7 +5704,8 @@
    ],
    "root": "tort · twist",
    "clue": "Painful, like being twisted on the rack",
-   "parts": "tort (twist) + -ure (act) + -ous = full of twisting"
+   "parts": "tort (twist) + -ure (act) + -ous = full of twisting",
+   "hook": "TORTURE-ous: four hours of violin practice next door."
   },
   {
    "w": "pungent",
@@ -5264,6 +5744,14 @@
     {
      "w": "poignant",
      "m": "deeply moving"
+    },
+    {
+     "w": "noxious",
+     "m": "harmful or poisonous; very unpleasant"
+    },
+    {
+     "w": "acerbic",
+     "m": "sharp and biting in tone or wit"
     }
    ],
    "gaps": [
@@ -5272,7 +5760,8 @@
    ],
    "root": "pung · prick",
    "clue": "A smell or taste that pricks the nose",
-   "parts": "pung (prick) + -ent (-ing) = pricking"
+   "parts": "pung (prick) + -ent (-ing) = pricking",
+   "hook": "PUN-gent: a pun so cheesy you can smell it."
   },
   {
    "w": "punctilious",
@@ -5319,7 +5808,8 @@
    ],
    "root": "punct · point",
    "clue": "Minding every fine point of etiquette",
-   "parts": "punct (point) + -ilio (small) + -ous = full of fine points"
+   "parts": "punct (point) + -ilio (small) + -ous = full of fine points",
+   "hook": "PUNK-tilious: a punk who irons his ripped jeans."
   },
   {
    "w": "compunction",
@@ -5353,7 +5843,8 @@
    ],
    "root": "punct · prick",
    "clue": "A prick of conscience that stops wrongdoing",
-   "parts": "com- (sharply) + punct (prick) + -ion = a sharp pricking"
+   "parts": "com- (sharply) + punct (prick) + -ion = a sharp pricking",
+   "hook": "Com-PUNCH-ion: guilt punches your stomach before you steal it."
   },
   {
    "w": "expunge",
@@ -5395,7 +5886,8 @@
    ],
    "root": "pung · prick",
    "clue": "Prick it out of the list: erase completely",
-   "parts": "ex- (out) + pung (prick) = prick out, mark for deletion"
+   "parts": "ex- (out) + pung (prick) = prick out, mark for deletion",
+   "hook": "Ex-SPONGE: one wipe of the sponge and it's gone."
   },
   {
    "w": "poignant",
@@ -5425,6 +5917,10 @@
     {
      "w": "pungent",
      "m": "sharp-smelling"
+    },
+    {
+     "w": "evocative",
+     "m": "bringing strong memories or images to mind"
     }
    ],
    "gaps": [
@@ -5433,7 +5929,8 @@
    ],
    "root": "poign · prick",
    "clue": "Pricks the heart; touchingly sad",
-   "parts": "poign (prick) + -ant (-ing) = pricking"
+   "parts": "poign (prick) + -ant (-ing) = pricking",
+   "hook": "POINT-nant: straight to the heart: the old dog still waits."
   },
   {
    "w": "pointillism",
@@ -5458,7 +5955,8 @@
    ],
    "root": "point · dot",
    "clue": "Painting in countless tiny dots of colour",
-   "parts": "point (dot) + -ill (small) + -ism (style) = small-dot style"
+   "parts": "point (dot) + -ill (small) + -ism (style) = small-dot style",
+   "hook": "POINT-illism: dot, dot, dot... step back, it's a duck!"
   },
   {
    "w": "puncture",
@@ -5468,7 +5966,7 @@
    "say": "PUNK-cher",
    "m": "a small hole made by something sharp",
    "ex": "The snake's bite left two tiny punctures on his ankle.",
-   "gap": "A nail on the highway left a slow ___ in the rear tire, and by morning it was flat.",
+   "gap": "A nail on the highway left a slow ___ in the rear tyre, and by morning it was flat.",
    "syn": [
     {
      "w": "perforation",
@@ -5496,7 +5994,8 @@
    ],
    "root": "punct · prick",
    "clue": "A small hole left by a sharp prick",
-   "parts": "punct (prick) + -ure (result) = a pricking"
+   "parts": "punct (prick) + -ure (result) = a pricking",
+   "hook": "PUNCH-ture: one nail punches the tyre. Pssss."
   },
   {
    "w": "counterpoint",
@@ -5530,7 +6029,8 @@
    ],
    "root": "point · note mark",
    "clue": "A note set against another: a contrast",
-   "parts": "counter- (against) + point (note mark) = note against note"
+   "parts": "counter- (against) + point (note mark) = note against note",
+   "hook": "COUNTER-POINT: salty chips, sweet shake, each lifting the other."
   },
   {
    "w": "contrapuntal",
@@ -5568,7 +6068,8 @@
    ],
    "root": "punt · note mark",
    "clue": "Two or more tunes played at once, note on note",
-   "parts": "contra- (against) + punt (note mark) = note against note"
+   "parts": "contra- (against) + punt (note mark) = note against note",
+   "hook": "Contra-PUNT-al: two tunes punted back and forth at once."
   },
   {
    "w": "punctuate",
@@ -5602,7 +6103,8 @@
    ],
    "root": "punct · point",
    "clue": "Mark with points: break in at intervals",
-   "parts": "punct (point) + -uate (mark with) = mark with points"
+   "parts": "punct (point) + -uate (mark with) = mark with points",
+   "hook": "He PUNCTUATES his speech with burps, like commas."
   },
   {
    "w": "ablution",
@@ -5640,7 +6142,8 @@
    ],
    "root": "lut · wash",
    "clue": "Washing the dirt away from yourself",
-   "parts": "ab- (away) + lut (wash) + -ion (act) = a washing away"
+   "parts": "ab- (away) + lut (wash) + -ion (act) = a washing away",
+   "hook": "A-BLUE-tion: washing in water so cold you turn blue."
   },
   {
    "w": "lavish",
@@ -5683,6 +6186,18 @@
     {
      "w": "slavish",
      "m": "copying without originality"
+    },
+    {
+     "w": "munificent",
+     "m": "very generous in giving"
+    },
+    {
+     "w": "generous",
+     "m": "giving freely"
+    },
+    {
+     "w": "open-handed",
+     "m": "free in giving"
     }
    ],
    "gaps": [
@@ -5691,7 +6206,8 @@
    ],
    "root": "lav · wash",
    "clue": "Pouring out like a downpour; rich and costly",
-   "parts": "lav (wash) + -ish = a deluge, poured out freely"
+   "parts": "lav (wash) + -ish = a deluge, poured out freely",
+   "hook": "LAV-ish: even the lav has a chandelier."
   },
   {
    "w": "dilute",
@@ -5738,7 +6254,8 @@
    ],
    "root": "lut · washed",
    "clue": "Wash it out with water; make it weaker",
-   "parts": "di- (apart) + lut (washed) = washed apart, dissolved"
+   "parts": "di- (apart) + lut (washed) = washed apart, dissolved",
+   "hook": "Di-LOOT: Di looted the rum and topped it with water."
   },
   {
    "w": "alluvial",
@@ -5763,7 +6280,8 @@
    ],
    "root": "luv · wash",
    "clue": "Of soil washed down and left by rivers",
-   "parts": "al- (to) + luv (wash) + -ial (of) = washed up against"
+   "parts": "al- (to) + luv (wash) + -ial (of) = washed up against",
+   "hook": "ALLuvial: the flood left ALL this lovely mud behind."
   },
   {
    "w": "deluge",
@@ -5802,12 +6320,21 @@
     {
      "w": "delude",
      "m": "fool, mislead"
+    },
+    {
+     "w": "cascade",
+     "m": "a small waterfall; a rush of things in sequence"
+    },
+    {
+     "w": "avalanche",
+     "m": "a sudden flood of things"
     }
    ],
    "gaps": [
     "A sudden ___ turned the street into a river within minutes.",
     "After the show, a ___ of calls came in, with hundreds of viewers phoning at once."
-   ]
+   ],
+   "hook": "DEL-HUGE: rain so huge that Del floats off."
   },
   {
    "w": "antediluvian",
@@ -5842,14 +6369,24 @@
      "m": "new and unfamiliar"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "retrograde",
+     "m": "moving backward or back to a worse state"
+    },
+    {
+     "w": "backward",
+     "m": "directed to the rear"
+    }
+   ],
    "gaps": [
     "His ___ computer ran on a floppy disk, and nobody under forty knew how to use it.",
     "The school's ___ rules banned calculators and demanded handwritten reports in ink."
    ],
    "root": "diluv · the Flood",
    "clue": "From before Noah's Flood; hopelessly dated",
-   "parts": "ante- (before) + diluv (the Flood) + -ian = before the Flood"
+   "parts": "ante- (before) + diluv (the Flood) + -ian = before the Flood",
+   "hook": "ANTE-diluvian: his phone came over on Noah's Ark."
   },
   {
    "w": "lavatory",
@@ -5887,7 +6424,8 @@
    ],
    "root": "lav · wash",
    "clue": "A washroom, or the toilet in it",
-   "parts": "lav (wash) + -atory (place) = place for washing"
+   "parts": "lav (wash) + -atory (place) = place for washing",
+   "hook": "LAVA-tory: volcanic curry last night. Run for the LAVA-tory!"
   },
   {
    "w": "launder",
@@ -5907,7 +6445,8 @@
    ],
    "root": "laund · wash",
    "clue": "Wash dirty money until it looks clean",
-   "parts": "laund (wash) + -er (one who) = a washer"
+   "parts": "laund (wash) + -er (one who) = a washer",
+   "hook": "LAUNDRY for money: dirty cash in, clean receipts out."
   },
   {
    "w": "latrine",
@@ -5937,7 +6476,8 @@
    "gaps": [
     "The campers dug a ___ downhill from the tents, a simple pit with a plank seat.",
     "The scouts' camp rules said to keep the ___ well away from the creek."
-   ]
+   ],
+   "hook": "La-TREEN: just a hole in the ground behind a tree."
   },
   {
    "w": "lotion",
@@ -5954,7 +6494,7 @@
      "m": "thick skin preparation"
     },
     {
-     "w": "moisturizer",
+     "w": "moisturiser",
      "m": "cream that softens skin"
     }
    ],
@@ -5971,7 +6511,8 @@
    ],
    "root": "lot · washed",
    "clue": "A skin wash, now a cream you rub in",
-   "parts": "lot (washed) + -ion (act) = a washing"
+   "parts": "lot (washed) + -ion (act) = a washing",
+   "hook": "LOTS-ion: lots of cream, slippery hands, dropped phone."
   },
   {
    "w": "proviso",
@@ -6009,7 +6550,8 @@
    ],
    "root": "vis · seen",
    "clue": "A condition foreseen and written into a deal",
-   "parts": "pro- (ahead) + vis (seen) + -o = it being foreseen"
+   "parts": "pro- (ahead) + vis (seen) + -o = it being foreseen",
+   "hook": "PROVIDED-so: borrow the car, provided you fill the tank."
   },
   {
    "w": "invidious",
@@ -6048,6 +6590,10 @@
     {
      "w": "envious",
      "m": "wanting what others have"
+    },
+    {
+     "w": "pernicious",
+     "m": "harmful, esp. in a gradual or hidden way"
     }
    ],
    "gaps": [
@@ -6056,13 +6602,14 @@
    ],
    "root": "vid · look",
    "clue": "Likely to draw envious looks; unfair",
-   "parts": "in- (upon) + vid (look) + -ious = looked on with envy"
+   "parts": "in- (upon) + vid (look) + -ious = looked on with envy",
+   "hook": "ENVY-dious: one twin gets a pony, the other socks."
   },
   {
    "w": "vis-a-vis",
    "group": "vid",
    "lvl": 1,
-   "pos": "adv",
+   "pos": "prep",
    "say": "vee-zah-VEE",
    "m": "in relation to; regarding",
    "ex": "What is our position vis-a-vis the new tax?",
@@ -6094,7 +6641,8 @@
    ],
    "root": "vis · face",
    "clue": "Face to face with, so in relation to",
-   "parts": "vis (face) + a (to) + vis (face) = face to face"
+   "parts": "vis (face) + a (to) + vis (face) = face to face",
+   "hook": "VISA-vis: questions regarding your visa? Window three."
   },
   {
    "w": "provident",
@@ -6141,7 +6689,8 @@
    ],
    "root": "vid · see",
    "clue": "Sees ahead, so plans and saves",
-   "parts": "pro- (ahead) + vid (see) + -ent (-ing) = seeing ahead"
+   "parts": "pro- (ahead) + vid (see) + -ent (-ing) = seeing ahead",
+   "hook": "PROVIDE-nt: the squirrel provides for winter, nut by nut."
   },
   {
    "w": "envisage",
@@ -6175,6 +6724,22 @@
     {
      "w": "visage",
      "m": "a person's face"
+    },
+    {
+     "w": "prognosticate",
+     "m": "foretell what will happen"
+    },
+    {
+     "w": "predict",
+     "m": "say what will happen"
+    },
+    {
+     "w": "forecast",
+     "m": "prediction of the future"
+    },
+    {
+     "w": "foretell",
+     "m": "tell in advance"
     }
    ],
    "gaps": [
@@ -6183,7 +6748,8 @@
    ],
    "root": "vis · face",
    "clue": "Look the future in the face; picture it",
-   "parts": "en- (in) + vis (face) + -age = look in the face"
+   "parts": "en- (in) + vis (face) + -age = look in the face",
+   "hook": "En-VIS-AGE: picture yourself in old age, on a yacht."
   },
   {
    "w": "purview",
@@ -6221,7 +6787,8 @@
    ],
    "root": "view · seen",
    "clue": "The range your gaze and authority covers",
-   "parts": "pur- (ahead) + view (seen) = foreseen, provided for"
+   "parts": "pur- (ahead) + view (seen) = foreseen, provided for",
+   "hook": "PURR-VIEW: from the wall, the cat rules all she views."
   },
   {
    "w": "visage",
@@ -6259,7 +6826,8 @@
    ],
    "root": "vis · face",
    "clue": "The face, the part of you others see",
-   "parts": "vis (face, sight) + -age = a face"
+   "parts": "vis (face, sight) + -age = a face",
+   "hook": "VIS-AGE: every wrinkle of AGE shows in his face."
   },
   {
    "w": "vista",
@@ -6297,7 +6865,8 @@
    ],
    "root": "vis · sight",
    "clue": "A long, pleasing sight into the distance",
-   "parts": "vis (sight) + -ta = a sight, a view"
+   "parts": "vis (sight) + -ta = a sight, a view",
+   "hook": "\"Hasta la VISTA!\" he yells from the hilltop, valley below."
   },
   {
    "w": "clairvoyant",
@@ -6331,7 +6900,8 @@
    ],
    "root": "voy · see",
    "clue": "Claims clear sight of the future or the unseen",
-   "parts": "clair (clear) + voy (see) + -ant (-ing) = clear-seeing"
+   "parts": "clair (clear) + voy (see) + -ant (-ing) = clear-seeing",
+   "hook": "CLAIRE-voyant: Claire's crystal ball says you'll be late."
   },
   {
    "w": "prudent",
@@ -6374,12 +6944,17 @@
     {
      "w": "prudish",
      "m": "easily shocked by sex"
+    },
+    {
+     "w": "conscientious",
+     "m": "careful to do work thoroughly and well"
     }
    ],
    "gaps": [
     "It's ___ to have the brakes checked before a long road trip, rather than risk breaking down on the highway.",
     "A ___ hiker packs extra water and checks the forecast before setting out."
-   ]
+   ],
+   "hook": "PRU-DENT: Pru saves up for the dent before she crashes."
   },
   {
    "w": "sumptuous",
@@ -6418,6 +6993,14 @@
     {
      "w": "sumptuary",
      "m": "limiting luxury spending"
+    },
+    {
+     "w": "decadent",
+     "m": "self-indulgent; luxurious to excess"
+    },
+    {
+     "w": "exquisite",
+     "m": "extremely beautiful and finely made"
     }
    ],
    "gaps": [
@@ -6426,7 +7009,8 @@
    ],
    "root": "sumpt · spending",
    "clue": "Splendid, with no expense spared",
-   "parts": "sumpt (spending) + -uous (full of) = full of expense"
+   "parts": "sumpt (spending) + -uous (full of) = full of expense",
+   "hook": "SUM-ptuous: that velvet sofa must cost a tidy sum."
   },
   {
    "w": "presumptuous",
@@ -6465,6 +7049,18 @@
     {
      "w": "presumptive",
      "m": "assumed, probable"
+    },
+    {
+     "w": "obnoxious",
+     "m": "extremely unpleasant or annoying"
+    },
+    {
+     "w": "uncouth",
+     "m": "rude and lacking good manners"
+    },
+    {
+     "w": "boorish",
+     "m": "rough and bad-mannered"
     }
    ],
    "gaps": [
@@ -6473,7 +7069,8 @@
    ],
    "root": "sumpt · taken",
    "clue": "Takes too much for granted; too bold",
-   "parts": "pre- (before) + sumpt (taken) + -uous = taking ahead of time"
+   "parts": "pre- (before) + sumpt (taken) + -uous = taking ahead of time",
+   "hook": "PRESUME-ptuous: he presumes he's staying. He's brought slippers."
   },
   {
    "w": "subsume",
@@ -6511,7 +7108,8 @@
    ],
    "root": "sum · take",
    "clue": "Take it in under something larger",
-   "parts": "sub- (under) + sum (take) = take under"
+   "parts": "sub- (under) + sum (take) = take under",
+   "hook": "SUB-SUME: one giant SUB conSUMEs the smaller sandwiches."
   },
   {
    "w": "redemption",
@@ -6554,7 +7152,8 @@
    ],
    "root": "empt · bought",
    "clue": "Being bought back from sin or disgrace",
-   "parts": "red- (back) + empt (bought) + -ion = a buying back"
+   "parts": "red- (back) + empt (bought) + -ion = a buying back",
+   "hook": "REDEEM your coupon: ten good deeds for one saved soul."
   },
   {
    "w": "peremptory",
@@ -6593,6 +7192,14 @@
     {
      "w": "perfunctory",
      "m": "done with minimal effort"
+    },
+    {
+     "w": "implacable",
+     "m": "unable to be calmed or appeased"
+    },
+    {
+     "w": "unequivocal",
+     "m": "leaving no doubt; clear and absolute"
     }
    ],
    "gaps": [
@@ -6601,7 +7208,8 @@
    ],
    "root": "empt · taken",
    "clue": "Taking away any chance to argue; brusque",
-   "parts": "per- (entirely) + empt (taken) + -ory = taking away entirely"
+   "parts": "per- (entirely) + empt (taken) + -ory = taking away entirely",
+   "hook": "Per-EMPTY: \"EMPTY that bin. Now. No questions.\""
   },
   {
    "w": "impromptu",
@@ -6643,7 +7251,8 @@
    ],
    "root": "prompt · brought out, ready",
    "clue": "Brought out on the spot, with no rehearsal",
-   "parts": "im- (in) + prompt (readiness) + -u = in readiness"
+   "parts": "im- (in) + prompt (readiness) + -u = in readiness",
+   "hook": "Im-PROMPT-u: no PROMPT cards, you just start singing."
   },
   {
    "w": "preempt",
@@ -6672,7 +7281,8 @@
    ],
    "root": "empt · buy",
    "clue": "Get in first, like buying before others",
-   "parts": "pre- (before) + empt (buy) = buy before others"
+   "parts": "pre- (before) + empt (buy) = buy before others",
+   "hook": "PRE-EMPT: hide the cake before the kids EMPTy the plate."
   },
   {
    "w": "exemplar",
@@ -6707,7 +7317,8 @@
    "gaps": [
     "Mrs Lee was an ___ of patience, and young teachers were sent to watch her classroom.",
     "As the very ___ of a fair umpire, he was held up to every new official as the model."
-   ]
+   ],
+   "hook": "EXAMPLE-ar: teacher holds hers up: \"Copy this one!\""
   },
   {
    "w": "unassuming",
@@ -6749,7 +7360,8 @@
    ],
    "root": "sum · take",
    "clue": "Takes on no airs; modest",
-   "parts": "un- (not) + as- (to) + sum (take) = not taking on airs"
+   "parts": "un- (not) + as- (to) + sum (take) = not taking on airs",
+   "hook": "Un-ASSUMING: never assumes you know she won the Nobel."
   },
   {
    "w": "consumptive",
@@ -6771,14 +7383,20 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "cadaverous",
+     "m": "very pale and thin, like a corpse"
+    }
+   ],
    "gaps": [
     "In the old novel, the pale, coughing heroine was ___ and died young.",
     "The Victorian poet, thin and ___, spent his winters in a warm seaside resort."
    ],
    "root": "sumpt · taken",
    "clue": "Wasting away with TB, as if all used up",
-   "parts": "con- (wholly) + sumpt (taken) + -ive = wholly used up"
+   "parts": "con- (wholly) + sumpt (taken) + -ive = wholly used up",
+   "hook": "CONSUMP-tive: a poet coughs into his hanky, CONSUMed by illness."
   },
   {
    "w": "precipitous",
@@ -6817,6 +7435,10 @@
     {
      "w": "precipitate",
      "m": "hasty, rash"
+    },
+    {
+     "w": "serpentine",
+     "m": "winding and twisting like a snake"
     }
    ],
    "gaps": [
@@ -6825,7 +7447,8 @@
    ],
    "root": "cip · head",
    "clue": "Steep or sudden enough to fall headfirst",
-   "parts": "pre- (before) + cip (head) + -itous = head first"
+   "parts": "pre- (before) + cip (head) + -itous = head first",
+   "hook": "PRECIPICE-itous: one more step and you're over the cliff."
   },
   {
    "w": "capitulate",
@@ -6868,7 +7491,8 @@
    ],
    "root": "capit · head",
    "clue": "Give in on terms drawn up under headings",
-   "parts": "capit (head) + -ul (little) + -ate = set out under headings"
+   "parts": "capit (head) + -ul (little) + -ate = set out under headings",
+   "hook": "Ca-PITCH-u-LATE: too late to win, pitch the white flag."
   },
   {
    "w": "recapitulate",
@@ -6898,6 +7522,10 @@
     {
      "w": "capitulate",
      "m": "surrender"
+    },
+    {
+     "w": "elucidate",
+     "m": "to explain; make clear"
     }
    ],
    "gaps": [
@@ -6906,7 +7534,8 @@
    ],
    "root": "capit · head",
    "clue": "Go back over the main headings",
-   "parts": "re- (again) + capit (head) + -ulate = go over headings again"
+   "parts": "re- (again) + capit (head) + -ulate = go over headings again",
+   "hook": "RECAP-itulate: \"Previously, in this very long meeting...\""
   },
   {
    "w": "per-capita",
@@ -6926,7 +7555,8 @@
    ],
    "root": "capit · head",
    "clue": "Counted by the head, for each person",
-   "parts": "per (by) + capit (head) + -a = by heads"
+   "parts": "per (by) + capit (head) + -a = by heads",
+   "hook": "Per-CAP-ita: one slice per cap, so count the hats."
   },
   {
    "w": "cad",
@@ -6957,11 +7587,29 @@
      "m": "an honourable man"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "lothario",
+     "m": "a man who seduces many women"
+    },
+    {
+     "w": "womaniser",
+     "m": "man with many affairs"
+    },
+    {
+     "w": "philanderer",
+     "m": "man who cheats casually"
+    },
+    {
+     "w": "seducer",
+     "m": "one who seduces"
+    }
+   ],
    "gaps": [
     "What a ___ to leave her standing in the rain and sneak off with her friend!",
     "In the old play, the ___ charmed young women, lied to them, then vanished before dawn."
-   ]
+   ],
+   "hook": "BAD lad, CAD: he dated three sisters at once."
   },
   {
    "w": "precipitate",
@@ -7004,7 +7652,8 @@
    ],
    "root": "cip · head",
    "clue": "Bring on something bad headlong, all at once",
-   "parts": "pre- (before) + cip (head) + -itate = throw headfirst"
+   "parts": "pre- (before) + cip (head) + -itate = throw headfirst",
+   "hook": "One rude text PRECIPITATED it: trouble suddenly rained down."
   },
   {
    "w": "kerchief",
@@ -7042,7 +7691,8 @@
    ],
    "root": "chief · head",
    "clue": "A cloth to cover the head or neck",
-   "parts": "ker (cover) + chief (head) = head cover"
+   "parts": "ker (cover) + chief (head) = head cover",
+   "hook": "Ker-CHIEF: the chief ties a scarf round his head."
   },
   {
    "w": "chattel",
@@ -7072,7 +7722,8 @@
    "gaps": [
     "Under the old law, the farmer's furniture and tools counted as a ___, unlike his land and house.",
     "The will left the house to his son, but the cart and bed counted as a ___ and went to his sister."
-   ]
+   ],
+   "hook": "CHAT-tel: even my chatty parrot counts as property."
   },
   {
    "w": "chieftain",
@@ -7110,7 +7761,8 @@
    ],
    "root": "chief · head",
    "clue": "The head of a clan or tribe",
-   "parts": "chief (head) + -tain = head man, captain"
+   "parts": "chief (head) + -tain = head man, captain",
+   "hook": "CHIEF-tain: the chief of the clan, in the biggest kilt."
   },
   {
    "w": "decapitate",
@@ -7144,7 +7796,8 @@
    ],
    "root": "capit · head",
    "clue": "Cut the head off",
-   "parts": "de- (off) + capit (head) + -ate = take the head off"
+   "parts": "de- (off) + capit (head) + -ate = take the head off",
+   "hook": "De-CAP-itate: the cap comes off, with the head inside."
   },
   {
    "w": "capacious",
@@ -7183,6 +7836,14 @@
     {
      "w": "capricious",
      "m": "changing mood suddenly"
+    },
+    {
+     "w": "gargantuan",
+     "m": "enormous"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7191,7 +7852,8 @@
    ],
    "root": "cap · hold",
    "clue": "Able to hold a great deal; roomy",
-   "parts": "cap (hold) + -acious (able to) = able to hold much"
+   "parts": "cap (hold) + -acious (able to) = able to hold much",
+   "hook": "CAPE-acious: a cape with room for six wizards."
   },
   {
    "w": "receptacle",
@@ -7221,6 +7883,10 @@
     {
      "w": "receptive",
      "m": "open to new ideas"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7229,7 +7895,8 @@
    ],
    "root": "cept · take",
    "clue": "A thing that takes in and holds stuff",
-   "parts": "re- (back) + cept (take) + -acle (thing) = a taker-in"
+   "parts": "re- (back) + cept (take) + -acle (thing) = a taker-in",
+   "hook": "RECEPT-acle: the bin at RECEPTion, full of old gum."
   },
   {
    "w": "incipient",
@@ -7268,6 +7935,10 @@
     {
      "w": "insipid",
      "m": "bland, flavourless"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7276,7 +7947,8 @@
    ],
    "root": "cip · take",
    "clue": "Just taken in hand; only beginning",
-   "parts": "in- (on) + cip (take) + -ient = taking in hand"
+   "parts": "in- (on) + cip (take) + -ient = taking in hand",
+   "hook": "In-SIP-ient: first sip of wine, first hint of trouble."
   },
   {
    "w": "conceit",
@@ -7315,6 +7987,10 @@
     {
      "w": "deceit",
      "m": "dishonesty"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7323,7 +7999,8 @@
    ],
    "root": "ceit · taken in",
    "clue": "Taking in too high an idea of yourself",
-   "parts": "con- (together) + ceit (taken in) = a notion, an idea"
+   "parts": "con- (together) + ceit (taken in) = a notion, an idea",
+   "hook": "Con-SEAT: he saves the best seat for his own reflection."
   },
   {
    "w": "susceptible",
@@ -7358,14 +8035,20 @@
      "m": "not affected by"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
+    }
+   ],
    "gaps": [
     "Fair skin is ___ to sunburn, so she always wears a hat.",
     "Young children are ___ to colds, catching every bug that goes around the classroom."
    ],
    "root": "cept · take",
    "clue": "Quick to take on any effect or influence",
-   "parts": "sus- (up) + cept (take) + -ible (able) = able to take up"
+   "parts": "sus- (up) + cept (take) + -ible (able) = able to take up",
+   "hook": "Su-SEPT-ible: Sue catches every cold by SEPTember."
   },
   {
    "w": "precept",
@@ -7395,6 +8078,14 @@
     {
      "w": "percept",
      "m": "something perceived"
+    },
+    {
+     "w": "edict",
+     "m": "an official order from an authority"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7403,7 +8094,8 @@
    ],
    "root": "cept · taken",
    "clue": "A rule taken in beforehand to live by",
-   "parts": "pre- (before) + cept (taken) = taken beforehand, a rule"
+   "parts": "pre- (before) + cept (taken) = taken beforehand, a rule",
+   "hook": "PREACH-ept: the rule a preacher repeats: \"Be kind.\""
   },
   {
    "w": "municipal",
@@ -7426,14 +8118,20 @@
      "m": "of the whole nation"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
+    }
+   ],
    "gaps": [
     "The ___ pool is run by the town council and is cheap for local residents.",
     "Bin collection is a ___ service paid for by the city's rates."
    ],
    "root": "cip · take",
    "clue": "Of a town whose citizens take on its duties",
-   "parts": "muni (duty) + cip (take) + -al = taking on duties"
+   "parts": "muni (duty) + cip (take) + -al = taking on duties",
+   "hook": "MEW-nicipal: the town hall cat runs this council."
   },
   {
    "w": "inception",
@@ -7441,7 +8139,7 @@
    "lvl": 2,
    "pos": "noun",
    "say": "in-SEP-shun",
-   "m": "the start of an organization or activity",
+   "m": "the start of an organisation or activity",
    "ex": "From its inception, the project was short of money and time.",
    "gap": "Since its ___ in 1998, the charity has rebuilt more than two hundred schools.",
    "syn": [
@@ -7476,6 +8174,10 @@
     {
      "w": "interception",
      "m": "catching something in transit"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7484,7 +8186,8 @@
    ],
    "root": "cept · take",
    "clue": "Where a thing is first taken on; its start",
-   "parts": "in- (on) + cept (take) + -ion = taking in hand"
+   "parts": "in- (on) + cept (take) + -ion = taking in hand",
+   "hook": "INception: day one, still IN the garage, no customers yet."
   },
   {
    "w": "captivate",
@@ -7523,6 +8226,14 @@
     {
      "w": "cultivate",
      "m": "grow or develop"
+    },
+    {
+     "w": "tantalise",
+     "m": "tease with something you can't have"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7531,7 +8242,8 @@
    ],
    "root": "capt · taken",
    "clue": "Seize all someone's attention with charm",
-   "parts": "capt (taken) + -ivate (make captive) = take prisoner"
+   "parts": "capt (taken) + -ivate (make captive) = take prisoner",
+   "hook": "CAPTIVE-ate: her story takes the whole room captive."
   },
   {
    "w": "imperceptible",
@@ -7570,6 +8282,10 @@
     {
      "w": "impermeable",
      "m": "not letting liquid through"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7578,7 +8294,8 @@
    ],
    "root": "cept · take",
    "clue": "Too slight for the senses to take in",
-   "parts": "im- (not) + per- (fully) + cept (take) + -ible = ungraspable"
+   "parts": "im- (not) + per- (fully) + cept (take) + -ible = ungraspable",
+   "hook": "Did you PERCEIVE the grass growing? No: im-PERCEPT-ible."
   },
   {
    "w": "cursory",
@@ -7625,7 +8342,8 @@
    ],
    "root": "curs · run",
    "clue": "Done at a run; hasty, not thorough",
-   "parts": "curs (running) + -ory (like) = done at a run"
+   "parts": "curs (running) + -ory (like) = done at a run",
+   "hook": "CURSOR-y: one flick of the cursor down the contract."
   },
   {
    "w": "precursor",
@@ -7663,7 +8381,8 @@
    ],
    "root": "curs · run",
    "clue": "One that runs ahead and leads to the next",
-   "parts": "pre- (before) + curs (run) + -or (one who) = forerunner"
+   "parts": "pre- (before) + curs (run) + -or (one who) = forerunner",
+   "hook": "PRE-CURSOR: the typewriter came before the computer's cursor."
   },
   {
    "w": "incursion",
@@ -7706,7 +8425,8 @@
    ],
    "root": "curs · run",
    "clue": "A sudden run into enemy ground",
-   "parts": "in- (into) + curs (run) + -ion = a running into"
+   "parts": "in- (into) + curs (run) + -ion = a running into",
+   "hook": "In-CURSE-ion: Vikings rush in, villagers curse."
   },
   {
    "w": "recourse",
@@ -7744,7 +8464,8 @@
    ],
    "root": "cours · run",
    "clue": "Something to run back to for help",
-   "parts": "re- (back) + cours (run) = a running back"
+   "parts": "re- (back) + cours (run) = a running back",
+   "hook": "Ship sinking? RE-COURSE to the lifeboat, your only help."
   },
   {
    "w": "discursive",
@@ -7786,7 +8507,8 @@
    ],
    "root": "curs · run",
    "clue": "Running here and there from topic to topic",
-   "parts": "dis- (about) + curs (run) + -ive = running about"
+   "parts": "dis- (about) + curs (run) + -ive = running about",
+   "hook": "DISC-ursive: jumps like a scratched disc: fishing, Rome, soup."
   },
   {
    "w": "incur",
@@ -7829,7 +8551,8 @@
    ],
    "root": "cur · run",
    "clue": "Run into something unwelcome, like a cost",
-   "parts": "in- (into) + cur (run) = run into"
+   "parts": "in- (into) + cur (run) = run into",
+   "hook": "Park here and in-CUR a fine, then CURse."
   },
   {
    "w": "concourse",
@@ -7862,7 +8585,8 @@
    ],
    "root": "cours · run",
    "clue": "A big hall where crowds run together",
-   "parts": "con- (together) + cours (run) = a running together"
+   "parts": "con- (together) + cours (run) = a running together",
+   "hook": "Con-COURSE: an obstacle course of suitcases in a giant hall."
   },
   {
    "w": "succour",
@@ -7897,6 +8621,10 @@
     {
      "w": "sucker",
      "m": "someone easily fooled"
+    },
+    {
+     "w": "sustenance",
+     "m": "food and drink as nourishment"
     }
    ],
    "gaps": [
@@ -7905,7 +8633,8 @@
    ],
    "root": "cour · run",
    "clue": "Help from someone who runs to your aid",
-   "parts": "suc- (up to) + cour (run) = run to help"
+   "parts": "suc- (up to) + cour (run) = run to help",
+   "hook": "A SUCKER for sad eyes, she gives SUCCOUR to strays."
   },
   {
    "w": "concurrent",
@@ -7947,7 +8676,8 @@
    ],
    "root": "curr · run",
    "clue": "Running together, at the same time",
-   "parts": "con- (together) + curr (run) + -ent = running together"
+   "parts": "con- (together) + curr (run) + -ent = running together",
+   "hook": "Con-CURRANT: he eats currants while playing piano, both at once."
   },
   {
    "w": "corsair",
@@ -7985,7 +8715,8 @@
    ],
    "root": "cors · raid, run",
    "clue": "A pirate who makes raiding runs at sea",
-   "parts": "cors (raid, run) + -air (one who) = a raider"
+   "parts": "cors (raid, run) + -air (one who) = a raider",
+   "hook": "COARSE-HAIR: a salty pirate with a beard like rope."
   }
  ],
  "fakes": [

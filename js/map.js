@@ -1,6 +1,6 @@
-import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS } from './art.js?v=33';
-import { villageState } from './village.js?v=33';
-import { alive } from './streak.js?v=33';
+import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS } from './art.js?v=34';
+import { villageState } from './village.js?v=34';
+import { alive } from './streak.js?v=34';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 // reduced motion: the map's CSS animations (sheep, flowing water) are left out, as an image's own media queries may not see the setting
@@ -35,10 +35,22 @@ function glowLayer(v, p) {
     masks += `<mask id="m${i}" maskUnits="userSpaceOnUse" x="${lb[0]}" y="${lb[1]}" width="${lb[2] - lb[0]}" height="${lb[3] - lb[1]}"><rect x="${lb[0]}" y="${lb[1]}" width="${lb[2] - lb[0]}" height="${lb[3] - lb[1]}" fill="#fff" stroke="none"/><path d="${front}" fill="#000" stroke="none"/></mask>`;
     hidden += `<g mask="url(#m${i})">${shine(t.lit)}</g>`;
   });
+  // one mask per building: each face's gold shows (white), then what is drawn after that face covers it (black)
+  let gold = '';
+  things.forEach((t, i) => {
+    const es = t.gs || []; if (!es.length) return;
+    const id = 'g' + i, eb = box(es.map(e => e.d + e.sh).join('')); let mask = '', front = '';
+    es.forEach((e, k) => { mask += (k ? `<path d="${e.d}${e.sh}" fill="#fff" stroke="none"/>` : '') + `<path d="${e.f}" fill="#000" stroke="#000"/><path d="${e.l}" stroke="#000"/>`; });
+    for (let j = i + 1; j < things.length && things[j].y - t.y < 220; j++) { const f = things[j]; if (near(t, f) && meets(eb, f.b || (f.b = box(f.body)))) front += f.body; }
+    const sheen = (d, sh) => `<path d="${d}" fill="#FFC23A" fill-opacity=".75" stroke="none"/><path d="${sh}" fill="#C0933A" fill-opacity=".8" stroke="none"/>`;
+    gold += `<mask id="${id}" maskUnits="userSpaceOnUse" x="${eb[0]}" y="${eb[1]}" width="${eb[2] - eb[0]}" height="${eb[3] - eb[1]}"><rect x="${eb[0]}" y="${eb[1]}" width="${eb[2] - eb[0]}" height="${eb[3] - eb[1]}" fill="#fff" stroke="none"/>${mask}<path d="${front}" fill="#000" stroke="#000"/></mask>` +
+      es.map((e, k) => e.c ? `<clipPath id="${id}c${k}"><path d="${e.c}"/></clipPath>` : '').join('') +
+      `<g mask="url(#${id})">${sheen(es.filter(e => !e.c).map(e => e.d).join(''), es.filter(e => !e.c).map(e => e.sh).join(''))}${es.map((e, k) => e.c ? `<g clip-path="url(#${id}c${k})">${sheen(e.d, e.sh)}</g>` : '').join('')}</g>`;
+  });
   return `<defs><radialGradient id="pool"><stop offset="0" stop-color="#FFD66B" stop-opacity=".8"/><stop offset="1" stop-color="#FFD66B" stop-opacity="0"/></radialGradient>` +
     `<filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>${masks}</defs>` +
     p.map(([x, y]) => `<ellipse cx="${x}" cy="${y + 4}" rx="30" ry="15" fill="url(#pool)" stroke="none"/>`).join('') +
-    `<path d="${HEAD(p, 7)}" fill="${YELLOW}" stroke="none" filter="url(#halo)"/>` + shine(free) + hidden;
+    `<path d="${HEAD(p, 7)}" fill="${YELLOW}" stroke="none" filter="url(#halo)"/>` + gold + shine(free) + hidden;
 }
 
 const cache = new Map();

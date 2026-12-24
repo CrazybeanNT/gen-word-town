@@ -1,20 +1,20 @@
-import { index } from './data.js?v=33';
-import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=33';
-import { latest, isNewer, applyUpdate } from './update.js?v=33';
-import { dayNum } from './days.js?v=33';
-import { applyFreezes } from './streak.js?v=33';
-import { startRun, startRepair } from './session.js?v=33';
-import { startBoss } from './boss.js?v=33';
-import { startEpic, epicState, readyAreas } from './epic.js?v=33';
-import { play as playAudio, stop as stopAudio } from './audio.js?v=33';
-import * as home from './screens/home.js?v=33';
-import * as town from './screens/town.js?v=33';
-import * as bank from './screens/bank.js?v=33';
-import * as stats from './screens/stats.js?v=33';
-import * as play from './screens/play.js?v=33';
-import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=33';
-import * as collection from './screens/collection.js?v=33';
-import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=33';
+import { index } from './data.js?v=34';
+import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=34';
+import { latest, isNewer, applyUpdate } from './update.js?v=34';
+import { dayNum } from './days.js?v=34';
+import { applyFreezes } from './streak.js?v=34';
+import { startRun, startRepair } from './session.js?v=34';
+import { startBoss } from './boss.js?v=34';
+import { startEpic, epicState, readyAreas } from './epic.js?v=34';
+import { play as playAudio, stop as stopAudio } from './audio.js?v=34';
+import * as home from './screens/home.js?v=34';
+import * as town from './screens/town.js?v=34';
+import * as bank from './screens/bank.js?v=34';
+import * as stats from './screens/stats.js?v=34';
+import * as play from './screens/play.js?v=34';
+import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=34';
+import * as collection from './screens/collection.js?v=34';
+import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=34';
 
 const SCREENS = { home, quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, placeIntro, place, placeDone };
 const app = document.getElementById('app');
@@ -47,7 +47,7 @@ app.addEventListener('click', e => {
   const a = el.dataset.act;
   if (a === 'tab') return ctx.go(el.dataset.to);
   if (a === 'auto') { ctx.state.auto = !ctx.state.auto; ctx.save(); if (!ctx.state.auto) stopAudio(); return ctx.render(); }
-  if (a === 'update') { el.disabled = true; el.textContent = 'Updating…'; return applyUpdate(); }
+  if (a === 'update') { const label = el.textContent; el.disabled = true; el.textContent = 'Updating…'; return applyUpdate().then(ok => { if (!ok) { el.disabled = false; el.textContent = label; ctx.toast('Could not update. Check your connection and try again'); } }); }
   if (a === 'undo') { ctx.undo = false; ctx.state = undoDelete(); return ctx.go(ctx.state.placement ? 'home' : 'placeIntro'); }
   if (a === 'hear') { const w = ctx.data.byW[el.dataset.w]; return playAudio(el.dataset.w, !!el.dataset.ex, el.dataset.ex && w ? w.ex : el.dataset.w); }
   const S = SCREENS[ctx.screen];
@@ -65,13 +65,9 @@ let resizeT;
 addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { const S = SCREENS[ctx.screen]; if (S.resize) S.resize(ctx); }, 150); });
 
 (async function boot() {
-  try {
-    const [words, groups] = await Promise.all(['data/words.json', 'data/groups.json'].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); })));
-    ctx.data = index(words, groups);
-  } catch (e) {
-    app.innerHTML = `<div class="scr"><h1 style="font-size:26px;font-weight:800">Word Town</h1><div class="card pad">Could not load the word list. Open the app once while online.</div></div>`;
-    return;
-  }
+  // a failed or unfinished load is left to guard.js
+  const [words, groups] = await Promise.all(['data/words.json', 'data/groups.json'].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); })));
+  ctx.data = index(words, groups);
   ctx.state = load();
   if (applyFreezes(ctx.state, ctx.today)) ctx.save();
   const run = ctx.state.placement && loadRun();

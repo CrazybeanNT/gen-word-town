@@ -4,7 +4,9 @@ const { pathToFileURL } = require('url');
 const V = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'version.json'), 'utf8')).v;
 const R = f => import(pathToFileURL(path.join(__dirname, '..', 'js', f)).href + '?v=' + V);
 let passed = 0;
-function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } catch (e) { console.log('FAIL ' + name + '\n  ' + String(e.stack || e).split('\n').slice(0, 8).join('\n  ')); process.exitCode = 1; } }
+const pass = name => { passed++; console.log('ok   ' + name); };
+const fail = (name, e) => { console.log('FAIL ' + name + '\n  ' + String(e.stack || e).split('\n').slice(0, 8).join('\n  ')); process.exitCode = 1; };
+function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return r.then(() => pass(name), e => fail(name, e)); pass(name); } catch (e) { fail(name, e); } } // await a test whose body is async
 
 (async () => {
   const { C, APP_VERSION } = await R('constants.js');
@@ -650,9 +652,9 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     execFileSync(process.execPath, [path.join(root, 'tools', 'bump-version.js'), tmp]);
     assert.strictEqual(JSON.parse(fs.readFileSync(path.join(tmp, 'version.json'), 'utf8')).v, v + 1);
     assert.ok(fs.readFileSync(path.join(tmp, 'js/constants.js'), 'utf8').includes('APP_VERSION = ' + (v + 1) + ';'));
-    assert.ok(fs.readFileSync(path.join(tmp, 'sw.js'), 'utf8').includes(`CACHE = 'wordtown-v${v + 1}'`));
+    assert.ok(fs.readFileSync(path.join(tmp, 'sw.js'), 'utf8').includes(`CACHE = 'wordtown_v${v + 1}'`));
     assert.ok(fs.readFileSync(path.join(tmp, 'js/main.js'), 'utf8').includes(`from './data.js?v=${v + 1}'`));
-    assert.ok(fs.readFileSync(path.join(tmp, 'index.html'), 'utf8').includes(`src="js/main.js?v=${v + 1}"`));
+    ['main', 'guard'].forEach(m => assert.ok(fs.readFileSync(path.join(tmp, 'index.html'), 'utf8').includes(`src="js/${m}.js?v=${v + 1}"`)));
     assert.ok(U.isNewer(APP_VERSION + 1) && !U.isNewer(APP_VERSION) && !U.isNewer(null));
     fs.rmSync(tmp, { recursive: true });
   });
@@ -663,7 +665,56 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       .flatMap(f => fs.readFileSync(f, 'utf8').match(/(?:from|import)\s*\(?\s*['"]\.{1,2}\/[^'"]+['"]|(?:src|href)="js\/[^"]+"/g) || []);
     assert.ok(urls.length > 50);
     assert.deepStrictEqual(urls.filter(u => !u.includes('.js?v=' + APP_VERSION)), []);
-    assert.ok(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes("new Request(u, { cache: 'reload' })"));
+    assert.ok(fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes("new Request(u + '?v=' + V, { cache: 'reload' })"));
+  });
+  await test('update: Update reloads only once the new worker is in charge, and a failed download keeps the old version', async () => {
+    const run = async ({ state, next, update = async () => {}, wait }) => {
+      const log = []; let look;
+      const w = state && { state, addEventListener: (t, f) => { look = f; }, postMessage: m => { log.push(m); w.state = 'activated'; log.push('active'); setTimeout(look); } };
+      if (next) setTimeout(() => { w.state = next; look(); });
+      const ok = await U.applyUpdate({ getRegistration: async () => ({ update, installing: w }) }, () => log.push('reload'), wait);
+      return [ok, ...log];
+    };
+    const offline = async () => { throw new Error('offline'); };
+    assert.deepStrictEqual(await run({ state: 'installing', next: 'installed' }), [true, 'activate', 'active', 'reload']);
+    assert.deepStrictEqual(await run({ state: 'installed', update: offline }), [true, 'activate', 'active', 'reload']); // already downloaded
+    assert.deepStrictEqual(await run({ state: 'installing', next: 'redundant' }), [false]);
+    assert.deepStrictEqual(await run({ state: 'installing', wait: 20 }), [false]);
+    assert.deepStrictEqual(await run({ update: offline }), [false]);
+    assert.deepStrictEqual(await run({}), [true, 'reload']);
+  });
+  await test('update: a new worker installs whole or not at all, and waits unless an untouched v33 cache is there', async () => {
+    const src = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
+    const install = async (old, fail) => { // true: it waits
+      const on = {}, added = []; let skipped = false, done;
+      const caches = { keys: async () => Object.keys(old), open: async k => ({ addAll: async rs => { if (fail) throw new Error('drop'); added.push(...rs); }, match: async u => old[k] && old[k].includes(u) }) };
+      new Function('self', 'caches', 'Request', src)({ addEventListener: (t, f) => { on[t] = f; }, skipWaiting: () => { skipped = true; } }, caches, class { constructor(u) { this.url = u; } });
+      on.install({ waitUntil: p => { done = p; } });
+      await done;
+      assert.ok(added.length > 35 && added.every(r => r.url.endsWith('?v=' + APP_VERSION)));
+      const waits = !skipped;
+      on.message({ data: 'activate' });
+      assert.ok(skipped);
+      return waits;
+    };
+    await assert.rejects(install({}, true));
+    assert.deepStrictEqual([await install({}), await install({ 'wordtown_v32': ['index.html'] }), await install({ 'wordtown-v33': ['./'] }), await install({ 'wordtown-v33': ['./', 'index.html'] })], [true, true, true, false]);
+  });
+  test('load: a page that never draws reloads itself once, then shows Tap to reload', () => {
+    const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'guard.js'), 'utf8'), store = {};
+    const page = (drawn, ev, ss = { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; }, removeItem: k => { delete store[k]; } }) => {
+      const on = {}, out = []; let tick;
+      const late = drawn ? null : { classList: { add: c => out.push(c) } };
+      new Function('document', 'sessionStorage', 'navigator', 'location', 'addEventListener', 'setTimeout', src)({ getElementById: () => late }, ss, { onLine: true }, { reload: () => out.push('reload') }, (t, f) => { on[t] = f; }, f => { tick = f; });
+      if (ev) on.error({ target: { tagName: ev } });
+      tick();
+      return out;
+    };
+    assert.deepStrictEqual(page(false, 'SCRIPT'), ['reload']);
+    assert.deepStrictEqual(page(false), ['on']);
+    assert.deepStrictEqual(page(true, 'SCRIPT'), []); // drawn: the next failure may reload again
+    assert.deepStrictEqual(page(false), ['reload']);
+    assert.deepStrictEqual(page(false, null, { getItem() { throw new Error('blocked'); } }), ['on']);
   });
   test('load: index.html preloads every module the worker caches', () => {
     const mods = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8').match(/js\/[\w\/-]+\.js/g).sort();
@@ -1051,9 +1102,9 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       for (const w of ws) assert.ok(urls.includes('audio/' + encodeURIComponent(w) + '.mp3'), w);
     } finally { globalThis.fetch = f0; }
   });
-  test('data: every first-area word has a memory hook of at most 10 words', () => {
-    const ws = areaWords(0);
-    assert.strictEqual(ws.length, 50);
+  test('data: every word has its own memory hook of at most 10 words', () => {
+    const ws = data.words;
+    assert.strictEqual(new Set(ws.map(w => w.hook)).size, ws.length);
     for (const w of ws) assert.ok(w.hook && w.hook.trim().split(/\s+/).length <= 10, w.w + ': ' + w.hook);
   });
   test('play: a miss on a hooked word shows its memory hook instead of the example and Root; a correct answer and an unhooked word don\'t', () => {
@@ -1065,12 +1116,14 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       return Pl.render(ctx).split('<div class="sheet"')[1];
     };
     try {
-      const w = data.byW.egregious, plain = data.words.find(x => !x.hook), hook = (h, x) => [h.includes('Memory hook'), !!x.hook && h.includes(esc(x.hook)), h.includes('Root ·'), h.includes(esc(x.ex))];
+      const w = data.byW.egregious, plain = data.words.find(x => x !== data.byW.egregious && x.parts), hook = (h, x) => [h.includes('Memory hook'), !!x.hook && h.includes(esc(x.hook)), h.includes('Root ·'), h.includes(esc(x.ex))];
       const miss = card(w.w, false);
       assert.deepStrictEqual(hook(miss, w), [true, true, false, false]);
       assert.ok(miss.indexOf('Memory hook') > miss.indexOf('class="res no"') && miss.indexOf('Memory hook') < miss.indexOf(esc(w.m)), 'hook sits right under the verdict');
       assert.deepStrictEqual(hook(card(w.w, true), w), [false, false, true, true]);
-      assert.deepStrictEqual(hook(card(plain.w, false), plain), [false, false, true, true]);
+      const kept = plain.hook;
+      delete plain.hook;
+      try { assert.deepStrictEqual(hook(card(plain.w, false), plain), [false, false, true, true]); } finally { plain.hook = kept; }
     } finally { globalThis.fetch = f0; }
   });
   test('reward: words mastered this session group by building, most first', () => {
@@ -1179,9 +1232,12 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       assert.ok(c1 !== pic(g, {}) && c1 !== c2 && c2 === c3 && c3 !== c4 && c4 === c9, g);
       assert.ok(c4.includes('<clipPath'), g); // the fallen half is cut away, the rest stays
       for (const lv of [3, 8, 12, 20]) for (const d of [{ worn: 1 }, { worn: 2 }, { worn: 4 }, { gold: 4 }]) assert.ok(!/NaN|undefined|Infinity|\de\d/.test(pic(g, Object.assign({ lv }, d))), g + lv); // sound at every size
-      const gold = k => ((pic(g, { gold: k }).match(/<path d="([^"]*)" fill="#F2A100" stroke="none"/) || [])[1] || '').split('z').length - 1;
-      for (const lv of [2, 7, 12]) assert.ok(pic(g, { lv, gold: 1 }).includes('#F2A100'), g + lv); // always somewhere to put it
-      assert.ok(gold(1) >= 1 && gold(5) >= gold(1) && !pic(g, { gold: 1 }).includes('clipPath'), g); // gold edges, no cracks
+      const GOLD = /"#(F2A100|FFCF4D|D98A00)"/g, gold = (lv, k, worn) => (pic(g, { lv, gold: k, worn }).match(GOLD) || []).length;
+      for (const lv of [1, 2, 3, 5, 7, 12, 20]) {
+        assert.strictEqual(gold(lv, 0), 0, g + lv); // never mended: no gold
+        assert.ok(gold(lv, 1) >= 1 && gold(lv, 5) >= gold(lv, 1), g + lv); // gold from the first mend, more with more
+      }
+      assert.ok(gold(20, 2, 5) >= 1, g); // fallen, its mends show on what still stands
     }
     const st = store.blank(); masterAll(st, areaWords(0)); V.updateAreas(st, data, T);
     areaWords(0).forEach(w => one(st, w, false, T + 30));
@@ -1190,6 +1246,8 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(V.villageState(st, data, T + 30).b[0].every(b => b.level === 20 && b.worn === b.size));
     const all = Art.hamlet({ done: 1, groups: data.areas, lv: data.areas.map(a => a.map(() => 20)), worn: { '0-0': 1, '0-1': 3, '0-2': 5 }, gold: { '0-3': 2 } });
     assert.strictEqual(all.plots.filter(p => p.a === 0 && p.built).length, 5);
+    const gs = all.depth.filter(t => t.gs && t.gs.length); // at night only the mended one keeps a gold sheen
+    assert.ok(gs.length === 1 && gs[0].gs.every(e => e.d || e.sh));
     assert.ok(!Art.opsSvg(all.ops).includes('undefined'));
   });
   test('cracks: every building cracks its own way, and more broken words crack it further', () => {
