@@ -233,6 +233,12 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const br = store.blank(); ws.forEach(w => { br.words[w.w] = { seen: 1, s: 3, rl: 1, md: T - 9, f: { D: 5, S: 3, I: 3 }, last: T - 1, due: T, n: 5, ok: 4 }; });
     assert.strictEqual(roots(S.startRepair(br, data, g, T, always).items), 1);
   });
+  test('root: a missed Root question comes back as Fill the gap', () => {
+    const w = data.words[0], st = store.blank(); masterAll(st, [w]);
+    const run = S.startRun(st, data, T, seeded(3), [{ w: w.w, type: 'root' }]);
+    S.answerItem(run, st, false);
+    assert.deepStrictEqual(run.items.map(it => [it.type, !!it.retry]), [['root', false], ['gap', true]]);
+  });
   test('session: finishing awards XP and builds levels', () => {
     const st = store.blank(), run = S.startRun(st, data, T, seeded(9));
     const w = areaWords(0)[0];

@@ -137,7 +137,7 @@ export function answerItem(run, state, ok, g) {
   if (epic && ((!ok && run.lives != null && --run.lives < 0) || (run.row && run.combo >= run.row))) run.items.length = run.i + 1; // the round ends here
   if (!ok && it.type !== 'realfake' && !run.retried[w] && !run.boss && !epic) { // missed words come back later in the session, once
     run.retried[w] = 1;
-    run.items.splice(Math.min(run.i + 1 + C.RETRY_GAP, run.items.length), 0, { w, type: it.type === 'intro' ? 'quickfire' : it.type, retry: true });
+    run.items.splice(Math.min(run.i + 1 + C.RETRY_GAP, run.items.length), 0, { w, type: it.type === 'intro' ? 'quickfire' : it.type === 'root' ? 'gap' : it.type, retry: true });
   }
 }
 export function finish(run, state, data, today) {
