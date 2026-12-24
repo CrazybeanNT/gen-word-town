@@ -1219,6 +1219,12 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     ctx.unlockQueue = [];
     assert.ok(Rw.seal.render(ctx, { seal: gb }).includes('Root seal · 2 of 100'));
   });
+  test('titles: at the top title the XP line has no "out of" figure', () => {
+    const xp = { total: 10, n: 2, correct: 10, combo: 0, streak: 0 }, top = X.need(100) + 5000;
+    const html = (before, after) => Rw.titles.render({ state: store.blank(), reward: { xp, xpBefore: before, xpAfter: after, titleBefore: X.titleAt(before), titleAfter: X.titleAt(after), freezes: 0 } });
+    assert.ok(html(top - 10, top).includes('<span>' + X.fmt(top) + ' XP</span>') && !html(top - 10, top).includes(X.fmt(X.need(100) + 1)));
+    assert.ok(html(100, 110).includes('110 / 240 XP'));
+  });
   test('cracks: old saves load; a broken word, even one half way through the old two-day repair (rp), is damaged and one repair round mends it', () => {
     const old = store.blank(); masterAll(old, bw); Object.assign(old.words[bw[1].w], { rl: 1, gp: 0, md: T }, { rl: 1, gp: 0, md: T, rp: T }); Object.assign(old.words[bw[3].w], { rl: 1, gp: 0, md: T });
     const st = store.migrate(store.parseSave(JSON.stringify(old))), b = V.buildingInfo(st, data, g0, T + 1);

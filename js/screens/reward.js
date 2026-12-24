@@ -93,8 +93,8 @@ export const titles = {
       <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">
         <div class="between"><div style="flex-shrink:0;font-size:30px;line-height:34px;font-weight:800">+${fmt(x.total)} XP</div>
           <div style="font-size:13px;line-height:17px;font-weight:700;text-align:right" class="muted">${x.n} correct +${x.correct}<br>combo +${x.combo} · streak +${x.streak}${x.seal ? ' · seal +' + x.seal : ''}${x.boss ? ' · boss +' + x.boss : ''}</div></div>
-        <div class="bar" role="img" aria-label="${fmt(r.xpAfter)} of ${fmt(hi)} XP, ${x.total} gained today" style="height:24px"><i style="width:${blue}%"></i><i class="y growx${gain > 0 ? '' : ' z'}" style="width:${Math.max(0, gain)}%"></i></div>
-        <div class="between" style="font-size:14px;line-height:20px;font-weight:700"><span>${fmt(r.xpAfter)} / ${fmt(hi)} XP</span><span class="muted">${n < 100 ? fmt(hi - r.xpAfter) + ' XP to ' + esc(titleName(n + 1)) : 'Top title'}</span></div>
+        <div class="bar" role="img" aria-label="${fmt(r.xpAfter)}${n < 100 ? ' of ' + fmt(hi) : ''} XP, ${x.total} gained today" style="height:24px"><i style="width:${blue}%"></i><i class="y growx${gain > 0 ? '' : ' z'}" style="width:${Math.max(0, gain)}%"></i></div>
+        <div class="between" style="font-size:14px;line-height:20px;font-weight:700"><span>${fmt(r.xpAfter)}${n < 100 ? ' / ' + fmt(hi) : ''} XP</span><span class="muted">${n < 100 ? fmt(hi - r.xpAfter) + ' XP to ' + esc(titleName(n + 1)) : 'Top title'}</span></div>
       </div>
       <div class="grid2 pb4" style="gap:10px">${tab('next', 'Next up')}${tab('all', 'All 100 titles')}</div>
       <div class="card list scrollbar-none" style="flex:1 1 auto">${tabsUi.tab === 'next' ? track : tiers}</div>
