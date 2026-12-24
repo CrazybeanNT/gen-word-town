@@ -452,6 +452,8 @@ var HOME = ['villa', 'townhouse', 'cottage', 'longhouse', 'temple'];
 function stageOf(lv) { return lv >= 15 ? 4 : lv >= 10 ? 3 : lv >= 5 ? 2 : lv >= 1 ? 1 : 0; }
 // each area is a diamond block of 5 plots; blocks tile the island, STEP plots across
 var STEP = 2.5, PLOT = [[-0.7, -0.7], [0.7, -0.7], [0, 0], [-0.7, 0.7], [0.7, 0.7]], DECO = [[0, -0.9], [-0.9, 0], [0.9, 0], [0, 0.9]];
+// which plot each building stands on, where the plot order would hide an area's landmark behind a tall neighbour: the theatre's stage comes to the front, the stockade's tower out from behind the split house
+var PLOT_AT = { 9: [4, 1, 2, 3, 0], 12: [0, 1, 2, 4, 3] };
 // block positions as [column, row], Hall Green first, then outward (edge neighbours before corner ones): the order the fog lifts
 var CELLS = (function () {
   var a = [], r;
@@ -702,7 +704,7 @@ function hamlet(st) {
     var E = ENVS[A.land], nb = sides(a); mid[a] = c;
     if (E) { env += E.ground(c, a, nb); air += E.air(c, a); E.things(c, thing, nb); css[E.css] = 1; if (E.glow) lamps += E.glow(c, nb); if (E.edges) ends[a] = E.edges(nb); }
     A.plots.forEach(function (P, k) {
-      var q = gp(cu + PLOT[k][0], cv + PLOT[k][1]), id = a + '-' + k, lv = st.lv ? st.lv[a][k] : rank < done ? 20 : cur[k] || 0, fresh = !!(st.fresh && (st.fresh[id] || (rank === done && st.fresh[k])));
+      var o = PLOT[(PLOT_AT[a] || [0, 1, 2, 3, 4])[k]], q = gp(cu + o[0], cv + o[1]), id = a + '-' + k, lv = st.lv ? st.lv[a][k] : rank < done ? 20 : cur[k] || 0, fresh = !!(st.fresh && (st.fresh[id] || (rank === done && st.fresh[k])));
       var isLit = lv > 0 && (st.lit ? !!st.lit[id] : fresh || (rank < done && (a + k) % 3 === 0)), worn = (st.worn && st.worn[id]) || 0;
       var gold = (st.gold && st.gold[id]) || 0;
       function draw(g) { drawPlot(g, P.type, A.sec, lv, isLit, worn, gid(a, k), gold); }
@@ -711,7 +713,7 @@ function hamlet(st) {
       if (lv > 0) {
         if (st.jump === id || (rank === done && st.jump === k)) { var rg = pen(q[0], q[1], 1, rise); draw(rg); lit += rg.lit; } else thing(q[0], q[1], draw);
       } else {
-        var o = PLOT[k], m = [gp(cu + o[0] - 0.36, cv + o[1] - 0.36), gp(cu + o[0] + 0.36, cv + o[1] - 0.36), gp(cu + o[0] + 0.36, cv + o[1] + 0.36), gp(cu + o[0] - 0.36, cv + o[1] + 0.36)];
+        var m = [gp(cu + o[0] - 0.36, cv + o[1] - 0.36), gp(cu + o[0] + 0.36, cv + o[1] - 0.36), gp(cu + o[0] + 0.36, cv + o[1] + 0.36), gp(cu + o[0] - 0.36, cv + o[1] + 0.36)];
         marks += 'M' + m.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
         thing(q[0], q[1] - 6, function (g) { sign(g); if (st.sign && st.sign[id]) add(g, 'k', digits(st.sign[id][0], X(g, 0), Y(g, -17) + CAP * FS / 2, FS, 0)); }); // an empty lot's number on its own signpost
       }
