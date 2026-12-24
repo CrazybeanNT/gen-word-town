@@ -290,7 +290,7 @@ var ENVS = (function () {
     theatre: make({ ground: '#E2D3B6', speck: '#CFBF9F', shape: '+', only: ['u-', 'u+', 'v-', 'v+'], hub: [0, 0, 30, 14], layers: [[INK, 34], [YELLOW, 30], ['#D9302A', 24]], flow: [['#FFF3B0', 4, '1 23', 2]],
       props: [[0, 0.75, 'urn', 'v+'], [0.02, -0.8, 'lamp', 'v-'], [0, -0.52, 'column', 'v-'], [0.03, 1.05, 'bush', 'v+'],
         [-0.32, 1.05, 'column', '+v+'], [0.32, 1.05, 'column', '+v+'], [1.05, -0.32, 'column', '+u+'], [1.05, 0.32, 'column', '+u+'], [-1.05, 0.32, 'column', '+u-'], [0.32, -1.05, 'column', '+v-']] }),
-    agora: make({ ground: '#C2CAD6', speck: '#AEB7C5', shape: '+', hub: [0, 0, 0, 0, square(0.42)], layers: [[INK, 34], ['#2A6BFF', 30], [YELLOW, 18, ' stroke-dasharray="6 6" stroke-linecap="butt"']],
+    agora: make({ ground: '#C2CAD6', speck: '#AEB7C5', shape: '+', hub: [0, 0, 0, 0, square(0.42)], layers: [[INK, 34], ['#F4EEDF', 30], ['#D8CDB6', 30, ' stroke-dasharray="2 12" stroke-linecap="butt"']], // marble paving, its slab joints in a darker stone
       gates: { 'u-': 1.0, 'u+': 1.0, 'v+': 1.0 },
       bead: { kind: 'person', n: 5, dur: 32 }, props: [[1.13, 0.56, 'column'], [-0.56, 1.13, 'urn'], [0.56, -1.13, 'column'], [-1.13, -0.56, 'bush']] }),
     mount: make({ ground: '#9D88C6', speck: '#8B76B6', layers: [[INK, 32], ['#FFD54A', 28], [INK, 28, ' stroke-dasharray="2 8" stroke-linecap="butt" stroke-opacity="0.5"']], shape: '+', arms: ['v-', 'v+'], only: ['u+'],
