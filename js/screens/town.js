@@ -1,7 +1,7 @@
 import { esc, nav } from '../ui.js?v=28';
 import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, epicName, tagSpot, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=28';
 import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=28';
-import { status, repairable } from '../scheduler.js?v=28';
+import { status } from '../scheduler.js?v=28';
 import { unlock } from '../audio.js?v=28';
 import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=28';
 import { C } from '../constants.js?v=28';
@@ -223,7 +223,7 @@ function update(ctx) {
 const TOUR = [
   ['.hit[data-act=plot]:not([data-id^=s]):not([data-id^=e])', 'Each building is a word family'],
   ['.tsign', 'Master its words and it grows'],
-  ['.hit[data-act=plot][aria-label$=Damaged]', 'Miss a word and it cracks · two right answers fix it'],
+  ['.hit[data-act=plot][aria-label$=Damaged]', 'Miss a word and it cracks · a right answer mends it'],
   ['#banner', 'Master enough and the fog lifts'],
   ['[data-act=view][data-v=island]', 'Island shows every area'],
   ['#info', 'Tap a building to see its words'],
@@ -258,11 +258,10 @@ export function epicInfo(state, data, a, today, dark) {
 }
 export function fixHtml(state, data, gid, today) {
   const ws = data.byGroup[gid] || [], rec = w => state.words[w.w], list = a => esc(a.map(w => w.w).join(' · '));
-  const broken = ws.filter(w => rec(w) && rec(w).rl), gold = ws.filter(w => rec(w) && rec(w).gold), n = broken.filter(w => repairable(rec(w), today)).length;
+  const broken = ws.filter(w => rec(w) && rec(w).rl), gold = ws.filter(w => rec(w) && rec(w).gold), n = broken.length;
   const line = (lbl, txt) => `<div style="font-size:14px;line-height:19px;font-weight:500"><b style="font-weight:800">${lbl}</b> ${txt}</div>`;
   let h = '';
-  if (broken.length) h += line('Broken by', list(broken)) + (n ? `<button class="btn mid blue" data-act="repair" data-g="${esc(gid)}" style="padding:0 14px;align-self:flex-start">Repair · ${n} word${n === 1 ? '' : 's'}</button>`
-    : `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${broken.some(w => rec(w).rp) ? 'Half repaired · finish tomorrow' : 'Practised today · repair it tomorrow'}</div>`);
+  if (broken.length) h += line('Broken by', list(broken)) + `<button class="btn mid blue" data-act="repair" data-g="${esc(gid)}" style="padding:0 14px;align-self:flex-start">Repair · ${n} word${n === 1 ? '' : 's'}</button>`;
   if (gold.length) h += line('Won back', list(gold));
   return h;
 }

@@ -248,8 +248,8 @@ function crackSpots(v, R) {
   });
   return out;
 }
-// worn = words broken now: 1 cracks, 2-3 a hole in the roof, 4+ half fallen. scaf = a repair is half done. gold = words mended.
-function damage(g, body, worn, scaf, gold, how) {
+// worn = words broken now: 1 cracks, 2-3 a hole in the roof, 4+ half fallen. gold = words mended.
+function damage(g, body, worn, gold, how) {
   how = how || {}; var wear = how.cracks && how;
   var v = survey(body), s = g.s, b = wear ? spread([].concat.apply([], v.polys)) : v.b, over = [], after = {}, i, cut, sil, left = v.own, gone = [], mid = b.x0 + b.w / 2, base = 0;
   for (i = 0; i < 9; i++) base += Math.max(b.y0 + b.h * 0.7, v.foot(b.x0 + b.w * (i + 0.5) / 9)) / 9; // where it stands, on average: low things out in front do not count
@@ -327,20 +327,6 @@ function damage(g, body, worn, scaf, gold, how) {
         if (wear) y = b.y1 - b.h * 0.06 * q[2]; else if (y < e.y0 + e.h * 0.35) return; else y = v.ground || y + r * 0.45;
         add(g, n % 2 ? DIRT : PAPER, P2([x - r, y, x - r * 0.6, y - r * 0.9, x + r * 0.3, y - r, x + r, y - r * 0.3, x + r * 0.8, y + r * 0.2]) + 'z');
       });
-    }
-    if (scaf) { // a repair half done: poles and planks up the front of the biggest wall
-      var x0 = b.x0 + b.w * 0.16, sw = b.w * 0.42, top = b.y0 + b.h * 0.42, np = 4, pd = '', low = b.y1 - b.h * 0.04, up = 1, w = v.faces.filter(function (f) { return f.k === 'w' && f.area > v.faces[0].area * 0.15; }).slice(0, 2).sort(function (p, q) { return p.b.x0 - q.b.x0; })[0] || v.faces[0];
-      if (!wear) {
-        if (w) { sw = Math.max(9, Math.min(sw, w.b.w * 1.1)); x0 = w.b.x0 + (w.b.w - sw) / 2; top = Math.min(w.b.y1 - w.b.h * 0.6, Math.max(top, w.b.y0 + w.b.h * 0.1)); if (w.cols[0][1] > w.cols[w.cols.length - 1][1] + w.b.w * 0.2) up = -1; }
-        np = Math.max(2, Math.min(4, Math.round(sw / 7))); low = -1e9;
-      }
-      for (i = 0; i < np; i++) {
-        var px = x0 + sw * i / (np - 1), dy = (px - x0) * K * 0.3 * up, fy = low + dy;
-        if (!wear) { fy = v.foot(px) + 2 * s; if (w && Math.abs(fy - w.b.y1) > w.b.h * 0.4) fy = w.b.y1; fy = v.ground || fy; low = Math.max(low, fy); }
-        pd += P2([px, fy, px, top + dy]);
-      }
-      add(g, 'ln', pd);
-      [0.33, 0.7].forEach(function (f) { var y = top + (low - top) * f, th = Math.min(3.5 * s, (low - top) * 0.16); add(g, DIRT, P2([x0 - 3 * s, y, x0 + sw + 3 * s, y + sw * K * 0.3 * up, x0 + sw + 3 * s, y + sw * K * 0.3 * up + th, x0 - 3 * s, y + th]) + 'z'); });
     }
   });
   if (open) g.ops.push({ st: 'end' });
@@ -430,12 +416,12 @@ function puffs(cu, cv) {
 // a landmark's flag stands on the plot's left corner, clear of the door, unless something already stands there
 var FLAGS = { grex: [-27, 6], pend: [-16, 15], frmanner: [40, 2] };
 // groupId picks the family's own building (buildings.js), which sizes its own landmark; without one, type picks a kit shape
-function drawPlot(g, type, sec, lv, lit, worn, groupId, scaf, gold) {
+function drawPlot(g, type, sec, lv, lit, worn, groupId, gold) {
   var T = lv >= 10 ? 3 : lv >= 5 ? 2 : 1, s0 = g.s, s1 = lv >= 15 ? s0 * 1.14 : s0, ox = g.ox, oy = g.oy, out = g.ops;
   if (worn || gold) { g.ops = []; g.w = worn >= 4 ? 4 : worn > 1 ? 2 : worn; if (worn >= 4) lit = false; }
   if (BUILD[groupId]) { BUILD[groupId](g, lv >= 15 ? 4 : T, ROOF[sec], lit); g.ox = ox; g.oy = oy; s1 = s0; }
   g.s = s1; if (lv >= 15) { var fl = FLAGS[groupId] || [-40, 2]; flag(g, fl[0], fl[1]); }
-  if (g.ops !== out) { var body = g.ops; g.ops = out; damage(g, body, worn, scaf, gold, (T > 1 || groupId !== 'grex') && WEAR[groupId]); g.w = 0; }
+  if (g.ops !== out) { var body = g.ops; g.ops = out; damage(g, body, worn, gold, (T > 1 || groupId !== 'grex') && WEAR[groupId]); g.w = 0; }
   g.s = s0;
 }
 // bounds of drawn ops, counting curve control points and arc radii, so it errs on the large side
@@ -460,7 +446,7 @@ function opsBox(ops) {
 function familyLandmarkPicture(gid, d) {
   var a = 0; d = d || {}; AREA_GROUPS.forEach(function (gs, i) { if (gs.indexOf(gid) >= 0) a = i; });
   var vb = (d.vb || '0 0 300 128').split(' ').map(Number), P = 3, s = 1.45, ox = 150, oy = 100, ops, b, k;
-  function draw() { ops = []; drawPlot(pen(ox, oy, s, ops), '', AREAS[a].sec, d.lv || 15, false, d.worn || 0, gid, d.scaf || 0, d.gold || 0); b = opsBox(ops); }
+  function draw() { ops = []; drawPlot(pen(ox, oy, s, ops), '', AREAS[a].sec, d.lv || 15, false, d.worn || 0, gid, d.gold || 0); b = opsBox(ops); }
   for (k = 0, draw(); k < 3; k++) { var f = Math.min((vb[2] - 2 * P) / (b.x1 - b.x0), (vb[3] - 2 * P) / (b.y1 - b.y0)); if (f >= 1) break; s *= f * 0.99; draw(); }
   var dx = Math.max(0, vb[0] + P - b.x0) + Math.min(0, vb[0] + vb[2] - P - b.x1), dy = Math.max(0, vb[1] + P - b.y0) + Math.min(0, vb[1] + vb[3] - P - b.y1);
   if (dx || dy) { ox += dx; oy += dy; draw(); }
@@ -621,7 +607,7 @@ function hangOps(b, t) {
     { st: 'p', d: para(b.x, b.y, b.w, b.h, b.k) }, { st: 'k', d: digits(t, b.x, b.y + CAP * FS / 2, FS, b.k) }];
 }
 
-// st: { done: areas complete, open: areas in the order their fog lifted (default 0, 1, 2...), cur: [levels of the 5 buildings in the area being built], fresh: {k: 1}, jump: k, worn/scaf/gold: {id: n}, alive, lift,
+// st: { done: areas complete, open: areas in the order their fog lifted (default 0, 1, 2...), cur: [levels of the 5 buildings in the area being built], fresh: {k: 1}, jump: k, worn/gold: {id: n}, alive, lift,
 //   sign: {id: [number, board colour, text colour]} }
 function hamlet(st) {
   function gid(a, k) { var t = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : st.groups; return t ? t[a][k] : ''; }
@@ -648,8 +634,8 @@ function hamlet(st) {
     A.plots.forEach(function (P, k) {
       var q = gp(cu + PLOT[k][0], cv + PLOT[k][1]), id = a + '-' + k, lv = st.lv ? st.lv[a][k] : rank < done ? 20 : cur[k] || 0, fresh = !!(st.fresh && (st.fresh[id] || (rank === done && st.fresh[k])));
       var isLit = lv > 0 && (st.lit ? !!st.lit[id] : fresh || (rank < done && (a + k) % 3 === 0)), worn = (st.worn && st.worn[id]) || 0;
-      var scaf = (st.scaf && st.scaf[id]) || 0, gold = (st.gold && st.gold[id]) || 0;
-      function draw(g) { drawPlot(g, P.type, A.sec, lv, isLit, worn, gid(a, k), scaf, gold); }
+      var gold = (st.gold && st.gold[id]) || 0;
+      function draw(g) { drawPlot(g, P.type, A.sec, lv, isLit, worn, gid(a, k), gold); }
       sum += lv;
       var tk = things.length, r0 = rise.length;
       if (lv > 0) {
@@ -707,7 +693,7 @@ function hamlet(st) {
   if (st.sign) {
     // where the signs go depends only on what is drawn and where the fog is, not on the numbers, lit windows or the hour
     var size = drawn.reduce(function (n, t) { return t.ops.reduce(function (m, o) { return m + (typeof o.d === 'string' ? o.d.length : 0); }, n + 1); }, 0); // what the signs keep clear of
-    var pkey = JSON.stringify([done, open, !!st.alive, size, plots.map(function (p) { var s = st.sign[p.id]; return [p.group, p.n, p.worn, (st.scaf && st.scaf[p.id]) || 0, (st.gold && st.gold[p.id]) || 0, s ? s[0].length : -1]; })]);
+    var pkey = JSON.stringify([done, open, !!st.alive, size, plots.map(function (p) { var s = st.sign[p.id]; return [p.group, p.n, p.worn, (st.gold && st.gold[p.id]) || 0, s ? s[0].length : -1]; })]);
     var placed = PLACED.get(pkey);
     if (!placed) {
       plots.forEach(function (p, i) { if (p.rops) drawn.push({ own: i, ops: p.rops }); });

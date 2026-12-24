@@ -1,5 +1,5 @@
 import { C } from './constants.js?v=28';
-import { status, grade, typeFor, isMastered, repairable } from './scheduler.js?v=28';
+import { status, grade, typeFor, isMastered } from './scheduler.js?v=28';
 import { levelMap, updateAreas, curArea, rankOf } from './village.js?v=28';
 import { streak, earnFreezes } from './streak.js?v=28';
 import { quillLevel, shownLevel } from './quill.js?v=28';
@@ -38,8 +38,8 @@ export function plan(state, data, today, rnd = Math.random) {
   const by = f => (a, b) => f(a) - f(b), rec = w => state.words[w.w];
   // mastery-earning picks go to the open areas first, in the order they opened, so the village builds from the start
   const area = w => rankOf(state, data.areaOf[w.group]);
-  // half-repaired words first, so the second repair answer comes the next day; then within an area, placement checks first: a pass masters the word at once
-  due.sort((a, b) => !!rec(b).rp - !!rec(a).rp || area(a) - area(b) || (rec(b).k || 0) - (rec(a).k || 0) || rec(a).due - rec(b).due);
+  // within an area, placement checks first: a pass masters the word at once
+  due.sort((a, b) => area(a) - area(b) || (rec(b).k || 0) - (rec(a).k || 0) || rec(a).due - rec(b).due);
   checks.sort(by(w => rec(w).last));
   ahead.sort((a, b) => area(a) - area(b) || rec(a).due - rec(b).due);
   const left = Math.max(0, C.NEW_PER_DAY - ((state.days[today] || {}).fresh || 0));
@@ -106,9 +106,10 @@ export function buildQuestion(it, data, rnd = Math.random, words = {}) {
   return { opts: shuffle(opts, rnd), before: shown, after: after || '' };
 }
 
-export const repairWords = (state, data, gid, today) => (data.byGroup[gid] || []).filter(w => repairable(state.words[w.w], today));
+export const repairWords = (state, data, gid) => (data.byGroup[gid] || []).filter(w => state.words[w.w] && state.words[w.w].rl);
 const startWords = (state, data, today, ws, rnd) => startRun(state, data, today, rnd, typed(state, shuffle(ws, rnd), rnd));
-export const startRepair = (state, data, gid, today, rnd = Math.random) => Object.assign(startWords(state, data, today, repairWords(state, data, gid, today), rnd), { repair: gid });
+// a word practised earlier today mends but pays no XP, so missing and repairing it can't be farmed
+export const startRepair = (state, data, gid, today, rnd = Math.random) => { const ws = repairWords(state, data, gid); return Object.assign(startWords(state, data, today, ws, rnd), { repair: gid, unpaid: ws.filter(w => state.words[w.w].last >= today).map(w => w.w) }); };
 export function troubleWords(state, data, n = 5) {
   const rec = w => state.words[w.w];
   return data.words.filter(w => rec(w) && rec(w).seen && rec(w).wr > 0).sort((a, b) => rec(b).wr - rec(a).wr || rec(a).f.S - rec(b).f.S).slice(0, n);
@@ -123,11 +124,11 @@ export function startRun(state, data, today, rnd = Math.random, items = plan(sta
 export function answerItem(run, state, ok, g) {
   const it = run.items[run.i], w = it.w, epic = run.epic != null; // a challenge round leaves word records alone, so a miss there cracks nothing
   if (!epic && it.type !== 'realfake' && !it.retry && !run.graded[w]) {
-    const r = state.words[w] = state.words[w] || {}, rl = r.rl, rp = r.rp;
+    const r = state.words[w] = state.words[w] || {}, rl = r.rl;
     grade(r, ok, it.type === 'intro' ? 'quickfire' : it.type, run.today, g);
     run.graded[w] = 1;
     if (it.type === 'intro') { const day = state.days[run.today] = state.days[run.today] || { sessions: 0, answers: 0, correct: 0, xp: 0 }; day.fresh = (day.fresh || 0) + 1; }
-    it.bld = !rl && r.rl ? 'crack' : rl && !r.rl ? 'mend' : r.rp && !rp ? 'scaf' : undefined; // what the answer did to its building
+    it.bld = !rl && r.rl ? 'crack' : rl && !r.rl ? 'mend' : undefined; // what the answer did to its building
   }
   if (!epic && !ok && it.type !== 'realfake' && !it.retry) state.words[w].wr = (state.words[w].wr || 0) + 1; // misses feed the weekly boss
   run.combo = ok ? run.combo + 1 : 0;
@@ -145,7 +146,7 @@ export function finish(run, state, data, today) {
   const q0 = shownLevel(state, streak(state, today));
   const day = state.days[today] = state.days[today] || { sessions: 0, answers: 0, correct: 0, xp: 0 };
   day.sessions++; day.answers += n; day.correct += correct;
-  const st = streak(state, today), xp = sessionXp(run.answers, st, run.firstToday), xpBefore = state.xp;
+  const st = streak(state, today), xp = sessionXp(run.unpaid ? run.answers.filter(a => !run.unpaid.includes(a.w)) : run.answers, st, run.firstToday), xpBefore = state.xp;
   const boss = run.boss ? { won: correct >= Math.ceil(run.items.length * C.BOSS.winAcc), correct, n: run.items.length } : null;
   if (boss) state.boss = { wk: weekStart(today), won: boss.won };
   xp.boss = boss && boss.won ? C.BOSS.xp : 0; xp.total += xp.boss;
