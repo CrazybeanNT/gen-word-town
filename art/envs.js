@@ -13,6 +13,7 @@ var ENVS = (function () {
   function sharp_(p) { return 'M' + p.map(function (q) { return n1(q[0]) + ' ' + n1(q[1]); }).join('L'); }
   function diamond(c) { var h = STEP / 2; return 'M' + [sp(c, -h, -h), sp(c, h, -h), sp(c, h, h), sp(c, -h, h)].map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z'; }
   var E = STEP / 2 + 0.2; // lines start past the edge; the diamond clips them
+  var WALK = STEP / 2 - 0.42;
   var LINES = {
     I: [[[0.02, -E], [0, -0.6], [0, 0], [0, 0.6], [-0.02, E]]],
     '-': [[[-E, 0.02], [-0.6, 0], [0, 0], [0.6, 0], [E, -0.02]]],
@@ -224,15 +225,24 @@ var ENVS = (function () {
     for (var i = 1; i < arm.length; i++) if (reach(arm[i]) >= d) { var a = arm[i - 1], b = arm[i], f = (d - reach(a)) / (reach(b) - reach(a)); return arm.slice(0, i).concat([[a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]]); }
     return arm;
   }
+  function keep(l, d) { // a line with both ends cut back to d out from the centre: where walkers turn round, a figure's height short of the border road and its links
+    var a = l.slice(), k, p, q, f;
+    for (k = 0; k < 2; k++, a.reverse()) while (a.length > 1 && reach(a[0]) > d) {
+      p = a[0]; q = a[1]; if (reach(q) > d) { a.shift(); continue; }
+      f = (d - reach(q)) / (reach(p) - reach(q)); a[0] = [q[0] + (p[0] - q[0]) * f, q[1] + (p[1] - q[1]) * f];
+    }
+    return a;
+  }
   function closed(nb, s) { return !nb || nb[s] === 'sea' || nb[s] === 'fog'; }
 
   // o.arms: sides drawn always (default every arm of the band); o.only: sides drawn only toward an open neighbour, in the band's own style;
   // toward fog a dry arm ends at the road (o.fogCut: short of it), toward the sea it needs o.coast (a jetty) or o.mouth (a liquid running out);
   // o.spur: {side: {p: from the edge inward, layers or stones, pads}} drawn only toward an open neighbour; o.hub: a yard or square at the centre
   function make(o) {
-    var base = split(o.lines || LINES[o.shape || 'I']), NAT = base.arms, FIX = base.fixed, liquid = (o.kind || 'path') !== 'path';
+    var base = split(o.lines || LINES[o.shape || 'I']), NAT = base.arms, FIX = base.fixed, liquid = (o.kind || 'path') !== 'path' && o.kind;
+    var FLOW = (o.flow || []).map(function (F) { return [F[0], F[1], ' stroke-dasharray="' + F[2] + '" stroke-linecap="' + (F[4] || 'round') + '"' + (o.moves ? ' style="animation:envflow ' + F[3] + 's linear infinite"' : '')]; });
     function plan(nb) {
-      var on = {}, ends = {}, spurs = [], lines = [];
+      var on = {}, ends = {}, spurs = [], lines = [], far = {};
       (o.arms || Object.keys(NAT)).concat(o.only || []).forEach(function (s) {
         var arm = NAT[s], st = nb ? nb[s] : 'land', end = arm[arm.length - 1];
         if (reach(end) >= E - 0.01) {
@@ -240,17 +250,23 @@ var ENVS = (function () {
           if (st === 'sea' && !(o.coast && s in o.coast) && !(o.mouth && o.mouth[s])) return;
           var cut = (o.cut && o.cut[s]) || (st === 'fog' && o.fogCut && o.fogCut[s]);
           if (cut) arm = trim(arm, cut);
-          else ends[s] = [{ layers: o.layers, t: alongEdge(s, end), water: liquid, mouth: st === 'sea' && o.mouth && !!o.mouth[s], coast: st === 'sea' && o.coast && s in o.coast }];
+          else {
+            ends[s] = [{ layers: o.layers, flow: FLOW, sharp: o.sharp, t: alongEdge(s, end), water: liquid, mouth: st === 'sea' && o.mouth && !!o.mouth[s], coast: st === 'sea' && o.coast && s in o.coast, pier: st === 'sea' && !!(o.pier && o.pier[s]) }];
+            if (ends[s][0].mouth || ends[s][0].pier) far[s] = edgeUV(s, alongEdge(s, end), STEP / 2 + 0.75); // it runs straight on past the beach
+          }
         }
         on[s] = arm;
       });
       Object.keys(o.spur || {}).forEach(function (s) {
         var q = o.spur[s]; if (closed(nb, s)) return;
-        spurs.push(q); (ends[s] = ends[s] || []).push({ layers: q.layers || o.layers, t: alongEdge(s, q.p[0]), stones: !!q.stones, water: !!q.water });
+        spurs.push(q); (ends[s] = ends[s] || []).push({ layers: q.layers || o.layers, l: q.p, sharp: q.sharp, t: alongEdge(s, q.p[0]), stones: !!q.stones, water: !!q.water });
       });
       [['u-', 'u+'], ['v-', 'v+']].forEach(function (k) { // opposite arms join into one line, so beads and flow run end to end
         var a = on[k[0]], b = on[k[1]];
+        if (a && far[k[0]]) a = a.concat([far[k[0]]]);
+        if (b && far[k[1]]) b = b.concat([far[k[1]]]);
         if (a && b) lines.push(a.slice().reverse().concat(b.slice(1))); else if (a || b) lines.push(a || b);
+        k.forEach(function (s) { if (on[s] && ends[s] && !ends[s][0].l) ends[s][0].l = lines[lines.length - 1]; });
       });
       return { lines: lines.concat(FIX), ends: ends, spurs: spurs };
     }
@@ -261,28 +277,34 @@ var ENVS = (function () {
     return {
       css: CSS, col: o.ground, speck: o.speck, kind: o.kind || 'path', fringe: o.fringe,
       edges: function (nb) { return plan(nb).ends; },
+      links: function (c, a, nb) {
+        var E = plan(nb).ends, s = '';
+        Object.keys(E).forEach(function (k) { E[k].forEach(function (e, i) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm') + i, k, e, nb ? nb[k] : 'land', path(c, e.l, e.sharp)); }); });
+        return s;
+      },
       ground: function (c, a, nb) {
         var P = plan(nb), dp = diamond(c), s = '<clipPath id="ev' + a + '"><path d="' + dp + '"/></clipPath><g clip-path="url(#ev' + a + ')">', sk = '', i;
         s += '<path d="' + dp + '" fill="' + o.ground + '" stroke="none"/>';
         for (i = 0; i < 46; i++) { var q = sp(c, (hash(i, a + 31) - 0.5) * STEP, (hash(a + 37, i) - 0.5) * STEP), r = 1.5 + hash(i, a + 41) * 2; sk += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }
-        s += '<path d="' + sk + '" fill="' + o.speck + '" stroke="none"/>' + mix(c, a, nb);
+        s += '<path d="' + sk + '" fill="' + o.speck + '" stroke="none"/>' + mix(c, a, nb, P.ends);
         var ms = P.lines.map(function (l) { return path(c, l, o.sharp); }), m = ms.join(''), hub = o.hub && (o.hub[4] ? o.hub[4](c) : oval(c, o.hub));
         var ss = P.spurs.filter(function (q) { return !q.stones; }), n = Math.max.apply(null, [o.layers.length].concat(ss.map(function (q) { return q.layers.length; })));
+        if (!liquid) ss.forEach(function (q) { if (q.water) q.layers.forEach(function (L) { s += stroke(path(c, q.p, q.sharp), L[0], L[1], L[2]); (q.pads || []).forEach(function (h) { s += pad(oval(c, h), L); }); }); }); // water lies under a dry band, which keeps its outline
         for (i = 0; i < n; i++) { // layer by layer, so arms, spurs and yards join with no seams
-          ss.forEach(function (q) { var L = q.layers[i]; if (!L) return; s += stroke(path(c, q.p, q.sharp), L[0], L[1], L[2]); (q.pads || []).forEach(function (h) { s += pad(oval(c, h), L); }); });
+          ss.forEach(function (q) { var L = q.layers[i]; if (!L || (q.water && !liquid)) return; s += stroke(path(c, q.p, q.sharp), L[0], L[1], L[2]); (q.pads || []).forEach(function (h) { s += pad(oval(c, h), L); }); });
           var L = o.layers[i]; if (!L) continue;
           if (m) s += stroke(m, L[0], L[1], L[2]);
           if (hub) s += pad(hub, L);
         }
-        if (m) (o.flow || []).forEach(function (F) { s += stroke(m, F[0], F[1], ' stroke-dasharray="' + F[2] + '" stroke-linecap="' + (F[4] || 'round') + '"' + (o.moves ? ' style="animation:envflow ' + F[3] + 's linear infinite"' : '')); });
+        if (m) FLOW.forEach(function (F) { s += stroke(m, F[0], F[1], F[2]); });
         P.spurs.forEach(function (q) { if (q.stones) s += '<path d="' + q.p.map(function (p, k) { return oval(c, [p[0], p[1], 6 - (k % 2), 3.4]); }).join('') + '" fill="' + q.stones + '" stroke-width="1.5"/>'; });
         if (o.isle && m) { // the centre building stands on solid ground, rimmed only where it meets the band
-          s += '<mask id="ft' + a + '">' + stroke(m, '#fff', o.layers[0][1]) + '</mask>';
+          s += '<mask id="ft' + a + '">' + stroke(m, '#fff', o.layers[0][1] + 2) + '</mask>'; // a little wider than the band, so no hairline of its edge is left
           s += '<path d="M' + n1(c[0] - 44) + ' ' + n1(c[1]) + 'a44 24 0 1 0 88 0a44 24 0 1 0 -88 0z" fill="' + o.ground + '" mask="url(#ft' + a + ')"/>';
         }
-        if (o.bead) ms.forEach(function (d) { // split along the lines, so a junction adds no walkers
-          var k = Math.ceil(o.bead.n / ms.length);
-          for (i = 0; i < k; i++) s += '<g stroke-width="2">' + B[o.bead.kind](i) + '<animateMotion dur="' + o.bead.dur + 's" begin="-' + n1((i + 0.5) * o.bead.dur / k) + 's" repeatCount="indefinite" path="' + d + '"/></g>';
+        if (o.bead) P.lines.forEach(function (l) { // split along the lines, so a junction adds no walkers; each comes into view and fades inside the area, never under the road
+          var k = Math.ceil(o.bead.n / ms.length), d = path(c, keep(l, WALK), o.sharp), t;
+          for (i = 0; i < k; i++) { t = '" begin="-' + n1((i + 0.5) * o.bead.dur / k) + 's" repeatCount="indefinite" '; s += '<g stroke-width="2">' + B[o.bead.kind](i) + '<animateMotion dur="' + o.bead.dur + t + 'path="' + d + '"/><animate attributeName="opacity" dur="' + o.bead.dur + t + 'values="0;1;1;0" keyTimes="0;0.07;0.93;1"/></g>'; }
         });
         return s + '</g>';
       },
@@ -299,8 +321,9 @@ var ENVS = (function () {
         Object.keys(SIDES).forEach(function (s) {
           var st = nb ? nb[s] : 'land', e = pl.ends[s] && pl.ends[s][0], arm = NAT[s];
           if (o.gates && s in o.gates && st !== 'sea') at(edgeUV(s, 0, o.gates[s]), function (g) { gate(g, s, st !== 'fog'); });
-          if (st === 'fog' && o.fogEnd && arm && (o.arms || Object.keys(NAT)).indexOf(s) >= 0) { var f = o.fogEnd, q = (o.fogCut && o.fogCut[s]) ? edgeUV(s, 0, o.fogCut[s] - 0.06) : edgeUV(s, f[2] || 0, f[1]); at(q, function (g) { P[f[0]](g, s); }); }
-          if (st === 'sea' && e && e.coast) at(edgeUV(s, e.t, E - 0.1), function (g) { jetty(g, s, o.coast[s]); });
+          if (st === 'fog' && o.fogEnd && arm && (o.arms || Object.keys(NAT)).indexOf(s) >= 0 && (o.fogEnd[1] || (o.fogCut && o.fogCut[s]))) { /* only where it has a place to stand */ var f = o.fogEnd, q = (o.fogCut && o.fogCut[s]) ? edgeUV(s, 0, o.fogCut[s] - 0.06) : edgeUV(s, f[2] || 0, f[1]); at(q, function (g) { P[f[0]](g, s); }); }
+          if (st === 'sea' && e && e.pier) at(edgeUV(s, e.t - (SIDES[s][2] ? 1 : -1) * (halfT(o.layers[0][1]) + 0.2), STEP / 2 + PIER - 0.1), function (g) { boat(g, o.coast[s]); }); // moored beside the pier
+          else if (st === 'sea' && e && e.coast) at(edgeUV(s, e.t, E - 0.1), function (g) { jetty(g, s, o.coast[s]); });
           if (st === 'sea' && e && e.mouth) at(edgeUV(s, e.t, STEP / 2), function (g) { P[o.mouth[s]](g, s); });
         });
       },
@@ -330,7 +353,7 @@ var ENVS = (function () {
       spur: { 'v-': { p: [[0, -E], [-0.04, -1.08], [-0.18, -0.88]], layers: FOOT }, 'v+': { p: [[0, E], [0.04, 1.0], [-0.04, 0.72], [0, 0.42]], layers: FOOT } },
       flock: 2,
       props: [[0.22, 0.62, 'hay'], [-0.26, 0.95, 'tree'], [1.12, -0.6, 'tree'], [0, 1.1, 'fence', 'v+'], [0, 1.1, 'fenceo', '+v+']] }),
-    wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']], fogCut: { 'v-': 0.92 }, coast: { 'v+': PAPER },
+    wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']], coast: { 'v+': PAPER }, pier: { 'v+': 1 },
       spur: { 'u+': { p: [[E, 0], [0.6, 0], [0.3, 0]], layers: LANE_GREEN } },
       bead: { kind: 'crate', n: 5, dur: 20 }, props: [[0.8, 0.3, 'crate'], [-0.8, 0, 'barrel'], [-0.52, 0.04, 'bollard'], [-1.06, 0.02, 'crate']] }),
     gorge: make({ isle: true, ground: '#D2693F', speck: '#B9552F', layers: [[INK, 44], ['#7A2E2A', 40], ['#A63F2E', 24], ['#D9A066', 6]], fogCut: { 'v-': 1.0 }, fogEnd: ['scree'],

@@ -28,7 +28,7 @@ var RIVER = (function () {
     s += '<clipPath id="rv' + a + '"><path d="' + dp + '"/></clipPath><g clip-path="url(#rv' + a + ')">';
     s += '<path d="' + dp + '" fill="' + STONE + '" stroke="none"/>';
     var pebbles = '', i; for (i = 0; i < 60; i++) { var q = sp(c, (hash(i, 31) - 0.5) * STEP, (hash(i, 37) - 0.5) * STEP), r = 1.6 + hash(i, 41) * 2; pebbles += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }
-    s += '<path d="' + pebbles + '" fill="' + PEBBLE + '" stroke="none"/>' + mix(c, a, nb);
+    s += '<path d="' + pebbles + '" fill="' + PEBBLE + '" stroke="none"/>' + mix(c, a, nb, edges(nb));
     if (ln) LANE_INK.forEach(function (L) { s += stroke(ln, L[0], L[1]); });
     s += stroke(m, INK, 64) + stroke(m, SAND, 60) + stroke(m, INK, 44) + stroke(m, TEAL, 40) + stroke(m, SHINE, 14, ' stroke-opacity="0.55"');
     s += '<g class="rv-cur" stroke="' + PAPER + '" stroke-width="3" fill="none">' + stroke(m, PAPER, 3, ' stroke-dasharray="10 16"') +
@@ -186,5 +186,10 @@ var RIVER = (function () {
     lanes(nb).forEach(function (k) { e[k] = [{ layers: LANE_INK, t: 0 }]; });
     return e;
   }
-  return { ground: ground, air: air, css: CSS, things: things, edges: edges, col: STONE, speck: PEBBLE, kind: 'water', wet: WET_LAYERS };
+  function links(c, a, nb) {
+    var E = edges(nb), s = '';
+    Object.keys(E).forEach(function (k) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm'), k, E[k][0], nb ? nb[k] : 'land', smooth(pts(c, LANE[k] || MAIN))); });
+    return s;
+  }
+  return { ground: ground, air: air, css: CSS, things: things, edges: edges, links: links, col: STONE, speck: PEBBLE, kind: 'water', wet: WET_LAYERS };
 })();

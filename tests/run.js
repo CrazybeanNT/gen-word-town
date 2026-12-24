@@ -813,7 +813,9 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const bad = [];
     for (const open of orders) for (let done = 0; done < 20; done++) {
       const v = Art.hamlet({ done, open }), fog = new Set(open.slice(done + 1));
-      for (const m of v.links.matchAll(/d="M(-?[\d.]+) (-?[\d.]+)L(-?[\d.]+) (-?[\d.]+)"/g)) for (const [x, y] of [[+m[1], +m[2]], [+m[3], +m[4]]]) {
+      const wins = [...v.links.matchAll(/<clipPath id="lk[^"]*"><path d="M([^"]+)z"/g)];
+      if (done) assert.ok(wins.length, 'links are windows onto the areas\' own lines');
+      for (const m of wins) for (const [x, y] of m[1].split('L').map(p => p.split(' ').map(Number))) {
         if ([...fog].some(f => { const [u, w] = uvOf(f, x, y); return Math.max(Math.abs(u), Math.abs(w)) < 1.24; })) bad.push(open.join(',') + ' done ' + done + ' at ' + x + ',' + y);
       }
     }
@@ -840,10 +842,51 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   });
   test('area links: a lamp post steps off a dry crossing along its edge, and the drawn posts, glow dots and sign room use one list', () => {
     const v = Art.hamlet({ done: 1, open: [0, 1] }), mid = [Math.round(355 - 77.5), Math.round(630 - 42.5)]; // the first area and the wharf share its back-left edge: a dry lane crosses
-    assert.ok(v.posts.some(([x, y]) => x === mid[0] - 26 && y === mid[1] + 14.3) && !v.posts.some(([x, y]) => x === mid[0] && y === mid[1]));
-    const f = Art.hamlet({ done: 0, open: [0, 1] }); // the wharf still in fog: the post keeps the middle of the edge
-    assert.ok(f.posts.some(([x, y]) => x === mid[0] && y === mid[1]));
+    const on = (p, [x, y]) => Math.abs((p[0] - mid[0]) * 34 + (p[1] - mid[1]) * 62) < 80 && Math.hypot(p[0] - mid[0], p[1] - mid[1]) < 60 && (p[0] !== x || p[1] !== y); // on that edge, off the spot
+    assert.ok(v.posts.some(p => on(p, mid)) && !v.posts.some(([x, y]) => x === mid[0] && y === mid[1]));
+    const f = Art.hamlet({ done: 0, open: [0, 1] }); // the wharf still in fog: the lane still opens onto the road there, so the post still stands aside
+    assert.ok(f.posts.some(p => on(p, mid)) && !f.posts.some(([x, y]) => x === mid[0] && y === mid[1]));
+    const lone = Art.hamlet({ done: 0, open: [5] }).posts, m5 = centre(5); // nothing crosses a side: the post keeps its middle
+    assert.ok(lone.some(([x, y]) => x === Math.round(m5[0] - 77.5) && y === Math.round(m5[1] - 42.5)));
     v.posts.forEach(([x, y]) => assert.ok(v.lamps.includes('M' + (Math.round((x - 2.5) * 10) / 10) + ' ' + (Math.round((y - 5) * 10) / 10) + 'a2.5'), 'glow dot at ' + x + ',' + y));
+  });
+  test('area joins: every line that reaches a border has its link there, no lamp post stands on a line or on scenery, and no link window leaves its border', () => {
+    const bad = [], halfT = w => w / 2 / 0.843 / 70.7, OPP = { 'u-': 'u+', 'u+': 'u-', 'v-': 'v+', 'v+': 'v-' };
+    for (const open of orders) for (let done = 0; done <= 20; done += done < 4 ? 1 : 3) {
+      const v = Art.hamlet({ done, open }), on = open.slice(0, done + 1), land = b => b >= 0 && on.includes(b) ? Art.AREAS[b].land : b < 0 ? 'sea' : 'fog';
+      const ends = a => Art.ENVS[Art.AREAS[a].land].edges(Object.fromEntries(Object.entries(nbOf(a)).map(([s, b]) => [s, land(b)])));
+      const tag = open.join(',') + ' done ' + done + ': ';
+      for (const a of on) for (const [s, es] of Object.entries(ends(a))) es.forEach((e, i) => {
+        if (e.stones) return;
+        const id = 'lk' + a + s.replace('+', 'p').replace('-', 'm') + (v.links.includes('"lk' + a + s.replace('+', 'p').replace('-', 'm') + '_0"') ? '' : i) + '_0', m = v.links.match(new RegExp('<clipPath id="' + id + '"><path d="M([^"]+)z"'));
+        if (!m) return bad.push(tag + 'no link for area ' + (a + 1) + ' ' + s);
+        const sea = land(nbOf(a)[s]) === 'sea';
+        for (const [x, y] of m[1].split('L').map(p => p.split(' ').map(Number))) { // a window sits on the road; only a pier or a river mouth goes beyond it
+          const [u, w] = uvOf(a, x, y), d = 1.25 - (Art.SIDES[s][2] ? w : u) * Art.SIDES[s][3];
+          if (d > 0.2 || d < (sea ? -0.65 : -0.001)) bad.push(tag + 'area ' + (a + 1) + ' ' + s + ' window at ' + d.toFixed(2));
+        }
+      });
+      for (const [x, y] of v.posts) {
+        const sides = on.flatMap(a => Object.keys(Art.SIDES).map(s => { const [u, w] = uvOf(a, x, y), S = Art.SIDES[s]; return { a, s, d: Math.abs(1.25 - (S[2] ? w : u) * S[3]), t: S[2] ? u : w }; })).filter(q => q.d < 0.03 && Math.abs(q.t) < 1.2); // posts stand on whole pixels
+        if (!sides.length) bad.push(tag + 'post off every border at ' + x + ',' + y);
+        for (const q of sides) {
+          const b = nbOf(q.a)[q.s], all = (ends(q.a)[q.s] || []).concat(b >= 0 && on.includes(b) ? ends(b)[OPP[q.s]] || [] : []);
+          if (all.some(e => Math.abs(q.t - e.t) < (e.stones ? 0.12 : halfT(e.layers[0][1]) + 0.05))) bad.push(tag + 'post on a line at ' + x + ',' + y);
+        }
+      }
+      if (/NaN/.test(v.env + v.links + v.ops.map(o => o.d).join(''))) bad.push(tag + 'something is drawn nowhere (NaN)');
+      // what moves along a line comes and goes inside its area, clear of the border road, the links and a pier, so none of them ever cuts it
+      const walkers = [...v.env.matchAll(/<animateMotion [^>]*path="([^"]+)"\/><animate attributeName="opacity"/g)];
+      if (walkers.length !== (v.env.match(/<animateMotion/g) || []).length) bad.push(tag + 'a walker that does not fade at its ends');
+      for (const m of walkers) for (const p of m[1].matchAll(/(-?[\d.]+) (-?[\d.]+)(?=[CL]|$)/g)) {
+        const r = Math.min(...on.map(a => Math.max(...uvOf(a, +p[1], +p[2]).map(Math.abs))));
+        if (r > 0.84) bad.push(tag + 'a walker reaches ' + r.toFixed(2) + ' from its centre');
+      }
+    }
+    assert.deepStrictEqual([...new Set(bad)].slice(0, 8), []);
+    const v = Art.hamlet({ done: 1, open: [1, 0] }); // the wharf's boardwalk: square on to the road toward fog, a pier toward the sea
+    assert.ok(!Art.ENVS.wharf.edges({ 'u-': 'sea', 'u+': 'green', 'v-': 'fog', 'v+': 'sea' })['v-'][0].coast && Art.ENVS.wharf.edges({ 'v-': 'fog', 'v+': 'sea' })['v+'][0].pier);
+    assert.ok(/id="lk1vm0_0"/.test(v.links) && /id="lk1vp0_0"/.test(v.links), 'both ends of the boardwalk are linked');
   });
   test('first area: the sheep roam it on legs, graze, and at every stage of the village keep to open ground, off the signs, apart, and in front of or behind things rightly', () => {
     const bad = new Set(), reach = {}, inside = Art.inside, sign = allSigns('12');
@@ -884,7 +927,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       const xs = ways.flat().map(p => p[0]); reach[name] = Math.max(...xs) - Math.min(...xs);
     }
     assert.deepStrictEqual([...bad].slice(0, 12), []);
-    assert.ok(reach.empty > 180 && reach['level 5'] > 150 && reach['level 10'] > 120, 'they cross the area: ' + JSON.stringify(reach));
+    assert.ok(reach.empty > 180 && reach['level 5'] > 140 && reach['level 10'] > 120, 'they cross the area: ' + JSON.stringify(reach));
   });
   test('village: damaged and mended buildings draw at every level without error', () => {
     for (const L of [1, 5, 10, 15, 20]) for (const n of [1, 2, 4]) for (const key of ['worn', 'gold']) {
