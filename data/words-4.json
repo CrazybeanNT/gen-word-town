@@ -35,7 +35,10 @@
     "Saying 'I've told you a million times' is ___: nobody has actually counted that high.",
     "When he said he'd waited 'a hundred years' for the bus, we all knew it was just ___."
    ],
-   "hook": "HYPER-bole: \"My bag weighs a TON!\" Hyped-up exaggeration."
+   "hook": "HYPER-bole: \"My bag weighs a TON!\" Hyped-up exaggeration.",
+   "root": "bol · throw",
+   "clue": "Throwing your words way past the truth",
+   "parts": "hyper- (beyond) + bol (throw) = a throw beyond"
   },
   {
    "w": "parable",
@@ -107,7 +110,10 @@
     "He rubbed his hands and let out a ___ laugh, like a cartoon villain plotting to ruin the whole town.",
     "Delayed flights, lost bags and rude staff: the airline's service was ___, the worst we had ever had."
    ],
-   "hook": "DIABLO-ical: a plan so wicked the devil grins."
+   "hook": "DIABLO-ical: a plan so wicked the devil grins.",
+   "root": "bol · throw",
+   "clue": "Wicked as the slander-throwing devil",
+   "parts": "dia- (across) + bol (throw) + -ical = like the slanderer"
   },
   {
    "w": "emblematic",
@@ -184,7 +190,10 @@
     "Divers who surface too fast risk an air ___, a bubble that blocks blood flow to the brain.",
     "A tiny clot lodged in her artery; the ___ cut off the blood to her leg within minutes."
    ],
-   "hook": "EM-BALL-ism: a tiny ball stuck, blocking the artery."
+   "hook": "EM-BALL-ism: a tiny ball stuck, blocking the artery.",
+   "root": "bol · throw",
+   "clue": "Something thrown into an artery, blocking it",
+   "parts": "em- (in) + bol (throw) + -ism = a thing thrown in, a plug"
   },
   {
    "w": "palaver",
@@ -243,7 +252,10 @@
     "Some athletes were banned for taking ___ steroids that bulk up muscle unnaturally fast.",
     "Sleep and protein put the body in an ___ state, building and repairing tissue overnight."
    ],
-   "hook": "ANA-bolic: Anna lifts weights and builds up muscle."
+   "hook": "ANA-bolic: Anna lifts weights and builds up muscle.",
+   "root": "bol · throw",
+   "clue": "Builds tissue up, like a throw upward",
+   "parts": "ana- (up) + bol (throw) + -ic = a throw upward"
   },
   {
    "w": "parlance",
@@ -311,7 +323,10 @@
     "He eats constantly and never gains weight: he must have a very fast ___.",
     "As we age our ___ slows, so the same lunch burns off less energy than it did at twenty."
    ],
-   "hook": "META-BOIL-ism: your body boils lunch into energy."
+   "hook": "META-BOIL-ism: your body boils lunch into energy.",
+   "root": "bol · throw",
+   "clue": "The body tossing food over into fuel",
+   "parts": "meta- (over) + bol (throw) + -ism = a throwing over, change"
   },
   {
    "w": "ballistic",
@@ -348,7 +363,10 @@
     "Dad went ___ when he found the dent in his new car, and the shouting lasted an hour.",
     "A ___ missile follows a high arc through space, then falls freely onto its target."
    ],
-   "hook": "BALL-istic: the ball flies, and so does Dad's temper."
+   "hook": "BALL-istic: the ball flies, and so does Dad's temper.",
+   "root": "ball · throw",
+   "clue": "About things thrown flying through the air",
+   "parts": "ball (throw) + -istic (about) = about throwing"
   },
   {
    "w": "epiphany",
@@ -383,7 +401,10 @@
    "gaps": [
     "Reading the last page, the detective had an ___ and suddenly knew who the thief was.",
     "After years of struggling, the maths student had an ___ in the shower and finally saw how the proof worked."
-   ]
+   ],
+   "root": "phan · show",
+   "clue": "An idea suddenly shows itself to you",
+   "parts": "epi- (upon) + phan (show) + -y = a showing forth"
   },
   {
    "w": "phantasm",
@@ -417,7 +438,10 @@
    "gaps": [
     "Through the fog, the ghostly figure drifted past, a ___ that vanished when he reached for it.",
     "The oasis shimmering ahead was only a ___, a trick of the heat on his thirsty mind."
-   ]
+   ],
+   "root": "phan · show",
+   "clue": "An illusion the mind shows you",
+   "parts": "phan (show) + -tasm = a thing made visible"
   },
   {
    "w": "phenomenon",
@@ -452,7 +476,10 @@
    "gaps": [
     "Her singing was a ___: crowds of thousands lined up just to hear a nine-year-old.",
     "Ball lightning is a rare ___ that few people have seen and scientists still struggle to explain."
-   ]
+   ],
+   "root": "phen · appear",
+   "clue": "Anything that appears to the senses; or a marvel",
+   "parts": "phen (appear) + -omenon (-ing) = that which appears"
   },
   {
    "w": "diaphanous",
@@ -491,7 +518,10 @@
    "gaps": [
     "The bride's ___ veil floated in the breeze, so thin you could see her face through it.",
     "Dancers swirled in ___ silk scarves so light they drifted like smoke."
-   ]
+   ],
+   "root": "phan · show",
+   "clue": "Cloth so fine your skin shows through it",
+   "parts": "dia- (through) + phan (show) + -ous = showing through"
   },
   {
    "w": "sycophant",
@@ -555,7 +585,10 @@
    "gaps": [
     "The little girl swore a ___ in a white dress walked the corridor each night.",
     "The children screamed when the white-sheeted ___ jumped out from behind the curtain at the haunted house."
-   ]
+   ],
+   "root": "phan · appear",
+   "clue": "A ghost that appears before your eyes",
+   "parts": "phan (appear) + -tom = an appearance, a ghost"
   },
   {
    "w": "phantasmagoria",
@@ -577,7 +610,10 @@
    "gaps": [
     "The festival's light show was a dizzying ___ of swirling colours and faces that melted into one another.",
     "After the fever, his dreams became a ___, with strange scenes flowing into each other without logic."
-   ]
+   ],
+   "root": "phan · show",
+   "clue": "A shifting crowd of dreamlike things shown",
+   "parts": "phan (show) + -tasm + agor (gathering) = ghost gathering"
   },
   {
    "w": "fantasia",
@@ -599,7 +635,10 @@
    "gaps": [
     "The pianist drifted into a ___, improvising freely with no score and no fixed form.",
     "The orchestra played a ___ on old folk tunes, wandering from one melody to the next as if making it up."
-   ]
+   ],
+   "root": "fan · show",
+   "clue": "Free-form music, as the imagination shows it",
+   "parts": "fan (show) + -tasia = imagination, a free fancy"
   },
   {
    "w": "fanciful",
@@ -687,7 +726,10 @@
    "gaps": [
     "Her answer was ___: a loud, firm 'No!', repeated until nobody could doubt it.",
     "The team won by an ___ margin of 120 points, and nobody argued about who was better."
-   ]
+   ],
+   "root": "pha · show",
+   "clue": "Showing it so strongly no one can doubt it",
+   "parts": "em- (in) + pha (show) + -tic = showing plainly"
   },
   {
    "w": "pseudonym",
@@ -717,7 +759,10 @@
    "gaps": [
     "The teacher wrote crime novels under a ___ so her students wouldn't recognise her.",
     "Instead of his real name, the poet signed the book with an invented ___ taken from his cat."
-   ]
+   ],
+   "root": "onym · name",
+   "clue": "A fake name an author writes under",
+   "parts": "pseud- (false) + onym (name) = a false name"
   },
   {
    "w": "eponymous",
@@ -748,7 +793,10 @@
    "gaps": [
     "The ___ hero of 'Oliver Twist' is an orphan who dares to ask for more gruel.",
     "The ___ bakery, Maria's, was named after the woman who ran it."
-   ]
+   ],
+   "root": "onym · name",
+   "clue": "Named after the person it's about",
+   "parts": "ep- (upon) + onym (name) + -ous = name placed upon"
   },
   {
    "w": "patronymic",
@@ -770,7 +818,10 @@
    "gaps": [
     "In Iceland, a child's surname is often a ___, such as 'Jonsdottir', meaning daughter of Jon.",
     "Russian names include a ___ in the middle, like 'Ivanovich', showing the father was Ivan."
-   ]
+   ],
+   "root": "onym · name",
+   "clue": "A name built from your father's",
+   "parts": "patr (father) + onym (name) + -ic = a father-name"
   },
   {
    "w": "misnomer",
@@ -801,7 +852,10 @@
    "gaps": [
     "'Peanut' is a ___ really, since it's a legume that grows underground, not a nut.",
     "The 'Holy Roman Empire' is a ___, as it was neither holy, nor Roman, nor an empire in the usual sense."
-   ]
+   ],
+   "root": "nom · name",
+   "clue": "A name that gets the thing wrong",
+   "parts": "mis- (wrongly) + nom (name) + -er = a wrong naming"
   },
   {
    "w": "nomenclature",
@@ -832,7 +886,10 @@
    "gaps": [
     "Chemists use a strict ___ so every compound has one clear, agreed name worldwide.",
     "Botanists must learn the Latin ___ for plants, with its genus and species names."
-   ]
+   ],
+   "root": "nomen · name",
+   "clue": "The full set of names a field calls things",
+   "parts": "nomen (name) + -clature (calling) = a calling of names"
   },
   {
    "w": "anonymity",
@@ -872,7 +929,10 @@
    "gaps": [
     "The whistleblower asked for ___ so her employer could never find out who leaked the file.",
     "Online, ___ lets people post without anyone knowing who they are, for better and for worse."
-   ]
+   ],
+   "root": "onym · name",
+   "clue": "The state of having no name known",
+   "parts": "an- (without) + onym (name) + -ity = namelessness"
   },
   {
    "w": "onomatopoeia",
@@ -894,7 +954,10 @@
    "gaps": [
     "Words like 'buzz', 'splash' and 'sizzle' are examples of ___.",
     "Comic books are full of ___, like 'Bam!' and 'Pow!' printed beside each punch."
-   ]
+   ],
+   "root": "onoma · name",
+   "clue": "A word made to name a thing by its sound",
+   "parts": "onoma (name) + -to- + poeia (making) = name-making"
   },
   {
    "w": "homonym",
@@ -916,7 +979,10 @@
    "gaps": [
     "A 'river bank' and a 'savings bank' share the same spelling, so 'bank' is a ___.",
     "The word 'bat' is a ___: it can mean a flying animal or a cricket tool."
-   ]
+   ],
+   "root": "onym · name",
+   "clue": "Words sharing one name but not one meaning",
+   "parts": "hom (same) + onym (name) = the same name"
   },
   {
    "w": "acronym",
@@ -943,7 +1009,10 @@
    "gaps": [
     "Instead of saying 'self-contained underwater breathing apparatus', divers say 'scuba', a handy ___.",
     "'Radar' began as shorthand built from the first letters of 'radio detection and ranging': it's an ___."
-   ]
+   ],
+   "root": "onym · name",
+   "clue": "A name made from the tips of other words",
+   "parts": "acr (tip) + onym (name) = a tip-name"
   },
   {
    "w": "synonymous",
@@ -983,7 +1052,10 @@
    "gaps": [
     "For many Australians, summer is ___ with cricket, barbecues and long days at the beach.",
     "'Big' and 'large' are ___, so you can swap one for the other without changing the meaning."
-   ]
+   ],
+   "root": "onym · name",
+   "clue": "Going by the same name, so meaning the same",
+   "parts": "syn- (together) + onym (name) + -ous = with the same name"
   },
   {
    "w": "tomography",
@@ -1005,7 +1077,10 @@
    "gaps": [
     "A CT scan uses ___ to build up a 3D picture of your insides from many thin X-ray slices.",
     "Archaeologists used ___ to see inside a mummy without unwrapping it, scanning slice after slice."
-   ]
+   ],
+   "root": "tomo · slice",
+   "clue": "Scans that picture the body in thin cut layers",
+   "parts": "tomo (slice) + graphy (writing) = slice-writing"
   },
   {
    "w": "dichotomy",
@@ -1040,7 +1115,10 @@
    "gaps": [
     "There's a stark ___ between the city's glittering towers and the poverty two streets away.",
     "Seeing every issue as only good or evil is a false ___ that ignores the middle ground."
-   ]
+   ],
+   "root": "tom · cut",
+   "clue": "A cut into two opposing halves",
+   "parts": "dicho (in two) + tom (cut) + -y = a cutting in two"
   },
   {
    "w": "epitome",
@@ -1075,7 +1153,10 @@
    "gaps": [
     "With her kindness, patience and humour, Nan was the ___ of a perfect grandmother.",
     "A butler pouring tea in perfect silence was the very ___ of elegance."
-   ]
+   ],
+   "root": "tom · cut",
+   "clue": "All a type is, cut down to one example",
+   "parts": "epi- (upon) + tom (cut) + -e = a cutting short, a summary"
   },
   {
    "w": "tome",
@@ -1133,7 +1214,10 @@
    "gaps": [
     "Once used for mental illness, the ___ cut into the front of the brain and is now seen as barbaric.",
     "After the brutal ___ of the 1940s, many patients could no longer think or feel as before."
-   ]
+   ],
+   "root": "tom · cut",
+   "clue": "Surgery that cuts into a lobe of the brain",
+   "parts": "lobo (lobe) + tom (cut) + -y = a cutting of the lobe"
   },
   {
    "w": "entomology",
@@ -1155,7 +1239,10 @@
    "gaps": [
     "She studied ___ at university and spent her days sorting beetles, ants and butterflies.",
     "The museum's ___ department keeps drawers of pinned butterflies and beetles for research."
-   ]
+   ],
+   "root": "tom · cut",
+   "clue": "Study of bugs, whose bodies look cut in sections",
+   "parts": "en- (in) + tom (cut) + -ology (study) = study of cut-in ones"
   },
   {
    "w": "vasectomy",
@@ -1182,7 +1269,10 @@
    "gaps": [
     "After the third child, he booked a ___ so the couple wouldn't have any more babies.",
     "A ___ is a quick operation on a man to prevent pregnancy permanently, usually done under local anaesthetic."
-   ]
+   ],
+   "root": "tom · cut",
+   "clue": "Cutting out a piece of the sperm duct",
+   "parts": "vas (vessel) + ec- (out) + tom (cut) + -y = a duct cut out"
   },
   {
    "w": "mastectomy",
@@ -1209,7 +1299,10 @@
    "gaps": [
     "After her breast cancer diagnosis, she had a ___ and later chose reconstruction.",
     "The surgeon explained that a ___ removes the whole breast, while a lumpectomy removes only the tumour."
-   ]
+   ],
+   "root": "tom · cut",
+   "clue": "Surgery cutting out a breast",
+   "parts": "mast (breast) + ec- (out) + tom (cut) + -y = breast cut out"
   },
   {
    "w": "atomise",
@@ -1244,7 +1337,10 @@
    "gaps": [
     "The perfume bottle is built to ___ the liquid into a fine mist with one press.",
     "The explosion was so huge it threatened to ___ the whole building into dust."
-   ]
+   ],
+   "root": "tom · cut",
+   "clue": "Break down to bits too small to cut further",
+   "parts": "a- (not) + tom (cut) + -ise (make) = make into uncuttables"
   },
   {
    "w": "anatomy",
@@ -1275,7 +1371,10 @@
    "gaps": [
     "Medical students spend their first year learning ___, from every bone to each muscle in the arm.",
     "The artist studied human ___ so her drawings of muscles and bones looked accurate."
-   ]
+   ],
+   "root": "tom · cut",
+   "clue": "The body's build, learned by cutting it up",
+   "parts": "ana- (up) + tom (cut) + -y = a cutting up"
   },
   {
    "w": "cryptic",
@@ -1318,7 +1417,10 @@
    "gaps": [
     "She left a ___ note on the fridge that said only 'Check where it all began', and nobody understood.",
     "The crossword clue was so ___ that it took me an hour to see the wordplay."
-   ]
+   ],
+   "root": "crypt · hidden",
+   "clue": "Its meaning is hidden and hard to work out",
+   "parts": "crypt (hidden) + -ic = having a hidden meaning"
   },
   {
    "w": "apocryphal",
@@ -1362,7 +1464,10 @@
    "gaps": [
     "The tale that the chef invented the dish by accident is likely ___, though everyone retells it.",
     "Many people repeat the ___ claim that we use only ten per cent of our brains, but there's no evidence."
-   ]
+   ],
+   "root": "cryph · hidden",
+   "clue": "Of hidden origin: widely told, likely untrue",
+   "parts": "apo- (away) + cryph (hidden) + -al = hidden away"
   },
   {
    "w": "cryptanalysis",
@@ -1393,7 +1498,10 @@
    "gaps": [
     "During the war, teams worked day and night on ___ to crack the enemy's secret messages.",
     "Mathematicians use ___ to find weak spots in a cipher and read messages without the key."
-   ]
+   ],
+   "root": "crypt · hidden",
+   "clue": "Picking apart hidden writing to break it",
+   "parts": "crypt (hidden) + analysis (undoing) = undoing the hidden"
   },
   {
    "w": "cryptography",
@@ -1420,7 +1528,10 @@
    "gaps": [
     "The school's coding club learned ___, inventing ciphers to send each other secret notes.",
     "Spies relied on ___ to write messages only their allies could read."
-   ]
+   ],
+   "root": "crypto · hidden",
+   "clue": "Hidden writing: making and solving codes",
+   "parts": "crypto (hidden) + graphy (writing) = hidden writing"
   },
   {
    "w": "grotto",
@@ -1495,7 +1606,10 @@
    "gaps": [
     "The horror film's ___ monster had a twisted face and limbs that bent the wrong way.",
     "The cartoonist drew a ___ caricature, with a nose bigger than the man's whole head."
-   ]
+   ],
+   "root": "grot · cave",
+   "clue": "Ugly and distorted, like murals in old caves",
+   "parts": "grot (cave) + -esque (in the style of) = cave-painting style"
   },
   {
    "w": "cryptozoology",
@@ -1512,7 +1626,10 @@
    "gaps": [
     "Her interest in ___ began with legends of the Loch Ness monster and ended with a shelf of books on sea serpents.",
     "Scientists often laugh at ___, the hunt for yetis and lake monsters with no proof they exist."
-   ]
+   ],
+   "root": "crypto · hidden",
+   "clue": "Searching for hidden beasts such as Bigfoot",
+   "parts": "crypto (hidden) + zoology (animal study) = hidden animals"
   },
   {
    "w": "cryptocurrency",
@@ -1543,7 +1660,10 @@
    "gaps": [
     "The shop now accepts payment in ___, which moves between wallets with no bank involved.",
     "Miners use powerful computers to create new units of ___, which no bank prints or backs."
-   ]
+   ],
+   "root": "crypto · hidden",
+   "clue": "Money guarded by hidden code, with no bank",
+   "parts": "crypto (hidden) + currency (money) = hidden-code money"
   },
   {
    "w": "encryption",
@@ -1579,7 +1699,10 @@
    "gaps": [
     "Messaging apps use ___ so that only you and the person you're writing to can read the texts.",
     "Without ___, hackers could read your card number as it travels across the web."
-   ]
+   ],
+   "root": "crypt · hidden",
+   "clue": "Hiding data inside a secret code",
+   "parts": "en- (in) + crypt (hidden) + -ion = putting into hiding"
   },
   {
    "w": "cryptid",
@@ -1601,7 +1724,10 @@
    "gaps": [
     "The yowie is an Australian ___, said to roam the bush, though nobody has found proof.",
     "Campers swore they saw a hairy ___ cross the road, but the photo was too blurry to prove it."
-   ]
+   ],
+   "root": "crypt · hidden",
+   "clue": "A hidden animal that may not even exist",
+   "parts": "crypt (hidden) + -id (creature) = a hidden creature"
   },
   {
    "w": "catharsis",
@@ -1631,7 +1757,10 @@
    "gaps": [
     "After the argument, she sobbed for an hour and felt a deep ___, as if a weight had lifted.",
     "Screaming loudly in the empty paddock gave him ___: all the stress he'd bottled up poured out."
-   ]
+   ],
+   "root": "cathar · pure",
+   "clue": "A cleansing purge of bottled-up feelings",
+   "parts": "cathar (pure) + -sis (process) = a cleansing"
   },
   {
    "w": "hubris",
@@ -1709,7 +1838,10 @@
    "gaps": [
     "Every superhero needs a ___, a sworn enemy who keeps showing up to wreck the plan.",
     "Our school's old football rivals were his ___, the team that beat him in every final."
-   ]
+   ],
+   "root": "nem · deal out",
+   "clue": "The one who deals you the downfall you're due",
+   "parts": "nem (deal out) + -esis = giving what is due"
   },
   {
    "w": "proscenium",
@@ -1740,7 +1872,10 @@
    "gaps": [
     "The curtain rose behind the ___, a huge gilded arch that framed the stage like a picture.",
     "From the back row, the actors seemed tiny inside the ___ above the front of the stage."
-   ]
+   ],
+   "root": "scen · stage",
+   "clue": "The part in front of the stage, framed by an arch",
+   "parts": "pro- (before) + scen (stage) + -ium = before the stage"
   },
   {
    "w": "thespian",
@@ -1770,7 +1905,10 @@
    "gaps": [
     "The school's young ___ practised his lines each night before the opening of the play.",
     "The veteran ___ had starred in a hundred stage productions and still got stage fright."
-   ]
+   ],
+   "root": "thespi · Thespis, first actor",
+   "clue": "Any actor, named for the first Greek one",
+   "parts": "Thespi(s) (first actor) + -an = one like Thespis"
   },
   {
    "w": "protagonist",
@@ -1805,7 +1943,10 @@
    "gaps": [
     "In the novel, the ___ is a shy girl who must find the courage to leave her village.",
     "The film followed its ___ from a poor start to the final scene, and we cheered for her all the way."
-   ]
+   ],
+   "root": "prot · first",
+   "clue": "The first contender: a story's main character",
+   "parts": "prot (first) + agon (contest) + -ist = first contender"
   },
   {
    "w": "bathos",
@@ -1876,7 +2017,10 @@
    "gaps": [
     "He threw himself on the floor in a ___ fit over a spilt drink, as if the world had ended.",
     "Her ___ sobbing and wailing over a small scratch had everyone rolling their eyes."
-   ]
+   ],
+   "root": "histrion · stage actor",
+   "clue": "Over the top, like a hammy stage player",
+   "parts": "histrion (actor) + -ic = actor-like"
   },
   {
    "w": "deus-ex-machina",
@@ -1903,7 +2047,10 @@
    "gaps": [
     "The film ended when a rescue team suddenly appeared from nowhere: a lazy ___ that solved everything.",
     "Readers groaned when a surprise inheritance saved the hero: such a cheap ___ to fix the plot."
-   ]
+   ],
+   "root": "machina · stage machine",
+   "clue": "A god lowered by crane to save the plot",
+   "parts": "deus (god) + ex (from) + machina (machine) = god by machine"
   },
   {
    "w": "antagonist",
@@ -1947,7 +2094,10 @@
    "gaps": [
     "In the story, the cruel stepmother is the ___, constantly blocking the heroine's plans.",
     "The film's ___ spent the whole movie trying to stop the team from winning the cup."
-   ]
+   ],
+   "root": "agon · contest",
+   "clue": "The rival who contends against the hero",
+   "parts": "ant- (against) + agon (contest) + -ist = a contender against"
   },
   {
    "w": "paradox",
@@ -1978,7 +2128,10 @@
    "gaps": [
     "It's a ___ that the more friends you add online, the lonelier some people feel.",
     "'Less is more' sounds like a ___: how can having less give you more?"
-   ]
+   ],
+   "root": "dox · belief",
+   "clue": "Runs against belief, seeming to contradict itself",
+   "parts": "para- (against) + dox (belief) = against belief"
   },
   {
    "w": "antithesis",
@@ -2013,7 +2166,10 @@
    "gaps": [
     "Calm and gentle, the nurse was the ___ of her loud and bossy sister.",
     "Winter, with its cold and darkness, is the ___ of summer's warmth and light."
-   ]
+   ],
+   "root": "thesis · a setting",
+   "clue": "Something set directly against another",
+   "parts": "anti- (against) + thesis (setting) = a setting against"
   },
   {
    "w": "allegory",
@@ -2044,7 +2200,10 @@
    "gaps": [
     "The play is an ___: the lost traveller stands for the soul, and the long road for life.",
     "Her painting is an ___ of time, with an old man, a skull and a clock each standing for something."
-   ]
+   ],
+   "root": "egor · speak",
+   "clue": "A story that speaks of one thing, means another",
+   "parts": "all (other) + egor (speak) + -y = speaking otherwise"
   },
   {
    "w": "synecdoche",
@@ -2061,7 +2220,10 @@
    "gaps": [
     "Saying 'all hands on deck' uses a ___, where hands stand for the whole crew.",
     "'Boots on the ground' means soldiers, a ___ that names a part to mean the whole."
-   ]
+   ],
+   "root": "doch · receive",
+   "clue": "One part taken to mean the whole thing",
+   "parts": "syn- (with) + ec- (out) + doch (receive) = taken together"
   },
   {
    "w": "anecdote",
@@ -2096,7 +2258,10 @@
    "gaps": [
     "He livened up the dinner with a funny ___ about the time his dog stole a whole roast chicken.",
     "The speaker opened with a short ___ about her first day on the job to win over the crowd."
-   ]
+   ],
+   "root": "dot · given",
+   "clue": "A short true tale, told rather than printed",
+   "parts": "an- (not) + ec- (out) + dot (given) = not given out"
   },
   {
    "w": "oxymoron",
@@ -2118,7 +2283,10 @@
    "gaps": [
     "'Jumbo shrimp' and 'deafening silence' are each an ___.",
     "'Awfully good' is an ___, because it joins two words that pull in opposite directions."
-   ]
+   ],
+   "root": "oxy · sharp",
+   "clue": "Sharp meets dull: a phrase of clashing words",
+   "parts": "oxy (sharp) + moron (dull) = sharp-dull"
   },
   {
    "w": "epithet",
@@ -2153,7 +2321,10 @@
    "gaps": [
     "'Ethelred the Unready' carries an unflattering ___ that stuck to his name for a thousand years.",
     "The angry driver shouted a rude ___ out the window at the cyclist."
-   ]
+   ],
+   "root": "thet · placed",
+   "clue": "A name put upon someone, kind or rude",
+   "parts": "epi- (upon) + thet (placed) = something put on"
   },
   {
    "w": "trope",
@@ -2219,7 +2390,10 @@
    "gaps": [
     "'Do I look like I'm made of money?' was a ___ question; she didn't want an answer.",
     "The lawyer's ___ flair, with powerful phrasing and dramatic pauses, won over the jury."
-   ]
+   ],
+   "root": "rhetor · public speaker",
+   "clue": "Asked for a speaker's effect, not an answer",
+   "parts": "rhetor (speaker) + -ical = of the speaker's art"
   },
   {
    "w": "ellipsis",
@@ -2250,7 +2424,10 @@
    "gaps": [
     "Three dots at the end of a text, an ___, can show a thought trailing off.",
     "Leaving out 'I am' in 'Going home now' is an ___: the missing words are easy to supply."
-   ]
+   ],
+   "root": "lip · leave",
+   "clue": "Words left out, so the line falls short",
+   "parts": "el- (in) + lip (leave) + -sis = a leaving out, falling short"
   },
   {
    "w": "polymath",
@@ -2277,7 +2454,10 @@
    "gaps": [
     "Her uncle was a ___: a doctor, a painter, a champion chess player and a talented composer.",
     "Leonardo was a true ___, brilliant in art, anatomy, engineering and music."
-   ]
+   ],
+   "root": "poly · many",
+   "clue": "Someone who has learned a great many things",
+   "parts": "poly (many) + math (learning) = much learning"
   },
   {
    "w": "polyglot",
@@ -2304,7 +2484,10 @@
    "gaps": [
     "The tour guide was a ___, switching easily between French, Mandarin, Spanish and German.",
     "The diplomat, fluent in eight tongues, was a ___ who never needed an interpreter."
-   ]
+   ],
+   "root": "poly · many",
+   "clue": "A person with many tongues",
+   "parts": "poly (many) + glot (tongue) = many-tongued"
   },
   {
    "w": "polygraph",
@@ -2321,7 +2504,10 @@
    "gaps": [
     "The suspect agreed to take a ___ test, wired up while an examiner watched for signs he was lying.",
     "In the spy film, the agent stayed calm and tricked the ___ by controlling his heartbeat."
-   ]
+   ],
+   "root": "poly · many",
+   "clue": "A machine writing many readings to catch lies",
+   "parts": "poly (many) + graph (writing) = a many-writer"
   },
   {
    "w": "polygamy",
@@ -2357,7 +2543,10 @@
    "gaps": [
     "Australian law bans ___, so a person can't be legally married to two people at once.",
     "The historical novel's king practised ___, with five queens living in his palace."
-   ]
+   ],
+   "root": "poly · many",
+   "clue": "Being married to many at the same time",
+   "parts": "poly (many) + gamy (marriage) = many marriages"
   },
   {
    "w": "polyphonic",
@@ -2388,7 +2577,10 @@
    "gaps": [
     "The choir sang a ___ hymn, with four different melodies weaving around each other.",
     "A ___ keyboard can play many notes at once, unlike an old synthesiser that plays only one."
-   ]
+   ],
+   "root": "poly · many",
+   "clue": "Many voices or tunes sounding together",
+   "parts": "poly (many) + phon (sound) + -ic = many-sounding"
   },
   {
    "w": "polysyllabic",
@@ -2424,7 +2616,10 @@
    "gaps": [
     "'Extraordinarily' and 'unconstitutional' are ___ words, long ones that take ages to say.",
     "The professor's ___ lectures were full of long, showy words that left the students lost."
-   ]
+   ],
+   "root": "poly · many",
+   "clue": "Using long words of many sound-beats",
+   "parts": "poly (many) + syllab (syllable) + -ic = many-syllabled"
   },
   {
    "w": "polyamory",
@@ -2456,7 +2651,10 @@
    "gaps": [
     "Unlike cheating, ___ means everyone in the relationship knows and agrees about the other partners.",
     "The couple told friends they practised ___ and had a second partner who joined family dinners."
-   ]
+   ],
+   "root": "poly · many",
+   "clue": "Loving many people at once, by agreement",
+   "parts": "poly (many) + amory (love, Latin) = many loves"
   },
   {
    "w": "polyhedron",
@@ -2478,7 +2676,10 @@
    "gaps": [
     "A cube is the simplest ___, a solid with six flat square faces.",
     "The dice in the game was a twenty-sided ___, each face a flat triangle."
-   ]
+   ],
+   "root": "poly · many",
+   "clue": "A solid with many flat faces",
+   "parts": "poly (many) + hedron (seat, face) = many-faced"
   },
   {
    "w": "polytechnic",
@@ -2509,7 +2710,10 @@
    "gaps": [
     "After school he trained as an electrician at the local ___, learning practical skills rather than theory.",
     "She enrolled in a ___ because she wanted a trade, not a purely academic degree."
-   ]
+   ],
+   "root": "poly · many",
+   "clue": "A college teaching many crafts and skills",
+   "parts": "poly (many) + techn (craft) + -ic = of many crafts"
   },
   {
    "w": "polygon",
@@ -2531,7 +2735,10 @@
    "gaps": [
     "A triangle, a pentagon and a hexagon are all examples of a ___.",
     "Each side of the stop sign meets the next at a corner, making it an eight-sided ___."
-   ]
+   ],
+   "root": "poly · many",
+   "clue": "A flat shape with many corners",
+   "parts": "poly (many) + gon (angle) = many-angled"
   },
   {
    "w": "cosmopolitan",
@@ -2574,7 +2781,10 @@
    "gaps": [
     "Melbourne is a ___ city, where you can eat food from fifty countries on a single street.",
     "After years of living abroad, she had a ___ outlook and felt at home anywhere."
-   ]
+   ],
+   "root": "polit · citizen",
+   "clue": "A citizen of the whole world, worldly-wise",
+   "parts": "cosmo (world) + polit (citizen) + -an = world citizen"
   },
   {
    "w": "metropolis",
@@ -2614,7 +2824,10 @@
    "gaps": [
     "Tokyo is a vast ___ with millions of people and trains that run every two minutes.",
     "He left the quiet farm for the sprawling ___, where the skyscrapers and traffic never stopped."
-   ]
+   ],
+   "root": "polis · city",
+   "clue": "A mother city: a huge, busy one",
+   "parts": "metro (mother) + polis (city) = mother city"
   },
   {
    "w": "acropolis",
@@ -2645,7 +2858,10 @@
    "gaps": [
     "Tourists climbed the steep hill to visit the ___ in Athens and see the ancient temples on top.",
     "Enemy armies found the ___, high on its rocky hill, almost impossible to attack."
-   ]
+   ],
+   "root": "polis · city",
+   "clue": "The fortified top of a Greek city",
+   "parts": "acro (top) + polis (city) = top city"
   },
   {
    "w": "necropolis",
@@ -2676,7 +2892,10 @@
    "gaps": [
     "Archaeologists uncovered a vast ___ outside the ancient city, with thousands of tombs.",
     "The Egyptian ___ stretched for miles across the desert, a city of the dead."
-   ]
+   ],
+   "root": "polis · city",
+   "clue": "A city of the dead: a vast cemetery",
+   "parts": "necro (dead) + polis (city) = city of the dead"
   },
   {
    "w": "impolitic",
@@ -2720,7 +2939,10 @@
    "gaps": [
     "It would be ___ to tell your boss his plan is silly in front of the whole team.",
     "Telling the bride her dress looked cheap was honest but ___, and it ruined the day."
-   ]
+   ],
+   "root": "polit · civic affairs",
+   "clue": "Unwise, like a clumsy hand in public affairs",
+   "parts": "im- (not) + polit (civic affairs) + -ic = not statesmanlike"
   },
   {
    "w": "megalopolis",
@@ -2751,7 +2973,10 @@
    "gaps": [
     "Over the decades the towns spread until they joined into one giant ___ stretching for hundreds of kilometres.",
     "From the air at night, the ___ glowed endlessly, many cities fused into a single sprawl."
-   ]
+   ],
+   "root": "polis · city",
+   "clue": "Huge city region where cities have merged",
+   "parts": "megalo (great) + polis (city) = great city"
   },
   {
    "w": "geopolitical",
@@ -2778,7 +3003,10 @@
    "gaps": [
     "Control of oil and sea lanes makes the region's ___ importance far greater than its size.",
     "Analysts said the ___ tension over the strait came from its position between two rival powers."
-   ]
+   ],
+   "root": "polit · state",
+   "clue": "How the earth's map shapes the affairs of states",
+   "parts": "geo (earth) + polit (state) + -ical = earth-state affairs"
   },
   {
    "w": "politic",
@@ -2822,7 +3050,10 @@
    "gaps": [
     "It was ___ of her to stay quiet at the meeting and let the angry client cool down first.",
     "A ___ answer to 'Do you like my cooking?' is 'It's lovely', even if the soup was cold."
-   ]
+   ],
+   "root": "polit · civic affairs",
+   "clue": "Shrewd, as one skilled in civic affairs",
+   "parts": "polit (civic affairs) + -ic = statesmanlike"
   },
   {
    "w": "polity",
@@ -2857,7 +3088,10 @@
    "gaps": [
     "Ancient Athens was a small ___ with its own laws, officials and citizens.",
     "The island formed a self-governing ___, with its own assembly and a shared set of rules."
-   ]
+   ],
+   "root": "polit · citizen",
+   "clue": "A body of citizens organised as a state",
+   "parts": "polit (citizen) + -y = citizenry, a state"
   },
   {
    "w": "politico",
@@ -2888,7 +3122,10 @@
    "gaps": [
     "The council ___ smiled at every ribbon-cutting, always chasing votes and photos.",
     "He worked his way up as a ___ by making deals and keeping a long list of favours owed."
-   ]
+   ],
+   "root": "polit · state",
+   "clue": "A player in state affairs, often a schemer",
+   "parts": "polit (state) + -ico (adj. as noun) = a political man"
   },
   {
    "w": "stoic",
@@ -2923,7 +3160,10 @@
    "gaps": [
     "He stayed ___ through the whole operation, never complaining or even wincing.",
     "The ___ old farmer watched the flood destroy his crops without a word of complaint."
-   ]
+   ],
+   "root": "sto · porch",
+   "clue": "Bears pain calmly, like the porch philosophers",
+   "parts": "sto (porch) + -ic = of the Porch school"
   },
   {
    "w": "epistemology",
@@ -2945,7 +3185,10 @@
    "gaps": [
     "A philosophy class on ___ asks how we know what we know, and what counts as proof.",
     "Her thesis on ___ explored whether certainty is even possible, and how we can trust our senses."
-   ]
+   ],
+   "root": "epistem · knowledge",
+   "clue": "Thinking hard about what knowing itself is",
+   "parts": "epistem (knowledge) + -ology (study) = study of knowledge"
   },
   {
    "w": "sceptic",
@@ -2981,7 +3224,10 @@
    "gaps": [
     "My dad is a ___ who won't believe a claim until he sees proper evidence.",
     "The ___ laughed at the psychic's predictions and asked for proof before believing anything."
-   ]
+   ],
+   "root": "scept · examine",
+   "clue": "Examines hard before accepting any claim",
+   "parts": "scept (examine) + -ic = inquiring"
   },
   {
    "w": "peripatetic",
@@ -3020,7 +3266,10 @@
    "gaps": [
     "The ___ salesman spent his life on the road, living in a different town every month.",
     "As a ___ teacher, she visited five different schools each week, teaching in each."
-   ]
+   ],
+   "root": "pat · walk",
+   "clue": "Walking around from place to place",
+   "parts": "peri- (around) + pat (walk) + -etic = walking around"
   },
   {
    "w": "eclectic",
@@ -3060,7 +3309,10 @@
    "gaps": [
     "Her ___ music taste ranges from opera and jazz to punk and folk.",
     "The cafe's ___ decor mixed old maps, neon signs and mismatched furniture from every era."
-   ]
+   ],
+   "root": "lect · pick",
+   "clue": "Picking out the best from many sources",
+   "parts": "ec- (out) + lect (pick) + -ic = picking out"
   },
   {
    "w": "dialectic",
@@ -3091,7 +3343,10 @@
    "gaps": [
     "In the debate, a ___ of argument and counter-argument slowly led them to a clearer truth.",
     "The philosopher's ___ method pitted one view against its opposite to reach a better answer."
-   ]
+   ],
+   "root": "lect · speak",
+   "clue": "Reaching truth by talking through opposing views",
+   "parts": "dia- (across) + lect (speak) + -ic = conversing, debate"
   },
   {
    "w": "hedonist",
@@ -3130,7 +3385,10 @@
    "gaps": [
     "A true ___, he spent his money on wine, parties and luxury holidays and never saved a cent.",
     "The ___ quit his job to live on the beach, saying only fun and good food mattered."
-   ]
+   ],
+   "root": "hedon · pleasure",
+   "clue": "A person living above all for delight",
+   "parts": "hedon (pleasure) + -ist (one who) = a pleasure-seeker"
   },
   {
    "w": "sophist",
@@ -3161,7 +3419,10 @@
    "gaps": [
     "The lawyer was a ___ whose clever arguments sounded convincing but were really tricks.",
     "Don't listen to that ___; he twists the words around until the wrong answer sounds right."
-   ]
+   ],
+   "root": "soph · wise",
+   "clue": "Seems wise but argues to mislead",
+   "parts": "soph (wise) + -ist (one who) = a wise-acting one"
   },
   {
    "w": "cynic",
@@ -3201,7 +3462,10 @@
    "gaps": [
     "The ___ assumed the neighbour's kindness was only so he could borrow the ladder later.",
     "'Nobody does anything for free,' said the ___ with a shrug when he heard about the volunteer."
-   ]
+   ],
+   "root": "cyn · dog",
+   "clue": "A snarling doubter of everyone's good motives",
+   "parts": "cyn (dog) + -ic = dog-like"
   },
   {
    "w": "epicurean",
@@ -3240,7 +3504,10 @@
    "gaps": [
     "The ___ tour included wine tastings, a truffle dinner and a cooking lesson in Tuscany.",
     "Her ___ tastes meant a weekend away had to include a long, indulgent lunch at the best restaurant."
-   ]
+   ],
+   "root": "epicur · Greek pleasure philosopher",
+   "clue": "Savouring fine food like the pleasure sage",
+   "parts": "Epicur(us) (pleasure philosopher) + -ean = like Epicurus"
   },
   {
    "w": "insouciant",
@@ -3288,7 +3555,10 @@
    "gaps": [
     "He strolled into the exam ___, whistling as if the whole thing were of no concern at all.",
     "She waved off the fire warnings with an ___ smile and went back to sunbathing without a worry."
-   ]
+   ],
+   "root": "souci · care, worry",
+   "clue": "Free of every care: breezy, unbothered",
+   "parts": "in- (not) + souci (care) + -ant (-ing) = not caring"
   },
   {
    "w": "sangfroid",
@@ -3332,7 +3602,10 @@
    "gaps": [
     "The pilot kept his ___ when the engine failed, speaking calmly as he steered toward the field.",
     "The surgeon showed remarkable ___ when the lights went out mid-operation and carried on without a tremor."
-   ]
+   ],
+   "root": "sang · blood",
+   "clue": "Keeping your blood cold under pressure",
+   "parts": "sang (blood) + froid (cold) = cold blood"
   },
   {
    "w": "savoir-faire",
@@ -3371,7 +3644,10 @@
    "gaps": [
     "With her ___, she always knew exactly what to say to a nervous guest at the formal dinner.",
     "Travelling abroad he showed such ___, tipping and greeting correctly, that locals assumed he was a regular."
-   ]
+   ],
+   "root": "savoir · to know",
+   "clue": "Knowing just what to do in company",
+   "parts": "savoir (to know) + faire (to do) = know how to do"
   },
   {
    "w": "debonair",
@@ -3410,7 +3686,10 @@
    "gaps": [
     "In a crisp tuxedo and with a charming smile, the ___ gentleman danced through the ballroom.",
     "The old film star was ___ in a white suit, his hair slicked back and a confident smile on his face."
-   ]
+   ],
+   "root": "bon · good",
+   "clue": "A man of good breeding: stylish and charming",
+   "parts": "de (of) + bon (good) + air (stock) = of good stock"
   },
   {
    "w": "aplomb",
@@ -3445,7 +3724,10 @@
    "gaps": [
     "She delivered the speech with ___ even after the microphone died halfway through.",
     "The waiter handled the spilled soup with ___, smiling calmly and cleaning up in seconds."
-   ]
+   ],
+   "root": "plomb · plumb line",
+   "clue": "Upright as a plumb line, steady under test",
+   "parts": "a (to) + plomb (plumb line) = true to the plumb line"
   },
   {
    "w": "panache",
@@ -3515,7 +3797,10 @@
    "gaps": [
     "The new coach brought such ___ to the team that training sessions suddenly felt like parties.",
     "The young dancers flung themselves into the routine with ___, giving it real spirit and flair."
-   ]
+   ],
+   "root": "lan · hurl (a lance)",
+   "clue": "Shot out like a spear: dash, zest and style",
+   "parts": "e- (out) + lan (hurl) = a darting out"
   },
   {
    "w": "gauche",
@@ -3633,7 +3918,10 @@
    "gaps": [
     "The headwaiter looked down at us with ___, as if we weren't worthy of his best table.",
     "Her ___ made everyone feel small: she barely nodded at the staff, chin held high."
-   ]
+   ],
+   "root": "haut · high",
+   "clue": "A high-and-mighty air of pride",
+   "parts": "haut (high) + -eur (-ness) = highness"
   },
   {
    "w": "raconteur",
@@ -3659,7 +3947,10 @@
    "gaps": [
     "At every dinner, my uncle, a brilliant ___, had the whole table in stitches with tales from his travels.",
     "A natural ___, she could turn a trip to the supermarket into a ten-minute comedy act."
-   ]
+   ],
+   "root": "racont · to tell",
+   "clue": "One who tells tales, and tells them well",
+   "parts": "racont (to recount) + -eur (one who) = one who recounts"
   },
   {
    "w": "flaneur",
@@ -3689,7 +3980,10 @@
    "gaps": [
     "With no plans, the ___ wandered through the Paris streets, watching people and shopfronts.",
     "He's a ___ at heart, happiest ambling slowly through the laneways just to see city life."
-   ]
+   ],
+   "root": "flan · to stroll idly",
+   "clue": "Wanders the city streets just to watch",
+   "parts": "flan (to stroll) + -eur (one who) = one who strolls"
   },
   {
    "w": "provocateur",
@@ -3724,7 +4018,10 @@
    "gaps": [
     "The online ___ posted rude jokes just to start a flame war in the comments.",
     "The club's ___ stirred up trouble at every meeting, hoping to spark a fight."
-   ]
+   ],
+   "root": "voc · to call",
+   "clue": "Calls forth anger and trouble on purpose",
+   "parts": "pro- (forth) + voc (call) + -ateur (one who) = caller-forth"
   },
   {
    "w": "parvenu",
@@ -3755,7 +4052,10 @@
    "gaps": [
     "The ___ bought a huge mansion and flashed his cash, but old families still sneered at his manners.",
     "Newly rich from a lottery win, the ___ was mocked by the neighbours for his gaudy gold taps."
-   ]
+   ],
+   "root": "venu · come",
+   "clue": "Just arrived among the rich, and shows it",
+   "parts": "par- (through) + venu (come) = one who has arrived"
   },
   {
    "w": "protege",
@@ -3795,7 +4095,10 @@
    "gaps": [
     "The champion's young ___ trained hard, learning every trick from her famous coach.",
     "The senior chef took the shy newcomer under his wing, and his ___ eventually opened her own restaurant."
-   ]
+   ],
+   "root": "proteg · protect",
+   "clue": "Shielded and guided by an older mentor",
+   "parts": "proteg (protect) + -e (-ed) = one protected"
   },
   {
    "w": "ingenue",
@@ -3831,7 +4134,10 @@
    "gaps": [
     "The young actress was cast as the sweet, trusting ___ who gets fooled by the villain.",
     "Every stage musical needs an ___, a wide-eyed girl who arrives in the big city and meets a charming stranger."
-   ]
+   ],
+   "root": "gen · born",
+   "clue": "As artless as when born: the innocent girl",
+   "parts": "in- (in) + gen (born) + -ue = inborn, natural"
   },
   {
    "w": "connoisseur",
@@ -3870,7 +4176,10 @@
    "gaps": [
     "A true wine ___, he could taste a glass and name the vineyard and the year.",
     "The coffee ___ sniffed the beans, sipped the brew and rated it out of ten."
-   ]
+   ],
+   "root": "connoiss · to know",
+   "clue": "Knows good things well enough to judge them",
+   "parts": "connoiss (to know) + -eur (one who) = one who knows"
   },
   {
    "w": "poseur",
@@ -3900,7 +4209,10 @@
    "gaps": [
     "Nobody believed the ___ in the leather jacket who claimed to ride a motorbike but arrived by bus.",
     "The ___ spoke loudly about art at the gallery but had never read a single book on it."
-   ]
+   ],
+   "root": "pose · to strike an attitude",
+   "clue": "Strikes attitudes to look impressive",
+   "parts": "pose (strike an attitude) + -eur (one who) = one who poses"
   },
   {
    "w": "doyen",
@@ -3979,7 +4291,10 @@
    "gaps": [
     "Their ___ tastes, a tidy suburban home, a mortgage and golf on Sundays, shocked the rebellious artist.",
     "The punk band mocked ___ values like owning a house and following social rules."
-   ]
+   ],
+   "root": "bourg · walled town",
+   "clue": "Town dweller: middle-class and conventional",
+   "parts": "bourg (walled town) + -ois (of) = town dweller"
   },
   {
    "w": "ennui",
@@ -4053,7 +4368,10 @@
    "gaps": [
     "A vague ___ hung over the office after the layoffs, and no one could say exactly what was wrong.",
     "He felt a general ___ for weeks, not exactly sick but not quite well."
-   ]
+   ],
+   "root": "mal · bad",
+   "clue": "Ill at ease, with no clear cause",
+   "parts": "mal (bad) + aise (ease) = ill ease"
   },
   {
    "w": "frisson",
@@ -4244,7 +4562,10 @@
    "gaps": [
     "Grandma's ___ was infectious: at ninety, she still danced in the kitchen and loved every day.",
     "Even in hard times, her ___ showed in her laugh and her love of good food, music and company."
-   ]
+   ],
+   "root": "vivre · to live",
+   "clue": "Sheer joy in being alive",
+   "parts": "joie (joy) + de (of) + vivre (living) = joy of living"
   },
   {
    "w": "je-ne-sais-quoi",
@@ -4279,7 +4600,10 @@
    "gaps": [
     "The shop had no special features, but it had a certain ___ that made everyone want to stay.",
     "I can't explain her charm exactly; she simply has a ___ that draws people in."
-   ]
+   ],
+   "root": "sais · know",
+   "clue": "A charm you know is there but can't name",
+   "parts": "je ne (I don't) + sais (know) + quoi (what) = know not what"
   },
   {
    "w": "deja-vu",
@@ -4306,7 +4630,10 @@
    "gaps": [
     "Walking into a stranger's house, she felt a flash of ___ as if she'd stood in that very hall before.",
     "I had a strange ___ in the shop, as if I'd already lived through this very conversation."
-   ]
+   ],
+   "root": "deja · already",
+   "clue": "Feels already lived, though it's new",
+   "parts": "deja (already) + vu (seen) = already seen"
   },
   {
    "w": "nonchalance",
@@ -4345,7 +4672,10 @@
    "gaps": [
     "He shrugged with ___ when told he'd failed, as if he couldn't care less.",
     "She walked into the interview with ___, hands in pockets and unhurried, as if meeting a friend."
-   ]
+   ],
+   "root": "chal · to care, matter",
+   "clue": "The cool air of one who couldn't care less",
+   "parts": "non- (not) + chal (care) + -ance (state) = not caring"
   },
   {
    "w": "repartee",
@@ -4376,7 +4706,10 @@
    "gaps": [
     "The two comedians traded quick, witty ___ all evening, each joke topping the last.",
     "Dinner was full of sparkling ___: every remark got a clever reply within seconds."
-   ]
+   ],
+   "root": "repart · to retort",
+   "clue": "Swift replies batted back and forth",
+   "parts": "repart (retort) + -ee (-ed) = a retort"
   },
   {
    "w": "faux-pas",
@@ -4411,7 +4744,10 @@
    "gaps": [
     "Calling the hostess by her ex-husband's name was a terrible ___ that silenced the table.",
     "Wearing white to someone else's wedding is a classic ___ that gets people muttering."
-   ]
+   ],
+   "root": "pas · step",
+   "clue": "A false step in company",
+   "parts": "faux (false) + pas (step) = false step"
   },
   {
    "w": "mot-juste",
@@ -4442,7 +4778,10 @@
    "gaps": [
     "The poet agonised over the line until she found the ___, the one word that fit.",
     "The speech was clumsy until he chose the ___ for the closing line and it landed perfectly."
-   ]
+   ],
+   "root": "mot · word",
+   "clue": "The word that fits perfectly",
+   "parts": "mot (word) + juste (exact, right) = the exact word"
   },
   {
    "w": "bon-mot",
@@ -4477,7 +4816,10 @@
    "gaps": [
     "The host's witty ___ about the burnt roast made everyone laugh instead of cringe.",
     "She tossed off a clever ___ at the end of her speech, and the room burst into applause."
-   ]
+   ],
+   "root": "bon · good",
+   "clue": "A good word, said with wit",
+   "parts": "bon (good) + mot (word) = good word"
   },
   {
    "w": "riposte",
@@ -4578,7 +4920,10 @@
    "gaps": [
     "The comedy was full of ___ that the kids missed but their parents found cheekily rude.",
     "'Nice buns' was clearly a ___, said with a wink in the bakery."
-   ]
+   ],
+   "root": "entendre · to understand",
+   "clue": "Can be understood two ways, one cheeky",
+   "parts": "double (twofold) + entendre (to understand) = two-way sense"
   },
   {
    "w": "bonhomie",
@@ -4617,7 +4962,10 @@
    "gaps": [
     "The pub landlord greeted every customer with such warm ___ that strangers felt like old friends.",
     "A spirit of ___ filled the barbecue, with hearty laughter and slaps on the back."
-   ]
+   ],
+   "root": "bonhom · good man",
+   "clue": "The cheerful warmth of a good fellow",
+   "parts": "bonhom (good man) + -ie (quality) = good-fellow nature"
   },
   {
    "w": "camaraderie",
@@ -4652,7 +5000,10 @@
    "gaps": [
     "The soldiers shared a deep ___ forged through months of hardship together.",
     "Despite the losses, the team's ___ kept spirits high: they trusted and supported each other."
-   ]
+   ],
+   "root": "camarad · roommate",
+   "clue": "The trust of mates who share quarters",
+   "parts": "camarad (roommate) + -erie (quality) = roommate spirit"
   },
   {
    "w": "rapport",
@@ -4727,7 +5078,10 @@
    "gaps": [
     "The Russian ___ ran a tiny bookshop in London, longing for the home he could never return to.",
     "Cafes in the city were run by an ___ community of artists who had fled the old regime."
-   ]
+   ],
+   "root": "migr · to move",
+   "clue": "Moved out of a homeland, fleeing its rulers",
+   "parts": "e- (out) + migr (move) + -e (-ed) = one who moved out"
   },
   {
    "w": "dossier",
@@ -4758,7 +5112,10 @@
    "gaps": [
     "The detective kept a thick ___ on the suspect, filled with photos, notes and bank records.",
     "Before the interview, the agency compiled a ___ on every applicant, covering their history and references."
-   ]
+   ],
+   "root": "dos · back",
+   "clue": "Papers bundled with a label on the back",
+   "parts": "dos (back) + -ier (thing) = bundle labelled on the back"
   },
   {
    "w": "detente",
@@ -4797,7 +5154,10 @@
    "gaps": [
     "After years of cold silence, the two rival bosses finally reached a ___, and the shouting stopped.",
     "After the summit, the two powers reached a ___, and the threats and sneering finally stopped."
-   ]
+   ],
+   "root": "tent · stretched",
+   "clue": "Taut relations between nations slacken",
+   "parts": "de- (un-) + tent (stretched) + -e = a slackening"
   },
   {
    "w": "rapprochement",
@@ -4837,7 +5197,10 @@
    "gaps": [
     "After a decade of feuding, the two brothers began a slow ___ over a shared holiday.",
     "The talks led to a ___ between the old rivals, and they began to trade and visit again."
-   ]
+   ],
+   "root": "proch · near",
+   "clue": "Bringing two sides near each other again",
+   "parts": "rap- (again, to) + proch (near) = bringing near again"
   },
   {
    "w": "fait-accompli",
@@ -4868,7 +5231,10 @@
    "gaps": [
     "By the time the neighbours objected, the shed was built and painted: it was a ___.",
     "Booking the flights before asking the family turned the holiday into a ___ nobody could undo."
-   ]
+   ],
+   "root": "fait · deed, fact",
+   "clue": "A deed already done, too late to undo",
+   "parts": "fait (fact, deed) + accompli (completed) = completed fact"
   },
   {
    "w": "laissez-faire",
@@ -4903,7 +5269,10 @@
    "gaps": [
     "The head teacher took a ___ approach, leaving staff to run their classes however they liked.",
     "Her ___ parenting style meant no rules, no curfews and no interference in her kids' choices."
-   ]
+   ],
+   "root": "laissez · let",
+   "clue": "Let them do as they like: hands off",
+   "parts": "laissez (let) + faire (do) = let do"
   },
   {
    "w": "carte-blanche",
@@ -4933,7 +5302,10 @@
    "gaps": [
     "The client gave the designer ___ to redecorate the house however she wished.",
     "The new chef was given ___ over the menu, free to cook anything he pleased."
-   ]
+   ],
+   "root": "blanche · white, blank",
+   "clue": "A signed blank paper: free to fill it in",
+   "parts": "carte (card, paper) + blanche (blank) = blank paper"
   },
   {
    "w": "communique",
@@ -4968,7 +5340,10 @@
    "gaps": [
     "The company released a short ___ announcing the factory would close, and said no more.",
     "The two leaders ended the summit by issuing a joint written ___ summarising what they had agreed."
-   ]
+   ],
+   "root": "commun · common, shared",
+   "clue": "News made common to all, officially",
+   "parts": "communiqu(er) (make common) + -e (-ed) = communicated"
   },
   {
    "w": "coterie",
@@ -5082,7 +5457,10 @@
    "gaps": [
     "The gallery showed ___ art, strange installations decades ahead of what the public understood.",
     "Her ___ film broke every rule of storytelling and baffled the cinema's usual audience."
-   ]
+   ],
+   "root": "avant · front, before",
+   "clue": "The front line of art, ahead of the rest",
+   "parts": "avant (front) + garde (guard) = the front guard"
   },
   {
    "w": "oeuvre",
@@ -5139,7 +5517,10 @@
    "gaps": [
     "The film was a ___ of old gangster movies, copying their style on purpose and with affection.",
     "Her song was a loving ___ of 1960s pop, copying the sound, the harmonies and the hairstyles."
-   ]
+   ],
+   "root": "past · paste, pie",
+   "clue": "A pie of borrowed bits, aping another's style",
+   "parts": "past (paste, pie; It. pasticcio) = a medley pie"
   },
   {
    "w": "vignette",
@@ -5204,7 +5585,10 @@
    "gaps": [
     "Raised in a literary ___, she grew up surrounded by writers, publishers and poets.",
     "A shy boy from the country felt out of place in the glittering ___ of the city's financial world."
-   ]
+   ],
+   "root": "lieu · place",
+   "clue": "The social world you're in the middle of",
+   "parts": "mi (mid) + lieu (place) = middle place"
   },
   {
    "w": "cachet",
@@ -5278,7 +5662,10 @@
    "gaps": [
     "In the ___ of the mystery, the detective explains who did it and everyone goes home.",
     "The film's gentle ___ tied up every loose end after the dramatic chase."
-   ]
+   ],
+   "root": "nou · knot, tie",
+   "clue": "Where the plot's knots finally come untied",
+   "parts": "de- (un-) + nou (knot) + -ement (act) = untying"
   },
   {
    "w": "decoupage",
@@ -5295,7 +5682,10 @@
    "gaps": [
     "She covered the old tin with glued paper cut from magazines, a craft called ___.",
     "At craft class we learned ___, gluing cut-out napkins and varnishing them onto the wooden box."
-   ]
+   ],
+   "root": "coup · to cut",
+   "clue": "Cut-out paper shapes glued on to decorate",
+   "parts": "de- (out) + coup (cut) + -age (act) = cutting out"
   },
   {
    "w": "outre",
@@ -5439,7 +5829,10 @@
    "gaps": [
     "The salsa was ___, with a pleasantly sharp chilli kick that woke up the tastebuds.",
     "A squeeze of lime and a dash of chilli gave the soup a ___ bite that woke everyone up."
-   ]
+   ],
+   "root": "piqu · to prick",
+   "clue": "Pleasantly pricks the tongue: sharp, spicy",
+   "parts": "piqu (prick, sting) + -ant (-ing) = pricking"
   },
   {
    "w": "soupcon",
@@ -5491,7 +5884,10 @@
    "gaps": [
     "Before the entrees, the waiter brought a tiny ___ on a spoon, a free bite from the chef.",
     "We'd barely sat down when the chef sent out a complimentary ___, one mouthful of pea foam."
-   ]
+   ],
+   "root": "bouche · mouth",
+   "clue": "A free little bite to delight the mouth first",
+   "parts": "amuse (entertain) + bouche (mouth) = mouth-pleaser"
   },
   {
    "w": "sommelier",
@@ -5589,7 +5985,10 @@
    "gaps": [
     "Rather than set menus, the bistro lets you order ___, with every dish priced on its own.",
     "Choosing ___ costs more than the set menu, but you pick just the dishes you like."
-   ]
+   ],
+   "root": "carte · card, menu",
+   "clue": "Picked dish by dish off the menu card",
+   "parts": "a la (by the) + carte (card, menu) = by the menu"
   },
   {
    "w": "aperitif",
@@ -5616,7 +6015,10 @@
    "gaps": [
     "Guests sipped a glass of sparkling wine as their ___ before the main course was served.",
     "The waiter poured a small, bitter ___ to stir the appetite before dinner."
-   ]
+   ],
+   "root": "aperi · to open",
+   "clue": "A drink to open up the appetite",
+   "parts": "aperi (open) + -tif (that does) = an opener"
   },
   {
    "w": "terroir",
@@ -5638,7 +6040,10 @@
    "gaps": [
     "Winemakers say the ___ shapes the grape: the soil, the slope and the local climate.",
     "That vineyard's wine tastes of its ___, the chalky soil and the cool misty mornings on the hill."
-   ]
+   ],
+   "root": "terr · earth, land",
+   "clue": "The taste of the land a wine grew in",
+   "parts": "terr (earth, land) + -oir (place) = the land"
   },
   {
    "w": "haute-cuisine",
@@ -5674,7 +6079,10 @@
    "gaps": [
     "The three-star restaurant served ___, with tiny artful portions and elaborate sauces.",
     "Instead of burgers, she dreamed of training in ___ and cooking for fine-dining guests."
-   ]
+   ],
+   "root": "haute · high",
+   "clue": "Cooking of the highest, fanciest order",
+   "parts": "haute (high) + cuisine (cooking) = high cooking"
   },
   {
    "w": "melee",
@@ -5709,7 +6117,10 @@
    "gaps": [
     "When the whistle blew, the match dissolved into a ___ of flying fists and shoving players.",
     "The doors opened on Black Friday and a ___ of shoppers fought over the last television."
-   ]
+   ],
+   "root": "mel · to mix",
+   "clue": "Everyone mixed up in one wild scuffle",
+   "parts": "mel (mix) + -ee (-ed) = a mixing"
   },
   {
    "w": "sortie",
@@ -5739,7 +6150,10 @@
    "gaps": [
     "Under cover of darkness, the defenders launched a ___ out of the castle to burn the enemy's catapults.",
     "The garrison's ___ caught the besiegers by surprise before the soldiers dashed back inside."
-   ]
+   ],
+   "root": "sort · to go out",
+   "clue": "Dashing out from a city under siege",
+   "parts": "sort (go out) + -ie (act) = a going out"
   },
   {
    "w": "reconnaissance",
@@ -5774,7 +6188,10 @@
    "gaps": [
     "Before the attack, a scout plane did ___ over the valley to find the enemy camp.",
     "The mountaineers carried out ___ of the route the day before, noting the safest ledges."
-   ]
+   ],
+   "root": "connaiss · to know",
+   "clue": "Getting to know the ground before battle",
+   "parts": "re- (again) + connaiss (know) + -ance = recognition"
   },
   {
    "w": "barrage",
@@ -5813,7 +6230,10 @@
    "gaps": [
     "The press conference began with a ___ of questions, one after another, until she was dizzy.",
     "A ___ of arrows rained down on the castle walls for an hour."
-   ]
+   ],
+   "root": "barr · bar, block",
+   "clue": "A wall of fire that bars the way",
+   "parts": "barr (bar, block) + -age (act) = a barring"
   },
   {
    "w": "materiel",
@@ -5848,7 +6268,10 @@
    "gaps": [
     "The army shipped tanks, trucks, fuel and other ___ to the front line.",
     "Loading the ___, ammunition, tents and spare parts, onto the train took the whole night."
-   ]
+   ],
+   "root": "materi · matter, stuff",
+   "clue": "The physical stuff an army fights with",
+   "parts": "materi (matter) + -el (of) = material things"
   },
   {
    "w": "echelon",
@@ -5878,7 +6301,10 @@
    "gaps": [
     "She rose from the lowest ___ of the company to sit among its senior managers.",
     "Only the upper ___ of the army were allowed into the planning room."
-   ]
+   ],
+   "root": "echel · ladder",
+   "clue": "A rung on the ladder of rank",
+   "parts": "echel (ladder) + -on (little) = a rung"
   },
   {
    "w": "fusillade",
@@ -5913,7 +6339,10 @@
    "gaps": [
     "A ___ of gunfire from the film's battle scene echoed through the cinema, rapid and deafening.",
     "Machine guns in the old war film opened a ___ that shredded the sandbags."
-   ]
+   ],
+   "root": "fusill · shoot (a musket)",
+   "clue": "Muskets fired off in one rapid burst",
+   "parts": "fusill (shoot) + -ade (act) = a shooting"
   },
   {
    "w": "debacle",
@@ -6069,7 +6498,10 @@
    "gaps": [
     "The king's ___ lived in a hidden cottage, visited only at night.",
     "When his wife found the love letters, she realised he had a ___."
-   ]
+   ],
+   "root": "amour · love",
+   "clue": "A lover kept for love, outside the rules",
+   "parts": "par (by) + amour (love) = by way of love"
   },
   {
    "w": "assignation",
@@ -6100,7 +6532,10 @@
    "gaps": [
     "The two lovers arranged a secret ___ in the garden at midnight.",
     "Hiding behind the hedge, he watched the couple's ___ beneath the bridge, a secret date."
-   ]
+   ],
+   "root": "sign · mark",
+   "clue": "A time and place marked out for lovers",
+   "parts": "as- (to) + sign (mark) + -ation (act) = an appointing"
   },
   {
    "w": "tete-a-tete",
@@ -6130,7 +6565,10 @@
    "gaps": [
     "The managers slipped away for a private ___ to talk through the delicate matter.",
     "Dinner for two by candlelight was a cosy ___, with no one else to interrupt."
-   ]
+   ],
+   "root": "tete · head",
+   "clue": "Head to head: a talk between two alone",
+   "parts": "tete (head) + a (to) + tete (head) = head to head"
   },
   {
    "w": "femme-fatale",
@@ -6165,7 +6603,10 @@
    "gaps": [
     "In the old noir film, the mysterious ___ lured the detective into a trap.",
     "The glamorous ___ batted her eyelashes while leading every man towards trouble."
-   ]
+   ],
+   "root": "fatale · deadly",
+   "clue": "A woman whose charm proves deadly",
+   "parts": "femme (woman) + fatale (deadly) = deadly woman"
   },
   {
    "w": "coquette",
@@ -6196,7 +6637,10 @@
    "gaps": [
     "She was a ___, giggling behind her fan, tossing her hair and teasing every young man at the dance.",
     "The village ___ giggled and fluttered her fan at every passing boy, never meaning any of it seriously."
-   ]
+   ],
+   "root": "coq · rooster",
+   "clue": "She struts and preens like a cockerel to flirt",
+   "parts": "coq (rooster) + -ette (little, female) = little rooster"
   },
   {
    "w": "chaperone",
@@ -6231,7 +6675,10 @@
    "gaps": [
     "Two parents came along as a ___ to the school dance, keeping an eye on the teenagers.",
     "In the old days, a young woman needed an aunt as a ___ whenever she went out with a suitor."
-   ]
+   ],
+   "root": "chape · cape, hood",
+   "clue": "Covers young people like a hood, keeping watch",
+   "parts": "chape (head covering) + -eron = a hood"
   },
   {
    "w": "dalliance",
@@ -6262,7 +6709,10 @@
    "gaps": [
     "His brief ___ with painting lasted two weeks, and then he moved on to the guitar.",
     "The film star's summer ___ with an actor ended as soon as filming wrapped."
-   ]
+   ],
+   "root": "dalli · to trifle, chat",
+   "clue": "Time trifled away on a light affair",
+   "parts": "dalli (trifle, chat) + -ance (act) = trifling"
   },
   {
    "w": "beau",
@@ -6314,7 +6764,10 @@
    "gaps": [
     "In the old days a bride arrived at her new home with a ___ of embroidered sheets and dresses.",
     "Her mother helped fold the ___, a bundle of towels, nighties and tablecloths, in a cedar chest."
-   ]
+   ],
+   "root": "trousse · bundle",
+   "clue": "A bride's bundle of clothes and linen",
+   "parts": "trousse (bundle) + -eau (little) = little bundle"
   },
   {
    "w": "cul-de-sac",
@@ -6340,7 +6793,10 @@
    "gaps": [
     "The kids play cricket in the ___, a quiet street with no through traffic.",
     "I took a wrong turn and ended up in a ___, so I had to reverse out."
-   ]
+   ],
+   "root": "sac · bag",
+   "clue": "A street as closed as the bottom of a bag",
+   "parts": "cul (bottom) + de (of) + sac (bag) = bottom of the bag"
   },
   {
    "w": "impasse",
@@ -6375,7 +6831,10 @@
    "gaps": [
     "Neither side would budge, and the talks reached an ___ with no way to move forward.",
     "The committee was at an ___ over the budget: three votes for, three against."
-   ]
+   ],
+   "root": "pass · to pass",
+   "clue": "No way through: stuck in a deadlock",
+   "parts": "im- (not) + pass (to pass) = can't get past"
   },
   {
    "w": "boulevard",
@@ -6432,7 +6891,10 @@
    "gaps": [
     "Joggers and cyclists shared the ___ along the beach, ice-creams in hand.",
     "After dinner we walked along the ___, watching the waves and the lights on the pier."
-   ]
+   ],
+   "root": "plan · flat, level",
+   "clue": "Flat open ground laid out along the shore",
+   "parts": "es- (out) + plan (flat) + -ade (made) = a levelled place"
   },
   {
    "w": "atelier",
@@ -6458,7 +6920,10 @@
    "gaps": [
     "The fashion designer's ___ was full of mannequins, bolts of silk and half-finished gowns.",
     "The painter rented a sunny ___ on the top floor, where she worked on huge canvases."
-   ]
+   ],
+   "root": "atel · wood chip",
+   "clue": "Where chips fly: an artist's workshop",
+   "parts": "atel (wood chip) + -ier (place) = a woodshop"
   },
   {
    "w": "promenade",
@@ -6489,7 +6954,10 @@
    "gaps": [
     "On Sunday afternoons the families took a slow stroll along the seaside ___.",
     "The old hotel's ___ overlooked the bay, lined with benches and ice-cream carts."
-   ]
+   ],
+   "root": "men · to lead, drive",
+   "clue": "A paved way to lead people out to stroll",
+   "parts": "pro- (forth) + men (lead) + -ade (act) = a walk"
   },
   {
    "w": "faubourg",
@@ -6520,7 +6988,10 @@
    "gaps": [
     "The artist lived in a ___ just outside the old city walls, where rent was cheap.",
     "The ___ sprang up beyond the gates as the town grew, with workshops and small cottages."
-   ]
+   ],
+   "root": "bourg · walled town",
+   "clue": "The part of town outside the old walls",
+   "parts": "fau (outside) + bourg (town) = outside the town"
   },
   {
    "w": "pied-a-terre",
@@ -6537,7 +7008,10 @@
    "gaps": [
     "She kept a tiny ___ in the city for midweek meetings, while the family lived in the country.",
     "With a ___ near the theatre, he could stay overnight without paying for a hotel."
-   ]
+   ],
+   "root": "pied · foot",
+   "clue": "A foothold in the city: a small second home",
+   "parts": "pied (foot) + a (on) + terre (ground) = foot on the ground"
   },
   {
    "w": "boudoir",
@@ -6563,7 +7037,10 @@
    "gaps": [
     "The queen retired to her ___ to read letters and brush her hair in private.",
     "Silk cushions, perfume bottles and a dressing table filled the lady's ___."
-   ]
+   ],
+   "root": "boud · to sulk",
+   "clue": "A lady's private room, a place to sulk",
+   "parts": "boud (sulk) + -oir (place) = a sulking place"
   },
   {
    "w": "foyer",

@@ -9,7 +9,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
 (async () => {
   const { C, APP_VERSION } = await R('constants.js');
   const U = await R('update.js'), B = await R('screens/bank.js'), Tn = await R('screens/town.js'), Rw = await R('screens/reward.js'), Pl = await R('screens/play.js'), Col = await R('screens/collection.js'), St = await R('screens/stats.js');
-  const { index } = await R('data.js'), { esc } = await R('ui.js');
+  const { index } = await R('data.js'), { esc, markRoot } = await R('ui.js');
   const store = await R('store.js');
   const sch = await R('scheduler.js');
   const S = await R('session.js');
@@ -207,7 +207,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(!r.gp && !sch.isMastered(r));
   });
   test('root: only for stage-3 reviews and mastered checks, never passes Fill the gap, wrong options prefer seen words from other groups', () => {
-    const w = data.words[0], rnd = seeded(8), seen = new Set();
+    const w = data.words.find(x => x.clue), rnd = seeded(8), seen = new Set();
     const at = s => ({ seen: 1, s, f: { D: 5, S: 3, I: 3 }, last: T - 3, due: T });
     for (let i = 0; i < 200; i++) seen.add(sch.typeFor(i % 2 ? at(3) : { seen: 1, s: 3, gp: 1, f: { D: 5, S: 30, I: 30 }, last: T, due: T }, w, rnd));
     assert.ok(seen.has('root') && seen.has('gap'));
@@ -215,7 +215,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const st = store.blank(), other = data.words.filter(o => o.group !== w.group).slice(0, 3);
     other.forEach(o => { st.words[o.w] = { seen: 1 }; });
     const q = S.buildQuestion({ w: w.w, type: 'root' }, data, rnd, st.words);
-    assert.deepStrictEqual([q.root, q.meaning], ['loqui', 'to speak']);
+    assert.deepStrictEqual([q.root, q.meaning], w.root.split(' · '));
     assert.deepStrictEqual(q.opts.filter(o => o.ok).map(o => o.w), [w.w]);
     assert.deepStrictEqual(q.opts.filter(o => !o.ok).map(o => o.w).sort(), other.map(o => o.w).sort());
     assert.strictEqual(S.buildQuestion({ w: w.w, type: 'root' }, data, rnd).opts.filter(o => data.byW[o.w].group === w.group).length, 1);
@@ -238,6 +238,84 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const run = S.startRun(st, data, T, seeded(3), [{ w: w.w, type: 'root' }]);
     S.answerItem(run, st, false);
     assert.deepStrictEqual(run.items.map(it => [it.type, !!it.retry]), [['root', false], ['gap', true]]);
+  });
+  const rootCard = (w, ok, q) => { // renders a Root question for w, before and after answering
+    const f0 = globalThis.fetch; globalThis.fetch = () => new Promise(() => {});
+    try {
+      const st = store.blank(), run = S.startRun(st, data, T, seeded(5), [Object.assign({ w, type: 'root' }, q ? { q } : {})]), ctx = { run, data, state: st };
+      const before = Pl.render(ctx), it = run.items[0];
+      Object.assign(it, { phase: 'done', ok, pick: ok ? w : it.q.opts.find(o => !o.ok).w });
+      return { before, sheet: Pl.render(ctx).split('<div class="sheet"')[1], q: it.q };
+    } finally { globalThis.fetch = f0; }
+  };
+  test('root: the prompt shows only the root the word uses and its clue, and no option is highlighted', () => {
+    const w = data.byW.egregious, { before, q } = rootCard(w.w, true);
+    assert.deepStrictEqual([q.root, q.meaning, q.clue], ['greg', 'flock', 'Stands out from the flock, in a bad way']);
+    assert.ok(before.includes('Which word fits this clue?') && before.includes('>greg<') && before.includes('>flock<') && before.includes(esc(w.clue)));
+    assert.ok(!/pecus|cattle|grex/.test(before), 'the family\'s other root stays out');
+    assert.ok(!before.includes('class="hi"'));
+  });
+  test('root: the answer card highlights the root inside the word and shows the parts line instead of the family note', () => {
+    const w = data.byW.egregious, g = data.groupById[w.group], { sheet } = rootCard(w.w, true);
+    assert.ok(sheet.includes('e<span class="hi">greg</span>ious'), sheet);
+    assert.ok(sheet.includes(esc(w.parts)) && sheet.includes(esc(w.ex)));
+    assert.ok(!sheet.includes(esc(g.note)) && !sheet.includes('Root ·'));
+    assert.ok(rootCard(w.w, false).sheet.includes('Memory hook'), 'a miss still shows the hook');
+    assert.strictEqual(markRoot('Égalité', 'egal'), '<span class="hi">Égal</span>ité');
+    assert.strictEqual(markRoot('abc', 'xyz'), 'abc');
+    const st = store.blank(), run = S.startRun(st, data, T, seeded(5), [{ w: w.w, type: 'gap' }]), ctx = { run, data, state: st }; // other question types keep the family note
+    Pl.render(ctx); Object.assign(run.items[0], { phase: 'done', ok: true, pick: w.w });
+    const gap = Pl.render(ctx);
+    assert.ok(gap.includes('Root ·') && !gap.includes('class="hi"'));
+  });
+  test('root: a word with no fair clue never gets a Root question; every clued word\'s data is complete', () => {
+    const weak = data.words.filter(w => !w.clue), clued = data.words.filter(w => w.clue), rnd = seeded(4);
+    assert.ok(weak.length && clued.length > weak.length, weak.length + ' weak');
+    const ready = [{ seen: 1, s: 3, f: { D: 5, S: 3, I: 3 }, last: T - 3, due: T }, { seen: 1, s: 3, gp: 1, f: { D: 5, S: 30, I: 30 }, last: T, due: T }];
+    for (const w of weak) for (let i = 0; i < 40; i++) assert.notStrictEqual(sch.typeFor(ready[i % 2], w, rnd), 'root', w.w);
+    const st = store.blank(); masterAll(st, data.words); data.words.forEach(w => { st.words[w.w].due = T; });
+    for (let i = 0; i < 20; i++) S.startRun(st, data, T, seeded(i + 1)).items.filter(it => it.type === 'root').forEach(it => assert.ok(data.byW[it.w].clue, it.w));
+    for (const w of clued) {
+      const [form, gloss] = w.root.split(' · ');
+      assert.ok(gloss && w.parts.includes(' = ') && markRoot(w.w, form).includes('class="hi"'), w.w);
+    }
+  });
+  test('root: with ROOT_CHIP after, the question shows only the clue and the answer card carries the chip, highlight and parts', () => {
+    const w = data.byW.egregious, was = C.ROOT_CHIP;
+    assert.strictEqual(was, 'before');
+    C.ROOT_CHIP = 'after';
+    try {
+      const { before, sheet } = rootCard(w.w, true);
+      assert.ok(before.includes('Which word fits this clue?') && before.includes(esc(w.clue)));
+      assert.ok(!before.includes('>greg<') && !before.includes('>flock<'), 'no chip before answering');
+      assert.ok(sheet.includes('Root · greg · flock') && sheet.includes('e<span class="hi">greg</span>ious') && sheet.includes(esc(w.parts)));
+      const old = rootCard(w.w, true, { root: 'grex · pecus', meaning: 'flock, cattle', opts: [{ w: w.w, m: w.m, ok: true }, { w: 'x', m: 'y', ok: false }] });
+      assert.ok(old.before.includes('grex · pecus'), 'a question saved before clues still shows its root');
+    } finally { C.ROOT_CHIP = was; }
+  });
+  test('root: no wrong option contains the root\'s letters', () => {
+    const w = data.byW.egregious;
+    for (let i = 0; i < 30; i++) S.buildQuestion({ w: w.w, type: 'root' }, data, seeded(i + 1)).opts.filter(o => !o.ok).forEach(o => assert.ok(!o.w.includes('greg'), o.w));
+  });
+  test('root: a v28 save with a Root question half-answered in the old format loads and plays', () => {
+    const mem = { d: {}, getItem(k) { return k in this.d ? this.d[k] : null; }, setItem(k, v) { this.d[k] = v; }, removeItem(k) { delete this.d[k]; } };
+    const w = data.byW.egregious, old = { v: 2, created: T - 40, words: { [w.w]: { seen: 1, s: 3, gp: 1, f: { D: 5, S: 30, I: 30 }, last: T - 30, due: T, n: 4, ok: 4, md: T - 30 } }, xp: 500, days: {}, placement: { level: 1, known: 0, day: T - 40 }, areasDone: 0, open: [0], lastAcc: 0.9, freezes: 0, frozen: [], exported: T, persist: true, auto: true, quillBest: 0, seals: {}, boss: null, epics: {} };
+    const oldQ = { root: 'grex · pecus', meaning: 'flock, cattle', opts: [{ w: w.w, m: w.m, ok: true }, ...data.words.filter(o => o.group !== w.group).slice(0, 3).map(o => ({ w: o.w, m: o.m, ok: false }))] };
+    mem.setItem('wordtown', JSON.stringify(old));
+    mem.setItem('wordtown.run', JSON.stringify({ items: [{ w: w.w, type: 'root', q: oldQ, phase: 'ask', sel: {} }, { w: w.w, type: 'root' }], i: 0, answers: [], combo: 0, pts: 0, graded: {}, retried: {}, st0: { [w.w]: 'mastered' }, before: {}, today: T, firstToday: true }));
+    const st = store.load(mem), run = store.loadRun(mem);
+    assert.strictEqual(st.xp, 500); assert.deepStrictEqual(st.words[w.w], old.words[w.w]);
+    assert.ok(store.runFits(run, data));
+    const f0 = globalThis.fetch; globalThis.fetch = () => new Promise(() => {});
+    try {
+      const ctx = { run, data, state: st, save() {}, render() {} };
+      const h = Pl.render(ctx);
+      assert.ok(h.includes('Which word comes from') && h.includes('grex · pecus'), 'the old question shows as it was asked');
+      Pl.act.opt(ctx, { i: '0' });
+      assert.ok(Pl.render(ctx).includes('Root ·'), 'and answers with the family note, as then');
+      Pl.act.next(ctx);
+      assert.ok(Pl.render(ctx).includes('Which word fits this clue?'), 'the next Root question is the new one');
+    } finally { globalThis.fetch = f0; }
   });
   test('session: finishing awards XP and builds levels', () => {
     const st = store.blank(), run = S.startRun(st, data, T, seeded(9));

@@ -34,7 +34,7 @@ export function typeFor(r, w, rnd = Math.random, root = true) {
   if (!r.seen) return 'gap'; // placement check
   const quick = 'quickfire', pick = canPick(w) ? 'pick' : quick; // fewer than 2 synonyms: never Pick
   const listen = w.stub ? pick : 'listen'; // stub words have no audio clip
-  const top = root ? 1 : 0.9; // root is the last tenth of each mix
+  const top = root && w.clue ? 1 : 0.9; // root is the last tenth of each mix; a word with no fair clue never gets one
   if (isMastered(r)) { const x = rnd() * top; return x < 0.6 ? 'gap' : x < 0.75 ? pick : x < 0.9 ? listen : 'root'; }
   const s = r.s || 0;
   if (s === 0) return quick;

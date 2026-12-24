@@ -11,6 +11,10 @@ for (const w of data.words) {
   if (typeof w.gap === 'string' && w.gap.split('___').length !== 2) errs.push(w.w + ': gap needs one ___');
   if (w.gaps !== undefined && (!Array.isArray(w.gaps) || w.gaps.some(g => typeof g !== 'string' || g.split('___').length !== 2))) errs.push(w.w + ': each of gaps needs one ___');
   if (w.hook !== undefined && (typeof w.hook !== 'string' || !w.hook.trim())) errs.push(w.w + ': empty hook');
+  // a Root question needs all three: root "form · gloss" (form as spelt in the word), clue, parts; a word with none is left out of Root
+  const rq = ['root', 'clue', 'parts'].filter(k => w[k] !== undefined);
+  if (rq.length && (rq.length < 3 || rq.some(k => typeof w[k] !== 'string' || !w[k].trim()))) errs.push(w.w + ': root, clue and parts go together');
+  else if (rq.length && (w.root.split(' · ').length !== 2 || ![...w.w].map(c => c.normalize('NFD')[0]).join('').toLowerCase().includes(w.root.split(' · ')[0]))) errs.push(w.w + ': root form not in the word');
   if (seen.has(w.w)) errs.push('duplicate headword ' + w.w);
   seen.add(w.w); per[w.group] = (per[w.group] || 0) + 1;
   for (const f of ['.mp3', '.ex.mp3']) {
