@@ -1,4 +1,4 @@
-export const APP_VERSION = 28; // bump with node tools/bump-version.js, never by hand
+export const APP_VERSION = 29; // bump with node tools/bump-version.js, never by hand
 export const C = {
   SESSION_LEN: 15,
   MIX: { due: 0.6, fresh: 0.25, check: 0.15 }, // share of a session: due reviews, new words, mastered checks
@@ -16,7 +16,7 @@ export const C = {
   FREEZE_EVERY_XP: 250, FREEZE_MAX: 2,
   BOSS: { size: 10, min: 8, winAcc: 0.8, xp: 100 }, // weekly boss: round size, fewest words to run it, share right to win, XP for a win
   SEAL_XP: 50, // one-time bonus for a root seal (every word in a family mastered)
-  ROOT_CHIP: 'before', // a Root question's root chip ("greg · flock"): 'before' shows it with the clue; 'after' shows only the clue and puts the chip on the answer card, so letters can't be matched
+  ROOT_CHIP: 'after', // a Root question's root chip ("greg · flock"): 'before' shows it with the clue; 'after' shows only the clue and puts the chip on the answer card, so letters can't be matched
   QUILL_KEEP_BEST: false, // false: the streak quill drops back when the streak resets; true: it keeps the best level reached
   BACKUP_EVERY_DAYS: 7, // Home nudges an export once the last one (or the first day) is older than this
   PLACEMENT: { items: 40, fakeEvery: 7, startLvl: 3, passAcc: 0.7, minItems: 3, guessFakes: 0.5 }

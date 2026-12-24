@@ -1,7 +1,7 @@
-import { esc, ic, bar, fit, hear, autoBtn, WAVE } from '../ui.js?v=28';
-import { play, stop, unlock } from '../audio.js?v=28';
-import { createPlacement, nextItem, answer, result, applyResult } from '../placement.js?v=28';
-import { C } from '../constants.js?v=28';
+import { esc, ic, bar, fit, hear, autoBtn, WAVE } from '../ui.js?v=29';
+import { play, stop, unlock } from '../audio.js?v=29';
+import { createPlacement, nextItem, answer, result, applyResult } from '../placement.js?v=29';
+import { C } from '../constants.js?v=29';
 export const intro = {
   render: () => `<div class="scr">
     <div class="head" style="margin-top:auto"><div class="lbl">Word Town</div><h1 class="stamp" style="font-size:38px;line-height:46px">Find your level</h1></div>

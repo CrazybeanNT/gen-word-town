@@ -248,14 +248,15 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       return { before, sheet: Pl.render(ctx).split('<div class="sheet"')[1], q: it.q };
     } finally { globalThis.fetch = f0; }
   };
-  test('root: the prompt shows only the root the word uses and its clue, and no option is highlighted', () => {
+  const chipBefore = fn => () => { const was = C.ROOT_CHIP; C.ROOT_CHIP = 'before'; try { fn(); } finally { C.ROOT_CHIP = was; } };
+  test('root: with ROOT_CHIP before, the prompt shows only the root the word uses and its clue, and no option is highlighted', chipBefore(() => {
     const w = data.byW.egregious, { before, q } = rootCard(w.w, true);
     assert.deepStrictEqual([q.root, q.meaning, q.clue], ['greg', 'flock', 'Stands out from the flock, in a bad way']);
     assert.ok(before.includes('Which word fits this clue?') && before.includes('>greg<') && before.includes('>flock<') && before.includes(esc(w.clue)));
     assert.ok(!/pecus|cattle|grex/.test(before), 'the family\'s other root stays out');
     assert.ok(!before.includes('class="hi"'));
-  });
-  test('root: the answer card highlights the root inside the word and shows the parts line instead of the family note', () => {
+  }));
+  test('root: with ROOT_CHIP before, the answer card highlights the root inside the word and shows the parts line instead of the family note', chipBefore(() => {
     const w = data.byW.egregious, g = data.groupById[w.group], { sheet } = rootCard(w.w, true);
     assert.ok(sheet.includes('e<span class="hi">greg</span>ious'), sheet);
     assert.ok(sheet.includes(esc(w.parts)) && sheet.includes(esc(w.ex)));
@@ -267,7 +268,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     Pl.render(ctx); Object.assign(run.items[0], { phase: 'done', ok: true, pick: w.w });
     const gap = Pl.render(ctx);
     assert.ok(gap.includes('Root ·') && !gap.includes('class="hi"'));
-  });
+  }));
   test('root: a word with no fair clue never gets a Root question; every clued word\'s data is complete', () => {
     const weak = data.words.filter(w => !w.clue), clued = data.words.filter(w => w.clue), rnd = seeded(4);
     assert.ok(weak.length && clued.length > weak.length, weak.length + ' weak');
@@ -280,9 +281,9 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       assert.ok(gloss && w.parts.includes(' = ') && markRoot(w.w, form).includes('class="hi"'), w.w);
     }
   });
-  test('root: with ROOT_CHIP after, the question shows only the clue and the answer card carries the chip, highlight and parts', () => {
+  test('root: with ROOT_CHIP after (the default), the question shows only the clue and the answer card carries the chip, highlight and parts', () => {
     const w = data.byW.egregious, was = C.ROOT_CHIP;
-    assert.strictEqual(was, 'before');
+    assert.strictEqual(was, 'after');
     C.ROOT_CHIP = 'after';
     try {
       const { before, sheet } = rootCard(w.w, true);
