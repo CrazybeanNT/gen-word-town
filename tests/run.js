@@ -6,7 +6,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
 
 (async () => {
   const { C, APP_VERSION } = await R('constants.js');
-  const U = await R('update.js'), B = await R('screens/bank.js'), Tn = await R('screens/town.js'), Rw = await R('screens/reward.js'), Pl = await R('screens/play.js');
+  const U = await R('update.js'), B = await R('screens/bank.js'), Tn = await R('screens/town.js'), Rw = await R('screens/reward.js'), Pl = await R('screens/play.js'), Col = await R('screens/collection.js');
   const { index } = await R('data.js');
   const store = await R('store.js');
   const sch = await R('scheduler.js');
@@ -573,6 +573,11 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.deepStrictEqual(a('ask', 'gap'), []); assert.deepStrictEqual(a('done', 'gap'), ['word']);
     assert.deepStrictEqual(a('ask', 'realfake', true), []); assert.deepStrictEqual(a('done', 'realfake', true), ['word']);
     assert.deepStrictEqual(a('done', 'realfake', false), []);
+  });
+  test('collection: shows every quill level already reached and none beyond it', () => {
+    const st = store.blank(); st.quillBest = 3;
+    const h = Col.render({ state: st, data, today: T });
+    assert.deepStrictEqual(['Level 1', 'Level 3', 'Level 4'].map(x => h.includes('>' + x + '<')), [true, true, false]);
   });
   test('play: a session loads every word\'s audio when it starts, so autoplay plays inside the tap', () => {
     const urls = [], f0 = globalThis.fetch; globalThis.fetch = u => { urls.push(String(u)); return new Promise(() => {}); };
