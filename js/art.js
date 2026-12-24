@@ -483,7 +483,7 @@ var FLAGS = { grex: [-27, 6], pend: [-16, 15], frmanner: [40, 2] };
 // where a building with no window of its own gets a lamp post rather than a new window: one spot, or one per size (null: no post at that size)
 var LAMP = {
   demos: [[-28, 4], [-36, 0], [-38, -1], [38, -1]], theos: [[-28, 4], [-34, 4], [-40, 0], [36, 4]], theatre: [[-28, 4], [-30, 6], [28, 8], [30, 8]],
-  errvag: [[-28, 4], [-28, 4], [-28, 4], [-24, 14]], ambul: [[-28, 4], [-28, 4], [-28, 4], [-32, 8]], fid: [[-28, 4], [-28, 4], [-28, 4], [-18, 14]],
+  fid: [[-28, 4], [-28, 4], [-28, 4], [-18, 14]],
   mythb: [[-28, 4], [-28, 4], [-28, 4], [-16, 15]], plac: [[-28, 4], [-28, 4], [-28, 4], [8, 19]], mors: [[-28, 4], [-28, 4], [-36, 4], [-22, 12]],
   emere: [[-28, 4], [-28, 4], [-36, 4], [6, 19]], schools: [-34, 2], oeverb: [[-28, 4], [-28, 4], [-42, 0], [1, 22]], caed: [[-28, 4], [-34, 2], [-28, 4], [-22, 11]],
   oecharacter: [[-34, 2], [-38, 0], [-28, 4], [-22, 11]], archy: [[-30, 4], [-36, 2], [-28, 4], [-22, 11]],
@@ -1735,7 +1735,7 @@ var BUILD = {}, BNAME = {};
     box(g, px, py, T > 3 ? 2.6 : 1.6, T > 3 ? 2.6 : 1.6, ph, DIRT); if (T > 3) hip(g, px, py, 2.6, 2.6, ph, 5, R, 1);
     var L = [[ph - 3, 1], [ph - 9, -1], [ph - 15, 1], [ph - 21, -1], [ph - 27, 1], [ph - 33, -1], [ph - 39, 1]].slice(0, [3, 4, 5, 7][T - 1]);
     arrows(g, px, py, L);
-    g.q = 1; box(g, px - 14, py + 8, 2.5, 2, 6, PAPER); top(g, px - 14, py + 8, 2.5, 2, 6, PAPER); if (T > 3) { box(g, px + 18, py - 10, 2.5, 2, 6, PAPER); top(g, px + 18, py - 10, 2.5, 2, 6, PAPER); } g.q = 0;
+    g.q = 1; (T > 3 ? [[px - 14, py + 8], [px + 18, py - 10]] : [[px - 14, py + 8]]).forEach(function (m) { box(g, m[0], m[1], 2.5, 2, 7, PAPER); add(g, PAPER, half(g, m[0], m[1] - 7, 4.5, 4.2, 1)); ln(g, [m[0] - 2.5, m[1] - 3.5, m[0] - 0.8, m[1] - 2.6]); }); g.q = 0; // milestones
   });
   function stone(g, x, y, h) { box(g, x, y, 2.6, 2.2, h, PAPER); top(g, x, y, 2.6, 2.2, h, PAPER); }
   def('oeverb', 'standing stones', function (g, T, R, lit) {
@@ -2011,28 +2011,39 @@ var BUILD = {}, BNAME = {};
   }));
   def('ambul', 'stone stairway', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     var n = [3, 5, 6, 7][T - 1], i, st = 4, x0 = -14, y0 = 14;
+    var kx = x0 + (n - 1) * 6 + 9, ky = y0 - ((n - 1) * 6 + 9) * K, kz = n * st, kc = cor(kx, ky, 12, 9), jg = [];
+    for (i = 6; i >= 0; i--) { var jx = kc.Lx + (kc.Rx - kc.Lx) * i / 6, jy = kc.Ly + (kc.Ry - kc.Ly) * i / 6 - kz - (i % 2 ? 3 : 0) - (i > 2 && i < 5 ? 4 : 0); jg.push(jx, jy); }
+    g.q = 1; add(g, '#8E8A9A', pg(g, [kc.Lx, kc.Ly, kc.Fx, kc.Fy, kc.Rx, kc.Ry].concat(jg))); add(g, 'sh', pg(g, [kc.Fx, kc.Fy, kc.Rx, kc.Ry, kc.Rx, kc.Ry - kz, kc.Fx + 4, kc.Fy - kz + 2])); g.q = 0; // the crag the stair climbs onto
     for (i = n - 1; i >= 0; i--) { var x = x0 + i * 6, y = y0 - i * 6 * K, z = i * st; box(g, x, y, 12, 3, z + st, '#CFCAC2'); top(g, x, y, 12, 3, z + st, '#E6E1D8'); }
     var tx = x0 + (n - 1) * 6, ty = y0 - (n - 1) * 6 * K, tz = n * st, c = cor(tx, ty, 12, 3);
     if (T > 2) { box(g, c.Lx + 3, c.Ly - tz, 2, 2, 18, PAPER); box(g, c.Fx - 1, c.Fy - tz - 2, 2, 2, 18, PAPER); add(g, PAPER, pg(g, [c.Lx, c.Ly - tz - 18, c.Fx + 2, c.Fy - tz - 20, c.Fx + 2, c.Fy - tz - 24, c.Lx, c.Ly - tz - 22])); }
     if (T > 3) { pflag(g, c.Lx - 2, c.Ly - tz, 30, R); pflag(g, c.Fx + 2, c.Fy - tz, 30, R); }
+    if (T > 2) { if (g.w < 4) lantern(g, (c.Lx + c.Fx) / 2 + 1, (c.Ly + c.Fy) / 2 - tz - 20, lit); } // hung from the gate's lintel
+    else { var fc = cor(x0, y0, 12, 3); g.q = 1; ln(g, [fc.Lx - 4, fc.Ly + 2, fc.Lx - 4, fc.Ly - 14]); g.q = 0; lantern(g, fc.Lx - 4, fc.Ly - 14, lit); } // a lamp at the stair's foot
     g.q = 2; if (T < 3) person(g, BLUE); g.q = 0;
   }));
-  function yurt(g, x, y, r, h, R, lit) { cyl(g, x, y, r, r, h, PAPER); add(g, 'ln', ring(g, x, y - h * 0.5, r)); cone(g, x, y, r + 1.5, h, r * 0.95, R); add(g, 'k', pg(g, [x - 2.5, y + r * K, x + 2.5, y + r * K, x + 2.5, y + r * K - h * 0.75, x - 2.5, y + r * K - h * 0.75])); disc(g, PAPER, x, y - h - r * 0.95, 1.6); }
+  function yurt(g, x, y, r, h, R, lit) { cyl(g, x, y, r, r, h, PAPER); add(g, 'ln', ring(g, x, y - h * 0.5, r)); cone(g, x, y, r + 1.5, h, r * 0.95, R); var d = pg(g, [x - 2.5, y + r * K, x + 2.5, y + r * K, x + 2.5, y + r * K - h * 0.75, x - 2.5, y + r * K - h * 0.75]); add(g, 'k', d); if (lit) g.lit += d; disc(g, PAPER, x, y - h - r * 0.95, 1.6); }
   def('errvag', "nomad's yurt", grow([0.74, 0.82, 0.94, 1], function (g, T, R, lit) {
     yurt(g, -4, -2, T > 1 ? 15 : 12, T > 1 ? 11 : 9, R, lit);
     if (T > 2) yurt(g, 20, 14, 8, 7, R, lit);
-    if (T > 1) { ln(g, [-24, 16, -24, 4]); ln(g, [-14, 21, -14, 9]); add(g, 'ln', P(g, ['M', -24, 6, 'Q', -19, 10, -14, 11])); }
-    if (T > 3) pflag(g, -4, -26, 16, YELLOW);
+    if (T > 1) { ln(g, [-24, 16, -24, 4]); ln(g, [-14, 21, -14, 9]); add(g, 'ln', P(g, ['M', -24, 6, 'Q', -19, 10, -14, 11])); smoke(g, -2, -2 - 11 - 15 * 0.95 - 8); }
+    if (T > 2) { var px = -3, py = 26; g.q = 1; add(g, 'ln', pl(g, [px - 4, py - 4, px - 5, py]) + pl(g, [px - 1.5, py - 4, px - 2, py]) + pl(g, [px + 2, py - 4, px + 2.5, py]) + pl(g, [px + 4.5, py - 4, px + 5.5, py])); // a pony tied at the rail
+      add(g, DIRT, el(g, px, py - 6, 6.5, 3.2) + pg(g, [px - 4, py - 7, px - 7, py - 13, px - 11, py - 12.5, px - 10.5, py - 10, px - 7.5, py - 9.5, px - 5, py - 4])); add(g, 'ln', pl(g, [px + 6, py - 7, px + 8.5, py - 2]) + P(g, ['M', px - 10, py - 11, 'Q', px - 13, py - 13, -14, 12])); g.q = 0; }
+    if (T > 3) pflag(g, 20, 14 - 7 - 8, 12, YELLOW); // on the small yurt, clear of the smoke
   }));
   def('sequi', 'cog railway', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
-    var x0 = -22, y0 = 18, x1 = 20, y1 = -18, d = '', i, n = 8;
-    if (T > 1) { box(g, -16, -10, 8, 7, 11, PAPER); door(g, [-16, -10, 8, 7], 0.5); wr(g, [-16, -10, 8, 7], 0.5, 3, 5, 6, lit); hip(g, -16, -10, 8, 7, 11, 7, R, 2); }
-    g.q = 1; add(g, DIRT, pg(g, [x0 - 5, y0 - 2.5, x1 - 5, y1 - 2.5, x1 + 5, y1 + 2.5, x0 + 5, y0 + 2.5]));
-    for (i = 1; i < n; i++) { var x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; d += pl(g, [x - 5, y - 2.5, x + 5, y + 2.5]); } add(g, 'ln', d); g.q = 0;
-    var t = T > 1 ? 0.64 : 0.45, cx = x0 + (x1 - x0) * t, cy = y0 + (y1 - y0) * t;
-    add(g, RED, pg(g, [cx - 11, cy + 4, cx + 9, cy - 13, cx + 9, cy - 27, cx - 11, cy - 10])); add(g, 'k', pg(g, [cx - 7, cy - 4, cx + 5, cy - 14, cx + 5, cy - 20, cx - 7, cy - 10]));
-    add(g, DIRT, el(g, cx - 7, cy + 2, 2.6, 2.6) + el(g, cx + 5, cy - 8, 2.6, 2.6));
-    if (T > 2) gear(g, 18, 12, T > 3 ? 9 : 6);
+    var zt = [6, 10, 16, 16][T - 1], d = '', r = '', i, n = 9, wu = 5, wv = 5 * K; // the track climbs along v, on trestles where it leaves the ground
+    function at(t, z) { return [-28 + 56 * t, 28 * K - 56 * K * t - zt * t - (z || 0)]; }
+    if (T > 1) { var sb = [-16, -10, 8, 7]; box(g, -16, -10, 8, 7, 11, PAPER); door(g, sb, 0.5); wl(g, sb, 0.25, 3, 4, 5, lit); wr(g, sb, 0.3, 3, 4, 6, lit); hip(g, -16, -10, 8, 7, 11, 7, R, 2);
+      if (T > 2) { var sc = cor(-16, -10, 8, 7); gear(g, sc.Fx + 10, sc.Fy - 10 * K - 6, 3.6); } } // the winding wheel in the station wall
+    g.q = 1; for (i = 2; i <= 5; i++) { var q = at(i / 5); d += pl(g, [q[0] + wu * 0.6, q[1] + wv * 0.6, q[0] + wu * 0.6, q[1] + wv * 0.6 + zt * i / 5]) + pl(g, [q[0] - wu * 0.6, q[1] - wv * 0.6, q[0] - wu * 0.6, q[1] - wv * 0.6 + zt * i / 5]); }
+    add(g, 'ln', d); d = '';
+    var a0 = at(0), a1 = at(1); add(g, DIRT, pg(g, [a0[0] - wu, a0[1] - wv, a1[0] - wu, a1[1] - wv, a1[0] + wu, a1[1] + wv, a0[0] + wu, a0[1] + wv]));
+    for (i = 1; i < n; i++) { var p = at(i / n), p2 = at((i + 0.45) / n); d += pl(g, [p[0] - wu, p[1] - wv, p[0] + wu, p[1] + wv]); r += pl(g, [p[0], p[1], p2[0], p2[1]]); } add(g, 'ln', d); add(g, 'k', ''); add(g, 'ln', r); g.q = 0; // ties, and the rack down the middle
+    if (T > 3) { var tp = at(1); box(g, tp[0] + 4, tp[1] + 2, 6, 5, 3, '#CFCAC2'); top(g, tp[0] + 4, tp[1] + 2, 6, 5, 3, '#E6E1D8'); pflag(g, tp[0] + 8, tp[1] - 1, 18, R); } // the top platform
+    var t = T > 1 ? 0.62 : 0.45, A = at(t - 0.11, -1), B = at(t + 0.11, -1);
+    add(g, RED, pg(g, [A[0], A[1], B[0], B[1], B[0], B[1] - 15, A[0], A[1] - 15])); add(g, 'k', pg(g, [A[0] + 3, A[1] - 6, B[0] - 3, B[1] - 6, B[0] - 3, B[1] - 12, A[0] + 3, A[1] - 12]));
+    add(g, DIRT, el(g, A[0] + 3, A[1] - 1, 2.6, 2.6) + el(g, B[0] - 3, B[1] - 1, 2.6, 2.6));
   }));
   def('mors', 'bog barrow', grow([0.62, 0.78, 0.94, 1], function (g, T, R, lit) {
     add(g, TREE, P(g, ['M', -28, 14, 'Q', -20, -16, 4, -18, 'Q', 26, -16, 30, 14, 'Q', 0, 24, -28, 14, 'z']));
