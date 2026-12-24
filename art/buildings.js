@@ -57,13 +57,14 @@ var BUILD = {}, BNAME = {};
     add(g, RED, P(g, ['M', x - 5 * s, y, 'Q', x - 7 * s, y - 8 * s, x, y - 17 * s, 'Q', x + 7 * s, y - 8 * s, x + 5 * s, y, 'z']));
     add(g, YELLOW, P(g, ['M', x - 2.5 * s, y, 'Q', x - 3.5 * s, y - 5 * s, x, y - 10 * s, 'Q', x + 3.5 * s, y - 5 * s, x + 2.5 * s, y, 'z']));
   }
+  function brazier(g, x, y, s, lit) { add(g, 'k', pg(g, [x - 4 * s, y - 5 * s, x + 4 * s, y - 5 * s, x + 2.5 * s, y, x - 2.5 * s, y])); flame(g, x, y - 5 * s, 0.45 * s); if (lit) g.lit += el(g, x, y - 9 * s, 3 * s, 4 * s); } // a fire bowl standing at x, y
   function lantern(g, x, y, lit) { ln(g, [x, y, x, y + 5]); var d = pg(g, [x - 2.5, y + 5, x + 2.5, y + 5, x + 2, y + 11, x - 2, y + 11]); add(g, YELLOW, d); if (lit) g.lit += d; }
   function pflag(g, x, y, h, col) { ln(g, [x, y, x, y - h]); add(g, col, pg(g, [x, y - h, x + 11, y - h + 3.5, x, y - h + 7])); }
   function sp(name, sc, cap, extra) { return function (g, T, R, lit) { if (T > 3) plinth(g, 22, 5); g.s *= sc[T - 1]; SPECIAL[name](g, Math.min(T, cap), R, lit); if (T > 3) extra(g, R, lit); }; }
 
   // see pen(): what damage leaves alone (1), and what falls but never cracks or turns gold (2)
   plinth = tagged(1, plinth); crowd = tagged(1, crowd); sheep = tagged(1, sheep); lion = tagged(1, lion); books = tagged(1, books); washline = tagged(1, washline); tub = tagged(1, tub); stones = tagged(1, stones); logs = tagged(1, logs); axe = tagged(1, axe); swan = tagged(1, swan); easel = tagged(1, easel); camel = tagged(1, camel); cactus = tagged(1, cactus); tr = tagged(1, tr); parasol = tagged(1, parasol);
-  smoke = tagged(2, smoke); flame = tagged(2, flame); pflag = tagged(2, pflag); doves = tagged(2, doves); cloud = tagged(2, cloud); fish = tagged(2, fish); stork = tagged(2, stork); bubble = tagged(2, bubble); cannon = tagged(2, cannon); lantern = tagged(2, lantern); cross = tagged(2, cross); bagel = tagged(2, bagel); scales = tagged(2, scales); orrery = tagged(2, orrery); globe = tagged(2, globe); star = tagged(2, star); qmark = tagged(2, qmark); gear = tagged(2, gear); badge = tagged(2, badge); palette = tagged(2, palette); heart = tagged(2, heart); crown = tagged(2, crown); onion = tagged(2, onion); knife = tagged(2, knife); sword = tagged(2, sword); anvil = tagged(2, anvil); bolt = tagged(2, bolt); horn = tagged(2, horn); face = tagged(2, face); flask = tagged(2, flask); mirror = tagged(2, mirror); scroll = tagged(2, scroll); owl = tagged(2, owl);
+  smoke = tagged(2, smoke); flame = tagged(2, flame); pflag = tagged(2, pflag); doves = tagged(2, doves); cloud = tagged(2, cloud); fish = tagged(2, fish); stork = tagged(2, stork); bubble = tagged(2, bubble); cannon = tagged(2, cannon); lantern = tagged(2, lantern); brazier = tagged(2, brazier); cross = tagged(2, cross); bagel = tagged(2, bagel); scales = tagged(2, scales); orrery = tagged(2, orrery); globe = tagged(2, globe); star = tagged(2, star); qmark = tagged(2, qmark); gear = tagged(2, gear); badge = tagged(2, badge); palette = tagged(2, palette); heart = tagged(2, heart); crown = tagged(2, crown); onion = tagged(2, onion); knife = tagged(2, knife); sword = tagged(2, sword); anvil = tagged(2, anvil); bolt = tagged(2, bolt); horn = tagged(2, horn); face = tagged(2, face); flask = tagged(2, flask); mirror = tagged(2, mirror); scroll = tagged(2, scroll); owl = tagged(2, owl);
   def('loqui', 'radio mast', sp('radio', [0.82, 0.92, 1, 1.02], 4, function (g) {
     ln(g, [18, -18, 18, -27]); add(g, PAPER, el(g, 18, -28, 7, 3)); ln(g, [18, -28, 23, -35]); disc(g, RED, 23, -35, 1.5);
   }));
@@ -399,6 +400,7 @@ var BUILD = {}, BNAME = {};
     var s = [0.5, 0.75, 1.1, 1.6][T - 1], a = [6, 7, 9, 11][T - 1], h = [10, 13, 14, 16][T - 1];
     if (T > 3) { plinth(g, 22, 3); plinth(g, 19, 3); }
     if (T === 3) { g.q = 1; box(g, 0, 0, 16, 16, 3, DIRT); top(g, 0, 0, 16, 16, 3, DIRT); g.q = 0; lift(g, -3); }
+    if (T > 2) [-1, 1].forEach(function (k) { brazier(g, k * (T > 3 ? 28 : 24), -1, 1.1, lit); }); // fires either side of the head
     box(g, 0, 0, a, a, h, PAPER); top(g, 0, 0, a, a, h, DIRT);
     bust(g, 0, -h - 2, s, T > 3);
   });
@@ -469,7 +471,7 @@ var BUILD = {}, BNAME = {};
     add(g, RED, el(g, x, y - 4 * s, 1.8 * s, 1.8 * s) + el(g, x - 6 * s, y - 3 * s, 1.3 * s, 1.3 * s) + el(g, x + 6 * s, y - 3 * s, 1.3 * s, 1.3 * s));
   }
   def('cracy', 'crown palace', function (g, T, R, lit) {
-    if (T === 1) { cab(g, 0, 2, 9, 8, 12, R, lit); crown(g, 0, -22, 0.5); return; }
+    if (T === 1) { cab(g, 0, 2, 9, 8, 14, R, lit); crown(g, 0, -24, 0.5); return; }
     var au = [0, 15, 13, 14][T - 1], av = [0, 11, 11, 12][T - 1], h = [0, 20, 24, 26][T - 1], b = [0, 0, au, av];
     if (T > 3) plinth(g, 22, 4);
     if (T > 2) { cab(g, -au - 6, -au * K - 6 * K, 6, 8, 16, R, lit, 'm'); }
@@ -483,7 +485,9 @@ var BUILD = {}, BNAME = {};
     for (i = 0; i < n; i++) { var a = A - i * (A - 5) / n; box(g, 0, -i * st, a, a, st, PAPER); top(g, 0, -i * st, a, a, st, DIRT); }
     for (i = 0; i < n; i++) { var aa = A - i * (A - 5) / n, c = cor(0, -i * st, aa, aa); d += lq(g, c, aa - 2.5, aa + 2.5, 0, st); e += pl(g, [c.Lx + aa - 2.5, c.Ly + (aa - 2.5) * K - st / 2, c.Lx + aa + 2.5, c.Ly + (aa + 2.5) * K - st / 2]); }
     add(g, DIRT, d); add(g, 'ln', e);
-    if (T > 2) { var z = n * st; box(g, 0, -z, 4.5, 4.5, 8, PAPER); add(g, 'k', lq(g, cor(0, -z, 4.5, 4.5), 3, 6, 0, 5)); hip(g, 0, -z, 4.5, 4.5, 8, 7, T > 3 ? YELLOW : R, 1.5); }
+    var z = n * st; if (T < 3) brazier(g, 0, -z + 2, 1, lit); // a fire on the top tier, then a lit shrine
+    else { var sd = lq(g, cor(0, -z, 4.5, 4.5), 3, 6, 0, 5); box(g, 0, -z, 4.5, 4.5, 8, PAPER); add(g, YELLOW, sd); if (lit) g.lit += sd; hip(g, 0, -z, 4.5, 4.5, 8, 7, T > 3 ? YELLOW : R, 1.5); }
+
   });
   def('graph', 'printing house', sp('printing', [0.78, 0.84, 0.88, 0.88], 3, function (g) {
     cyl(g, 24, 14, 5, 4, 7, MUTED); add(g, PAPER, P(g, ['M', 24, 7, 'Q', 21, -14, 38, -34, 'Q', 33, -10, 24, 7, 'z'])); ln(g, [24, 6, 34, -28]);
@@ -737,7 +741,7 @@ var BUILD = {}, BNAME = {};
   def('frpolitics', 'embassy', function (g, T, R, lit) {
     var cols = [BLUE, RED, YELLOW, PAPER, BLUE];
     function poles(list) { list.forEach(function (p, i) { pflag(g, p[0], p[1], p[2], cols[i]); }); }
-    if (T === 1) { cab(g, 6, 2, 5, 5, 13, R, lit); poles([[-12, 8, 24]]); return; }
+    if (T === 1) { cab(g, 6, 2, 6, 6, 15, R, lit); poles([[-12, 8, 24]]); return; }
     var au = [0, 14, 18, 20][T - 1], av = [0, 11, 11, 12][T - 1], h = [0, 22, 24, 26][T - 1], b = [0, -6, au, av];
     if (T > 3) plinth(g, 22, 4);
     box(g, 0, -6, au, av, h, PAPER); archL(g, cor(0, -6, au, av), au - 4, au + 4, 12); wl(g, b, 0.2, h * 0.55, 4, 7, lit); wl(g, b, 0.8, h * 0.55, 4, 7, lit); wr(g, b, 0.3, h * 0.55, 4, 7, lit); wr(g, b, 0.7, h * 0.55, 4, 7, lit);
@@ -954,7 +958,7 @@ var BUILD = {}, BNAME = {};
   }
   def('people', 'statue walk', function (g, T, R, lit) {
     if (T > 3) plinth(g, 22, 4);
-    if (T === 2) cab(g, 10, -14, 10, 8, 13, R, lit);
+    if (T === 2) cab(g, 10, -14, 10, 8, 14, R, lit, 'g'); // a gabled gallery, the stoa to come
     if (T > 2) { var au = T > 3 ? 19 : 17, h = T > 3 ? 22 : 18, b = [6, -10, au, 10], c = cor(6, -10, au, 10), d = '', i; box(g, 6, -10, au, 10, h, PAPER); add(g, 'sh', lq(g, c, 2, 2 * au - 2, 0, h - 3)); for (i = 1; i < 2 * au / 5; i++) d += lq(g, c, i * 5 - 1, i * 5 + 1, 0, h - 3); add(g, PAPER, d); wr(g, b, 0.5, h * 0.4, 5, 7, lit); gable(g, 6, -10, au, 10, h, 8, R, PAPER, 2); }
     var row = [[[0, 4, 1]], [[-16, 6, 1], [2, 14, 2]], [[-28, 12, 1], [-12, 20, 2], [4, 26, 3]], [[-36, 8, 1], [-24, 15, 2], [-12, 22, 3], [0, 28, 1], [12, 33, 2]]][T - 1];
     row.forEach(function (p) { statueOn(g, p[0], p[1], T > 3 ? 1 : 1.1, p[2]); });
