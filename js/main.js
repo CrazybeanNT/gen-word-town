@@ -47,7 +47,7 @@ app.addEventListener('click', e => {
   const a = el.dataset.act;
   if (a === 'tab') return ctx.go(el.dataset.to);
   if (a === 'auto') { ctx.state.auto = !ctx.state.auto; ctx.save(); if (!ctx.state.auto) stopAudio(); return ctx.render(); }
-  if (a === 'update') { el.disabled = true; el.textContent = 'Updating…'; return applyUpdate(); }
+  if (a === 'update') { const label = el.textContent; el.disabled = true; el.textContent = 'Updating…'; return applyUpdate().then(ok => { if (!ok) { el.disabled = false; el.textContent = label; ctx.toast('Could not update. Check your connection and try again'); } }); }
   if (a === 'undo') { ctx.undo = false; ctx.state = undoDelete(); return ctx.go(ctx.state.placement ? 'home' : 'placeIntro'); }
   if (a === 'hear') { const w = ctx.data.byW[el.dataset.w]; return playAudio(el.dataset.w, !!el.dataset.ex, el.dataset.ex && w ? w.ex : el.dataset.w); }
   const S = SCREENS[ctx.screen];
@@ -65,13 +65,9 @@ let resizeT;
 addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { const S = SCREENS[ctx.screen]; if (S.resize) S.resize(ctx); }, 150); });
 
 (async function boot() {
-  try {
-    const [words, groups] = await Promise.all(['data/words.json', 'data/groups.json'].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); })));
-    ctx.data = index(words, groups);
-  } catch (e) {
-    app.innerHTML = `<div class="scr"><h1 style="font-size:26px;font-weight:800">Word Town</h1><div class="card pad">Could not load the word list. Open the app once while online.</div></div>`;
-    return;
-  }
+  // a failed or unfinished load is left to guard.js
+  const [words, groups] = await Promise.all(['data/words.json', 'data/groups.json'].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); })));
+  ctx.data = index(words, groups);
   ctx.state = load();
   if (applyFreezes(ctx.state, ctx.today)) ctx.save();
   const run = ctx.state.placement && loadRun();
