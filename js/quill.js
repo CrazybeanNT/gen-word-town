@@ -1,4 +1,6 @@
 import { C } from './constants.js?v=28';
+import { esc } from './ui.js?v=28';
+import { streak } from './streak.js?v=28';
 export const DAY=[0];for(let L=1;L<=100;L++)DAY[L]=Math.max(DAY[L-1]+1,Math.round(1000*Math.pow((L-1)/99,1.8)));DAY[100]=1000;
 const MS=new Set([7,11,15,20,25,29,36,42,47,52,58,63,69,76,79,86,92,95,98,100]);
 export const isMilestone=L=>MS.has(L);
@@ -425,3 +427,20 @@ export const quillHtml=(L,small=false)=>`<div class="qb${small?' sm':''}${L?'':'
 export const unlockHtml=(from,L)=>`<div class="qb unlock" aria-hidden="true"><div class="qlay prev${from?'':' mute'}">${badge(Math.max(1,from))}</div><svg class="burst" viewBox="0 0 160 160">${rays(20,90,'#FFD23F','',0).replace(/style="[^"]*"/,'')}<circle cx="80" cy="74" r="30" fill="#fff"/></svg><div class="qlay now">${badge(L)}</div></div>`;
 let io;
 export function pauseOffscreen(root){if(io)io.disconnect();if(!globalThis.IntersectionObserver)return;io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'100px'});root.querySelectorAll('.qb').forEach(el=>{el.classList.add('off');io.observe(el)})}
+// its tap is handled by quillActs
+export function streakChip(state, today) {
+  const n = streak(state, today), q = shownLevel(state, n);
+  return `<button class="qchip" data-act="quill" aria-label="Streak quill${n ? ', level ' + q + ', ' + n + '-day streak' : ', no streak'}">${quillHtml(n ? q : 0, true)}<span>${n ? `<b>Level ${q}</b><span>${n} day${n === 1 ? '' : 's'}</span>` : '<b>No streak</b>'}</span></button>`;
+}
+const quillSheet = (state, q, n) => `<div class="qwrap" data-act="qclose"><div class="sheet" role="dialog" aria-modal="true" aria-label="Streak quill">
+    <div class="qbox" style="width:min(240px,64vw);align-self:center">${quillHtml(q)}</div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center">
+      <div style="font-size:24px;line-height:30px;font-weight:800">${q ? esc(quillName(q)) : 'No streak yet'}</div>
+      <div class="lbl s">Level ${q} of 100</div>
+      <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${esc(nextText(q, n))}</div>
+      ${state.quillBest > q ? `<div class="muted" style="font-size:13px;line-height:18px;font-weight:600">Best: Level ${state.quillBest}</div>` : ''}</div>
+    <div class="pb4"><button class="btn big">Close</button></div></div></div>`;
+export const quillActs = {
+  quill: ctx => { const n = streak(ctx.state, ctx.today); document.getElementById('app').insertAdjacentHTML('beforeend', quillSheet(ctx.state, shownLevel(ctx.state, n), n)); document.querySelector('.qwrap .btn').focus(); },
+  qclose: () => document.querySelectorAll('.qwrap').forEach(e => e.remove())
+};

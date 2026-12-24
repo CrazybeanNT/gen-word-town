@@ -875,6 +875,13 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const u = Q.unlockHtml(6, 7);
     assert.ok(u.includes('Level 6"') && u.includes('Level 7"') && !/Level ([89]|\d\d)"/.test(u));
   });
+  test('quill: the header quill shows the streak card\'s level and the day count, and a plain quill with no streak', () => {
+    const st = store.blank(), text = h => h.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    assert.strictEqual(text(Q.streakChip(st, T)), 'No streak'); assert.ok(Q.streakChip(st, T).includes(' mute'));
+    st.days[T] = { sessions: 1 }; assert.strictEqual(text(Q.streakChip(st, T)), 'Level 1 1 day');
+    st.days[T - 1] = { sessions: 1 }; st.quillBest = 5; assert.strictEqual(text(Q.streakChip(st, T)), 'Level ' + Q.shownLevel(st, 2) + ' 2 days');
+    assert.ok(Q.streakChip(st, T).includes('data-act="quill"'));
+  });
   test('quill: the level-up is reported once, on the streak day that reaches it', () => {
     const st = store.blank();
     assert.deepStrictEqual(playDay(st, T).quill, { from: 0, to: 1 });

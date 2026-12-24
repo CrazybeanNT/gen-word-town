@@ -5,6 +5,7 @@ import { status } from '../scheduler.js?v=28';
 import { unlock } from '../audio.js?v=28';
 import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=28';
 import { C } from '../constants.js?v=28';
+import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=28';
 const ui = { view: 'area', area: -1, sel: '', phase: '', tour: -1, at: null };
 let RAIN = '', tick, here = {};
 const STARS = [[18, 52, 1.6], [31, 96, 1.2], [44, 44, 1.2], [57, 80, 1.8], [69, 40, 1.2], [80, 112, 1.4], [92, 62, 1.6], [8, 128, 1.2], [63, 132, 1.2]].map(([x, y, r]) => `<circle cx="${x}%" cy="${y}" r="${r}"/>`).join('');
@@ -14,8 +15,9 @@ export function render(ctx) {
   const s = scene(ctx.state, ctx.data, ctx.today), mastered = ctx.data.words.filter(w => status(ctx.state.words[w.w]) === 'mastered').length;
   return `<div class="scr tabbed g12">
     <div class="row" style="height:48px;flex-shrink:0">
-      <div class="grow" style="display:flex;flex-direction:column"><h1 style="font-size:22px;line-height:26px;font-weight:800">Word Town</h1>
-        <div style="font-size:13px;line-height:16px;font-weight:700" class="muted">${mastered} words · ${s.vs.done} of 20 areas complete</div></div>
+      <div class="grow" style="display:flex;flex-direction:column"><h1 style="font-size:22px;line-height:26px;font-weight:800;white-space:nowrap">Word Town</h1>
+        <div style="font-size:13px;line-height:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" class="muted">${mastered} words · ${s.vs.done} of 20 areas complete</div></div>
+      ${streakChip(ctx.state, ctx.today)}
     </div>
     <div class="map" id="map">
       <div class="world"><img src="${s.base}" alt=""></div>
@@ -35,7 +37,8 @@ export function render(ctx) {
     <div class="card" id="info" style="flex-shrink:0;max-height:168px;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:3px" aria-live="polite"></div>
   </div>${nav('town')}`;
 }
-export function mount(ctx) {
+export function mount(ctx, app) {
+  pauseOffscreen(app);
   const map = document.getElementById('map');
   map.addEventListener('scroll', () => { map.scrollLeft = 0; map.scrollTop = 0; }); // a focused hit target must not scroll the clipped map
   const pts = new Map();
@@ -273,6 +276,7 @@ export function roots(name) {
   return esc(name);
 }
 export const act = {
+  ...quillActs,
   tour: ctx => { ui.view = 'area'; ui.tour = 0; ui.at = null; update(ctx); },
   tnext: ctx => { const b = document.querySelector('.coach .btn'); if (b && b.textContent !== 'Got it') ui.tour++; else { ui.tour = -1; ctx.state.toured = 1; ctx.save(); } tour(); },
   view: (ctx, d) => { ui.view = d.v; ui.at = null; update(ctx); },

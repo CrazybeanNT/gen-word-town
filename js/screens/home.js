@@ -13,7 +13,7 @@ import { backupDue } from '../store.js?v=28';
 import { exportSave } from './stats.js?v=28';
 import { openTab } from './bank.js?v=28';
 import { unlock } from '../audio.js?v=28';
-import { shownLevel, nextText, quillName, quillHtml, pauseOffscreen } from '../quill.js?v=28';
+import { shownLevel, nextText, quillHtml, pauseOffscreen, streakChip, quillActs } from '../quill.js?v=28';
 
 export function counts(state, data) {
   const c = { mastered: 0, learning: 0, known: 0, new: 0 };
@@ -31,7 +31,7 @@ export function render(ctx) {
   const t = titleAt(state.xp), left = a.left, pick = choices(state).length;
   const where = s.vs.done >= data.areas.length ? 'All 20 areas complete' : pick ? `Area ${s.vs.done} of 20 complete · choose the next` : `Area ${s.vs.done + 1} of 20 · ${left} word${left === 1 ? '' : 's'} to lift the fog`;
   return `<div class="scr tabbed scroll">
-    <div class="between" style="align-items:center"><h1 style="font-size:26px;line-height:32px;font-weight:800">Today</h1>${data.stub ? '<span class="chip" style="background:var(--wrong);color:var(--paper)">Stub word data</span>' : ''}</div>
+    <div class="between" style="align-items:center"><h1 style="font-size:26px;line-height:32px;font-weight:800">Today</h1><div class="row" style="gap:4px 8px;flex-wrap:wrap;justify-content:flex-end">${data.stub ? '<span class="chip" style="background:var(--wrong);color:var(--paper)">Stub word data</span>' : ''}${streakChip(state, today)}</div></div>
     <div class="card" style="flex-grow:1;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:18px">
       <div class="lbl">Today's session</div>
       <div class="row" style="gap:18px">
@@ -61,7 +61,7 @@ export function render(ctx) {
         <span style="font-size:17px;line-height:22px;font-weight:800">Word Town</span>
         <span style="font-size:13px;line-height:18px;font-weight:700" class="muted">${esc(where)}</span>
         <span class="chip">Title · ${esc(titleName(t))}</span></span></button></div>
-  </div>${nav('home')}${ui.quill ? quillSheet(state, q, n) : ''}`;
+  </div>${nav('home')}`;
 }
 const epicCard = (state, a, today) => a < 0 ? '' : `<div class="card pad row"><div class="grow" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">Mystery plot · ${esc(AREAS[a].name)}</div>
       <div class="muted" style="font-size:13px;line-height:17px;font-weight:600">“${esc(riddle(state, a, today))}”</div></div>${isRound(a) ? `<button class="btn mid blue" data-act="epic" data-a="${a}" style="padding:0 14px">Try</button>` : ''}</div>`;
@@ -69,16 +69,7 @@ const bossCard = n => n ? `<div class="card pad row"><div class="grow" style="di
       <div class="muted" style="font-size:13px;line-height:17px;font-weight:600">Win: +${C.BOSS.xp} XP</div></div><button class="btn mid" data-act="boss" style="padding:0 14px;background:var(--wrong);color:var(--paper)">Fight</button></div>`
   : `<div class="card pad" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">Weekly boss · resting</div>
       <div class="muted" style="font-size:13px;line-height:17px;font-weight:600">Wakes at ${C.BOSS.min} missed or learning words</div></div>`;
-const quillSheet = (state, q, n) => `<div class="qwrap" data-act="qclose"><div class="sheet" role="dialog" aria-modal="true" aria-label="Streak quill">
-    <div class="qbox" style="width:min(240px,64vw);align-self:center">${quillHtml(q)}</div>
-    <div style="display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center">
-      <div style="font-size:24px;line-height:30px;font-weight:800">${q ? esc(quillName(q)) : 'No streak yet'}</div>
-      <div class="lbl s">Level ${q} of 100</div>
-      <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${esc(nextText(q, n))}</div>
-      ${state.quillBest > q ? `<div class="muted" style="font-size:13px;line-height:18px;font-weight:600">Best: Level ${state.quillBest}</div>` : ''}</div>
-    <div class="pb4"><button class="btn big">Close</button></div></div></div>`;
-export function mount(ctx, app) { pauseOffscreen(app); if (ui.quill) app.querySelector('.qwrap .btn').focus(); }
-const ui = { quill: false };
+export function mount(ctx, app) { pauseOffscreen(app); }
 const choose = ctx => ctx.go('unlock', { n: ctx.state.areasDone });
 // new words come from the chosen area, so a waiting pick comes before the session
-export const act = { choose, quill: ctx => { ui.quill = true; ctx.render(); }, qclose: ctx => { ui.quill = false; ctx.render(); }, start: ctx => { unlock(); if (choices(ctx.state).length) choose(ctx); else ctx.startSession(); }, boss: ctx => { unlock(); ctx.startSession(true); }, epic: (ctx, d) => { unlock(); ctx.startSession(false, null, +d.a); }, bank: (ctx, d) => { openTab(d.t); ctx.go('bank'); }, export: async ctx => { await exportSave(ctx); ctx.render(); } };
+export const act = { choose, ...quillActs, start: ctx => { unlock(); if (choices(ctx.state).length) choose(ctx); else ctx.startSession(); }, boss: ctx => { unlock(); ctx.startSession(true); }, epic: (ctx, d) => { unlock(); ctx.startSession(false, null, +d.a); }, bank: (ctx, d) => { openTab(d.t); ctx.go('bank'); }, export: async ctx => { await exportSave(ctx); ctx.render(); } };

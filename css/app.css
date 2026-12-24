@@ -106,6 +106,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .qb>svg,.qlay>svg{position:absolute;inset:0;width:100%;height:100%}
 .qlay{position:absolute;inset:0}
 .qb.sm{width:44px;height:44px;flex-shrink:0}
+.qchip{flex-shrink:0;display:flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;padding:0;border-radius:10px;text-align:left;font-size:12px;line-height:15px;font-weight:700;color:var(--muted);white-space:nowrap}.qchip b{display:block;font-weight:800;color:var(--ink)}
 .qb.mute,.qlay.mute{filter:grayscale(1);opacity:.45}
 .qbox{border:2px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden}
 .qb .burst{position:absolute;inset:0;pointer-events:none;opacity:0}
