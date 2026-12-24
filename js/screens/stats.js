@@ -1,29 +1,42 @@
 import { esc, ic, nav } from '../ui.js';
-import { status } from '../scheduler.js';
+import { status, isMastered } from '../scheduler.js';
 import { streak } from '../streak.js';
-import { weekday, isoDay } from '../days.js';
+import { weekStart, isoDay } from '../days.js';
 import { fmt } from '../xp.js';
 import { migrate, blank, parseSave } from '../store.js';
 import { APP_VERSION } from '../constants.js';
 const ui = { del: false };
+// a save from before md counts from the start
+export function masteredHistory(state, data, today, n = 8) {
+  const mds = data.words.map(w => state.words[w.w]).filter(isMastered).map(r => r.md || 0);
+  return Array.from({ length: n }, (_, i) => weekStart(today) - (n - 1 - i) * 7).map(s => ({ s, n: mds.filter(d => d < s + 7).length }));
+}
+export const dueTomorrow = (state, today) => Object.values(state.words).filter(r => r.seen && r.due <= today + 1).length;
+function graph(hist) {
+  const max = Math.max(1, ...hist.map(h => h.n)), x = i => 16 + i * 268 / (hist.length - 1), y = n => 104 - n / max * 80;
+  const pts = hist.map((h, i) => x(i) + ',' + y(h.n)).join(' ');
+  return `<svg viewBox="0 0 300 108" width="100%" role="img" aria-label="Words mastered, last ${hist.length} weeks: ${hist.map(h => h.n).join(', ')}" style="display:block;overflow:visible">
+    <polygon points="${x(0)},104 ${pts} ${x(hist.length - 1)},104" fill="#2A3FDB" stroke="none"></polygon>
+    <polyline points="${pts}" fill="none" stroke="#17153B" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline>
+    <line x1="0" y1="104" x2="300" y2="104" stroke="#17153B" stroke-width="2" vector-effect="non-scaling-stroke"></line>
+    ${hist.map((h, i) => `<circle cx="${x(i)}" cy="${y(h.n)}" r="5" fill="${i === hist.length - 1 ? '#FFC72C' : '#FFF9E8'}" stroke="#17153B" stroke-width="2" vector-effect="non-scaling-stroke"></circle><text x="${x(i)}" y="${y(h.n) - 10}" text-anchor="middle" font-size="12" font-weight="800" fill="#17153B">${h.n}</text>`).join('')}
+  </svg>`;
+}
 // iOS can clear a home-screen app's storage, so export/import is the safety net.
 export function render(ctx) {
   const { state, data, today } = ctx, days = Object.values(state.days);
   const answers = days.reduce((n, d) => n + (d.answers || 0), 0), correct = days.reduce((n, d) => n + (d.correct || 0), 0);
-  const mon = today - weekday(today), weeks = Array.from({ length: 8 }, (_, i) => mon - (7 - i) * 7);
-  const per = weeks.map(s => data.words.filter(w => { const r = state.words[w.w]; return r && r.md >= s && r.md < s + 7; }).length);
-  const max = Math.max(1, ...per), mastered = data.words.filter(w => status(state.words[w.w]) === 'mastered').length;
+  const hist = masteredHistory(state, data, today), due = dueTomorrow(state, today), mastered = data.words.filter(w => status(state.words[w.w]) === 'mastered').length;
   const tile = (n, l) => `<div class="card" style="padding:10px 14px;display:flex;flex-direction:column"><div style="font-size:30px;line-height:34px;font-weight:800">${n}</div><div style="font-size:14px;line-height:18px;font-weight:700" class="muted">${l}</div></div>`;
   return `<div class="scr tabbed g14" style="overflow-y:auto">
     <h1 style="font-size:26px;line-height:32px;font-weight:800">Stats</h1>
     <div class="grid2" style="gap:10px">${tile(streak(state, today), 'day streak')}${tile(answers ? Math.round(correct / answers * 100) + '%' : '–', 'accuracy')}${tile(fmt(state.xp), 'total XP')}${tile(mastered, 'mastered')}</div>
     <button class="card pad row" data-act="seals" style="flex-shrink:0;text-align:left"><span class="grow" style="font-size:17px;line-height:22px;font-weight:800">Quills and root seals</span><span class="chip">${data.groups.filter(g => state.seals[g.id]).length} of ${data.groups.length}</span></button>
     <div class="card pad" style="display:flex;flex-direction:column;gap:10px;flex-shrink:0">
-      <div style="font-size:17px;line-height:22px;font-weight:800">Words mastered per week</div>
-      <div role="img" aria-label="Mastered per week, last 8 weeks: ${per.join(', ')}" style="height:120px;display:flex;align-items:flex-end;gap:8px">
-        ${per.map((n, i) => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end"><div style="font-size:12px;font-weight:800">${n || ''}</div><div style="width:100%;height:${Math.max(4, n / max * 84)}px;border:2px solid var(--ink);border-radius:8px;background:${i === 7 ? 'var(--g)' : 'var(--blue)'}"></div></div>`).join('')}
-      </div>
-      <div class="between muted" style="font-size:12px;font-weight:700"><span>${isoDay(weeks[0]).slice(5)}</span><span>this week</span></div>
+      <div style="font-size:17px;line-height:22px;font-weight:800">Words mastered</div>
+      ${graph(hist)}
+      <div class="between muted" style="font-size:12px;font-weight:700"><span>${isoDay(hist[0].s).slice(5)}</span><span>this week</span></div>
+      <div style="font-size:15px;line-height:20px;font-weight:700">${due} review${due === 1 ? '' : 's'} due tomorrow</div>
     </div>
     <div class="card pad" style="display:flex;flex-direction:column;gap:10px;flex-shrink:0">
       <div style="font-size:17px;line-height:22px;font-weight:800">Backup</div>

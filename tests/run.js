@@ -6,7 +6,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
 
 (async () => {
   const { C, APP_VERSION } = await R('constants.js');
-  const U = await R('update.js'), B = await R('screens/bank.js'), Tn = await R('screens/town.js'), Rw = await R('screens/reward.js'), Pl = await R('screens/play.js'), Col = await R('screens/collection.js');
+  const U = await R('update.js'), B = await R('screens/bank.js'), Tn = await R('screens/town.js'), Rw = await R('screens/reward.js'), Pl = await R('screens/play.js'), Col = await R('screens/collection.js'), St = await R('screens/stats.js');
   const { index } = await R('data.js');
   const store = await R('store.js');
   const sch = await R('scheduler.js');
@@ -720,6 +720,18 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     for (const t of ['gap', 'root']) { assert.deepStrictEqual(a('ask', t), []); assert.deepStrictEqual(a('done', t), ['word']); }
     assert.deepStrictEqual(a('ask', 'realfake', true), []); assert.deepStrictEqual(a('done', 'realfake', true), ['word']);
     assert.deepStrictEqual(a('done', 'realfake', false), []);
+  });
+  test('stats: the mastered graph is rebuilt from each word\'s md, cumulative by week; reviews due tomorrow', () => {
+    const st = store.blank(), mon = D.weekStart(T), ws = data.words.slice(0, 6);
+    masterAll(st, ws);
+    [mon - 50, mon - 14, mon - 13, mon - 7, mon + 1].forEach((d, i) => { st.words[ws[i].w].md = d; });
+    Object.assign(st.words[ws[1].w], { rl: 1 }); // broken: not mastered now
+    const h = St.masteredHistory(st, data, T);
+    assert.deepStrictEqual(h.map(x => x.s), Array.from({ length: 8 }, (_, i) => mon - (7 - i) * 7));
+    assert.deepStrictEqual(h.map(x => x.n), [2, 2, 2, 2, 2, 3, 4, 5]);
+    assert.ok(St.masteredHistory(store.blank(), data, T).every(x => x.n === 0));
+    learn(st, data.words.slice(10, 13)); st.words[data.words[10].w].due = T + 1; st.words[data.words[11].w].due = T - 2; st.words[data.words[20].w] = { k: 1, due: T };
+    assert.strictEqual(St.dueTomorrow(st, T), 2);
   });
   test('collection: shows every quill level already reached and none beyond it', () => {
     const st = store.blank(); st.quillBest = 3;
