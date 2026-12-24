@@ -70,7 +70,6 @@ export function scene(state, data, today, opts = {}) {
   if (cache.size > 4) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'night', 'rise', 'lift', 'thumb'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
   return s;
 }
-export const layers = (s, extra = '') => `<img src="${s.base}" alt="">${extra}`;
 // a group's label: its root ("pend"), or for theme groups (no single root) the groups.json name ("French · the table")
 export function groupLabel(data, gid) {
   const g = data.groupById[gid];
@@ -106,7 +105,6 @@ export function tagSpot(box, w, h, tags) {
   }
   return best;
 }
-export function areaWords(data, a) { return data.areas[a].reduce((n, g) => n + (data.byGroup[g] || []).length, 0); }
 // Melbourne's sunrise and sunset for a date, in minutes on its own clock (daylight saving from the first Sunday of
 // October to the first Sunday of April): the NOAA approximation, close to a minute or two
 const LAT = -37.81, LON = 144.96, RAD = Math.PI / 180;
