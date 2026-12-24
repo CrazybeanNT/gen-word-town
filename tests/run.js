@@ -260,7 +260,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
   });
   test('areas: the 20 areas open in the planned order, five families each', () => {
     assert.deepStrictEqual(data.areas, [
-      ['grex', 'ballein', 'vert', 'jac', 'pend'], ['capere', 'ten', 'manus', 'emere', 'levgrav'], ['loqui', 'voc', 'dic', 'rog', 'phone'],
+      ['vert', 'ballein', 'grex', 'jac', 'pend'], ['capere', 'ten', 'manus', 'emere', 'levgrav'], ['loqui', 'voc', 'dic', 'rog', 'phone'],
       ['flu', 'plen', 'cad', 'lav', 'curr'], ['fac', 'torq', 'pung', 'acer', 'morph'], ['vid', 'spec', 'lux', 'phanein', 'krypt'],
       ['ambul', 'errvag', 'sequi', 'ped', 'oeadverb'], ['logos', 'graph', 'onym', 'schools', 'chron'], ['mors', 'noc', 'benemale', 'eudys', 'dutch'],
       ['theatre', 'rhetoric', 'frwit', 'path', 'frmood'], ['polis', 'demos', 'jus', 'anthrop', 'poly'], ['theos', 'sacer', 'fid', 'bible', 'pan'],
@@ -499,11 +499,56 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(Math.abs(before.set - after.set - 60) <= 3);
     assert.deepStrictEqual([light(19 * 60 + 30, dec).phase, light(19 * 60 + 30, jun).phase, light(20 * 60 + 40, dec).phase, light(6 * 60, jun).phase], ['day', 'night', 'sunset', 'night']);
   });
-  test('village badges: each stands by its own plot, and the back plot\'s badge stays off the windmill in front of it', () => {
-    const v = Art.hamlet({ done: 0, cur: [10, 8, 20, 12, 10] }), mine = v.plots.filter(p => p.a === 0);
-    for (const p of v.plots) assert.ok(Math.abs(p.badge.x - p.x) <= 60 && p.badge.y - p.y >= -110 && p.badge.y - p.y <= 40, p.id);
-    const back = mine[0], mill = mine[2];
-    assert.ok(Math.abs(back.badge.x - mill.x) >= 45 || back.badge.y < mill.y - 110, 'back badge at ' + back.badge.x);
+  // pulled in 10% so a shared edge is not a clash
+  const signPts = b => b.P.map(([x, y]) => [x * 0.9 + b.x * 0.1, y * 0.9 + b.y * 0.1]).concat([[b.x, b.y]], b.arm ? [0.4, 0.7, 1].map(t => [b.arm[0][0] + (b.arm[2][0] - b.arm[0][0]) * t, b.arm[0][1] + 0.6 + (b.arm[2][1] - 0.6 - b.arm[0][1] - 0.6) * t]) : []);
+  const R3 = (i, k, s) => { const x = Math.sin(i * 12.9898 + k * 78.233 + s) * 43758.5453; return x - Math.floor(x); };
+  const allSigns = n => { const s = {}; Art.AREAS.forEach((A, a) => [0, 1, 2, 3, 4].forEach(k => { s[a + '-' + k] = [n, '#2A3FDB', '#FFF9E8']; })); return s; };
+  test('village signs: each sign hangs from a bracket on its own building, in sight; none covers another sign or the "?", and few touch another building, tree or lamp, at every level and damage state', () => {
+    const polys = d => Art.shapes(d).map(s => s.p), inside = Art.inside, sign = allSigns('12'), bad = [], runs = [];
+    let crowded = 0, all = 0; // a building behind its neighbours, with no clear wall, takes the least bad spot
+    for (let L = 0; L <= 20; L++) runs.push([Art.AREAS.map(() => [L, L, L, L, L]), 0]);
+    for (const L of [1, 5, 10, 15, 20]) for (const w of [2, 4]) runs.push([Art.AREAS.map(() => [L, L, L, L, L]), w]);
+    for (const s of [1, 2, 3]) runs.push([Art.AREAS.map((_, i) => [0, 1, 2, 3, 4].map(k => Math.floor(R3(i, k, s) * 21))), 0]);
+    for (const [lv, w] of runs) {
+      const worn = {}; if (w) Object.keys(sign).forEach(id => { worn[id] = w; });
+      const v = Art.hamlet({ done: 19, lv, worn, sign }), depth = v.depth.map(t => polys(t.body || '')), qs = v.secrets.filter(x => !x.found);
+      const at = p => v.depth.findIndex(t => Math.round(t.x) === p.x && Math.round(t.y) === p.y);
+      v.plots.forEach((p, i) => {
+        const b = p.sign, me = at(p), tag = p.id + ' lv' + p.n + ' w' + w; if (!b) { bad.push(p.id + ' has no sign'); return; }
+        if (!p.n) return; // an empty lot keeps its signpost
+        all++;
+        if (!depth[me].some(P => inside(P, b.ax, b.foot))) bad.push(tag + " bracket off its building");
+        const pts = signPts(b), hid = depth.slice(me + 1).some(D => D.some(P => inside(P, b.ax, b.foot)));
+        if (hid && !b.tight) bad.push(tag + ' bracket hidden');
+        if (v.plots.some((o, j) => j !== i && o.sign.P && pts.some(q => inside(o.sign.P, q[0], q[1])))) bad.push(tag + ' on another sign');
+        if (qs.some(x => pts.some(([px, py]) => Math.abs(px - x.x) < 14 && py > x.y && py < x.y + 22))) bad.push(tag + ' on a ?');
+        if (hid || depth.some((D, j) => j !== me && D.some(P => pts.some(q => inside(P, q[0], q[1]))))) crowded++; // a neighbour, tree, tent or lamp
+      });
+    }
+    assert.deepStrictEqual(bad, []);
+    assert.ok(crowded < all * 0.03, crowded + ' of ' + all + ' signs touch another building or thing');
+  });
+  test('village signs: on grown buildings most boards hang clear of the ground', () => {
+    const sign = allSigns('12'), low = [];
+    let n = 0;
+    for (const L of [10, 15, 20]) for (const p of Art.hamlet({ done: 19, lv: Art.AREAS.map(() => [L, L, L, L, L]), sign }).plots) {
+      const b = p.sign; if (b.tight) continue;
+      n++; if (b.y + b.h / 2 + 1 > b.gy + 3) low.push(L + ' ' + p.id); // gy: the ground under the board
+    }
+    assert.ok(low.length < n * 0.2, low.length + ' of ' + n + ' boards reach into the ground: ' + low.slice(0, 8).join(', '));
+  });
+  test('village signs: no sign touches the fog, at every stage of the island', () => {
+    const sign = allSigns('12'), bad = [];
+    const mixes = [0, 4, 12, 20].map(L => Art.AREAS.map(() => [L, L, L, L, L])).concat([1, 2].map(s => Art.AREAS.map((_, i) => [0, 1, 2, 3, 4].map(k => Math.floor(R3(i, k, s) * 21)))));
+    for (let done = 0; done < 19; done++) for (const lv of mixes) {
+      const v = Art.hamlet({ done, lv, sign });
+      assert.ok(v.clouds.length > 0);
+      for (const p of v.plots) {
+        const b = p.sign, pts = b.P.concat(b.arm || []);
+        if (pts.some(([x, y]) => v.clouds.some(([cx, cy, r]) => Math.hypot(x - cx, y - cy) < r))) bad.push('done ' + done + ' ' + p.id + ' lv' + p.n);
+      }
+    }
+    assert.deepStrictEqual([...new Set(bad)].slice(0, 12), []);
   });
   test('first area: its lane is still ground and the windmill stands on solid footing; liquids elsewhere still flow', () => {
     const first = Art.hamlet({ done: 0 }).env, all = Art.hamlet({ done: 20 }).env;
@@ -512,7 +557,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(/style="animation:envflow/.test(all), 'flowing liquids keep moving');
   });
   test('first area: sheep walk on legs and graze, nothing glides, and they keep clear of the windmill', () => {
-    const v = Art.hamlet({ done: 0 }), env = v.env, mill = v.plots.find(p => p.id === '0-2');
+    const v = Art.hamlet({ done: 0 }), env = v.env, mill = v.plots.find(p => p.group === 'vert');
     assert.ok(!env.includes('animateMotion'), 'nothing slides along the lane');
     const starts = [...env.matchAll(/<g transform="translate\(([\d.]+) ([\d.]+)\)"><g class="(fl0_\d)p">/g)];
     assert.strictEqual(starts.length, 2);
@@ -530,16 +575,45 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
       assert.strictEqual(Art.hamlet(st).plots.length, 100);
     }
   });
-  test('village taps: a tap on the middle of any badge picks its own building, at every progress level', () => {
-    const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'app.css'), 'utf8');
-    assert.ok(/\.hit span\{position:relative;z-index:3;/.test(css), 'badges sit above every tap area');
+  test('village taps: a tap on a building\'s board or on any part of it that shows picks that building, at every progress level', () => {
+    const polys = d => Art.shapes(d).map(s => s.p), inside = Art.inside;
     const R = (i, k, s) => { const x = Math.sin(i * 12.9898 + k * 78.233 + s) * 43758.5453; return x - Math.floor(x); }, bad = [];
-    const mixes = [20, 16, 8, 4, 0].map(L => Art.AREAS.map(() => [L, L, L, L, L])).concat([1, 2, 3].map(s => Art.AREAS.map((_, i) => [0, 1, 2, 3, 4].map(k => Math.floor(R(i, k, s) * 21)))));
+    const sign = {}; Art.AREAS.forEach((A, a) => [0, 1, 2, 3, 4].forEach(k => { sign[a + '-' + k] = ['10', '#2A3FDB', '#FFF9E8']; }));
+    const mixes = [20, 8, 2].map(L => Art.AREAS.map(() => [L, L, L, L, L])).concat([1, 2].map(s => Art.AREAS.map((_, i) => [0, 1, 2, 3, 4].map(k => Math.floor(R(i, k, s) * 21)))));
     for (const lv of mixes) {
-      const v = Art.hamlet({ done: 19, lv }), tags = v.secrets.filter(x => !x.found).map(x => ({ id: 's' + x.a, x: x.x, y: x.y + 11 })).concat(v.plots.map(p => ({ id: p.id, x: p.badge.x, y: p.badge.y })));
-      tags.forEach((t, i) => tags.forEach((o, j) => { if (j > i && Math.abs(o.x - t.x) < 26 && Math.abs(o.y - t.y) < 11) bad.push(t.id + ' under ' + o.id); }));
+      const v = Art.hamlet({ done: 19, lv, sign }), order = v.plots.slice().sort((p, q) => p.y - q.y), shape = new Map(order.map(p => [p, polys(p.body || '')]));
+      const qs = v.secrets.filter(x => !x.found).map(x => ({ id: 's' + x.a, x0: x.x - 14, x1: x.x + 14, y0: x.y, y1: x.y + 22 }));
+      // a sign is part of its building's outline, so the board picks its own building wherever nothing stands in front of it
+      const pick = (x, y) => { const t = qs.find(r => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1); if (t) return t.id; const b = order.slice().reverse().find(p => shape.get(p).some(P => inside(P, x, y))); return b ? b.id : ''; };
+      for (const p of order) {
+        const front = order.slice(order.indexOf(p) + 1).some(o => shape.get(o).some(Q => inside(Q, p.sign.x, p.sign.y)));
+        if (!front && pick(p.sign.x, p.sign.y) !== p.id) bad.push(p.id + ' board -> ' + pick(p.sign.x, p.sign.y));
+        for (const P of shape.get(p)) for (const [px, py] of P) {
+          const x = px * 0.8 + p.x * 0.2, y = py * 0.8 + (p.y - 10) * 0.2; // a point just inside each corner of its drawing
+          if (!shape.get(p).some(Q => inside(Q, x, y)) || order.slice(order.indexOf(p) + 1).some(o => shape.get(o).some(Q => inside(Q, x, y)))) continue;
+          const who = pick(x, y); if (who !== p.id) bad.push(p.id + ' body -> ' + who);
+        }
+      }
+    }
+    assert.deepStrictEqual([...new Set(bad)].slice(0, 10), []);
+  });
+  test('village name tag: a picked building\'s name sits within 33px of its own drawing, never over its own sign, and over a neighbour\'s only when nothing nearer is clear', () => {
+    const { tagSpot } = Mp, bad = [], R2 = (i, k, s) => { const x = Math.sin(i * 12.9898 + k * 78.233 + s) * 43758.5453; return x - Math.floor(x); };
+    const sign = {}; Art.AREAS.forEach((A, a) => [0, 1, 2, 3, 4].forEach(k => { sign[a + '-' + k] = ['10', '#2A3FDB', '#FFF9E8']; }));
+    const mixes = [20, 8, 2, 0].map(L => Art.AREAS.map(() => [L, L, L, L, L])).concat([1, 2].map(s => Art.AREAS.map((_, i) => [0, 1, 2, 3, 4].map(k => Math.floor(R2(i, k, s) * 21)))));
+    let covers = 0, touching = 0, n = 0;
+    for (const lv of mixes) {
+      const v = Art.hamlet({ done: 19, lv, sign });
+      for (const p of v.plots) {
+        const tags = v.plots.map(o => ({ cost: o === p ? 1e8 : 1000, x0: o.sign.face[0], y0: o.sign.face[1], x1: o.sign.face[2], y1: o.sign.box[3] + 1, P: o.sign.P, post: o.sign.post }))
+          .concat(v.secrets.filter(x => !x.found).map(x => ({ x0: x.x - 14, x1: x.x + 14, y0: x.y, y1: x.y + 22 })));
+        const w = 8 * Art.BNAME[p.group].length + 24, s = tagSpot(p.box, w, 26, tags);
+        n++; covers += s.hide.length ? 1 : 0; touching += s.gap ? 0 : 1;
+        if (s.n >= 1e8) bad.push(p.id + ' over its own sign'); if (s.gap > 33) bad.push(p.id + ' ' + Math.round(s.gap) + 'px away');
+      }
     }
     assert.deepStrictEqual(bad, []);
+    assert.ok(touching > n * 0.83 && covers < n * 0.1, touching + ' touching, ' + covers + ' covering of ' + n);
   });
   test('answer card: every building at every level fits inside the card', () => {
     const out = [];

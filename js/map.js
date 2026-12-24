@@ -54,6 +54,7 @@ export function scene(state, data, today, opts = {}) {
   const st = { done: state.areasDone, lv: vs.b.map(a => a.map(b => b.level)), groups: data.areas, alive: alive(state, today),
     worn: {}, scaf: {}, gold: {}, lit: {}, fresh: opts.fresh || {}, jump: opts.jump, lift: !!opts.lift };
   vs.b.forEach((a, i) => a.forEach((b, k) => { const id = i + '-' + k; if (b.worn) st.worn[id] = b.worn; if (b.scaf) st.scaf[id] = b.scaf; if (b.gold) st.gold[id] = b.gold; if (b.lit) st.lit[id] = 1; }));
+  st.sign = {}; vs.b.forEach((a, i) => a.forEach((b, k) => { const bd = badge(b); st.sign[i + '-' + k] = [String(b.mastered), bd.bg, bd.color]; }));
   const key = JSON.stringify(st) + still();
   if (cache.has(key)) return cache.get(key);
   const v = hamlet(st), A = v.areas[v.cur], lp = posts(v);
@@ -80,6 +81,27 @@ export function badge(b) {
   const [state, bg, color] = b.worn > b.scaf ? ['Damaged', RED, PAPER] : b.scaf ? ['Being repaired', YELLOW, INK]
     : b.mastered >= b.size ? ['Complete', BLUE, PAPER] : b.level ? ['Growing', INK, YELLOW] : ['Not started', PAPER, INK];
   return { text: b.mastered + '/' + b.size, state, bg, color };
+}
+// where a picked building's name tag goes (its bottom middle): as close to the building's drawing as it can, then covering as
+// little of it as it can, then as near its top. box = [x0, y0, x1, y1] of the drawing, w x h the tag. Each tag it might
+// cover has a cost: a neighbour's sign or "?" (which hides while the name shows) weighs as much as 33px of distance
+// a tag rect [x0 y0 x1 y1] crosses a convex polygon unless one of their edges' axes parts them
+const crosses = (r, P) => [[1, 0], [0, 1]].concat(P.map((p, i) => { const q = P[(i + 1) % P.length]; return [q[1] - p[1], p[0] - q[0]]; })).every(([ax, ay]) => {
+  const pr = P.map(([x, y]) => x * ax + y * ay), rr = [[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]]].map(([x, y]) => x * ax + y * ay);
+  return Math.min(...pr) < Math.max(...rr) && Math.min(...rr) < Math.max(...pr);
+});
+export function tagSpot(box, w, h, tags) {
+  const [x0, y0, x1, y1] = box, cx = (x0 + x1) / 2, cut = (a0, a1, b0, b1) => Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
+  let best = null;
+  tags = tags.filter(t => t.x1 > x0 - w - 40 && t.x0 < x1 + w + 40 && t.y1 > y0 - h - 40 && t.y0 < y1 + h + 40);
+  for (let y = y0 - 40; y <= y1 + h + 40; y += 2) for (let x = x0 - w / 2 - 40; x <= x1 + w / 2 + 40; x += 2) {
+    const r = [x - w / 2, y - h, x + w / 2, y];
+    const hide = tags.filter(t => cut(r[0], r[2], t.x0, t.x1) && cut(r[1], r[3], t.y0, t.y1) && (!t.P || crosses(r, t.P) || (t.post && crosses(r, t.post))));
+    const gap = Math.max(x0 - x - w / 2, x - w / 2 - x1, y0 - y, y - h - y1, 0);
+    const n = hide.reduce((n, t) => n + (t.cost || 1000), 0) + gap * 30 + cut(r[0], r[2], x0, x1) * cut(r[1], r[3], y0, y1) * 0.05 + Math.hypot(x - cx, y - y0) * 0.3;
+    if (!best || n < best.n) best = { x, y, gap, hide, n };
+  }
+  return best;
 }
 export function areaWords(data, a) { return data.areas[a].reduce((n, g) => n + (data.byGroup[g] || []).length, 0); }
 // Melbourne's sunrise and sunset for a date, in minutes on its own clock (daylight saving from the first Sunday of

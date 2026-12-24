@@ -157,7 +157,7 @@ var BUILD = {}, BNAME = {};
   def('grex', 'sheep barn', function (g, T, R, lit) {
     var au = [7, 12, 15, 17][T - 1], av = [6, 9, 11, 12][T - 1], h = [8, 12, 15, 18][T - 1], x = -8, y = -10, c = cor(x, y, au, av), d = '';
     box(g, x, y, au, av, h, RED);
-    add(g, PAPER, rq(g, c, av - 4 - T, av + 4 + T, 0, h * 0.75)); ln(g, [c.Fx + av - 4 - T, c.Fy - (av - 4 - T) * K, c.Fx + av + 4 + T, c.Fy - (av + 4 + T) * K - h * 0.75]); ln(g, [c.Fx + av - 4 - T, c.Fy - (av - 4 - T) * K - h * 0.75, c.Fx + av + 4 + T, c.Fy - (av + 4 + T) * K]);
+    add(g, PAPER, rq(g, c, av - 4 - T, av + 4 + T, 0, h * 0.75)); hole(g, c.Fx + av, c.Fy - av * K, 8 + 2 * T, h * 0.75, -K, 1); ln(g, [c.Fx + av - 4 - T, c.Fy - (av - 4 - T) * K, c.Fx + av + 4 + T, c.Fy - (av + 4 + T) * K - h * 0.75]); ln(g, [c.Fx + av - 4 - T, c.Fy - (av - 4 - T) * K - h * 0.75, c.Fx + av + 4 + T, c.Fy - (av + 4 + T) * K]);
     if (T === 1) top(g, x, y, au + 1, av + 1, h, R); else gable(g, x, y, au, av, h, 8 + 2 * T, R, RED, 2);
     if (T > 2) add(g, 'k', rq(g, c, av - 2, av + 2, h + 2, h + 6));
     if (T > 3) { box(g, x, y - h - 18, 3, 3, 6, PAPER); hip(g, x, y - h - 18, 3, 3, 6, 6, R, 1); ln(g, [x, y - h - 30, x, y - h - 38]); add(g, RED, pg(g, [x - 5, y - h - 36, x + 5, y - h - 36, x + 3, y - h - 34])); }

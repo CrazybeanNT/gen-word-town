@@ -24,6 +24,7 @@ function ln(g, a) { add(g, 'ln', pl(g, a)); }
 // footprint corners of a box: half-sizes au (along the left wall) and av (along the right wall)
 function cor(cx, cy, au, av) { return { Lx: cx - au - av, Ly: cy + K * (av - au), Fx: cx + au - av, Fy: cy + K * (au + av), Rx: cx + au + av, Ry: cy + K * (au - av), Bx: cx - au + av, By: cy - K * (au + av) }; }
 function box(g, cx, cy, au, av, h, col) {
+  (g.boxes || (g.boxes = [])).push([cx, cy, au, av, h, g.ox, g.oy, g.s, col]);
   var c = cor(cx, cy, au, av), r = pg(g, [c.Fx, c.Fy, c.Rx, c.Ry, c.Rx, c.Ry - h, c.Fx, c.Fy - h]);
   add(g, col, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, c.Fx, c.Fy - h, c.Lx, c.Ly - h]) + r); kind(g, 'w'); add(g, 'sh', r);
 }
@@ -45,6 +46,7 @@ function mansard(g, cx, cy, au, av, h, rh, col, o) {
 }
 function arcTo(g, r, sweep, x, y) { return 'A' + n1(r * g.s) + ' ' + n1(r * K * g.s) + ' 0 0 ' + sweep + ' ' + X(g, x) + ' ' + Y(g, y); }
 function cyl(g, cx, cy, r, r2, h, col) {
+  (g.cyls || (g.cyls = [])).push([cx, cy, r, r2, h, g.ox, g.oy, g.s]);
   add(g, col, 'M' + X(g, cx - r) + ' ' + Y(g, cy) + 'L' + X(g, cx - r2) + ' ' + Y(g, cy - h) + arcTo(g, r2, 1, cx + r2, cy - h) + 'L' + X(g, cx + r) + ' ' + Y(g, cy) + arcTo(g, r, 1, cx - r, cy) + 'z'); kind(g, 'w');
   add(g, 'sh', 'M' + X(g, cx + 1) + ' ' + Y(g, cy - h - r2 * K) + 'L' + X(g, cx + r2) + ' ' + Y(g, cy - h) + 'L' + X(g, cx + r) + ' ' + Y(g, cy) + arcTo(g, r, 1, cx + 1, cy + r * K) + 'z');
 }
@@ -56,11 +58,15 @@ function cone(g, cx, cy, r, h, rh, col) {
 function wl(g, b, t, z, w, h, lit) {
   var c = cor(b[0], b[1], b[2], b[3]), x = c.Lx + t * 2 * b[2] - w / 2, y = c.Ly + (t * 2 * b[2] - w / 2) * K - z;
   var d = pg(g, [x, y, x + w, y + w * K, x + w, y + w * K - h, x, y - h]); add(g, 'k', d); if (lit) g.lit += d;
+  hole(g, x + w / 2, y + w / 2 * K, w, h, K, !z && h >= 9);
 }
 function wr(g, b, t, z, w, h, lit) {
   var c = cor(b[0], b[1], b[2], b[3]), x = c.Fx + t * 2 * b[3] - w / 2, y = c.Fy - (t * 2 * b[3] - w / 2) * K - z;
   var d = pg(g, [x, y, x + w, y - w * K, x + w, y - w * K - h, x, y - h]); add(g, 'k', d); if (lit) g.lit += d;
+  hole(g, x + w / 2, y - w / 2 * K, w, h, -K, !z && h >= 9);
 }
+// a window or door on a wall, in map pixels: the middle of its sill, its size and its wall's slope
+function hole(g, x, y, w, h, k, door) { (g.holes || (g.holes = [])).push({ x: g.ox + x * g.s, y: g.oy + y * g.s, w: w * g.s, h: h * g.s, k: k, door: door }); }
 function rows(g, b, z0, n, lit) { for (var i = 0; i < n; i++) { wl(g, b, 0.25, z0 + i * 13, 6, 8, lit); wl(g, b, 0.6, z0 + i * 13, 6, 8, lit); wr(g, b, 0.5, z0 + i * 13, 6, 8, lit); } }
 var flag = tagged(1, function (g, x, y) { ln(g, [x, y, x, y - 22]); add(g, BLUE, pg(g, [x, y - 22, x + 12, y - 18.5, x, y - 15])); });
 function chimney(g, x, y, z, h) { box(g, x, y - z, 3, 3, h, PAPER); top(g, x, y - z, 3, 3, h, INK); }
@@ -220,6 +226,7 @@ function shapes(d) {
     var c = t[i++], k, u;
     if (c === 'M') { x = n(); y = n(); out.push(cur = { p: [[x, y]], line: [], z: false }); } else if (c === 'L') to(n(), n(), true); else if (c === 'z') cur.z = true;
     else if (c === 'Q') { var qx = n(), qy = n(), ex = n(), ey = n(), sx = x, sy = y; for (k = 1; k <= 8; k++) { u = k / 8; to((1 - u) * (1 - u) * sx + 2 * u * (1 - u) * qx + u * u * ex, (1 - u) * (1 - u) * sy + 2 * u * (1 - u) * qy + u * u * ey, false); } }
+    else if (c === 'C') { var c1x = n(), c1y = n(), c2x = n(), c2y = n(), cx3 = n(), cy3 = n(), bx = x, by = y; for (k = 1; k <= 8; k++) { u = k / 8; var w0 = (1 - u) * (1 - u) * (1 - u), w1 = 3 * u * (1 - u) * (1 - u), w2 = 3 * u * u * (1 - u), w3 = u * u * u; to(w0 * bx + w1 * c1x + w2 * c2x + w3 * cx3, w0 * by + w1 * c1y + w2 * c2y + w3 * cy3, false); } }
     else if (c === 'A' || c === 'a') {
       var rx = n(), ry = n(), big = (n(), n()), sw = n(), ax = n() + (c === 'a' ? x : 0), ay = n() + (c === 'a' ? y : 0);
       if (!rx || !ry) { to(ax, ay, true); continue; }
@@ -544,57 +551,168 @@ var LAND = {
   harbour: [tree, rock, null, function (g) { pier(g); g.ox += 22; g.oy += 6; boat(g); }],
   cliffs: [function (g) { g.s *= 1.5; rock(g); }, function (g) { g.s *= 1.8; rock(g); }, function (g) { tree(g, true); }, rock]
 };
-// a building's paint as a 3px grid of covered points, for placing badges off its neighbours
+// a building's paint as a 3px grid of covered points: 2 where a roof is the topmost part, else 1
 function paintGrid(ops) {
   var sh = [], b = opsBox(ops), S = 3, r, i, j;
-  ops.forEach(function (o) { if (typeof o.d === 'string' && SOLID(o.st)) shapes(o.d).forEach(function (s) { sh.push({ p: s.p, b: spread([s]) }); }); });
+  ops.forEach(function (o) { if (typeof o.d === 'string' && SOLID(o.st)) shapes(o.d).forEach(function (s) { sh.unshift({ p: s.p, b: spread([s]), v: o.k === 'r' || o.k === 't' ? 2 : 1 }); }); });
   r = { x0: b.x0, y0: b.y0, w: Math.max(0, Math.ceil((b.x1 - b.x0) / S) + 1), h: Math.max(0, Math.ceil((b.y1 - b.y0) / S) + 1), S: S, top: b.y0 };
   r.bits = new Uint8Array(r.w * r.h);
   for (j = 0; j < r.h; j++) for (i = 0; i < r.w; i++) {
     var x = b.x0 + i * S, y = b.y0 + j * S;
-    r.bits[j * r.w + i] = sh.some(function (s) { return x >= s.b.x0 && x <= s.b.x1 && y >= s.b.y0 && y <= s.b.y1 && inside(s.p, x, y); }) ? 1 : 0;
+    var top = sh.find(function (s) { return x >= s.b.x0 && x <= s.b.x1 && y >= s.b.y0 && y <= s.b.y1 && inside(s.p, x, y); });
+    r.bits[j * r.w + i] = top ? top.v : 0;
   }
   return r;
 }
-// points of a 50 x 22 badge centred at x, y, widened by m, that lie on a building's paint
-function onPaint(r, x, y, m) {
-  if (!r) return 0;
-  var n = 0, i, j, gx, gy;
-  for (j = -10 - m; j <= 10 + m; j += 3) for (i = -24 - m; i <= 24 + m; i += 3) {
-    gx = Math.round((x + i - r.x0) / r.S); gy = Math.round((y + j - r.y0) / r.S);
-    if (gx >= 0 && gy >= 0 && gx < r.w && gy < r.h && r.bits[gy * r.w + gx]) n++;
-  }
-  return n;
+function onG(g, x, y) { if (!g) return 0; var gx = Math.round((x - g.x0) / g.S), gy = Math.round((y - g.y0) / g.S); return gx >= 0 && gy >= 0 && gx < g.w && gy < g.h ? g.bits[gy * g.w + gx] : 0; }
+function corners(x, y, w, h, k) { return [[x - w / 2, y - h / 2 - k * w / 2], [x + w / 2, y - h / 2 + k * w / 2], [x + w / 2, y + h / 2 + k * w / 2], [x - w / 2, y + h / 2 - k * w / 2]]; }
+function para(x, y, w, h, k) { // a w x h board centred at x, y, its level edges sloping k
+  return 'M' + n1(x - w / 2) + ' ' + n1(y - h / 2 - k * w / 2) + 'L' + n1(x + w / 2) + ' ' + n1(y - h / 2 + k * w / 2) + 'L' + n1(x + w / 2) + ' ' + n1(y + h / 2 + k * w / 2) + 'L' + n1(x - w / 2) + ' ' + n1(y + h / 2 - k * w / 2) + 'z';
 }
-// a plot's number badge: close under its own building, on its neighbours' paint as little as can be and never more than on its own
-var SPOTS = []; (function () { for (var dx = -60; dx <= 60; dx += 10) for (var dy = -110; dy <= 40; dy += 10) SPOTS.push([dx, dy, Math.abs(dx) + Math.abs(dy - 10)]); SPOTS.sort(function (a, b) { return a[2] - b[2]; }); })();
-function badgeSpot(p, others, taken) {
-  var best = null, i, k;
-  others = others.filter(function (o) { return o.paint && Math.abs(o.x - p.x) < 150 && Math.abs(o.y - p.y) < 150; });
-  for (i = 0; i < SPOTS.length && !(best && SPOTS[i][2] - 30 >= best.sc); i++) {
-    var x = p.x + SPOTS[i][0], y = p.y + SPOTS[i][1], o = 0, own;
-    if (taken.some(function (t) { return Math.abs(t.x - x) < 54 && Math.abs(t.y - y) < 24; })) continue; // badges never stack, so a tap on one is never a tap on another
-    own = onPaint(p.paint, x, y, 0);
-    for (k = 0; k < others.length; k++) o = Math.max(o, onPaint(others[k].paint, x, y, 4)); // wider: the grid is coarse
-    var sc = (o && own < o + 4 ? 1e4 + o - own : 0) + o * 40 + SPOTS[i][2] - Math.min(own, 30);
-    if (!best || sc < best.sc) best = { x: x, y: y, sc: sc };
+// Bricolage 800 numerals as outlines, since an svg drawn as an <img> can't load the app's font: [advance, path] in ems
+var DIGITS = {"0":[0.672,"M0.334 0.014Q0.269 0.014 0.215 -0.009Q0.162 -0.031 0.124 -0.074Q0.086 -0.117 0.066 -0.181Q0.045 -0.245 0.045 -0.327Q0.045 -0.443 0.084 -0.519Q0.122 -0.596 0.189 -0.634Q0.255 -0.673 0.339 -0.673Q0.425 -0.673 0.49 -0.634Q0.555 -0.595 0.591 -0.519Q0.627 -0.443 0.627 -0.331Q0.627 -0.246 0.606 -0.181Q0.584 -0.116 0.544 -0.073Q0.505 -0.03 0.452 -0.008Q0.398 0.014 0.334 0.014zM0.338 -0.112Q0.36 -0.112 0.383 -0.122Q0.405 -0.133 0.424 -0.157Q0.443 -0.181 0.455 -0.222Q0.466 -0.262 0.466 -0.323Q0.466 -0.396 0.45 -0.446Q0.433 -0.496 0.404 -0.522Q0.375 -0.548 0.336 -0.548Q0.308 -0.548 0.278 -0.529Q0.248 -0.51 0.228 -0.463Q0.207 -0.416 0.207 -0.33Q0.207 -0.27 0.218 -0.229Q0.229 -0.187 0.247 -0.162Q0.266 -0.136 0.289 -0.124Q0.313 -0.112 0.338 -0.112z"],"1":[0.361,"M0.128 0L0.128 -0.434L0.03 -0.434L0.03 -0.575Q0.079 -0.575 0.109 -0.593Q0.139 -0.61 0.148 -0.66L0.291 -0.66L0.291 0z"],"2":[0.615,"M0.041 0L0.041 -0.16L0.305 -0.325Q0.321 -0.335 0.338 -0.348Q0.355 -0.361 0.369 -0.378Q0.384 -0.395 0.393 -0.415Q0.402 -0.436 0.402 -0.461Q0.402 -0.487 0.391 -0.505Q0.379 -0.523 0.357 -0.532Q0.336 -0.542 0.305 -0.542Q0.27 -0.542 0.248 -0.531Q0.227 -0.52 0.215 -0.5Q0.204 -0.481 0.2 -0.456Q0.196 -0.431 0.195 -0.404L0.04 -0.437Q0.039 -0.512 0.071 -0.566Q0.103 -0.619 0.164 -0.648Q0.224 -0.677 0.308 -0.677Q0.382 -0.677 0.44 -0.654Q0.497 -0.631 0.529 -0.586Q0.562 -0.54 0.562 -0.472Q0.562 -0.422 0.545 -0.382Q0.528 -0.341 0.501 -0.31Q0.474 -0.279 0.442 -0.256Q0.409 -0.232 0.379 -0.215L0.231 -0.133L0.231 -0.124L0.57 -0.13L0.57 0z"],"3":[0.612,"M0.294 0.014Q0.227 0.014 0.177 0.001Q0.128 -0.012 0.095 -0.036Q0.062 -0.061 0.043 -0.097Q0.025 -0.133 0.02 -0.178L0.165 -0.224Q0.167 -0.197 0.176 -0.175Q0.186 -0.154 0.203 -0.139Q0.22 -0.124 0.244 -0.117Q0.268 -0.109 0.298 -0.109Q0.333 -0.109 0.359 -0.119Q0.386 -0.13 0.401 -0.151Q0.416 -0.173 0.416 -0.205Q0.416 -0.245 0.387 -0.272Q0.358 -0.298 0.299 -0.308Q0.24 -0.318 0.149 -0.308L0.149 -0.397L0.369 -0.526L0.369 -0.535L0.055 -0.532L0.055 -0.661L0.531 -0.661L0.531 -0.514L0.325 -0.385L0.325 -0.375Q0.421 -0.382 0.475 -0.358Q0.53 -0.334 0.553 -0.291Q0.576 -0.248 0.576 -0.199Q0.576 -0.133 0.545 -0.086Q0.515 -0.038 0.453 -0.012Q0.39 0.014 0.294 0.014z"],"4":[0.639,"M0.023 -0.125L0.023 -0.276Q0.073 -0.337 0.11 -0.389Q0.146 -0.441 0.172 -0.487Q0.198 -0.533 0.215 -0.576Q0.233 -0.619 0.246 -0.661L0.526 -0.661L0.526 0L0.366 0L0.366 -0.557L0.356 -0.557Q0.333 -0.499 0.306 -0.448Q0.279 -0.396 0.247 -0.35Q0.216 -0.305 0.181 -0.262L0.181 -0.251L0.62 -0.251L0.62 -0.125z"],"5":[0.616,"M0.305 0.014Q0.228 0.014 0.169 -0.008Q0.11 -0.03 0.077 -0.07Q0.044 -0.111 0.044 -0.169L0.197 -0.198Q0.203 -0.155 0.234 -0.134Q0.265 -0.113 0.305 -0.113Q0.354 -0.113 0.381 -0.141Q0.407 -0.169 0.407 -0.224Q0.407 -0.251 0.401 -0.273Q0.395 -0.294 0.383 -0.309Q0.371 -0.324 0.352 -0.332Q0.334 -0.339 0.309 -0.339Q0.295 -0.339 0.282 -0.336Q0.269 -0.332 0.257 -0.325Q0.245 -0.318 0.234 -0.306Q0.223 -0.294 0.212 -0.277L0.054 -0.277L0.08 -0.66L0.545 -0.66L0.545 -0.527L0.213 -0.527L0.199 -0.355L0.21 -0.355Q0.232 -0.403 0.277 -0.428Q0.322 -0.453 0.377 -0.453Q0.442 -0.453 0.485 -0.425Q0.529 -0.398 0.551 -0.347Q0.573 -0.297 0.573 -0.227Q0.573 -0.144 0.539 -0.09Q0.506 -0.037 0.446 -0.011Q0.385 0.014 0.305 0.014z"],"6":[0.664,"M0.356 0.016Q0.202 0.016 0.123 -0.072Q0.045 -0.16 0.045 -0.325Q0.045 -0.442 0.083 -0.52Q0.12 -0.599 0.189 -0.638Q0.258 -0.677 0.352 -0.677Q0.401 -0.677 0.443 -0.666Q0.484 -0.655 0.516 -0.632Q0.549 -0.61 0.571 -0.575Q0.592 -0.54 0.601 -0.493L0.45 -0.453Q0.445 -0.489 0.426 -0.508Q0.408 -0.528 0.385 -0.535Q0.362 -0.543 0.341 -0.543Q0.306 -0.543 0.28 -0.526Q0.254 -0.509 0.237 -0.479Q0.22 -0.449 0.212 -0.41Q0.204 -0.371 0.204 -0.327Q0.204 -0.308 0.206 -0.282Q0.208 -0.257 0.212 -0.233L0.222 -0.233Q0.222 -0.285 0.24 -0.32Q0.258 -0.354 0.287 -0.374Q0.317 -0.395 0.351 -0.404Q0.385 -0.412 0.416 -0.412Q0.471 -0.412 0.517 -0.39Q0.564 -0.367 0.593 -0.322Q0.621 -0.277 0.621 -0.211Q0.621 -0.171 0.608 -0.131Q0.595 -0.091 0.565 -0.058Q0.534 -0.024 0.483 -0.004Q0.432 0.016 0.356 0.016zM0.35 -0.112Q0.374 -0.112 0.394 -0.118Q0.413 -0.125 0.428 -0.138Q0.443 -0.15 0.451 -0.168Q0.459 -0.185 0.459 -0.207Q0.459 -0.235 0.446 -0.257Q0.432 -0.278 0.409 -0.29Q0.386 -0.302 0.356 -0.302Q0.326 -0.302 0.3 -0.289Q0.275 -0.276 0.26 -0.253Q0.244 -0.23 0.244 -0.199Q0.244 -0.175 0.253 -0.159Q0.262 -0.142 0.278 -0.132Q0.293 -0.121 0.312 -0.117Q0.331 -0.112 0.35 -0.112z"],"7":[0.517,"M0.114 0Q0.114 -0.065 0.129 -0.133Q0.143 -0.201 0.172 -0.27Q0.202 -0.338 0.248 -0.403Q0.295 -0.468 0.358 -0.526L0.358 -0.535L0.02 -0.53L0.02 -0.661L0.501 -0.661L0.501 -0.53Q0.46 -0.491 0.422 -0.433Q0.385 -0.375 0.356 -0.305Q0.327 -0.235 0.31 -0.158Q0.293 -0.08 0.293 0z"],"8":[0.662,"M0.331 0.016Q0.244 0.016 0.179 -0.004Q0.115 -0.024 0.08 -0.066Q0.044 -0.107 0.044 -0.169Q0.044 -0.216 0.063 -0.249Q0.082 -0.283 0.116 -0.303Q0.15 -0.324 0.195 -0.329L0.195 -0.338L0.331 -0.364L0.468 -0.338L0.468 -0.329Q0.513 -0.324 0.547 -0.304Q0.581 -0.284 0.6 -0.25Q0.618 -0.216 0.618 -0.169Q0.618 -0.107 0.583 -0.066Q0.547 -0.024 0.482 -0.004Q0.418 0.016 0.331 0.016zM0.332 -0.116Q0.353 -0.116 0.374 -0.12Q0.396 -0.125 0.414 -0.135Q0.432 -0.144 0.444 -0.16Q0.455 -0.175 0.455 -0.198Q0.455 -0.225 0.439 -0.241Q0.423 -0.258 0.395 -0.265Q0.367 -0.272 0.331 -0.272Q0.295 -0.272 0.268 -0.265Q0.24 -0.258 0.225 -0.242Q0.209 -0.226 0.209 -0.199Q0.209 -0.177 0.22 -0.161Q0.231 -0.145 0.249 -0.135Q0.267 -0.125 0.289 -0.12Q0.311 -0.116 0.332 -0.116zM0.331 -0.389Q0.358 -0.389 0.38 -0.396Q0.402 -0.403 0.415 -0.419Q0.428 -0.436 0.428 -0.464Q0.428 -0.487 0.419 -0.502Q0.41 -0.518 0.396 -0.527Q0.381 -0.537 0.364 -0.541Q0.347 -0.545 0.331 -0.545Q0.308 -0.545 0.286 -0.537Q0.264 -0.53 0.249 -0.512Q0.235 -0.495 0.235 -0.465Q0.235 -0.437 0.247 -0.42Q0.26 -0.403 0.282 -0.396Q0.304 -0.389 0.331 -0.389zM0.331 -0.293L0.195 -0.327L0.195 -0.34Q0.151 -0.348 0.122 -0.367Q0.094 -0.386 0.081 -0.416Q0.068 -0.447 0.068 -0.486Q0.068 -0.551 0.102 -0.594Q0.135 -0.636 0.194 -0.656Q0.253 -0.677 0.331 -0.677Q0.411 -0.677 0.47 -0.655Q0.529 -0.634 0.561 -0.592Q0.594 -0.55 0.594 -0.486Q0.594 -0.429 0.565 -0.391Q0.536 -0.353 0.468 -0.34L0.468 -0.328z"],"9":[0.659,"M0.304 0.016Q0.251 0.016 0.207 0.005Q0.164 -0.006 0.132 -0.028Q0.099 -0.05 0.077 -0.083Q0.056 -0.116 0.048 -0.16L0.198 -0.2Q0.205 -0.175 0.217 -0.159Q0.229 -0.143 0.243 -0.134Q0.258 -0.125 0.274 -0.121Q0.29 -0.118 0.306 -0.118Q0.345 -0.118 0.373 -0.135Q0.402 -0.151 0.419 -0.18Q0.437 -0.209 0.446 -0.248Q0.454 -0.288 0.454 -0.333Q0.454 -0.346 0.453 -0.361Q0.452 -0.377 0.451 -0.395Q0.449 -0.412 0.446 -0.428L0.436 -0.428Q0.436 -0.376 0.418 -0.342Q0.4 -0.307 0.37 -0.286Q0.341 -0.266 0.307 -0.258Q0.274 -0.249 0.244 -0.249Q0.192 -0.249 0.146 -0.272Q0.1 -0.295 0.071 -0.34Q0.043 -0.385 0.043 -0.451Q0.043 -0.49 0.056 -0.53Q0.069 -0.57 0.099 -0.604Q0.128 -0.637 0.177 -0.657Q0.227 -0.677 0.3 -0.677Q0.403 -0.677 0.472 -0.635Q0.542 -0.594 0.578 -0.515Q0.614 -0.437 0.614 -0.327Q0.614 -0.211 0.576 -0.135Q0.538 -0.058 0.469 -0.021Q0.399 0.016 0.304 0.016zM0.303 -0.359Q0.332 -0.359 0.356 -0.372Q0.381 -0.385 0.396 -0.408Q0.411 -0.431 0.411 -0.462Q0.411 -0.494 0.395 -0.513Q0.379 -0.532 0.355 -0.54Q0.332 -0.549 0.309 -0.549Q0.287 -0.549 0.268 -0.542Q0.249 -0.536 0.235 -0.523Q0.221 -0.511 0.213 -0.493Q0.205 -0.476 0.205 -0.454Q0.205 -0.426 0.218 -0.405Q0.231 -0.383 0.253 -0.371Q0.275 -0.359 0.303 -0.359z"]};
+function textW(t) { for (var w = 0, i = 0; i < t.length; i++) w += DIGITS[t[i]][0] + (i ? 0.03 : 0); return w; }
+function digits(t, x, y, fs, k) { // centred on x with its baseline at y there, sheared to slope k
+  var x0 = x - textW(t) * fs / 2, s = '';
+  for (var i = 0; i < t.length; i++) {
+    s += DIGITS[t[i]][1].replace(/-?[\d.]+ -?[\d.]+/g, function (m) { var q = m.split(' '), px = x0 + q[0] * fs; return n1(px) + ' ' + n1(y + q[1] * fs + k * (px - x)); });
+    x0 += (DIGITS[t[i]][0] + 0.03) * fs;
   }
-  return { x: best.x, y: best.y };
+  return s;
 }
-// st: { done: areas complete, cur: [levels of the 5 buildings in the area being built], fresh: {k: 1}, jump: k, worn/scaf/gold: {id: n}, alive, lift }
+var FS = 9.5, CAP = 0.7; // the number on a sign: its size, and a digit's height in ems
+// none where a fog cloud in front would cover it
+function lampPosts(areas) {
+  var at = {};
+  areas.forEach(function (a) { [[1, 1], [-1, 1], [-1, -1], [1, -1]].forEach(function (d) { var k = Math.round(a.x + d[0] * 77.5) + ' ' + Math.round(a.y + d[1] * 42.5); (at[k] = at[k] || []).push(a); }); });
+  return Object.keys(at).filter(function (k) { var as = at[k]; return as.some(function (a) { return a.state !== 'fog'; }) && !as.some(function (f) { return f.state === 'fog' && as.some(function (a) { return a.state !== 'fog' && f.y > a.y; }); }); })
+    .map(function (k) { return k.split(' ').map(Number); });
+}
+// 3px cells, each marked a cell wider all round; tk also holds the "?" spans
+function roomGrid(drawn, clouds, lamps, air, env) {
+  var S = 3, cw = Math.ceil(W / S) + 1, ch = Math.ceil(H / S) + 1, N = cw * ch;
+  var R = { S: S, own: new Int16Array(N).fill(-1), hard: new Uint8Array(N), fog: new Uint8Array(N), tk: new Uint8Array(N), walk: new Uint8Array(N) };
+  R.at = function (x, y) { var cx = Math.round(x / S), cy = Math.round(y / S); return cx < 0 || cy < 0 || cx >= cw || cy >= ch ? -1 : cy * cw + cx; };
+  var D = 1;
+  function cells(x, y, f) { var cx = Math.round(x / S), cy = Math.round(y / S), a, b; for (a = -D; a <= D; a++) for (b = -D; b <= D; b++) if (cx + a >= 0 && cy + b >= 0 && cx + a < cw && cy + b < ch) f((cy + b) * cw + cx + a); }
+  function trace(P, closed, f) { for (var i = 0; i < P.length - (closed ? 0 : 1); i++) { var a = P[i], b = P[(i + 1) % P.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (var t = 0; t <= L; t += 1.5) cells(a[0] + (b[0] - a[0]) * t / (L || 1), a[1] + (b[1] - a[1]) * t / (L || 1), f); } }
+  function paint(d, solid, f) {
+    shapes(d).forEach(function (sh) {
+      trace(sh.p, sh.z || solid, f); if (!solid) return;
+      var b = spread([sh]), x, y; for (y = Math.floor(b.y0 / S) * S; y <= b.y1; y += S) for (x = Math.floor(b.x0 / S) * S; x <= b.x1; x += S) if (inside(sh.p, x, y)) cells(x, y, f);
+    });
+  }
+  // a building's loose lines (a fence, a crane) away from its solid shapes read as something else beside it
+  var hard = function (c) { R.hard[c] = 1; };
+  drawn.forEach(function (t) { t.ops = t.ops.filter(function (o) { return typeof o.d === 'string' && o.d && o.st !== 'sh' && o.st !== 'clip' && o.st !== 'end'; }); });
+  // buildings drawn back to front, so a cell holds the one in front; the margin a cell wide only fills cells no building holds
+  D = 0; drawn.forEach(function (t) { if (t.own >= 0) t.ops.forEach(function (o) { if (SOLID(o.st)) paint(o.d, true, function (c) { R.own[c] = t.own; }); }); });
+  D = 1; drawn.forEach(function (t) { if (t.own >= 0) t.ops.forEach(function (o) { if (SOLID(o.st)) paint(o.d, true, function (c) { if (R.own[c] === -1) R.own[c] = t.own; }); }); });
+  drawn.forEach(function (t) {
+    t.ops.forEach(function (o) { if (t.own < 0) paint(o.d, SOLID(o.st), hard); else if (!SOLID(o.st)) paint(o.d, false, function (c) { if (R.own[c] !== t.own) hard(c); }); });
+  });
+  lamps.forEach(function (q) { for (var y = q[1] - 17; y <= q[1] + 5; y += S) for (var x = q[0] - 4; x <= q[0] + 4; x += S) cells(x, y, function (c) { R.hard[c] = 1; }); });
+  // mist: drawn with relative q/t waves that drift 14px each way, so its whole sweep is taken
+  (air.match(/class="rv-mist[^"]*" d="[^"]+"/g) || []).forEach(function (m) {
+    var n = m.split('"')[3].match(/-?[\d.]+/g).map(Number), x = n[0], y = n[1], x1 = x + 28 * (n.length - 2) / 6, a, b;
+    for (b = y - 11; b <= y + 6; b += S) for (a = x - 20; a <= x1 + 20; a += S) cells(a, b, function (c) { R.hard[c] = 1; });
+  });
+  clouds.forEach(function (f) { var x, y, m = f[2] + 3; for (y = f[1] - m; y <= f[1] + m; y += S) for (x = f[0] - m; x <= f[0] + m; x += S) if (Math.hypot(x - f[0], y - f[1]) < m) { var c = R.at(x, y); if (c >= 0) R.fog[c] = 1; } });
+  // walkers: a sheep or bead is about 20 wide and 18 tall around the point that walks its route
+  function band(x, y) { for (var b = y - 16; b <= y + 5; b += S) for (var a = x - 10; a <= x + 10; a += S) { var c = R.at(a, b); if (c >= 0) R.walk[c] = 1; } }
+  var flock = /<g transform="translate\((-?[\d.]+) (-?[\d.]+)\)"><g class="(fl\d+_\d+p)">/g, m;
+  while ((m = flock.exec(env))) {
+    var kf = env.indexOf('@keyframes ' + m[3] + '{'), pts = [];
+    env.slice(kf, env.indexOf('}}', kf)).replace(/translate\((-?[\d.]+)px,(-?[\d.]+)px\)/g, function (z, a, b) { pts.push([+m[1] + +a, +m[2] + +b]); return z; });
+    for (var i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (var t = 0; t <= L; t += 3) band(a[0] + (b[0] - a[0]) * t / (L || 1), a[1] + (b[1] - a[1]) * t / (L || 1)); }
+  }
+  (env.match(/<animateMotion[^>]* path="[^"]+"/g) || []).forEach(function (am) {
+    shapes(/ path="([^"]+)"/.exec(am)[1]).forEach(function (sh) { for (var i = 0; i < sh.p.length - 1; i++) { var a = sh.p[i], b = sh.p[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (var t = 0; t <= L; t += 3) band(a[0] + (b[0] - a[0]) * t / (L || 1), a[1] + (b[1] - a[1]) * t / (L || 1)); } });
+  });
+  R.take = function (shape) { shape.forEach(function (P) { var b = spread([{ p: P }]), x, y; for (y = b.y0; y <= b.y1; y += S) for (x = b.x0; x <= b.x1; x += S) if (inside(P, x, y)) { var c = R.at(x, y); if (c >= 0) R.tk[c] = 1; } }); };
+  return R;
+}
+var PLACED = new Map();
+// a hanging sign on a bracket square off a front wall: beside a door if it can, its board clear of the ground and of all but its own building
+function hangSpot(p, id, t, room, sees) {
+  var w = textW(t) * FS + 3, h = CAP * FS + 3, holes = p.holes || [], g = p.paint, best = null, nu = Math.ceil((w + 2) / 3), nv = Math.ceil((h + 2) / 3);
+  function on(o, x, y, m) { var b = o.y + o.k * (x - o.x); return Math.abs(x - o.x) < o.w / 2 + m && y < b + m && y > b - o.h - m; }
+  // each front wall: [left foot x, y, right end x, slope, facing, height, a round tower's sizes, cost]; a tower's two faces point as a box's walls do
+  var faces = [];
+  (p.boxes || []).forEach(function (bx) {
+    var c = cor(bx[0], bx[1], bx[2], bx[3]), s = bx[7], X = function (x) { return bx[5] + x * s; }, Y = function (y) { return bx[6] + y * s; };
+    faces.push([X(c.Lx), Y(c.Ly), X(c.Fx), K, -1, bx[4] * s, null, 0], [X(c.Fx), Y(c.Fy), X(c.Rx), -K, 1, bx[4] * s, null, 0]);
+  });
+  (p.cyls || []).forEach(function (cy) { [-1, 1].forEach(function (sd) { faces.push([cy[5] + cy[0] * cy[7], cy[6] + cy[1] * cy[7], 0, -sd * K, sd, cy[4] * cy[7], cy, 0]); }); });
+  // a building drawn without them: any upright of its own along its front, each side of its nearest point
+  var cols = [], front = null, i, j;
+  for (i = 0; g && i < g.w; i++) for (j = g.h - 1; j >= 0; j--) if (g.bits[j * g.w + i]) { cols.push([g.x0 + i * g.S, g.y0 + j * g.S]); if (!front || cols[cols.length - 1][1] > front[1]) front = cols[cols.length - 1]; break; }
+  cols.forEach(function (q) { var top = q[1]; while (onG(g, q[0], top - g.S)) top -= g.S; [-1, 1].forEach(function (sd) { faces.push([q[0] - 2.5, q[1], q[0] + 2.5, -sd * K, sd, q[1] - top, null, (q[0] < front[0]) === (sd < 0) ? 15 : 25]); }); });
+  function pass(loose, any) { faces.forEach(function (f) { if (!f[7] !== !any) return;
+    var x0 = f[0], y0 = f[1], x1 = f[2], k = f[3], sd = f[4], kb = sd * K, H = f[5], R = f[6], s = R ? R[7] : 1;
+    var here = holes.filter(function (o) { return o.k * k > 0 && o.x > x0 && o.x < x1 && Math.abs(o.y - (y0 + k * (o.x - x0))) <= H; }), doors = here.filter(function (o) { return o.door; });
+    var hi = f[7] || !R && !loose ? H + 12 : loose ? H : H - 3, z0 = Math.min(f[7] || loose ? hi : H - 3, Math.max(h + 5.5, doors.length ? doors[0].h + 2 : 0)), f0 = R ? x0 - R[2] * s : f[7] ? -1e9 : x0, f1 = R ? x0 + R[2] * s : f[7] ? 1e9 : x1; // the wall's own width
+    // higher up a tall wall when that clears what stands in front, lower on a short one under its eaves; a gable counts as wall
+    [0, 4, 8, 12, 16, 20, 24, -3, -6].forEach(function (dz) { var z = z0 + dz; if (z < (loose ? 0 : 3) || z > hi) return;
+      var r = R ? (R[2] + (R[3] - R[2]) * z / H) * s / Math.SQRT2 : 0, bx = R ? x0 + sd * r : x0, by = y0 + K * r, ex = R ? bx : x1; // a round wall's radius at that height
+      for (var ax = R ? bx : bx + 2.5; ax <= (R ? bx : ex - 2.5); ax += 2) {
+        // with no wall that tall, a short pole stands on top of the building and carries the bracket
+        var base = by + k * (ax - bx), ay = base - z, foot = f[7] && z > H - 3 ? base - H + 2 : ay, cl = room.at(ax, foot);
+        if (cl < 0 || (loose > 1 ? [[0, 0]] : [[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]]).some(function (d) { var v = onG(g, ax + d[0], foot + d[1]), c = room.at(ax + d[0], foot + d[1]); return !v || v > 1 && !loose && foot === ay || loose < 2 && room.own[c] !== id; }) || !loose && (room.hard[cl] || here.some(function (o) { return on(o, ax, ay, 1.5); }))) continue;
+        for (var a = 2 + w / 2; a < 8 + w / 2; a += 5) { // a longer bracket when a short one is in the way
+        var L = 2 * a + 1, x = ax + sd * a, y = ay + K * a + 2.1 + (h + 2) / 2, bad = 0, lim = best ? best.sc : Infinity;
+        var cost = f[7] + (doors.length ? Math.min.apply(null, doors.map(function (o) { return Math.abs(ax - o.x) - o.w / 2; })) : 15 + Math.abs(ax - (sd < 0 ? ex : bx)) * 0.3) // by a door, else by the front corner
+          + Math.max(0, 4.5 - (z - 1.5 - h - 2)) * 10 + Math.abs(z - z0) * 0.5 + (a - 2 - w / 2) * 1.5 + (foot > ay ? 10 + foot - ay : 0); // clear of the ground, but no higher than it needs
+        for (var q = 0, nb = (nu + 1) * (nv + 1); q < nb + 9 && bad * 1e4 + cost < lim; q++) {
+          var px, py;
+          if (q < nb) { var u = Math.floor(q / (nv + 1)) / nu - 0.5; px = x + u * (w + 4); py = y + ((q % (nv + 1)) / nv - 0.5) * (h + 4) + kb * u * (w + 4); }
+          else if (q < nb + 6) { px = ax + sd * (q - nb) * L / 5; py = ay + K * Math.abs(px - ax); }
+          else { px = ax; py = ay + (foot - ay) * (q - nb - 5) / 4; }
+          var cc = room.at(px, py); if (cc < 0) { bad += 1e3; continue; }
+          var o = room.own[cc], fy = R ? y0 + K * R[2] * s : base + k * (px - ax);
+          bad += room.fog[cc] * 1e3 + room.tk[cc] * 10 + room.hard[cc] + (o !== -1 && o !== id ? 10 : 0); // the fog, another building or sign, then a lamp, tree or mist
+          if (room.walk[cc]) cost += 2;
+          if (holes.some(function (o) { return on(o, px, py, 0); })) cost += 3; // over its own door or a window
+          else if (o === id && onG(g, px, py) && !(px > f0 - 1 && px < f1 + 1 && py < fy + 1 && py > fy - H - 1)) cost += 2; // over a part of its own that may stand in front
+        }
+        if ((!best || bad * 1e4 + cost < best.sc) && (loose > 2 || sees(ax, foot))) best = { sc: bad * 1e4 + cost, x: x, y: y, w: w, h: h, k: kb, ax: ax, ay: ay, foot: foot, sd: sd, wk: k, L: L, gy: base + K * a }; // gy: the ground under the board
+        }
+      }
+    });
+  }); }
+  pass(); if (!best || best.sc >= 1e6) pass(0, 1); if (!best || best.sc >= 1e7) { var b0 = best; best = null; pass(1); pass(1, 1); if (!best) { pass(2); pass(2, 1); } if (!best) { pass(3); pass(3, 1); } if (best) best.sc += 1e5; if (b0 && (!best || b0.sc < best.sc)) best = b0; } // a wall with a lamp or a neighbour in the way beats none, but not one in the fog or crowded out
+  if (!best) return null;
+  var b = best; if (b.sc >= 1e4) b.tight = 1; delete b.sc; // nowhere clear of everything else, or off its walls
+  var arm = [[b.ax, b.ay - 0.6], [b.ax + b.sd * b.L, b.ay + K * b.L - 0.6], [b.ax + b.sd * b.L, b.ay + K * b.L + 0.6], [b.ax, b.ay + 0.6]];
+  b.P = corners(b.x, b.y, b.w + 4, b.h + 4, b.k); b.arm = arm; // P and post: the board and bracket out to their ink, which a name tag keeps off
+  var all = b.P.concat(arm), xs = all.map(function (q) { return q[0]; }), ys = all.map(function (q) { return q[1]; });
+  b.face = [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)]; b.box = b.face.slice(); b.post = [[b.ax, b.ay - 1.6], [arm[1][0], arm[1][1] - 1], [arm[2][0], arm[2][1] + 1], [b.ax, b.ay + 1.6]];
+  b.d = para(b.x, b.y, b.w + 2, b.h + 2, b.k) + 'M' + arm.map(function (q) { return n1(q[0]) + ' ' + n1(q[1]); }).join('L') + 'z' + (b.foot > b.ay ? para(b.ax, (b.ay + b.foot) / 2, 1.4, b.foot - b.ay, 0) : '');
+  room.take([corners(b.x, b.y, b.w + 8, b.h + 8, b.k), arm]);
+  return b;
+}
+function hangOps(b, t) {
+  var e = b.w / 2 - 1.5, top = b.y - b.h / 2 - 1;
+  return [{ st: 'k', d: para(b.ax + b.sd * b.L / 2, b.ay + K * b.L / 2, b.L, 1.2, b.k) + (b.foot > b.ay ? para(b.ax, (b.ay + b.foot) / 2, 1.6, b.foot - b.ay + 1, 0) : para(b.ax, b.ay + 0.4, 1.4, 4, b.wk)) +
+      para(b.x - e, top - 1.2 - b.k * e, 0.8, 2.4, 0) + para(b.x + e, top - 1.2 + b.k * e, 0.8, 2.4, 0) + para(b.x, b.y, b.w + 2, b.h + 2, b.k) },
+    { st: 'p', d: para(b.x, b.y, b.w, b.h, b.k) }, { st: 'k', d: digits(t, b.x, b.y + CAP * FS / 2, FS, b.k) }];
+}
+
+// st: { done: areas complete, cur: [levels of the 5 buildings in the area being built], fresh: {k: 1}, jump: k, worn/scaf/gold: {id: n}, alive, lift,
+//   sign: {id: [number, board colour, text colour]} }
 function hamlet(st) {
   function gid(a, k) { var t = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : st.groups; return t ? t[a][k] : ''; }
-  var done = st.done || 0, cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], rise = [], lift = [];
+  var done = st.done || 0, cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], rise = [], lift = [], clouds = [];
   var env = '', air = '', css = {}, lit = '', shadow = '', marks = '', road = '', lamps = '', land = '', tuft = '', flowerY = '', flowerP = '', ripple = '', i;
-  function thing(x, y, draw) { things.push({ x: x, y: y, draw: draw }); }
+  function thing(x, y, draw, fog) { things.push({ x: x, y: y, draw: draw, fog: fog }); }
   AREAS.forEach(function (A, a) {
     var cell = CELLS[a], cu = (cell[0] + cell[1]) / 2 * STEP, cv = (cell[1] - cell[0]) / 2 * STEP, c = gp(cu, cv), h = STEP / 2, sum = 0;
     var dia = [gp(cu - h, cv - h), gp(cu + h, cv - h), gp(cu + h, cv + h), gp(cu - h, cv + h)], dpath = 'M' + dia.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
     land += dpath;
     if (a > done || (a === done && st.lift)) { // one cloud per area: ink rim first, then the paper, so the puffs merge
       var rim = '', body = '';
-      puffs(cu, cv).forEach(function (p) { rim += CI(p[0], p[1], p[2] + 2.5); body += CI(p[0], p[1], p[2]); });
-      if (a === done) lift.push({ st: 'k', d: rim }, { st: 'p', d: body }); else thing(c[0], c[1] + DY, function (g) { add(g, 'k', rim); add(g, 'p', body); });
+      puffs(cu, cv).forEach(function (p) { rim += CI(p[0], p[1], p[2] + 2.5); body += CI(p[0], p[1], p[2]); if (a > done) clouds.push([p[0], p[1], p[2] + 2.5]); });
+      if (a === done) lift.push({ st: 'k', d: rim }, { st: 'p', d: body }); else thing(c[0], c[1] + DY, function (g) { add(g, 'k', rim); add(g, 'p', body); }, 1);
     }
     if (a > done) {
       areas.push({ i: a, name: A.name, land: A.land, x: Math.round(c[0]), y: Math.round(c[1]), state: 'fog', words: 0 });
@@ -617,12 +735,12 @@ function hamlet(st) {
       } else {
         var o = PLOT[k], m = [gp(cu + o[0] - 0.36, cv + o[1] - 0.36), gp(cu + o[0] + 0.36, cv + o[1] - 0.36), gp(cu + o[0] + 0.36, cv + o[1] + 0.36), gp(cu + o[0] - 0.36, cv + o[1] + 0.36)];
         marks += 'M' + m.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
-        thing(q[0], q[1] - 6, sign);
+        thing(q[0], q[1] - 6, function (g) { sign(g); if (st.sign && st.sign[id]) add(g, 'k', digits(st.sign[id][0], X(g, 0), Y(g, -17) + CAP * FS / 2, FS, 0)); }); // an empty lot's number on its own signpost
       }
       var group = gid(a, k), kind = KIND[P.type] || P.roots[0][0] + ' ' + HOME[A.sec];
       plots.push({ id: id, group: group, a: a, k: k, name: kind.charAt(0).toUpperCase() + kind.slice(1), type: P.type, roots: P.roots, n: lv, stage: stageOf(lv), built: lv > 0, done: lv >= 20,
         lit: isLit, worn: worn, fresh: fresh, x: Math.round(q[0]), y: Math.round(q[1]), area: A.name });
-      if (things.length > tk) things[tk].own = plots[plots.length - 1]; else plots[plots.length - 1].paint = paintGrid(rise.slice(r0));
+      if (things.length > tk) things[tk].own = plots[plots.length - 1]; else { var rp = plots[plots.length - 1]; rp.rops = rise.slice(r0); rp.paint = paintGrid(rise.slice(r0)); rp.risen = 1; rp.holes = rg.holes; rp.boxes = rg.boxes; rp.cyls = rg.cyls; rp.body = rise.slice(r0).filter(function (o) { return typeof o.d === 'string' && SOLID(o.st); }).map(function (o) { return o.d; }).join(''); }
     });
     (LAND[A.land] || LAND.plain).forEach(function (deco, k) {
       var q = gp(cu + DECO[k][0], cv + DECO[k][1]);
@@ -643,21 +761,73 @@ function hamlet(st) {
   for (i = 0; i < 70; i++) ripple += 'M' + Math.round(hash(i, 21) * W) + ' ' + Math.round(hash(i, 23) * H) + 'l9 4';
   things.sort(function (a, b) { return a.y - b.y; });
   var ops = [];
+  var drawn = [];
   var depth = []; // per thing, back to front: its lit parts and its filled body, so the night layer can hide what stands behind
   things.forEach(function (t) {
     var n0 = ops.length, last = ops[n0 - 1], l0 = last && typeof last.d === 'string' ? last.d.length : 0, g = pen(t.x, t.y, 1, ops), body = '';
     t.draw(g); lit += g.lit;
-    if (t.own) { var mine = ops.slice(n0).concat(l0 && last.d.length > l0 ? [{ st: last.st, d: last.d.slice(l0) }] : []); t.own.paint = paintGrid(mine); }
+    var mine = ops.slice(n0).concat(l0 && last.d.length > l0 ? [{ st: last.st, d: last.d.slice(l0) }] : []);
+    if (!t.fog) drawn.push({ own: t.own ? plots.indexOf(t.own) : -1, ops: mine }); // the fog grid has the clouds
+    if (t.own) { t.own.paint = paintGrid(mine); t.own.end = ops.length; t.own.holes = g.holes; t.own.boxes = g.boxes; t.own.cyls = g.cyls; t.own.di = depth.length; }
     if (last && l0 && last.d.length > l0 && SOLID(last.st)) body += last.d.slice(l0);
     for (var j = n0; j < ops.length; j++) if (SOLID(ops[j].st)) body += ops[j].d;
     depth.push({ x: t.x, y: t.y, lit: g.lit, body: body });
+    if (t.own) t.own.body = body;
   });
-  var taken = secrets.filter(function (x) { return !x.found; }).map(function (x) { return { x: x.x, y: x.y + 11 }; });
-  plots.forEach(function (p) { p.badge = badgeSpot(p, plots.filter(function (o) { return o !== p; }), taken); taken.push(p.badge); });
-  plots.forEach(function (p) { delete p.paint; });
+  if (st.sign) {
+    // where the signs go depends only on what is drawn and where the fog is, not on the numbers, lit windows or the hour
+    var size = drawn.reduce(function (n, t) { return t.ops.reduce(function (m, o) { return m + (typeof o.d === 'string' ? o.d.length : 0); }, n + 1); }, 0); // what the signs keep clear of
+    var pkey = JSON.stringify([done, !!st.alive, size, plots.map(function (p) { var s = st.sign[p.id]; return [p.group, p.n, p.worn, (st.scaf && st.scaf[p.id]) || 0, (st.gold && st.gold[p.id]) || 0, s ? s[0].length : -1]; })]);
+    var placed = PLACED.get(pkey);
+    if (!placed) {
+      plots.forEach(function (p, i) { if (p.rops) drawn.push({ own: i, ops: p.rops }); });
+      var room = roomGrid(drawn, clouds, lampPosts(areas), air, env);
+      secrets.forEach(function (x) { if (!x.found) room.take([[[x.x - 16, x.y - 2], [x.x + 16, x.y - 2], [x.x + 16, x.y + 24], [x.x - 16, x.y + 24]]]); });
+      placed = {};
+      // the middle plot of each area first: it has the least open ground around it
+      plots.map(function (p, id) { return id; }).sort(function (a, b) { return ((plots[a].k !== 2) - (plots[b].k !== 2)) || a - b; }).forEach(function (id) {
+        var p = plots[id], s = st.sign[p.id];
+        if (s && p.n) placed[p.id] = hangSpot(p, id, s[0], room, function (x, y) { // exactly on its own drawing, with nothing drawn later over it
+          return (p.di == null ? [{ body: p.body }] : depth.slice(p.di)).every(function (d, j) {
+            if (!d.sh) { d.sh = shapes(d.body || ''); d.sh.forEach(function (q) { q.b = spread([q]); }); d.bb = spread(d.sh); }
+            if (j && (x < d.bb.x0 || x > d.bb.x1 || y < d.bb.y0 || y > d.bb.y1)) return true;
+            return (!j) === d.sh.some(function (q) { return x >= q.b.x0 && x <= q.b.x1 && y >= q.b.y0 && y <= q.b.y1 && inside(q.p, x, y); });
+          });
+        });
+      });
+      PLACED.set(pkey, placed); if (PLACED.size > 8) PLACED.delete(PLACED.keys().next().value);
+      depth.forEach(function (d) { delete d.sh; delete d.bb; });
+    }
+    plots.forEach(function (p) {
+      var s = st.sign[p.id], b = placed[p.id];
+      if (!s) return;
+      if (!p.n) { // the signpost an empty lot already has
+        var x = p.x, y = p.y - 6 - 17 * Z, P = corners(x, y, 18 * Z + 2, 10 * Z + 2, 0);
+        p.sign = { x: x, y: y, P: P, face: [P[0][0], P[0][1], P[2][0], P[2][1]], box: [P[0][0], P[0][1], P[2][0], p.y - 4], post: null };
+        return;
+      }
+      if (!b) return;
+      p.sign = Object.assign({}, b);
+      p.body = (p.body || '') + b.d; // the tap outline goes with the building's, so what stands in front still wins
+      var o = hangOps(b, s[0]);
+      if (p.risen) rise.push.apply(rise, o); else ops.splice.apply(ops, [p.end, 0].concat(o));
+      plots.forEach(function (q) { if (q.end > p.end) q.end += o.length; });
+    });
+  }
+  plots.forEach(function (p) {
+    var r = p.paint, i, b = [p.x - 10, p.y - 12, p.x + 10, p.y + 4], x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (i = 0; r && i < r.bits.length; i++) if (r.bits[i]) { var x = r.x0 + (i % r.w) * r.S, y = r.y0 + Math.floor(i / r.w) * r.S; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    p.box = !p.n && p.sign ? p.sign.box : x0 < 1e9 ? [x0, y0, x1, y1] : b; // what the building's drawing spans; an empty lot's, its signpost
+    // every outline turned the same way round, so the tap layer's nonzero fill covers all of them and cuts no holes where they overlap
+    if (p.body) p.body = shapes(p.body).map(function (s) {
+      var q = s.p, k, j, a = 0; for (k = 0, j = q.length - 1; k < q.length; j = k++) a += (q[j][0] - q[k][0]) * (q[j][1] + q[k][1]);
+      return 'M' + (a < 0 ? q.slice().reverse() : q).map(function (v) { return n1(v[0]) + ' ' + n1(v[1]); }).join('L') + 'z';
+    }).join('');
+    delete p.paint; delete p.end; delete p.di; delete p.holes; delete p.boxes; delete p.cyls; delete p.risen; delete p.rops;
+  });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= AREAS.length;
   function nz(s) { return s || 'M0 0'; }
-  return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, lit: nz(lit), lamps: nz(lamps), shadow: nz(shadow), marks: nz(marks), road: nz(road), land: land, ripple: ripple,
+  return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, lit: nz(lit), lamps: nz(lamps), shadow: nz(shadow), marks: nz(marks), road: nz(road), land: land, ripple: ripple, clouds: clouds,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: Math.min(done, AREAS.length - 1), words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all };
 }
 function SOLID(st) { return st !== 'sh' && st !== 'ln' && st !== 'lb' && st !== 'clip' && st !== 'end'; }
