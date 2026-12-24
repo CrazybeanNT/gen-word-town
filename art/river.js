@@ -14,7 +14,7 @@ var RIVER = (function () {
   }
   // one broad river down the open strip between the plots: in at the back edge, over the falls on the centre plot, out at the front edge
   var MAIN = [[0.02, -1.5], [0.05, -1.0], [-0.05, -0.6], [0, -0.25], [0, 0.05], [-0.08, 0.35], [-0.16, 0.7], [-0.14, 1.05], [-0.12, 1.5]];
-  var LILY = [[0.26, -1.0, 4.8], [-0.36, 0.56, 4.8]];
+  var LILY = [[0.26, -1.0, 4.8], [-0.04, 0.12, 4.8]];
   // the first area always opens first, so its lane always shows
   var LANE = { 'u-': [[-1.5, 0], [-0.95, 0.03], [-0.62, 0.2], [-0.47, 0.42]], 'u+': [[1.5, 0], [0.95, 0.03], [0.6, 0.2], [0.33, 0.41]] };
   var LANE_INK = [[INK, 20], ['#CFA36A', 17], ['#DDB884', 7]], STONES = [[-0.44, 0.45], [-0.3, 0.44], [-0.16, 0.43], [-0.02, 0.43], [0.12, 0.42], [0.26, 0.41]];
@@ -95,7 +95,7 @@ var RIVER = (function () {
     at(0.02, -e, function (g) { bridge(g, 26); });                      // the road bridge where the river comes in
     at(-0.13, e, function (g) { bridge(g, 26); });                          // and where it leaves
     at(0.45, 0.12, function (g) { willow(g, 1.0); });
-    at(0.3, -0.85, function (g) { reeds(g, 4); });
+    at(0.38, -0.66, function (g) { reeds(g, 4); });
     at(0.24, 0.98, function (g) { jetty(g); });
     at(0.3, 0.9, function (g) { fisher(g); });
     at(-0.14, 1.0, function (g) { rowboat(g); });

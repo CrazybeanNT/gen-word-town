@@ -746,9 +746,10 @@ function hamlet(st) {
   });
   // toward fog a lane covers only the road's inner rim, so it joins the road and stops; toward the sea a liquid runs out onto the beach
   var links = '', moved = {};
-  function bar(c, s, t, d0, d1, layers, last) {
-    var p = uvPx(c, edgeUV(s, t, 1.25 - d0)), q = uvPx(c, edgeUV(s, t, 1.25 - d1)), d = 'M' + n1(p[0]) + ' ' + n1(p[1]) + 'L' + n1(q[0]) + ' ' + n1(q[1]);
-    return layers.map(function (L, i) { return '<path d="' + d + '" stroke="' + (last && i === layers.length - 1 ? last : L[0]) + '" stroke-width="' + L[1] + '"' + (L[2] || '') + (/linecap/.test(L[2] || '') ? '' : ' stroke-linecap="butt"') + '/>'; }).join('');
+  function bar(c, s, t, d0, d1, layers, last, join) { // the ink never ends where a colour ends, so no hairline of it shows across the lane
+    function seg(e0, e1) { var p = uvPx(c, edgeUV(s, t, 1.25 - e0)), q = uvPx(c, edgeUV(s, t, 1.25 - e1)); return 'M' + n1(p[0]) + ' ' + n1(p[1]) + 'L' + n1(q[0]) + ' ' + n1(q[1]); }
+    var D = seg(d0, join ? d1 : d1 + 0.04), Di = seg(d0 + 0.04, join ? d1 - 0.04 : d1);
+    return layers.map(function (L, i) { var d = i ? Di : D; return '<path d="' + d + '" stroke="' + (last && i === layers.length - 1 ? last : L[0]) + '" stroke-width="' + L[1] + '"' + (L[2] || '') + (/linecap/.test(L[2] || '') ? '' : ' stroke-linecap="butt"') + '/>'; }).join('');
   }
   Object.keys(ends).forEach(function (a) {
     a = +a; var c = mid[a];
@@ -765,7 +766,7 @@ function hamlet(st) {
           else { links += bar(c, s, e.t, -0.16, -0.3, [[INK, w], [e.layers[1][0], w - 4]]); var q = uvPx(c, edgeUV(s, e.t, 1.62)); links += '<path d="' + CI(n1(q[0] - 6), n1(q[1] - 8), 5) + CI(n1(q[0] + 4), n1(q[1] - 13), 6) + CI(n1(q[0] - 1), n1(q[1] - 21), 4) + '" fill="' + PAPER + '" stroke-width="1.5"/>'; } // lava cools to a crust and steams
           return;
         }
-        links += st === 'land' || e.water ? bar(c, s, e.t, 0.14, 0, e.layers) : bar(c, s, e.t, 0.23, 0.07, e.layers);
+        links += st === 'land' || e.water ? bar(c, s, e.t, 0.14, 0, e.layers, null, st === 'land') : bar(c, s, e.t, 0.23, 0.07, e.layers);
       });
       var mine = ends[a][s], theirs = b >= 0 && ends[b] ? ends[b][{ 'u-': 'u+', 'u+': 'u-', 'v-': 'v+', 'v+': 'v-' }[s]] || [] : [];
       if (st === 'land' && !mine.concat(theirs).some(function (e) { return e.water; }) && mine.concat(theirs).some(function (e) { return Math.abs(e.t) < 0.1; })) {
