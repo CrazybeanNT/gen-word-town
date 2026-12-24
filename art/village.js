@@ -106,7 +106,12 @@ var SPECIAL = {
   },
   windmill: function (g, T, R, lit) { // vert, to turn
     var hh = 34 + 8 * T, hx = -5, hy = -hh + 4;
-    cyl(g, 0, 0, 16, 10, hh, PAPER); add(g, 'k', pg(g, [-3, 8, 4, 8.5, 4, -4, -3, -4.5])); cone(g, 0, 0, 12, hh, 14, R);
+    cyl(g, 0, 0, 16, 10, hh, PAPER); add(g, 'k', pg(g, [-3, 8, 4, 8.5, 4, -4, -3, -4.5]));
+    (T > 2 ? [[-7.5, 0.34], [6, 0.6]] : [[6, 0.56]]).forEach(function (w) { // the miller's windows, clear of the sail that hangs down the front
+      var z = hh * w[1], rr = 16 - 6 * w[1], x = w[0], y = Math.sqrt(Math.max(0, rr * rr - x * x)) * K - z, d = pg(g, [x - 2, y + 0.4, x + 2, y - 0.4, x + 2, y - 6.4, x - 2, y - 5.6]);
+      add(g, 'k', d); if (lit) g.lit += d; hole(g, x, y, 4, 6, 0);
+    });
+    cone(g, 0, 0, 12, hh, 14, R);
     if (g.w) g.q = 2;
     for (var i = 0; i < 4; i++) {
       if (g.w > 3) break;
