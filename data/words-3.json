@@ -47,6 +47,7 @@
     "The comedian's ___ remarks about his own fans left half the room wincing and the rest laughing.",
     "Dad's ___ one-liners about my cooking were funny, but they always drew blood."
    ],
+   "hook": "Acer-BIC: a critic whose Bic pen is filled with acid.",
    "root": "acerb · harsh, bitter",
    "clue": "Bitter and cutting in tone or wit",
    "parts": "acerb (harsh, bitter) + -ic (like) = bitter-tasting"
@@ -94,6 +95,7 @@
     "The ___ custody battle dragged on for years, with each lawyer's letter nastier than the last.",
     "Neighbours who once shared barbecues now fought an ___ feud over a fence ten centimetres out of line."
    ],
+   "hook": "Acri-MONEY-ous: a divorce fought over money and the dog.",
    "root": "acri · sharp",
    "clue": "Of a quarrel: sharp, angry and bitter",
    "parts": "acri (sharp) + -mony (state) + -ous = full of sharpness"
@@ -141,6 +143,7 @@
     "Nobody doubted the coach's tactical ___; she read every game three moves ahead.",
     "Her ___ in business was uncanny: she bought the failing shop cheap and flipped it for triple."
    ],
+   "hook": "ACCU-MEN: ACCUrate minds, always buying at the right moment.",
    "root": "acu · sharpen",
    "clue": "A sharp mind for judging things well",
    "parts": "acu (sharpen) + -men (result) = a sharp point"
@@ -171,6 +174,7 @@
     "Instead of tablets for her migraines, she booked weekly ___ and lay still with needles in her forehead.",
     "The clinic offered massage and ___, an ancient therapy that places fine needles along the body's pressure points."
    ],
+   "hook": "ACU-PUNCTURE: tiny needle PUNCTURES fix your bad back.",
    "root": "acu · needle",
    "clue": "Pricking the body with needles to treat it",
    "parts": "acu (needle) + punct (prick) + -ure (act) = needle pricking"
@@ -226,6 +230,7 @@
     "Skipping sleep before the exam will only ___ your stress and make everything feel harder.",
     "Pouring water on a grease fire will ___ the blaze instead of putting it out."
    ],
+   "hook": "EX-acerbate: invite your EX to settle the argument. Worse!",
    "root": "acerb · harsh, bitter",
    "clue": "Make a bad situation more bitter and worse",
    "parts": "ex- (fully) + acerb (bitter) + -ate (make) = make bitter"
@@ -269,6 +274,7 @@
     "An ___ smell of burnt toast and scorched coffee filled the whole office kitchen.",
     "He pulled a face at the ___ taste of the over-brewed tea and pushed the cup away."
    ],
+   "hook": "ACRE-id: an acre of burning tyres, eyes streaming.",
    "root": "acr · sharp",
    "clue": "Sharp and bitter on the nose or tongue",
    "parts": "acr (sharp) + -id (having) = sharp, pungent"
@@ -312,6 +318,7 @@
     "After the eye operation, her visual ___ was so good she could read a number plate from across the road.",
     "At ninety, he still had remarkable mental ___ and beat everyone at chess."
    ],
+   "hook": "A-CUE-ity: so sharp-eyed she never misses a cue.",
    "root": "acu · sharpen",
    "clue": "How sharp your eyes, ears or mind are",
    "parts": "acu (sharpen) + -ity (quality) = sharpness"
@@ -351,6 +358,7 @@
     "Lemon juice has so much ___ that a few drops will curdle a glass of milk.",
     "The coffee's high ___ gave it a sharp, sour bite that made me pucker up."
    ],
+   "hook": "ACID-ity: one lemon and your face folds in half.",
    "root": "acid · sour",
    "clue": "How sour something is, like lemon juice",
    "parts": "acid (sour) + -ity (quality) = sourness"
@@ -386,6 +394,7 @@
     "Fish and chips taste better with malt vinegar, which is mostly water and ___ acid.",
     "The pickle jar's sharp tang comes from ___ acid, the sour compound in the vinegar brine."
    ],
+   "hook": "A-SEAT-ic: I sat in the vinegar. Sour seat!",
    "root": "acet · vinegar",
    "clue": "Tasting or smelling sour, like vinegar",
    "parts": "acet (vinegar) + -ic (of) = of vinegar"
@@ -432,7 +441,8 @@
    "gaps": [
     "Unlike a dull long-term ache, appendicitis brings ___ pain that strikes suddenly and sharply.",
     "A dog's ___ sense of smell lets it find a single crumb under the couch."
-   ]
+   ],
+   "hook": "A-CUTE: a cute hedgehog, until you feel the sharp bit."
   },
   {
    "w": "erratic",
@@ -485,6 +495,7 @@
     "The old printer's ___ behaviour meant it jammed one day, ran perfectly the next, then printed gibberish.",
     "His sleep was ___: three hours one night, twelve the next, then none at all."
    ],
+   "hook": "Er-RAT-ic: the rat darts left, right, up your leg.",
    "root": "err · wander",
    "clue": "Wanders about with no steady pattern",
    "parts": "err (wander) + -atic (inclined to) = inclined to wander"
@@ -536,6 +547,7 @@
     "The newspaper printed a correction for its ___ claim that the bridge had opened a year early.",
     "The accountant spotted an ___ figure in the spreadsheet, a typing slip that threw all the totals off."
    ],
+   "hook": "ERROR-neous: the map says Paris is in the sea.",
    "root": "erron · wanderer",
    "clue": "Wandered off from the truth; wrong",
    "parts": "erron (wanderer) + -eous (like) = straying, astray"
@@ -579,6 +591,7 @@
     "One rainy day in the middle of a ten-year drought was a weather ___, not the start of a trend.",
     "Losing to the bottom team was an ___ for a side that had won every other match."
    ],
+   "hook": "Ab-ERROR-ation: snow in the desert, nature's typo.",
    "root": "err · wander",
    "clue": "A one-off wander away from the norm",
    "parts": "ab- (away) + err (wander) + -ation (act) = a wandering away"
@@ -616,7 +629,8 @@
    "gaps": [
     "The old ___ slept on park benches, owned nothing but a coat, and drifted from town to town.",
     "Police once charged any ___ found sleeping rough with having no home and no visible way of supporting himself."
-   ]
+   ],
+   "hook": "VAGUE-RANT: he rants vaguely, from a different bench each night."
   },
   {
    "w": "aberrant",
@@ -665,6 +679,7 @@
     "The lab flagged the ___ result because it fell far outside what every other sample showed.",
     "Her ___ behaviour that week, so unlike her usual calm self, worried the whole family."
    ],
+   "hook": "A-BEAR-ANT: an ant the size of a bear. Not normal.",
    "root": "err · wander",
    "clue": "Has wandered off the usual track",
    "parts": "ab- (away) + err (wander) + -ant (-ing) = wandering away"
@@ -699,6 +714,7 @@
     "Planning a picnic means putting up with the ___ of the weather: sun at noon, hail by one.",
     "No one could predict the next ___ of the market, so the fund kept a large cash buffer."
    ],
+   "hook": "VAGUE-ary: the vague forecast says sun, hail, then frogs.",
    "root": "vag · wander",
    "clue": "A sudden, wandering change of course; a whim",
    "parts": "vag (wander) + -ary = a wandering, a ramble"
@@ -733,6 +749,7 @@
     "The ___ golf ball sailed off the fairway and splashed into a neighbour's pool.",
     "Tracking down the ___ sheep that had wandered through a gap in the fence took all morning."
    ],
+   "hook": "ERR-ANT: one ant wanders off the picnic line.",
    "root": "err · stray",
    "clue": "Straying from the right course or standard",
    "parts": "err (stray) + -ant (-ing) = straying"
@@ -788,6 +805,7 @@
     "Buying a gold-plated toaster was an ___ waste of money for a man on a tight budget.",
     "Their ___ wedding had ice sculptures, three bands and a helicopter for the happy couple."
    ],
+   "hook": "EXTRA-vagant: extra gold taps on the extra yacht.",
    "root": "vag · wander",
    "clue": "Spending that roams far past sensible limits",
    "parts": "extra- (beyond) + vag (wander) + -ant = wandering beyond"
@@ -830,6 +848,7 @@
     "As a young ___, he hitchhiked from town to town, sleeping under bridges and singing for his supper.",
     "She had the soul of a ___, never staying more than a week anywhere and calling no place home."
    ],
+   "hook": "Vaga-BOND: James Bond with no car, no house, no mission.",
    "root": "vag · wander",
    "clue": "Roams from place to place with no home",
    "parts": "vag (wander) + -abond (given to) = given to wandering"
@@ -855,6 +874,7 @@
     "In the old tale, the lone ___ rode across the land rescuing travellers and slaying dragons.",
     "Don Quixote imagined himself a ___ wandering the world in rusty armour to right wrongs."
    ],
+   "hook": "KNIGHT-ERRAND: roaming on errands to find dragons, any dragon.",
    "root": "err · travel, roam",
    "clue": "An armoured rider roaming for adventure",
    "parts": "knight + err (travel, roam) + -ant (-ing) = roving knight"
@@ -910,6 +930,7 @@
     "She baked an apology cake to ___ her furious flatmate after eating the last of his leftovers.",
     "The manager offered a free dessert to ___ the diners fuming about the long wait."
    ],
+   "hook": "Pla-CAKE: a slice of cake calms the angry boss.",
    "root": "plac · calm, soothe",
    "clue": "Soothe someone until their anger cools",
    "parts": "plac (calm, soothe) + -ate (make) = make calm"
@@ -961,6 +982,7 @@
     "The baby is so ___ that she sleeps through vacuum cleaners and barking dogs.",
     "Our ___ old cow never reacts to anything, not even a tractor roaring past her ear."
    ],
+   "hook": "PLACID as a cow in a still field, chewing.",
    "root": "plac · please",
    "clue": "Content and calm, not easily ruffled",
    "parts": "plac (please) + -id (in a state) = pleasing, gentle"
@@ -1008,6 +1030,7 @@
     "The champions grew ___ after three easy wins and were stunned when the underdogs beat them.",
     "Skipping the safety check because nothing had ever gone wrong was a ___ attitude that nearly cost the crew dearly."
    ],
+   "hook": "Com-PLAY-sent: the hare stops to play. The tortoise doesn't.",
    "root": "plac · please",
    "clue": "So satisfied with yourself you miss danger",
    "parts": "com- (fully) + plac (please) + -ent (-ing) = very pleasing"
@@ -1051,6 +1074,7 @@
     "She was an ___ enemy who could not be soothed by gifts, apologies or the passing of years.",
     "The ___ judge refused every plea, deaf to tears and begging alike."
    ],
+   "hook": "Im-PLAQUE-able: like stubborn plaque, her fury won't shift.",
    "root": "plac · calm, soothe",
    "clue": "So angry that nothing can soothe them",
    "parts": "im- (not) + plac (calm) + -able (able) = not calmable"
@@ -1102,6 +1126,7 @@
     "The hot spa was a deeply ___ treat, every minute of it a delight after a hard week.",
     "Hot chips on the beach at sunset are a simple, cheap and thoroughly ___ way to end the day."
    ],
+   "hook": "PLEASURE-able: warm bath, good book, nobody knocking.",
    "root": "pleas · please",
    "clue": "Gives real enjoyment; nice to do",
    "parts": "pleas (please) + -ure (state) + -able (giving) = giving joy"
@@ -1132,6 +1157,7 @@
     "Half the volunteers got the real drug and half got a sugar-pill ___ with no active ingredient.",
     "His headache vanished after the ___, proving that believing in a cure can help even when it's fake."
    ],
+   "hook": "Pla-SEE-BO: see Bo get better on sugar pills.",
    "root": "plac · please",
    "clue": "A dummy pill meant only to satisfy the patient",
    "parts": "plac (please) + -ebo (I shall) = I shall please"
@@ -1183,6 +1209,7 @@
     "The movie's ___ car chase added nothing to the plot and just ate up ten minutes.",
     "Her ___ insult at dinner was totally unprovoked: nobody had said a word to her."
    ],
+   "hook": "GraTUITous: a car chase in a cooking show. Why?",
    "root": "grat · favour",
    "clue": "Thrown in free, without need or good reason",
    "parts": "grat (favour) + -uitous = done as a favour, for free"
@@ -1226,6 +1253,7 @@
     "He tried to ___ himself with the new boss by laughing at every joke and praising her haircut.",
     "The courtier bowed and smiled constantly, hoping to ___ himself with the king."
    ],
+   "hook": "In-GRACE-iate: flatters the boss to get in her good graces.",
    "root": "grat · favour",
    "clue": "Work your way into someone's favour",
    "parts": "in- (into) + grat (favour) + -iate = bring into favour"
@@ -1265,6 +1293,7 @@
     "Their only exchange was a polite ___ about the weather as the lift doors opened.",
     "'Lovely day, isn't it?' is a classic ___ people offer strangers just to be friendly."
    ],
+   "hook": "PLEASANT-ry: \"Lovely weather!\" \"Isn't it?\" Nobody looked outside.",
    "root": "pleas · please",
    "clue": "A light remark meant to be agreeable",
    "parts": "pleas (please) + -ant (-ing) + -ry (act) = a pleasing remark"
@@ -1316,6 +1345,7 @@
     "The teacher's frown made her ___ at the noisy class perfectly clear without a single word.",
     "He showed his ___ at the cold soup by pushing the bowl away and crossing his arms."
    ],
+   "hook": "DIS-PLEASURE: the cat's look when dinner is late.",
    "root": "pleas · please",
    "clue": "Annoyance when something fails to satisfy you",
    "parts": "dis- (not) + pleas (please) + -ure (state) = not pleased"
@@ -1367,6 +1397,7 @@
     "The buffet table was ___ with roast meats, salads and desserts of every kind.",
     "The travel diary was ___ with stories of storms, strange food and missed trains."
    ],
+   "hook": "Re-PLEAT: so stuffed his trousers need extra pleats.",
    "root": "plet · filled",
    "clue": "Filled right up, or well stocked",
    "parts": "re- (again) + plet (filled) = filled up"
@@ -1410,6 +1441,7 @@
     "The union's annual ___ session brought every member into the hall, not just the committee.",
     "The ambassador was given ___ power to settle the dispute with no further approval needed."
    ],
+   "hook": "PLENTY-ary: plenty of chairs, and every member in one.",
    "root": "plen · full",
    "clue": "Full, with every member present",
    "parts": "plen (full) + -ary (of) = full, complete"
@@ -1452,6 +1484,7 @@
     "He stubbed his toe and let out an ___ that made the kids giggle and his mother frown.",
     "The radio station bleeped out every ___ in the live interview."
    ],
+   "hook": "Ex-BLEEP-tive: the word TV covers with a bleep.",
    "root": "plet · fill",
    "clue": "A filler word that is now a swear word",
    "parts": "ex- (out) + plet (fill) + -ive (serving to) = filling out"
@@ -1490,6 +1523,7 @@
     "Because he rarely ate fish, his doctor suggested a fish-oil ___ to make up the shortfall.",
     "The Sunday paper came with a glossy travel ___ tucked inside."
    ],
+   "hook": "SUPPER-lement: a vitamin added to top up your supper.",
    "root": "ple · fill",
    "clue": "Added to fill up what is lacking",
    "parts": "sup- (up) + ple (fill) + -ment (thing) = a filling up"
@@ -1537,6 +1571,7 @@
     "After the long hike, we stopped at the stream to ___ our empty water bottles.",
     "The shop will ___ its shelves on Monday morning after the weekend rush emptied them."
    ],
+   "hook": "Re-PLENTY-sh: refill the fridge until there's plenty again.",
    "root": "plen · full",
    "clue": "Make full again",
    "parts": "re- (again) + plen (full) + -ish (make) = make full again"
@@ -1575,6 +1610,7 @@
     "The king sent a ___ to the peace talks with full authority to sign the treaty without checking back.",
     "As the nation's ___ in Paris, she could make binding deals without asking home for permission."
    ],
+   "hook": "PLENTY-POTENT-iary: the envoy with plenty of power to sign.",
    "root": "pleni · full",
    "clue": "An envoy sent with full power to act",
    "parts": "pleni (full) + potent (power) + -iary = with full power"
@@ -1605,6 +1641,7 @@
     "The club's yearly ___ gathers every single member in one room to vote on the budget.",
     "Delegates split into workshops all morning, then regrouped for the afternoon ___ with everyone present."
    ],
+   "hook": "PLEASE-num: \"PLEASE sit, everyone. Is every single member here?\"",
    "root": "plen · full",
    "clue": "A meeting of the full membership",
    "parts": "plen (full) + -um (thing) = the full (body)"
@@ -1652,6 +1689,7 @@
     "Running the heater all night will ___ the battery before dawn.",
     "Overfishing could ___ the bay's fish stocks until there is almost nothing left."
    ],
+   "hook": "DE-PLETE: kids meet biscuit tin. Tin comPLETEly DEfeated.",
    "root": "plet · filled",
    "clue": "Empty out what was filled; use up",
    "parts": "de- (un-) + plet (filled) = unfilled, emptied"
@@ -1695,6 +1733,7 @@
     "A squeeze of lime will ___ the spicy curry perfectly.",
     "Her red scarf seemed chosen to ___ his dark navy suit."
    ],
+   "hook": "COMPLETE-ment: the cheese makes the cracker feel complete.",
    "root": "ple · fill",
    "clue": "Fills out and rounds off something else",
    "parts": "com- (fully) + ple (fill) + -ment (thing) = a filling out"
@@ -1750,6 +1789,7 @@
     "Walking into the cereal aisle, I faced a ___ of brands, hundreds of boxes in every colour.",
     "The festival offered a ___ of food stalls, so many that choosing lunch took half an hour."
    ],
+   "hook": "PLETHORA: the pillow burst: FEATHERS, far too many feathers.",
    "root": "pleth · be full",
    "clue": "So full there is far too much of it",
    "parts": "pleth (be full) + -ora (state) = fullness"
@@ -1784,6 +1824,7 @@
     "The con artist tried to ___ the lonely widow into handing over her savings.",
     "He would ___ his little sister with fake tears whenever he wanted the last biscuit."
    ],
+   "hook": "MAN-ipulate: she pulls the strings, the man dances.",
    "root": "mani · hand",
    "clue": "Handle people cleverly to get your way",
    "parts": "mani (hand) + pul (fill) + -ate (do) = handle a handful"
@@ -1822,6 +1863,7 @@
     "In the museum, a rusty ___ still hung from the dungeon wall where prisoners were once chained.",
     "The escape artist slipped each wrist out of the ___ in seconds."
    ],
+   "hook": "MAN-acle: iron cuffs clamp the man to the wall.",
    "root": "man · hand",
    "clue": "An iron cuff locked on the hand",
    "parts": "man (hand) + -acle (little) = little hand; handcuff"
@@ -1860,6 +1902,7 @@
     "The pilot's clever ___ dodged the storm cloud with only seconds to spare.",
     "Parking in a tight space takes a careful ___: reverse, turn and ease in."
    ],
+   "hook": "MAN-OVER: \"Move over, man!\" The bus squeezes past.",
    "root": "man · hand",
    "clue": "A skilful move, as if worked by a deft hand",
    "parts": "man (hand) + oeuvre (work) = work by hand"
@@ -1899,6 +1942,7 @@
     "The army decided to ___ every truck in the village to carry supplies to the front.",
     "During the flood, police had to ___ a farmer's boat to rescue the stranded families."
    ],
+   "hook": "COMMAND-DEER: \"Police! I'm taking your deer!\"",
    "root": "mand · order",
    "clue": "Seize by official or military order",
    "parts": "com- (fully) + mand (order) + -eer (do) = order up"
@@ -1933,6 +1977,7 @@
     "The judge refused bail and chose to ___ the accused in custody until the trial next month.",
     "The court may ___ a person who hasn't been convicted, holding them in a cell until the hearing."
    ],
+   "hook": "Re-MAND: \"Back to the cell, MAN. Trial's in June.\"",
    "root": "mand · order",
    "clue": "Ordered back into custody until trial",
    "parts": "re- (back) + mand (order) = order back"
@@ -1971,6 +2016,7 @@
     "The magician's ___ made the coin vanish from his palm and reappear behind my ear.",
     "The pickpocket's smooth ___ lifted the wallet so deftly that nobody felt a thing."
    ],
+   "hook": "LEDGER-demain: a flick of the ledger and the coins vanish.",
    "root": "main · hand",
    "clue": "Quick, light hands doing clever tricks",
    "parts": "leger (light) + de (of) + main (hand) = light of hand"
@@ -2008,7 +2054,8 @@
    "gaps": [
     "The art collective wrote a ___ declaring that paintings should be loud, messy and joyful.",
     "The startup's ___ was pinned above every desk and told staff to move fast, be kind and ship weekly."
-   ]
+   ],
+   "hook": "Mani-FEST-o: a FESTival of promises, printed on one leaflet."
   },
   {
    "w": "emancipate",
@@ -2053,6 +2100,7 @@
     "The reforms aimed to ___ women from rules that barred them from owning property.",
     "Abolitionists campaigned to ___ the enslaved and give them legal freedom."
    ],
+   "hook": "E-MAN-cipate: \"Exit, man, you're free!\"",
    "root": "man · hand",
    "clue": "Release from someone's hand; set free",
    "parts": "e- (out) + man (hand) + cip (take) + -ate = out of the grasp"
@@ -2083,6 +2131,7 @@
     "The novelist posted her handwritten ___ to the publisher, still unprinted and full of crossings-out.",
     "A monk had copied the ancient ___ by hand, long before printing presses existed."
    ],
+   "hook": "MANUal SCRIPT: scribbles and coffee stains, not printed yet.",
    "root": "manu · hand",
    "clue": "A book written by hand, not yet printed",
    "parts": "manu (by hand) + script (written) = written by hand"
@@ -2130,6 +2179,7 @@
     "The general had to ___ his earlier order when the scouts reported the bridge was gone.",
     "Fortunately, the manager arrived in time to ___ the order to shred the files."
    ],
+   "hook": "COUNTER-comMAND: \"March!\" \"No, stop!\" says the general.",
    "root": "mand · order",
    "clue": "Give a new order that cancels the old one",
    "parts": "counter- (against) + mand (order) = order against"
@@ -2173,6 +2223,7 @@
     "The villain's long ___ went on for ten minutes while the hero simply waited.",
     "At dinner, Uncle Bob delivered a ___ about his holiday, never letting anyone else get a word in."
    ],
+   "hook": "MONO-logue: one voice, and nobody else gets a turn.",
    "root": "logue · speech",
    "clue": "A long speech with just one person talking",
    "parts": "mono (one) + logue (speech) = speech by one"
@@ -2216,6 +2267,7 @@
     "The author became an ___ for the controversial theory, defending it in every interview.",
     "As a fierce ___ for the old railways, he argued they were still the best way to travel."
    ],
+   "hook": "APOLOGY-ist: forever explaining why his side isn't to blame.",
    "root": "log · speech",
    "clue": "Speaks up to defend a cause or idea",
    "parts": "apo- (off) + log (speech) + -ist (one who) = defence speaker"
@@ -2263,6 +2315,7 @@
     "Her son gave a moving ___ at the funeral, recalling her kindness and her terrible puns.",
     "Delivering the ___ at his old coach's memorial service, he thanked him for forty years of devotion to the team."
    ],
+   "hook": "YOU-logy: lovely things about you, once you can't hear.",
    "root": "log · word",
    "clue": "Good words spoken about someone who died",
    "parts": "eu- (good) + log (word) + -y = good words, praise"
@@ -2314,6 +2367,7 @@
     "The way a heart pumps blood is ___ to how a pump moves water through pipes.",
     "Training a puppy is ___ to teaching a toddler: both need patience, repetition and treats."
    ],
+   "hook": "ANALOG-ous: an analog clock is like a pizza: round, sliced.",
    "root": "log · ratio",
    "clue": "In the same proportion, so alike to compare",
    "parts": "ana- (according to) + log (ratio) + -ous = in proportion"
@@ -2339,6 +2393,7 @@
     "'All cats are mammals, Tom is a cat, so Tom is a mammal' is a classic ___.",
     "His ___ was flawless on paper: both premises were true, so the conclusion had to follow."
    ],
+   "hook": "SYLLOGISM: all fish swim; Bob's a fish; so Bob swims.",
    "root": "log · reason",
    "clue": "Two premises reasoned together to a conclusion",
    "parts": "syl- (together) + log (reason) + -ism = reckoning together"
@@ -2382,6 +2437,7 @@
     "Writing 'a round circle' is a ___ since the idea is already in the word 'circle'.",
     "'The reason is because' is a common ___ in essays: the same idea said twice."
    ],
+   "hook": "TAUGHT-ology: \"A free gift, for nothing.\" You taught that twice.",
    "root": "log · saying",
    "clue": "Saying the same thing twice over",
    "parts": "tauto (the same) + log (saying) + -y = saying the same"
@@ -2416,6 +2472,7 @@
     "'Hangry' started life as a ___ before everyone began using it.",
     "Every year the dictionary adds a ___ from internet slang, a word nobody used ten years ago."
    ],
+   "hook": "NEO-logism: Neo invents a NEW word: \"snaccident\".",
    "root": "log · word",
    "clue": "A brand-new word someone just made up",
    "parts": "neo (new) + log (word) + -ism = new word"
@@ -2463,6 +2520,7 @@
     "The novel's ___ shows the murder, then jumps back to the story's true start twenty years earlier.",
     "The play opens with a ___, spoken by a lone actor who sets the scene before Act One."
    ],
+   "hook": "PRO-logue: the pro comes on first and sets the scene.",
    "root": "logue · speech",
    "clue": "The speech that comes before the story",
    "parts": "pro- (before) + logue (speech) = speech before"
@@ -2510,6 +2568,7 @@
     "In the ___ at the end of the film, captions told us what happened to each character years later.",
     "The final chapter, an ___ set a decade after the war, tied up every loose thread."
    ],
+   "hook": "Epi-LOG: the story's done; one last log on the fire.",
    "root": "logue · speech",
    "clue": "A speech added on after the story ends",
    "parts": "epi- (in addition) + logue (speech) = speech added on"
@@ -2530,6 +2589,7 @@
     "She studied ___, tracing how words changed through old manuscripts and ancient texts.",
     "A professor of ___ spent years comparing medieval texts to work out how the language had changed."
    ],
+   "hook": "Phi-LOL-ogy: Phil LOLs at jokes in 900-year-old books.",
    "root": "log · word",
    "clue": "A love of words: studying language in old texts",
    "parts": "philo (loving) + log (word) + -y (study) = love of words"
@@ -2577,6 +2637,7 @@
     "The team's ___ was obvious: nobody cared about the game, so nobody tried.",
     "After the long layoff, a numb ___ settled over him; he no longer cared if he ever worked again."
    ],
+   "hook": "A-PATH-y: two paths ahead. He can't be bothered.",
    "root": "path · feeling",
    "clue": "Without feeling: no interest or care",
    "parts": "a- (without) + path (feeling) + -y = without feeling"
@@ -2620,6 +2681,7 @@
     "A nurse with real ___ can feel what a frightened patient is going through.",
     "Her ___ for the lost child was instant: she knelt down, remembering her own fear of being lost."
    ],
+   "hook": "EM-pathy: your friend cries, so Em cries too.",
    "root": "path · feeling",
    "clue": "Feeling your way into what others feel",
    "parts": "em- (in) + path (feeling) + -y = feeling into"
@@ -2671,6 +2733,7 @@
     "The two chefs shared a deep ___ that began at cooking school and never faded.",
     "He felt instant ___ toward the loud stranger, a dislike for which he couldn't give any reason."
    ],
+   "hook": "ANTI-pathy: I'm anti him, anti his hat, anti everything.",
    "root": "path · feeling",
    "clue": "Strong feeling against someone or something",
    "parts": "anti- (against) + path (feeling) + -y = feeling against"
@@ -2704,7 +2767,8 @@
    "gaps": [
     "The film's final scene, of the old dog waiting at the station, was full of ___ and left the audience in tears.",
     "The clown's sad painted smile gave the act a touching ___ that made people pity him."
-   ]
+   ],
+   "hook": "PAY-thos: lost puppy, sad violin: you'd pay to help."
   },
   {
    "w": "pathology",
@@ -2740,6 +2804,7 @@
     "She works in a hospital ___ lab, examining tissue samples to diagnose disease.",
     "The textbook on plant ___ explains how fungi and bacteria damage crops."
    ],
+   "hook": "PATH-ology: tracing the path a disease took through the body.",
    "root": "path · suffering",
    "clue": "Study of the body's suffering: disease",
    "parts": "path (suffering) + -ology (study) = study of suffering"
@@ -2775,6 +2840,7 @@
     "The con man was a ___ who felt no guilt as he cheated trusting pensioners out of their savings.",
     "In the thriller, the charming ___ lied easily and felt no remorse for the harm he caused."
    ],
+   "hook": "SOCIO-path: a social smile, but feels nothing for you.",
    "root": "path · disease",
    "clue": "Disordered toward society, with no conscience",
    "parts": "socio (society) + path (disease) = social disorder"
@@ -2809,6 +2875,7 @@
     "The doctors called it ___ because, after every test, they still could not find a cause.",
     "His ___ condition appeared for no known reason, so treatment focuses on easing the symptoms."
    ],
+   "hook": "IDIO-pathic: doctors feel like idiots: no idea what causes it.",
    "root": "path · disease",
    "clue": "A disease all its own, with no known cause",
    "parts": "idio (own) + path (disease) + -ic = disease of its own"
@@ -2848,6 +2915,7 @@
     "Washing your hands removes ___ bacteria that can make you sick.",
     "Most gut microbes are harmless, but a few ___ strains cause food poisoning."
    ],
+   "hook": "PATH-o-GERM-ic: a path of germs from sneeze to you.",
    "root": "path · disease",
    "clue": "Breeds disease; able to make you ill",
    "parts": "path (disease) + gen (birth) + -ic = disease-producing"
@@ -2882,6 +2950,7 @@
     "Without a word being said, he knew what she was thinking, as if by ___.",
     "The magician claimed to read minds by ___, with no signals and no tricks."
    ],
+   "hook": "TELE-pathy: a telephone call with no telephone, just brains.",
    "root": "path · feeling",
    "clue": "Feeling another's thoughts from far away",
    "parts": "tele (far) + path (feeling) + -y = feeling from afar"
@@ -2916,6 +2985,7 @@
     "The detective hunted a cold-blooded ___ whose crimes showed no remorse and no fear.",
     "The film's calm, smiling ___ planned every dangerous move without a flicker of conscience."
    ],
+   "hook": "PSYCHO-path: smiles, sharpens the knife and feels nothing.",
    "root": "path · disease",
    "clue": "Someone with a sick mind and no conscience",
    "parts": "psycho (mind) + path (disease) = diseased mind"
@@ -2950,6 +3020,7 @@
     "A true ___, she had shelves in every room and bought books faster than she could read them.",
     "The ___ spent every Saturday browsing second-hand bookshops for first editions."
    ],
+   "hook": "Biblio-PILE: a pile of books where the bed was.",
    "root": "phile · lover",
    "clue": "A lover and collector of books",
    "parts": "biblio (book) + phile (lover) = book lover"
@@ -2983,7 +3054,8 @@
    "gaps": [
     "Married men who ___ risk losing their families, as he learned when his wife found the texts.",
     "The king was known to ___ shamelessly, with a new mistress every season."
-   ]
+   ],
+   "hook": "PHIL-AND-HER: Phil and her, and her, and her too."
   },
   {
    "w": "philatelist",
@@ -3006,6 +3078,7 @@
     "The ___ peered through a magnifier at a rare penny stamp, hardly daring to touch it.",
     "As a keen ___, Grandpa kept albums of stamps from every country in the world."
    ],
+   "hook": "PHIL-AT-LIST: Phil's at his list of rare stamps.",
    "root": "phil · loving",
    "clue": "Loves and collects postage stamps",
    "parts": "phil (loving) + atel (tax-free) + -ist = lover of stamps"
@@ -3053,6 +3126,7 @@
     "When the rain ruined the picnic, Dad was ___ about it: 'These things happen,' he shrugged.",
     "She took the rejection in a ___ way, saying there would be other jobs."
    ],
+   "hook": "PHIL-OH-SO calm: car's gone, Phil shrugs, \"That's life.\"",
    "root": "philo · loving",
    "clue": "Wisdom-loving, so calm about setbacks",
    "parts": "philo (loving) + soph (wisdom) + -ical = loving wisdom"
@@ -3087,6 +3161,7 @@
     "We booked front-row seats to hear the city's ___ play Beethoven.",
     "The ___ rehearsed all week, a hundred musicians and a conductor filling the concert hall."
    ],
+   "hook": "FULL-HARMONIC: ninety players in full harmony.",
    "root": "phil · loving",
    "clue": "An orchestra named for loving harmony",
    "parts": "phil (loving) + harmon (harmony) + -ic = loving harmony"
@@ -3117,6 +3192,7 @@
     "The ___ spent thousands on a turntable and speakers so his music would sound perfect.",
     "Being a fussy ___, he insisted on playing vinyl records through valve amplifiers."
    ],
+   "hook": "AUDIO-phile: spent his whole house deposit on speakers.",
    "root": "phile · lover",
    "clue": "A lover of top-quality sound systems",
    "parts": "audio (sound) + phile (lover) = sound lover"
@@ -3147,6 +3223,7 @@
     "A confirmed ___, she drank tea at four, loved cricket and dreamed of visiting every English cathedral.",
     "As an ___ who adored Dickens and the royal family, he watched every British costume drama."
    ],
+   "hook": "ANGLO-phile: sips tea in a bowler hat, in Ohio.",
    "root": "phile · lover",
    "clue": "A lover of England and its ways",
    "parts": "anglo (English) + phile (lover) = lover of the English"
@@ -3185,6 +3262,7 @@
     "The ___ queued overnight for the festival and could name every director of the classics.",
     "Her flatmate, a true ___, owned five hundred DVDs and argued about movies for hours."
    ],
+   "hook": "CINE-phile: lives at the CINEma, sleeps in row F.",
    "root": "phile · lover",
    "clue": "A passionate lover of the movies",
    "parts": "cine (cinema) + phile (lover) = film lover"
@@ -3210,6 +3288,7 @@
     "Because of ___, even a small cut can bleed for hours, since the blood fails to clot.",
     "The boy inherited ___ from his mother, so he must avoid rough contact sports."
    ],
+   "hook": "Hae-MO-philia: one paper cut, and Mo won't stop bleeding.",
    "root": "phil · fondness, tendency",
    "clue": "A tendency to bleed: blood won't clot",
    "parts": "haemo (blood) + phil (tendency) + -ia = tendency to bleed"
@@ -3261,6 +3340,7 @@
     "The ___ millionaire donated a new wing to the children's hospital and asked for no credit.",
     "Her ___ spirit led her to give away much of her pay to local charities every year."
    ],
+   "hook": "PHIL-anthropic: Phil gives away his lunch, coat and house.",
    "root": "phil · loving",
    "clue": "Loving humankind, so generous in helping",
    "parts": "phil (loving) + anthrop (human) + -ic = loving humankind"
@@ -3291,6 +3371,7 @@
     "A wristwatch on a Roman soldier in the film was a glaring ___.",
     "Using a typewriter in a modern office is a bit of an ___, like a horse and cart on the freeway."
    ],
+   "hook": "A Roman soldier checks his wristwatch: an ana-CHRON-ism!",
    "root": "chron · time",
    "clue": "Something placed in the wrong time",
    "parts": "ana- (against) + chron (time) + -ism = against time"
@@ -3321,6 +3402,7 @@
     "Meeting my old friend in a foreign city on the day I was thinking of her felt like pure ___.",
     "It was a strange ___ that both of us bought the same unusual book on the same day."
    ],
+   "hook": "SYNC-hronicity: you think of Mum; the phone rings. In sync!",
    "root": "chron · time",
    "clue": "A meaningful match of events in time",
    "parts": "syn- (together) + chron (time) + -icity = together in time"
@@ -3368,6 +3450,7 @@
     "The divers' ___ movements, every arm rising at exactly the same time, earned perfect scores.",
     "In a ___ class call, everyone must log in at the same time, unlike recorded lessons."
    ],
+   "hook": "SYNC-hronous: forty dancers' legs kick in sync.",
    "root": "chron · time",
    "clue": "Running together in time, at the same rate",
    "parts": "syn- (together) + chron (time) + -ous = together in time"
@@ -3410,6 +3493,7 @@
     "The monk's ___ listed every flood, famine and coronation of the century year by year.",
     "Her blog is a ___ of the year she spent cycling around Australia, entry by entry."
    ],
+   "hook": "The town CHRONICLE: \"Monday, cow escaped. Tuesday, cow found.\"",
    "root": "chron · time",
    "clue": "A record that follows events through time",
    "parts": "chron (time) + -icle = record of the times"
@@ -3444,6 +3528,7 @@
     "Sailors relied on an exact ___ at sea to work out their longitude.",
     "The Swiss firm's ___ passed the strictest test for precision timekeeping."
    ],
+   "hook": "CHRONO-METER: a clock so exact it sneers at your watch.",
    "root": "chrono · time",
    "clue": "Measures time with great precision",
    "parts": "chrono (time) + meter (measure) = time measurer"
@@ -3490,7 +3575,8 @@
    "gaps": [
     "The mayor handed the contract to an old ___ rather than the best bidder.",
     "The boss promoted his drinking ___, who knew nothing about the job."
-   ]
+   ],
+   "hook": "CROW-ny: two old crows sharing the stolen shiny bits."
   },
   {
    "w": "chronology",
@@ -3526,6 +3612,7 @@
     "To write the biography, she had to sort the letters into a clear ___ of what happened when.",
     "The detective rebuilt the ___ of the night, minute by minute, from the first call to the last."
    ],
+   "hook": "Egg, chick, hen, soup: a sad CHRONOLOGY.",
    "root": "chrono · time",
    "clue": "Events set out in their order in time",
    "parts": "chrono (time) + -logy (account) = account of time"
@@ -3560,6 +3647,7 @@
     "Before the dance, the performers ___ their steps so everyone landed together.",
     "Please ___ your phone's clock with the shared timer so we all start on the same second."
    ],
+   "hook": "SYNC-hronise: \"Watches, lads. Three, two, one... now!\"",
    "root": "chron · time",
    "clue": "Make things keep the same time",
    "parts": "syn- (together) + chron (time) + -ise = make one in time"
@@ -3585,6 +3673,7 @@
     "The ___ on his wrist let him time the boiling egg without a kitchen timer.",
     "The racing driver wore a ___ so he could time each lap with a button at the side of the watch."
    ],
+   "hook": "CHRONOGRAPH: a runner's watch: click to start, click to stop.",
    "root": "chrono · time",
    "clue": "A watch that records time like a stopwatch",
    "parts": "chrono (time) + graph (record) = time recorder"
@@ -3632,6 +3721,7 @@
     "The ___ cough kept him awake month after month, long past the point of any passing cold.",
     "Her ___ back trouble, lasting years and flaring up again and again, meant she planned every trip around it."
    ],
+   "hook": "A CHRONIC cough: he's been CROAKing since 1997.",
    "root": "chron · time",
    "clue": "Lasting a long time, or always coming back",
    "parts": "chron (time) + -ic (of) = of long time"
@@ -3667,6 +3757,7 @@
     "In the fantasy novel, the kingdom was a ___ where whoever owned the most gold made the laws.",
     "In the city-state, only the richest families held office, a ___ in all but name."
    ],
+   "hook": "PLUTO-cracy: rich enough to buy Pluto, so they rule.",
    "root": "cracy · rule",
    "clue": "Government in the hands of the rich",
    "parts": "pluto (wealth) + cracy (rule) = rule by wealth"
@@ -3692,6 +3783,7 @@
     "Under the ___, the dictator and his friends emptied the treasury into private bank accounts.",
     "In the novel's ___, the rulers siphon the nation's riches into secret offshore accounts while the people starve."
    ],
+   "hook": "KLEPT-ocracy: the leaders who KEPT the nation's money.",
    "root": "cracy · rule",
    "clue": "Government by thieves who loot the state",
    "parts": "klepto (thief) + cracy (rule) = rule by thieves"
@@ -3735,6 +3827,7 @@
     "The ___ bought the newspaper, the stadium and the mayor's ear with his vast fortune.",
     "He was a ___ whose bulging wallet gave him more say in town than any elected official."
    ],
+   "hook": "PLUTO-crat: a fat cat whose wallet runs the town.",
    "root": "crat · ruler",
    "clue": "A rich person whose money makes them rule",
    "parts": "pluto (wealth) + crat (ruler) = wealth ruler"
@@ -3769,6 +3862,7 @@
     "In the old ___, priests wrote the laws and claimed they ruled in the name of God.",
     "Under the ___, the temple's clergy decided everything from taxes to marriage, quoting scripture."
    ],
+   "hook": "THEE-ocracy: \"God commands THEE,\" says the priest on the throne.",
    "root": "cracy · rule",
    "clue": "Government by priests in the name of God",
    "parts": "theo (god) + cracy (rule) = rule by god"
@@ -3812,6 +3906,7 @@
     "Under the ___, one emperor made every decision, and nobody could question him.",
     "The company was run as an ___: the founder alone decided everything and never consulted anyone."
    ],
+   "hook": "AUTO-cracy: one man drives the auto; nobody else steers.",
    "root": "cracy · rule",
    "clue": "Total power held by one person alone",
    "parts": "auto (self) + cracy (rule) = rule by oneself"
@@ -3855,6 +3950,7 @@
     "Born into the ___, he had a title, a country estate and a butler.",
     "In the 1700s, dukes and earls, the nation's ___, looked down on merchants."
    ],
+   "hook": "ARISTO-CATS: posh cats, pearl collars, a very old family.",
    "root": "cracy · rule",
    "clue": "Rule of the best: the noble upper class",
    "parts": "aristo (best) + cracy (rule) = rule by the best"
@@ -3889,6 +3985,7 @@
     "Getting the permit meant forty forms, nine stamps and endless ___.",
     "The council's ___ was so tangled that fixing one pothole took seven offices and a year."
    ],
+   "hook": "BUREAU-cracy: a bureau stuffed with forms about forms.",
    "root": "cracy · rule",
    "clue": "Rule from the desk: officials and red tape",
    "parts": "bureau (desk, office) + cracy (rule) = rule by desk"
@@ -3919,6 +4016,7 @@
     "In a true ___, the best-qualified person gets the job, not the boss's nephew.",
     "The school prided itself on being a ___, where promotion rewards talent and hard work."
    ],
+   "hook": "MERIT-ocracy: MERIT badges pick the boss, not Daddy.",
    "root": "cracy · rule",
    "clue": "Power earned by ability and hard work",
    "parts": "merito (merit) + cracy (rule) = rule by merit"
@@ -3944,6 +4042,7 @@
     "In the village ___, only the oldest elders could make decisions, and no one under seventy had a say.",
     "Critics called the council a ___ because every member was over eighty."
    ],
+   "hook": "GERRY-ontocracy: Gerry's 94, and he's the youngest minister.",
    "root": "cracy · rule",
    "clue": "Government by the elderly",
    "parts": "geronto (old man) + cracy (rule) = rule by the old"
@@ -3969,6 +4068,7 @@
     "In a ___, engineers and scientists would run the country instead of career politicians.",
     "The city's new ___ put its planning in the hands of trained experts rather than popular figures."
    ],
+   "hook": "TECH-nocracy: the TECH team runs the country. Restart it.",
    "root": "cracy · rule",
    "clue": "Government run by skilled experts",
    "parts": "techno (skill) + cracy (rule) = rule by skill"
@@ -3999,6 +4099,7 @@
     "Five families owned every mine and mill, so the town was an ___ in all but name.",
     "Power sat with a handful of generals, a small ruling clique: an ___."
    ],
+   "hook": "OLLY-garchy: Olly and four rich mates run everything.",
    "root": "arch · rule",
    "clue": "Rule held by a few powerful people",
    "parts": "olig (few) + arch (rule) + -y = rule by the few"
@@ -4029,6 +4130,7 @@
     "'Thou art' is an ___ that today sounds like Shakespeare, not everyday talk.",
     "A word like 'whilst' can read as an ___ in modern emails, a leftover from older English."
    ],
+   "hook": "ARK-aism: a word so old it sailed on the ark.",
    "root": "archa · ancient",
    "clue": "A word or style from long-gone times",
    "parts": "archa (ancient) + -ism (usage) = an ancient usage"
@@ -4063,6 +4165,7 @@
     "In the army's ___, a corporal answers to a sergeant, who answers to a captain.",
     "A chicken flock has a pecking-order ___: the top hen eats first, the bottom hen last."
    ],
+   "hook": "HIGHER-archy: each boss sits higher than the last.",
    "root": "arch · rule",
    "clue": "Rule in ranks, from top to bottom",
    "parts": "hier (sacred) + arch (rule) + -y = sacred rule"
@@ -4102,6 +4205,7 @@
     "In the tribe's ___, women led the clan and passed property from mother to daughter.",
     "Our family is a ___: Gran makes every decision and her daughters carry them out."
    ],
+   "hook": "MATRI-archy: Mum's mum is in charge. Sit up straight!",
    "root": "arch · rule",
    "clue": "Society where mothers and women rule",
    "parts": "matri (mother) + arch (rule) + -y = rule by mothers"
@@ -4140,6 +4244,7 @@
     "Sherlock Holmes is the ___ of the brilliant detective: every later sleuth copies him.",
     "The wise old wizard is a classic story ___, a figure who appears in myths around the world."
    ],
+   "hook": "Arche-TYPE: type \"wizard\" and up pops beard, hat, staff.",
    "root": "arch · first, original",
    "clue": "The first model all others copy",
    "parts": "arch (first) + type (model) = the first model"
@@ -4191,6 +4296,7 @@
     "The law's ___ wording, full of 'hereby' and 'whereof', is baffling to modern readers.",
     "That ___ cash register, probably a century old, still rings with a bell."
    ],
+   "hook": "Ar-CAKE-ic: a cake so old it's a fossil.",
    "root": "archa · ancient",
    "clue": "Old-fashioned, as if from ancient days",
    "parts": "archa (ancient) + -ic (of) = of ancient times"
@@ -4215,7 +4321,8 @@
    "gaps": [
     "The ___ stretched across the sea, hundreds of small islands in a chain.",
     "We spent a fortnight island-hopping across the ___, sailing from one tiny isle to the next."
-   ]
+   ],
+   "hook": "Archi-PELICAN-go: a pelican hops from island to island."
   },
   {
    "w": "anarchy",
@@ -4260,6 +4367,7 @@
     "When the teacher left the room, the classroom descended into ___: paper planes, shouting, no rules.",
     "With no police or government, the city slipped into ___, and looters ran free."
    ],
+   "hook": "AN-ARK-y: an ark with no Noah. Lions loose!",
    "root": "arch · ruler",
    "clue": "No ruler at all, so lawless chaos",
    "parts": "an- (without) + arch (ruler) + -y = having no ruler"
@@ -4299,6 +4407,7 @@
     "In the old ___, the crown passed from the dying king to his eldest daughter.",
     "Britain is a ___, with a king as its head of state."
    ],
+   "hook": "MON-ARCH-y: one crown passes under the arch, everyone bows.",
    "root": "arch · rule",
    "clue": "Rule by one person: a king or queen",
    "parts": "mon (one) + arch (rule) + -y = rule by one"
@@ -4334,6 +4443,7 @@
     "In the old ___, the eldest father ran the household and men held every office.",
     "The sociologist studied how a ___ passes land and authority down through the male line."
    ],
+   "hook": "PAY-triarchy: men hold the pay, the keys, the say.",
    "root": "arch · rule",
    "clue": "Father rule: a society run by men",
    "parts": "patri (father) + arch (rule) + -y = rule by fathers"
@@ -4373,6 +4483,7 @@
     "She wrote the wedding invitations in elegant ___ with a broad-nibbed pen.",
     "Japanese ___ uses a brush and ink to turn single characters into art."
    ],
+   "hook": "CALLI-graphy: Callie's shopping list looks fit for a king.",
    "root": "graph · writing",
    "clue": "Writing made beautiful, as an art",
    "parts": "calli (beautiful) + graph (writing) + -y = beautiful writing"
@@ -4411,6 +4522,7 @@
     "'Less is more' is an ___, a short saying that's quick, clever and easy to remember.",
     "The poet could fit a whole joke into one ___, a single sharp line."
    ],
+   "hook": "Epi-GRAM: a gram of words, a ton of wit.",
    "root": "gram · writing",
    "clue": "A witty line short enough to inscribe",
    "parts": "epi- (upon) + gram (writing) = an inscription"
@@ -4436,6 +4548,7 @@
     "The novel opens with a line of poetry as an ___ before chapter one.",
     "He chose a quote from an old song as the ___ at the front of his book."
    ],
+   "hook": "EPIC-graph: an epic quote to open the book.",
    "root": "graph · writing",
    "clue": "Words written atop a book's opening",
    "parts": "epi- (upon) + graph (writing) = writing on top"
@@ -4466,6 +4579,7 @@
     "The biography was pure ___: it showed the founder as a saint and never mentioned his faults.",
     "Critics called the film a ___ because it worshipped its hero and ignored every flaw."
    ],
+   "hook": "HAG-iography: an old hag written up as a saint.",
    "root": "graph · writing",
    "clue": "A life story written as if of a saint",
    "parts": "hagio (holy) + graph (writing) + -y = writing on saints"
@@ -4491,6 +4605,7 @@
     "The ___ spent decades compiling definitions and tracing the origins of words for the new dictionary.",
     "A good ___ decides which new words, like 'selfie', earn a place on the page."
    ],
+   "hook": "LEXI-cographer: Lexi spent all of March defining \"marzipan\".",
    "root": "graph · write",
    "clue": "Writes down all the words of a language",
    "parts": "lexico (words) + graph (write) + -er (one who) = word writer"
@@ -4525,6 +4640,7 @@
     "He published a 200-page ___ devoted entirely to one species of moth.",
     "Her ___ on a single medieval bridge ran to three hundred pages."
    ],
+   "hook": "MONO-graph: 400 pages on one single beetle.",
    "root": "graph · writing",
    "clue": "Writing on one single subject, in depth",
    "parts": "mono (one) + graph (writing) = writing on one thing"
@@ -4560,6 +4676,7 @@
     "English ___ is a nightmare: 'through', 'though' and 'tough' look alike but sound different.",
     "The new ___ changed how the language's words are written, dropping silent letters."
    ],
+   "hook": "OUGHT-ography: how each word ought to be spelt.",
    "root": "graph · writing",
    "clue": "Correct writing: how words are spelt",
    "parts": "ortho (correct) + graph (writing) + -y = correct writing"
@@ -4590,6 +4707,7 @@
     "The pop video's ___ had forty dancers moving in perfect formation.",
     "She won an award for the ___ of the ballet, designing every step and leap."
    ],
+   "hook": "CHORE-ography: turning the chores into dance steps.",
    "root": "graph · writing",
    "clue": "Dance steps, written out and designed",
    "parts": "choreo (dance) + graph (writing) + -y = dance writing"
@@ -4624,6 +4742,7 @@
     "Her degree in ___ taught her to draw accurate maps from satellite photos.",
     "Early ___ was full of guesswork, with sea monsters sketched where mapmakers lacked data."
    ],
+   "hook": "CART-ography: someone draws the map before the cart leaves.",
    "root": "graph · drawing",
    "clue": "Drawing up charts of the land",
    "parts": "carto (chart, map) + graph (drawing) + -y = map drawing"
@@ -4662,6 +4781,7 @@
     "The hikers studied the ___ of the valley: steep ridges, deep gullies and a flat plain.",
     "The region's rugged ___ makes road building expensive, with hills and ravines everywhere."
    ],
+   "hook": "TOP-ography: mapping the TOPS, dips and bumps your legs feel.",
    "root": "graph · describing",
    "clue": "Describing a place: its hills, dips and rivers",
    "parts": "topo (place) + graph (describing) + -y = describing a place"
@@ -4713,6 +4833,7 @@
     "The jelly slid out of the mould as an ___ blob with no clear shape.",
     "His ___ plan had no clear form: just a vague idea that the team should 'do something big'."
    ],
+   "hook": "A-MORPH-ous: a jelly left out in the sun.",
    "root": "morph · form",
    "clue": "Having no clear shape at all",
    "parts": "a- (without) + morph (form) + -ous = without form"
@@ -4738,6 +4859,7 @@
     "In 'unhappiness', the word breaks into 'un-', 'happi' and '-ness', and each part is a ___.",
     "The '-s' in 'dogs' is a ___: the smallest piece that carries meaning, here 'more than one'."
    ],
+   "hook": "MORPHEME: \"un\", \"break\", \"able\": the LEGO bricks of a word.",
    "root": "morph · form",
    "clue": "The smallest meaningful form in a word",
    "parts": "morph (form) + -eme (unit) = unit of form"
@@ -4772,6 +4894,7 @@
     "Cartoon mice that wear clothes and cook dinner are ___ animals given people's habits.",
     "The ___ train in the children's show had a face, a smile and a name."
    ],
+   "hook": "ANT-hropomorphic: an ant in a waistcoat, paying taxes.",
    "root": "morph · form",
    "clue": "Given a human shape or human traits",
    "parts": "anthropo (human) + morph (form) + -ic = human-formed"
@@ -4805,7 +4928,8 @@
    "gaps": [
     "In the video, the cat's face slowly begins to ___ into a dog's, frame by frame.",
     "The software lets you ___ one photo into another with a smooth blend."
-   ]
+   ],
+   "hook": "MORE-F: more fur, more fangs: he MORPHs into a wolf."
   },
   {
    "w": "morphology",
@@ -4837,6 +4961,7 @@
     "A biologist studies the ___ of a beetle: the form and structure of its wings, legs and shell.",
     "Word ___ looks at how prefixes and suffixes build up a word's structure."
    ],
+   "hook": "MORPH-ology: studying why fish are shaped like fish.",
    "root": "morph · form",
    "clue": "The study of shapes and structure",
    "parts": "morph (form) + -ology (study) = study of form"
@@ -4871,6 +4996,7 @@
     "His ___ years in a tiny village shaped who he became as an adult.",
     "Those first months as an apprentice were ___: they set the habits that guided her whole career."
    ],
+   "hook": "FORM-ative: young as wet clay; one teacher left her fingerprints.",
    "root": "form · shape",
    "clue": "Deeply shaping who you become",
    "parts": "form (shape) + -ative (tending to) = shaping"
@@ -4901,6 +5027,7 @@
     "The two networks are ___: label the dots differently and the maps are exactly the same shape.",
     "Chemists showed the two crystals were ___, with the same structure despite different ingredients."
    ],
+   "hook": "I-SO-morphic: \"I so match you!\" said the identical shape.",
    "root": "morph · form",
    "clue": "Equal in shape or structure",
    "parts": "iso (equal) + morph (form) + -ic = of equal form"
@@ -4939,6 +5066,7 @@
     "A caterpillar will ___ into a butterfly inside its cocoon.",
     "Over a single summer the shy teen seemed to ___ into a confident leader."
    ],
+   "hook": "MET-amorphose: frog MET princess, one kiss, and poof: a prince.",
    "root": "morph · form",
    "clue": "Change into a wholly new shape",
    "parts": "meta- (change) + morph (form) + -ose = change form"
@@ -4969,6 +5097,7 @@
     "After surgery, the nurse gave him ___ for the pain: a powerful opium-based drug.",
     "Soldiers in old battlefield hospitals were given ___, a drug made from opium, to dull their agony."
    ],
+   "hook": "MORE-FINE: one injection and the broken leg feels MORE FINE.",
    "root": "morph · Morpheus, dream god",
    "clue": "Opium drug named for the god of dreams",
    "parts": "morph (Morpheus, dream god) + -ine (chemical) = dream drug"
@@ -4994,6 +5123,7 @@
     "Peacocks show ___, with showy males and plain females differing in the same species.",
     "Sexual ___ is why the male lion has a mane while the lioness doesn't."
    ],
+   "hook": "DI-MORPH-ism: one bird, two forms: dazzling peacock, drab peahen.",
    "root": "morph · form",
    "clue": "Two different shapes in one species",
    "parts": "di- (two) + morph (form) + -ism = having two forms"
@@ -5032,6 +5162,7 @@
     "Vitamin pills are no ___ for every illness, whatever the advert says.",
     "Many believed the herbal tonic was a ___, a miracle cure that fixed every ailment."
    ],
+   "hook": "Pana-SEE-YA: \"See ya!\" say all your illnesses.",
    "root": "pan · all",
    "clue": "A remedy for everything that ails",
    "parts": "pan (all) + acea (cure) = cure-all"
@@ -5083,6 +5214,7 @@
     "When the fire alarm went off, ___ broke out as everyone shouted and ran for the doors.",
     "The kids' party was sheer ___: screaming, balloons popping and cake everywhere."
    ],
+   "hook": "PANDA-monium: forty pandas loose in the supermarket.",
    "root": "pan · all",
    "clue": "All the demons loose: wild uproar",
    "parts": "pan (all) + demon (demons) + -ium = place of all demons"
@@ -5121,6 +5253,7 @@
     "The parade featured a ___ of costumes, floats, bands and fireworks.",
     "The royal wedding displayed the whole ___ of tradition, with horses, uniforms and gold carriages."
    ],
+   "hook": "PAN-oply: every pan in the shop, gleaming on hooks.",
    "root": "pan · all",
    "clue": "Every weapon at once: a full array",
    "parts": "pan (all) + oply (arms) = full suit of arms"
@@ -5167,6 +5300,7 @@
     "The reviewer's gushing ___ praised the singer in lavish, glowing words for three pages.",
     "His speech was a ___ to his teacher, a long lavish tribute to her brilliance."
    ],
+   "hook": "Pane-LYRIC: lyrics praising you from start to finish.",
    "root": "pan · all",
    "clue": "Speech to all assembled, lavish in praise",
    "parts": "pan (all) + egyric (assembly) = before the whole assembly"
@@ -5192,6 +5326,7 @@
     "Zeus and Athena belonged to the Greek ___, the whole family of ancient gods.",
     "The tribe's ___ included a sun god, a river goddess and a trickster fox."
    ],
+   "hook": "PAN-THE-ON: Zeus has the pan on; every god's at dinner.",
    "root": "pan · all",
    "clue": "Every god of a people, all together",
    "parts": "pan (all) + theon (gods) = of all gods"
@@ -5222,6 +5357,7 @@
     "The ___ spread across every continent, closing borders and schools worldwide.",
     "Unlike a local outbreak, a ___ sweeps the whole globe."
    ],
+   "hook": "PAN-demic: PANic! The whole world is coughing.",
    "root": "pan · all",
    "clue": "A disease reaching all people, worldwide",
    "parts": "pan (all) + dem (people) + -ic = of all people"
@@ -5260,6 +5396,7 @@
     "From the summit we looked out on a sweeping ___ of valleys, lakes and distant peaks.",
     "The camera swung slowly to capture the full ___ of the harbour, from bridge to beach."
    ],
+   "hook": "PAN the camera: a PAN-orama, mountains from edge to edge.",
    "root": "pan · all",
    "clue": "A view of everything all around",
    "parts": "pan (all) + orama (view) = view of all"
@@ -5285,6 +5422,7 @@
     "The prison was built as a ___, with a central tower that let one guard watch every cell.",
     "Philosophers use the ___ as an image of constant surveillance, a jail where inmates never know who is watching."
    ],
+   "hook": "Pan-OPTIC-on: a prison where one OPTIC eye sees every cell.",
    "root": "pan · all",
    "clue": "A jail where every cell can be watched",
    "parts": "pan (all) + optic (seeing) + -on = all-seeing"
@@ -5319,6 +5457,7 @@
     "The silent actor played an entire fishing trip as ___, with only gestures and faces.",
     "Locked in a glass box, the street performer's ___ made the crowd believe in the invisible walls."
    ],
+   "hook": "PANTO-MIME: a mime tells you his pants are on fire.",
    "root": "panto · all",
    "clue": "Acting out all of a story without words",
    "parts": "panto (all) + mime (mimic) = mimic of all"
@@ -5349,6 +5488,7 @@
     "Her ___ held that God was not apart from nature: every tree and river was divine.",
     "To someone who follows ___, the forest itself is God, not a separate creator."
    ],
+   "hook": "PAN-THEISM: God's in the PAN, the tree and the puddle.",
    "root": "pan · all",
    "clue": "Belief that God is everything in nature",
    "parts": "pan (all) + the (god) + -ism = all is god"
@@ -5379,6 +5519,7 @@
     "Saying a pet 'went to a farm upstate' is a ___ for something much sadder.",
     "'Between jobs' is a polite ___ people use to avoid saying 'unemployed'."
    ],
+   "hook": "YOU-phemism: to spare you: \"Rex went to a farm.\"",
    "root": "phem · speech",
    "clue": "Gentle speech for a harsh thing",
    "parts": "eu- (good) + phem (speech) + -ism = speaking well"
@@ -5429,7 +5570,8 @@
    "gaps": [
     "When the final whistle blew, ___ swept the stadium: strangers hugged and cried with joy.",
     "She felt a giddy ___ after finishing the marathon, floating on happiness for hours."
-   ]
+   ],
+   "hook": "YOU-FOUR-ia: you four just won the lottery!"
   },
   {
    "w": "eugenics",
@@ -5452,6 +5594,7 @@
     "Historians condemn ___, the discredited idea of breeding better people by controlling who has children.",
     "In the early 1900s, ___ was taught as science, though it's now rejected as cruel and false."
    ],
+   "hook": "Deciding whose GENES count: eu-GEN-ics, science's ugly mistake.",
    "root": "gen · birth",
    "clue": "A discredited bid to breed better births",
    "parts": "eu- (good) + gen (birth) + -ics (study) = good birth"
@@ -5499,6 +5642,7 @@
     "The family dinner was ___: nobody spoke, doors slammed and the whole thing broke down.",
     "Our ___ photocopier jams every second page and needs a whack to start."
    ],
+   "hook": "DYS-FUNCTION-al: the toaster only freezes bread.",
    "root": "dys · bad",
    "clue": "Working badly, not as it should",
    "parts": "dys (bad) + functional (working) = working badly"
@@ -5542,6 +5686,7 @@
     "Aristotle taught that real ___ comes not from pleasure but from living a life of virtue.",
     "He measured success not in money but in ___, a settled, lasting contentment with how he'd lived."
    ],
+   "hook": "YOU'D-DIE without MOANIN': no regrets, a life well lived.",
    "root": "daimon · spirit",
    "clue": "Blessed with a good spirit: a life well lived",
    "parts": "eu- (good) + daimon (spirit) + -ia = good spirit"
@@ -5567,6 +5712,7 @@
     "The vet suggested ___ for the suffering old dog, an end without pain.",
     "The family agonised before choosing ___ for their cat, who was in constant pain with no hope of recovery."
    ],
+   "hook": "EUTHANASIA: the vet's gentle needle, an old dog's pain over.",
    "root": "thanas · death",
    "clue": "A gentle, painless death for the very ill",
    "parts": "eu- (good) + thanas (death) + -ia = a good death"
@@ -5610,6 +5756,7 @@
     "A vague ___ settled over her: nothing was wrong exactly, but nothing felt right either.",
     "He described the ___ of those grey winter months as a constant low unease with life."
    ],
+   "hook": "DYS-phoria: DISlikes today, DISlikes tomorrow, can't say why.",
    "root": "dys · bad",
    "clue": "Bearing things badly: deep unease",
    "parts": "dys (bad) + phoria (bearing) = bearing badly"
@@ -5661,6 +5808,7 @@
     "The ___ old waiter scowled at every customer and grumbled about the soup.",
     "Dad was in a ___ mood, grumbling and snapping all through breakfast."
    ],
+   "hook": "Dys-PEP-tic: no PEP, sore stomach, snaps at the waiter.",
    "root": "dys · bad",
    "clue": "Bad digestion, so grumpy and irritable",
    "parts": "dys (bad) + peptic (digestion) = badly digesting"
@@ -5695,6 +5843,7 @@
     "The novel imagines a ___ where cameras watch everyone and smiling is mandatory.",
     "In the film's grim ___, the air is poisoned and citizens queue for rations."
    ],
+   "hook": "Dys-TOP-ia: robots on top, humans queue for air.",
    "root": "dys · bad",
    "clue": "A bad place: a society gone awful",
    "parts": "dys (bad) + topia (place) = bad place"
@@ -5733,6 +5882,7 @@
     "The street ___ stood on a crate preaching to commuters about his faith.",
     "She became an ___ for cycling, urging every colleague to ditch their cars."
    ],
+   "hook": "E-VAN-gelist: shouts the good news from his van.",
    "root": "angel · messenger",
    "clue": "A messenger of good news for a faith",
    "parts": "ev- (good) + angel (messenger) + -ist = bringer of good news"
@@ -5784,6 +5934,7 @@
     "A ___ of car horns, jackhammers and shouting greeted us as we stepped out of the station.",
     "The orchestra tuning up produced a ___ of squeaks, honks and clashing notes."
    ],
+   "hook": "Ca-COUGH-ony: coughs, car alarms and a dropped drum kit.",
    "root": "phon · sound",
    "clue": "Bad sound: harsh, jarring noise",
    "parts": "caco (bad) + phon (sound) + -y = bad sound"
@@ -5809,6 +5960,7 @@
     "'Pair', 'pear' and 'pare' are each a ___ of the others.",
     "'Knight' and 'night' are a ___ pair, spelt differently but sounding exactly alike."
    ],
+   "hook": "Homo-PHONE: on the phone, \"flower\" and \"flour\" sound alike.",
    "root": "phone · sound",
    "clue": "Same sound, different word",
    "parts": "homo (same) + phone (sound) = same sound"
@@ -5839,6 +5991,7 @@
     "The choir's ___ wove four separate tunes together so each line stood out.",
     "In Renaissance ___, several independent melodies sing at once, rather than one tune with chords."
    ],
+   "hook": "POLLY-phony: four parrots sing four tunes, and it works.",
    "root": "phon · voice",
    "clue": "Many voices, each with its own tune",
    "parts": "poly (many) + phon (voice) + -y = many voices"
@@ -5864,6 +6017,7 @@
     "Her Year 1 teacher used ___ to show how the letters 'c-a-t' make the sounds of 'cat'.",
     "Kids learn to read by ___, sounding out each letter instead of memorising whole words."
    ],
+   "hook": "PHON-ics: \"c-a-t, cat!\" The sounds teach you to read.",
    "root": "phon · sound",
    "clue": "Learning to read by letter sounds",
    "parts": "phon (sound) + -ics (study) = study of sounds"
@@ -5898,6 +6052,7 @@
     "The coach bellowed through a ___ so the players at the far end could hear.",
     "A cone-shaped ___ made the guide's voice carry across the noisy crowd."
    ],
+   "hook": "MEGA-PHONE: turns \"excuse me\" into \"EXCUSE ME!\"",
    "root": "phone · voice",
    "clue": "A cone that makes a voice big and loud",
    "parts": "mega (great) + phone (voice) = great voice"
@@ -5923,6 +6078,7 @@
     "In her ___ course she studied which speech sounds a language uses and how they pattern.",
     "Japanese ___ has no 'th' sound, which explains why learners find the English 'think' hard."
    ],
+   "hook": "PHONE-ology: eavesdropping on a language's sounds, not gossip.",
    "root": "phon · sound",
    "clue": "Study of a language's sound system",
    "parts": "phon (sound) + -ology (study) = study of sound"
@@ -5958,6 +6114,7 @@
     "Nigeria and Kenya are among Africa's ___ countries, where English is a main language.",
     "Cafés near the beach catered to ___ tourists by posting menus in English."
    ],
+   "hook": "ANGLO-PHONE: every call starts \"hello\", never \"bonjour\".",
    "root": "phone · voice",
    "clue": "Speaking with an English voice",
    "parts": "anglo (English) + phone (voice) = English voice"
@@ -5983,6 +6140,7 @@
     "The word 'cat' has three ___: the sounds /k/, /a/ and /t/.",
     "Linguists note that 'b' and 'p' are separate ___ in English, since swapping them changes 'bat' to 'pat'."
    ],
+   "hook": "PHONE-me: swap one sound and \"phone me\" becomes \"loan me\".",
    "root": "phon · sound",
    "clue": "Smallest unit of speech sound",
    "parts": "phon (sound) + -eme (unit) = unit of sound"
@@ -6018,6 +6176,7 @@
     "In Quebec and parts of Africa, ___ communities use French at home, at school and at work.",
     "The ___ exchange student spoke only French, so we used simple words and gestures."
    ],
+   "hook": "FRANCO-PHONE: answers the phone with \"Bonjour?\"",
    "root": "phone · voice",
    "clue": "French-voiced, like most of Quebec",
    "parts": "franco (French) + phone (voice) = French voice"
@@ -6043,6 +6202,7 @@
     "The dictionary gives a ___ spelling in brackets to show how each word is pronounced.",
     "Spelling 'night' as 'nite' is a ___ spelling, matching how it actually sounds."
    ],
+   "hook": "PHONE-tic: spelt how it sounds: \"fuh-net-ik\".",
    "root": "phon · sound",
    "clue": "To do with speech sounds, or spelt by sound",
    "parts": "phon (sound) + -etic (of) = of sound"
@@ -6086,6 +6246,7 @@
     "Her ___ meant she saw no god, only nature, and she wasn't worried about prayer.",
     "Debating ___ at university, he argued that no deity exists and so prayer is pointless."
    ],
+   "hook": "A-theism: \"Anyone up there?\" \"Nope,\" he says.",
    "root": "the · god",
    "clue": "Without a god: belief none exists",
    "parts": "a- (without) + the (god) + -ism = without god"
@@ -6116,6 +6277,7 @@
     "After a degree in ___, he trained as a minister, studying scripture, doctrine and the nature of God.",
     "The seminary taught ___, a serious study of religious belief and doctrine."
    ],
+   "hook": "THEO-logy: Theo reads about God from breakfast to bedtime.",
    "root": "theo · god",
    "clue": "Study of God and religious belief",
    "parts": "theo (god) + -logy (study) = study of god"
@@ -6163,6 +6325,7 @@
     "The final concert was the ___ of her career, the very peak of everything she'd worked for.",
     "For fashion fans, that gown is the ___ of elegance, the perfect example of the style."
    ],
+   "hook": "Apothe-OH-sis: \"Ohhh!\" gasps the crowd. The perfect goal.",
    "root": "theo · god",
    "clue": "Raised to a god: the peak of something",
    "parts": "apo- (fully) + theo (god) + -sis = making a god"
@@ -6193,6 +6356,7 @@
     "Unlike belief in a single god, ___ welcomes many, one for the sea, one for war, one for the harvest.",
     "Ancient Greece practised ___, worshipping many gods such as Zeus, Hera and Apollo."
    ],
+   "hook": "POLY-theism: separate gods for rain, bread and lost keys.",
    "root": "the · god",
    "clue": "Belief in many gods",
    "parts": "poly (many) + the (god) + -ism = many gods"
@@ -6223,6 +6387,7 @@
     "Judaism, Christianity and Islam share ___: belief in one God.",
     "The pharaoh's brief experiment in ___ replaced the many Egyptian gods with a single sun god."
    ],
+   "hook": "MONO-theism: one God, one very full inbox of prayers.",
    "root": "the · god",
    "clue": "Belief in only one God",
    "parts": "mono (one) + the (god) + -ism = one god"
@@ -6248,6 +6413,7 @@
     "Philosophers wrote a ___ trying to explain how a good God can allow suffering.",
     "His essay on ___ asked why a loving God permits earthquakes and illness."
    ],
+   "hook": "The-ODD-icy: odd that a good God allows toothache? Explain.",
    "root": "theo · god",
    "clue": "Justifying God's goodness despite evil",
    "parts": "theo (god) + dicy (justice) = justice of god"
@@ -6287,6 +6453,7 @@
     "Most major religions rest on ___, the belief in a god or gods.",
     "For all its variety, ___ simply means believing in a god or gods, as opposed to believing in none."
    ],
+   "hook": "THE-ism: he's sure THE big one upstairs is real.",
    "root": "the · god",
    "clue": "Belief that some god exists",
    "parts": "the (god) + -ism (belief) = belief in god"
@@ -6326,6 +6493,7 @@
     "In the temple, offerings of flowers and rice were left at the feet of the ___.",
     "The sea ___ was said to calm storms if sailors prayed to her."
    ],
+   "hook": "DAY-ity: the god who switches on the day.",
    "root": "dei · god",
    "clue": "A divine being, god or goddess",
    "parts": "dei (god) + -ty (state) = godhood"
@@ -6351,6 +6519,7 @@
     "Followers of ___ meditated hoping for direct, mystical knowledge of God.",
     "Her interest in ___, a mystical path toward knowing the divine directly, led her to join a study circle."
    ],
+   "hook": "THEO-SOPHY: Theo and Sophy meditate until they see God.",
    "root": "theo · god",
    "clue": "Mystic wisdom about God, known directly",
    "parts": "theo (god) + sophy (wisdom) = wisdom of god"
@@ -6394,6 +6563,7 @@
     "Fans tend to ___ their favourite player, treating him as a god who can do no wrong.",
     "Ancient Romans would ___ their emperors after death, building temples to worship them."
    ],
+   "hook": "DAY-ify: one good day, and fans built him a temple.",
    "root": "dei · god",
    "clue": "Make into a god; worship as one",
    "parts": "dei (god) + -fy (make) = make a god"
@@ -6437,6 +6607,7 @@
     "The ___ whipped the crowd into a frenzy with lies about outsiders, never offering a real plan.",
     "Playing on the town's fears, the ___ shouted that the neighbouring suburb was to blame for everything."
    ],
+   "hook": "DEM-agogue: \"Blame DEM!\" he yells, and the mob cheers.",
    "root": "dem · the people",
    "clue": "Leads the people by stirring prejudice",
    "parts": "dem (people) + agogue (leader) = leader of the people"
@@ -6484,6 +6655,7 @@
     "Koalas are ___ to Australia; you won't find them in the wild anywhere else.",
     "Malaria is ___ in some tropical regions, where it is always present among the locals."
    ],
+   "hook": "END-emic: its home begins and ENDs on this island.",
    "root": "dem · the people",
    "clue": "At home among the people of one place",
    "parts": "en- (in) + dem (people) + -ic = in the people"
@@ -6519,6 +6691,7 @@
     "His speeches were pure ___: angry slogans and scapegoats instead of any facts.",
     "The talk-show host's ___ stirred the crowd with prejudice and lies until they were baying for blood."
    ],
+   "hook": "Demago-ROGUERY: a rogue, a microphone, an angry torchlit mob.",
    "root": "dem · the people",
    "clue": "The art of whipping up the people with lies",
    "parts": "dem (people) + agogu (leading) + -ery = leading the people"
@@ -6566,6 +6739,7 @@
     "The novel's ___ dialogue captured the everyday talk of dockworkers rather than polished English.",
     "She wrote in a ___ style, using ordinary street speech instead of formal language."
    ],
+   "hook": "\"Chuck us a chip, mate\": de-MOT-ic, how people really talk.",
    "root": "dem · the people",
    "clue": "Of ordinary people's everyday speech",
    "parts": "dem (people) + -otic (of) = of the people"
@@ -6591,6 +6765,7 @@
     "An expert in ___ tracked how the flu spread from suburb to suburb.",
     "Studying ___, she mapped how a stomach bug travelled through the town's schools."
    ],
+   "hook": "EPIDEMI-ology: who sneezed first? Playing detective on epidemics.",
    "root": "dem · the people",
    "clue": "Study of diseases spreading among people",
    "parts": "epi- (upon) + dem (people) + -ology = study of epidemics"
@@ -6620,7 +6795,8 @@
    "gaps": [
     "In the ancient myth, the ___ crafted the world from chaos, like a divine craftsman.",
     "The Gnostic idea of a ___ describes a lesser creator god who shapes the world."
-   ]
+   ],
+   "hook": "Demi-URGE: a god with the urge to build planets."
   },
   {
    "w": "demography",
@@ -6643,6 +6819,7 @@
     "Her degree in ___ involved studying birth rates, ageing and migration across the whole population.",
     "Experts in ___ predict the town's population will double, based on birth and migration figures."
    ],
+   "hook": "DEMO-GRAPHy: a GRAPH of everybody: births, ages, moves.",
    "root": "demo · the people",
    "clue": "Charting a population's numbers and makeup",
    "parts": "demo (people) + graph (writing) + -y = writing on people"
@@ -6677,6 +6854,7 @@
     "The new app aims to ___ investing, making it open to ordinary people, not just the rich.",
     "Cheap cameras helped ___ photography, putting it into everyone's hands."
    ],
+   "hook": "DEMOCRAT-ise: the king's private pool is now everyone's.",
    "root": "demo · the people",
    "clue": "Put in the people's hands; open to all",
    "parts": "demo (people) + crat (rule) + -ise = give rule to the people"
@@ -6711,6 +6889,7 @@
     "A flu ___ swept through the town, closing schools and filling the clinic within days.",
     "The disease raced through the community faster than doctors could respond, a full-blown ___."
    ],
+   "hook": "EPIC-demic: epic amounts of sneezing, all over town.",
    "root": "dem · the people",
    "clue": "Upon the people: a fast-spreading disease",
    "parts": "epi- (upon) + dem (people) + -ic = upon the people"
@@ -6745,6 +6924,7 @@
     "Advertisers target the 18-to-25 ___ because that age group spends the most on streaming.",
     "The survey split the shoppers by age and income, and the high-spending ___ turned out to be young families."
    ],
+   "hook": "Demo-GRAPHIC: one slice of the pie chart: left-handed pensioners.",
    "root": "demo · the people",
    "clue": "A slice of the people, by age or income",
    "parts": "demo (people) + graph (writing) + -ic = of describing people"
@@ -6784,6 +6964,7 @@
     "A confirmed ___, he shrugged that maybe there was a god, maybe not, and he honestly didn't know.",
     "As an ___, she neither prayed nor mocked those who did, saying it simply couldn't be known."
    ],
+   "hook": "Ag-NOS-tic: \"Is there a God? NOBODY knows,\" he shrugs.",
    "root": "gnos · knowing",
    "clue": "Claims not to know if God exists",
    "parts": "a- (not) + gnos (knowing) + -tic = not knowing"
@@ -6822,6 +7003,7 @@
     "The doctor's ___ was good: she expected a full recovery within weeks.",
     "After seeing the scan, the vet gave a cautious ___ for the old horse's leg."
    ],
+   "hook": "Prog-NOSE-is: the doctor's nose sniffs out how it'll end.",
    "root": "gnos · knowing",
    "clue": "Knowing ahead how an illness will go",
    "parts": "pro- (before) + gnos (knowing) + -is = knowing before"
@@ -6872,7 +7054,8 @@
    "gaps": [
     "Be ___ of the risks before signing, and read every line of the contract.",
     "She was fully ___ that the deadline was Friday, yet she still left it until Thursday night."
-   ]
+   ],
+   "hook": "RE-COGNIZE that smoky smell? You're COGNIZANT of the fire."
   },
   {
    "w": "gnostic",
@@ -6895,6 +7078,7 @@
     "The ___ sect claimed secret knowledge of the divine, passed only to the chosen few.",
     "Early ___ texts taught that hidden mystical insight, not faith, saved the soul."
    ],
+   "hook": "The G is silent, and the GNOSTIC keeps secrets too.",
    "root": "gnos · knowledge",
    "clue": "Having secret, mystical knowledge",
    "parts": "gnos (knowledge) + -tic (of) = of knowledge"
@@ -6937,6 +7121,7 @@
     "From his ___, with a heavy brow and a hooked nose, the portrait painter knew he'd be easy to recognise.",
     "Victorians believed you could judge character from someone's ___, reading the shape of the face."
    ],
+   "hook": "Physio-GNOME-y: a gnome's face: big nose, rosy cheeks.",
    "root": "gnom · judge",
    "clue": "The face, read to judge one's nature",
    "parts": "physio (nature) + gnom (judge) + -y = judging nature"
@@ -6980,6 +7165,7 @@
     "The old wizard's ___ replies, short, wise and puzzling, left the hero scratching his head.",
     "She answered every question with a ___ remark like 'Rivers don't ask the sea', leaving us baffled."
    ],
+   "hook": "GNOME-ic: a garden gnome mutters, \"Ponds remember ducks.\"",
    "root": "gnom · maxim, thought",
    "clue": "Brief and wise, like an old maxim",
    "parts": "gnom (maxim) + -ic (like) = like a maxim"
@@ -7014,6 +7200,7 @@
     "Lack of sleep harms ___: memory, attention and the ability to think clearly.",
     "Psychologists study ___ in infants, testing how babies learn and think."
    ],
+   "hook": "COG-nition: the cogs in your head, turning.",
    "root": "gni · know",
    "clue": "The mind's act of knowing and thinking",
    "parts": "co- (together) + gni (know) + -tion = act of knowing"
@@ -7056,6 +7243,7 @@
     "Nobody can ___ what next year's weather will do, however confident the almanac sounds.",
     "The fortune teller claimed to ___ events years ahead by reading tea leaves."
    ],
+   "hook": "Prog-NOSTRIL-cate: \"My left nostril says rain by Tuesday.\"",
    "root": "gnos · knowing",
    "clue": "Know what will happen, and foretell it",
    "parts": "pro- (before) + gnos (knowing) + -ticate = know before"
@@ -7099,6 +7287,7 @@
     "He was a complete ___ about cars, unable to tell a spanner from a screwdriver.",
     "The professor snapped at the ___ who had never opened a book yet argued loudly about it."
    ],
+   "hook": "IGNORE-amus: ignored every lesson. Thinks Paris is a fruit.",
    "root": "gnor · know",
    "clue": "A fool who knows nothing at all",
    "parts": "i- (not) + gnor (know) + -amus (we) = we do not know"
@@ -7137,7 +7326,8 @@
    "gaps": [
     "The mystic sought ___, direct spiritual knowledge of truth beyond ordinary learning.",
     "After years of meditation, the monk felt a flash of ___, a sudden mystical insight into the divine."
-   ]
+   ],
+   "hook": "KNOW-sis: sit on a mountain until you just KNOW."
   },
   {
    "w": "misanthrope",
@@ -7169,6 +7359,7 @@
     "The grumpy old ___ lived alone on a hill and hated visits from anyone.",
     "A famous ___ in the play, he sneers at all mankind and avoids parties."
    ],
+   "hook": "MISS-anthrope: would gladly miss every party, and everyone.",
    "root": "anthrop · human",
    "clue": "Someone who hates humankind",
    "parts": "mis (hate) + anthrop (human) + -e = hater of humans"
@@ -7203,6 +7394,7 @@
     "A committed ___, she believed decisions should rest on reason and ethics, not scripture.",
     "At the funeral, the ___ celebrant spoke of her life without a prayer, trusting reason and kindness."
    ],
+   "hook": "HUMAN-ist: puts her faith in humans, not heaven.",
    "root": "human · of people",
    "clue": "Trusts people's own reason, not religion",
    "parts": "human (of people) + -ist (one who) = one for the human"
@@ -7228,6 +7420,7 @@
     "Studying ___, she lived with a remote village for a year to understand its customs.",
     "A degree in ___ explores how societies, languages and traditions differ around the world."
    ],
+   "hook": "Anthro-POLO-gy: studying why humans ever invented polo.",
    "root": "anthrop · human",
    "clue": "Study of people and their cultures",
    "parts": "anthrop (human) + -ology (study) = study of humans"
@@ -7267,6 +7460,7 @@
     "An ___ view treats people as the centre of everything, as if animals exist only to serve us.",
     "Critics call the argument ___ because it judges the forest only by what it's worth to people."
    ],
+   "hook": "Anthropo-CENTRIC: humans park themselves at the CENTRE of it all.",
    "root": "anthrop · human",
    "clue": "Puts people at the middle of it all",
    "parts": "anthrop (human) + -o- + centric (centred) = human-centred"
@@ -7297,6 +7491,7 @@
     "The skeleton belonged to an early ___ that walked upright millions of years ago.",
     "Fossils of a two-million-year-old ___ were found in the cave, an early relative of ours."
    ],
+   "hook": "HOM-inid: your hairy great-great-grandad, at HOMe in his cave.",
    "root": "homin · human",
    "clue": "One of our human family, past or present",
    "parts": "homin (human) + -id (family) = of the human family"
@@ -7331,6 +7526,7 @@
     "The ___ ape in the zoo had a face and gestures so like ours it was eerie.",
     "The film's ___ robot had two arms, two legs and a face, built to look like a person."
    ],
+   "hook": "ANTHROPOID: an ape so human he asks for tea.",
    "root": "anthrop · human",
    "clue": "Humanlike in shape, as great apes are",
    "parts": "anthrop (human) + -oid (like) = humanlike"
@@ -7370,6 +7566,7 @@
     "Scientists say the rise in carbon dioxide is largely ___, caused by factories and cars.",
     "Litter on the beach is an ___ problem: no storm, only people, put it there."
    ],
+   "hook": "ANTHROPOGENIC: humans did it; the smog has our fingerprints.",
    "root": "anthrop · human",
    "clue": "Caused or made by people",
    "parts": "anthrop (human) + -o- + genic (made) = made by humans"
@@ -7413,6 +7610,7 @@
     "His ___ outlook made him distrust every stranger and hate crowds.",
     "After the betrayal he became ___, avoiding people and sneering at friendliness."
    ],
+   "hook": "Scrooge at Christmas: \"Bah! People!\" MISerable and MISanthropic.",
    "root": "anthrop · human",
    "clue": "Hating and distrusting people",
    "parts": "mis (hate) + anthrop (human) + -ic = hating humans"
@@ -7443,6 +7641,7 @@
     "In old alchemy legend, a ___ was a tiny, fully formed man grown in a jar.",
     "The wizard peered at the ___ in the flask, a miniature man no taller than his thumb."
    ],
+   "hook": "Ho-MUNK-ulus: a perfect little monk the size of a thumb.",
    "root": "hom · human",
    "clue": "A tiny man, fully formed, from legend",
    "parts": "hom (human) + -unculus (tiny) = little human"
@@ -7468,6 +7667,7 @@
     "Scientists argue we've entered the ___, an age in which people reshape the whole planet.",
     "Plastic in the deepest ocean trench, say geologists, marks the ___, our own era's mark on the Earth."
    ],
+   "hook": "Anthropo-SCENE: the scene where humans pave everything.",
    "root": "anthrop · human",
    "clue": "The new era in which people reshape Earth",
    "parts": "anthrop (human) + -o- + cene (new) = new human age"
