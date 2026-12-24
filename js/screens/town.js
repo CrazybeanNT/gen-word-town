@@ -151,10 +151,13 @@ function update(ctx) {
         bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`) +
         (p.sign ? `<i class="tsign" style="position:absolute;pointer-events:none;left:${p.sign.face[0]}px;top:${p.sign.face[1]}px;width:${p.sign.face[2] - p.sign.face[0]}px;height:${p.sign.face[3] - p.sign.face[1]}px"></i>` : '');
     }).join('') + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, x === secret, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('') +
-      v.epics.map(e => hit(e.x - 14, e.built ? e.y - 104 : e.y - 52, 28, e.built ? 82 : 50, e === epic, e.built ? 'Epic' : '?', 12, 18, e.built ? epicName(state, e.a) : 'Mystery plot', e.dark ? MUTED : e.built ? BLUE : INK, e.built ? PAPER : YELLOW, `data-act="plot" data-id="e${e.a}"`)).join('') +
+      v.epics.map(e => hit(e.x - 14, e.built ? e.y - 104 : e.y - 62, 28, e.built ? 82 : 50, e === epic, e.built ? 'Epic' : '?', 12, 18, e.built ? epicName(state, e.a) : 'Mystery plot', e.dark ? MUTED : e.built ? BLUE : INK, e.built ? PAPER : YELLOW, `data-act="plot" data-id="e${e.a}"`)).join('') +
       // over the tap boxes: each building's own drawing with its sign, back to front, so a tap on what shows picks what shows
       `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="#000" fill-opacity="0" stroke="none">` +
-      near.map(p => p.body ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.body}"/>` : '').join('') + '</svg>';
+      near.map(p => p.body ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.body}"/>` : '').join('') + '</svg>' +
+      // and over the tags: a sign board under an epic's tag still picks its building
+      `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:4" fill="#000" fill-opacity="0" stroke="none">` +
+      near.map(p => p.sign && p.sign.d ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.sign.d}"/>` : '').join('') + '</svg>';
     if (epic) info = epicInfo(state, data, epic.a, today, epic.dark);
     else if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[shown].name, words: 'Something stands here once the area is complete', note: '' };
     else {
@@ -199,9 +202,9 @@ function update(ctx) {
       const pr = pin.getBoundingClientRect(), memo = s.tagAt || (s.tagAt = new Map()), key = (secret ? 's' + secret.a : epic ? 'e' + epic.a : sel.id) + '|' + Math.round(pr.width / sc);
       if (!memo.has(key)) {
         const tags = v.secrets.filter(x => !x.found && x !== secret).map(x => ({ id: 's' + x.a, x0: x.x - 14, x1: x.x + 14, y0: x.y, y1: x.y + 22 }))
-          .concat(v.epics.filter(e => e !== epic).map(e => ({ id: 'e' + e.a, x0: e.x - 14, x1: e.x + 14, y0: e.built ? e.y - 104 : e.y - 52, y1: e.built ? e.y - 22 : e.y - 2 })))
+          .concat(v.epics.filter(e => e !== epic).map(e => ({ id: 'e' + e.a, x0: e.x - 14, x1: e.x + 14, y0: e.built ? e.y - 104 : e.y - 62, y1: e.built ? e.y - 22 : e.y - 12 })))
           .concat(v.plots.filter(p => p.sign).map(p => ({ id: p.id, cost: p === at ? 1e8 : 1000, x0: p.sign.face[0], y0: p.sign.face[1], x1: p.sign.face[2], y1: p.sign.box[3] + 1, P: p.sign.P, post: p.sign.post })));
-        const t = tagSpot(secret ? [at.x - 14, at.y - 22, at.x + 14, at.y + 22] : epic ? [at.x - 14, at.y - (epic.built ? 104 : 52), at.x + 14, at.y - (epic.built ? 22 : 2)] : sel.box, pr.width / sc, pr.height / sc, tags);
+        const t = tagSpot(secret ? [at.x - 14, at.y - 22, at.x + 14, at.y + 22] : epic ? [at.x - 14, at.y - (epic.built ? 104 : 62), at.x + 14, at.y - (epic.built ? 22 : 12)] : sel.box, pr.width / sc, pr.height / sc, tags);
         memo.set(key, { x: t.x, y: t.y, hide: t.hide.map(h => h.id) });
       }
       const spot = here.spot = memo.get(key);
