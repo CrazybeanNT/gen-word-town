@@ -1,13 +1,13 @@
-import { esc, ICON_PATH } from '../ui.js?v=31';
-import { TIERS, need, titleName, fmt } from '../xp.js?v=31';
-import { C } from '../constants.js?v=31';
-import { scene, bname, epicName, AREAS } from '../map.js?v=31';
-import { EPICS } from '../art.js?v=31';
-import { status } from '../scheduler.js?v=31';
-import { choices, chooseArea, areaLevel } from '../village.js?v=31';
-import { INK, PAPER, YELLOW, BLUE } from '../art.js?v=31';
-import { sealHtml, sealText } from './collection.js?v=31';
-import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js?v=31';
+import { esc, ICON_PATH } from '../ui.js?v=32';
+import { TIERS, need, titleName, fmt } from '../xp.js?v=32';
+import { C } from '../constants.js?v=32';
+import { scene, bname, epicName, AREAS } from '../map.js?v=32';
+import { EPICS } from '../art.js?v=32';
+import { status } from '../scheduler.js?v=32';
+import { choices, chooseArea, areaLevel } from '../village.js?v=32';
+import { INK, PAPER, YELLOW, BLUE } from '../art.js?v=32';
+import { sealHtml, sealText } from './collection.js?v=32';
+import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js?v=32';
 const tabsUi = { tab: 'next', open: -1 };
 const icon = k => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="${ICON_PATH[k]}"></path></svg>`;
 const head = (label, title, size = 34) => `<div class="head"><div class="lbl">${esc(label)}</div><h1 class="stamp" style="font-size:${size}px;line-height:${size + 10}px">${esc(title)}</h1></div>`;
@@ -199,7 +199,6 @@ export const unlock = {
     }
     // the chosen area's fog is drawn still lifting, then animated away
     const s = scene(Object.assign({}, state, { areasDone: all ? 19 : n }), data, today, { lift: !all });
-    const names = [0, 1, 2, 3, 4].map(k => bname(data, a, k));
     return `<div class="scr g14 scroll">${head('Area ' + n + ' of 20 complete · ' + mastered + ' words', all ? 'Island complete' : 'Fog lifted')}
       <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
         <div class="between" style="align-items:center"><div style="min-width:0"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div>
@@ -207,7 +206,7 @@ export const unlock = {
         ${mapBox(s, a, 330, 185)}
       </div>
       ${all ? '' : `<div class="card pad" style="display:flex;flex-direction:column;gap:5px"><div class="lbl s">Now open to build</div>
-        <div style="font-size:15px;line-height:20px;font-weight:800">${esc(names.slice(0, 2).join(' · ') + ' · 3 more')}</div>
+        <div style="font-size:15px;line-height:20px;font-weight:800">5 plots · each a surprise until you start it</div>
         ${n === 19 ? pair('The last area', 'on the island') : ''}</div>`}
       <div class="grid2 pb4" style="margin-top:auto"><button class="btn big" data-act="see">See village</button><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },

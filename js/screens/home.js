@@ -1,19 +1,19 @@
-import { esc, ic, nav } from '../ui.js?v=31';
-import { plan } from '../session.js?v=31';
-import { bossWords, bossOpen } from '../boss.js?v=31';
-import { C } from '../constants.js?v=31';
-import { status } from '../scheduler.js?v=31';
-import { streak } from '../streak.js?v=31';
-import { weekday } from '../days.js?v=31';
-import { titleAt, titleName } from '../xp.js?v=31';
-import { scene, AREAS } from '../map.js?v=31';
-import { epicState, riddle, isRound } from '../epic.js?v=31';
-import { choices } from '../village.js?v=31';
-import { backupDue } from '../store.js?v=31';
-import { exportSave } from './stats.js?v=31';
-import { openTab } from './bank.js?v=31';
-import { unlock } from '../audio.js?v=31';
-import { shownLevel, nextText, quillHtml, pauseOffscreen, streakChip, quillActs } from '../quill.js?v=31';
+import { esc, ic, nav } from '../ui.js?v=32';
+import { plan } from '../session.js?v=32';
+import { bossWords, bossOpen } from '../boss.js?v=32';
+import { C } from '../constants.js?v=32';
+import { status } from '../scheduler.js?v=32';
+import { streak } from '../streak.js?v=32';
+import { weekday } from '../days.js?v=32';
+import { titleAt, titleName } from '../xp.js?v=32';
+import { scene, AREAS } from '../map.js?v=32';
+import { epicState, riddle, isRound } from '../epic.js?v=32';
+import { choices } from '../village.js?v=32';
+import { backupDue } from '../store.js?v=32';
+import { exportSave } from './stats.js?v=32';
+import { openTab } from './bank.js?v=32';
+import { unlock } from '../audio.js?v=32';
+import { shownLevel, nextText, quillHtml, pauseOffscreen, streakChip, quillActs } from '../quill.js?v=32';
 
 export function counts(state, data) {
   const c = { mastered: 0, learning: 0, known: 0, new: 0 };

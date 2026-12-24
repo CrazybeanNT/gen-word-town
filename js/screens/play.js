@@ -1,13 +1,13 @@
-import { esc, ic, bar, hear, sheet, fit, autoBtn, WAVE } from '../ui.js?v=31';
-import { buildQuestion, answerItem, finish } from '../session.js?v=31';
-import { settle } from '../epic.js?v=31';
-import { Grade } from '../scheduler.js?v=31';
-import { prefetch, play, stop } from '../audio.js?v=31';
-import { familyLandmarkPicture } from '../art.js?v=31';
-import { buildingInfo } from '../village.js?v=31';
-import { bname } from '../map.js?v=31';
-import { rootParts } from '../seals.js?v=31';
-import { C } from '../constants.js?v=31';
+import { esc, ic, bar, hear, sheet, fit, autoBtn, WAVE } from '../ui.js?v=32';
+import { buildQuestion, answerItem, finish } from '../session.js?v=32';
+import { settle } from '../epic.js?v=32';
+import { Grade } from '../scheduler.js?v=32';
+import { prefetch, play, stop } from '../audio.js?v=32';
+import { familyLandmarkPicture } from '../art.js?v=32';
+import { buildingInfo } from '../village.js?v=32';
+import { bname } from '../map.js?v=32';
+import { rootParts } from '../seals.js?v=32';
+import { C } from '../constants.js?v=32';
 const chipFirst = q => C.ROOT_CHIP !== 'after' || !q.clue; // a question saved before clues always shows its root
 const fetched = new WeakSet(); // runs whose audio is loading; a run restored after a reload is a new object, so it loads again
 function item(ctx) {
@@ -35,24 +35,24 @@ function bldNote(ctx, it) {
 
 export function render(ctx) {
   const run = ctx.run, it = item(ctx), w = ctx.data.byW[it.w];
-  if (it.phase === 'intro') return intro(run, w, ctx.data.groupById[w.group], ctx.state.auto);
+  if (it.phase === 'intro') return intro(run, w, ctx.data.groupById[w.group], ctx.state.auto, buildingInfo(ctx.state, ctx.data, w.group, run.today).level > 0);
   if (it.type === 'intro' || it.type === 'quickfire' || it.type === 'realfake') return quick(ctx, run, it, w);
   if (it.type === 'pick') return pick(ctx, run, it, w);
   return choose(ctx, run, it, w);
 }
-function intro(run, w, g, auto) {
+function intro(run, w, g, auto, begun) { // begun: the family's building has started; until then nothing shows what it will be
   const { root, meaning: mean } = g ? rootParts(g.name) : {};
   return `<div class="scr">${top(run, pts(run))}
     <div class="lbl">New word</div>
     <div class="card" style="flex-grow:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px">
-      ${g ? familyLandmarkPicture(g.id) : ''}
-      <h1 class="stamp" style="align-self:flex-start;font-size:${fit(w.w, 34, 220)}px;line-height:1.25${g ? ';margin:-30px 0 0 8px' : ''}">${esc(w.w)}</h1>
+      ${g && begun ? familyLandmarkPicture(g.id) : ''}
+      <h1 class="stamp" style="align-self:flex-start;font-size:${fit(w.w, 34, 220)}px;line-height:1.25${g && begun ? ';margin:-30px 0 0 8px' : ''}">${esc(w.w)}</h1>
       <div style="font-size:24px;line-height:30px;font-weight:800">${esc(w.m)}</div>
       <div class="row" style="gap:8px"><div class="grow muted" style="font-size:14px;line-height:20px;font-weight:600">${esc(w.say)} · ${esc(w.pos)}</div>${hear(w.w, false, 'Hear ' + w.w)}${autoBtn(auto)}</div>
       <div class="row"><div class="grow muted" style="font-size:16px;line-height:23px">“${esc(w.ex)}”</div>${hear(w.w, true, 'Hear the example')}</div>
       ${g ? `<div style="margin-top:auto;border-top:2px dashed #D8D0B8;padding-top:12px">
         <div style="font-size:15px;line-height:21px;font-weight:700"><b style="font-size:17px;font-weight:800">${esc(root)}</b>${mean ? ' · ' + esc(mean) : ''}</div>
-        ${g.pic ? `<div class="muted" style="font-size:15px;line-height:21px;font-weight:600">${esc(g.pic)}</div>` : ''}
+        ${g.pic && begun ? `<div class="muted" style="font-size:15px;line-height:21px;font-weight:600">${esc(g.pic)}</div>` : ''}
       </div>` : ''}
     </div>
     <div class="pb4"><button class="btn big blue" data-act="gotit">Got it</button></div></div>`;

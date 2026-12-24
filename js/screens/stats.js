@@ -1,10 +1,10 @@
-import { esc, ic, nav } from '../ui.js?v=31';
-import { status, isMastered } from '../scheduler.js?v=31';
-import { streak } from '../streak.js?v=31';
-import { weekStart, isoDay } from '../days.js?v=31';
-import { fmt } from '../xp.js?v=31';
-import { migrate, blank, parseSave } from '../store.js?v=31';
-import { APP_VERSION } from '../constants.js?v=31';
+import { esc, ic, nav } from '../ui.js?v=32';
+import { status, isMastered } from '../scheduler.js?v=32';
+import { streak } from '../streak.js?v=32';
+import { weekStart, isoDay } from '../days.js?v=32';
+import { fmt } from '../xp.js?v=32';
+import { migrate, blank, parseSave } from '../store.js?v=32';
+import { APP_VERSION } from '../constants.js?v=32';
 const ui = { del: false };
 // a save from before md counts from the start
 export function masteredHistory(state, data, today, n = 8) {

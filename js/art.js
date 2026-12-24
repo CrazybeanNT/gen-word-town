@@ -724,7 +724,7 @@ function hamlet(st) {
       } else {
         var m = [gp(cu + o[0] - 0.36, cv + o[1] - 0.36), gp(cu + o[0] + 0.36, cv + o[1] - 0.36), gp(cu + o[0] + 0.36, cv + o[1] + 0.36), gp(cu + o[0] - 0.36, cv + o[1] + 0.36)];
         marks += 'M' + m.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
-        thing(q[0], q[1] - 6, function (g) { sign(g); if (st.sign && st.sign[id]) add(g, 'k', digits(st.sign[id][0], X(g, 0), Y(g, -17) + CAP * FS / 2, FS, 0)); }); // an empty lot's number on its own signpost
+        thing(q[0], q[1] - 6, function () {}); // an empty lot is only its marked ground: what goes there is a surprise
       }
       var group = gid(a, k), kind = P.roots[0][0] + ' ' + HOME[A.sec];
       plots.push({ id: id, group: group, a: a, k: k, name: kind.charAt(0).toUpperCase() + kind.slice(1), type: P.type, roots: P.roots, n: lv, stage: stageOf(lv), built: lv > 0, done: lv >= 20,
@@ -831,13 +831,7 @@ function hamlet(st) {
     }
     plots.forEach(function (p) {
       var s = st.sign[p.id], b = placed[p.id];
-      if (!s) return;
-      if (!p.n) { // the signpost an empty lot already has
-        var x = p.x, y = p.y - 6 - 17 * Z, P = corners(x, y, 18 * Z + 2, 10 * Z + 2, 0);
-        p.sign = { x: x, y: y, P: P, face: [P[0][0], P[0][1], P[2][0], P[2][1]], box: [P[0][0], P[0][1], P[2][0], p.y - 4], post: null };
-        return;
-      }
-      if (!b) return;
+      if (!s || !b) return;
       p.sign = Object.assign({}, b);
       p.body = (p.body || '') + b.d; // the tap outline goes with the building's, so what stands in front still wins
       var o = hangOps(b, s[0]);
@@ -848,7 +842,7 @@ function hamlet(st) {
   plots.forEach(function (p) {
     var r = p.paint, i, b = [p.x - 10, p.y - 12, p.x + 10, p.y + 4], x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (i = 0; r && i < r.bits.length; i++) if (r.bits[i]) { var x = r.x0 + (i % r.w) * r.S, y = r.y0 + Math.floor(i / r.w) * r.S; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-    p.box = !p.n && p.sign ? p.sign.box : x0 < 1e9 ? [x0, y0, x1, y1] : b; // what the building's drawing spans; an empty lot's, its signpost
+    p.box = x0 < 1e9 ? [x0, y0, x1, y1] : b; // what the building's drawing spans; an empty lot has none
     // every outline turned the same way round, so the tap layer's nonzero fill covers all of them and cuts no holes where they overlap
     if (p.body) p.body = shapes(p.body).map(function (s) {
       var q = s.p, k, j, a = 0; for (k = 0, j = q.length - 1; k < q.length; j = k++) a += (q[j][0] - q[k][0]) * (q[j][1] + q[k][1]);

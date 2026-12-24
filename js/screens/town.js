@@ -1,11 +1,11 @@
-import { esc, nav } from '../ui.js?v=31';
-import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, epicName, tagSpot, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=31';
-import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=31';
-import { status } from '../scheduler.js?v=31';
-import { unlock } from '../audio.js?v=31';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=31';
-import { C } from '../constants.js?v=31';
-import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=31';
+import { esc, nav } from '../ui.js?v=32';
+import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, epicName, tagSpot, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=32';
+import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=32';
+import { status } from '../scheduler.js?v=32';
+import { unlock } from '../audio.js?v=32';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=32';
+import { C } from '../constants.js?v=32';
+import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=32';
 const ui = { view: 'area', area: -1, sel: '', phase: '', tour: -1, at: null };
 let RAIN = '', tick, here = {};
 const STARS = [[18, 52, 1.6], [31, 96, 1.2], [44, 44, 1.2], [57, 80, 1.8], [69, 40, 1.2], [80, 112, 1.4], [92, 62, 1.6], [8, 128, 1.2], [63, 132, 1.2]].map(([x, y, r]) => `<circle cx="${x}%" cy="${y}" r="${r}"/>`).join('');
@@ -151,7 +151,7 @@ function update(ctx) {
     hits = v.plots.map(p => {
       const b = vs.b[p.a][p.k], bd = badge(b);
       return hit(p.x - 28, p.y - 48, 56, 68, p === sel && !secret && !epic, '', 12, 18, // the number is on the building's own sign board
-        bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`) +
+        !p.n ? 'Empty plot' : bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`) +
         (p.sign ? `<i class="tsign" style="position:absolute;pointer-events:none;left:${p.sign.face[0]}px;top:${p.sign.face[1]}px;width:${p.sign.face[2] - p.sign.face[0]}px;height:${p.sign.face[3] - p.sign.face[1]}px"></i>` : '');
     }).join('') + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, x === secret, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('') +
       v.epics.map(e => hit(e.x - 14, e.built ? e.y - 104 : e.y - 62, 28, e.built ? 82 : 50, e === epic, e.built ? 'Epic' : '?', 12, 18, e.built ? epicName(state, e.a) : 'Mystery plot', e.dark ? MUTED : e.built ? BLUE : INK, e.built ? PAPER : YELLOW, `data-act="plot" data-id="e${e.a}"`)).join('') +
@@ -163,6 +163,7 @@ function update(ctx) {
       near.map(p => p.sign && p.sign.d ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.sign.d}"/>` : '').join('') + '</svg>';
     if (epic) info = epicInfo(state, data, epic.a, today, epic.dark);
     else if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[shown].name, words: 'Something stands here once the area is complete', note: '' };
+    else if (!sel.n) info = { title: 'Empty plot', chip: 'Surprise', chipBg: PAPER, chipColor: INK, words: 'Building starts when you master a word that belongs here' };
     else {
       const g = data.groupById[sel.group] || { name: sel.name }, b = vs.b[sel.a][sel.k], bn = bname(data, sel.a, sel.k);
       const words = (data.byGroup[sel.group] || []).map(w => `<span class="st-${status(state.words[w.w])[0]}">${esc(w.w)}</span>`).join(' · ');
@@ -200,7 +201,7 @@ function update(ctx) {
   const pin = document.getElementById('pin'), at = secret || epic || sel;
   pin.hidden = island || !at;
   if (at && !island) {
-    pin.textContent = secret ? 'secret' : epic ? epicName(state, epic.a) || 'mystery plot' : bname(data, sel.a, sel.k);
+    pin.textContent = secret ? 'secret' : epic ? epicName(state, epic.a) || 'mystery plot' : sel.n ? bname(data, sel.a, sel.k) : 'empty plot';
     const place = () => {
       const pr = pin.getBoundingClientRect(), memo = s.tagAt || (s.tagAt = new Map()), key = (secret ? 's' + secret.a : epic ? 'e' + epic.a : sel.id) + '|' + Math.round(pr.width / sc);
       if (!memo.has(key)) {
