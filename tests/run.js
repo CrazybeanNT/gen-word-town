@@ -1184,6 +1184,24 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     const r2 = repair(T + 31);
     assert.deepStrictEqual([st.words[bw[1].w].rl, r2.xp.correct, r2.xp.combo], [0, 0, 0]);
   });
+  test('cracks: a repair\'s end screen shows its own building and area, mended or still broken, not the area being built', () => {
+    const st = store.blank(); masterAll(st, areaWords(0)); st.open = [0, 1]; st.areasDone = 1;
+    one(st, bw[0], false, T + 30); one(st, bw[2], false, T + 30);
+    const repair = ok => { const run = S.startRepair(st, data, g0, T + 31, seeded(3)), order = run.items.map(i => i.w); while (run.i < run.items.length) { S.answerItem(run, st, ok(run.i)); run.i++; } const reward = S.finish(run, st, data, T + 31); return { order, reward, html: Rw.city.render({ state: st, data, today: T + 31, reward }) }; };
+    const half = repair(i => i === 0);
+    assert.strictEqual(half.reward.area, 0);
+    assert.deepStrictEqual([half.reward.repair.mended, half.reward.repair.left], [[half.order[0]], [half.order[1]]]);
+    assert.ok(half.html.includes(Mp.AREAS[0].name) && !half.html.includes(Mp.AREAS[1].name) && half.html.includes('Area 1 of 20'));
+    assert.ok(half.html.includes('1 mended') && half.html.includes('Still broken') && half.html.includes(half.order[1]));
+    assert.ok(!/\+0 words|No new buildings|to lift the fog/.test(half.html));
+    const none = repair(() => false);
+    assert.ok(none.html.includes('Not mended yet') && none.html.includes('Still broken'));
+    const all = repair(() => true);
+    assert.ok(all.html.includes('Mended with gold') && !all.html.includes('Still broken') && all.html.includes(half.order[1]));
+    // a normal session still ends on the area being built
+    const run = S.startRun(st, data, T + 32, seeded(1)); S.answerItem(run, st, true);
+    assert.deepStrictEqual([S.finish(run, st, data, T + 32).area, S.finish(run, st, data, T + 32).repair], [1, null]);
+  });
   test('cracks: old saves load; a broken word, even one half way through the old two-day repair (rp), is damaged and one repair round mends it', () => {
     const old = store.blank(); masterAll(old, bw); Object.assign(old.words[bw[1].w], { rl: 1, gp: 0, md: T }, { rl: 1, gp: 0, md: T, rp: T }); Object.assign(old.words[bw[3].w], { rl: 1, gp: 0, md: T });
     const st = store.migrate(store.parseSave(JSON.stringify(old))), b = V.buildingInfo(st, data, g0, T + 1);

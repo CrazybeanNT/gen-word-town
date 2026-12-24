@@ -118,21 +118,20 @@ function mapBox(s, a, h, cy, jump, added = {}) {
 }
 export const city = {
   render(ctx) {
-    const { state, data, today, reward: r } = ctx, a = r.area, ids = {}, fresh = {};
+    const { state, data, today, reward: r } = ctx, a = r.area, rp = r.repair, ids = {}, fresh = {};
     data.areas.forEach((gs, i) => gs.forEach((g, k) => { ids[g] = i + '-' + k; }));
     r.levelUps.forEach(u => { fresh[ids[u.gid]] = 1; });
     const built = byBuilding(r.mastered, data), added = {};
     built.forEach(x => { added[ids[x.gid]] = x.words.length; });
-    const inArea = built.find(x => data.areaOf[x.gid] === a), jump = inArea ? ids[inArea.gid] : undefined, s = scene(state, data, today, { fresh, jump });
+    const inArea = built.find(x => data.areaOf[x.gid] === a), jump = rp ? ids[rp.gid] : inArea ? ids[inArea.gid] : undefined, s = scene(state, data, today, { fresh, jump });
     const n = r.mastered.length, ar = s.vs.area(a), left = ar.left;
     const got = Math.min(ar.mastered, ar.need), gained = Math.min(got, r.mastered.filter(w => data.areas[a].includes(data.byW[w].group)).length), before = got - gained;
-    const rows = built.slice(0, 4).map(x => {
-      const [ai, k] = ids[x.gid].split('-').map(Number), b = s.vs.b[ai][k], bn = bname(data, ai, k);
-      return `<div style="display:flex;align-items:baseline;gap:8px;font-size:15px;line-height:20px;min-width:0"><span style="flex-shrink:0;font-weight:800">${esc(bn[0].toUpperCase() + bn.slice(1))}</span>
-        <span style="flex-shrink:0;font-size:13px;font-weight:800" class="muted">${b.mastered}/${b.size}</span><span class="grow" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.words.join(' · '))}</span></div>`;
-    }).join('') + (built.length > 4 ? `<div style="font-size:15px;line-height:20px;font-weight:800">+${built.length - 4} more</div>` : '');
+    const row = (name, count, words) => `<div style="display:flex;align-items:baseline;gap:8px;font-size:15px;line-height:20px;min-width:0"><span style="flex-shrink:0;font-weight:800">${esc(name)}</span>
+        ${count ? `<span style="flex-shrink:0;font-size:13px;font-weight:800" class="muted">${count}</span>` : ''}<span class="grow" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(words.join(' · '))}</span></div>`;
+    const plot = gid => { const [ai, k] = ids[gid].split('-').map(Number), b = s.vs.b[ai][k], bn = bname(data, ai, k); return [bn[0].toUpperCase() + bn.slice(1), b.mastered + '/' + b.size]; };
+    const rows = rp ? row(...plot(rp.gid), rp.mended) + (rp.left.length ? row('Still broken', '', rp.left) : '') : built.slice(0, 4).map(x => row(...plot(x.gid), x.words)).join('') + (built.length > 4 ? `<div style="font-size:15px;line-height:20px;font-weight:800">+${built.length - 4} more</div>` : '');
     const learning = data.words.filter(w => status(state.words[w.w]) === 'learning').length;
-    return `<div class="scr g14 scroll">${head('Session done · Word Town', '+' + n + ' word' + (n === 1 ? '' : 's'))}
+    return `<div class="scr g14 scroll">${rp ? head('Repair done · Word Town', rp.left.length ? (rp.mended.length ? rp.mended.length + ' mended' : 'Not mended yet') : 'Mended with gold') : head('Session done · Word Town', '+' + n + ' word' + (n === 1 ? '' : 's'))}
       <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
         <div class="between" style="align-items:center"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div><div class="chip">Area ${state.open.indexOf(a) + 1} of 20</div></div>
         ${mapBox(s, a, 268, 150, jump, added)}
