@@ -11,6 +11,7 @@ const P = {
 };
 export const ic = (n, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"></path></svg>`;
 export const ICON_PATH = P;
+export const WAVE = '<svg width="36" height="22" viewBox="0 0 32 20" fill="none" stroke="#17153B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7c4-4 8 4 12 0s8-4 12 0M4 15c4-4 8 4 12 0s8-4 12 0"></path></svg>';
 // font size that keeps a word on one line in a stamp about this wide (Bricolage 800 averages ~0.62em a letter)
 export const fit = (w, max, width) => Math.max(18, Math.min(max, Math.floor(width / (String(w).length * 0.62))));
 const TABS = [['home', 'bolt', 'Practice'], ['town', 'town', 'Village'], ['bank', 'book', 'Words'], ['stats', 'bars', 'Stats']];

@@ -1,4 +1,4 @@
-import { esc, ic, bar, hear, sheet, fit, autoBtn } from '../ui.js';
+import { esc, ic, bar, hear, sheet, fit, autoBtn, WAVE } from '../ui.js';
 import { buildQuestion, answerItem, finish } from '../session.js';
 import { Grade } from '../scheduler.js';
 import { prefetch, play, stop } from '../audio.js';
@@ -6,7 +6,6 @@ import { familyLandmarkPicture } from '../art.js';
 import { buildingInfo } from '../village.js';
 import { bname } from '../map.js';
 import { rootParts } from '../seals.js';
-const WAVE = '<svg width="36" height="22" viewBox="0 0 32 20" fill="none" stroke="#17153B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7c4-4 8 4 12 0s8-4 12 0M4 15c4-4 8 4 12 0s8-4 12 0"></path></svg>';
 const fetched = new WeakSet(); // runs whose audio is loading; a run restored after a reload is a new object, so it loads again
 function item(ctx) {
   const run = ctx.run, it = run.items[run.i];
