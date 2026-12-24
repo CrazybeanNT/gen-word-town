@@ -697,7 +697,7 @@ var BUILD = {}, BNAME = {};
     if (T > 3) { plinth(g, 22, 4); cab(g, -26, 6, 7, 6, 10, R, lit, 'm'); }
     tophat(g, 2, 0, r, h, lit);
     if (T > 2) { add(g, RED, pg(g, [2 + r * 0.6, r * K - 6, 2 + r * 0.6 + 7, r * K - 10, 2 + r * 0.6 + 7, r * K - 2, 2 + r * 0.6, r * K - 6]) + pg(g, [2 + r * 0.6, r * K - 6, 2 + r * 0.6 - 7, r * K - 10, 2 + r * 0.6 - 7, r * K - 2])); }
-    if (T > 3) { ln(g, [26, 14, 30, -24]); add(g, 'ln', P(g, ['M', 30, -24, 'Q', 31, -30, 36, -28])); add(g, YELLOW, el(g, 26, 15, 2, 1.5)); }
+    if (T > 3) { ln(g, [26, 14, 30, -24]); add(g, 'ln', P(g, ['M', 30, -24, 'Q', 31, -30, 36, -28])); add(g, YELLOW, el(g, 26, 15, 2, 1.5)); lantern(g, 36, -28, lit); } // the cane is a crook street lamp
   });
   function parasol(g, x, y, s, col) { ln(g, [x, y, x, y - 14 * s]); add(g, PAPER, el(g, x, y - 5 * s, 4 * s, 2 * s)); cone(g, x, y, 9 * s, 14 * s, 4 * s, col); }
   function awning(g, c, d0, d1, z, col) {
@@ -766,7 +766,7 @@ var BUILD = {}, BNAME = {};
     var au = [0, 12, 15, 18][T - 1], av = [0, 10, 11, 12][T - 1], h = [0, 16, 22, 26][T - 1];
     if (T > 3) plinth(g, 22, 4);
     var b = cab(g, -4, -8, au, av, h, R, lit, 'm'), c = cor(-4, -8 - h, au + 2, av + 2);
-    add(g, WATER, pg(g, [c.Lx + 4, c.Ly + 4 * K, c.Fx - 4, c.Fy - 4 * K, c.Fx - 4 + 6, c.Fy - 4 * K - 9 * K - 7, c.Lx + 10, c.Ly + 4 * K - 9 * K - 7]));
+    var sk = pg(g, [c.Lx + 4, c.Ly + 4 * K, c.Fx - 4, c.Fy - 4 * K, c.Fx - 4 + 6, c.Fy - 4 * K - 9 * K - 7, c.Lx + 10, c.Ly + 4 * K - 9 * K - 7]); add(g, WATER, sk); if (lit) g.lit += sk; // the north light glows at night
     if (T > 2) { ln(g, [-4, -8 - h - 14, -4, -8 - h - 20]); palette(g, -4, -8 - h - 26, T > 3 ? 1.4 : 0.95); }
     if (T > 3) { add(g, DIRT, pg(g, [10, -8 - h - 30, 12, -8 - h - 31, 20, -8 - h - 52, 18, -8 - h - 53])); add(g, RED, pg(g, [18, -8 - h - 53, 20, -8 - h - 52, 22, -8 - h - 58])); }
     easel(g, 18, 18, 0.8);
@@ -826,6 +826,7 @@ var BUILD = {}, BNAME = {};
     add(g, PAPER, pg(g, [-w * 0.62, -H * 0.24, w * 0.62 + 4, -H * 0.24 - 2.2, w * 0.62 + 4, -H * 0.24 + 0.5, -w * 0.62, -H * 0.24 + 2.7]) + pg(g, [-w * 0.24, -H * 0.56, w * 0.24 + 3, -H * 0.56 - 1.6, w * 0.24 + 3, -H * 0.56 + 0.6, -w * 0.24, -H * 0.56 + 2.2]));
     d = pl(g, [-w * 0.78, -H * 0.06, -w * 0.32, -H * 0.2]) + pl(g, [-w * 0.72, -H * 0.2, -w * 0.4, -H * 0.06]) + pl(g, [w * 0.78, -H * 0.06, w * 0.32, -H * 0.2]) + pl(g, [w * 0.72, -H * 0.2, w * 0.4, -H * 0.06])
       + pl(g, [-w * 0.3, -H * 0.3, w * 0.3, -H * 0.5]) + pl(g, [w * 0.3, -H * 0.3, -w * 0.3, -H * 0.5]) + pl(g, [0, -H, 0, -H - 6 - T]); add(g, 'ln', d);
+    if (T > 1) { var bc = el(g, 0, -H - 1.5, 2.2, 2.2); add(g, YELLOW, bc); if (lit) g.lit += bc; } // a beacon at the top
     if (T > 2) { lantern(g, -w - 10, 2, lit); ln(g, [-w - 10, 2, -w - 10, 16]); lantern(g, w + 10, -4, lit); ln(g, [w + 10, -4, w + 10, 10]); }
   });
 
