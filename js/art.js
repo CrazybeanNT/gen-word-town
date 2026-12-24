@@ -1185,7 +1185,7 @@ var BUILD = {}, BNAME = {};
   }
   def('nasc', 'stork tower', function (g, T, R, lit) {
     if (T < 3) {
-      cab(g, -6, 0, T === 1 ? 8 : 12, T === 1 ? 7 : 10, T === 1 ? 10 : 16, R, lit, 'g'); var ch = T === 1 ? 26 : 38;
+      var b = cab(g, -6, 0, T === 1 ? 8 : 12, T === 1 ? 7 : 10, T === 1 ? 10 : 16, R, lit, 'g'), ch = T === 1 ? 26 : 38; if (T === 1) wl(g, b, 0.3, 5, 4, 5, lit);
       box(g, 8, -4, 2.5, 2.5, ch, PAPER); top(g, 8, -4, 2.5, 2.5, ch, DIRT); stork(g, 8, -4 - ch, T === 1 ? 0.7 : 0.85); return;
     }
     var h = T > 3 ? 52 : 40, a = T > 3 ? 8 : 7, b = [6, -6, a, a];
@@ -1287,9 +1287,9 @@ var BUILD = {}, BNAME = {};
     add(g, YELLOW, pg(g, [x - 8 * s, y - 24 * s, x + 8 * s, y - 24 * s, x + 7 * s, y - 27 * s, x - 7 * s, y - 27 * s]));
     add(g, DIRT, pg(g, [x - 1.5 * s, y - 27 * s, x + 1.5 * s, y - 27 * s, x + 1.5 * s, y - 34 * s, x - 1.5 * s, y - 34 * s])); disc(g, YELLOW, x, y - 36 * s, 2.5 * s);
   }
-  function gazebo(g, x, y, r, h, R, two) {
+  function gazebo(g, x, y, r, h, R, two, lit) {
     cyl(g, x, y, r, r, 3, PAPER); add(g, PAPER, el(g, x, y - 3, r, r * K));
-    var d = '', i; for (i = 0; i < 6; i++) { var t = i * Math.PI / 3 + 0.5, px = x + r * 0.85 * Math.cos(t), py = y - 3 + r * K * 0.85 * Math.sin(t); d += pl(g, [px, py, px, py - h]); } add(g, 'ln', d);
+    var d = '', i; for (i = 0; i < 6; i++) { var t = i * Math.PI / 3 + 0.5, px = x + r * 0.85 * Math.cos(t), py = y - 3 + r * K * 0.85 * Math.sin(t); d += pl(g, [px, py, px, py - h]); } add(g, 'ln', d); lantern(g, x, y - h - 2, lit);
     cone(g, x, y, r + 3, h + 3, r * 0.55, R); if (two) cone(g, x, y, r * 0.5, h + 3 + r * 0.42, r * 0.5, R);
     ln(g, [x, y - h - 3 - r * (two ? 0.92 : 0.55), x, y - h - 9 - r * (two ? 0.92 : 0.55)]);
   }
@@ -1297,7 +1297,8 @@ var BUILD = {}, BNAME = {};
     if (T > 3) plinth(g, 22, 3);
     add(g, WATER, el(g, -14, 12, [14, 14, 16, 16][T - 1], 7)); if (T > 2) add(g, TREE, el(g, -20, 12, 3, 1.6) + el(g, -10, 15, 2.6, 1.4));
     if (T === 1) { box(g, 12, 0, 6, 2, 4, DIRT); top(g, 12, 0, 6, 2, 4, DIRT); tr(g, 20, -10, 1); return; }
-    gazebo(g, 10, -6, [0, 9, 12, 15][T - 1], [0, 12, 15, 18][T - 1], R, T > 2);
+    g.q = 1; add(g, DIRT, pg(g, [-4, 12, 1.5, 12.5, 7.5, -1, 2, -1.5])); ln(g, [-3, 12.2, -3, 16]); g.q = 0; // a jetty out to the pond
+    gazebo(g, 10, -6, [0, 9, 12, 15][T - 1], [0, 12, 15, 18][T - 1], R, T > 2, lit);
     if (T > 3) { tr(g, -30, -8, 0.9); add(g, YELLOW, el(g, 26, 16, 2, 2) + el(g, 32, 12, 2, 2) + el(g, 20, 20, 2, 2)); }
   });
   var GLYPH = { W: [[0, 1, .25, 0, .5, .6, .75, 0, 1, 1]], O: [[0, 0, 1, 0, 1, 1, 0, 1, 0, 0]], R: [[0, 0, 0, 1, 1, 1, 1, .5, 0, .5, 1, 0]], D: [[0, 0, 0, 1, .6, 1, 1, .65, 1, .35, .6, 0, 0, 0]], S: [[1, 1, 0, 1, 0, .5, 1, .5, 1, 0, 0, 0]], '!': [[.5, 1, .5, .3], [.5, .12, .5, 0]] };
@@ -1330,11 +1331,11 @@ var BUILD = {}, BNAME = {};
     if (T < 3) {
       var hh = T === 1 ? 9 : 16; ln(g, [0, 8, 0, -16]); box(g, 0, -16, 6, 6, hh, PAPER); var c = cor(0, -16, 6, 6);
       add(g, 'k', el(g, c.Lx + 6, c.Ly + 6 * K - hh * 0.5, 1.6, 2) + (T > 1 ? el(g, c.Lx + 6, c.Ly + 6 * K - hh * 0.8 + 6, 1.6, 2) + el(g, c.Fx + 6, c.Fy - 6 * K - hh * 0.5, 1.6, 2) : ''));
-      hip(g, 0, -16, 6, 6, hh, 8, R, 2); doves(g, T === 1 ? [8, -10] : [10, -12, -12, -30]); return;
+      hip(g, 0, -16, 6, 6, hh, 8, R, 2); ln(g, [0, -8, 5, -8]); lantern(g, 5, -8, lit); doves(g, T === 1 ? [8, -10] : [10, -12, -12, -30]); return;
     }
     var r = T > 3 ? 13 : 10, h = T > 3 ? 34 : 26;
     if (T > 3) plinth(g, 20, 4);
-    cyl(g, 0, 0, r, r * 0.9, h, PAPER); cwin(g, 0, 0, r, h * 0.45, 5, 2, 2.5); cwin(g, 0, 0, r * 0.95, h * 0.75, 4, 2, 2.5); add(g, 'k', pg(g, [-3, r * K, 3, r * K, 3, r * K - 10, -3, r * K - 10]));
+    cyl(g, 0, 0, r, r * 0.9, h, PAPER); cwin(g, 0, 0, r, h * 0.45, 5, 2, 2.5, lit); cwin(g, 0, 0, r * 0.95, h * 0.75, 4, 2, 2.5); add(g, 'k', pg(g, [-3, r * K, 3, r * K, 3, r * K - 10, -3, r * K - 10]));
     cone(g, 0, 0, r * 0.9 + 2, h, r * 0.8, R);
     if (T > 3) { cyl(g, 0, -h - r * 0.8 + 2, 3, 3, 6, PAPER); cone(g, 0, -h - r * 0.8 + 2, 4, 6, 5, R); }
     doves(g, T > 3 ? [16, -20, -18, -36, 22, -54, -24, -60, 8, -78] : [14, -16, -16, -30, 18, -44]);
@@ -1684,6 +1685,7 @@ var BUILD = {}, BNAME = {};
       gable(g, x, y, au, av, h, 10, R, PAPER, 2);
       if (T > 2) { cyl(g, c.Lx, c.Ly + 2, 4, 4, h + 8, PAPER); cone(g, c.Lx, c.Ly + 2, 5, h + 8, 12, R); }
       if (T > 3) { cyl(g, c.Fx, c.Fy, 4.5, 4.5, h + 14, PAPER); cone(g, c.Fx, c.Fy, 5.5, h + 14, 14, R); }
+      [au - 9, au + 9].forEach(function (d) { lantern(g, c.Lx + d, c.Ly + d * K - h + 1, lit); }); // lamps either side of the tunnel mouth
     }
     swan(g, T > 1 ? -14 : -4, 14, [0.8, 0.9, 1, 1.1][T - 1]); if (T > 2) swan(g, -32, 8, 0.8);
   });
