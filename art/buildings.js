@@ -373,6 +373,7 @@ var BUILD = {}, BNAME = {};
     if (T > 3) plinth(g, 22, 4);
     if (T > 1) { var au = [0, 11, 15, 17][T - 1], h = [0, 13, 18, 22][T - 1]; cab(g, -10, -10, au, 9 + T, h, R, lit, 'g'); if (T > 2) { chimney(g, -18, -16, h + 10, 12); smoke(g, -16, -16 - h - 30); } if (T > 3) { chimney(g, -2, -12, h + 8, 12); smoke(g, 0, -h - 40); } }
     washline(g, [-6, 8, 4, 4][T - 1], [10, 4, -2, -4][T - 1], [16, 30, 34, 36][T - 1], [-2, -8, -14, -16][T - 1], 18, T === 1 ? [RED, BLUE] : [RED, BLUE, YELLOW]);
+    if (T === 1) lantern(g, 16, -20, lit); // hung from the line's post, for washing at dusk
     if (T > 2) washline(g, -30, 16, 0, 26, 16, [PAPER, YELLOW, RED]);
     tub(g, [-14, 16, 18, 22][T - 1], [12, 14, 18, 18][T - 1], 7);
     if (T > 3) { add(g, PAPER, el(g, 32, -40, 5, 5) + el(g, 40, -52, 3.5, 3.5) + el(g, 26, -58, 3, 3)); ln(g, [30, -43, 32, -44]); }
