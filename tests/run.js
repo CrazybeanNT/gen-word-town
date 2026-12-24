@@ -755,7 +755,7 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
         if (hid && !b.tight) bad.push(tag + ' bracket hidden');
         if (v.plots.some((o, j) => j !== i && o.sign && pts.some(q => inside(o.sign.P, q[0], q[1])))) bad.push(tag + ' on another sign');
         if (qs.some(x => pts.some(([px, py]) => Math.abs(px - x.x) < 14 && py > x.y && py < x.y + 22))) bad.push(tag + ' on a ?');
-        if (hid || depth.some((D, j) => j !== me && D.some(P => pts.some(q => inside(P, q[0], q[1]))))) crowded++; // a neighbour, tree, tent or lamp
+        if (hid || depth.some((D, j) => j !== me && D.some(P => pts.some(q => inside(P, q[0], q[1]))))) crowded++; // a neighbour, tree or lamp
       });
     }
     assert.deepStrictEqual(bad, []);
@@ -845,17 +845,46 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     assert.ok(f.posts.some(([x, y]) => x === mid[0] && y === mid[1]));
     v.posts.forEach(([x, y]) => assert.ok(v.lamps.includes('M' + (Math.round((x - 2.5) * 10) / 10) + ' ' + (Math.round((y - 5) * 10) / 10) + 'a2.5'), 'glow dot at ' + x + ',' + y));
   });
-  test('first area: sheep walk on legs and graze, nothing glides, and they keep clear of the windmill', () => {
-    const v = Art.hamlet({ done: 0 }), env = v.env, mill = v.plots.find(p => p.group === 'vert');
-    assert.ok(!env.includes('animateMotion'), 'nothing slides along the lane');
-    const starts = [...env.matchAll(/<g transform="translate\(([\d.]+) ([\d.]+)\)"><g class="(fl0_\d)p">/g)];
-    assert.strictEqual(starts.length, 2);
-    for (const [, x0, y0, id] of starts) {
-      assert.ok(env.includes('@keyframes ' + id + 'l{') && env.includes('skewX(') && env.includes('@keyframes ' + id + 'h{'), 'legs step and heads graze');
-      const kf = env.slice(env.indexOf('@keyframes ' + id + 'p{'));
-      for (const m of kf.slice(0, kf.indexOf('}}')).matchAll(/translate\((-?[\d.]+)px,(-?[\d.]+)px\)/g))
-        assert.ok(Math.hypot(+x0 + +m[1] - mill.x, +y0 + +m[2] - mill.y) > 40, id + ' too near the windmill');
+  test('first area: the sheep roam it on legs, graze, and at every stage of the village keep to open ground, off the signs, apart, and in front of or behind things rightly', () => {
+    const bad = new Set(), reach = {}, inside = Art.inside, sign = allSigns('12');
+    const frames = (css, id) => { const at = css.indexOf('@keyframes ' + id + '{'); return [...css.slice(at + id.length + 12, css.indexOf('}}', at) + 1).matchAll(/([\d.]+)%\{transform:([^}]*)\}/g)].map(m => [+m[1], m[2]]); };
+    const first = l => Art.AREAS.map((_, a) => a ? [0, 0, 0, 0, 0] : l), all = n => [n, n, n, n, n];
+    const stages = [['empty', all(0)], ['one', [0, 0, 1, 0, 0]], ['some', [5, 0, 0, 15, 10]], ...[1, 5, 10, 15, 20].map(n => ['level ' + n, all(n)]), ['cracked', all(10), { worn: 2 }], ['fallen', all(5), { worn: 4 }], ['mended', all(15), { gold: 2 }],
+      ['epic', all(10), { epics: { 0: 'lit' } }], ['next, grown', all(20), { done: 1, epics: { 0: 'lit' } }], ['next', all(10), { done: 1, epics: { 0: 'dark' } }], ['grown', all(20), { done: 6, epics: { 0: 'lit' } }], ['open', all(10), { done: 20 }]];
+    for (const [name, lv, o = {}] of stages) {
+      const each = n => Object.fromEntries([0, 1, 2, 3, 4].map(k => ['0-' + k, n])), st = { done: o.done || 0, cur: o.done ? all(0) : lv, lv: first(lv), sign, epics: o.epics, worn: o.worn && each(o.worn), gold: o.gold && each(o.gold) };
+      const v = Art.hamlet(st), css = v.env.slice(v.env.lastIndexOf('<style>')), [cx, cy] = centre(0), T = +/fl0_0p ([\d.]+)s linear/.exec(css)[1], ways = [], fail = w => bad.add(name + ': ' + w);
+      if (!o.done) assert.ok(!v.env.includes('animateMotion'), 'nothing slides along the lane');
+      assert.strictEqual(css, Art.hamlet(st).env.slice(v.env.lastIndexOf('<style>')), 'a redraw keeps their way');
+      const plots = v.plots.filter(p => p.n), board = plots.map(p => { const at = 'M' + Math.round((p.sign.x - p.sign.w / 2) * 10) / 10 + ' '; return v.ops.findIndex(q => q.st === 'p' && q.d.startsWith(at)); });
+      const things = v.depth.filter(d => d.body && Math.abs(d.x - cx) < 240 && Math.abs(d.y - cy) < 200).map(d => ({ y: d.y, P: Art.shapes(d.body).map(s => s.p) }));
+      for (const id of ['fl0_0', 'fl0_1']) {
+        const pos = frames(css, id + 'p').map(([t, m]) => [t, ...m.match(/-?[\d.]+/g).map(Number)]), copies = v.ops.map((q, i) => [i, q.st === 'raw' && (q.d.match(new RegExp(id + 'z\\d+')) || [])[0]]).filter(q => q[1]).map(([i, c]) => [i, frames(css, c)]), way = [];
+        const go = frames(css, id + 'w'), late = +new RegExp(id + 'p [^}]*- ([\\d.]+)s\\)').exec(css)[1], step = (list, t) => list.filter(f => f[0] <= t).pop()[1];
+        assert.ok(frames(css, id + 'h').some(f => f[1] !== 'none') && css.includes('skewX('), 'heads graze and legs step');
+        for (let s = 0; s < T; s += 0.5) {
+          const t = (s + late) % T / T * 100, k = pos.findIndex((p, i) => p[0] <= t && pos[i + 1][0] > t), a = pos[k], b = pos[k + 1], f = (t - a[0]) / (b[0] - a[0]), x = a[1] + (b[1] - a[1]) * f, y = a[2] + (b[2] - a[2]) * f, [u, w] = uvOf(0, x, y);
+          const moving = Math.hypot(b[1] - a[1], b[2] - a[2]) > 0.2, on = copies.filter(c => step(c[1], t) === 'none');
+          way.push([x, y]);
+          if (moving !== (step(go, t) === 'none') && Math.min(t - a[0], b[0] - t) > 0.05 && (b[0] - a[0]) * T > 40) fail('legs step only while it walks');
+          if (moving && Math.abs(b[1] - a[1]) > 3.2 && (b[1] < a[1]) !== (a[3] < 0)) fail('walks backwards');
+          if (Math.max(Math.abs(u), Math.abs(w)) > 1.255) fail('off the area');
+          if (w > 0.95 && Math.abs(u) < 0.36) fail('in the fence');
+          if (on.length !== 1) { fail(on.length + ' copies show at once'); continue; }
+          if (v.clouds.some(c => Math.hypot(x - c[0], y - c[1]) < c[2] || Math.hypot(x - c[0], y - 7 - c[1]) < c[2])) fail('in the fog');
+          if (things.some(d => d.y < y && d.P.some(P => inside(P, x - 4, y) || inside(P, x + 4, y)))) fail('stands on something');
+          plots.forEach((p, i) => {
+            if (Math.abs(y - p.y) > 0.5 && (on[0][0] > board[i]) !== (y > p.y)) fail('wrong side of ' + p.id);
+            const [x0, y0, x1, y1] = p.sign.face; if (y > p.y && x + 8 > x0 && x - 8 < x1 && y > y0 && y - 11 < y1) fail('over the sign of ' + p.id);
+          });
+        }
+        ways.push(way);
+      }
+      if (ways[0].some((p, i) => Math.hypot(p[0] - ways[1][i][0], p[1] - ways[1][i][1]) < 4)) fail('the two run into each other');
+      const xs = ways.flat().map(p => p[0]); reach[name] = Math.max(...xs) - Math.min(...xs);
     }
+    assert.deepStrictEqual([...bad].slice(0, 12), []);
+    assert.ok(reach.empty > 180 && reach['level 5'] > 150 && reach['level 10'] > 120, 'they cross the area: ' + JSON.stringify(reach));
   });
   test('village: damaged and mended buildings draw at every level without error', () => {
     for (const L of [1, 5, 10, 15, 20]) for (const n of [1, 2, 4]) for (const key of ['worn', 'gold']) {
