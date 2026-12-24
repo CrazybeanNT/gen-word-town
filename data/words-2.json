@@ -71,6 +71,10 @@
     {
      "w": "facsimile",
      "m": "an exact copy"
+    },
+    {
+     "w": "peon",
+     "m": "a lowly, unskilled worker"
     }
    ],
    "gaps": [
@@ -122,6 +126,14 @@
     {
      "w": "magnificent",
      "m": "impressive and splendid"
+    },
+    {
+     "w": "lavish",
+     "m": "rich, costly and plentiful"
+    },
+    {
+     "w": "prodigal",
+     "m": "wastefully extravagant with money"
     }
    ],
    "gaps": [
@@ -615,6 +627,14 @@
     {
      "w": "conscious",
      "m": "aware; awake"
+    },
+    {
+     "w": "prudent",
+     "m": "wise and careful about the future"
+    },
+    {
+     "w": "circumspect",
+     "m": "cautious; careful to weigh risks"
     }
    ],
    "gaps": [
@@ -782,6 +802,38 @@
     {
      "w": "unconscious",
      "m": "not awake or aware"
+    },
+    {
+     "w": "execrable",
+     "m": "extremely bad or unpleasant"
+    },
+    {
+     "w": "despicable",
+     "m": "deserving hatred and contempt"
+    },
+    {
+     "w": "egregious",
+     "m": "outstandingly bad; shocking"
+    },
+    {
+     "w": "diabolical",
+     "m": "devilishly wicked; or appallingly bad"
+    },
+    {
+     "w": "repugnant",
+     "m": "extremely distasteful; disgusting"
+    },
+    {
+     "w": "obnoxious",
+     "m": "extremely unpleasant or annoying"
+    },
+    {
+     "w": "outrageous",
+     "m": "shockingly bad"
+    },
+    {
+     "w": "shocking",
+     "m": "causing outrage"
     }
    ],
    "gaps": [
@@ -1011,6 +1063,10 @@
     {
      "w": "provocative",
      "m": "meant to cause a reaction"
+    },
+    {
+     "w": "poignant",
+     "m": "deeply moving; touchingly sad"
     }
    ],
    "gaps": [
@@ -1050,7 +1106,12 @@
      "m": "your main calling or career"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "metier",
+     "m": "a calling or field you excel in"
+    }
+   ],
    "gaps": [
     "He worked as an accountant, but fixing old clocks was his true ___, done for love not money.",
     "For her weekend ___, the surgeon built model ships, a pastime she'd had since childhood."
@@ -1160,6 +1221,30 @@
     {
      "w": "equivocate",
      "m": "speak vaguely to dodge"
+    },
+    {
+     "w": "incontrovertible",
+     "m": "impossible to deny or dispute"
+    },
+    {
+     "w": "peremptory",
+     "m": "insisting on instant obedience; brusque"
+    },
+    {
+     "w": "indisputable",
+     "m": "cannot be questioned"
+    },
+    {
+     "w": "irrefutable",
+     "m": "cannot be proved wrong"
+    },
+    {
+     "w": "undeniable",
+     "m": "cannot be denied"
+    },
+    {
+     "w": "unquestionable",
+     "m": "beyond doubt"
     }
    ],
    "gaps": [
@@ -1463,6 +1548,18 @@
     {
      "w": "requisite",
      "m": "required, needed"
+    },
+    {
+     "w": "sumptuous",
+     "m": "splendid and expensive-looking"
+    },
+    {
+     "w": "decadent",
+     "m": "self-indulgent; luxurious to excess"
+    },
+    {
+     "w": "epicurean",
+     "m": "devoted to fine food and pleasure"
     }
    ],
    "gaps": [
@@ -1543,6 +1640,10 @@
     {
      "w": "self-confidence",
      "m": "trust in your own abilities"
+    },
+    {
+     "w": "chutzpah",
+     "m": "shameless nerve; cheeky boldness"
     }
    ],
    "gaps": [
@@ -2129,6 +2230,10 @@
     {
      "w": "superficial",
      "m": "on the surface; shallow"
+    },
+    {
+     "w": "inconsequential",
+     "m": "not important; trivial"
     }
    ],
    "gaps": [
@@ -2176,6 +2281,10 @@
     {
      "w": "effluent",
      "m": "liquid waste"
+    },
+    {
+     "w": "bourgeois",
+     "m": "middle-class and conventional"
     }
    ],
    "gaps": [
@@ -2852,6 +2961,10 @@
     {
      "w": "supernatural",
      "m": "beyond the laws of nature"
+    },
+    {
+     "w": "peculiar",
+     "m": "belonging only to one person, place or group"
     }
    ],
    "gaps": [
@@ -2928,6 +3041,18 @@
     {
      "w": "sanctimonious",
      "m": "acting morally superior"
+    },
+    {
+     "w": "verboten",
+     "m": "forbidden; strictly not allowed"
+    },
+    {
+     "w": "taboo",
+     "m": "forbidden by social custom"
+    },
+    {
+     "w": "off-limits",
+     "m": "not to be touched or discussed"
     }
    ],
    "gaps": [
@@ -2962,7 +3087,20 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "boudoir",
+     "m": "a woman's private bedroom or sitting room"
+    },
+    {
+     "w": "atelier",
+     "m": "an artist's or designer's workshop"
+    },
+    {
+     "w": "chamber",
+     "m": "a private room"
+    }
+   ],
    "gaps": [
     "Dad's shed is his private ___, and nobody dares enter without knocking.",
     "The inner ___ of the temple was closed to all but the high priest."
@@ -3144,6 +3282,54 @@
     {
      "w": "execrate",
      "m": "feel or express hatred for"
+    },
+    {
+     "w": "despicable",
+     "m": "deserving hatred and contempt"
+    },
+    {
+     "w": "unconscionable",
+     "m": "outrageously unfair or immoral"
+    },
+    {
+     "w": "egregious",
+     "m": "outstandingly bad; shocking"
+    },
+    {
+     "w": "diabolical",
+     "m": "devilishly wicked; or appallingly bad"
+    },
+    {
+     "w": "repugnant",
+     "m": "extremely distasteful; disgusting"
+    },
+    {
+     "w": "obnoxious",
+     "m": "extremely unpleasant or annoying"
+    },
+    {
+     "w": "vile",
+     "m": "wicked and disgusting"
+    },
+    {
+     "w": "loathsome",
+     "m": "causing hatred"
+    },
+    {
+     "w": "revolting",
+     "m": "causing disgust"
+    },
+    {
+     "w": "repulsive",
+     "m": "causing disgust"
+    },
+    {
+     "w": "abhorrent",
+     "m": "hateful, disgusting"
+    },
+    {
+     "w": "disgusting",
+     "m": "causing strong dislike"
     }
    ],
    "gaps": [
@@ -3337,6 +3523,18 @@
     {
      "w": "decedent",
      "m": "a person who has died"
+    },
+    {
+     "w": "sumptuous",
+     "m": "splendid and expensive-looking"
+    },
+    {
+     "w": "extravagant",
+     "m": "spending or using far too much"
+    },
+    {
+     "w": "exquisite",
+     "m": "extremely beautiful and finely made"
     }
    ],
    "gaps": [
@@ -3519,6 +3717,14 @@
     {
      "w": "cavernous",
      "m": "huge and hollow"
+    },
+    {
+     "w": "wizened",
+     "m": "shrivelled and wrinkled with age"
+    },
+    {
+     "w": "consumptive",
+     "m": "suffering from tuberculosis (old use)"
     }
    ],
    "gaps": [
@@ -3587,6 +3793,18 @@
     {
      "w": "cadence",
      "m": "rhythm of rise and fall"
+    },
+    {
+     "w": "deluge",
+     "m": "a heavy flood or downpour"
+    },
+    {
+     "w": "barrage",
+     "m": "a heavy burst of gunfire; or a flood of something"
+    },
+    {
+     "w": "flood",
+     "m": "an overwhelming amount"
     }
    ],
    "gaps": [
@@ -3655,7 +3873,12 @@
      "m": "formal seriousness"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
+    }
+   ],
    "gaps": [
     "A little ___ helped at the funeral, when his joke about Grandpa's socks made everyone smile.",
     "The judge frowned on any ___ in his courtroom and told the jokers to be serious."
@@ -3701,6 +3924,10 @@
     {
      "w": "elevate",
      "m": "raise up"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
     }
    ],
    "gaps": [
@@ -3731,7 +3958,12 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
+    }
+   ],
    "gaps": [
     "She added a few jokes to ___ the heavy speech and lift the mood.",
     "Yeast will ___ the dough, making the bread rise and turn light and airy."
@@ -3773,7 +4005,16 @@
      "m": "of little importance"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "egregious",
+     "m": "outstandingly bad; shocking"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
+    }
+   ],
    "gaps": [
     "He suffered ___ injuries in the crash and spent months in hospital.",
     "Forgetting to lock the vault was a ___ mistake that cost the bank millions."
@@ -3806,6 +4047,10 @@
     {
      "w": "levy",
      "m": "a tax or charge"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
     }
    ],
    "gaps": [
@@ -3849,7 +4094,24 @@
      "m": "lack of seriousness"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "equanimity",
+     "m": "calmness, esp. under stress"
+    },
+    {
+     "w": "aplomb",
+     "m": "calm self-assurance, esp. when tested"
+    },
+    {
+     "w": "cachet",
+     "m": "prestige that makes something admired"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
+    }
+   ],
    "gaps": [
     "With his deep voice and silver hair, the old presenter spoke with real ___.",
     "A grey suit and a calm manner gave the new principal the ___ she needed to quiet the hall."
@@ -3882,6 +4144,14 @@
     {
      "w": "gravitas",
      "m": "serious, dignified manner"
+    },
+    {
+     "w": "meander",
+     "m": "follow a winding course; wander aimlessly"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
     }
    ],
    "gaps": [
@@ -3933,6 +4203,10 @@
     {
      "w": "aggrieved",
      "m": "resentful at unfair treatment"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
     }
    ],
    "gaps": [
@@ -3976,6 +4250,18 @@
     {
      "w": "aggravated",
      "m": "made worse; annoyed"
+    },
+    {
+     "w": "belligerent",
+     "m": "hostile; or (of a nation) engaged in war"
+    },
+    {
+     "w": "dejected",
+     "m": "sad and dispirited"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
     }
    ],
    "gaps": [
@@ -4010,6 +4296,10 @@
     {
      "w": "levity",
      "m": "joking at a serious time"
+    },
+    {
+     "w": "legerdemain",
+     "m": "sleight of hand; skilful trickery"
     }
    ],
    "gaps": [
@@ -4316,6 +4606,14 @@
     {
      "w": "peony",
      "m": "a large garden flower"
+    },
+    {
+     "w": "factotum",
+     "m": "an employee who does all kinds of jobs"
+    },
+    {
+     "w": "dogsbody",
+     "m": "person given all the menial jobs"
     }
    ],
    "gaps": [
@@ -4437,6 +4735,10 @@
     {
      "w": "pedagogy",
      "m": "the method of teaching"
+    },
+    {
+     "w": "cachet",
+     "m": "prestige that makes something admired"
     }
    ],
    "gaps": [
@@ -4485,6 +4787,26 @@
     {
      "w": "refraction",
      "m": "bending of light"
+    },
+    {
+     "w": "rebellious",
+     "m": "resisting authority or control"
+    },
+    {
+     "w": "steadfast",
+     "m": "firm and unwavering in loyalty or purpose"
+    },
+    {
+     "w": "defiant",
+     "m": "openly resisting"
+    },
+    {
+     "w": "insubordinate",
+     "m": "disobeying orders"
+    },
+    {
+     "w": "mutinous",
+     "m": "refusing to obey"
     }
    ],
    "gaps": [
@@ -4532,6 +4854,18 @@
     {
      "w": "factious",
      "m": "causing division"
+    },
+    {
+     "w": "rebellious",
+     "m": "resisting authority or control"
+    },
+    {
+     "w": "adversarial",
+     "m": "involving opposition or conflict between sides"
+    },
+    {
+     "w": "internecine",
+     "m": "(of conflict) within a group, harming it"
     }
    ],
    "gaps": [
@@ -4579,6 +4913,14 @@
     {
      "w": "infarction",
      "m": "tissue death from blockage"
+    },
+    {
+     "w": "peccadillo",
+     "m": "a small, forgivable sin or fault"
+    },
+    {
+     "w": "misdemeanour",
+     "m": "minor wrongdoing"
     }
    ],
    "gaps": [
@@ -4800,6 +5142,10 @@
     {
      "w": "foible",
      "m": "a minor quirk"
+    },
+    {
+     "w": "peccadillo",
+     "m": "a small, forgivable sin or fault"
     }
    ],
    "gaps": [
@@ -5170,6 +5516,10 @@
     {
      "w": "extort",
      "m": "get by force or threats"
+    },
+    {
+     "w": "manipulate",
+     "m": "control or influence someone cleverly or unfairly"
     }
    ],
    "gaps": [
@@ -5264,6 +5614,14 @@
     {
      "w": "poignant",
      "m": "deeply moving"
+    },
+    {
+     "w": "noxious",
+     "m": "harmful or poisonous; very unpleasant"
+    },
+    {
+     "w": "acerbic",
+     "m": "sharp and biting in tone or wit"
     }
    ],
    "gaps": [
@@ -5425,6 +5783,10 @@
     {
      "w": "pungent",
      "m": "sharp-smelling"
+    },
+    {
+     "w": "evocative",
+     "m": "bringing strong memories or images to mind"
     }
    ],
    "gaps": [
@@ -5468,7 +5830,7 @@
    "say": "PUNK-cher",
    "m": "a small hole made by something sharp",
    "ex": "The snake's bite left two tiny punctures on his ankle.",
-   "gap": "A nail on the highway left a slow ___ in the rear tire, and by morning it was flat.",
+   "gap": "A nail on the highway left a slow ___ in the rear tyre, and by morning it was flat.",
    "syn": [
     {
      "w": "perforation",
@@ -5683,6 +6045,18 @@
     {
      "w": "slavish",
      "m": "copying without originality"
+    },
+    {
+     "w": "munificent",
+     "m": "very generous in giving"
+    },
+    {
+     "w": "generous",
+     "m": "giving freely"
+    },
+    {
+     "w": "open-handed",
+     "m": "free in giving"
     }
    ],
    "gaps": [
@@ -5802,6 +6176,14 @@
     {
      "w": "delude",
      "m": "fool, mislead"
+    },
+    {
+     "w": "cascade",
+     "m": "a small waterfall; a rush of things in sequence"
+    },
+    {
+     "w": "avalanche",
+     "m": "a sudden flood of things"
     }
    ],
    "gaps": [
@@ -5842,7 +6224,16 @@
      "m": "new and unfamiliar"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "retrograde",
+     "m": "moving backward or back to a worse state"
+    },
+    {
+     "w": "backward",
+     "m": "directed to the rear"
+    }
+   ],
    "gaps": [
     "His ___ computer ran on a floppy disk, and nobody under forty knew how to use it.",
     "The school's ___ rules banned calculators and demanded handwritten reports in ink."
@@ -5954,7 +6345,7 @@
      "m": "thick skin preparation"
     },
     {
-     "w": "moisturizer",
+     "w": "moisturiser",
      "m": "cream that softens skin"
     }
    ],
@@ -6048,6 +6439,10 @@
     {
      "w": "envious",
      "m": "wanting what others have"
+    },
+    {
+     "w": "pernicious",
+     "m": "harmful, esp. in a gradual or hidden way"
     }
    ],
    "gaps": [
@@ -6175,6 +6570,22 @@
     {
      "w": "visage",
      "m": "a person's face"
+    },
+    {
+     "w": "prognosticate",
+     "m": "foretell what will happen"
+    },
+    {
+     "w": "predict",
+     "m": "say what will happen"
+    },
+    {
+     "w": "forecast",
+     "m": "prediction of the future"
+    },
+    {
+     "w": "foretell",
+     "m": "tell in advance"
     }
    ],
    "gaps": [
@@ -6374,6 +6785,10 @@
     {
      "w": "prudish",
      "m": "easily shocked by sex"
+    },
+    {
+     "w": "conscientious",
+     "m": "careful to do work thoroughly and well"
     }
    ],
    "gaps": [
@@ -6418,6 +6833,14 @@
     {
      "w": "sumptuary",
      "m": "limiting luxury spending"
+    },
+    {
+     "w": "decadent",
+     "m": "self-indulgent; luxurious to excess"
+    },
+    {
+     "w": "exquisite",
+     "m": "extremely beautiful and finely made"
     }
    ],
    "gaps": [
@@ -6465,6 +6888,18 @@
     {
      "w": "presumptive",
      "m": "assumed, probable"
+    },
+    {
+     "w": "obnoxious",
+     "m": "extremely unpleasant or annoying"
+    },
+    {
+     "w": "uncouth",
+     "m": "rude and lacking good manners"
+    },
+    {
+     "w": "boorish",
+     "m": "rough and bad-mannered"
     }
    ],
    "gaps": [
@@ -6593,6 +7028,14 @@
     {
      "w": "perfunctory",
      "m": "done with minimal effort"
+    },
+    {
+     "w": "implacable",
+     "m": "unable to be calmed or appeased"
+    },
+    {
+     "w": "unequivocal",
+     "m": "leaving no doubt; clear and absolute"
     }
    ],
    "gaps": [
@@ -6771,7 +7214,12 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "cadaverous",
+     "m": "very pale and thin, like a corpse"
+    }
+   ],
    "gaps": [
     "In the old novel, the pale, coughing heroine was ___ and died young.",
     "The Victorian poet, thin and ___, spent his winters in a warm seaside resort."
@@ -6817,6 +7265,10 @@
     {
      "w": "precipitate",
      "m": "hasty, rash"
+    },
+    {
+     "w": "serpentine",
+     "m": "winding and twisting like a snake"
     }
    ],
    "gaps": [
@@ -6898,6 +7350,10 @@
     {
      "w": "capitulate",
      "m": "surrender"
+    },
+    {
+     "w": "elucidate",
+     "m": "to explain; make clear"
     }
    ],
    "gaps": [
@@ -6957,7 +7413,24 @@
      "m": "an honourable man"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "lothario",
+     "m": "a man who seduces many women"
+    },
+    {
+     "w": "womaniser",
+     "m": "man with many affairs"
+    },
+    {
+     "w": "philanderer",
+     "m": "man who cheats casually"
+    },
+    {
+     "w": "seducer",
+     "m": "one who seduces"
+    }
+   ],
    "gaps": [
     "What a ___ to leave her standing in the rain and sneak off with her friend!",
     "In the old play, the ___ charmed young women, lied to them, then vanished before dawn."
@@ -7183,6 +7656,14 @@
     {
      "w": "capricious",
      "m": "changing mood suddenly"
+    },
+    {
+     "w": "gargantuan",
+     "m": "enormous"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7221,6 +7702,10 @@
     {
      "w": "receptive",
      "m": "open to new ideas"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7268,6 +7753,10 @@
     {
      "w": "insipid",
      "m": "bland, flavourless"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7315,6 +7804,10 @@
     {
      "w": "deceit",
      "m": "dishonesty"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7358,7 +7851,12 @@
      "m": "not affected by"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
+    }
+   ],
    "gaps": [
     "Fair skin is ___ to sunburn, so she always wears a hat.",
     "Young children are ___ to colds, catching every bug that goes around the classroom."
@@ -7395,6 +7893,14 @@
     {
      "w": "percept",
      "m": "something perceived"
+    },
+    {
+     "w": "edict",
+     "m": "an official order from an authority"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7426,7 +7932,12 @@
      "m": "of the whole nation"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
+    }
+   ],
    "gaps": [
     "The ___ pool is run by the town council and is cheap for local residents.",
     "Bin collection is a ___ service paid for by the city's rates."
@@ -7441,7 +7952,7 @@
    "lvl": 2,
    "pos": "noun",
    "say": "in-SEP-shun",
-   "m": "the start of an organization or activity",
+   "m": "the start of an organisation or activity",
    "ex": "From its inception, the project was short of money and time.",
    "gap": "Since its ___ in 1998, the charity has rebuilt more than two hundred schools.",
    "syn": [
@@ -7476,6 +7987,10 @@
     {
      "w": "interception",
      "m": "catching something in transit"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7523,6 +8038,14 @@
     {
      "w": "cultivate",
      "m": "grow or develop"
+    },
+    {
+     "w": "tantalise",
+     "m": "tease with something you can't have"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7570,6 +8093,10 @@
     {
      "w": "impermeable",
      "m": "not letting liquid through"
+    },
+    {
+     "w": "emancipate",
+     "m": "set free from legal or social control"
     }
    ],
    "gaps": [
@@ -7897,6 +8424,10 @@
     {
      "w": "sucker",
      "m": "someone easily fooled"
+    },
+    {
+     "w": "sustenance",
+     "m": "food and drink as nourishment"
     }
    ],
    "gaps": [

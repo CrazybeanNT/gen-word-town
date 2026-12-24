@@ -105,7 +105,56 @@
      "m": "very good and holy"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "malevolent",
+     "m": "wishing harm on others"
+    },
+    {
+     "w": "execrable",
+     "m": "extremely bad or unpleasant"
+    },
+    {
+     "w": "despicable",
+     "m": "deserving hatred and contempt"
+    },
+    {
+     "w": "unconscionable",
+     "m": "outrageously unfair or immoral"
+    },
+    {
+     "w": "egregious",
+     "m": "outstandingly bad; shocking"
+    },
+    {
+     "w": "repugnant",
+     "m": "extremely distasteful; disgusting"
+    },
+    {
+     "w": "obnoxious",
+     "m": "extremely unpleasant or annoying"
+    },
+    {
+     "w": "atrocious",
+     "m": "extremely bad"
+    },
+    {
+     "w": "abysmal",
+     "m": "extremely bad"
+    },
+    {
+     "w": "appalling",
+     "m": "shockingly bad"
+    },
+    {
+     "w": "dreadful",
+     "m": "extremely bad"
+    },
+    {
+     "w": "vile",
+     "m": "wicked and disgusting"
+    }
+   ],
    "gaps": [
     "He rubbed his hands and let out a ___ laugh, like a cartoon villain plotting to ruin the whole town.",
     "Delayed flights, lost bags and rude staff: the airline's service was ___, the worst we had ever had."
@@ -434,7 +483,12 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "poltergeist",
+     "m": "a ghost that makes noises and throws things"
+    }
+   ],
    "gaps": [
     "Through the fog, the ghostly figure drifted past, a ___ that vanished when he reached for it.",
     "The oasis shimmering ahead was only a ___, a trick of the heat on his thirsty mind."
@@ -514,7 +568,16 @@
      "m": "not see-through"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "pellucid",
+     "m": "crystal clear; also easy to grasp"
+    },
+    {
+     "w": "transparent",
+     "m": "see-through"
+    }
+   ],
    "gaps": [
     "The bride's ___ veil floated in the breeze, so thin you could see her face through it.",
     "Dancers swirled in ___ silk scarves so light they drifted like smoke."
@@ -677,6 +740,18 @@
     {
      "w": "fantasia",
      "m": "a free-form musical piece"
+    },
+    {
+     "w": "speculative",
+     "m": "based on guesswork, not firm evidence"
+    },
+    {
+     "w": "quixotic",
+     "m": "noble but wildly unrealistic"
+    },
+    {
+     "w": "utopian",
+     "m": "aiming for a perfect but unlikely world"
     }
    ],
    "gaps": [
@@ -1004,6 +1079,10 @@
     {
      "w": "initialism",
      "m": "initials said letter by letter"
+    },
+    {
+     "w": "mnemonic",
+     "m": "a rhyme or pattern that helps you remember"
     }
    ],
    "gaps": [
@@ -1182,6 +1261,14 @@
     {
      "w": "tomb",
      "m": "a grave or burial vault"
+    },
+    {
+     "w": "compendium",
+     "m": "a collection of information in one book"
+    },
+    {
+     "w": "monograph",
+     "m": "a detailed written study of one subject"
     }
    ],
    "gaps": [
@@ -1413,7 +1500,16 @@
      "m": "stated clearly"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "laconic",
+     "m": "using very few words"
+    },
+    {
+     "w": "byzantine",
+     "m": "extremely complicated and hard to follow"
+    }
+   ],
    "gaps": [
     "She left a ___ note on the fridge that said only 'Check where it all began', and nobody understood.",
     "The crossword clue was so ___ that it took me an hour to see the wordplay."
@@ -1459,6 +1555,18 @@
     {
      "w": "apocalyptic",
      "m": "foretelling disaster"
+    },
+    {
+     "w": "erroneous",
+     "m": "wrong; based on a mistake"
+    },
+    {
+     "w": "specious",
+     "m": "seemingly true but actually false"
+    },
+    {
+     "w": "speculative",
+     "m": "based on guesswork, not firm evidence"
     }
    ],
    "gaps": [
@@ -1557,6 +1665,10 @@
     {
      "w": "grotty",
      "m": "dirty and unpleasant"
+    },
+    {
+     "w": "alcove",
+     "m": "a small recess in a wall or room"
     }
    ],
    "gaps": [
@@ -1601,6 +1713,10 @@
     {
      "w": "burlesque",
      "m": "a comic parody show"
+    },
+    {
+     "w": "peculiar",
+     "m": "belonging only to one person, place or group"
     }
    ],
    "gaps": [
@@ -1719,6 +1835,10 @@
     {
      "w": "crypt",
      "m": "an underground burial vault"
+    },
+    {
+     "w": "behemoth",
+     "m": "something enormous and powerful"
     }
    ],
    "gaps": [
@@ -1753,7 +1873,12 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "euphoria",
+     "m": "intense happiness and excitement"
+    }
+   ],
    "gaps": [
     "After the argument, she sobbed for an hour and felt a deep ___, as if a weight had lifted.",
     "Screaming loudly in the empty paddock gave him ___: all the stress he'd bottled up poured out."
@@ -2123,6 +2248,10 @@
     {
      "w": "oxymoron",
      "m": "two opposite words together"
+    },
+    {
+     "w": "epigram",
+     "m": "a short, witty saying"
     }
    ],
    "gaps": [
@@ -2316,6 +2445,10 @@
     {
      "w": "epitaph",
      "m": "words written on a tomb"
+    },
+    {
+     "w": "expletive",
+     "m": "a swear word or oath"
     }
    ],
    "gaps": [
@@ -2354,6 +2487,10 @@
     {
      "w": "troupe",
      "m": "a group of performers"
+    },
+    {
+     "w": "archetype",
+     "m": "a perfect, typical example of a kind"
     }
    ],
    "gaps": [
@@ -2777,7 +2914,16 @@
      "m": "cut off and narrow-minded"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "eclectic",
+     "m": "drawing from many varied sources"
+    },
+    {
+     "w": "diverse",
+     "m": "varied, of many kinds"
+    }
+   ],
    "gaps": [
     "Melbourne is a ___ city, where you can eat food from fifty countries on a single street.",
     "After years of living abroad, she had a ___ outlook and felt at home anywhere."
@@ -2837,7 +2983,7 @@
    "say": "uh-KROP-uh-lis",
    "m": "a fortified hilltop citadel of a Greek city",
    "ex": "We climbed the Acropolis at dawn to see the Parthenon.",
-   "gap": "Every ancient Greek city built a ___ on its highest hill, a fortress with temples inside.",
+   "gap": "Every ancient Greek city built an ___ on its highest hill, a fortress with temples inside.",
    "syn": [
     {
      "w": "citadel",
@@ -2934,6 +3080,30 @@
     {
      "w": "impolite",
      "m": "rude, not polite"
+    },
+    {
+     "w": "gauche",
+     "m": "socially awkward and tactless"
+    },
+    {
+     "w": "impertinent",
+     "m": "rude and disrespectful; cheeky"
+    },
+    {
+     "w": "uncouth",
+     "m": "rude and lacking good manners"
+    },
+    {
+     "w": "churlish",
+     "m": "rude and ungracious"
+    },
+    {
+     "w": "boorish",
+     "m": "rough and bad-mannered"
+    },
+    {
+     "w": "tactless",
+     "m": "insensitive in speech"
     }
    ],
    "gaps": [
@@ -3083,6 +3253,50 @@
     {
      "w": "policy",
      "m": "a plan of action"
+    },
+    {
+     "w": "oligarchy",
+     "m": "rule by a small, powerful group"
+    },
+    {
+     "w": "monarchy",
+     "m": "rule by a king or queen"
+    },
+    {
+     "w": "autocracy",
+     "m": "rule by one person with total power"
+    },
+    {
+     "w": "theocracy",
+     "m": "rule by priests in the name of God"
+    },
+    {
+     "w": "technocracy",
+     "m": "rule by technical experts"
+    },
+    {
+     "w": "plutocracy",
+     "m": "rule by the wealthy"
+    },
+    {
+     "w": "meritocracy",
+     "m": "a system where people rise by ability and effort"
+    },
+    {
+     "w": "matriarchy",
+     "m": "a society ruled or led by women"
+    },
+    {
+     "w": "patriarchy",
+     "m": "a society or system ruled by men"
+    },
+    {
+     "w": "gerontocracy",
+     "m": "rule by old people"
+    },
+    {
+     "w": "kleptocracy",
+     "m": "rule by leaders who steal from the state"
     }
    ],
    "gaps": [
@@ -3156,7 +3370,32 @@
      "m": "overly theatrical"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "placid",
+     "m": "calm and not easily upset"
+    },
+    {
+     "w": "philosophical",
+     "m": "calm and accepting about setbacks"
+    },
+    {
+     "w": "stoical",
+     "m": "enduring without complaint"
+    },
+    {
+     "w": "resigned",
+     "m": "accepting the unwelcome"
+    },
+    {
+     "w": "unruffled",
+     "m": "calm, not upset"
+    },
+    {
+     "w": "calm",
+     "m": "not agitated"
+    }
+   ],
    "gaps": [
     "He stayed ___ through the whole operation, never complaining or even wincing.",
     "The ___ old farmer watched the flood destroy his crops without a word of complaint."
@@ -3304,6 +3543,14 @@
     {
      "w": "esoteric",
      "m": "understood by few"
+    },
+    {
+     "w": "cosmopolitan",
+     "m": "multicultural and worldly-wise"
+    },
+    {
+     "w": "avant-garde",
+     "m": "experimental and ahead of its time"
     }
    ],
    "gaps": [
@@ -3457,6 +3704,10 @@
     {
      "w": "sceptic",
      "m": "one who questions claims"
+    },
+    {
+     "w": "misanthrope",
+     "m": "a person who dislikes humankind"
     }
    ],
    "gaps": [
@@ -3500,7 +3751,12 @@
      "m": "plain and austere"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "exquisite",
+     "m": "extremely beautiful and finely made"
+    }
+   ],
    "gaps": [
     "The ___ tour included wine tastings, a truffle dinner and a cooking lesson in Tuscany.",
     "Her ___ tastes meant a weekend away had to include a long, indulgent lunch at the best restaurant."
@@ -3550,6 +3806,14 @@
     {
      "w": "insolent",
      "m": "rudely disrespectful"
+    },
+    {
+     "w": "philosophical",
+     "m": "calm and accepting about setbacks"
+    },
+    {
+     "w": "unruffled",
+     "m": "calm, not upset"
     }
    ],
    "gaps": [
@@ -3682,7 +3946,16 @@
      "m": "rude and unrefined"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "winsome",
+     "m": "charming in a sweet, appealing way"
+    },
+    {
+     "w": "charming",
+     "m": "very pleasing"
+    }
+   ],
    "gaps": [
     "In a crisp tuxedo and with a charming smile, the ___ gentleman danced through the ballroom.",
     "The old film star was ___ in a white suit, his hair slicked back and a confident smile on his face."
@@ -3720,7 +3993,20 @@
      "m": "anxious unease"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "gravitas",
+     "m": "dignified seriousness"
+    },
+    {
+     "w": "verve",
+     "m": "energy and enthusiasm, esp. in art"
+    },
+    {
+     "w": "bravura",
+     "m": "great technical skill and brilliance"
+    }
+   ],
    "gaps": [
     "She delivered the speech with ___ even after the microphone died halfway through.",
     "The waiter handled the spilled soup with ___, smiling calmly and cleaning up in seconds."
@@ -3757,6 +4043,10 @@
     {
      "w": "panacea",
      "m": "a cure-all"
+    },
+    {
+     "w": "verve",
+     "m": "energy and enthusiasm, esp. in art"
     }
    ],
    "gaps": [
@@ -3793,7 +4083,12 @@
      "m": "lack of energy"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "bravura",
+     "m": "great technical skill and brilliance"
+    }
+   ],
    "gaps": [
     "The new coach brought such ___ to the team that training sessions suddenly felt like parties.",
     "The young dancers flung themselves into the routine with ___, giving it real spirit and flair."
@@ -3839,6 +4134,34 @@
     {
      "w": "gouache",
      "m": "opaque watercolour paint"
+    },
+    {
+     "w": "impolitic",
+     "m": "unwise; likely to cause trouble"
+    },
+    {
+     "w": "uncouth",
+     "m": "rude and lacking good manners"
+    },
+    {
+     "w": "churlish",
+     "m": "rude and ungracious"
+    },
+    {
+     "w": "boorish",
+     "m": "rough and bad-mannered"
+    },
+    {
+     "w": "impertinent",
+     "m": "rude and disrespectful; cheeky"
+    },
+    {
+     "w": "ungracious",
+     "m": "lacking courtesy"
+    },
+    {
+     "w": "impolite",
+     "m": "not polite"
     }
    ],
    "gaps": [
@@ -3879,7 +4202,16 @@
      "m": "socially awkward"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "winsome",
+     "m": "charming in a sweet, appealing way"
+    },
+    {
+     "w": "charming",
+     "m": "very pleasing"
+    }
+   ],
    "gaps": [
     "The ___ salesman in the tailored suit had an easy charm that won over every customer.",
     "In a sharp suit, the spy was ___ as he ordered a martini and slid into the chair."
@@ -4014,7 +4346,16 @@
      "m": "one who settles disputes"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "maverick",
+     "m": "an independent thinker who goes against the group"
+    },
+    {
+     "w": "malcontent",
+     "m": "a person always dissatisfied and ready to rebel"
+    }
+   ],
    "gaps": [
     "The online ___ posted rude jokes just to start a flame war in the comments.",
     "The club's ___ stirred up trouble at every meeting, hoping to spark a fight."
@@ -4090,6 +4431,10 @@
     {
      "w": "prodigy",
      "m": "a gifted young person"
+    },
+    {
+     "w": "wunderkind",
+     "m": "a young person who succeeds very early"
     }
    ],
    "gaps": [
@@ -4205,7 +4550,12 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "dilettante",
+     "m": "a dabbler without real commitment"
+    }
+   ],
    "gaps": [
     "Nobody believed the ___ in the leather jacket who claimed to ride a motorbike but arrived by bus.",
     "The ___ spoke loudly about art at the gallery but had never read a single book on it."
@@ -4247,7 +4597,16 @@
      "m": "a beginner"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "luminary",
+     "m": "an inspiring or famous person in a field"
+    },
+    {
+     "w": "grandee",
+     "m": "a person of high rank or influence"
+    }
+   ],
    "gaps": [
     "As the ___ of local cricket, he had coached for fifty years and everyone sought his advice.",
     "The ___ of Australian poetry, revered for six decades of work, was invited to open the festival."
@@ -4286,6 +4645,10 @@
     {
      "w": "bourgeoisie",
      "m": "the middle class as a group"
+    },
+    {
+     "w": "affluent",
+     "m": "wealthy; well off"
     }
    ],
    "gaps": [
@@ -4329,7 +4692,16 @@
      "m": "keen interest"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "dysphoria",
+     "m": "a deep state of unease or discontent"
+    },
+    {
+     "w": "angst",
+     "m": "deep, vague anxiety or dread"
+    }
+   ],
    "gaps": [
     "After a year of the same routine, a grey ___ settled over her; nothing seemed exciting.",
     "The bored aristocrat sighed with ___ at the party, finding nothing worth getting excited about."
@@ -4364,7 +4736,16 @@
      "m": "health and happiness"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "apathy",
+     "m": "lack of interest, enthusiasm or concern"
+    },
+    {
+     "w": "angst",
+     "m": "deep, vague anxiety or dread"
+    }
+   ],
    "gaps": [
     "A vague ___ hung over the office after the layoffs, and no one could say exactly what was wrong.",
     "He felt a general ___ for weeks, not exactly sick but not quite well."
@@ -4436,7 +4817,24 @@
      "m": "pleasure at a result"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "displeasure",
+     "m": "annoyance or disapproval"
+    },
+    {
+     "w": "pique",
+     "m": "irritation from wounded pride"
+    },
+    {
+     "w": "annoyance",
+     "m": "something that annoys"
+    },
+    {
+     "w": "irritation",
+     "m": "something irritating"
+    }
+   ],
    "gaps": [
     "To his ___, he realised he'd forgotten the tickets and had to watch the others go in.",
     "She read the results with ___, annoyed that she'd missed first place by one point."
@@ -4474,6 +4872,18 @@
     {
      "w": "peek",
      "m": "a quick look"
+    },
+    {
+     "w": "displeasure",
+     "m": "annoyance or disapproval"
+    },
+    {
+     "w": "chagrin",
+     "m": "annoyed embarrassment or disappointment"
+    },
+    {
+     "w": "vexation",
+     "m": "irritation, frustration"
     }
    ],
    "gaps": [
@@ -4514,7 +4924,20 @@
      "m": "lack of energy"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "aplomb",
+     "m": "calm self-assurance, esp. when tested"
+    },
+    {
+     "w": "panache",
+     "m": "flamboyant confidence and style"
+    },
+    {
+     "w": "bravura",
+     "m": "great technical skill and brilliance"
+    }
+   ],
    "gaps": [
     "The young pianist played with such ___ that the whole audience felt her energy.",
     "The mural has real ___, full of life and bold colour in every sweeping line."
@@ -4595,6 +5018,10 @@
     {
      "w": "savoir-faire",
      "m": "social know-how"
+    },
+    {
+     "w": "cachet",
+     "m": "prestige that makes something admired"
     }
    ],
    "gaps": [
@@ -4668,7 +5095,20 @@
      "m": "nervous disturbance"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "apathy",
+     "m": "lack of interest, enthusiasm or concern"
+    },
+    {
+     "w": "indifference",
+     "m": "lack of interest"
+    },
+    {
+     "w": "unconcern",
+     "m": "lack of worry"
+    }
+   ],
    "gaps": [
     "He shrugged with ___ when told he'd failed, as if he couldn't care less.",
     "She walked into the interview with ___, hands in pockets and unhurried, as if meeting a friend."
@@ -4739,6 +5179,22 @@
     {
      "w": "faux",
      "m": "fake, imitation"
+    },
+    {
+     "w": "malapropism",
+     "m": "funny misuse of a similar-sounding word"
+    },
+    {
+     "w": "peccadillo",
+     "m": "a small, forgivable sin or fault"
+    },
+    {
+     "w": "lapse",
+     "m": "small slip in behaviour"
+    },
+    {
+     "w": "indiscretion",
+     "m": "minor misdeed"
     }
    ],
    "gaps": [
@@ -4918,7 +5374,7 @@
     }
    ],
    "gaps": [
-    "The comedy was full of ___ that the kids missed but their parents found cheekily rude.",
+    "The comedian slipped in a ___ that the kids missed but their parents found cheekily rude.",
     "'Nice buns' was clearly a ___, said with a wink in the bakery."
    ],
    "root": "entendre · to understand",
@@ -4996,7 +5452,12 @@
      "m": "mutual hatred"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "empathy",
+     "m": "the ability to share another's feelings"
+    }
+   ],
    "gaps": [
     "The soldiers shared a deep ___ forged through months of hardship together.",
     "Despite the losses, the team's ___ kept spirits high: they trusted and supported each other."
@@ -5373,6 +5834,10 @@
     {
      "w": "cohort",
      "m": "a group sharing a trait"
+    },
+    {
+     "w": "retinue",
+     "m": "a group of attendants following a VIP"
     }
    ],
    "gaps": [
@@ -5453,7 +5918,12 @@
      "m": "following old customs"
     }
    ],
-   "near": [],
+   "near": [
+    {
+     "w": "eclectic",
+     "m": "drawing from many varied sources"
+    }
+   ],
    "gaps": [
     "The gallery showed ___ art, strange installations decades ahead of what the public understood.",
     "Her ___ film broke every rule of storytelling and baffled the cinema's usual audience."
@@ -5554,7 +6024,7 @@
    ],
    "gaps": [
     "The author opened the chapter with a short ___ of a child watching the rain: no plot, just a picture in words.",
-    "The memoir is a series of vivid ___, each a few paragraphs capturing a single moment from her childhood."
+    "Each chapter of the memoir is a vivid ___, a few paragraphs capturing a single moment from her childhood."
    ]
   },
   {
@@ -5622,6 +6092,22 @@
     {
      "w": "sachet",
      "m": "a small sealed packet"
+    },
+    {
+     "w": "gravitas",
+     "m": "dignified seriousness"
+    },
+    {
+     "w": "je-ne-sais-quoi",
+     "m": "an appealing quality that's hard to describe"
+    },
+    {
+     "w": "pedigree",
+     "m": "recorded line of ancestors; distinguished background"
+    },
+    {
+     "w": "lustre",
+     "m": "a soft shine on a surface; glory"
     }
    ],
    "gaps": [
@@ -5657,6 +6143,10 @@
     {
      "w": "climax",
      "m": "the peak of tension"
+    },
+    {
+     "w": "epilogue",
+     "m": "a closing section after a story ends"
     }
    ],
    "gaps": [
@@ -5750,7 +6240,12 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "avocation",
+     "m": "a hobby or side pursuit"
+    }
+   ],
    "gaps": [
     "Teaching is her true ___; she's never happier or more skilled than in front of a class.",
     "He tried law and finance but only found his ___ when he picked up a chisel and became a carpenter."
@@ -6112,6 +6607,10 @@
     {
      "w": "medley",
      "m": "a mixture"
+    },
+    {
+     "w": "maelstrom",
+     "m": "a violent whirlpool; wild turmoil"
     }
    ],
    "gaps": [
@@ -6225,6 +6724,10 @@
     {
      "w": "barricade",
      "m": "a defensive barrier"
+    },
+    {
+     "w": "cascade",
+     "m": "a small waterfall; a rush of things in sequence"
     }
    ],
    "gaps": [
@@ -6632,6 +7135,26 @@
     {
      "w": "croquet",
      "m": "a lawn game with mallets"
+    },
+    {
+     "w": "hussy",
+     "m": "a cheeky or immoral woman (dated)"
+    },
+    {
+     "w": "jezebel",
+     "m": "a shameless, scheming woman"
+    },
+    {
+     "w": "minx",
+     "m": "cheeky, flirty girl"
+    },
+    {
+     "w": "temptress",
+     "m": "a woman who tempts"
+    },
+    {
+     "w": "seductress",
+     "m": "a woman who seduces"
     }
    ],
    "gaps": [
@@ -6673,7 +7196,7 @@
     }
    ],
    "gaps": [
-    "Two parents came along as a ___ to the school dance, keeping an eye on the teenagers.",
+    "Her father came along as a ___ to the school dance, keeping an eye on the teenagers.",
     "In the old days, a young woman needed an aunt as a ___ whenever she went out with a suitor."
    ],
    "root": "chape · cape, hood",
@@ -6916,7 +7439,12 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "sanctum",
+     "m": "a private, sacred or secret place"
+    }
+   ],
    "gaps": [
     "The fashion designer's ___ was full of mannequins, bolts of silk and half-finished gowns.",
     "The painter rented a sunny ___ on the top floor, where she worked on huge canvases."
@@ -7033,7 +7561,12 @@
     }
    ],
    "ant": [],
-   "near": [],
+   "near": [
+    {
+     "w": "sanctum",
+     "m": "a private, sacred or secret place"
+    }
+   ],
    "gaps": [
     "The queen retired to her ___ to read letters and brush her hair in private.",
     "Silk cushions, perfume bottles and a dressing table filled the lady's ___."
