@@ -488,10 +488,11 @@ function crossing(c, id, s, e, st, d) {
   var L = e.layers, w = L[0][1], hw = halfT(w) + 0.08, all = L.concat(e.flow || []), out = '', n = 0;
   var IN = ROADH + 0.025; // a window reaches in only as far as the road does, so nothing is drawn twice where it shows
   function pt(t, d) { var p = uvPx(c, edgeUV(s, t, 1.25 - d)); return n1(p[0]) + ' ' + n1(p[1]); }
-  function part(e0, e1, layers) {
+  function part(e0, e1, layers, both) { // both: the outer end is stepped as well, where it lies on another area's line and not under a road
     layers.forEach(function (l, j) { // each layer reaches in a little further than the one under it, so no soft edge of a lower one shows through an upper one
       var k = id + '_' + n++, e2 = e1 + j * 0.012;
-      out += '<clipPath id="' + k + '"><path d="M' + [pt(e.t - hw, e0), pt(e.t + hw, e0), pt(e.t + hw, e2), pt(e.t - hw, e2)].join('L') + 'z"/></clipPath>' +
+      var e3 = e0 - (both ? j * 0.012 : 0);
+      out += '<clipPath id="' + k + '"><path d="M' + [pt(e.t - hw, e3), pt(e.t + hw, e3), pt(e.t + hw, e2), pt(e.t - hw, e2)].join('L') + 'z"/></clipPath>' +
         '<path clip-path="url(#' + k + ')" d="' + d + '" stroke="' + l[0] + '" stroke-width="' + l[1] + '"' + (l[2] || '') + '/>';
     });
   }
@@ -505,7 +506,7 @@ function crossing(c, id, s, e, st, d) {
     part(m, IN, all); part(-SHORE + 0.025, m, [[INK, w]]); part(e.water === 'lava' ? -SHORE + 0.04 : -SHORE - 0.02, m, [[e.water === 'lava' ? L[1][0] : WATER, w - 4]]); // the crust stops at the shoreline; water opens it
     if (e.water === 'lava') { across(m); var q = uvPx(c, edgeUV(s, e.t, 1.25 + SHORE + 0.035)); out += '<path d="' + CI(n1(q[0] - 6), n1(q[1] - 8), 5) + CI(n1(q[0] + 4), n1(q[1] - 13), 6) + CI(n1(q[0] - 1), n1(q[1] - 21), 4) + '" fill="' + PAPER + '" stroke-width="1.5"/>'; } // and steams
   } else if (e.water) part(0, IN, all); // a liquid runs to the border, where its neighbour's takes over
-  else if (MELD_IDS[id.replace(/\d+$/, '')]) part(-0.03, IN, all); // no road here: the whole path is laid a little over the border, so the two halves leave no seam
+  else if (MELD_IDS[id.replace(/\d+$/, '')]) part(-0.03, IN, all, 1); // no road here: the whole path is laid a little over the border, so the two halves leave no seam
   else part(RIM, IN, all.slice(1)); // dry ground opens onto the road: only the road's inner rim is covered
   return out;
 }
@@ -582,7 +583,8 @@ function lampAt(gid, T) { var p = LAMP[gid]; return p ? (p[0] && p[0].length ? p
 function drawPlot(g, type, sec, lv, lit, worn, groupId, gold) {
   var T = lv >= 10 ? 3 : lv >= 5 ? 2 : 1, s0 = g.s, s1 = lv >= 15 ? s0 * 1.14 : s0, ox = g.ox, oy = g.oy, out = g.ops;
   if (worn || gold) { g.ops = []; g.w = worn >= 4 ? 4 : worn > 1 ? 2 : worn; if (worn >= 4) lit = false; }
-  if (BUILD[groupId]) { BUILD[groupId](g, lv >= 15 ? 4 : T, ROOF[sec], true); g.ox = ox; g.oy = oy; s1 = s0; }
+  if (typeof globalThis !== 'undefined' && globalThis.WT_MOCK_BLANK && AREA_GROUPS[1].indexOf(groupId) >= 0) { box(g, 0, 0, 13, 11, 17, PAPER); top(g, 0, 0, 13, 11, 17, '#D8D2C4'); wl(g, [0, 0, 13, 11], 0.5, 0, 6, 10); } // mock-up only: a blank block stands in for a building that is still a surprise
+  else if (BUILD[groupId]) { BUILD[groupId](g, lv >= 15 ? 4 : T, ROOF[sec], true); g.ox = ox; g.oy = oy; s1 = s0; }
   var lp = LAMP[groupId] && lampAt(groupId, lv >= 15 ? 4 : T);
   if (!g.lit && g.w < 4) g.lit = g.dim || (!lp && wallWin(g)) || (g.lamp && !lp ? (add(g, 'ln', g.lamp[0]), add(g, YELLOW, g.lamp[1]), g.lamp[1]) : post(g, lp || lampAt('', lv >= 15 ? 4 : T)));
   if (!lit) g.lit = g.w < 4 && g.on || ''; // g.on: what shines every night, unless the building has fallen
@@ -658,7 +660,7 @@ function digits(t, x, y, fs, k) { // centred on x with its baseline at y there, 
 var FS = 9.5, CAP = 0.7; // the number on a sign: its size, and a digit's height in ems
 // none where a fog cloud in front would cover it; moved: {key: [dx, dy]}
 // neighbours with no road between them: their paths meet and their ground runs together (pairs of area numbers, lower first)
-var MELD = { '0,1': 1 }, MELD_IDS = {};
+var MELD = { '0,1': 1 }, MELD_IDS = {}, PATHS = new Map();
 // the ground of two melded areas along their shared side: a wavy edge with no ink, flat to nothing at the path and at the corners
 function meldEdge(c, s, own, other, gap) {
   var out = '', sg, t, k, a, b, w, d0 = STEP / 2;
@@ -947,6 +949,27 @@ function hamlet(st) {
       plots.forEach(function (q) { if (q.end > p.end) q.end += o.length; });
     });
   }
+  // a footpath from each standing building's door to its area's lane, laid on the ground once the buildings and signs are known
+  areas.forEach(function (A) {
+    var a = A.i, E = ENVS[A.land], c = mid[a]; if (!c || !E || !E.paths) return;
+    var all = plots.filter(function (p) { return p.a === a; }), e = epics.filter(function (q) { return q.a === a; })[0];
+    function blocked(x, y) {
+      return all.some(function (p) {
+        var s = p.sign && p.sign.box;
+        if (!p.n) return Math.abs(x - p.x) / DX + Math.abs(y - p.y) / DY < 0.78; // an empty lot keeps its marked ground
+        return Math.abs(y - p.y) < p.girth[Math.round((x - p.x) / 3) + 40] - 3 || s && x + 3 > s[0] && x - 3 < s[2] && y + 3 > s[1] && y - 3 < s[3];
+      }) || clouds.some(function (f) { return Math.hypot(x - f[0], y - f[1]) < f[2] + 4; }) ||
+        lp.some(function (q) { return Math.abs(x - q[0]) < 5 && Math.abs(y - q[1]) < 4; }) ||
+        !!(e && Math.hypot(x - e.x, (y - e.y) / K) < (e.built ? 27 : 9));
+    }
+    var built = all.filter(function (p) { return p.n && p.girth; }); if (!built.length) return;
+    var key = JSON.stringify([a, open.slice(0, done + 1), e, lp, typeof globalThis !== 'undefined' && globalThis.WT_MOCK_PATH, all.map(function (p) { return [p.n && p.girth, p.sign && p.sign.box, p.holes]; })]), got = PATHS.get(key);
+    if (got == null) { PATHS.set(key, got = E.paths(c, a, sides(a), blocked, built.map(function (p) {
+      var d = (p.holes || []).filter(function (h) { return h.door; }).map(function (h) { return [h.x, h.y, h.k]; });
+      return { x: p.x, y: p.y, doors: d.length ? d : [[p.x - 6, p.y + 4, 1], [p.x + 6, p.y + 4, -1]] }; // no door drawn: from the front of its plot
+    }))); if (PATHS.size > 60) PATHS.delete(PATHS.keys().next().value); }
+    env += got;
+  });
   folds.forEach(function (F) {
     var c = F.c, near = plots.filter(function (p) { return p.n && Math.abs(p.x - c[0]) < 240 && Math.abs(p.y - c[1]) < 240; }), e = epics.filter(function (q) { return q.a === F.a; })[0];
     function clear(x, y) { // may a sheep stand here: off the standing buildings, the fog and the lamp posts, and not over a sign
