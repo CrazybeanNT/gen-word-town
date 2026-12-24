@@ -10,8 +10,9 @@ const ground = v => `<path d="${v.ripple}" stroke="${PAPER}"/><path d="${v.land}
   `<path d="${v.flowerP}" fill="${PAPER}" stroke="none"/><path d="${v.road}" stroke-width="12"/><path d="${v.road}" stroke="${DIRT}" stroke-width="8"/>${v.links}` +
   `<path d="${v.marks}" stroke-dasharray="4 4"/>`;
 const paths = opsSvg;
+// --clock: the sheep's walk keeps to the time of day, so a redraw finds them where they were
 const svg = (inner, { vb = `0 0 ${W} ${H}`, w = W, h = H, sw = 2, water = false } = {}) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">` +
+  `<svg xmlns="http://www.w3.org/2000/svg" style="--clock:-${(Date.now() / 1000 % 86400).toFixed(2)}s" width="${w}" height="${h}" viewBox="${vb}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">` +
   (water ? `<rect x="-50" y="-50" width="${W + 100}" height="${H + 100}" fill="${WATER}" stroke="none"/>` : '') + inner + '</svg>';
 const blobUrl = s => URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' }));
 const POST = p => p.map(([x, y]) => `M${x} ${y + 4}v-14`).join('');

@@ -479,10 +479,6 @@ function mix(c, a, nb, ends) {
   return s;
 }
 
-function tent(g) {
-  add(g, PAPER, pg(g, [-20, 8, 0, -28, 20, 8])); add(g, 'sh', pg(g, [0, -28, 20, 8, 5, 8])); add(g, 'k', pg(g, [-6, 8, 0, -9, 6, 8]));
-  ln(g, [0, -28, 0, -42]); add(g, RED, pg(g, [0, -42, 12, -38.5, 0, -35])); add(g, YELLOW, pg(g, [24, 10, 29, -3, 34, 10]));
-}
 function sign(g) { ln(g, [0, 2, 0, -13]); add(g, PAPER, pg(g, [-9, -22, 9, -22, 9, -12, -9, -12])); }
 
 tree = tagged(1, tree); rock = tagged(1, rock); person = tagged(1, person); boat = tagged(1, boat); mound = tagged(1, mound);
@@ -633,21 +629,22 @@ function roomGrid(drawn, clouds, lamps, air, env) {
     for (b = y - 11; b <= y + 6; b += S) for (a = x - 20; a <= x1 + 20; a += S) cells(a, b, function (c) { R.hard[c] = 1; });
   });
   clouds.forEach(function (f) { var x, y, m = f[2] + 3; for (y = f[1] - m; y <= f[1] + m; y += S) for (x = f[0] - m; x <= f[0] + m; x += S) if (Math.hypot(x - f[0], y - f[1]) < m) { var c = R.at(x, y); if (c >= 0) R.fog[c] = 1; } });
-  // walkers: a sheep or bead is about 20 wide and 18 tall around the point that walks its route
+  // walkers: a bead is about 20 wide and 18 tall around the point that walks its route
   function band(x, y) { for (var b = y - 16; b <= y + 5; b += S) for (var a = x - 10; a <= x + 10; a += S) { var c = R.at(a, b); if (c >= 0) R.walk[c] = 1; } }
-  var flock = /<g transform="translate\((-?[\d.]+) (-?[\d.]+)\)"><g class="(fl\d+_\d+p)">/g, m;
-  while ((m = flock.exec(env))) {
-    var kf = env.indexOf('@keyframes ' + m[3] + '{'), pts = [];
-    env.slice(kf, env.indexOf('}}', kf)).replace(/translate\((-?[\d.]+)px,(-?[\d.]+)px\)/g, function (z, a, b) { pts.push([+m[1] + +a, +m[2] + +b]); return z; });
-    for (var i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (var t = 0; t <= L; t += 3) band(a[0] + (b[0] - a[0]) * t / (L || 1), a[1] + (b[1] - a[1]) * t / (L || 1)); }
-  }
   (env.match(/<animateMotion[^>]* path="[^"]+"/g) || []).forEach(function (am) {
     shapes(/ path="([^"]+)"/.exec(am)[1]).forEach(function (sh) { for (var i = 0; i < sh.p.length - 1; i++) { var a = sh.p[i], b = sh.p[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (var t = 0; t <= L; t += 3) band(a[0] + (b[0] - a[0]) * t / (L || 1), a[1] + (b[1] - a[1]) * t / (L || 1)); } });
   });
   R.take = function (shape) { shape.forEach(function (P) { var b = spread([{ p: P }]), x, y; for (y = b.y0; y <= b.y1; y += S) for (x = b.x0; x <= b.x1; x += S) if (inside(P, x, y)) { var c = R.at(x, y); if (c >= 0) R.tk[c] = 1; } }); };
   return R;
 }
-var PLACED = new Map();
+var PLACED = new Map(), WALKS = new Map();
+// how far a building's drawing reaches over the ground before and behind its centre line, for each 3px across it (with a sheep's half width to spare)
+function girthOf(ops, x, y) {
+  var low = [], out = [], a, b, i, k;
+  ops.forEach(function (o) { if (typeof o.d === 'string' && o.st !== 'raw' && o.st !== 'end') shapes(o.d).forEach(function (s) { s.p.forEach(function (q) { var k = Math.round((q[0] - x) / 3) + 40; if (q[1] > y - 3) low[k] = Math.max(low[k] || 0, q[1] - y); }); }); });
+  for (a = 0; a < low.length; a++) if (low[a] != null) for (b = a; b < low.length; b++) if (low[b] != null) for (i = a; i <= b; i++) for (k = i - 2; k <= i + 2; k++) out[k] = Math.max(out[k] || 0, low[a] + (low[b] - low[a]) * (i - a) / (b - a || 1));
+  return out;
+}
 // a hanging sign on a bracket square off a front wall: beside a door if it can, its board clear of the ground and of all but its own building
 function hangSpot(p, id, t, room, sees) {
   var w = textW(t) * FS + 3, h = CAP * FS + 3, holes = p.holes || [], g = p.paint, best = null, nu = Math.ceil((w + 2) / 3), nv = Math.ceil((h + 2) / 3);
@@ -758,12 +755,12 @@ function hamlet(st) {
       var group = gid(a, k), kind = P.roots[0][0] + ' ' + HOME[A.sec];
       plots.push({ id: id, group: group, a: a, k: k, name: kind.charAt(0).toUpperCase() + kind.slice(1), type: P.type, roots: P.roots, n: lv, stage: stageOf(lv), built: lv > 0, done: lv >= 20,
         lit: isLit, worn: worn, fresh: fresh, x: Math.round(q[0]), y: Math.round(q[1]), area: A.name });
-      if (things.length > tk) things[tk].own = plots[plots.length - 1]; else { var rp = plots[plots.length - 1]; rp.rops = rise.slice(r0); rp.paint = paintGrid(rise.slice(r0)); rp.risen = 1; rp.holes = rg.holes; rp.boxes = rg.boxes; rp.cyls = rg.cyls; rp.body = rise.slice(r0).filter(function (o) { return typeof o.d === 'string' && SOLID(o.st); }).map(function (o) { return o.d; }).join(''); }
+      if (things.length > tk) things[tk].own = plots[plots.length - 1]; else { var rp = plots[plots.length - 1]; rp.rops = rise.slice(r0); rp.girth = girthOf(rp.rops, q[0], q[1]); rp.paint = paintGrid(rise.slice(r0)); rp.risen = 1; rp.holes = rg.holes; rp.boxes = rg.boxes; rp.cyls = rg.cyls; rp.body = rise.slice(r0).filter(function (o) { return typeof o.d === 'string' && SOLID(o.st); }).map(function (o) { return o.d; }).join(''); }
     });
     var EP = EPICS[a], es = st.epics && st.epics[a];
     if (EP) { // the area's epic stands at the back; until it is won its plot is only a post under the map's "?" tag
       var eq = gp(cu + EP.at[0], cv + EP.at[1]), ed = function (g) { EP.draw(g, es === 'dark'); };
-      if (!es) { if (!(A.camp && sum === 0)) thing(eq[0], eq[1], function (g) { ln(g, [0, 2, 0, -13]); }); } // the first day's tent stands there
+      if (!es) thing(eq[0], eq[1], function (g) { ln(g, [0, 2, 0, -13]); });
       else if (st.epicRise === a) { var eg = pen(eq[0], eq[1], 1, rise); ed(eg); lit += eg.lit; }
       else thing(eq[0], eq[1], ed);
       epics.push({ a: a, x: Math.round(eq[0]), y: Math.round(eq[1]), built: !!es, dark: es === 'dark' });
@@ -773,8 +770,7 @@ function hamlet(st) {
       if (k === 2 && A.secret) { // a secret lot: found once the area is complete
         secrets.push({ a: a, x: Math.round(q[0]), y: Math.round(q[1]), found: rank < done });
         thing(q[0], q[1], rank < done ? function (g) { g.s *= 0.8; SPECIAL.folly(g); } : sign);
-      } else if (k === 0 && A.camp && sum === 0) thing(q[0], q[1], tent);
-      else if (deco && !E) thing(q[0], q[1], function (g) { deco(g); });
+      } else if (deco && !E) thing(q[0], q[1], function (g) { deco(g); });
       if (E) return; // an area's environment brings its own props and ground
       var tx = Math.round(q[0] + (hash(a, k) - 0.5) * 60), ty = Math.round(q[1] + (hash(k, a) - 0.5) * 30);
       if (k % 2) tuft += 'M' + (tx - 4) + ' ' + (ty - 5) + 'l3 6l3 -8l3 8l3 -5'; else if (k) flowerY += CI(tx, ty, 2.5); else flowerP += CI(tx, ty, 2.5);
@@ -802,16 +798,27 @@ function hamlet(st) {
   var lp = lampPosts(areas, moved);
   lp.forEach(function (q) { lamps += CI(q[0], n1(q[1] - 5), 2.5); });
   for (i = 0; i < 70; i++) ripple += 'M' + Math.round(hash(i, 21) * W) + ' ' + Math.round(hash(i, 23) * H) + 'l9 4';
+  // walking sheep pass in front of some things and behind others, so between each two things near them there is a layer to fill once their way is known
+  var folds = [];
+  AREAS.forEach(function (A, a) {
+    if (!mid[a] || !ENVS[A.land] || !ENVS[A.land].flock) return;
+    var c = mid[a], F = { a: a, c: c, ys: [], layers: [] };
+    things.forEach(function (t) { if (Math.abs(t.x - c[0]) < 240 && Math.abs(t.y - c[1]) < 90 && !F.ys.some(function (y) { return Math.abs(y - t.y) < 0.005; })) F.ys.push(t.y); });
+    F.ys.sort(function (p, q) { return p - q; });
+    F.ys.concat(1e9).forEach(function (y, i) { var o = { st: 'raw', d: '' }; F.layers.push(o); things.push({ y: y === 1e9 ? F.ys[i - 1] + 0.01 : y - 0.01, fold: o }); });
+    folds.push(F);
+  });
   things.sort(function (a, b) { return a.y - b.y; });
   var ops = [];
   var drawn = [];
   var depth = []; // per thing, back to front: its lit parts and its filled body, so the night layer can hide what stands behind
   things.forEach(function (t) {
+    if (t.fold) { ops.push(t.fold); return; }
     var n0 = ops.length, last = ops[n0 - 1], l0 = last && typeof last.d === 'string' ? last.d.length : 0, g = pen(t.x, t.y, 1, ops), body = '';
     t.draw(g); lit += g.lit;
     var mine = ops.slice(n0).concat(l0 && last.d.length > l0 ? [{ st: last.st, d: last.d.slice(l0) }] : []);
     if (!t.fog) drawn.push({ own: t.own ? plots.indexOf(t.own) : -1, ops: mine }); // the fog grid has the clouds
-    if (t.own) { t.own.paint = paintGrid(mine); t.own.end = ops.length; t.own.holes = g.holes; t.own.boxes = g.boxes; t.own.cyls = g.cyls; t.own.di = depth.length; }
+    if (t.own) { t.own.paint = paintGrid(mine); t.own.girth = girthOf(mine, t.x, t.y); t.own.end = ops.length; t.own.holes = g.holes; t.own.boxes = g.boxes; t.own.cyls = g.cyls; t.own.di = depth.length; }
     if (last && l0 && last.d.length > l0 && SOLID(last.st)) body += last.d.slice(l0);
     for (var j = n0; j < ops.length; j++) if (SOLID(ops[j].st)) body += ops[j].d;
     depth.push({ x: t.x, y: t.y, lit: g.lit, body: body });
@@ -852,6 +859,21 @@ function hamlet(st) {
       plots.forEach(function (q) { if (q.end > p.end) q.end += o.length; });
     });
   }
+  folds.forEach(function (F) {
+    var c = F.c, near = plots.filter(function (p) { return p.n && Math.abs(p.x - c[0]) < 240 && Math.abs(p.y - c[1]) < 240; }), e = epics.filter(function (q) { return q.a === F.a; })[0];
+    function clear(x, y) { // may a sheep stand here: off the standing buildings, the fog and the lamp posts, and not over a sign
+      return !near.some(function (p) {
+        var s = p.sign && p.sign.box;
+        return Math.abs(y - p.y) < p.girth[Math.round((x - p.x) / 3) + 40] + 3 || s && y > p.y - 3 && x + 10 > s[0] && x - 10 < s[2] && y + 2 > s[1] && y - 13 < s[3];
+      }) && !clouds.some(function (f) { return Math.hypot(x - f[0], y - f[1]) < f[2] + 6 || Math.hypot(x - f[0], y - 7 - f[1]) < f[2] + 7; }) &&
+        !lp.some(function (q) { return Math.abs(x - q[0]) < 12 && y > q[1] - 4 && y < q[1] + 18; }) &&
+        !(e && Math.hypot(x - e.x, (y - e.y) / K) < (e.built ? 27 : 9));
+    }
+    function shown(x, y) { return !near.some(function (p) { return p.y > y && [-9, 0, 9].some(function (d) { return onG(p.paint, x + d, y - 3) || onG(p.paint, x + d, y - 10); }); }); }
+    var key = JSON.stringify([F.a, F.ys, open.slice(0, done + 1), e, near.map(function (p) { return [p.id, p.n, p.worn, p.girth, p.sign && p.sign.box]; })]), walk = WALKS.get(key);
+    if (!walk) { WALKS.set(key, walk = ENVS[AREAS[F.a].land].flock(c, F.a, clear, shown, F.ys)); if (WALKS.size > 8) WALKS.delete(WALKS.keys().next().value); }
+    env += walk.css; walk.layers.forEach(function (d, i) { F.layers[i].d = d || ''; });
+  });
   plots.forEach(function (p) {
     var r = p.paint, i, b = [p.x - 10, p.y - 12, p.x + 10, p.y + 4], x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (i = 0; r && i < r.bits.length; i++) if (r.bits[i]) { var x = r.x0 + (i % r.w) * r.S, y = r.y0 + Math.floor(i / r.w) * r.S; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
@@ -861,7 +883,7 @@ function hamlet(st) {
       var q = s.p, k, j, a = 0; for (k = 0, j = q.length - 1; k < q.length; j = k++) a += (q[j][0] - q[k][0]) * (q[j][1] + q[k][1]);
       return 'M' + (a < 0 ? q.slice().reverse() : q).map(function (v) { return n1(v[0]) + ' ' + n1(v[1]); }).join('L') + 'z';
     }).join('');
-    delete p.paint; delete p.end; delete p.di; delete p.holes; delete p.boxes; delete p.cyls; delete p.risen; delete p.rops;
+    delete p.paint; delete p.girth; delete p.end; delete p.di; delete p.holes; delete p.boxes; delete p.cyls; delete p.risen; delete p.rops;
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= AREAS.length;
   function nz(s) { return s || 'M0 0'; }
@@ -2390,6 +2412,7 @@ var ENVS = (function () {
   function sharp_(p) { return 'M' + p.map(function (q) { return n1(q[0]) + ' ' + n1(q[1]); }).join('L'); }
   function diamond(c) { var h = STEP / 2; return 'M' + [sp(c, -h, -h), sp(c, h, -h), sp(c, h, h), sp(c, -h, h)].map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z'; }
   var E = STEP / 2 + 0.2; // lines start past the edge; the diamond clips them
+  var WALK = STEP / 2 - 0.42;
   var LINES = {
     I: [[[0.02, -E], [0, -0.6], [0, 0], [0, 0.6], [-0.02, E]]],
     '-': [[[-E, 0.02], [-0.6, 0], [0, 0], [0.6, 0], [E, -0.02]]],
@@ -2442,30 +2465,97 @@ var ENVS = (function () {
     pot: function (g) { cyl(g, 0, 0, 5, 6, 7, '#C2683A'); add(g, TREE, el(g, 0, -10, 6, 4.5)); },
     bird: function (g) { add(g, 'ln', 'M' + X(g, -6) + ' ' + Y(g, -30) + 'Q' + X(g, -3) + ' ' + Y(g, -34) + ' ' + X(g, 0) + ' ' + Y(g, -30) + 'Q' + X(g, 3) + ' ' + Y(g, -34) + ' ' + X(g, 6) + ' ' + Y(g, -30)); }
   };
-  // routes: loops of [u, v, seconds grazing]; CSS only, so the map can stand them still
-  function flock(c, a, routes) {
-    var V = 7, css = '', out = '';
-    routes.forEach(function (r, n) {
-      var P = r.map(function (w) { var q = sp(c, w[0], w[1]); return { x: q[0], y: q[1], g: w[2] }; }), T = 0, pos = [], legs = [[0, 'none']], head = [], id = 'fl' + a + '_' + n;
-      P.forEach(function (p, k) { var q = P[(k + 1) % P.length]; p.walk = Math.hypot(q.x - p.x, q.y - p.y) / V; p.face = q.x < p.x ? -1 : 1; T += p.g + p.walk; });
-      var t = 0;
-      P.forEach(function (p, k) {
-        var was = P[(k + P.length - 1) % P.length].face, at = 'translate(' + n1(p.x - P[0].x) + 'px,' + n1(p.y - P[0].y) + 'px) scaleX(';
-        pos.push([t, at + was + ')'], [t + p.g - 0.3, at + was + ')'], [t + p.g, at + p.face + ')']);
-        head.push([t, 'none'], [t + 0.4, 'translate(0.8px,3.6px)'], [t + p.g - 0.4, 'translate(0.8px,3.6px)'], [t + p.g, 'none']);
-        for (var w = 0; w < p.walk; w += 0.25) legs.push([t + p.g + w, 'skewX(' + (w * 4 % 2 ? -22 : 22) + 'deg)']);
-        legs.push([t + p.g + p.walk, 'none']); t += p.g + p.walk;
-      });
-      function keys(name, list) {
-        css += '@keyframes ' + name + '{' + list.map(function (f) { return n1(Math.max(0, f[0]) / T * 100) + '%{transform:' + f[1] + '}'; }).join('') + '100%{transform:' + list[0][1] + '}}.' + name + '{animation:' + name + ' ' + n1(T) + 's linear infinite}';
+  // n sheep wander the whole area on closed walks, each its own way round, stopping to graze. clear(x, y): may one stand here; shown(x, y): would it be seen;
+  // ys: the depths of what stands there, so a sheep has one copy per layer it walks through and only the right one shows. CSS only, so the map can stand them still
+  function flock(c, a, n, props, clear, shown, ys) {
+    var V = 7, G = 25, M = 2 * G + 1, ok = [], xy = [], spots = [], css = '', layers = [], best = null, i, j, k;
+    function dist(p, q) { var x = p[0] - q[0], y = p[1] - q[1]; return Math.sqrt(x * x + y * y); }
+    function open(x, y) {
+      var u = ((x - c[0]) / DX + (y - c[1]) / DY) / 2, v = ((y - c[1]) / DY - (x - c[0]) / DX) / 2;
+      return clear(x, y) && !(props || []).some(function (p) { return /^fence/.test(p[2]) ? Math.abs(u - p[0]) < 0.42 && v > p[1] - 0.2 : Math.abs(u - p[0]) * DX + Math.abs(v - p[1]) * DY < 14; });
+    }
+    for (i = 0; i < M * M; i++) { // a grid of the ground, 20 cells to a plot
+      var q = xy[i] = sp(c, (Math.floor(i / M) - G) / 20, (i % M - G) / 20);
+      ok[i] = open(q[0], q[1]); if (ok[i] && i % 5 === 0 && shown(q[0], q[1])) spots.push(i);
+    }
+    function reach(s) { // the way back to s from everywhere it can walk to
+      var from = [], todo = [s], h, d, e; from[s] = s;
+      for (h = 0; h < todo.length; h++) for (d = -1; d <= 1; d++) for (e = -1; e <= 1; e++) {
+        var y = todo[h] % M + e, t = todo[h] + d * M + e;
+        if (y >= 0 && y < M && ok[t] && from[t] == null) { from[t] = todo[h]; todo.push(t); }
       }
-      keys(id + 'p', pos); keys(id + 'h', head); keys(id + 'l', legs);
-      out += '<g transform="translate(' + n1(P[0].x) + ' ' + n1(P[0].y) + ')"><g class="' + id + 'p">' +
-        '<ellipse rx="6" ry="1.8" fill="' + INK + '" fill-opacity="0.16" stroke="none"/>' +
-        '<g transform="translate(0 -3.6)"><path class="' + id + 'l" d="M-4 0v3.6M-1.6 0v3.6M2 0v3.6M4.2 0v3.6" stroke-width="1.6"/></g>' +
-        '<ellipse cy="-7" rx="6.5" ry="4.4" fill="' + PAPER + '" stroke-width="1.6"/><g class="' + id + 'h"><ellipse cx="6.4" cy="-8.2" rx="2.3" ry="2.8" fill="' + INK + '" stroke="none"/></g></g></g>';
+      return from;
+    }
+    function straight(p, q) { for (var L = dist(p, q), t = 2; t < L; t += 2) { var x = (p[0] + (q[0] - p[0]) * t / L - c[0]) / DX, y = (p[1] + (q[1] - p[1]) * t / L - c[1]) / DY; if (!ok[Math.round((x + y) * 10 + G) * M + Math.round((y - x) * 10 + G)]) return false; } return true; }
+    function walk(start, seed, apart) { // apart: each keeps to its own end
+      var near = spots.map(function (t) { return dist(xy[t], xy[start]); }), pts = [], cur = start, s = 0, i, j; // near: from each spot to the closest stop so far
+      do {
+        var from = reach(cur), to = start, top = 0;
+        if (s++ < 12) spots.forEach(function (t, k) { // on to somewhere new, not too far off
+          if (from[t] == null || near[k] < 10 || apart && starts.some(function (o) { return dist(xy[o], xy[t]) < dist(xy[start], xy[t]); })) return;
+          var w = 40 + Math.min(near[k], 80) * (0.5 + hash(k + seed, s)) - dist(xy[cur], xy[t]) * 0.35;
+          if (w > top) { top = w; to = t; }
+        });
+        var way = [to]; while (way[way.length - 1] !== cur) way.push(from[way[way.length - 1]]);
+        way = way.reverse().map(function (t) { return xy[t]; });
+        pts.push({ x: way[0][0], y: way[0][1], g: 4 + 6 * hash(s, seed) });
+        for (i = 0; i < way.length - 1; i = j) { for (j = way.length - 1; j > i + 1 && !straight(way[i], way[j]); j--); if (j < way.length - 1) pts.push({ x: way[j][0], y: way[j][1], g: 0 }); }
+        near = near.map(function (d, k) { return Math.min(d, dist(xy[spots[k]], xy[to])); }); cur = to;
+      } while (cur !== start);
+      return pts;
+    }
+    function time(P, T) { // when it is where; T: stretch the grazing so the walk lasts this long
+      var face = 1, t = 0, k;
+      P.forEach(function (p, k) { var q = P[(k + 1) % P.length]; p.len = dist([p.x, p.y], [q.x, q.y]) / V; p.dx = q.x - p.x; });
+      for (k = 0; k < 2; k++) P.forEach(function (p) { p.was = face; if (Math.abs(p.dx) > 3) face = p.dx < 0 ? -1 : 1; p.face = face; if (p.g < 1) p.g = p.was === face ? 0 : 0.3; });
+      if (T) { var graze = 0, all = 0; P.forEach(function (p) { all += p.g + p.len; if (p.g > 1) graze += p.g; }); P.forEach(function (p) { if (p.g > 1) p.g *= 1 + (T - all) / graze; }); }
+      P.forEach(function (p) { p.t = t; t += p.g + p.len; });
+      P.T = t; return P;
+    }
+    function where(P, t) { for (var k = P.length - 1; P[k].t > t; k--); var p = P[k], q = P[(k + 1) % P.length], f = p.len ? Math.max(0, t - p.t - p.g) / p.len : 0; return [p.x + (q.x - p.x) * f, p.y + (q.y - p.y) * f]; }
+    // the fold may be cut in parts by buildings and fog: the first starts in the largest, the next as far off as it can in any part worth walking
+    var part = {}, starts = []; spots.forEach(function (s) { if (part[s]) return; var f = reach(s), in_ = spots.filter(function (t) { return f[t] != null; }); in_.forEach(function (t) { part[t] = in_.length; }); });
+    if (!spots.length) return { css: '', layers: [] };
+    var big = Math.max.apply(null, spots.map(function (s) { return part[s]; })), home = spots.filter(function (s) { return part[s] > big / 3; });
+    for (i = 0; i < n; i++) starts.push(home.reduce(function (b, s) { var v = starts.length ? Math.min.apply(null, starts.map(function (o) { return dist(xy[o], xy[s]); })) : part[s] + hash(s, 5); return v > b[1] ? [s, v] : b; }, [home[0], -1])[0]);
+    for (k = 0; k < 13 && !(best && best.gap > 17 - k * 1.3); k++) { // all take the same time round, so how near two ever come is known: each sets off when that keeps it furthest from the ones before
+      var W = starts.map(function (s, i) { return time(walk(s, k * 10 + i, k > 9)); }), T = Math.max.apply(null, W.map(function (P) { return P.T; })), gap = 1e9;
+      var seen = W.map(function (P) { time(P, T); P.late = 0; for (var t = 0, w = []; t < T; t += 0.5) w.push(where(P, t)); return w; });
+      for (i = 1; i < n; i++) {
+        var top = -1;
+        for (var late = 0; late < seen[i].length; late += 6) {
+          var g = 1e9; for (j = 0; j < i; j++) seen[j].forEach(function (p, t) { g = Math.min(g, dist(p, seen[i][(t + late) % seen[i].length])); });
+          if (g > top) { top = g; W[i].late = late / 2; }
+        }
+        seen[i] = seen[i].slice(W[i].late * 2).concat(seen[i].slice(0, W[i].late * 2)); gap = Math.min(gap, top);
+      }
+      if (!best || gap > best.gap) best = { W: W, T: T, gap: gap };
+    }
+    function keys(name, list, how, late) {
+      css += '@keyframes ' + name + '{' + list.map(function (f) { return +(f[0] / best.T * 100).toFixed(3) + '%{transform:' + f[1] + '}'; }).join('') + '100%{transform:' + list[0][1] + '}}.' + name + '{animation:' + name + ' ' + n1(best.T) + 's ' + how + ' calc(var(--clock,0s) - ' + late + 's) infinite}';
+    }
+    function layer(y) { for (var i = 0; i < ys.length && ys[i] <= y; i++); return i; }
+    best.W.forEach(function (P, n) {
+      var id = 'fl' + a + '_' + n, pos = [], head = [], go = [], rest = [], on = [];
+      P.forEach(function (p, k) {
+        var q = P[(k + 1) % P.length], t = p.t, xy = 'translate(' + n1(p.x) + 'px,' + n1(p.y) + 'px) scaleX(', cross = [0];
+        pos.push([t, xy + p.was + ')']);
+        if (p.g) pos.push([t + p.g - 0.3, xy + p.was + ')'], [t + p.g, xy + p.face + ')']);
+        if (p.g > 1) { head.push([t, 'none'], [t + 0.4, 'translate(0.8px,3.6px)'], [t + p.g - 0.4, 'translate(0.8px,3.6px)'], [t + p.g, 'none']); go.push([t, 'scale(0)'], [t + p.g, 'none']); rest.push([t, 'none'], [t + p.g, 'scale(0)']); }
+        ys.forEach(function (y) { if ((y - p.y) * (y - q.y) < 0) cross.push((y - p.y) / (q.y - p.y)); });
+        on.push([t, layer(p.y)]);
+        cross.sort(function (e, f) { return e - f; }).forEach(function (f, i) { on.push([t + p.g + p.len * f, layer(p.y + (q.y - p.y) * (f + (cross[i + 1] || 1)) / 2)]); });
+      });
+      keys(id + 'p', pos, 'linear', P.late); keys(id + 'h', head, 'linear', P.late); keys(id + 'w', go, 'step-end', P.late); keys(id + 's', rest, 'step-end', P.late);
+      on.map(function (o) { return o[1]; }).filter(function (l, i, all) { return all.indexOf(l) === i; }).forEach(function (l) {
+        keys(id + 'z' + l, on.filter(function (o, i) { return !i || (o[1] === l) !== (on[i - 1][1] === l); }).map(function (o) { return [o[0], o[1] === l ? 'none' : 'scale(0)']; }), 'step-end', P.late);
+        layers[l] = (layers[l] || '') + '<g class="' + id + 'z' + l + '"' + (on[0][1] === l ? '' : ' transform="scale(0)"') + '><g class="' + id + 'p" transform="translate(' + n1(P[0].x) + ' ' + n1(P[0].y) + ')">' +
+          '<ellipse rx="6" ry="1.8" fill="' + INK + '" fill-opacity="0.16" stroke="none"/><g transform="translate(0 -3.6)" stroke-width="1.6"><path class="' + id + 's" d="M-4 0v3.6M-1.6 0v3.6M2 0v3.6M4.2 0v3.6"/>' +
+          '<g class="' + id + 'w" transform="scale(0)"><path class="flstep" d="M-4 0v3.6M2 0v3.6"/><path class="flstep" style="animation-direction:alternate-reverse" d="M-1.6 0v3.6M4.2 0v3.6"/></g></g>' +
+          '<ellipse cy="-7" rx="6.5" ry="4.4" fill="' + PAPER + '" stroke-width="1.6"/><g class="' + id + 'h"><ellipse cx="6.4" cy="-8.2" rx="2.3" ry="2.8" fill="' + INK + '" stroke="none"/></g></g></g>';
+      });
     });
-    return '<style>' + css + '</style>' + out;
+    return { css: '<style>@keyframes flstep{0%{transform:skewX(-24deg)}100%{transform:skewX(24deg)}}.flstep{animation:flstep .4s ease-in-out infinite alternate}' + css + '</style>', layers: layers };
   }
   // beads: SVG drawn at the origin; animateMotion carries it along the feature
   var B = {
@@ -2533,6 +2623,14 @@ var ENVS = (function () {
   function trim(arm, d) { // an arm cut where it reaches d out from the centre, its end left round
     for (var i = 1; i < arm.length; i++) if (reach(arm[i]) >= d) { var a = arm[i - 1], b = arm[i], f = (d - reach(a)) / (reach(b) - reach(a)); return arm.slice(0, i).concat([[a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]]); }
     return arm;
+  }
+  function keep(l, d) { // a line with both ends cut back to d out from the centre: where walkers turn round, a figure's height short of the border road and its links
+    var a = l.slice(), k, p, q, f;
+    for (k = 0; k < 2; k++, a.reverse()) while (a.length > 1 && reach(a[0]) > d) {
+      p = a[0]; q = a[1]; if (reach(q) > d) { a.shift(); continue; }
+      f = (d - reach(q)) / (reach(p) - reach(q)); a[0] = [q[0] + (p[0] - q[0]) * f, q[1] + (p[1] - q[1]) * f];
+    }
+    return a;
   }
   function closed(nb, s) { return !nb || nb[s] === 'sea' || nb[s] === 'fog'; }
 
@@ -2603,14 +2701,14 @@ var ENVS = (function () {
           s += '<mask id="ft' + a + '">' + stroke(m, '#fff', o.layers[0][1] + 2) + '</mask>'; // a little wider than the band, so no hairline of its edge is left
           s += '<path d="M' + n1(c[0] - 44) + ' ' + n1(c[1]) + 'a44 24 0 1 0 88 0a44 24 0 1 0 -88 0z" fill="' + o.ground + '" mask="url(#ft' + a + ')"/>';
         }
-        if (o.flock) s += flock(c, a, o.flock);
-        if (o.bead) ms.forEach(function (d) { // split along the lines, so a junction adds no walkers
-          var k = Math.ceil(o.bead.n / ms.length);
-          for (i = 0; i < k; i++) s += '<g stroke-width="2">' + B[o.bead.kind](i) + '<animateMotion dur="' + o.bead.dur + 's" begin="-' + n1((i + 0.5) * o.bead.dur / k) + 's" repeatCount="indefinite" path="' + d + '"/></g>';
+        if (o.bead) P.lines.forEach(function (l) { // split along the lines, so a junction adds no walkers; each comes into view and fades inside the area, never under the road
+          var k = Math.ceil(o.bead.n / ms.length), d = path(c, keep(l, WALK), o.sharp), t;
+          for (i = 0; i < k; i++) { t = '" begin="-' + n1((i + 0.5) * o.bead.dur / k) + 's" repeatCount="indefinite" '; s += '<g stroke-width="2">' + B[o.bead.kind](i) + '<animateMotion dur="' + o.bead.dur + t + 'path="' + d + '"/><animate attributeName="opacity" dur="' + o.bead.dur + t + 'values="0;1;1;0" keyTimes="0;0.07;0.93;1"/></g>'; }
         });
         return s + '</g>';
       },
       air: function () { return ''; },
+      flock: o.flock ? function (c, a, clear, shown, ys) { return flock(c, a, o.flock, o.props, clear, shown, ys); } : null,
       things: function (c, thing, nb) {
         function at(q, fn) { var p = sp(c, q[0], q[1]); thing(p[0], p[1], fn); }
         (o.props || []).forEach(function (p) {
@@ -2647,12 +2745,12 @@ var ENVS = (function () {
   var LANE_GREEN = [[INK, 22], ['#CFA36A', 18], ['#DDB884', 8]], FOOT = [[INK, 14], ['#DDB884', 10]], STONE_PATH = [[INK, 16], ['#B9B4AE', 12]], WAR = [[INK, 18], ['#9A8A7A', 14]];
   var BROOK = [[INK, 16], ['#2E4F4A', 12], ['#3C6A60', 6]];
   // props sit where the feature leaves room ('I' frees v = 0, '-' frees u = 0), never on a link;
-  // (0.9, 0) stays clear for the secret lots and (0, -0.9) for the first area's tent
+  // (0.9, 0) stays clear for the secret lots
   return {
     river: RIVER,
     green: make({ ground: GRASS, speck: '#7DBB52', fringe: [TREE, 1], shape: '-', layers: [[INK, 30], ['#CFA36A', 26], ['#DDB884', 12]], hub: [0, 0, 34, 15],
       spur: { 'v-': { p: [[0, -E], [-0.04, -1.08], [-0.18, -0.88]], layers: FOOT }, 'v+': { p: [[0, E], [0.04, 1.0], [-0.04, 0.72], [0, 0.42]], layers: FOOT } },
-      flock: [[[-0.98, 0.05, 4], [-0.62, 0.12, 3], [-0.8, 0.18, 5], [-0.95, 0, 2]], [[-0.6, 0.02, 5], [-0.9, 0.15, 3], [-1.0, 0.1, 4]]],
+      flock: 2,
       props: [[0.22, 0.62, 'hay'], [-0.26, 0.95, 'tree'], [1.12, -0.6, 'tree'], [0, 1.1, 'fence', 'v+'], [0, 1.1, 'fenceo', '+v+']] }),
     wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']], coast: { 'v+': PAPER }, pier: { 'v+': 1 },
       spur: { 'u+': { p: [[E, 0], [0.6, 0], [0.3, 0]], layers: LANE_GREEN } },
@@ -3179,7 +3277,7 @@ var AREA_GROUPS = [
 // labels from groups.json
 var GROUP_NAME = {"loqui":"loqui · to speak", "benemale":"bene · male · well, badly", "vert":"vertere · to turn", "fid":"fides · faith, trust", "anim":"animus · mind, spirit", "sequi":"sequi · to follow", "dic":"dicere · to say", "ambul":"ambulare · gradi · to walk, to step", "caed":"caedere · to cut, kill", "jac":"jacere · to throw", "pend":"pendere · to hang, weigh", "bestiary":"Latin animal adjectives", "grex":"grex · pecus · flock, cattle", "pugn":"pugna · bellum · polemos · fight, war", "spec":"specere · to look", "ten":"tenere · to hold", "noc":"nocere · nekros · harm, death", "mors":"mors · death", "lux":"lux · lumen · light", "verus":"verus · treowe · true", "fac":"facere · to make, do", "sci":"scire · to know", "voc":"vocare · to call", "rog":"rogare · quaerere · to ask", "jus":"jus · jurare · law, to swear", "flu":"fluere · to flow", "nasc":"nasci · to be born", "sacer":"sacer · sanctus · holy", "cad":"cadere · to fall", "levgrav":"levis · gravis · light, heavy", "ped":"pes · foot", "frang":"frangere · to break", "torq":"torquere · to twist", "pung":"pungere · to prick", "lav":"lavare · to wash", "vid":"videre · to see", "emere":"emere · sumere · to take, buy", "caput":"caput · head", "capere":"capere · to take, seize", "curr":"currere · to run", "acer":"acer · sharp", "errvag":"errare · vagari · to wander", "plac":"placere · gratia · to please", "plen":"plenus · plere · full, to fill", "manus":"manus · hand", "logos":"logos · word, reason", "path":"pathos · feeling, suffering", "phil":"philos · loving", "chron":"chronos · time", "cracy":"kratos · rule, power", "archy":"arkhein · to begin, rule", "graph":"graphein · to write", "morph":"morphe · forma · form", "pan":"pan · all", "eudys":"eu · dys · good, bad", "phone":"phone · sound, voice", "theos":"theos · deus · god", "demos":"demos · the people", "gnosis":"gnosis · knowledge", "anthrop":"anthropos · homo · human", "ballein":"ballein · to throw", "phanein":"phainein · to show", "onym":"onoma · name", "tome":"temnein · to cut", "krypt":"kryptos · hidden", "theatre":"Greek theatre", "rhetoric":"Greek figures of speech", "poly":"polys · many", "polis":"polis · city", "schools":"Greek schools of thought", "frmanner":"French · poise and manner", "frpeople":"French · types of people", "frmood":"French · moods and feelings", "frwit":"French · wit and talk", "frpolitics":"French · power and politics", "frart":"French · art and style", "frfood":"French · the table", "frwar":"French · war and manoeuvre", "frlove":"French · love and intrigue", "frplace":"French · places and rooms", "demind":"German · mind and mood", "deculture":"German · culture and politics", "oeadverb":"Old English · archaic adverbs", "norse":"Old Norse · loanwords", "oeverb":"Old English · be- and for- verbs", "oecharacter":"Old English · character", "oehall":"Old English · kin and hall", "oeland":"Old English · land and sky", "dutch":"Dutch · loanwords", "yiddish":"Yiddish · from German roots", "mytha":"Eponyms · myths", "mythb":"Eponyms · more myths", "people":"Eponyms · real people", "fiction":"Eponyms · fiction", "places":"Eponyms · places", "bible":"Eponyms · Bible and saints", "arabic":"Arabic · loanwords", "southasia":"South Asia and Persia · loanwords", "farflung":"Asia, Russia, Oceania, Americas · loanwords", "italspan":"Italian and Spanish · loanwords"};
 var AREAS = AREA_ROWS.map(function (r, i) {
-  return { name: r[0], sec: r[1], land: r[2], meaning: r[3], hint: r[4], camp: i === 0, secret: i === 2 || i === 8 || i === 15,
+  return { name: r[0], sec: r[1], land: r[2], meaning: r[3], hint: r[4], secret: i === 2 || i === 8 || i === 15,
     plots: AREA_GROUPS[i].map(function (id) {
       var n = GROUP_NAME[id], p = n.split(' · '), sp = n.indexOf(' ');
       // "loqui · to speak" -> roots "loqui", meaning "to speak"; "Greek theatre" -> "Greek", "theatre"
