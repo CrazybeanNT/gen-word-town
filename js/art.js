@@ -2648,7 +2648,7 @@ var ENVS = (function () {
     agora: make({ ground: '#C2CAD6', speck: '#AEB7C5', shape: '+', hub: [0, 0, 0, 0, square(0.42)], layers: [[INK, 34], ['#F4EEDF', 30], ['#D8CDB6', 30, ' stroke-dasharray="2 12" stroke-linecap="butt"']], // marble paving, its slab joints in a darker stone
       gates: { 'u-': 1.0, 'u+': 1.0, 'v+': 1.0 },
       bead: { kind: 'person', n: 5, dur: 32 }, props: [[1.13, 0.56, 'column'], [-0.56, 1.13, 'urn'], [0.56, -1.13, 'column'], [-1.13, -0.56, 'bush']] }),
-    mount: make({ ground: '#9D88C6', speck: '#8B76B6', layers: [[INK, 32], ['#FFD54A', 28], [INK, 28, ' stroke-dasharray="2 8" stroke-linecap="butt" stroke-opacity="0.5"']], shape: '+', arms: ['v-', 'v+'], only: ['u+'],
+    mount: make({ ground: '#9D88C6', speck: '#8B76B6', layers: [[INK, 32], ['#D9AE34', 28], ['#FFD54A', 28, ' stroke-dasharray="9 2.5" stroke-linecap="butt"']], shape: '+', arms: ['v-', 'v+'], only: ['u+'],
       fogCut: { 'v-': 0.6 }, fogEnd: ['brazier'], coast: { 'v+': '#FFD54A' },
       bead: { kind: 'candle', n: 5, dur: 26 }, props: [[0.8, 0, 'pine', 'u+'], [0.55, 0, 'brazier', 'u+'], [-0.55, 0, 'stone'], [1.08, 0, 'pennant', 'u+'], [1.1, -0.3, 'brazier', '+u+'], [1.1, 0.3, 'brazier', '+u+']] }),
     fells: make({ moves: true, isle: true, kind: 'lava', ground: '#8A6248', speck: '#76523A', lines: JAG_E, sharp: true, mouth: { 'u+': 'slab' }, layers: [[INK, 26], ['#3A2420', 22], ['#FF4D3D', 10]], flow: [[YELLOW, 4, '6 14', 1.2]], glow: true,
