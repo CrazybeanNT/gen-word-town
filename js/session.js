@@ -101,10 +101,13 @@ export function buildQuestion(it, data, rnd = Math.random) {
 }
 
 export const repairWords = (state, data, gid, today) => (data.byGroup[gid] || []).filter(w => repairable(state.words[w.w], today));
-export function startRepair(state, data, gid, today, rnd = Math.random) {
-  const items = shuffle(repairWords(state, data, gid, today), rnd).map(w => ({ w: w.w, type: typeFor(state.words[w.w], w, rnd) }));
-  return Object.assign(startRun(state, data, today, rnd, items), { repair: gid });
+const startWords = (state, data, today, ws, rnd) => startRun(state, data, today, rnd, shuffle(ws, rnd).map(w => ({ w: w.w, type: typeFor(state.words[w.w], w, rnd) })));
+export const startRepair = (state, data, gid, today, rnd = Math.random) => Object.assign(startWords(state, data, today, repairWords(state, data, gid, today), rnd), { repair: gid });
+export function troubleWords(state, data, n = 5) {
+  const rec = w => state.words[w.w];
+  return data.words.filter(w => rec(w) && rec(w).seen && rec(w).wr > 0).sort((a, b) => rec(b).wr - rec(a).wr || rec(a).f.S - rec(b).f.S).slice(0, n);
 }
+export const startTrouble = (state, data, today, rnd = Math.random) => startWords(state, data, today, troubleWords(state, data), rnd);
 export function startRun(state, data, today, rnd = Math.random, items = plan(state, data, today, rnd).items) {
   const st0 = {};
   items.forEach(it => { st0[it.w] = status(state.words[it.w]); });

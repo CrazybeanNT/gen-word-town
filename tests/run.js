@@ -229,6 +229,22 @@ function test(name, fn) { try { fn(); passed++; console.log('ok   ' + name); } c
     S.answerItem(run, st, false); run.i++; S.answerItem(run, st, false); run.i++; S.answerItem(run, st, true);
     assert.deepStrictEqual([st.words[ws[0].w].wr, st.words[ws[1].w].wr], [2, 2]); // a retry doesn't count
   });
+  test('trouble words: most missed first, weakest on a tie, never unpractised; practising them keeps the boss miss counts', () => {
+    const st = store.blank(), ws = data.words.slice(0, 8);
+    learn(st, ws.slice(0, 7), 3, { wr: 1 });
+    Object.assign(st.words[ws[2].w], { wr: 4 }); Object.assign(st.words[ws[5].w], { wr: 2 }); st.words[ws[6].w].f.S = 1;
+    learn(st, [ws[7]]); // practised, never missed
+    st.words[data.words[20].w] = { k: 1, wr: 9 };
+    assert.deepStrictEqual(S.troubleWords(st, data).map(w => w.w), [ws[2], ws[5], ws[6], ws[0], ws[1]].map(w => w.w));
+    assert.deepStrictEqual(S.troubleWords(store.blank(), data), []);
+    const wr = ws.map(w => st.words[w.w].wr), run = S.startTrouble(st, data, T, seeded(3));
+    assert.deepStrictEqual(run.items.map(i => i.w).sort(), S.troubleWords(st, data).map(w => w.w).sort());
+    assert.ok(!run.boss && !run.repair && run.items.every(i => i.type !== 'intro'));
+    while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; }
+    const res = S.finish(run, st, data, T);
+    assert.ok(res.xp.total >= 5 * C.XP.correct);
+    assert.deepStrictEqual(ws.map(w => st.words[w.w].wr), wr);
+  });
   test('boss: under 8 missed words, the round fills with the weakest due or learning words', () => {
     const st = store.blank(), missed = data.words.slice(0, 3), weak = data.words.slice(10, 22);
     learn(st, missed, 20, { wr: 2 });
