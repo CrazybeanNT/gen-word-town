@@ -462,8 +462,8 @@ var HOME = ['villa', 'townhouse', 'cottage', 'longhouse', 'temple'];
 function stageOf(lv) { return lv >= 15 ? 4 : lv >= 10 ? 3 : lv >= 5 ? 2 : lv >= 1 ? 1 : 0; }
 // each area is a diamond block of 5 plots; blocks tile the island, STEP plots across
 var STEP = 2.5, PLOT = [[-0.7, -0.7], [0.7, -0.7], [0, 0], [-0.7, 0.7], [0.7, 0.7]], DECO = [[0, -0.9], [-0.9, 0], [0.9, 0], [0, 0.9]];
-// which plot each building stands on, where the plot order would hide an area's landmark behind a tall neighbour: the theatre's stage comes to the front, the stockade's tower out from behind the split house
-var PLOT_AT = { 9: [4, 1, 2, 3, 0], 12: [0, 1, 2, 4, 3] };
+// which plot each building stands on, where the plot order would hide an area's landmark behind a tall neighbour: the theatre's stage comes to the front (its tall garret to the side, where it hides nothing in the area behind), the stockade's tower out from behind the split house
+var PLOT_AT = { 9: [4, 1, 2, 0, 3], 12: [0, 1, 2, 4, 3] };
 // block positions as [column, row], Hall Green first, then outward (edge neighbours before corner ones): the order the fog lifts
 var CELLS = (function () {
   var a = [], r;
