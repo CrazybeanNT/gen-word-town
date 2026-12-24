@@ -453,7 +453,8 @@
    ],
    "root": "phan · show",
    "clue": "An idea suddenly shows itself to you",
-   "parts": "epi- (upon) + phan (show) + -y = a showing forth"
+   "parts": "epi- (upon) + phan (show) + -y = a showing forth",
+   "hook": "E-PIFF-any: piff! The answer pops into your head."
   },
   {
    "w": "phantasm",
@@ -495,7 +496,8 @@
    ],
    "root": "phan · show",
    "clue": "An illusion the mind shows you",
-   "parts": "phan (show) + -tasm = a thing made visible"
+   "parts": "phan (show) + -tasm = a thing made visible",
+   "hook": "FAN-tasm: the fan's shadow turns into a ghost."
   },
   {
    "w": "phenomenon",
@@ -533,7 +535,8 @@
    ],
    "root": "phen · appear",
    "clue": "Anything that appears to the senses; or a marvel",
-   "parts": "phen (appear) + -omenon (-ing) = that which appears"
+   "parts": "phen (appear) + -omenon (-ing) = that which appears",
+   "hook": "Phe-NOM-NOM-enon: it's raining doughnuts! Everybody saw it."
   },
   {
    "w": "diaphanous",
@@ -584,7 +587,8 @@
    ],
    "root": "phan · show",
    "clue": "Cloth so fine your skin shows through it",
-   "parts": "dia- (through) + phan (show) + -ous = showing through"
+   "parts": "dia- (through) + phan (show) + -ous = showing through",
+   "hook": "DI-aphanous: you can see Di right through her veil."
   },
   {
    "w": "sycophant",
@@ -618,7 +622,8 @@
    "gaps": [
     "The boss's favourite was a ___ who laughed at every joke and praised every idea, however bad.",
     "A true friend tells you the truth, not like a ___ who agrees with whatever the king says."
-   ]
+   ],
+   "hook": "SICK-o-PHANT: an elePHANT so flattering it makes you sick."
   },
   {
    "w": "phantom",
@@ -651,7 +656,8 @@
    ],
    "root": "phan · appear",
    "clue": "A ghost that appears before your eyes",
-   "parts": "phan (appear) + -tom = an appearance, a ghost"
+   "parts": "phan (appear) + -tom = an appearance, a ghost",
+   "hook": "FAN-TOM: Tom's ghost still claps in row three."
   },
   {
    "w": "phantasmagoria",
@@ -676,7 +682,8 @@
    ],
    "root": "phan · show",
    "clue": "A shifting crowd of dreamlike things shown",
-   "parts": "phan (show) + -tasm + agor (gathering) = ghost gathering"
+   "parts": "phan (show) + -tasm + agor (gathering) = ghost gathering",
+   "hook": "FANTASy plus GORE: clowns melt into clocks: PHANTASMA-GOR-ia."
   },
   {
    "w": "fantasia",
@@ -701,7 +708,8 @@
    ],
    "root": "fan · show",
    "clue": "Free-form music, as the imagination shows it",
-   "parts": "fan (show) + -tasia = imagination, a free fancy"
+   "parts": "fan (show) + -tasia = imagination, a free fancy",
+   "hook": "FANTA-sia: shake the Fanta and let the tune fizz anywhere."
   },
   {
    "w": "fanciful",
@@ -757,7 +765,8 @@
    "gaps": [
     "The explorer's ___ tale of a city made entirely of gold was dismissed as a daydream.",
     "Her ___ plan to build a castle in the clouds made the engineers smile and shake their heads."
-   ]
+   ],
+   "hook": "FANCY-ful: a house made of pancakes? Lovely. Impossible."
   },
   {
    "w": "emphatic",
@@ -804,7 +813,8 @@
    ],
    "root": "pha · show",
    "clue": "Showing it so strongly no one can doubt it",
-   "parts": "em- (in) + pha (show) + -tic = showing plainly"
+   "parts": "em- (in) + pha (show) + -tic = showing plainly",
+   "hook": "Em-FAT-ic: \"NO!\" in big fat letters."
   },
   {
    "w": "pseudonym",
@@ -837,7 +847,8 @@
    ],
    "root": "onym · name",
    "clue": "A fake name an author writes under",
-   "parts": "pseud- (false) + onym (name) = a false name"
+   "parts": "pseud- (false) + onym (name) = a false name",
+   "hook": "SUE-donym: Bob writes his romances as \"Sue\"."
   },
   {
    "w": "eponymous",
@@ -871,7 +882,8 @@
    ],
    "root": "onym · name",
    "clue": "Named after the person it's about",
-   "parts": "ep- (upon) + onym (name) + -ous = name placed upon"
+   "parts": "ep- (upon) + onym (name) + -ous = name placed upon",
+   "hook": "E-PONY-mous: Tony the pony stars in \"Tony\"."
   },
   {
    "w": "patronymic",
@@ -896,7 +908,8 @@
    ],
    "root": "onym · name",
    "clue": "A name built from your father's",
-   "parts": "patr (father) + onym (name) + -ic = a father-name"
+   "parts": "patr (father) + onym (name) + -ic = a father-name",
+   "hook": "PAT-ronymic: Pat's son becomes \"Patson\"."
   },
   {
    "w": "misnomer",
@@ -930,7 +943,8 @@
    ],
    "root": "nom · name",
    "clue": "A name that gets the thing wrong",
-   "parts": "mis- (wrongly) + nom (name) + -er = a wrong naming"
+   "parts": "mis- (wrongly) + nom (name) + -er = a wrong naming",
+   "hook": "MIS-NAMER: they MISnamed the giant \"Tiny\"."
   },
   {
    "w": "nomenclature",
@@ -964,7 +978,8 @@
    ],
    "root": "nomen · name",
    "clue": "The full set of names a field calls things",
-   "parts": "nomen (name) + -clature (calling) = a calling of names"
+   "parts": "nomen (name) + -clature (calling) = a calling of names",
+   "hook": "NAME-n-clature: every beetle gets its proper Latin name."
   },
   {
    "w": "anonymity",
@@ -1007,7 +1022,8 @@
    ],
    "root": "onym · name",
    "clue": "The state of having no name known",
-   "parts": "an- (without) + onym (name) + -ity = namelessness"
+   "parts": "an- (without) + onym (name) + -ity = namelessness",
+   "hook": "A-NO-NAME-ity: no name, no face, just a mask."
   },
   {
    "w": "onomatopoeia",
@@ -1032,7 +1048,8 @@
    ],
    "root": "onoma · name",
    "clue": "A word made to name a thing by its sound",
-   "parts": "onoma (name) + -to- + poeia (making) = name-making"
+   "parts": "onoma (name) + -to- + poeia (making) = name-making",
+   "hook": "ON-O-MAT-opoeia: jam lands on a mat: SPLAT!"
   },
   {
    "w": "homonym",
@@ -1057,7 +1074,8 @@
    ],
    "root": "onym · name",
    "clue": "Words sharing one name but not one meaning",
-   "parts": "hom (same) + onym (name) = the same name"
+   "parts": "hom (same) + onym (name) = the same name",
+   "hook": "A bat flew off with my cricket bat: HOMONYM trouble."
   },
   {
    "w": "acronym",
@@ -1091,7 +1109,8 @@
    ],
    "root": "onym · name",
    "clue": "A name made from the tips of other words",
-   "parts": "acr (tip) + onym (name) = a tip-name"
+   "parts": "acr (tip) + onym (name) = a tip-name",
+   "hook": "ACRO-nym: ACRObat letters stand in a row: N-A-S-A."
   },
   {
    "w": "synonymous",
@@ -1134,7 +1153,8 @@
    ],
    "root": "onym · name",
    "clue": "Going by the same name, so meaning the same",
-   "parts": "syn- (together) + onym (name) + -ous = with the same name"
+   "parts": "syn- (together) + onym (name) + -ous = with the same name",
+   "hook": "SIN-onymous: cake and sin are the same, says my dentist."
   },
   {
    "w": "tomography",
@@ -1159,7 +1179,8 @@
    ],
    "root": "tomo · slice",
    "clue": "Scans that picture the body in thin cut layers",
-   "parts": "tomo (slice) + graphy (writing) = slice-writing"
+   "parts": "tomo (slice) + graphy (writing) = slice-writing",
+   "hook": "TOM-ography: a scanner sees Tom slice by slice, like salami."
   },
   {
    "w": "dichotomy",
@@ -1197,7 +1218,8 @@
    ],
    "root": "tom · cut",
    "clue": "A cut into two opposing halves",
-   "parts": "dicho (in two) + tom (cut) + -y = a cutting in two"
+   "parts": "dicho (in two) + tom (cut) + -y = a cutting in two",
+   "hook": "Di-CUT-omy: the world cut in two: cat people, dog people."
   },
   {
    "w": "epitome",
@@ -1235,7 +1257,8 @@
    ],
    "root": "tom · cut",
    "clue": "All a type is, cut down to one example",
-   "parts": "epi- (upon) + tom (cut) + -e = a cutting short, a summary"
+   "parts": "epi- (upon) + tom (cut) + -e = a cutting short, a summary",
+   "hook": "Epi-TO-ME: \"The perfect example? To me, it's me.\""
   },
   {
    "w": "tome",
@@ -1274,7 +1297,8 @@
    "gaps": [
     "He could barely lift the dusty ___ on medieval law, which weighed as much as a brick.",
     "She spent the holidays working through a thousand-page ___ about the history of the Roman Empire."
-   ]
+   ],
+   "hook": "TOE-m: drop this book and lose a toe."
   },
   {
    "w": "lobotomy",
@@ -1304,7 +1328,8 @@
    ],
    "root": "tom · cut",
    "clue": "Surgery that cuts into a lobe of the brain",
-   "parts": "lobo (lobe) + tom (cut) + -y = a cutting of the lobe"
+   "parts": "lobo (lobe) + tom (cut) + -y = a cutting of the lobe",
+   "hook": "LOBE-otomy: cutting wires in the brain's front lobe."
   },
   {
    "w": "entomology",
@@ -1329,7 +1354,8 @@
    ],
    "root": "tom · cut",
    "clue": "Study of bugs, whose bodies look cut in sections",
-   "parts": "en- (in) + tom (cut) + -ology (study) = study of cut-in ones"
+   "parts": "en- (in) + tom (cut) + -ology (study) = study of cut-in ones",
+   "hook": "ANT-omology: ants first, then beetles, bees and bugs."
   },
   {
    "w": "vasectomy",
@@ -1359,7 +1385,8 @@
    ],
    "root": "tom · cut",
    "clue": "Cutting out a piece of the sperm duct",
-   "parts": "vas (vessel) + ec- (out) + tom (cut) + -y = a duct cut out"
+   "parts": "vas (vessel) + ec- (out) + tom (cut) + -y = a duct cut out",
+   "hook": "Va-SNIP-tomy: one snip, and no more babies."
   },
   {
    "w": "mastectomy",
@@ -1389,7 +1416,8 @@
    ],
    "root": "tom · cut",
    "clue": "Surgery cutting out a breast",
-   "parts": "mast (breast) + ec- (out) + tom (cut) + -y = breast cut out"
+   "parts": "mast (breast) + ec- (out) + tom (cut) + -y = breast cut out",
+   "hook": "MASTECTOMY: surgery to remove a breast, often to treat cancer."
   },
   {
    "w": "atomise",
@@ -1427,7 +1455,8 @@
    ],
    "root": "tom · cut",
    "clue": "Break down to bits too small to cut further",
-   "parts": "a- (not) + tom (cut) + -ise (make) = make into uncuttables"
+   "parts": "a- (not) + tom (cut) + -ise (make) = make into uncuttables",
+   "hook": "ATOM-ise: one squirt and the perfume's a cloud of atoms."
   },
   {
    "w": "anatomy",
@@ -1461,7 +1490,8 @@
    ],
    "root": "tom · cut",
    "clue": "The body's build, learned by cutting it up",
-   "parts": "ana- (up) + tom (cut) + -y = a cutting up"
+   "parts": "ana- (up) + tom (cut) + -y = a cutting up",
+   "hook": "A-NAT-omy: medical student Nat names all 206 bones."
   },
   {
    "w": "cryptic",
@@ -1516,7 +1546,8 @@
    ],
    "root": "crypt · hidden",
    "clue": "Its meaning is hidden and hard to work out",
-   "parts": "crypt (hidden) + -ic = having a hidden meaning"
+   "parts": "crypt (hidden) + -ic = having a hidden meaning",
+   "hook": "CRYPT-ic: a note from the crypt: \"Seek the left duck.\""
   },
   {
    "w": "apocryphal",
@@ -1575,7 +1606,8 @@
    ],
    "root": "cryph · hidden",
    "clue": "Of hidden origin: widely told, likely untrue",
-   "parts": "apo- (away) + cryph (hidden) + -al = hidden away"
+   "parts": "apo- (away) + cryph (hidden) + -al = hidden away",
+   "hook": "A-POCK-ryphal: \"He pocketed a live crocodile!\" Says who?"
   },
   {
    "w": "cryptanalysis",
@@ -1609,7 +1641,8 @@
    ],
    "root": "crypt · hidden",
    "clue": "Picking apart hidden writing to break it",
-   "parts": "crypt (hidden) + analysis (undoing) = undoing the hidden"
+   "parts": "crypt (hidden) + analysis (undoing) = undoing the hidden",
+   "hook": "CRYPT-ANALYSIS: ANALYSE \"XQZ\" until it says \"lunch\"."
   },
   {
    "w": "cryptography",
@@ -1639,7 +1672,8 @@
    ],
    "root": "crypto · hidden",
    "clue": "Hidden writing: making and solving codes",
-   "parts": "crypto (hidden) + graphy (writing) = hidden writing"
+   "parts": "crypto (hidden) + graphy (writing) = hidden writing",
+   "hook": "CRYPTO-graphy: love notes only two spies can read."
   },
   {
    "w": "grotto",
@@ -1674,7 +1708,8 @@
    "gaps": [
     "The garden had a charming ___ with a statue and a trickling fountain tucked under a rock arch.",
     "Pilgrims lit candles in a rocky ___ dedicated to a saint, carved into the hillside."
-   ]
+   ],
+   "hook": "Santa's GROTTO: a little cave with fairy lights."
   },
   {
    "w": "grotesque",
@@ -1725,7 +1760,8 @@
    ],
    "root": "grot · cave",
    "clue": "Ugly and distorted, like murals in old caves",
-   "parts": "grot (cave) + -esque (in the style of) = cave-painting style"
+   "parts": "grot (cave) + -esque (in the style of) = cave-painting style",
+   "hook": "GROSS-tesque: a gargoyle with three noses, all dripping."
   },
   {
    "w": "cryptozoology",
@@ -1745,7 +1781,8 @@
    ],
    "root": "crypto · hidden",
    "clue": "Searching for hidden beasts such as Bigfoot",
-   "parts": "crypto (hidden) + zoology (animal study) = hidden animals"
+   "parts": "crypto (hidden) + zoology (animal study) = hidden animals",
+   "hook": "CRYPTO-ZOO: Bigfoot's cage has a sign, but no Bigfoot."
   },
   {
    "w": "cryptocurrency",
@@ -1779,7 +1816,8 @@
    ],
    "root": "crypto · hidden",
    "clue": "Money guarded by hidden code, with no bank",
-   "parts": "crypto (hidden) + currency (money) = hidden-code money"
+   "parts": "crypto (hidden) + currency (money) = hidden-code money",
+   "hook": "CRYPTO-CURRENCY: coins you can't drop, guarded by secret code."
   },
   {
    "w": "encryption",
@@ -1818,7 +1856,8 @@
    ],
    "root": "crypt · hidden",
    "clue": "Hiding data inside a secret code",
-   "parts": "en- (in) + crypt (hidden) + -ion = putting into hiding"
+   "parts": "en- (in) + crypt (hidden) + -ion = putting into hiding",
+   "hook": "En-CRYPT-ion: lock your message in a crypt: \"xk#9q\"."
   },
   {
    "w": "cryptid",
@@ -1847,7 +1886,8 @@
    ],
    "root": "crypt · hidden",
    "clue": "A hidden animal that may not even exist",
-   "parts": "crypt (hidden) + -id (creature) = a hidden creature"
+   "parts": "crypt (hidden) + -id (creature) = a hidden creature",
+   "hook": "CRYPT-ID: Bigfoot's ID card: photo blurry, status unproven."
   },
   {
    "w": "catharsis",
@@ -1885,7 +1925,8 @@
    ],
    "root": "cathar · pure",
    "clue": "A cleansing purge of bottled-up feelings",
-   "parts": "cathar (pure) + -sis (process) = a cleansing"
+   "parts": "cathar (pure) + -sis (process) = a cleansing",
+   "hook": "CAR-tharsis: a good cry in the car, then lightness."
   },
   {
    "w": "hubris",
@@ -1924,7 +1965,8 @@
    "gaps": [
     "The champion's ___ was his downfall: he stopped training, certain nobody could ever beat him.",
     "In the Greek myth, Icarus flew too near the sun out of ___ and fell into the sea."
-   ]
+   ],
+   "hook": "HUGE-bris: a huge head, marching towards a banana skin."
   },
   {
    "w": "nemesis",
@@ -1966,7 +2008,8 @@
    ],
    "root": "nem · deal out",
    "clue": "The one who deals you the downfall you're due",
-   "parts": "nem (deal out) + -esis = giving what is due"
+   "parts": "nem (deal out) + -esis = giving what is due",
+   "hook": "Neme-SIS: my sis, sworn enemy since the doll incident."
   },
   {
    "w": "proscenium",
@@ -2000,7 +2043,8 @@
    ],
    "root": "scen · stage",
    "clue": "The part in front of the stage, framed by an arch",
-   "parts": "pro- (before) + scen (stage) + -ium = before the stage"
+   "parts": "pro- (before) + scen (stage) + -ium = before the stage",
+   "hook": "Pro-SCENE-ium: every scene, framed by a golden arch."
   },
   {
    "w": "thespian",
@@ -2033,7 +2077,8 @@
    ],
    "root": "thespi · Thespis, first actor",
    "clue": "Any actor, named for the first Greek one",
-   "parts": "Thespi(s) (first actor) + -an = one like Thespis"
+   "parts": "Thespi(s) (first actor) + -an = one like Thespis",
+   "hook": "THIS-pian: \"THIS... is my DEATH scene!\" cries the actor."
   },
   {
    "w": "protagonist",
@@ -2071,7 +2116,8 @@
    ],
    "root": "prot · first",
    "clue": "The first contender: a story's main character",
-   "parts": "prot (first) + agon (contest) + -ist = first contender"
+   "parts": "prot (first) + agon (contest) + -ist = first contender",
+   "hook": "Pro-TAG-onist: the camera TAGs along with her all film."
   },
   {
    "w": "bathos",
@@ -2098,7 +2144,8 @@
    "gaps": [
     "The speech began with grand talk of destiny and ended with a reminder to return the tea cups: pure ___.",
     "The tragic poem collapsed into ___ when the dying hero complained about a sore toe."
-   ]
+   ],
+   "hook": "BATH-os: \"My king! My love! My... bath's running.\""
   },
   {
    "w": "histrionic",
@@ -2145,7 +2192,8 @@
    ],
    "root": "histrion · stage actor",
    "clue": "Over the top, like a hammy stage player",
-   "parts": "histrion (actor) + -ic = actor-like"
+   "parts": "histrion (actor) + -ic = actor-like",
+   "hook": "HIS-trionic: HIS third faint this morning, hand on brow."
   },
   {
    "w": "deus-ex-machina",
@@ -2175,7 +2223,8 @@
    ],
    "root": "machina · stage machine",
    "clue": "A god lowered by crane to save the plot",
-   "parts": "deus (god) + ex (from) + machina (machine) = god by machine"
+   "parts": "deus (god) + ex (from) + machina (machine) = god by machine",
+   "hook": "Deus-ex-MACHINE: heroes doomed? Suddenly, a rescue helicopter!"
   },
   {
    "w": "antagonist",
@@ -2222,7 +2271,8 @@
    ],
    "root": "agon · contest",
    "clue": "The rival who contends against the hero",
-   "parts": "ant- (against) + agon (contest) + -ist = a contender against"
+   "parts": "ant- (against) + agon (contest) + -ist = a contender against",
+   "hook": "ANT-agonist: a giant ant stands in the hero's way."
   },
   {
    "w": "paradox",
@@ -2260,7 +2310,8 @@
    ],
    "root": "dox · belief",
    "clue": "Runs against belief, seeming to contradict itself",
-   "parts": "para- (against) + dox (belief) = against belief"
+   "parts": "para- (against) + dox (belief) = against belief",
+   "hook": "PAIR-o'-DOCS: both say, \"Never trust a doctor.\""
   },
   {
    "w": "antithesis",
@@ -2298,7 +2349,8 @@
    ],
    "root": "thesis · a setting",
    "clue": "Something set directly against another",
-   "parts": "anti- (against) + thesis (setting) = a setting against"
+   "parts": "anti- (against) + thesis (setting) = a setting against",
+   "hook": "ANTI-thesis: \"Cats rule!\" The exact opposite: \"Dogs rule!\""
   },
   {
    "w": "allegory",
@@ -2332,7 +2384,8 @@
    ],
    "root": "egor · speak",
    "clue": "A story that speaks of one thing, means another",
-   "parts": "all (other) + egor (speak) + -y = speaking otherwise"
+   "parts": "all (other) + egor (speak) + -y = speaking otherwise",
+   "hook": "ALLIGATOR-y: the alligator in the tale stands for greed."
   },
   {
    "w": "synecdoche",
@@ -2352,7 +2405,8 @@
    ],
    "root": "doch · receive",
    "clue": "One part taken to mean the whole thing",
-   "parts": "syn- (with) + ec- (out) + doch (receive) = taken together"
+   "parts": "syn- (with) + ec- (out) + doch (receive) = taken together",
+   "hook": "Sy-NECK-doche: \"All HANDS on deck!\" The necks came too."
   },
   {
    "w": "anecdote",
@@ -2390,7 +2444,8 @@
    ],
    "root": "dot · given",
    "clue": "A short true tale, told rather than printed",
-   "parts": "an- (not) + ec- (out) + dot (given) = not given out"
+   "parts": "an- (not) + ec- (out) + dot (given) = not given out",
+   "hook": "AUNT-ecdote: Aunt's quick story about the vicar's goose."
   },
   {
    "w": "oxymoron",
@@ -2415,7 +2470,8 @@
    ],
    "root": "oxy · sharp",
    "clue": "Sharp meets dull: a phrase of clashing words",
-   "parts": "oxy (sharp) + moron (dull) = sharp-dull"
+   "parts": "oxy (sharp) + moron (dull) = sharp-dull",
+   "hook": "Oxy-MORON: \"Meet our clever MORON, the tiny giant.\""
   },
   {
    "w": "epithet",
@@ -2457,7 +2513,8 @@
    ],
    "root": "thet · placed",
    "clue": "A name put upon someone, kind or rude",
-   "parts": "epi- (upon) + thet (placed) = something put on"
+   "parts": "epi- (upon) + thet (placed) = something put on",
+   "hook": "Epi-PET: a PET name, kind or cruel: \"Stinky Steve\"."
   },
   {
    "w": "trope",
@@ -2496,7 +2553,8 @@
    "gaps": [
     "'The chosen one' is such a familiar ___ in fantasy novels that readers see it coming.",
     "Sci-fi films overuse the ___ of the robot that turns on its makers."
-   ]
+   ],
+   "hook": "T-ROPE: same old rope: the hero dangles off a cliff."
   },
   {
    "w": "rhetorical",
@@ -2530,7 +2588,8 @@
    ],
    "root": "rhetor · public speaker",
    "clue": "Asked for a speaker's effect, not an answer",
-   "parts": "rhetor (speaker) + -ical = of the speaker's art"
+   "parts": "rhetor (speaker) + -ical = of the speaker's art",
+   "hook": "RHETORICAL: \"Do I look stupid?\" Don't answer that."
   },
   {
    "w": "ellipsis",
@@ -2564,7 +2623,8 @@
    ],
    "root": "lip · leave",
    "clue": "Words left out, so the line falls short",
-   "parts": "el- (in) + lip (leave) + -sis = a leaving out, falling short"
+   "parts": "el- (in) + lip (leave) + -sis = a leaving out, falling short",
+   "hook": "El-LIPS-is: lips sealed mid-sentence, just three dots..."
   },
   {
    "w": "polymath",
@@ -2594,7 +2654,8 @@
    ],
    "root": "poly · many",
    "clue": "Someone who has learned a great many things",
-   "parts": "poly (many) + math (learning) = much learning"
+   "parts": "poly (many) + math (learning) = much learning",
+   "hook": "Poly-MATH: maths, medicine, music: she's top of everything."
   },
   {
    "w": "polyglot",
@@ -2624,7 +2685,8 @@
    ],
    "root": "poly · many",
    "clue": "A person with many tongues",
-   "parts": "poly (many) + glot (tongue) = many-tongued"
+   "parts": "poly (many) + glot (tongue) = many-tongued",
+   "hook": "POLLY-glot: Polly the parrot swears in nine languages."
   },
   {
    "w": "polygraph",
@@ -2644,7 +2706,8 @@
    ],
    "root": "poly · many",
    "clue": "A machine writing many readings to catch lies",
-   "parts": "poly (many) + graph (writing) = a many-writer"
+   "parts": "poly (many) + graph (writing) = a many-writer",
+   "hook": "Poly-GRAPH: the graph jumps whenever he says \"honestly\"."
   },
   {
    "w": "polygamy",
@@ -2683,7 +2746,8 @@
    ],
    "root": "poly · many",
    "clue": "Being married to many at the same time",
-   "parts": "poly (many) + gamy (marriage) = many marriages"
+   "parts": "poly (many) + gamy (marriage) = many marriages",
+   "hook": "Polyg-AMY: married to Amy, Amy B and Amy C."
   },
   {
    "w": "polyphonic",
@@ -2717,7 +2781,8 @@
    ],
    "root": "poly · many",
    "clue": "Many voices or tunes sounding together",
-   "parts": "poly (many) + phon (sound) + -ic = many-sounding"
+   "parts": "poly (many) + phon (sound) + -ic = many-sounding",
+   "hook": "Poly-PHONE-ic: ten phones, ten tunes at once, and it's beautiful."
   },
   {
    "w": "polysyllabic",
@@ -2756,7 +2821,8 @@
    ],
    "root": "poly · many",
    "clue": "Using long words of many sound-beats",
-   "parts": "poly (many) + syllab (syllable) + -ic = many-syllabled"
+   "parts": "poly (many) + syllab (syllable) + -ic = many-syllabled",
+   "hook": "The word itself has five SYLLABLES: pol-y-syl-lab-ic."
   },
   {
    "w": "polyamory",
@@ -2791,7 +2857,8 @@
    ],
    "root": "poly · many",
    "clue": "Loving many people at once, by agreement",
-   "parts": "poly (many) + amory (love, Latin) = many loves"
+   "parts": "poly (many) + amory (love, Latin) = many loves",
+   "hook": "Poly-AMOR-y: four Valentine's cards, one shared calendar."
   },
   {
    "w": "polyhedron",
@@ -2816,7 +2883,8 @@
    ],
    "root": "poly · many",
    "clue": "A solid with many flat faces",
-   "parts": "poly (many) + hedron (seat, face) = many-faced"
+   "parts": "poly (many) + hedron (seat, face) = many-faced",
+   "hook": "Poly-HEAD-ron: a head with many flat faces, like dice."
   },
   {
    "w": "polytechnic",
@@ -2850,7 +2918,8 @@
    ],
    "root": "poly · many",
    "clue": "A college teaching many crafts and skills",
-   "parts": "poly (many) + techn (craft) + -ic = of many crafts"
+   "parts": "poly (many) + techn (craft) + -ic = of many crafts",
+   "hook": "Poly-TECH-nic: tech classes, hard hats, real engines to fix."
   },
   {
    "w": "polygon",
@@ -2875,7 +2944,8 @@
    ],
    "root": "poly · many",
    "clue": "A flat shape with many corners",
-   "parts": "poly (many) + gon (angle) = many-angled"
+   "parts": "poly (many) + gon (angle) = many-angled",
+   "hook": "POLLY-GONE: she left through the flat, six-sided window."
   },
   {
    "w": "cosmopolitan",
@@ -2930,7 +3000,8 @@
    ],
    "root": "polit · citizen",
    "clue": "A citizen of the whole world, worldly-wise",
-   "parts": "cosmo (world) + polit (citizen) + -an = world citizen"
+   "parts": "cosmo (world) + polit (citizen) + -an = world citizen",
+   "hook": "COSMO-politan: sushi for breakfast, salsa class, four languages."
   },
   {
    "w": "metropolis",
@@ -2973,7 +3044,8 @@
    ],
    "root": "polis · city",
    "clue": "A mother city: a huge, busy one",
-   "parts": "metro (mother) + polis (city) = mother city"
+   "parts": "metro (mother) + polis (city) = mother city",
+   "hook": "METRO-polis: a city so big it needs a metro."
   },
   {
    "w": "acropolis",
@@ -3007,7 +3079,8 @@
    ],
    "root": "polis · city",
    "clue": "The fortified top of a Greek city",
-   "parts": "acro (top) + polis (city) = top city"
+   "parts": "acro (top) + polis (city) = top city",
+   "hook": "ACRO-polis: you'd need an ACRObat to reach that hilltop fort."
   },
   {
    "w": "necropolis",
@@ -3041,7 +3114,8 @@
    ],
    "root": "polis · city",
    "clue": "A city of the dead: a vast cemetery",
-   "parts": "necro (dead) + polis (city) = city of the dead"
+   "parts": "necro (dead) + polis (city) = city of the dead",
+   "hook": "NECRO-polis: a whole city where nobody complains about noise."
   },
   {
    "w": "impolitic",
@@ -3112,7 +3186,8 @@
    ],
    "root": "polit · civic affairs",
    "clue": "Unwise, like a clumsy hand in public affairs",
-   "parts": "im- (not) + polit (civic affairs) + -ic = not statesmanlike"
+   "parts": "im- (not) + polit (civic affairs) + -ic = not statesmanlike",
+   "hook": "Im-POLITIC: telling the judge he's bald. Bad idea."
   },
   {
    "w": "megalopolis",
@@ -3146,7 +3221,8 @@
    ],
    "root": "polis · city",
    "clue": "Huge city region where cities have merged",
-   "parts": "megalo (great) + polis (city) = great city"
+   "parts": "megalo (great) + polis (city) = great city",
+   "hook": "MEGA-lopolis: MEGA cities spread until they bump and merge."
   },
   {
    "w": "geopolitical",
@@ -3176,7 +3252,8 @@
    ],
    "root": "polit · state",
    "clue": "How the earth's map shapes the affairs of states",
-   "parts": "geo (earth) + polit (state) + -ical = earth-state affairs"
+   "parts": "geo (earth) + polit (state) + -ical = earth-state affairs",
+   "hook": "GEO-POLITICAL: maps matter: my mountain blocks your army."
   },
   {
    "w": "politic",
@@ -3223,7 +3300,8 @@
    ],
    "root": "polit · civic affairs",
    "clue": "Shrewd, as one skilled in civic affairs",
-   "parts": "polit (civic affairs) + -ic = statesmanlike"
+   "parts": "polit (civic affairs) + -ic = statesmanlike",
+   "hook": "POLITIC: the POLITICian who knows when to keep quiet."
   },
   {
    "w": "polity",
@@ -3305,7 +3383,8 @@
    ],
    "root": "polit · citizen",
    "clue": "A body of citizens organised as a state",
-   "parts": "polit (citizen) + -y = citizenry, a state"
+   "parts": "polit (citizen) + -y = citizenry, a state",
+   "hook": "POLITE-y: a society organised enough to queue."
   },
   {
    "w": "politico",
@@ -3339,7 +3418,8 @@
    ],
    "root": "polit · state",
    "clue": "A player in state affairs, often a schemer",
-   "parts": "polit (state) + -ico (adj. as noun) = a political man"
+   "parts": "polit (state) + -ico (adj. as noun) = a political man",
+   "hook": "POLITICO: a POLITICian who kisses babies and counts votes."
   },
   {
    "w": "stoic",
@@ -3402,7 +3482,8 @@
    ],
    "root": "sto · porch",
    "clue": "Bears pain calmly, like the porch philosophers",
-   "parts": "sto (porch) + -ic = of the Porch school"
+   "parts": "sto (porch) + -ic = of the Porch school",
+   "hook": "S-TOE-ic: stubs his toe, says nothing."
   },
   {
    "w": "epistemology",
@@ -3427,7 +3508,8 @@
    ],
    "root": "epistem · knowledge",
    "clue": "Thinking hard about what knowing itself is",
-   "parts": "epistem (knowledge) + -ology (study) = study of knowledge"
+   "parts": "epistem (knowledge) + -ology (study) = study of knowledge",
+   "hook": "Epi-STEM-ology: get to the STEM of \"how do you know?\""
   },
   {
    "w": "sceptic",
@@ -3466,7 +3548,8 @@
    ],
    "root": "scept · examine",
    "clue": "Examines hard before accepting any claim",
-   "parts": "scept (examine) + -ic = inquiring"
+   "parts": "scept (examine) + -ic = inquiring",
+   "hook": "S-KEPT-ic: kept asking, \"But where's the proof?\""
   },
   {
    "w": "peripatetic",
@@ -3508,7 +3591,8 @@
    ],
    "root": "pat · walk",
    "clue": "Walking around from place to place",
-   "parts": "peri- (around) + pat (walk) + -etic = walking around"
+   "parts": "peri- (around) + pat (walk) + -etic = walking around",
+   "hook": "Peri-PATH-etic: a new path every week, living from a suitcase."
   },
   {
    "w": "eclectic",
@@ -3559,7 +3643,8 @@
    ],
    "root": "lect · pick",
    "clue": "Picking out the best from many sources",
-   "parts": "ec- (out) + lect (pick) + -ic = picking out"
+   "parts": "ec- (out) + lect (pick) + -ic = picking out",
+   "hook": "Ec-COLLECT-ic: collects jazz, garden gnomes and samurai swords."
   },
   {
    "w": "dialectic",
@@ -3593,7 +3678,8 @@
    ],
    "root": "lect · speak",
    "clue": "Reaching truth by talking through opposing views",
-   "parts": "dia- (across) + lect (speak) + -ic = conversing, debate"
+   "parts": "dia- (across) + lect (speak) + -ic = conversing, debate",
+   "hook": "DIAL-ectic: two friends dial up and argue towards truth."
   },
   {
    "w": "hedonist",
@@ -3635,7 +3721,8 @@
    ],
    "root": "hedon · pleasure",
    "clue": "A person living above all for delight",
-   "parts": "hedon (pleasure) + -ist (one who) = a pleasure-seeker"
+   "parts": "hedon (pleasure) + -ist (one who) = a pleasure-seeker",
+   "hook": "HE-DON'T-ist: \"Work?\" He don't. He's in the hot tub."
   },
   {
    "w": "sophist",
@@ -3669,7 +3756,8 @@
    ],
    "root": "soph · wise",
    "clue": "Seems wise but argues to mislead",
-   "parts": "soph (wise) + -ist (one who) = a wise-acting one"
+   "parts": "soph (wise) + -ist (one who) = a wise-acting one",
+   "hook": "SOFT-ist: soft, slippery words that hide bad logic."
   },
   {
    "w": "cynic",
@@ -3716,7 +3804,8 @@
    ],
    "root": "cyn · dog",
    "clue": "A snarling doubter of everyone's good motives",
-   "parts": "cyn (dog) + -ic = dog-like"
+   "parts": "cyn (dog) + -ic = dog-like",
+   "hook": "SIN-ic: sees a hidden sin behind every kind act."
   },
   {
    "w": "epicurean",
@@ -3763,7 +3852,8 @@
    ],
    "root": "epicur · Greek pleasure philosopher",
    "clue": "Savouring fine food like the pleasure sage",
-   "parts": "Epicur(us) (pleasure philosopher) + -ean = like Epicurus"
+   "parts": "Epicur(us) (pleasure philosopher) + -ean = like Epicurus",
+   "hook": "EPIC-urean: an epic dinner: nine courses, four cheeses."
   },
   {
    "w": "insouciant",
@@ -3822,7 +3912,8 @@
    ],
    "root": "souci · care, worry",
    "clue": "Free of every care: breezy, unbothered",
-   "parts": "in- (not) + souci (care) + -ant (-ing) = not caring"
+   "parts": "in- (not) + souci (care) + -ant (-ing) = not caring",
+   "hook": "In-SUE-ciant: \"Sue me,\" he shrugs, licking his ice cream."
   },
   {
    "w": "sangfroid",
@@ -3869,7 +3960,8 @@
    ],
    "root": "sang · blood",
    "clue": "Keeping your blood cold under pressure",
-   "parts": "sang (blood) + froid (cold) = cold blood"
+   "parts": "sang (blood) + froid (cold) = cold blood",
+   "hook": "SANG-froid: the ship sank; she calmly sang on."
   },
   {
    "w": "savoir-faire",
@@ -3911,7 +4003,8 @@
    ],
    "root": "savoir · to know",
    "clue": "Knowing just what to do in company",
-   "parts": "savoir (to know) + faire (to do) = know how to do"
+   "parts": "savoir (to know) + faire (to do) = know how to do",
+   "hook": "SAVVY-faire: savvy at every party, never a wrong word."
   },
   {
    "w": "debonair",
@@ -3962,7 +4055,8 @@
    ],
    "root": "bon · good",
    "clue": "A man of good breeding: stylish and charming",
-   "parts": "de (of) + bon (good) + air (stock) = of good stock"
+   "parts": "de (of) + bon (good) + air (stock) = of good stock",
+   "hook": "Debon-HAIR: perfect hair, perfect suit, perfect wink."
   },
   {
    "w": "aplomb",
@@ -4013,7 +4107,8 @@
    ],
    "root": "plomb · plumb line",
    "clue": "Upright as a plumb line, steady under test",
-   "parts": "a (to) + plomb (plumb line) = true to the plumb line"
+   "parts": "a (to) + plomb (plumb line) = true to the plumb line",
+   "hook": "A-PLUM: a plum hits her head; the speech continues."
   },
   {
    "w": "panache",
@@ -4052,7 +4147,8 @@
    "gaps": [
     "The magician performed every trick with ___, swirling his cape and bowing with a grin.",
     "She wore the bright orange coat with such ___ that everyone turned to admire it."
-   ]
+   ],
+   "hook": "PA-nache: Pa sweeps in wearing a purple cape."
   },
   {
    "w": "elan",
@@ -4095,7 +4191,8 @@
    ],
    "root": "lan · hurl (a lance)",
    "clue": "Shot out like a spear: dash, zest and style",
-   "parts": "e- (out) + lan (hurl) = a darting out"
+   "parts": "e- (out) + lan (hurl) = a darting out",
+   "hook": "É-LAWN: she mows the lawn like she's on Broadway."
   },
   {
    "w": "gauche",
@@ -4167,7 +4264,8 @@
    "gaps": [
     "It was ___ of him to ask the host how much the house cost, in front of the other guests.",
     "The shy teen felt ___ at the ball, tripping over his feet and saying the wrong thing."
-   ]
+   ],
+   "hook": "\"GOSH, you've got old!\" he told her. GAUCHE."
   },
   {
    "w": "suave",
@@ -4215,7 +4313,8 @@
    "gaps": [
     "The ___ salesman in the tailored suit had an easy charm that won over every customer.",
     "In a sharp suit, the spy was ___ as he ordered a martini and slid into the chair."
-   ]
+   ],
+   "hook": "SUAVE: the SWAN of men: glides in, never splashes."
   },
   {
    "w": "hauteur",
@@ -4253,7 +4352,8 @@
    ],
    "root": "haut · high",
    "clue": "A high-and-mighty air of pride",
-   "parts": "haut (high) + -eur (-ness) = highness"
+   "parts": "haut (high) + -eur (-ness) = highness",
+   "hook": "\"OH, TA,\" she sniffs, nose in the air: HAUTEUR."
   },
   {
    "w": "raconteur",
@@ -4282,7 +4382,8 @@
    ],
    "root": "racont · to tell",
    "clue": "One who tells tales, and tells them well",
-   "parts": "racont (to recount) + -eur (one who) = one who recounts"
+   "parts": "racont (to recount) + -eur (one who) = one who recounts",
+   "hook": "RACCOON-teur: a raccoon tells bin stories, everyone in stitches."
   },
   {
    "w": "flaneur",
@@ -4315,7 +4416,8 @@
    ],
    "root": "flan · to stroll idly",
    "clue": "Wanders the city streets just to watch",
-   "parts": "flan (to stroll) + -eur (one who) = one who strolls"
+   "parts": "flan (to stroll) + -eur (one who) = one who strolls",
+   "hook": "FLAN-eur: strolls the city all day with a flan."
   },
   {
    "w": "provocateur",
@@ -4362,7 +4464,8 @@
    ],
    "root": "voc · to call",
    "clue": "Calls forth anger and trouble on purpose",
-   "parts": "pro- (forth) + voc (call) + -ateur (one who) = caller-forth"
+   "parts": "pro- (forth) + voc (call) + -ateur (one who) = caller-forth",
+   "hook": "PROVOKE-ateur: pokes the bear, then sells tickets."
   },
   {
    "w": "parvenu",
@@ -4396,7 +4499,8 @@
    ],
    "root": "venu · come",
    "clue": "Just arrived among the rich, and shows it",
-   "parts": "par- (through) + venu (come) = one who has arrived"
+   "parts": "par- (through) + venu (come) = one who has arrived",
+   "hook": "Par-ve-NEW: new money, new gold taps, no manners."
   },
   {
    "w": "protege",
@@ -4443,7 +4547,8 @@
    ],
    "root": "proteg · protect",
    "clue": "Shielded and guided by an older mentor",
-   "parts": "proteg (protect) + -e (-ed) = one protected"
+   "parts": "proteg (protect) + -e (-ed) = one protected",
+   "hook": "PROTECT-ege: the old master protects and trains her."
   },
   {
    "w": "ingenue",
@@ -4482,7 +4587,8 @@
    ],
    "root": "gen · born",
    "clue": "As artless as when born: the innocent girl",
-   "parts": "in- (in) + gen (born) + -ue = inborn, natural"
+   "parts": "in- (in) + gen (born) + -ue = inborn, natural",
+   "hook": "ANGE-NEW: an angel, new to the wicked city."
   },
   {
    "w": "connoisseur",
@@ -4524,7 +4630,8 @@
    ],
    "root": "connoiss · to know",
    "clue": "Knows good things well enough to judge them",
-   "parts": "connoiss (to know) + -eur (one who) = one who knows"
+   "parts": "connoiss (to know) + -eur (one who) = one who knows",
+   "hook": "CON-A-SIR: you can't con a sir who knows wine."
   },
   {
    "w": "poseur",
@@ -4562,7 +4669,8 @@
    ],
    "root": "pose · to strike an attitude",
    "clue": "Strikes attitudes to look impressive",
-   "parts": "pose (strike an attitude) + -eur (one who) = one who poses"
+   "parts": "pose (strike an attitude) + -eur (one who) = one who poses",
+   "hook": "POSER: the guitar on his back? He can't play it."
   },
   {
    "w": "doyen",
@@ -4610,7 +4718,8 @@
    "gaps": [
     "As the ___ of local cricket, he had coached for fifty years and everyone sought his advice.",
     "The ___ of Australian poetry, revered for six decades of work, was invited to open the festival."
-   ]
+   ],
+   "hook": "\"Stand up, BOY, that's the DOY-en of surgery!\""
   },
   {
    "w": "bourgeois",
@@ -4657,7 +4766,8 @@
    ],
    "root": "bourg · walled town",
    "clue": "Town dweller: middle-class and conventional",
-   "parts": "bourg (walled town) + -ois (of) = town dweller"
+   "parts": "bourg (walled town) + -ois (of) = town dweller",
+   "hook": "BORE-geois: matching cushions, sensible car, bed by nine."
   },
   {
    "w": "ennui",
@@ -4705,7 +4815,8 @@
    "gaps": [
     "After a year of the same routine, a grey ___ settled over her; nothing seemed exciting.",
     "The bored aristocrat sighed with ___ at the party, finding nothing worth getting excited about."
-   ]
+   ],
+   "hook": "\"ON-WE go: Monday, rain, toast, Tuesday, rain...\" ENNUI."
   },
   {
    "w": "malaise",
@@ -4752,7 +4863,8 @@
    ],
    "root": "mal · bad",
    "clue": "Ill at ease, with no clear cause",
-   "parts": "mal (bad) + aise (ease) = ill ease"
+   "parts": "mal (bad) + aise (ease) = ill ease",
+   "hook": "Ma-LAZE: lazing about, feeling a bit off, no idea why."
   },
   {
    "w": "frisson",
@@ -4782,7 +4894,8 @@
    "gaps": [
     "A ___ of excitement ran through the crowd as the lights dimmed and the band walked on.",
     "She felt a ___ of fear when the floorboard creaked in the empty house."
-   ]
+   ],
+   "hook": "FREEZE-on: a delicious shiver as the lights go out."
   },
   {
    "w": "chagrin",
@@ -4838,7 +4951,8 @@
    "gaps": [
     "To his ___, he realised he'd forgotten the tickets and had to watch the others go in.",
     "She read the results with ___, annoyed that she'd missed first place by one point."
-   ]
+   ],
+   "hook": "Cha-GRIN: a forced grin after you trip on stage."
   },
   {
    "w": "pique",
@@ -4889,7 +5003,8 @@
    "gaps": [
     "In a fit of ___, she walked out of the meeting because nobody had asked her opinion first.",
     "He sulked for days in ___ after being passed over for the captaincy."
-   ]
+   ],
+   "hook": "PEEKED at my diary? I stormed off in a PIQUE."
   },
   {
    "w": "verve",
@@ -4941,7 +5056,8 @@
    "gaps": [
     "The young pianist played with such ___ that the whole audience felt her energy.",
     "The mural has real ___, full of life and bold colour in every sweeping line."
-   ]
+   ],
+   "hook": "VERVE: she SWERVES round the stage, all sparks."
   },
   {
    "w": "joie-de-vivre",
@@ -4988,7 +5104,8 @@
    ],
    "root": "vivre · to live",
    "clue": "Sheer joy in being alive",
-   "parts": "joie (joy) + de (of) + vivre (living) = joy of living"
+   "parts": "joie (joy) + de (of) + vivre (living) = joy of living",
+   "hook": "JOY-de-vivre: joy in everything, even the washing-up."
   },
   {
    "w": "je-ne-sais-quoi",
@@ -5030,7 +5147,8 @@
    ],
    "root": "sais · know",
    "clue": "A charm you know is there but can't name",
-   "parts": "je ne (I don't) + sais (know) + quoi (what) = know not what"
+   "parts": "je ne (I don't) + sais (know) + quoi (what) = know not what",
+   "hook": "French for \"dunno what\": she has it, whatever it is."
   },
   {
    "w": "deja-vu",
@@ -5060,7 +5178,8 @@
    ],
    "root": "deja · already",
    "clue": "Feels already lived, though it's new",
-   "parts": "deja (already) + vu (seen) = already seen"
+   "parts": "deja (already) + vu (seen) = already seen",
+   "hook": "DEJA-VU: didn't you just read this? Didn't you just..."
   },
   {
    "w": "nonchalance",
@@ -5115,7 +5234,8 @@
    ],
    "root": "chal · to care, matter",
    "clue": "The cool air of one who couldn't care less",
-   "parts": "non- (not) + chal (care) + -ance (state) = not caring"
+   "parts": "non- (not) + chal (care) + -ance (state) = not caring",
+   "hook": "NON-CHALLENGE: lion in the kitchen? No challenge, he yawns."
   },
   {
    "w": "repartee",
@@ -5149,7 +5269,8 @@
    ],
    "root": "repart · to retort",
    "clue": "Swift replies batted back and forth",
-   "parts": "repart (retort) + -ee (-ed) = a retort"
+   "parts": "repart (retort) + -ee (-ed) = a retort",
+   "hook": "Repar-TEA: quick jokes batted back and forth over tea."
   },
   {
    "w": "faux-pas",
@@ -5203,7 +5324,8 @@
    ],
    "root": "pas · step",
    "clue": "A false step in company",
-   "parts": "faux (false) + pas (step) = false step"
+   "parts": "faux (false) + pas (step) = false step",
+   "hook": "FOE-PA: you told her pa he's a foe. Awkward!"
   },
   {
    "w": "mot-juste",
@@ -5237,7 +5359,8 @@
    ],
    "root": "mot · word",
    "clue": "The word that fits perfectly",
-   "parts": "mot (word) + juste (exact, right) = the exact word"
+   "parts": "mot (word) + juste (exact, right) = the exact word",
+   "hook": "Mot-JUST: JUST the word! No other would do."
   },
   {
    "w": "bon-mot",
@@ -5275,7 +5398,8 @@
    ],
    "root": "bon · good",
    "clue": "A good word, said with wit",
-   "parts": "bon (good) + mot (word) = good word"
+   "parts": "bon (good) + mot (word) = good word",
+   "hook": "Bon-MOW: \"Lawn and order,\" he quips, mowing."
   },
   {
    "w": "riposte",
@@ -5310,7 +5434,8 @@
    "gaps": [
     "When he teased her haircut, she gave a razor-sharp ___ and the whole table cheered.",
     "The fencer parried the attack and answered with a swift ___ that scored the point."
-   ]
+   ],
+   "hook": "Ri-POST: insult received, better one sent by return post."
   },
   {
    "w": "gaffe",
@@ -5345,7 +5470,8 @@
    "gaps": [
     "The presenter's live ___, introducing the guest by the wrong name, trended online for a week.",
     "Asking when the baby was due, when she wasn't pregnant, was an awful ___."
-   ]
+   ],
+   "hook": "GAFFE: the GAFFER insults the queen with his microphone on."
   },
   {
    "w": "double-entendre",
@@ -5379,7 +5505,8 @@
    ],
    "root": "entendre · to understand",
    "clue": "Can be understood two ways, one cheeky",
-   "parts": "double (twofold) + entendre (to understand) = two-way sense"
+   "parts": "double (twofold) + entendre (to understand) = two-way sense",
+   "hook": "DOUBLE meaning: the vicar praised her buns. The choir giggled."
   },
   {
    "w": "bonhomie",
@@ -5421,7 +5548,8 @@
    ],
    "root": "bonhom · good man",
    "clue": "The cheerful warmth of a good fellow",
-   "parts": "bonhom (good man) + -ie (quality) = good-fellow nature"
+   "parts": "bonhom (good man) + -ie (quality) = good-fellow nature",
+   "hook": "Bon-HOM-ie: at HOMe with everyone: open door, big laugh."
   },
   {
    "w": "camaraderie",
@@ -5464,7 +5592,8 @@
    ],
    "root": "camarad · roommate",
    "clue": "The trust of mates who share quarters",
-   "parts": "camarad (roommate) + -erie (quality) = roommate spirit"
+   "parts": "camarad (roommate) + -erie (quality) = roommate spirit",
+   "hook": "CAMERA-derie: arms round shoulders, all in one photo."
   },
   {
    "w": "rapport",
@@ -5504,7 +5633,8 @@
    "gaps": [
     "The counsellor quickly built a ___ with the shy teenager, and soon he began to open up.",
     "The two co-hosts had such an easy ___ that listeners felt they were old friends."
-   ]
+   ],
+   "hook": "RAP-port: two rappers finish each other's rhymes."
   },
   {
    "w": "emigre",
@@ -5542,7 +5672,8 @@
    ],
    "root": "migr · to move",
    "clue": "Moved out of a homeland, fleeing its rulers",
-   "parts": "e- (out) + migr (move) + -e (-ed) = one who moved out"
+   "parts": "e- (out) + migr (move) + -e (-ed) = one who moved out",
+   "hook": "Emi-GREY: went grey abroad, still exiled, still homesick."
   },
   {
    "w": "dossier",
@@ -5576,7 +5707,8 @@
    ],
    "root": "dos · back",
    "clue": "Papers bundled with a label on the back",
-   "parts": "dos (back) + -ier (thing) = bundle labelled on the back"
+   "parts": "dos (back) + -ier (thing) = bundle labelled on the back",
+   "hook": "DOSS-ier: been dossing about? It's all in your file."
   },
   {
    "w": "detente",
@@ -5618,7 +5750,8 @@
    ],
    "root": "tent · stretched",
    "clue": "Taut relations between nations slacken",
-   "parts": "de- (un-) + tent (stretched) + -e = a slackening"
+   "parts": "de- (un-) + tent (stretched) + -e = a slackening",
+   "hook": "Day-TENT: old enemies share a tent for the day."
   },
   {
    "w": "rapprochement",
@@ -5661,7 +5794,8 @@
    ],
    "root": "proch · near",
    "clue": "Bringing two sides near each other again",
-   "parts": "rap- (again, to) + proch (near) = bringing near again"
+   "parts": "rap- (again, to) + proch (near) = bringing near again",
+   "hook": "Re-APPROACH-ment: old enemies approach again, now with cake."
   },
   {
    "w": "fait-accompli",
@@ -5695,7 +5829,8 @@
    ],
    "root": "fait · deed, fact",
    "clue": "A deed already done, too late to undo",
-   "parts": "fait (fact, deed) + accompli (completed) = completed fact"
+   "parts": "fait (fact, deed) + accompli (completed) = completed fact",
+   "hook": "FATE-ACCOMPLISHED: the tattoo's done, Mum. Too late."
   },
   {
    "w": "laissez-faire",
@@ -5733,7 +5868,8 @@
    ],
    "root": "laissez · let",
    "clue": "Let them do as they like: hands off",
-   "parts": "laissez (let) + faire (do) = let do"
+   "parts": "laissez (let) + faire (do) = let do",
+   "hook": "LAZY-faire: the lazy boss lets everyone get on with it."
   },
   {
    "w": "carte-blanche",
@@ -5766,7 +5902,8 @@
    ],
    "root": "blanche · white, blank",
    "clue": "A signed blank paper: free to fill it in",
-   "parts": "carte (card, paper) + blanche (blank) = blank paper"
+   "parts": "carte (card, paper) + blanche (blank) = blank paper",
+   "hook": "CARTE-BLANCHE: a BLANK CARD signed \"whatever you like\"."
   },
   {
    "w": "communique",
@@ -5804,7 +5941,8 @@
    ],
    "root": "commun · common, shared",
    "clue": "News made common to all, officially",
-   "parts": "communiqu(er) (make common) + -e (-ed) = communicated"
+   "parts": "communiqu(er) (make common) + -e (-ed) = communicated",
+   "hook": "COMMUNICATE-ay: the palace communicates: \"It's a boy.\""
   },
   {
    "w": "coterie",
@@ -5843,7 +5981,8 @@
    "gaps": [
     "A small ___ of insiders ran the club, and newcomers were never invited in.",
     "The artist's ___ of admirers followed her to every opening, but outsiders were kept out."
-   ]
+   ],
+   "hook": "COAT-erie: only our little club gets the purple coats."
   },
   {
    "w": "entente",
@@ -5883,7 +6022,8 @@
    "gaps": [
     "The two small neighbouring towns signed a friendly ___ to share their fire services.",
     "Years after the war, the former enemies formed a warm ___, backing each other's trade."
-   ]
+   ],
+   "hook": "En-TAUNT: no more taunts: we're friendly neighbours now."
   },
   {
    "w": "avant-garde",
@@ -5930,7 +6070,8 @@
    ],
    "root": "avant · front, before",
    "clue": "The front line of art, ahead of the rest",
-   "parts": "avant (front) + garde (guard) = the front guard"
+   "parts": "avant (front) + garde (guard) = the front guard",
+   "hook": "\"GUARD, don't bin that! It's art.\" AVANT-GARDE art."
   },
   {
    "w": "oeuvre",
@@ -5960,7 +6101,8 @@
    "gaps": [
     "Critics argued about whether his last novel fit the rest of his ___, forty books across thirty years.",
     "A gallery in Paris devoted a whole wing to the painter's complete ___, from first sketches to final canvases."
-   ]
+   ],
+   "hook": "OEUVRE: his whole life's work, all OVER the gallery."
   },
   {
    "w": "pastiche",
@@ -5990,7 +6132,8 @@
    ],
    "root": "past · paste, pie",
    "clue": "A pie of borrowed bits, aping another's style",
-   "parts": "past (paste, pie; It. pasticcio) = a medley pie"
+   "parts": "past (paste, pie; It. pasticcio) = a medley pie",
+   "hook": "PASTE-iche: sounds like Shakespeare; he just pasted in \"thee\"."
   },
   {
    "w": "vignette",
@@ -6025,7 +6168,8 @@
    "gaps": [
     "The author opened the chapter with a short ___ of a child watching the rain: no plot, just a picture in words.",
     "Each chapter of the memoir is a vivid ___, a few paragraphs capturing a single moment from her childhood."
-   ]
+   ],
+   "hook": "VIN-YET: a glass of vin, one sunset, the end."
   },
   {
    "w": "milieu",
@@ -6058,7 +6202,8 @@
    ],
    "root": "lieu · place",
    "clue": "The social world you're in the middle of",
-   "parts": "mi (mid) + lieu (place) = middle place"
+   "parts": "mi (mid) + lieu (place) = middle place",
+   "hook": "MEAL-yeu: the people round you at every meal."
   },
   {
    "w": "cachet",
@@ -6113,7 +6258,8 @@
    "gaps": [
     "A degree from that university carries real ___, and employers are impressed by the name alone.",
     "The restaurant's address gave it ___, drawing diners who just wanted to be seen there."
-   ]
+   ],
+   "hook": "CASH-et: that label alone adds cash to the price."
   },
   {
    "w": "denouement",
@@ -6155,7 +6301,8 @@
    ],
    "root": "nou · knot, tie",
    "clue": "Where the plot's knots finally come untied",
-   "parts": "de- (un-) + nou (knot) + -ement (act) = untying"
+   "parts": "de- (un-) + nou (knot) + -ement (act) = untying",
+   "hook": "DAY-NEW-ment: a new day dawns, every knot untied."
   },
   {
    "w": "decoupage",
@@ -6175,7 +6322,8 @@
    ],
    "root": "coup · to cut",
    "clue": "Cut-out paper shapes glued on to decorate",
-   "parts": "de- (out) + coup (cut) + -age (act) = cutting out"
+   "parts": "de- (out) + coup (cut) + -age (act) = cutting out",
+   "hook": "Decou-PAGE: cut-up pages glued all over the dresser."
   },
   {
    "w": "outre",
@@ -6214,7 +6362,8 @@
    "gaps": [
     "The designer's ___ costumes, with neon feathers and a rubber hat, shocked the quiet audience.",
     "His ___ sense of humour, full of shocking jokes, made the older guests blush."
-   ]
+   ],
+   "hook": "OOH-TRAY: \"Ooh!\" He wore a tray as a hat."
   },
   {
    "w": "metier",
@@ -6249,7 +6398,8 @@
    "gaps": [
     "Teaching is her true ___; she's never happier or more skilled than in front of a class.",
     "He tried law and finance but only found his ___ when he picked up a chisel and became a carpenter."
-   ]
+   ],
+   "hook": "MET-ier: he met clay, and knew it was his calling."
   },
   {
    "w": "gourmand",
@@ -6280,7 +6430,8 @@
    "gaps": [
     "The ___ piled his plate with three desserts and went back for seconds, loving every bite.",
     "A cheerful ___, he never turned down a banquet and happily ate himself into a stupor."
-   ]
+   ],
+   "hook": "Gour-MOUND: a mound of pie, gone. Another, please."
   },
   {
    "w": "piquant",
@@ -6327,7 +6478,8 @@
    ],
    "root": "piqu · to prick",
    "clue": "Pleasantly pricks the tongue: sharp, spicy",
-   "parts": "piqu (prick, sting) + -ant (-ing) = pricking"
+   "parts": "piqu (prick, sting) + -ant (-ing) = pricking",
+   "hook": "PEA-quant: one wasabi pea wakes up your whole tongue."
   },
   {
    "w": "soupcon",
@@ -6362,7 +6514,8 @@
    "gaps": [
     "Add just a ___ of nutmeg to the sauce: too much would spoil it.",
     "The cake needed only a ___ more sugar, the tiniest pinch."
-   ]
+   ],
+   "hook": "SOUP-SON: \"Just a drop of soup, son.\""
   },
   {
    "w": "amuse-bouche",
@@ -6382,7 +6535,8 @@
    ],
    "root": "bouche · mouth",
    "clue": "A free little bite to delight the mouth first",
-   "parts": "amuse (entertain) + bouche (mouth) = mouth-pleaser"
+   "parts": "amuse (entertain) + bouche (mouth) = mouth-pleaser",
+   "hook": "AMUSE your mouth: one tiny free bite, gone."
   },
   {
    "w": "sommelier",
@@ -6413,7 +6567,8 @@
    "gaps": [
     "The ___ recommended a crisp riesling to go with the fish.",
     "Unsure which bottle to pick, we asked the restaurant's ___ to choose the wine for our dinner."
-   ]
+   ],
+   "hook": "SMELLIER: he smells the wine, then picks yours."
   },
   {
    "w": "gourmet",
@@ -6448,7 +6603,8 @@
    "gaps": [
     "As a ___, she'd happily drive an hour for the finest cheese.",
     "The ___ turned up his nose at the fast-food menu and went in search of a proper bistro."
-   ]
+   ],
+   "hook": "Gour-MAY: \"MAY I suggest the truffle, sir?\""
   },
   {
    "w": "a-la-carte",
@@ -6483,7 +6639,8 @@
    ],
    "root": "carte · card, menu",
    "clue": "Picked dish by dish off the menu card",
-   "parts": "a la (by the) + carte (card, menu) = by the menu"
+   "parts": "a la (by the) + carte (card, menu) = by the menu",
+   "hook": "À la CART: load dishes singly, each with its price."
   },
   {
    "w": "aperitif",
@@ -6513,7 +6670,8 @@
    ],
    "root": "aperi · to open",
    "clue": "A drink to open up the appetite",
-   "parts": "aperi (open) + -tif (that does) = an opener"
+   "parts": "aperi (open) + -tif (that does) = an opener",
+   "hook": "Aperi-TEETH: a little drink to wake up your teeth."
   },
   {
    "w": "terroir",
@@ -6538,7 +6696,8 @@
    ],
    "root": "terr · earth, land",
    "clue": "The taste of the land a wine grew in",
-   "parts": "terr (earth, land) + -oir (place) = the land"
+   "parts": "terr (earth, land) + -oir (place) = the land",
+   "hook": "TERRI-oir: the TERRIer digs the soil that flavours the wine."
   },
   {
    "w": "haute-cuisine",
@@ -6577,7 +6736,8 @@
    ],
    "root": "haute · high",
    "clue": "Cooking of the highest, fanciest order",
-   "parts": "haute (high) + cuisine (cooking) = high cooking"
+   "parts": "haute (high) + cuisine (cooking) = high cooking",
+   "hook": "OAT-cuisine: one oat, gold leaf, four chefs, $200."
   },
   {
    "w": "melee",
@@ -6619,7 +6779,8 @@
    ],
    "root": "mel · to mix",
    "clue": "Everyone mixed up in one wild scuffle",
-   "parts": "mel (mix) + -ee (-ed) = a mixing"
+   "parts": "mel (mix) + -ee (-ed) = a mixing",
+   "hook": "MEL-HEY: \"Hey!\" yells Mel, and forty people pile in."
   },
   {
    "w": "sortie",
@@ -6652,7 +6813,8 @@
    ],
    "root": "sort · to go out",
    "clue": "Dashing out from a city under siege",
-   "parts": "sort (go out) + -ie (act) = a going out"
+   "parts": "sort (go out) + -ie (act) = a going out",
+   "hook": "SORT-ie: \"Let's sort 'em out!\" They burst from the castle."
   },
   {
    "w": "reconnaissance",
@@ -6690,7 +6852,8 @@
    ],
    "root": "connaiss · to know",
    "clue": "Getting to know the ground before battle",
-   "parts": "re- (again) + connaiss (know) + -ance = recognition"
+   "parts": "re- (again) + connaiss (know) + -ance = recognition",
+   "hook": "RECON-naissance: a bush with binoculars, counting tanks."
   },
   {
    "w": "barrage",
@@ -6736,7 +6899,8 @@
    ],
    "root": "barr · bar, block",
    "clue": "A wall of fire that bars the way",
-   "parts": "barr (bar, block) + -age (act) = a barring"
+   "parts": "barr (bar, block) + -age (act) = a barring",
+   "hook": "BAR-RAGE: rage in the bar, glasses flying nonstop."
   },
   {
    "w": "materiel",
@@ -6774,7 +6938,8 @@
    ],
    "root": "materi · matter, stuff",
    "clue": "The physical stuff an army fights with",
-   "parts": "materi (matter) + -el (of) = material things"
+   "parts": "materi (matter) + -el (of) = material things",
+   "hook": "MATERIAL for war: MATERIEL, tanks, tents and tinned beans."
   },
   {
    "w": "echelon",
@@ -6807,7 +6972,8 @@
    ],
    "root": "echel · ladder",
    "clue": "A rung on the ladder of rank",
-   "parts": "echel (ladder) + -on (little) = a rung"
+   "parts": "echel (ladder) + -on (little) = a rung",
+   "hook": "E-SHELF-on: staff stacked on shelves, bosses up top."
   },
   {
    "w": "fusillade",
@@ -6845,7 +7011,8 @@
    ],
    "root": "fusill · shoot (a musket)",
    "clue": "Muskets fired off in one rapid burst",
-   "parts": "fusill (shoot) + -ade (act) = a shooting"
+   "parts": "fusill (shoot) + -ade (act) = a shooting",
+   "hook": "FUSE-illade: light the fuse and bang-bang-bang-bang!"
   },
   {
    "w": "debacle",
@@ -6884,7 +7051,8 @@
    "gaps": [
     "The picnic turned into a ___: rain, a flat tyre and a missing esky ruined everything.",
     "The product launch was a humiliating ___ when the demo crashed in front of the crowd."
-   ]
+   ],
+   "hook": "DAY-BUCKLE: the day my belt buckle broke on stage."
   },
   {
    "w": "redoubt",
@@ -6914,7 +7082,8 @@
    "gaps": [
     "The villagers retreated to a small stone ___ on the hill, their last place to hold out.",
     "The study was his ___, the final retreat in the house where the kids never came."
-   ]
+   ],
+   "hook": "Re-DOUBT: in doubt again? Run back to the little fort."
   },
   {
    "w": "bivouac",
@@ -6940,7 +7109,8 @@
    "gaps": [
     "The climbers spent the night in a ___ on the ledge, with only a thin sheet over their sleeping bags.",
     "The soldiers pitched a quick ___ in the forest and slept under the stars."
-   ]
+   ],
+   "hook": "Bivou-WHACK: whack up a tarp; that's camp."
   },
   {
    "w": "liaison",
@@ -6970,7 +7140,8 @@
    "gaps": [
     "The mayor's secret ___ with his assistant was front-page news.",
     "The novel's lovers carried on a clandestine ___ in hotel rooms, hiding it from their spouses."
-   ]
+   ],
+   "hook": "LIA-ison: Lia's \"late meeting\" has candles."
   },
   {
    "w": "paramour",
@@ -7004,7 +7175,8 @@
    ],
    "root": "amour · love",
    "clue": "A lover kept for love, outside the rules",
-   "parts": "par (by) + amour (love) = by way of love"
+   "parts": "par (by) + amour (love) = by way of love",
+   "hook": "Para-MORE: a wife, plus one more on the side."
   },
   {
    "w": "assignation",
@@ -7038,7 +7210,8 @@
    ],
    "root": "sign · mark",
    "clue": "A time and place marked out for lovers",
-   "parts": "as- (to) + sign (mark) + -ation (act) = an appointing"
+   "parts": "as- (to) + sign (mark) + -ation (act) = an appointing",
+   "hook": "ASSIGN-ation: assigned one bench, midnight, bring a red rose."
   },
   {
    "w": "tete-a-tete",
@@ -7071,7 +7244,8 @@
    ],
    "root": "tete · head",
    "clue": "Head to head: a talk between two alone",
-   "parts": "tete (head) + a (to) + tete (head) = head to head"
+   "parts": "tete (head) + a (to) + tete (head) = head to head",
+   "hook": "TETE is French for head: two heads, whispering."
   },
   {
    "w": "femme-fatale",
@@ -7109,7 +7283,8 @@
    ],
    "root": "fatale · deadly",
    "clue": "A woman whose charm proves deadly",
-   "parts": "femme (woman) + fatale (deadly) = deadly woman"
+   "parts": "femme (woman) + fatale (deadly) = deadly woman",
+   "hook": "Femme-FATAL: lovely eyes, four late husbands."
   },
   {
    "w": "coquette",
@@ -7163,7 +7338,8 @@
    ],
    "root": "coq · rooster",
    "clue": "She struts and preens like a cockerel to flirt",
-   "parts": "coq (rooster) + -ette (little, female) = little rooster"
+   "parts": "coq (rooster) + -ette (little, female) = little rooster",
+   "hook": "COKE-ette: winks over her Coke, then leaves alone."
   },
   {
    "w": "chaperone",
@@ -7201,7 +7377,8 @@
    ],
    "root": "chape · cape, hood",
    "clue": "Covers young people like a hood, keeping watch",
-   "parts": "chape (head covering) + -eron = a hood"
+   "parts": "chape (head covering) + -eron = a hood",
+   "hook": "CHAP-ALONE with her? No: Aunt sits in the middle."
   },
   {
    "w": "dalliance",
@@ -7235,7 +7412,8 @@
    ],
    "root": "dalli · to trifle, chat",
    "clue": "Time trifled away on a light affair",
-   "parts": "dalli (trifle, chat) + -ance (act) = trifling"
+   "parts": "dalli (trifle, chat) + -ance (act) = trifling",
+   "hook": "DALLY-ance: they dally all summer, then forget names."
   },
   {
    "w": "beau",
@@ -7270,7 +7448,8 @@
    "gaps": [
     "Her new ___ arrived at the door with flowers and nervous smiles for her parents.",
     "At the dance, every girl wanted to arrive on the arm of a handsome ___."
-   ]
+   ],
+   "hook": "BEAU: her boy with the BOW tie and flowers."
   },
   {
    "w": "trousseau",
@@ -7290,7 +7469,8 @@
    ],
    "root": "trousse · bundle",
    "clue": "A bride's bundle of clothes and linen",
-   "parts": "trousse (bundle) + -eau (little) = little bundle"
+   "parts": "trousse (bundle) + -eau (little) = little bundle",
+   "hook": "TROU-SEW: sew the sheets, the veil, the nightie: she's marrying!"
   },
   {
    "w": "cul-de-sac",
@@ -7319,7 +7499,8 @@
    ],
    "root": "sac · bag",
    "clue": "A street as closed as the bottom of a bag",
-   "parts": "cul (bottom) + de (of) + sac (bag) = bottom of the bag"
+   "parts": "cul (bottom) + de (of) + sac (bag) = bottom of the bag",
+   "hook": "Cul-de-SACK: drive into the sack; there's no way out."
   },
   {
    "w": "impasse",
@@ -7357,7 +7538,8 @@
    ],
    "root": "pass · to pass",
    "clue": "No way through: stuck in a deadlock",
-   "parts": "im- (not) + pass (to pass) = can't get past"
+   "parts": "im- (not) + pass (to pass) = can't get past",
+   "hook": "IM-PASSE: IMpossible to PASS: two goats, one narrow bridge."
   },
   {
    "w": "boulevard",
@@ -7388,7 +7570,8 @@
    "gaps": [
     "They strolled down the leafy ___, past cafes and shopfronts under tall plane trees.",
     "The parade marched along the ___, a grand, tree-lined street thronged with cheering crowds."
-   ]
+   ],
+   "hook": "BULL-evard: wide enough for bulls, lined with trees."
   },
   {
    "w": "esplanade",
@@ -7417,7 +7600,8 @@
    ],
    "root": "plan · flat, level",
    "clue": "Flat open ground laid out along the shore",
-   "parts": "es- (out) + plan (flat) + -ade (made) = a levelled place"
+   "parts": "es- (out) + plan (flat) + -ade (made) = a levelled place",
+   "hook": "Espla-NADE: lemoNADE in hand, strolling flat beside the sea."
   },
   {
    "w": "atelier",
@@ -7451,7 +7635,8 @@
    ],
    "root": "atel · wood chip",
    "clue": "Where chips fly: an artist's workshop",
-   "parts": "atel (wood chip) + -ier (place) = a woodshop"
+   "parts": "atel (wood chip) + -ier (place) = a woodshop",
+   "hook": "A-TELLY-er: no telly here, just easels and paint."
   },
   {
    "w": "promenade",
@@ -7485,7 +7670,8 @@
    ],
    "root": "men · to lead, drive",
    "clue": "A paved way to lead people out to stroll",
-   "parts": "pro- (forth) + men (lead) + -ade (act) = a walk"
+   "parts": "pro- (forth) + men (lead) + -ade (act) = a walk",
+   "hook": "PROM-enade: prom dresses parading beside the sea."
   },
   {
    "w": "faubourg",
@@ -7519,7 +7705,8 @@
    ],
    "root": "bourg · walled town",
    "clue": "The part of town outside the old walls",
-   "parts": "fau (outside) + bourg (town) = outside the town"
+   "parts": "fau (outside) + bourg (town) = outside the town",
+   "hook": "FOE-BURG: where foes camped, just outside the walls."
   },
   {
    "w": "pied-a-terre",
@@ -7539,7 +7726,8 @@
    ],
    "root": "pied · foot",
    "clue": "A foothold in the city: a small second home",
-   "parts": "pied (foot) + a (on) + terre (ground) = foot on the ground"
+   "parts": "pied (foot) + a (on) + terre (ground) = foot on the ground",
+   "hook": "PAID-a-terre: paid a fortune for one tiny city flat."
   },
   {
    "w": "boudoir",
@@ -7573,7 +7761,8 @@
    ],
    "root": "boud · to sulk",
    "clue": "A lady's private room, a place to sulk",
-   "parts": "boud (sulk) + -oir (place) = a sulking place"
+   "parts": "boud (sulk) + -oir (place) = a sulking place",
+   "hook": "BOO-doir: \"Boo!\" Knock before entering a lady's bedroom!"
   },
   {
    "w": "foyer",
@@ -7603,7 +7792,8 @@
    "gaps": [
     "Guests waited in the hotel ___ for their keys, beneath a huge chandelier.",
     "The theatre's ___ was crowded at interval, with people buying ice-creams and chatting."
-   ]
+   ],
+   "hook": "F-OY-er: \"OY! Wipe your feet!\" in the entrance hall."
   }
  ],
  "fakes": [

@@ -1,7 +1,7 @@
-import { C } from './constants.js?v=33';
-import { status } from './scheduler.js?v=33';
-import { weekStart } from './days.js?v=33';
-import { startRun, shuffle } from './session.js?v=33';
+import { C } from './constants.js?v=34';
+import { status } from './scheduler.js?v=34';
+import { weekStart } from './days.js?v=34';
+import { startRun, shuffle } from './session.js?v=34';
 // [] = no boss this week
 export function bossWords(state, data, today) {
   const rec = w => state.words[w.w], S = w => rec(w).f.S;

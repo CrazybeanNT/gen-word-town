@@ -69,7 +69,8 @@
    ],
    "root": "acerb · harsh, bitter",
    "clue": "Bitter and cutting in tone or wit",
-   "parts": "acerb (harsh, bitter) + -ic (like) = bitter-tasting"
+   "parts": "acerb (harsh, bitter) + -ic (like) = bitter-tasting",
+   "hook": "Acer-BIC: a critic whose Bic pen is filled with acid."
   },
   {
    "w": "acrimonious",
@@ -116,7 +117,8 @@
    ],
    "root": "acri · sharp",
    "clue": "Of a quarrel: sharp, angry and bitter",
-   "parts": "acri (sharp) + -mony (state) + -ous = full of sharpness"
+   "parts": "acri (sharp) + -mony (state) + -ous = full of sharpness",
+   "hook": "Acri-MONEY-ous: a divorce fought over money and the dog."
   },
   {
    "w": "acumen",
@@ -163,7 +165,8 @@
    ],
    "root": "acu · sharpen",
    "clue": "A sharp mind for judging things well",
-   "parts": "acu (sharpen) + -men (result) = a sharp point"
+   "parts": "acu (sharpen) + -men (result) = a sharp point",
+   "hook": "ACCU-MEN: ACCUrate minds, always buying at the right moment."
   },
   {
    "w": "acupuncture",
@@ -193,7 +196,8 @@
    ],
    "root": "acu · needle",
    "clue": "Pricking the body with needles to treat it",
-   "parts": "acu (needle) + punct (prick) + -ure (act) = needle pricking"
+   "parts": "acu (needle) + punct (prick) + -ure (act) = needle pricking",
+   "hook": "ACU-PUNCTURE: tiny needle PUNCTURES fix your bad back."
   },
   {
    "w": "exacerbate",
@@ -248,7 +252,8 @@
    ],
    "root": "acerb · harsh, bitter",
    "clue": "Make a bad situation more bitter and worse",
-   "parts": "ex- (fully) + acerb (bitter) + -ate (make) = make bitter"
+   "parts": "ex- (fully) + acerb (bitter) + -ate (make) = make bitter",
+   "hook": "EX-acerbate: invite your EX to settle the argument. Worse!"
   },
   {
    "w": "acrid",
@@ -295,7 +300,8 @@
    ],
    "root": "acr · sharp",
    "clue": "Sharp and bitter on the nose or tongue",
-   "parts": "acr (sharp) + -id (having) = sharp, pungent"
+   "parts": "acr (sharp) + -id (having) = sharp, pungent",
+   "hook": "ACRE-id: an acre of burning tyres, eyes streaming."
   },
   {
    "w": "acuity",
@@ -338,7 +344,8 @@
    ],
    "root": "acu · sharpen",
    "clue": "How sharp your eyes, ears or mind are",
-   "parts": "acu (sharpen) + -ity (quality) = sharpness"
+   "parts": "acu (sharpen) + -ity (quality) = sharpness",
+   "hook": "A-CUE-ity: so sharp-eyed she never misses a cue."
   },
   {
    "w": "acidity",
@@ -377,7 +384,8 @@
    ],
    "root": "acid · sour",
    "clue": "How sour something is, like lemon juice",
-   "parts": "acid (sour) + -ity (quality) = sourness"
+   "parts": "acid (sour) + -ity (quality) = sourness",
+   "hook": "ACID-ity: one lemon and your face folds in half."
   },
   {
    "w": "acetic",
@@ -412,7 +420,8 @@
    ],
    "root": "acet · vinegar",
    "clue": "Tasting or smelling sour, like vinegar",
-   "parts": "acet (vinegar) + -ic (of) = of vinegar"
+   "parts": "acet (vinegar) + -ic (of) = of vinegar",
+   "hook": "A-SEAT-ic: I sat in the vinegar. Sour seat!"
   },
   {
    "w": "acute",
@@ -456,7 +465,8 @@
    "gaps": [
     "Unlike a dull long-term ache, appendicitis brings ___ pain that strikes suddenly and sharply.",
     "A dog's ___ sense of smell lets it find a single crumb under the couch."
-   ]
+   ],
+   "hook": "A-CUTE: a cute hedgehog, until you feel the sharp bit."
   },
   {
    "w": "erratic",
@@ -511,7 +521,8 @@
    ],
    "root": "err · wander",
    "clue": "Wanders about with no steady pattern",
-   "parts": "err (wander) + -atic (inclined to) = inclined to wander"
+   "parts": "err (wander) + -atic (inclined to) = inclined to wander",
+   "hook": "Er-RAT-ic: the rat darts left, right, up your leg."
   },
   {
    "w": "erroneous",
@@ -574,7 +585,8 @@
    ],
    "root": "erron · wanderer",
    "clue": "Wandered off from the truth; wrong",
-   "parts": "erron (wanderer) + -eous (like) = straying, astray"
+   "parts": "erron (wanderer) + -eous (like) = straying, astray",
+   "hook": "ERROR-neous: the map says Paris is in the sea."
   },
   {
    "w": "aberration",
@@ -617,7 +629,8 @@
    ],
    "root": "err · wander",
    "clue": "A one-off wander away from the norm",
-   "parts": "ab- (away) + err (wander) + -ation (act) = a wandering away"
+   "parts": "ab- (away) + err (wander) + -ation (act) = a wandering away",
+   "hook": "Ab-ERROR-ation: snow in the desert, nature's typo."
   },
   {
    "w": "vagrant",
@@ -652,7 +665,8 @@
    "gaps": [
     "The old ___ slept on park benches, owned nothing but a coat, and drifted from town to town.",
     "Police once charged any ___ found sleeping rough with having no home and no visible way of supporting himself."
-   ]
+   ],
+   "hook": "VAGUE-RANT: he rants vaguely, from a different bench each night."
   },
   {
    "w": "aberrant",
@@ -703,7 +717,8 @@
    ],
    "root": "err · wander",
    "clue": "Has wandered off the usual track",
-   "parts": "ab- (away) + err (wander) + -ant (-ing) = wandering away"
+   "parts": "ab- (away) + err (wander) + -ant (-ing) = wandering away",
+   "hook": "A-BEAR-ANT: an ant the size of a bear. Not normal."
   },
   {
    "w": "vagary",
@@ -737,7 +752,8 @@
    ],
    "root": "vag · wander",
    "clue": "A sudden, wandering change of course; a whim",
-   "parts": "vag (wander) + -ary = a wandering, a ramble"
+   "parts": "vag (wander) + -ary = a wandering, a ramble",
+   "hook": "VAGUE-ary: the vague forecast says sun, hail, then frogs."
   },
   {
    "w": "errant",
@@ -771,7 +787,8 @@
    ],
    "root": "err · stray",
    "clue": "Straying from the right course or standard",
-   "parts": "err (stray) + -ant (-ing) = straying"
+   "parts": "err (stray) + -ant (-ing) = straying",
+   "hook": "ERR-ANT: one ant wanders off the picnic line."
   },
   {
    "w": "extravagant",
@@ -830,7 +847,8 @@
    ],
    "root": "vag · wander",
    "clue": "Spending that roams far past sensible limits",
-   "parts": "extra- (beyond) + vag (wander) + -ant = wandering beyond"
+   "parts": "extra- (beyond) + vag (wander) + -ant = wandering beyond",
+   "hook": "EXTRA-vagant: extra gold taps on the extra yacht."
   },
   {
    "w": "vagabond",
@@ -872,7 +890,8 @@
    ],
    "root": "vag · wander",
    "clue": "Roams from place to place with no home",
-   "parts": "vag (wander) + -abond (given to) = given to wandering"
+   "parts": "vag (wander) + -abond (given to) = given to wandering",
+   "hook": "Vaga-BOND: James Bond with no car, no house, no mission."
   },
   {
    "w": "knight-errant",
@@ -897,7 +916,8 @@
    ],
    "root": "err · travel, roam",
    "clue": "An armoured rider roaming for adventure",
-   "parts": "knight + err (travel, roam) + -ant (-ing) = roving knight"
+   "parts": "knight + err (travel, roam) + -ant (-ing) = roving knight",
+   "hook": "KNIGHT-ERRAND: roaming on errands to find dragons, any dragon."
   },
   {
    "w": "placate",
@@ -952,7 +972,8 @@
    ],
    "root": "plac · calm, soothe",
    "clue": "Soothe someone until their anger cools",
-   "parts": "plac (calm, soothe) + -ate (make) = make calm"
+   "parts": "plac (calm, soothe) + -ate (make) = make calm",
+   "hook": "Pla-CAKE: a slice of cake calms the angry boss."
   },
   {
    "w": "placid",
@@ -1015,7 +1036,8 @@
    ],
    "root": "plac · please",
    "clue": "Content and calm, not easily ruffled",
-   "parts": "plac (please) + -id (in a state) = pleasing, gentle"
+   "parts": "plac (please) + -id (in a state) = pleasing, gentle",
+   "hook": "PLACID as a cow in a still field, chewing."
   },
   {
    "w": "complacent",
@@ -1062,7 +1084,8 @@
    ],
    "root": "plac · please",
    "clue": "So satisfied with yourself you miss danger",
-   "parts": "com- (fully) + plac (please) + -ent (-ing) = very pleasing"
+   "parts": "com- (fully) + plac (please) + -ent (-ing) = very pleasing",
+   "hook": "Com-PLAY-sent: the hare stops to play. The tortoise doesn't."
   },
   {
    "w": "implacable",
@@ -1113,7 +1136,8 @@
    ],
    "root": "plac · calm, soothe",
    "clue": "So angry that nothing can soothe them",
-   "parts": "im- (not) + plac (calm) + -able (able) = not calmable"
+   "parts": "im- (not) + plac (calm) + -able (able) = not calmable",
+   "hook": "Im-PLAQUE-able: like stubborn plaque, her fury won't shift."
   },
   {
    "w": "pleasurable",
@@ -1164,7 +1188,8 @@
    ],
    "root": "pleas · please",
    "clue": "Gives real enjoyment; nice to do",
-   "parts": "pleas (please) + -ure (state) + -able (giving) = giving joy"
+   "parts": "pleas (please) + -ure (state) + -able (giving) = giving joy",
+   "hook": "PLEASURE-able: warm bath, good book, nobody knocking."
   },
   {
    "w": "placebo",
@@ -1194,7 +1219,8 @@
    ],
    "root": "plac · please",
    "clue": "A dummy pill meant only to satisfy the patient",
-   "parts": "plac (please) + -ebo (I shall) = I shall please"
+   "parts": "plac (please) + -ebo (I shall) = I shall please",
+   "hook": "Pla-SEE-BO: see Bo get better on sugar pills."
   },
   {
    "w": "gratuitous",
@@ -1245,7 +1271,8 @@
    ],
    "root": "grat · favour",
    "clue": "Thrown in free, without need or good reason",
-   "parts": "grat (favour) + -uitous = done as a favour, for free"
+   "parts": "grat (favour) + -uitous = done as a favour, for free",
+   "hook": "GraTUITous: a car chase in a cooking show. Why?"
   },
   {
    "w": "ingratiate",
@@ -1288,7 +1315,8 @@
    ],
    "root": "grat · favour",
    "clue": "Work your way into someone's favour",
-   "parts": "in- (into) + grat (favour) + -iate = bring into favour"
+   "parts": "in- (into) + grat (favour) + -iate = bring into favour",
+   "hook": "In-GRACE-iate: flatters the boss to get in her good graces."
   },
   {
    "w": "pleasantry",
@@ -1327,7 +1355,8 @@
    ],
    "root": "pleas · please",
    "clue": "A light remark meant to be agreeable",
-   "parts": "pleas (please) + -ant (-ing) + -ry (act) = a pleasing remark"
+   "parts": "pleas (please) + -ant (-ing) + -ry (act) = a pleasing remark",
+   "hook": "PLEASANT-ry: \"Lovely weather!\" \"Isn't it?\" Nobody looked outside."
   },
   {
    "w": "displeasure",
@@ -1406,7 +1435,8 @@
    ],
    "root": "pleas · please",
    "clue": "Annoyance when something fails to satisfy you",
-   "parts": "dis- (not) + pleas (please) + -ure (state) = not pleased"
+   "parts": "dis- (not) + pleas (please) + -ure (state) = not pleased",
+   "hook": "DIS-PLEASURE: the cat's look when dinner is late."
   },
   {
    "w": "replete",
@@ -1457,7 +1487,8 @@
    ],
    "root": "plet · filled",
    "clue": "Filled right up, or well stocked",
-   "parts": "re- (again) + plet (filled) = filled up"
+   "parts": "re- (again) + plet (filled) = filled up",
+   "hook": "Re-PLEAT: so stuffed his trousers need extra pleats."
   },
   {
    "w": "plenary",
@@ -1500,7 +1531,8 @@
    ],
    "root": "plen · full",
    "clue": "Full, with every member present",
-   "parts": "plen (full) + -ary (of) = full, complete"
+   "parts": "plen (full) + -ary (of) = full, complete",
+   "hook": "PLENTY-ary: plenty of chairs, and every member in one."
   },
   {
    "w": "expletive",
@@ -1546,7 +1578,8 @@
    ],
    "root": "plet · fill",
    "clue": "A filler word that is now a swear word",
-   "parts": "ex- (out) + plet (fill) + -ive (serving to) = filling out"
+   "parts": "ex- (out) + plet (fill) + -ive (serving to) = filling out",
+   "hook": "Ex-BLEEP-tive: the word TV covers with a bleep."
   },
   {
    "w": "supplement",
@@ -1584,7 +1617,8 @@
    ],
    "root": "ple · fill",
    "clue": "Added to fill up what is lacking",
-   "parts": "sup- (up) + ple (fill) + -ment (thing) = a filling up"
+   "parts": "sup- (up) + ple (fill) + -ment (thing) = a filling up",
+   "hook": "SUPPER-lement: a vitamin added to top up your supper."
   },
   {
    "w": "replenish",
@@ -1631,7 +1665,8 @@
    ],
    "root": "plen · full",
    "clue": "Make full again",
-   "parts": "re- (again) + plen (full) + -ish (make) = make full again"
+   "parts": "re- (again) + plen (full) + -ish (make) = make full again",
+   "hook": "Re-PLENTY-sh: refill the fridge until there's plenty again."
   },
   {
    "w": "plenipotentiary",
@@ -1669,7 +1704,8 @@
    ],
    "root": "pleni · full",
    "clue": "An envoy sent with full power to act",
-   "parts": "pleni (full) + potent (power) + -iary = with full power"
+   "parts": "pleni (full) + potent (power) + -iary = with full power",
+   "hook": "PLENTY-POTENT-iary: the envoy with plenty of power to sign."
   },
   {
    "w": "plenum",
@@ -1699,7 +1735,8 @@
    ],
    "root": "plen · full",
    "clue": "A meeting of the full membership",
-   "parts": "plen (full) + -um (thing) = the full (body)"
+   "parts": "plen (full) + -um (thing) = the full (body)",
+   "hook": "PLEASE-num: \"PLEASE sit, everyone. Is every single member here?\""
   },
   {
    "w": "deplete",
@@ -1746,7 +1783,8 @@
    ],
    "root": "plet · filled",
    "clue": "Empty out what was filled; use up",
-   "parts": "de- (un-) + plet (filled) = unfilled, emptied"
+   "parts": "de- (un-) + plet (filled) = unfilled, emptied",
+   "hook": "DE-PLETE: kids meet biscuit tin. Tin comPLETEly DEfeated."
   },
   {
    "w": "complement",
@@ -1789,7 +1827,8 @@
    ],
    "root": "ple · fill",
    "clue": "Fills out and rounds off something else",
-   "parts": "com- (fully) + ple (fill) + -ment (thing) = a filling out"
+   "parts": "com- (fully) + ple (fill) + -ment (thing) = a filling out",
+   "hook": "COMPLETE-ment: the cheese makes the cracker feel complete."
   },
   {
    "w": "plethora",
@@ -1848,7 +1887,8 @@
    ],
    "root": "pleth · be full",
    "clue": "So full there is far too much of it",
-   "parts": "pleth (be full) + -ora (state) = fullness"
+   "parts": "pleth (be full) + -ora (state) = fullness",
+   "hook": "PLETHORA: the pillow burst: FEATHERS, far too many feathers."
   },
   {
    "w": "manipulate",
@@ -1898,7 +1938,8 @@
    ],
    "root": "mani · hand",
    "clue": "Handle people cleverly to get your way",
-   "parts": "mani (hand) + pul (fill) + -ate (do) = handle a handful"
+   "parts": "mani (hand) + pul (fill) + -ate (do) = handle a handful",
+   "hook": "MAN-ipulate: she pulls the strings, the man dances."
   },
   {
    "w": "manacle",
@@ -1936,7 +1977,8 @@
    ],
    "root": "man · hand",
    "clue": "An iron cuff locked on the hand",
-   "parts": "man (hand) + -acle (little) = little hand; handcuff"
+   "parts": "man (hand) + -acle (little) = little hand; handcuff",
+   "hook": "MAN-acle: iron cuffs clamp the man to the wall."
   },
   {
    "w": "manoeuvre",
@@ -1974,7 +2016,8 @@
    ],
    "root": "man · hand",
    "clue": "A skilful move, as if worked by a deft hand",
-   "parts": "man (hand) + oeuvre (work) = work by hand"
+   "parts": "man (hand) + oeuvre (work) = work by hand",
+   "hook": "MAN-OVER: \"Move over, man!\" The bus squeezes past."
   },
   {
    "w": "commandeer",
@@ -2013,7 +2056,8 @@
    ],
    "root": "mand · order",
    "clue": "Seize by official or military order",
-   "parts": "com- (fully) + mand (order) + -eer (do) = order up"
+   "parts": "com- (fully) + mand (order) + -eer (do) = order up",
+   "hook": "COMMAND-DEER: \"Police! I'm taking your deer!\""
   },
   {
    "w": "remand",
@@ -2047,7 +2091,8 @@
    ],
    "root": "mand · order",
    "clue": "Ordered back into custody until trial",
-   "parts": "re- (back) + mand (order) = order back"
+   "parts": "re- (back) + mand (order) = order back",
+   "hook": "Re-MAND: \"Back to the cell, MAN. Trial's in June.\""
   },
   {
    "w": "legerdemain",
@@ -2085,7 +2130,8 @@
    ],
    "root": "main · hand",
    "clue": "Quick, light hands doing clever tricks",
-   "parts": "leger (light) + de (of) + main (hand) = light of hand"
+   "parts": "leger (light) + de (of) + main (hand) = light of hand",
+   "hook": "LEDGER-demain: a flick of the ledger and the coins vanish."
   },
   {
    "w": "manifesto",
@@ -2120,7 +2166,8 @@
    "gaps": [
     "The art collective wrote a ___ declaring that paintings should be loud, messy and joyful.",
     "The startup's ___ was pinned above every desk and told staff to move fast, be kind and ship weekly."
-   ]
+   ],
+   "hook": "Mani-FEST-o: a FESTival of promises, printed on one leaflet."
   },
   {
    "w": "emancipate",
@@ -2167,7 +2214,8 @@
    ],
    "root": "man · hand",
    "clue": "Release from someone's hand; set free",
-   "parts": "e- (out) + man (hand) + cip (take) + -ate = out of the grasp"
+   "parts": "e- (out) + man (hand) + cip (take) + -ate = out of the grasp",
+   "hook": "E-MAN-cipate: \"Exit, man, you're free!\""
   },
   {
    "w": "manuscript",
@@ -2201,7 +2249,8 @@
    ],
    "root": "manu · hand",
    "clue": "A book written by hand, not yet printed",
-   "parts": "manu (by hand) + script (written) = written by hand"
+   "parts": "manu (by hand) + script (written) = written by hand",
+   "hook": "MANUal SCRIPT: scribbles and coffee stains, not printed yet."
   },
   {
    "w": "countermand",
@@ -2248,7 +2297,8 @@
    ],
    "root": "mand · order",
    "clue": "Give a new order that cancels the old one",
-   "parts": "counter- (against) + mand (order) = order against"
+   "parts": "counter- (against) + mand (order) = order against",
+   "hook": "COUNTER-comMAND: \"March!\" \"No, stop!\" says the general."
   },
   {
    "w": "monologue",
@@ -2303,7 +2353,8 @@
    ],
    "root": "logue · speech",
    "clue": "A long speech with just one person talking",
-   "parts": "mono (one) + logue (speech) = speech by one"
+   "parts": "mono (one) + logue (speech) = speech by one",
+   "hook": "MONO-logue: one voice, and nobody else gets a turn."
   },
   {
    "w": "apologist",
@@ -2354,7 +2405,8 @@
    ],
    "root": "log · speech",
    "clue": "Speaks up to defend a cause or idea",
-   "parts": "apo- (off) + log (speech) + -ist (one who) = defence speaker"
+   "parts": "apo- (off) + log (speech) + -ist (one who) = defence speaker",
+   "hook": "APOLOGY-ist: forever explaining why his side isn't to blame."
   },
   {
    "w": "eulogy",
@@ -2409,7 +2461,8 @@
    ],
    "root": "log · word",
    "clue": "Good words spoken about someone who died",
-   "parts": "eu- (good) + log (word) + -y = good words, praise"
+   "parts": "eu- (good) + log (word) + -y = good words, praise",
+   "hook": "YOU-logy: lovely things about you, once you can't hear."
   },
   {
    "w": "analogous",
@@ -2468,7 +2521,8 @@
    ],
    "root": "log · ratio",
    "clue": "In the same proportion, so alike to compare",
-   "parts": "ana- (according to) + log (ratio) + -ous = in proportion"
+   "parts": "ana- (according to) + log (ratio) + -ous = in proportion",
+   "hook": "ANALOG-ous: an analog clock is like a pizza: round, sliced."
   },
   {
    "w": "syllogism",
@@ -2501,7 +2555,8 @@
    ],
    "root": "log · reason",
    "clue": "Two premises reasoned together to a conclusion",
-   "parts": "syl- (together) + log (reason) + -ism = reckoning together"
+   "parts": "syl- (together) + log (reason) + -ism = reckoning together",
+   "hook": "SYLLOGISM: all fish swim; Bob's a fish; so Bob swims."
   },
   {
    "w": "tautology",
@@ -2552,7 +2607,8 @@
    ],
    "root": "log · saying",
    "clue": "Saying the same thing twice over",
-   "parts": "tauto (the same) + log (saying) + -y = saying the same"
+   "parts": "tauto (the same) + log (saying) + -y = saying the same",
+   "hook": "TAUGHT-ology: \"A free gift, for nothing.\" You taught that twice."
   },
   {
    "w": "neologism",
@@ -2595,7 +2651,8 @@
    ],
    "root": "log · word",
    "clue": "A brand-new word someone just made up",
-   "parts": "neo (new) + log (word) + -ism = new word"
+   "parts": "neo (new) + log (word) + -ism = new word",
+   "hook": "NEO-logism: Neo invents a NEW word: \"snaccident\"."
   },
   {
    "w": "prologue",
@@ -2650,7 +2707,8 @@
    ],
    "root": "logue · speech",
    "clue": "The speech that comes before the story",
-   "parts": "pro- (before) + logue (speech) = speech before"
+   "parts": "pro- (before) + logue (speech) = speech before",
+   "hook": "PRO-logue: the pro comes on first and sets the scene."
   },
   {
    "w": "epilogue",
@@ -2713,7 +2771,8 @@
    ],
    "root": "logue · speech",
    "clue": "A speech added on after the story ends",
-   "parts": "epi- (in addition) + logue (speech) = speech added on"
+   "parts": "epi- (in addition) + logue (speech) = speech added on",
+   "hook": "Epi-LOG: the story's done; one last log on the fire."
   },
   {
    "w": "philology",
@@ -2742,7 +2801,8 @@
    ],
    "root": "log · word",
    "clue": "A love of words: studying language in old texts",
-   "parts": "philo (loving) + log (word) + -y (study) = love of words"
+   "parts": "philo (loving) + log (word) + -y (study) = love of words",
+   "hook": "Phi-LOL-ogy: Phil LOLs at jokes in 900-year-old books."
   },
   {
    "w": "apathy",
@@ -2801,7 +2861,8 @@
    ],
    "root": "path · feeling",
    "clue": "Without feeling: no interest or care",
-   "parts": "a- (without) + path (feeling) + -y = without feeling"
+   "parts": "a- (without) + path (feeling) + -y = without feeling",
+   "hook": "A-PATH-y: two paths ahead. He can't be bothered."
   },
   {
    "w": "empathy",
@@ -2848,7 +2909,8 @@
    ],
    "root": "path · feeling",
    "clue": "Feeling your way into what others feel",
-   "parts": "em- (in) + path (feeling) + -y = feeling into"
+   "parts": "em- (in) + path (feeling) + -y = feeling into",
+   "hook": "EM-pathy: your friend cries, so Em cries too."
   },
   {
    "w": "antipathy",
@@ -2903,7 +2965,8 @@
    ],
    "root": "path · feeling",
    "clue": "Strong feeling against someone or something",
-   "parts": "anti- (against) + path (feeling) + -y = feeling against"
+   "parts": "anti- (against) + path (feeling) + -y = feeling against",
+   "hook": "ANTI-pathy: I'm anti him, anti his hat, anti everything."
   },
   {
    "w": "pathos",
@@ -2938,7 +3001,8 @@
    "gaps": [
     "The film's final scene, of the old dog waiting at the station, was full of ___ and left the audience in tears.",
     "The clown's sad painted smile gave the act a touching ___ that made people pity him."
-   ]
+   ],
+   "hook": "PAY-thos: lost puppy, sad violin: you'd pay to help."
   },
   {
    "w": "pathology",
@@ -2976,7 +3040,8 @@
    ],
    "root": "path · suffering",
    "clue": "Study of the body's suffering: disease",
-   "parts": "path (suffering) + -ology (study) = study of suffering"
+   "parts": "path (suffering) + -ology (study) = study of suffering",
+   "hook": "PATH-ology: tracing the path a disease took through the body."
   },
   {
    "w": "sociopath",
@@ -3011,7 +3076,8 @@
    ],
    "root": "path · disease",
    "clue": "Disordered toward society, with no conscience",
-   "parts": "socio (society) + path (disease) = social disorder"
+   "parts": "socio (society) + path (disease) = social disorder",
+   "hook": "SOCIO-path: a social smile, but feels nothing for you."
   },
   {
    "w": "idiopathic",
@@ -3045,7 +3111,8 @@
    ],
    "root": "path · disease",
    "clue": "A disease all its own, with no known cause",
-   "parts": "idio (own) + path (disease) + -ic = disease of its own"
+   "parts": "idio (own) + path (disease) + -ic = disease of its own",
+   "hook": "IDIO-pathic: doctors feel like idiots: no idea what causes it."
   },
   {
    "w": "pathogenic",
@@ -3084,7 +3151,8 @@
    ],
    "root": "path · disease",
    "clue": "Breeds disease; able to make you ill",
-   "parts": "path (disease) + gen (birth) + -ic = disease-producing"
+   "parts": "path (disease) + gen (birth) + -ic = disease-producing",
+   "hook": "PATH-o-GERM-ic: a path of germs from sneeze to you."
   },
   {
    "w": "telepathy",
@@ -3118,7 +3186,8 @@
    ],
    "root": "path · feeling",
    "clue": "Feeling another's thoughts from far away",
-   "parts": "tele (far) + path (feeling) + -y = feeling from afar"
+   "parts": "tele (far) + path (feeling) + -y = feeling from afar",
+   "hook": "TELE-pathy: a telephone call with no telephone, just brains."
   },
   {
    "w": "psychopath",
@@ -3152,7 +3221,8 @@
    ],
    "root": "path · disease",
    "clue": "Someone with a sick mind and no conscience",
-   "parts": "psycho (mind) + path (disease) = diseased mind"
+   "parts": "psycho (mind) + path (disease) = diseased mind",
+   "hook": "PSYCHO-path: smiles, sharpens the knife and feels nothing."
   },
   {
    "w": "bibliophile",
@@ -3186,7 +3256,8 @@
    ],
    "root": "phile · lover",
    "clue": "A lover and collector of books",
-   "parts": "biblio (book) + phile (lover) = book lover"
+   "parts": "biblio (book) + phile (lover) = book lover",
+   "hook": "Biblio-PILE: a pile of books where the bed was."
   },
   {
    "w": "philander",
@@ -3217,7 +3288,8 @@
    "gaps": [
     "Married men who ___ risk losing their families, as he learned when his wife found the texts.",
     "The king was known to ___ shamelessly, with a new mistress every season."
-   ]
+   ],
+   "hook": "PHIL-AND-HER: Phil and her, and her, and her too."
   },
   {
    "w": "philatelist",
@@ -3242,7 +3314,8 @@
    ],
    "root": "phil · loving",
    "clue": "Loves and collects postage stamps",
-   "parts": "phil (loving) + atel (tax-free) + -ist = lover of stamps"
+   "parts": "phil (loving) + atel (tax-free) + -ist = lover of stamps",
+   "hook": "PHIL-AT-LIST: Phil's at his list of rare stamps."
   },
   {
    "w": "philosophical",
@@ -3309,7 +3382,8 @@
    ],
    "root": "philo · loving",
    "clue": "Wisdom-loving, so calm about setbacks",
-   "parts": "philo (loving) + soph (wisdom) + -ical = loving wisdom"
+   "parts": "philo (loving) + soph (wisdom) + -ical = loving wisdom",
+   "hook": "PHIL-OH-SO calm: car's gone, Phil shrugs, \"That's life.\""
   },
   {
    "w": "philharmonic",
@@ -3343,7 +3417,8 @@
    ],
    "root": "phil · loving",
    "clue": "An orchestra named for loving harmony",
-   "parts": "phil (loving) + harmon (harmony) + -ic = loving harmony"
+   "parts": "phil (loving) + harmon (harmony) + -ic = loving harmony",
+   "hook": "FULL-HARMONIC: ninety players in full harmony."
   },
   {
    "w": "audiophile",
@@ -3373,7 +3448,8 @@
    ],
    "root": "phile · lover",
    "clue": "A lover of top-quality sound systems",
-   "parts": "audio (sound) + phile (lover) = sound lover"
+   "parts": "audio (sound) + phile (lover) = sound lover",
+   "hook": "AUDIO-phile: spent his whole house deposit on speakers."
   },
   {
    "w": "anglophile",
@@ -3403,7 +3479,8 @@
    ],
    "root": "phile · lover",
    "clue": "A lover of England and its ways",
-   "parts": "anglo (English) + phile (lover) = lover of the English"
+   "parts": "anglo (English) + phile (lover) = lover of the English",
+   "hook": "ANGLO-phile: sips tea in a bowler hat, in Ohio."
   },
   {
    "w": "cinephile",
@@ -3441,7 +3518,8 @@
    ],
    "root": "phile · lover",
    "clue": "A passionate lover of the movies",
-   "parts": "cine (cinema) + phile (lover) = film lover"
+   "parts": "cine (cinema) + phile (lover) = film lover",
+   "hook": "CINE-phile: lives at the CINEma, sleeps in row F."
   },
   {
    "w": "haemophilia",
@@ -3466,7 +3544,8 @@
    ],
    "root": "phil · fondness, tendency",
    "clue": "A tendency to bleed: blood won't clot",
-   "parts": "haemo (blood) + phil (tendency) + -ia = tendency to bleed"
+   "parts": "haemo (blood) + phil (tendency) + -ia = tendency to bleed",
+   "hook": "Hae-MO-philia: one paper cut, and Mo won't stop bleeding."
   },
   {
    "w": "philanthropic",
@@ -3517,7 +3596,8 @@
    ],
    "root": "phil · loving",
    "clue": "Loving humankind, so generous in helping",
-   "parts": "phil (loving) + anthrop (human) + -ic = loving humankind"
+   "parts": "phil (loving) + anthrop (human) + -ic = loving humankind",
+   "hook": "PHIL-anthropic: Phil gives away his lunch, coat and house."
   },
   {
    "w": "anachronism",
@@ -3547,7 +3627,8 @@
    ],
    "root": "chron · time",
    "clue": "Something placed in the wrong time",
-   "parts": "ana- (against) + chron (time) + -ism = against time"
+   "parts": "ana- (against) + chron (time) + -ism = against time",
+   "hook": "A Roman soldier checks his wristwatch: an ana-CHRON-ism!"
   },
   {
    "w": "synchronicity",
@@ -3581,7 +3662,8 @@
    ],
    "root": "chron · time",
    "clue": "A meaningful match of events in time",
-   "parts": "syn- (together) + chron (time) + -icity = together in time"
+   "parts": "syn- (together) + chron (time) + -icity = together in time",
+   "hook": "SYNC-hronicity: you think of Mum; the phone rings. In sync!"
   },
   {
    "w": "synchronous",
@@ -3628,7 +3710,8 @@
    ],
    "root": "chron · time",
    "clue": "Running together in time, at the same rate",
-   "parts": "syn- (together) + chron (time) + -ous = together in time"
+   "parts": "syn- (together) + chron (time) + -ous = together in time",
+   "hook": "SYNC-hronous: forty dancers' legs kick in sync."
   },
   {
    "w": "chronicle",
@@ -3674,7 +3757,8 @@
    ],
    "root": "chron · time",
    "clue": "A record that follows events through time",
-   "parts": "chron (time) + -icle = record of the times"
+   "parts": "chron (time) + -icle = record of the times",
+   "hook": "The town CHRONICLE: \"Monday, cow escaped. Tuesday, cow found.\""
   },
   {
    "w": "chronometer",
@@ -3708,7 +3792,8 @@
    ],
    "root": "chrono · time",
    "clue": "Measures time with great precision",
-   "parts": "chrono (time) + meter (measure) = time measurer"
+   "parts": "chrono (time) + meter (measure) = time measurer",
+   "hook": "CHRONO-METER: a clock so exact it sneers at your watch."
   },
   {
    "w": "crony",
@@ -3752,7 +3837,8 @@
    "gaps": [
     "The mayor handed the contract to an old ___ rather than the best bidder.",
     "The boss promoted his drinking ___, who knew nothing about the job."
-   ]
+   ],
+   "hook": "CROW-ny: two old crows sharing the stolen shiny bits."
   },
   {
    "w": "chronology",
@@ -3790,7 +3876,8 @@
    ],
    "root": "chrono · time",
    "clue": "Events set out in their order in time",
-   "parts": "chrono (time) + -logy (account) = account of time"
+   "parts": "chrono (time) + -logy (account) = account of time",
+   "hook": "Egg, chick, hen, soup: a sad CHRONOLOGY."
   },
   {
    "w": "synchronise",
@@ -3824,7 +3911,8 @@
    ],
    "root": "chron · time",
    "clue": "Make things keep the same time",
-   "parts": "syn- (together) + chron (time) + -ise = make one in time"
+   "parts": "syn- (together) + chron (time) + -ise = make one in time",
+   "hook": "SYNC-hronise: \"Watches, lads. Three, two, one... now!\""
   },
   {
    "w": "chronograph",
@@ -3849,7 +3937,8 @@
    ],
    "root": "chrono · time",
    "clue": "A watch that records time like a stopwatch",
-   "parts": "chrono (time) + graph (record) = time recorder"
+   "parts": "chrono (time) + graph (record) = time recorder",
+   "hook": "CHRONOGRAPH: a runner's watch: click to start, click to stop."
   },
   {
    "w": "chronic",
@@ -3896,7 +3985,8 @@
    ],
    "root": "chron · time",
    "clue": "Lasting a long time, or always coming back",
-   "parts": "chron (time) + -ic (of) = of long time"
+   "parts": "chron (time) + -ic (of) = of long time",
+   "hook": "A CHRONIC cough: he's been CROAKing since 1997."
   },
   {
    "w": "plutocracy",
@@ -3939,7 +4029,8 @@
    ],
    "root": "cracy · rule",
    "clue": "Government in the hands of the rich",
-   "parts": "pluto (wealth) + cracy (rule) = rule by wealth"
+   "parts": "pluto (wealth) + cracy (rule) = rule by wealth",
+   "hook": "PLUTO-cracy: rich enough to buy Pluto, so they rule."
   },
   {
    "w": "kleptocracy",
@@ -3972,7 +4063,8 @@
    ],
    "root": "cracy · rule",
    "clue": "Government by thieves who loot the state",
-   "parts": "klepto (thief) + cracy (rule) = rule by thieves"
+   "parts": "klepto (thief) + cracy (rule) = rule by thieves",
+   "hook": "KLEPT-ocracy: the leaders who KEPT the nation's money."
   },
   {
    "w": "plutocrat",
@@ -4019,7 +4111,8 @@
    ],
    "root": "crat · ruler",
    "clue": "A rich person whose money makes them rule",
-   "parts": "pluto (wealth) + crat (ruler) = wealth ruler"
+   "parts": "pluto (wealth) + crat (ruler) = wealth ruler",
+   "hook": "PLUTO-crat: a fat cat whose wallet runs the town."
   },
   {
    "w": "theocracy",
@@ -4057,7 +4150,8 @@
    ],
    "root": "cracy · rule",
    "clue": "Government by priests in the name of God",
-   "parts": "theo (god) + cracy (rule) = rule by god"
+   "parts": "theo (god) + cracy (rule) = rule by god",
+   "hook": "THEE-ocracy: \"God commands THEE,\" says the priest on the throne."
   },
   {
    "w": "autocracy",
@@ -4108,7 +4202,8 @@
    ],
    "root": "cracy · rule",
    "clue": "Total power held by one person alone",
-   "parts": "auto (self) + cracy (rule) = rule by oneself"
+   "parts": "auto (self) + cracy (rule) = rule by oneself",
+   "hook": "AUTO-cracy: one man drives the auto; nobody else steers."
   },
   {
    "w": "aristocracy",
@@ -4155,7 +4250,8 @@
    ],
    "root": "cracy · rule",
    "clue": "Rule of the best: the noble upper class",
-   "parts": "aristo (best) + cracy (rule) = rule by the best"
+   "parts": "aristo (best) + cracy (rule) = rule by the best",
+   "hook": "ARISTO-CATS: posh cats, pearl collars, a very old family."
   },
   {
    "w": "bureaucracy",
@@ -4189,7 +4285,8 @@
    ],
    "root": "cracy · rule",
    "clue": "Rule from the desk: officials and red tape",
-   "parts": "bureau (desk, office) + cracy (rule) = rule by desk"
+   "parts": "bureau (desk, office) + cracy (rule) = rule by desk",
+   "hook": "BUREAU-cracy: a bureau stuffed with forms about forms."
   },
   {
    "w": "meritocracy",
@@ -4223,7 +4320,8 @@
    ],
    "root": "cracy · rule",
    "clue": "Power earned by ability and hard work",
-   "parts": "merito (merit) + cracy (rule) = rule by merit"
+   "parts": "merito (merit) + cracy (rule) = rule by merit",
+   "hook": "MERIT-ocracy: MERIT badges pick the boss, not Daddy."
   },
   {
    "w": "gerontocracy",
@@ -4252,7 +4350,8 @@
    ],
    "root": "cracy · rule",
    "clue": "Government by the elderly",
-   "parts": "geronto (old man) + cracy (rule) = rule by the old"
+   "parts": "geronto (old man) + cracy (rule) = rule by the old",
+   "hook": "GERRY-ontocracy: Gerry's 94, and he's the youngest minister."
   },
   {
    "w": "technocracy",
@@ -4281,7 +4380,8 @@
    ],
    "root": "cracy · rule",
    "clue": "Government run by skilled experts",
-   "parts": "techno (skill) + cracy (rule) = rule by skill"
+   "parts": "techno (skill) + cracy (rule) = rule by skill",
+   "hook": "TECH-nocracy: the TECH team runs the country. Restart it."
   },
   {
    "w": "oligarchy",
@@ -4327,7 +4427,8 @@
    ],
    "root": "arch · rule",
    "clue": "Rule held by a few powerful people",
-   "parts": "olig (few) + arch (rule) + -y = rule by the few"
+   "parts": "olig (few) + arch (rule) + -y = rule by the few",
+   "hook": "OLLY-garchy: Olly and four rich mates run everything."
   },
   {
    "w": "archaism",
@@ -4357,7 +4458,8 @@
    ],
    "root": "archa · ancient",
    "clue": "A word or style from long-gone times",
-   "parts": "archa (ancient) + -ism (usage) = an ancient usage"
+   "parts": "archa (ancient) + -ism (usage) = an ancient usage",
+   "hook": "ARK-aism: a word so old it sailed on the ark."
   },
   {
    "w": "hierarchy",
@@ -4391,7 +4493,8 @@
    ],
    "root": "arch · rule",
    "clue": "Rule in ranks, from top to bottom",
-   "parts": "hier (sacred) + arch (rule) + -y = sacred rule"
+   "parts": "hier (sacred) + arch (rule) + -y = sacred rule",
+   "hook": "HIGHER-archy: each boss sits higher than the last."
   },
   {
    "w": "matriarchy",
@@ -4434,7 +4537,8 @@
    ],
    "root": "arch · rule",
    "clue": "Society where mothers and women rule",
-   "parts": "matri (mother) + arch (rule) + -y = rule by mothers"
+   "parts": "matri (mother) + arch (rule) + -y = rule by mothers",
+   "hook": "MATRI-archy: Mum's mum is in charge. Sit up straight!"
   },
   {
    "w": "archetype",
@@ -4476,7 +4580,8 @@
    ],
    "root": "arch · first, original",
    "clue": "The first model all others copy",
-   "parts": "arch (first) + type (model) = the first model"
+   "parts": "arch (first) + type (model) = the first model",
+   "hook": "Arche-TYPE: type \"wizard\" and up pops beard, hat, staff."
   },
   {
    "w": "archaic",
@@ -4527,7 +4632,8 @@
    ],
    "root": "archa · ancient",
    "clue": "Old-fashioned, as if from ancient days",
-   "parts": "archa (ancient) + -ic (of) = of ancient times"
+   "parts": "archa (ancient) + -ic (of) = of ancient times",
+   "hook": "Ar-CAKE-ic: a cake so old it's a fossil."
   },
   {
    "w": "archipelago",
@@ -4549,7 +4655,8 @@
    "gaps": [
     "The ___ stretched across the sea, hundreds of small islands in a chain.",
     "We spent a fortnight island-hopping across the ___, sailing from one tiny isle to the next."
-   ]
+   ],
+   "hook": "Archi-PELICAN-go: a pelican hops from island to island."
   },
   {
    "w": "anarchy",
@@ -4596,7 +4703,8 @@
    ],
    "root": "arch · ruler",
    "clue": "No ruler at all, so lawless chaos",
-   "parts": "an- (without) + arch (ruler) + -y = having no ruler"
+   "parts": "an- (without) + arch (ruler) + -y = having no ruler",
+   "hook": "AN-ARK-y: an ark with no Noah. Lions loose!"
   },
   {
    "w": "monarchy",
@@ -4643,7 +4751,8 @@
    ],
    "root": "arch · rule",
    "clue": "Rule by one person: a king or queen",
-   "parts": "mon (one) + arch (rule) + -y = rule by one"
+   "parts": "mon (one) + arch (rule) + -y = rule by one",
+   "hook": "MON-ARCH-y: one crown passes under the arch, everyone bows."
   },
   {
    "w": "patriarchy",
@@ -4682,7 +4791,8 @@
    ],
    "root": "arch · rule",
    "clue": "Father rule: a society run by men",
-   "parts": "patri (father) + arch (rule) + -y = rule by fathers"
+   "parts": "patri (father) + arch (rule) + -y = rule by fathers",
+   "hook": "PAY-triarchy: men hold the pay, the keys, the say."
   },
   {
    "w": "calligraphy",
@@ -4725,7 +4835,8 @@
    ],
    "root": "graph · writing",
    "clue": "Writing made beautiful, as an art",
-   "parts": "calli (beautiful) + graph (writing) + -y = beautiful writing"
+   "parts": "calli (beautiful) + graph (writing) + -y = beautiful writing",
+   "hook": "CALLI-graphy: Callie's shopping list looks fit for a king."
   },
   {
    "w": "epigram",
@@ -4783,7 +4894,8 @@
    ],
    "root": "gram · writing",
    "clue": "A witty line short enough to inscribe",
-   "parts": "epi- (upon) + gram (writing) = an inscription"
+   "parts": "epi- (upon) + gram (writing) = an inscription",
+   "hook": "Epi-GRAM: a gram of words, a ton of wit."
   },
   {
    "w": "epigraph",
@@ -4812,7 +4924,8 @@
    ],
    "root": "graph · writing",
    "clue": "Words written atop a book's opening",
-   "parts": "epi- (upon) + graph (writing) = writing on top"
+   "parts": "epi- (upon) + graph (writing) = writing on top",
+   "hook": "EPIC-graph: an epic quote to open the book."
   },
   {
    "w": "hagiography",
@@ -4846,7 +4959,8 @@
    ],
    "root": "graph · writing",
    "clue": "A life story written as if of a saint",
-   "parts": "hagio (holy) + graph (writing) + -y = writing on saints"
+   "parts": "hagio (holy) + graph (writing) + -y = writing on saints",
+   "hook": "HAG-iography: an old hag written up as a saint."
   },
   {
    "w": "lexicographer",
@@ -4875,7 +4989,8 @@
    ],
    "root": "graph · write",
    "clue": "Writes down all the words of a language",
-   "parts": "lexico (words) + graph (write) + -er (one who) = word writer"
+   "parts": "lexico (words) + graph (write) + -er (one who) = word writer",
+   "hook": "LEXI-cographer: Lexi spent all of March defining \"marzipan\"."
   },
   {
    "w": "monograph",
@@ -4917,7 +5032,8 @@
    ],
    "root": "graph · writing",
    "clue": "Writing on one single subject, in depth",
-   "parts": "mono (one) + graph (writing) = writing on one thing"
+   "parts": "mono (one) + graph (writing) = writing on one thing",
+   "hook": "MONO-graph: 400 pages on one single beetle."
   },
   {
    "w": "orthography",
@@ -4956,7 +5072,8 @@
    ],
    "root": "graph · writing",
    "clue": "Correct writing: how words are spelt",
-   "parts": "ortho (correct) + graph (writing) + -y = correct writing"
+   "parts": "ortho (correct) + graph (writing) + -y = correct writing",
+   "hook": "OUGHT-ography: how each word ought to be spelt."
   },
   {
    "w": "choreography",
@@ -4990,7 +5107,8 @@
    ],
    "root": "graph · writing",
    "clue": "Dance steps, written out and designed",
-   "parts": "choreo (dance) + graph (writing) + -y = dance writing"
+   "parts": "choreo (dance) + graph (writing) + -y = dance writing",
+   "hook": "CHORE-ography: turning the chores into dance steps."
   },
   {
    "w": "cartography",
@@ -5028,7 +5146,8 @@
    ],
    "root": "graph · drawing",
    "clue": "Drawing up charts of the land",
-   "parts": "carto (chart, map) + graph (drawing) + -y = map drawing"
+   "parts": "carto (chart, map) + graph (drawing) + -y = map drawing",
+   "hook": "CART-ography: someone draws the map before the cart leaves."
   },
   {
    "w": "topography",
@@ -5070,7 +5189,8 @@
    ],
    "root": "graph · describing",
    "clue": "Describing a place: its hills, dips and rivers",
-   "parts": "topo (place) + graph (describing) + -y = describing a place"
+   "parts": "topo (place) + graph (describing) + -y = describing a place",
+   "hook": "TOP-ography: mapping the TOPS, dips and bumps your legs feel."
   },
   {
    "w": "amorphous",
@@ -5121,7 +5241,8 @@
    ],
    "root": "morph · form",
    "clue": "Having no clear shape at all",
-   "parts": "a- (without) + morph (form) + -ous = without form"
+   "parts": "a- (without) + morph (form) + -ous = without form",
+   "hook": "A-MORPH-ous: a jelly left out in the sun."
   },
   {
    "w": "morpheme",
@@ -5146,7 +5267,8 @@
    ],
    "root": "morph · form",
    "clue": "The smallest meaningful form in a word",
-   "parts": "morph (form) + -eme (unit) = unit of form"
+   "parts": "morph (form) + -eme (unit) = unit of form",
+   "hook": "MORPHEME: \"un\", \"break\", \"able\": the LEGO bricks of a word."
   },
   {
    "w": "anthropomorphic",
@@ -5192,7 +5314,8 @@
    ],
    "root": "morph · form",
    "clue": "Given a human shape or human traits",
-   "parts": "anthropo (human) + morph (form) + -ic = human-formed"
+   "parts": "anthropo (human) + morph (form) + -ic = human-formed",
+   "hook": "ANT-hropomorphic: an ant in a waistcoat, paying taxes."
   },
   {
    "w": "morph",
@@ -5223,7 +5346,8 @@
    "gaps": [
     "In the video, the cat's face slowly begins to ___ into a dog's, frame by frame.",
     "The software lets you ___ one photo into another with a smooth blend."
-   ]
+   ],
+   "hook": "MORE-F: more fur, more fangs: he MORPHs into a wolf."
   },
   {
    "w": "morphology",
@@ -5257,7 +5381,8 @@
    ],
    "root": "morph · form",
    "clue": "The study of shapes and structure",
-   "parts": "morph (form) + -ology (study) = study of form"
+   "parts": "morph (form) + -ology (study) = study of form",
+   "hook": "MORPH-ology: studying why fish are shaped like fish."
   },
   {
    "w": "formative",
@@ -5291,7 +5416,8 @@
    ],
    "root": "form · shape",
    "clue": "Deeply shaping who you become",
-   "parts": "form (shape) + -ative (tending to) = shaping"
+   "parts": "form (shape) + -ative (tending to) = shaping",
+   "hook": "FORM-ative: young as wet clay; one teacher left her fingerprints."
   },
   {
    "w": "isomorphic",
@@ -5321,7 +5447,8 @@
    ],
    "root": "morph · form",
    "clue": "Equal in shape or structure",
-   "parts": "iso (equal) + morph (form) + -ic = of equal form"
+   "parts": "iso (equal) + morph (form) + -ic = of equal form",
+   "hook": "I-SO-morphic: \"I so match you!\" said the identical shape."
   },
   {
    "w": "metamorphose",
@@ -5359,7 +5486,8 @@
    ],
    "root": "morph · form",
    "clue": "Change into a wholly new shape",
-   "parts": "meta- (change) + morph (form) + -ose = change form"
+   "parts": "meta- (change) + morph (form) + -ose = change form",
+   "hook": "MET-amorphose: frog MET princess, one kiss, and poof: a prince."
   },
   {
    "w": "morphine",
@@ -5389,7 +5517,8 @@
    ],
    "root": "morph · Morpheus, dream god",
    "clue": "Opium drug named for the god of dreams",
-   "parts": "morph (Morpheus, dream god) + -ine (chemical) = dream drug"
+   "parts": "morph (Morpheus, dream god) + -ine (chemical) = dream drug",
+   "hook": "MORE-FINE: one injection and the broken leg feels MORE FINE."
   },
   {
    "w": "dimorphism",
@@ -5414,7 +5543,8 @@
    ],
    "root": "morph · form",
    "clue": "Two different shapes in one species",
-   "parts": "di- (two) + morph (form) + -ism = having two forms"
+   "parts": "di- (two) + morph (form) + -ism = having two forms",
+   "hook": "DI-MORPH-ism: one bird, two forms: dazzling peacock, drab peahen."
   },
   {
    "w": "panacea",
@@ -5452,7 +5582,8 @@
    ],
    "root": "pan · all",
    "clue": "A remedy for everything that ails",
-   "parts": "pan (all) + acea (cure) = cure-all"
+   "parts": "pan (all) + acea (cure) = cure-all",
+   "hook": "Pana-SEE-YA: \"See ya!\" say all your illnesses."
   },
   {
    "w": "pandemonium",
@@ -5503,7 +5634,8 @@
    ],
    "root": "pan · all",
    "clue": "All the demons loose: wild uproar",
-   "parts": "pan (all) + demon (demons) + -ium = place of all demons"
+   "parts": "pan (all) + demon (demons) + -ium = place of all demons",
+   "hook": "PANDA-monium: forty pandas loose in the supermarket."
   },
   {
    "w": "panoply",
@@ -5545,7 +5677,8 @@
    ],
    "root": "pan · all",
    "clue": "Every weapon at once: a full array",
-   "parts": "pan (all) + oply (arms) = full suit of arms"
+   "parts": "pan (all) + oply (arms) = full suit of arms",
+   "hook": "PAN-oply: every pan in the shop, gleaming on hooks."
   },
   {
    "w": "panegyric",
@@ -5591,7 +5724,8 @@
    ],
    "root": "pan · all",
    "clue": "Speech to all assembled, lavish in praise",
-   "parts": "pan (all) + egyric (assembly) = before the whole assembly"
+   "parts": "pan (all) + egyric (assembly) = before the whole assembly",
+   "hook": "Pane-LYRIC: lyrics praising you from start to finish."
   },
   {
    "w": "pantheon",
@@ -5616,7 +5750,8 @@
    ],
    "root": "pan · all",
    "clue": "Every god of a people, all together",
-   "parts": "pan (all) + theon (gods) = of all gods"
+   "parts": "pan (all) + theon (gods) = of all gods",
+   "hook": "PAN-THE-ON: Zeus has the pan on; every god's at dinner."
   },
   {
    "w": "pandemic",
@@ -5654,7 +5789,8 @@
    ],
    "root": "pan · all",
    "clue": "A disease reaching all people, worldwide",
-   "parts": "pan (all) + dem (people) + -ic = of all people"
+   "parts": "pan (all) + dem (people) + -ic = of all people",
+   "hook": "PAN-demic: PANic! The whole world is coughing."
   },
   {
    "w": "panorama",
@@ -5692,7 +5828,8 @@
    ],
    "root": "pan · all",
    "clue": "A view of everything all around",
-   "parts": "pan (all) + orama (view) = view of all"
+   "parts": "pan (all) + orama (view) = view of all",
+   "hook": "PAN the camera: a PAN-orama, mountains from edge to edge."
   },
   {
    "w": "panopticon",
@@ -5717,7 +5854,8 @@
    ],
    "root": "pan · all",
    "clue": "A jail where every cell can be watched",
-   "parts": "pan (all) + optic (seeing) + -on = all-seeing"
+   "parts": "pan (all) + optic (seeing) + -on = all-seeing",
+   "hook": "Pan-OPTIC-on: a prison where one OPTIC eye sees every cell."
   },
   {
    "w": "pantomime",
@@ -5751,7 +5889,8 @@
    ],
    "root": "panto · all",
    "clue": "Acting out all of a story without words",
-   "parts": "panto (all) + mime (mimic) = mimic of all"
+   "parts": "panto (all) + mime (mimic) = mimic of all",
+   "hook": "PANTO-MIME: a mime tells you his pants are on fire."
   },
   {
    "w": "pantheism",
@@ -5785,7 +5924,8 @@
    ],
    "root": "pan · all",
    "clue": "Belief that God is everything in nature",
-   "parts": "pan (all) + the (god) + -ism = all is god"
+   "parts": "pan (all) + the (god) + -ism = all is god",
+   "hook": "PAN-THEISM: God's in the PAN, the tree and the puddle."
   },
   {
    "w": "euphemism",
@@ -5815,7 +5955,8 @@
    ],
    "root": "phem · speech",
    "clue": "Gentle speech for a harsh thing",
-   "parts": "eu- (good) + phem (speech) + -ism = speaking well"
+   "parts": "eu- (good) + phem (speech) + -ism = speaking well",
+   "hook": "YOU-phemism: to spare you: \"Rex went to a farm.\""
   },
   {
    "w": "euphoria",
@@ -5867,7 +6008,8 @@
    "gaps": [
     "When the final whistle blew, ___ swept the stadium: strangers hugged and cried with joy.",
     "She felt a giddy ___ after finishing the marathon, floating on happiness for hours."
-   ]
+   ],
+   "hook": "YOU-FOUR-ia: you four just won the lottery!"
   },
   {
    "w": "eugenics",
@@ -5892,7 +6034,8 @@
    ],
    "root": "gen · birth",
    "clue": "A discredited bid to breed better births",
-   "parts": "eu- (good) + gen (birth) + -ics (study) = good birth"
+   "parts": "eu- (good) + gen (birth) + -ics (study) = good birth",
+   "hook": "Deciding whose GENES count: eu-GEN-ics, science's ugly mistake."
   },
   {
    "w": "dysfunctional",
@@ -5939,7 +6082,8 @@
    ],
    "root": "dys · bad",
    "clue": "Working badly, not as it should",
-   "parts": "dys (bad) + functional (working) = working badly"
+   "parts": "dys (bad) + functional (working) = working badly",
+   "hook": "DYS-FUNCTION-al: the toaster only freezes bread."
   },
   {
    "w": "eudaimonia",
@@ -5982,7 +6126,8 @@
    ],
    "root": "daimon · spirit",
    "clue": "Blessed with a good spirit: a life well lived",
-   "parts": "eu- (good) + daimon (spirit) + -ia = good spirit"
+   "parts": "eu- (good) + daimon (spirit) + -ia = good spirit",
+   "hook": "YOU'D-DIE without MOANIN': no regrets, a life well lived."
   },
   {
    "w": "euthanasia",
@@ -6007,7 +6152,8 @@
    ],
    "root": "thanas · death",
    "clue": "A gentle, painless death for the very ill",
-   "parts": "eu- (good) + thanas (death) + -ia = a good death"
+   "parts": "eu- (good) + thanas (death) + -ia = a good death",
+   "hook": "EUTHANASIA: the vet's gentle needle, an old dog's pain over."
   },
   {
    "w": "dysphoria",
@@ -6058,7 +6204,8 @@
    ],
    "root": "dys · bad",
    "clue": "Bearing things badly: deep unease",
-   "parts": "dys (bad) + phoria (bearing) = bearing badly"
+   "parts": "dys (bad) + phoria (bearing) = bearing badly",
+   "hook": "DYS-phoria: DISlikes today, DISlikes tomorrow, can't say why."
   },
   {
    "w": "dyspeptic",
@@ -6109,7 +6256,8 @@
    ],
    "root": "dys · bad",
    "clue": "Bad digestion, so grumpy and irritable",
-   "parts": "dys (bad) + peptic (digestion) = badly digesting"
+   "parts": "dys (bad) + peptic (digestion) = badly digesting",
+   "hook": "Dys-PEP-tic: no PEP, sore stomach, snaps at the waiter."
   },
   {
    "w": "dystopia",
@@ -6143,7 +6291,8 @@
    ],
    "root": "dys · bad",
    "clue": "A bad place: a society gone awful",
-   "parts": "dys (bad) + topia (place) = bad place"
+   "parts": "dys (bad) + topia (place) = bad place",
+   "hook": "Dys-TOP-ia: robots on top, humans queue for air."
   },
   {
    "w": "evangelist",
@@ -6181,7 +6330,8 @@
    ],
    "root": "angel · messenger",
    "clue": "A messenger of good news for a faith",
-   "parts": "ev- (good) + angel (messenger) + -ist = bringer of good news"
+   "parts": "ev- (good) + angel (messenger) + -ist = bringer of good news",
+   "hook": "E-VAN-gelist: shouts the good news from his van."
   },
   {
    "w": "cacophony",
@@ -6240,7 +6390,8 @@
    ],
    "root": "phon · sound",
    "clue": "Bad sound: harsh, jarring noise",
-   "parts": "caco (bad) + phon (sound) + -y = bad sound"
+   "parts": "caco (bad) + phon (sound) + -y = bad sound",
+   "hook": "Ca-COUGH-ony: coughs, car alarms and a dropped drum kit."
   },
   {
    "w": "homophone",
@@ -6265,7 +6416,8 @@
    ],
    "root": "phone · sound",
    "clue": "Same sound, different word",
-   "parts": "homo (same) + phone (sound) = same sound"
+   "parts": "homo (same) + phone (sound) = same sound",
+   "hook": "Homo-PHONE: on the phone, \"flower\" and \"flour\" sound alike."
   },
   {
    "w": "polyphony",
@@ -6295,7 +6447,8 @@
    ],
    "root": "phon · voice",
    "clue": "Many voices, each with its own tune",
-   "parts": "poly (many) + phon (voice) + -y = many voices"
+   "parts": "poly (many) + phon (voice) + -y = many voices",
+   "hook": "POLLY-phony: four parrots sing four tunes, and it works."
   },
   {
    "w": "phonics",
@@ -6320,7 +6473,8 @@
    ],
    "root": "phon · sound",
    "clue": "Learning to read by letter sounds",
-   "parts": "phon (sound) + -ics (study) = study of sounds"
+   "parts": "phon (sound) + -ics (study) = study of sounds",
+   "hook": "PHON-ics: \"c-a-t, cat!\" The sounds teach you to read."
   },
   {
    "w": "megaphone",
@@ -6354,7 +6508,8 @@
    ],
    "root": "phone · voice",
    "clue": "A cone that makes a voice big and loud",
-   "parts": "mega (great) + phone (voice) = great voice"
+   "parts": "mega (great) + phone (voice) = great voice",
+   "hook": "MEGA-PHONE: turns \"excuse me\" into \"EXCUSE ME!\""
   },
   {
    "w": "phonology",
@@ -6379,7 +6534,8 @@
    ],
    "root": "phon · sound",
    "clue": "Study of a language's sound system",
-   "parts": "phon (sound) + -ology (study) = study of sound"
+   "parts": "phon (sound) + -ology (study) = study of sound",
+   "hook": "PHONE-ology: eavesdropping on a language's sounds, not gossip."
   },
   {
    "w": "anglophone",
@@ -6414,7 +6570,8 @@
    ],
    "root": "phone · voice",
    "clue": "Speaking with an English voice",
-   "parts": "anglo (English) + phone (voice) = English voice"
+   "parts": "anglo (English) + phone (voice) = English voice",
+   "hook": "ANGLO-PHONE: every call starts \"hello\", never \"bonjour\"."
   },
   {
    "w": "phoneme",
@@ -6439,7 +6596,8 @@
    ],
    "root": "phon · sound",
    "clue": "Smallest unit of speech sound",
-   "parts": "phon (sound) + -eme (unit) = unit of sound"
+   "parts": "phon (sound) + -eme (unit) = unit of sound",
+   "hook": "PHONE-me: swap one sound and \"phone me\" becomes \"loan me\"."
   },
   {
    "w": "francophone",
@@ -6474,7 +6632,8 @@
    ],
    "root": "phone · voice",
    "clue": "French-voiced, like most of Quebec",
-   "parts": "franco (French) + phone (voice) = French voice"
+   "parts": "franco (French) + phone (voice) = French voice",
+   "hook": "FRANCO-PHONE: answers the phone with \"Bonjour?\""
   },
   {
    "w": "phonetic",
@@ -6499,7 +6658,8 @@
    ],
    "root": "phon · sound",
    "clue": "To do with speech sounds, or spelt by sound",
-   "parts": "phon (sound) + -etic (of) = of sound"
+   "parts": "phon (sound) + -etic (of) = of sound",
+   "hook": "PHONE-tic: spelt how it sounds: \"fuh-net-ik\"."
   },
   {
    "w": "atheism",
@@ -6550,7 +6710,8 @@
    ],
    "root": "the · god",
    "clue": "Without a god: belief none exists",
-   "parts": "a- (without) + the (god) + -ism = without god"
+   "parts": "a- (without) + the (god) + -ism = without god",
+   "hook": "A-theism: \"Anyone up there?\" \"Nope,\" he says."
   },
   {
    "w": "theology",
@@ -6588,7 +6749,8 @@
    ],
    "root": "theo · god",
    "clue": "Study of God and religious belief",
-   "parts": "theo (god) + -logy (study) = study of god"
+   "parts": "theo (god) + -logy (study) = study of god",
+   "hook": "THEO-logy: Theo reads about God from breakfast to bedtime."
   },
   {
    "w": "apotheosis",
@@ -6643,7 +6805,8 @@
    ],
    "root": "theo · god",
    "clue": "Raised to a god: the peak of something",
-   "parts": "apo- (fully) + theo (god) + -sis = making a god"
+   "parts": "apo- (fully) + theo (god) + -sis = making a god",
+   "hook": "Apothe-OH-sis: \"Ohhh!\" gasps the crowd. The perfect goal."
   },
   {
    "w": "polytheism",
@@ -6677,7 +6840,8 @@
    ],
    "root": "the · god",
    "clue": "Belief in many gods",
-   "parts": "poly (many) + the (god) + -ism = many gods"
+   "parts": "poly (many) + the (god) + -ism = many gods",
+   "hook": "POLY-theism: separate gods for rain, bread and lost keys."
   },
   {
    "w": "monotheism",
@@ -6715,7 +6879,8 @@
    ],
    "root": "the · god",
    "clue": "Belief in only one God",
-   "parts": "mono (one) + the (god) + -ism = one god"
+   "parts": "mono (one) + the (god) + -ism = one god",
+   "hook": "MONO-theism: one God, one very full inbox of prayers."
   },
   {
    "w": "theodicy",
@@ -6748,7 +6913,8 @@
    ],
    "root": "theo · god",
    "clue": "Justifying God's goodness despite evil",
-   "parts": "theo (god) + dicy (justice) = justice of god"
+   "parts": "theo (god) + dicy (justice) = justice of god",
+   "hook": "The-ODD-icy: odd that a good God allows toothache? Explain."
   },
   {
    "w": "theism",
@@ -6795,7 +6961,8 @@
    ],
    "root": "the · god",
    "clue": "Belief that some god exists",
-   "parts": "the (god) + -ism (belief) = belief in god"
+   "parts": "the (god) + -ism (belief) = belief in god",
+   "hook": "THE-ism: he's sure THE big one upstairs is real."
   },
   {
    "w": "deity",
@@ -6842,7 +7009,8 @@
    ],
    "root": "dei · god",
    "clue": "A divine being, god or goddess",
-   "parts": "dei (god) + -ty (state) = godhood"
+   "parts": "dei (god) + -ty (state) = godhood",
+   "hook": "DAY-ity: the god who switches on the day."
   },
   {
    "w": "theosophy",
@@ -6875,7 +7043,8 @@
    ],
    "root": "theo · god",
    "clue": "Mystic wisdom about God, known directly",
-   "parts": "theo (god) + sophy (wisdom) = wisdom of god"
+   "parts": "theo (god) + sophy (wisdom) = wisdom of god",
+   "hook": "THEO-SOPHY: Theo and Sophy meditate until they see God."
   },
   {
    "w": "deify",
@@ -6926,7 +7095,8 @@
    ],
    "root": "dei · god",
    "clue": "Make into a god; worship as one",
-   "parts": "dei (god) + -fy (make) = make a god"
+   "parts": "dei (god) + -fy (make) = make a god",
+   "hook": "DAY-ify: one good day, and fans built him a temple."
   },
   {
    "w": "demagogue",
@@ -6969,7 +7139,8 @@
    ],
    "root": "dem · the people",
    "clue": "Leads the people by stirring prejudice",
-   "parts": "dem (people) + agogue (leader) = leader of the people"
+   "parts": "dem (people) + agogue (leader) = leader of the people",
+   "hook": "DEM-agogue: \"Blame DEM!\" he yells, and the mob cheers."
   },
   {
    "w": "endemic",
@@ -7020,7 +7191,8 @@
    ],
    "root": "dem · the people",
    "clue": "At home among the people of one place",
-   "parts": "en- (in) + dem (people) + -ic = in the people"
+   "parts": "en- (in) + dem (people) + -ic = in the people",
+   "hook": "END-emic: its home begins and ENDs on this island."
   },
   {
    "w": "demagoguery",
@@ -7055,7 +7227,8 @@
    ],
    "root": "dem · the people",
    "clue": "The art of whipping up the people with lies",
-   "parts": "dem (people) + agogu (leading) + -ery = leading the people"
+   "parts": "dem (people) + agogu (leading) + -ery = leading the people",
+   "hook": "Demago-ROGUERY: a rogue, a microphone, an angry torchlit mob."
   },
   {
    "w": "demotic",
@@ -7102,7 +7275,8 @@
    ],
    "root": "dem · the people",
    "clue": "Of ordinary people's everyday speech",
-   "parts": "dem (people) + -otic (of) = of the people"
+   "parts": "dem (people) + -otic (of) = of the people",
+   "hook": "\"Chuck us a chip, mate\": de-MOT-ic, how people really talk."
   },
   {
    "w": "epidemiology",
@@ -7127,7 +7301,8 @@
    ],
    "root": "dem · the people",
    "clue": "Study of diseases spreading among people",
-   "parts": "epi- (upon) + dem (people) + -ology = study of epidemics"
+   "parts": "epi- (upon) + dem (people) + -ology = study of epidemics",
+   "hook": "EPIDEMI-ology: who sneezed first? Playing detective on epidemics."
   },
   {
    "w": "demiurge",
@@ -7154,7 +7329,8 @@
    "gaps": [
     "In the ancient myth, the ___ crafted the world from chaos, like a divine craftsman.",
     "The Gnostic idea of a ___ describes a lesser creator god who shapes the world."
-   ]
+   ],
+   "hook": "Demi-URGE: a god with the urge to build planets."
   },
   {
    "w": "demography",
@@ -7179,7 +7355,8 @@
    ],
    "root": "demo · the people",
    "clue": "Charting a population's numbers and makeup",
-   "parts": "demo (people) + graph (writing) + -y = writing on people"
+   "parts": "demo (people) + graph (writing) + -y = writing on people",
+   "hook": "DEMO-GRAPHy: a GRAPH of everybody: births, ages, moves."
   },
   {
    "w": "democratise",
@@ -7213,7 +7390,8 @@
    ],
    "root": "demo · the people",
    "clue": "Put in the people's hands; open to all",
-   "parts": "demo (people) + crat (rule) + -ise = give rule to the people"
+   "parts": "demo (people) + crat (rule) + -ise = give rule to the people",
+   "hook": "DEMOCRAT-ise: the king's private pool is now everyone's."
   },
   {
    "w": "epidemic",
@@ -7255,7 +7433,8 @@
    ],
    "root": "dem · the people",
    "clue": "Upon the people: a fast-spreading disease",
-   "parts": "epi- (upon) + dem (people) + -ic = upon the people"
+   "parts": "epi- (upon) + dem (people) + -ic = upon the people",
+   "hook": "EPIC-demic: epic amounts of sneezing, all over town."
   },
   {
    "w": "demographic",
@@ -7289,7 +7468,8 @@
    ],
    "root": "demo · the people",
    "clue": "A slice of the people, by age or income",
-   "parts": "demo (people) + graph (writing) + -ic = of describing people"
+   "parts": "demo (people) + graph (writing) + -ic = of describing people",
+   "hook": "Demo-GRAPHIC: one slice of the pie chart: left-handed pensioners."
   },
   {
    "w": "agnostic",
@@ -7328,7 +7508,8 @@
    ],
    "root": "gnos · knowing",
    "clue": "Claims not to know if God exists",
-   "parts": "a- (not) + gnos (knowing) + -tic = not knowing"
+   "parts": "a- (not) + gnos (knowing) + -tic = not knowing",
+   "hook": "Ag-NOS-tic: \"Is there a God? NOBODY knows,\" he shrugs."
   },
   {
    "w": "prognosis",
@@ -7366,7 +7547,8 @@
    ],
    "root": "gnos · knowing",
    "clue": "Knowing ahead how an illness will go",
-   "parts": "pro- (before) + gnos (knowing) + -is = knowing before"
+   "parts": "pro- (before) + gnos (knowing) + -is = knowing before",
+   "hook": "Prog-NOSE-is: the doctor's nose sniffs out how it'll end."
   },
   {
    "w": "cognizant",
@@ -7414,7 +7596,8 @@
    "gaps": [
     "Be ___ of the risks before signing, and read every line of the contract.",
     "She was fully ___ that the deadline was Friday, yet she still left it until Thursday night."
-   ]
+   ],
+   "hook": "RE-COGNIZE that smoky smell? You're COGNIZANT of the fire."
   },
   {
    "w": "gnostic",
@@ -7439,7 +7622,8 @@
    ],
    "root": "gnos · knowledge",
    "clue": "Having secret, mystical knowledge",
-   "parts": "gnos (knowledge) + -tic (of) = of knowledge"
+   "parts": "gnos (knowledge) + -tic (of) = of knowledge",
+   "hook": "The G is silent, and the GNOSTIC keeps secrets too."
   },
   {
    "w": "physiognomy",
@@ -7481,7 +7665,8 @@
    ],
    "root": "gnom · judge",
    "clue": "The face, read to judge one's nature",
-   "parts": "physio (nature) + gnom (judge) + -y = judging nature"
+   "parts": "physio (nature) + gnom (judge) + -y = judging nature",
+   "hook": "Physio-GNOME-y: a gnome's face: big nose, rosy cheeks."
   },
   {
    "w": "gnomic",
@@ -7532,7 +7717,8 @@
    ],
    "root": "gnom · maxim, thought",
    "clue": "Brief and wise, like an old maxim",
-   "parts": "gnom (maxim) + -ic (like) = like a maxim"
+   "parts": "gnom (maxim) + -ic (like) = like a maxim",
+   "hook": "GNOME-ic: a garden gnome mutters, \"Ponds remember ducks.\""
   },
   {
    "w": "cognition",
@@ -7566,7 +7752,8 @@
    ],
    "root": "gni · know",
    "clue": "The mind's act of knowing and thinking",
-   "parts": "co- (together) + gni (know) + -tion = act of knowing"
+   "parts": "co- (together) + gni (know) + -tion = act of knowing",
+   "hook": "COG-nition: the cogs in your head, turning."
   },
   {
    "w": "prognosticate",
@@ -7620,7 +7807,8 @@
    ],
    "root": "gnos · knowing",
    "clue": "Know what will happen, and foretell it",
-   "parts": "pro- (before) + gnos (knowing) + -ticate = know before"
+   "parts": "pro- (before) + gnos (knowing) + -ticate = know before",
+   "hook": "Prog-NOSTRIL-cate: \"My left nostril says rain by Tuesday.\""
   },
   {
    "w": "ignoramus",
@@ -7667,7 +7855,8 @@
    ],
    "root": "gnor · know",
    "clue": "A fool who knows nothing at all",
-   "parts": "i- (not) + gnor (know) + -amus (we) = we do not know"
+   "parts": "i- (not) + gnor (know) + -amus (we) = we do not know",
+   "hook": "IGNORE-amus: ignored every lesson. Thinks Paris is a fruit."
   },
   {
    "w": "gnosis",
@@ -7703,7 +7892,8 @@
    "gaps": [
     "The mystic sought ___, direct spiritual knowledge of truth beyond ordinary learning.",
     "After years of meditation, the monk felt a flash of ___, a sudden mystical insight into the divine."
-   ]
+   ],
+   "hook": "KNOW-sis: sit on a mountain until you just KNOW."
   },
   {
    "w": "misanthrope",
@@ -7741,7 +7931,8 @@
    ],
    "root": "anthrop · human",
    "clue": "Someone who hates humankind",
-   "parts": "mis (hate) + anthrop (human) + -e = hater of humans"
+   "parts": "mis (hate) + anthrop (human) + -e = hater of humans",
+   "hook": "MISS-anthrope: would gladly miss every party, and everyone."
   },
   {
    "w": "humanist",
@@ -7775,7 +7966,8 @@
    ],
    "root": "human · of people",
    "clue": "Trusts people's own reason, not religion",
-   "parts": "human (of people) + -ist (one who) = one for the human"
+   "parts": "human (of people) + -ist (one who) = one for the human",
+   "hook": "HUMAN-ist: puts her faith in humans, not heaven."
   },
   {
    "w": "anthropology",
@@ -7800,7 +7992,8 @@
    ],
    "root": "anthrop · human",
    "clue": "Study of people and their cultures",
-   "parts": "anthrop (human) + -ology (study) = study of humans"
+   "parts": "anthrop (human) + -ology (study) = study of humans",
+   "hook": "Anthro-POLO-gy: studying why humans ever invented polo."
   },
   {
    "w": "anthropocentric",
@@ -7839,7 +8032,8 @@
    ],
    "root": "anthrop · human",
    "clue": "Puts people at the middle of it all",
-   "parts": "anthrop (human) + -o- + centric (centred) = human-centred"
+   "parts": "anthrop (human) + -o- + centric (centred) = human-centred",
+   "hook": "Anthropo-CENTRIC: humans park themselves at the CENTRE of it all."
   },
   {
    "w": "hominid",
@@ -7869,7 +8063,8 @@
    ],
    "root": "homin · human",
    "clue": "One of our human family, past or present",
-   "parts": "homin (human) + -id (family) = of the human family"
+   "parts": "homin (human) + -id (family) = of the human family",
+   "hook": "HOM-inid: your hairy great-great-grandad, at HOMe in his cave."
   },
   {
    "w": "anthropoid",
@@ -7919,7 +8114,8 @@
    ],
    "root": "anthrop · human",
    "clue": "Humanlike in shape, as great apes are",
-   "parts": "anthrop (human) + -oid (like) = humanlike"
+   "parts": "anthrop (human) + -oid (like) = humanlike",
+   "hook": "ANTHROPOID: an ape so human he asks for tea."
   },
   {
    "w": "anthropogenic",
@@ -7958,7 +8154,8 @@
    ],
    "root": "anthrop · human",
    "clue": "Caused or made by people",
-   "parts": "anthrop (human) + -o- + genic (made) = made by humans"
+   "parts": "anthrop (human) + -o- + genic (made) = made by humans",
+   "hook": "ANTHROPOGENIC: humans did it; the smog has our fingerprints."
   },
   {
    "w": "misanthropic",
@@ -8001,7 +8198,8 @@
    ],
    "root": "anthrop · human",
    "clue": "Hating and distrusting people",
-   "parts": "mis (hate) + anthrop (human) + -ic = hating humans"
+   "parts": "mis (hate) + anthrop (human) + -ic = hating humans",
+   "hook": "Scrooge at Christmas: \"Bah! People!\" MISerable and MISanthropic."
   },
   {
    "w": "homunculus",
@@ -8031,7 +8229,8 @@
    ],
    "root": "hom · human",
    "clue": "A tiny man, fully formed, from legend",
-   "parts": "hom (human) + -unculus (tiny) = little human"
+   "parts": "hom (human) + -unculus (tiny) = little human",
+   "hook": "Ho-MUNK-ulus: a perfect little monk the size of a thumb."
   },
   {
    "w": "anthropocene",
@@ -8056,7 +8255,8 @@
    ],
    "root": "anthrop · human",
    "clue": "The new era in which people reshape Earth",
-   "parts": "anthrop (human) + -o- + cene (new) = new human age"
+   "parts": "anthrop (human) + -o- + cene (new) = new human age",
+   "hook": "Anthropo-SCENE: the scene where humans pave everything."
   }
  ],
  "fakes": [

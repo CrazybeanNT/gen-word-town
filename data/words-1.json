@@ -45,7 +45,8 @@
    ],
    "root": "loqu · speak",
    "clue": "Always speaking, never short of words",
-   "parts": "loqu (speak) + -acious (inclined to) = given to speaking"
+   "parts": "loqu (speak) + -acious (inclined to) = given to speaking",
+   "hook": "Lo-QUAKE-ious: she talks so much the windows quake."
   },
   {
    "w": "eloquent",
@@ -92,7 +93,8 @@
    ],
    "root": "loqu · speak",
    "clue": "Speaks out so well it wins people over",
-   "parts": "e- (out) + loqu (speak) + -ent (-ing) = speaking out"
+   "parts": "e- (out) + loqu (speak) + -ent (-ing) = speaking out",
+   "hook": "ELLA-quent: Ella speaks, and the whole room is won over."
   },
   {
    "w": "soliloquy",
@@ -127,7 +129,8 @@
    ],
    "root": "loqu · speak",
    "clue": "Speaking alone, to yourself, on a stage",
-   "parts": "soli (alone) + loqu (speak) + -y = speaking alone"
+   "parts": "soli (alone) + loqu (speak) + -y = speaking alone",
+   "hook": "SOLO-loquy: solo on stage, talking to nobody but himself."
   },
   {
    "w": "colloquial",
@@ -174,7 +177,8 @@
    ],
    "root": "loqu · speak",
    "clue": "How people speak together day to day",
-   "parts": "col- (together) + loqu (speak) + -ial = of talking together"
+   "parts": "col- (together) + loqu (speak) + -ial = of talking together",
+   "hook": "Col-LOCAL-quial: how the locals chat down at the pub."
   },
   {
    "w": "circumlocution",
@@ -217,7 +221,8 @@
    ],
    "root": "locu · speak",
    "clue": "Speaking around the point instead of to it",
-   "parts": "circum- (around) + locu (speak) + -tion = speaking around"
+   "parts": "circum- (around) + locu (speak) + -tion = speaking around",
+   "hook": "CIRCLE-locution: he talks in circles and never reaches the point."
   },
   {
    "w": "grandiloquent",
@@ -264,7 +269,8 @@
    ],
    "root": "loqu · speak",
    "clue": "Speaking in big, pompous, showy words",
-   "parts": "grandi (grand) + loqu (speak) + -ent = speaking grandly"
+   "parts": "grandi (grand) + loqu (speak) + -ent = speaking grandly",
+   "hook": "GRAND-iloquent: grand words and a gold cape to order toast."
   },
   {
    "w": "colloquium",
@@ -298,7 +304,8 @@
    ],
    "root": "loqu · speak",
    "clue": "Experts meet to speak together on a topic",
-   "parts": "col- (together) + loqu (speak) + -ium = a speaking together"
+   "parts": "col- (together) + loqu (speak) + -ium = a speaking together",
+   "hook": "COLLEAGUE-ium: clever colleagues swap findings over biscuits."
   },
   {
    "w": "ventriloquist",
@@ -332,7 +339,8 @@
    ],
    "root": "loqu · speak",
    "clue": "Seems to speak from the belly, voicing a puppet",
-   "parts": "ventri (belly) + loqu (speak) + -ist = belly-speaker"
+   "parts": "ventri (belly) + loqu (speak) + -ist = belly-speaker",
+   "hook": "VENT-riloquist: his voice vents out of a wooden puppet."
   },
   {
    "w": "interlocutor",
@@ -362,7 +370,8 @@
    ],
    "root": "locu · speak",
    "clue": "Someone speaking with you, back and forth",
-   "parts": "inter- (between) + locu (speak) + -tor = speaker between"
+   "parts": "inter- (between) + locu (speak) + -tor = speaker between",
+   "hook": "Inter-LOCK-utor: the person you're locked in conversation with."
   },
   {
    "w": "elocution",
@@ -400,7 +409,8 @@
    ],
    "root": "locu · speak",
    "clue": "The art of speaking out clearly",
-   "parts": "e- (out) + locu (speak) + -tion = speaking out"
+   "parts": "e- (out) + locu (speak) + -tion = speaking out",
+   "hook": "HELLO-cution: practising \"hello\" until every letter rings clear."
   },
   {
    "w": "malevolent",
@@ -467,7 +477,8 @@
    ],
    "root": "male · badly",
    "clue": "Wishing bad things on other people",
-   "parts": "male (badly) + vol (wish) + -ent (-ing) = wishing badly"
+   "parts": "male (badly) + vol (wish) + -ent (-ing) = wishing badly",
+   "hook": "Spot the misspelt EVIL: mal-EVOL-ent, wishing you harm."
   },
   {
    "w": "malefactor",
@@ -510,7 +521,8 @@
    ],
    "root": "male · badly",
    "clue": "A person who does bad deeds: a criminal",
-   "parts": "male (badly) + fact (do) + -or (one who) = one who does bad"
+   "parts": "male (badly) + fact (do) + -or (one who) = one who does bad",
+   "hook": "MAL-efactor: Mal the burglar, stripy top, bag of swag."
   },
   {
    "w": "benefactor",
@@ -553,7 +565,8 @@
    ],
    "root": "bene · well",
    "clue": "A person who does good for you, often with money",
-   "parts": "bene (well) + fact (do) + -or (one who) = one who does good"
+   "parts": "bene (well) + fact (do) + -or (one who) = one who does good",
+   "hook": "BEN-efactor: kind Ben pays for the new library roof."
   },
   {
    "w": "maleficent",
@@ -600,7 +613,8 @@
    ],
    "root": "male · badly",
    "clue": "Doing bad things: causing harm or evil",
-   "parts": "male (badly) + fic (do) + -ent (-ing) = doing bad"
+   "parts": "male (badly) + fic (do) + -ent (-ing) = doing bad",
+   "hook": "Sleeping Beauty's MALEFICENT: horns, curses and pure harm."
   },
   {
    "w": "malfeasance",
@@ -647,7 +661,8 @@
    ],
    "root": "mal · bad",
    "clue": "Bad doing by someone in public office",
-   "parts": "mal (bad) + feas (do) + -ance = bad doing"
+   "parts": "mal (bad) + feas (do) + -ance = bad doing",
+   "hook": "Mal-FEES-ance: the mayor pockets the parking fees."
   },
   {
    "w": "benediction",
@@ -690,7 +705,8 @@
    ],
    "root": "bene · well",
    "clue": "Speaking good words over someone: a blessing",
-   "parts": "bene (well) + dict (say) + -ion = a saying well"
+   "parts": "bene (well) + dict (say) + -ion = a saying well",
+   "hook": "\"Bless you, BEN!\" A BEN-ediction is a spoken blessing."
   },
   {
    "w": "beneficent",
@@ -737,7 +753,8 @@
    ],
    "root": "bene · well",
    "clue": "Actively doing good for others; generous",
-   "parts": "bene (well) + fic (do) + -ent (-ing) = doing good"
+   "parts": "bene (well) + fic (do) + -ent (-ing) = doing good",
+   "hook": "BENEFIT-cent: gives every last cent to benefit others."
   },
   {
    "w": "malcontent",
@@ -791,7 +808,8 @@
    ],
    "root": "mal · badly",
    "clue": "Badly satisfied: always grumbling, ready to rebel",
-   "parts": "mal (badly) + content (satisfied) = badly satisfied"
+   "parts": "mal (badly) + content (satisfied) = badly satisfied",
+   "hook": "MAL-CONTENT: Mal is never content, so he plots revolt."
   },
   {
    "w": "benevolent",
@@ -850,7 +868,8 @@
    ],
    "root": "bene · well",
    "clue": "Wishing others well; kind",
-   "parts": "bene (well) + vol (wish) + -ent (-ing) = wishing well"
+   "parts": "bene (well) + vol (wish) + -ent (-ing) = wishing well",
+   "hook": "BEN-EVEN-LENT me his only coat. So kind!"
   },
   {
    "w": "malign",
@@ -901,7 +920,8 @@
    ],
    "root": "mal · bad",
    "clue": "To speak badly of someone, unfairly",
-   "parts": "mal (bad) + -ign (kind) = of a bad kind"
+   "parts": "mal (bad) + -ign (kind) = of a bad kind",
+   "hook": "Ma-LINE: nasty lines about you, none of them fair."
   },
   {
    "w": "inadvertent",
@@ -1443,7 +1463,8 @@
    ],
    "root": "fid · faith",
    "clue": "False to your faith: treacherous, two-faced",
-   "parts": "per- (through) + fid (faith) + -ious = deceit via trust"
+   "parts": "per- (through) + fid (faith) + -ious = deceit via trust",
+   "hook": "PURR-fidious: the cat purrs, then sells you out."
   },
   {
    "w": "fidelity",
@@ -1494,7 +1515,8 @@
    ],
    "root": "fid · faith",
    "clue": "Keeping faith with someone; loyalty",
-   "parts": "fid (faith) + -elity (quality) = faithfulness"
+   "parts": "fid (faith) + -elity (quality) = faithfulness",
+   "hook": "FIDO-lity: loyal Fido waits by the door all night."
   },
   {
    "w": "diffident",
@@ -1545,7 +1567,8 @@
    ],
    "root": "fid · trust",
    "clue": "Lacking trust in yourself; shy",
-   "parts": "dif- (not) + fid (trust) + -ent (-ing) = not trusting"
+   "parts": "dif- (not) + fid (trust) + -ent (-ing) = not trusting",
+   "hook": "DIFFI-dent: finds it DIFFIcult to even say hello."
   },
   {
    "w": "infidel",
@@ -1588,7 +1611,8 @@
    ],
    "root": "fid · faith",
    "clue": "Someone without the faith of a given religion",
-   "parts": "in- (not) + fid (faith) + -el = unfaithful"
+   "parts": "in- (not) + fid (faith) + -el = unfaithful",
+   "hook": "INvited to pray, the INfidel shakes his head."
   },
   {
    "w": "fiduciary",
@@ -1622,7 +1646,8 @@
    ],
    "root": "fid · trust",
    "clue": "Someone trusted to manage money for another",
-   "parts": "fid (trust) + -uci- + -ary (of) = held in trust"
+   "parts": "fid (trust) + -uci- + -ary (of) = held in trust",
+   "hook": "Fi-DUE-ciary: minds your money and pays what's due."
   },
   {
    "w": "fealty",
@@ -1669,7 +1694,8 @@
    ],
    "root": "feal · faithful",
    "clue": "Sworn faithfulness to a lord or ruler",
-   "parts": "feal (faithful) + -ty (state) = faithfulness"
+   "parts": "feal (faithful) + -ty (state) = faithfulness",
+   "hook": "FEEL-ty: kneel, feel the sword on your shoulder, swear loyalty."
   },
   {
    "w": "affidavit",
@@ -1703,7 +1729,8 @@
    ],
    "root": "fid · faith",
    "clue": "A written statement pledged on your faith",
-   "parts": "af- (to) + fid (faith) + -avit = he has pledged on faith"
+   "parts": "af- (to) + fid (faith) + -avit = he has pledged on faith",
+   "hook": "Affi-DAVID: David signs his story and swears it's true."
   },
   {
    "w": "confidant",
@@ -1738,7 +1765,8 @@
    ],
    "root": "fid · trust",
    "clue": "A friend you trust with your secrets",
-   "parts": "con- (fully) + fid (trust) + -ant (one) = one fully trusted"
+   "parts": "con- (fully) + fid (trust) + -ant (one) = one fully trusted",
+   "hook": "CONFIDE-ANT: a tiny ant you confide in. It never tells."
   },
   {
    "w": "perfidy",
@@ -1793,7 +1821,8 @@
    ],
    "root": "fid · faith",
    "clue": "An act of broken faith: betrayal",
-   "parts": "per- (through) + fid (faith) + -y = deceit via trust"
+   "parts": "per- (through) + fid (faith) + -y = deceit via trust",
+   "hook": "PERFect friend, until he sold our map: PERF-idy."
   },
   {
    "w": "bona-fide",
@@ -1844,7 +1873,8 @@
    ],
    "root": "fide · faith",
    "clue": "Made in good faith; the real thing",
-   "parts": "bona (good) + fide (faith) = in good faith"
+   "parts": "bona (good) + fide (faith) = in good faith",
+   "hook": "BONE-a-fide: a real dinosaur bone, papers and all."
   },
   {
    "w": "pusillanimous",
@@ -1895,7 +1925,8 @@
    ],
    "root": "anim · spirit",
    "clue": "Having a tiny spirit; cowardly",
-   "parts": "pusill (very small) + anim (spirit) + -ous = small-spirited"
+   "parts": "pusill (very small) + anim (spirit) + -ous = small-spirited",
+   "hook": "PEW-sillanimous: hides under the church pew at one bang."
   },
   {
    "w": "magnanimous",
@@ -1958,7 +1989,8 @@
    ],
    "root": "anim · spirit",
    "clue": "Great in spirit; generous to a rival",
-   "parts": "magn (great) + anim (spirit) + -ous = great-spirited"
+   "parts": "magn (great) + anim (spirit) + -ous = great-spirited",
+   "hook": "A MAGNUM for the rival who beat me? MAGNanimous!"
   },
   {
    "w": "equanimity",
@@ -2013,7 +2045,8 @@
    ],
    "root": "anim · mind",
    "clue": "An even, level mind, calm under stress",
-   "parts": "equ (even) + anim (mind) + -ity = evenness of mind"
+   "parts": "equ (even) + anim (mind) + -ity = evenness of mind",
+   "hook": "EQUA-nimity: storm outside, yet her mood stays EQUAl and level."
   },
   {
    "w": "animism",
@@ -2038,7 +2071,8 @@
    ],
    "root": "anim · soul",
    "clue": "Belief that rocks and trees have souls",
-   "parts": "anim (soul) + -ism (belief) = belief in souls"
+   "parts": "anim (soul) + -ism (belief) = belief in souls",
+   "hook": "ANIM-ism: that rock's ANIMated. Apologise before you sit."
   },
   {
    "w": "animus",
@@ -2093,7 +2127,8 @@
    ],
    "root": "anim · spirit",
    "clue": "Ill spirit held against someone; hostility",
-   "parts": "anim (spirit) + -us = spirit, temper"
+   "parts": "anim (spirit) + -us = spirit, temper",
+   "hook": "ANIM-US: he snarls like an ANIMal at US."
   },
   {
    "w": "unanimous",
@@ -2136,7 +2171,8 @@
    ],
    "root": "anim · mind",
    "clue": "Everyone of one mind; all agreed",
-   "parts": "un (one) + anim (mind) + -ous = of one mind"
+   "parts": "un (one) + anim (mind) + -ous = of one mind",
+   "hook": "YOU, NAN and everyone else say yes: u-NAN-imous."
   },
   {
    "w": "inanimate",
@@ -2179,7 +2215,8 @@
    ],
    "root": "anim · life",
    "clue": "With no breath of life in it",
-   "parts": "in- (not) + anim (life) + -ate = not given life"
+   "parts": "in- (not) + anim (life) + -ate = not given life",
+   "hook": "Never try to outstare a spoon: in-ANIMATE things don't blink."
   },
   {
    "w": "animosity",
@@ -2234,7 +2271,8 @@
    ],
    "root": "anim · spirit",
    "clue": "Bitter, heated spirit between people",
-   "parts": "anim (spirit) + -osity (fullness) = high spirit"
+   "parts": "anim (spirit) + -osity (fullness) = high spirit",
+   "hook": "ANIMAL-osity: two cats, one fence, pure hissing hatred."
   },
   {
    "w": "animatronic",
@@ -2268,7 +2306,8 @@
    ],
    "root": "anim · life",
    "clue": "A machine-driven puppet that seems alive",
-   "parts": "animate (give life) + electronic = lifelike by machine"
+   "parts": "animate (give life) + electronic = lifelike by machine",
+   "hook": "ANIMA-TRONIC: the theme park's robot ANIMAL roars on motors."
   },
   {
    "w": "reanimate",
@@ -2311,7 +2350,8 @@
    ],
    "root": "anim · life",
    "clue": "To give life again",
-   "parts": "re- (again) + anim (life) + -ate (make) = make alive again"
+   "parts": "re- (again) + anim (life) + -ate (make) = make alive again",
+   "hook": "RE-ANIMATE: one lightning bolt and the monster's alive again."
   },
   {
    "w": "obsequious",
@@ -2362,7 +2402,8 @@
    ],
    "root": "sequ · follow",
    "clue": "Follows others too eagerly, keen to please",
-   "parts": "ob- (toward) + sequ (follow) + -ious = following after"
+   "parts": "ob- (toward) + sequ (follow) + -ious = following after",
+   "hook": "Ob-SEEK-wious: forever seeking your approval, slippers in hand."
   },
   {
    "w": "inconsequential",
@@ -2429,7 +2470,8 @@
    ],
    "root": "sequ · follow",
    "clue": "Nothing important follows from it; trivial",
-   "parts": "in- (not) + con- (with) + sequ (follow) = not following on"
+   "parts": "in- (not) + con- (with) + sequ (follow) = not following on",
+   "hook": "Blue socks or beige? No CONSEQUENCES, so who cares?"
   },
   {
    "w": "non-sequitur",
@@ -2463,7 +2505,8 @@
    ],
    "root": "sequ · follow",
    "clue": "A remark that doesn't follow on from the last",
-   "parts": "non (not) + sequ (follow) + -itur (it) = it does not follow"
+   "parts": "non (not) + sequ (follow) + -itur (it) = it does not follow",
+   "hook": "\"Nice weather.\" \"I own nine forks.\" Non-SEQUEL-tur!"
   },
   {
    "w": "persecute",
@@ -2506,7 +2549,8 @@
    ],
    "root": "secut · followed",
    "clue": "To follow and hound people for their beliefs",
-   "parts": "per- (all the way) + secut (followed) = followed hard"
+   "parts": "per- (all the way) + secut (followed) = followed hard",
+   "hook": "PERSECUTE: the whole village PURSUES her over her prayers."
   },
   {
    "w": "sectarian",
@@ -2553,7 +2597,8 @@
    ],
    "root": "sect · following",
    "clue": "Loyal to one following, hostile to the others",
-   "parts": "sect (following) + -arian (one of) = one of a following"
+   "parts": "sect (following) + -arian (one of) = one of a following",
+   "hook": "SECT-arian: my sect or nothing, and yours can clear off."
   },
   {
    "w": "ensue",
@@ -2596,7 +2641,8 @@
    ],
    "root": "sue · follow",
    "clue": "To follow on as a result",
-   "parts": "en- (upon) + sue (follow) = follow upon"
+   "parts": "en- (upon) + sue (follow) = follow upon",
+   "hook": "Spill soup on a lawyer and a SUE-ing will en-SUE."
   },
   {
    "w": "pursuant",
@@ -2632,7 +2678,8 @@
    "gaps": [
     "Payment is due ___ to clause 4 of your rental agreement.",
     "The permit was refused, ___ to the court order banning all building on the site."
-   ]
+   ],
+   "hook": "PURSUE-ANT: an ant pursuing the line, exactly per orders."
   },
   {
    "w": "segue",
@@ -2659,7 +2706,8 @@
    "gaps": [
     "Can I ___ from the budget to the staffing issue, since the two are connected?",
     "In the film the camera swirls, and we ___ from a stormy beach to a quiet kitchen."
-   ]
+   ],
+   "hook": "Glide on a SEGWAY smoothly into the next topic."
   },
   {
    "w": "subsequent",
@@ -2714,7 +2762,8 @@
    ],
    "root": "sequ · follow",
    "clue": "Following after; later in time",
-   "parts": "sub- (close after) + sequ (follow) + -ent = following after"
+   "parts": "sub- (close after) + sequ (follow) + -ent = following after",
+   "hook": "The SEQUEL comes later: sub-SEQU-ent to the first film."
   },
   {
    "w": "consequential",
@@ -2765,7 +2814,8 @@
    ],
    "root": "sequ · follow",
    "clue": "Big things follow from it; important",
-   "parts": "con- (with) + sequ (follow) + -ential = following with"
+   "parts": "con- (with) + sequ (follow) + -ential = following with",
+   "hook": "Lost a button, lost the war: one very CONSEQUENTIAL button."
   },
   {
    "w": "indict",
@@ -2808,7 +2858,8 @@
    ],
    "root": "dict · declare",
    "clue": "To formally declare someone charged with a crime",
-   "parts": "in- (upon) + dict (declare) = declared upon"
+   "parts": "in- (upon) + dict (declare) = declared upon",
+   "hook": "The worst in-VITE ever: you're in-DICT-ed, see you in court."
   },
   {
    "w": "interdict",
@@ -2863,7 +2914,8 @@
    ],
    "root": "dict · say",
    "clue": "To forbid by official word, stepping in",
-   "parts": "inter- (between) + dict (say) = speak between"
+   "parts": "inter- (between) + dict (say) = speak between",
+   "hook": "He INTERRUPTS the party to ban it: an INTER-DICT."
   },
   {
    "w": "edict",
@@ -2909,7 +2961,8 @@
    ],
    "root": "dict · say",
    "clue": "An order spoken out by an authority",
-   "parts": "e- (out) + dict (say) = spoken out"
+   "parts": "e- (out) + dict (say) = spoken out",
+   "hook": "An E-mail from the king: E-DICT, obey by Friday."
   },
   {
    "w": "abdicate",
@@ -2952,7 +3005,8 @@
    ],
    "root": "dic · proclaim",
    "clue": "To declare yourself rid of a throne or duty",
-   "parts": "ab- (away) + dic (proclaim) + -ate = proclaim away"
+   "parts": "ab- (away) + dic (proclaim) + -ate = proclaim away",
+   "hook": "ABS over crown: the king AB-dicates to join a gym."
   },
   {
    "w": "predicate",
@@ -2987,7 +3041,8 @@
    "gaps": [
     "Don't ___ your happiness on other people's approval.",
     "You shouldn't ___ a whole holiday on the weather staying fine."
-   ]
+   ],
+   "hook": "My picnic is PREDICATED on the PREDICTED sunshine."
   },
   {
    "w": "diction",
@@ -3025,7 +3080,8 @@
    ],
    "root": "dict · say",
    "clue": "How you say things: words chosen, clarity",
-   "parts": "dict (say) + -ion = a saying"
+   "parts": "dict (say) + -ion = a saying",
+   "hook": "Swallowed a DICTIONary: he picks and says each word perfectly."
   },
   {
    "w": "dictum",
@@ -3083,7 +3139,8 @@
    ],
    "root": "dict · said",
    "clue": "Something said formally; a saying",
-   "parts": "dict (said) + -um = a thing said"
+   "parts": "dict (said) + -um = a thing said",
+   "hook": "DICTATE-um: the boss's favourite saying, carved in stone."
   },
   {
    "w": "vindicate",
@@ -3127,7 +3184,8 @@
    "gaps": [
     "A video of the incident should ___ the driver and show he stopped at the red light.",
     "Time may ___ the unpopular architect and prove her tall tower was right all along."
-   ]
+   ],
+   "hook": "VIN-dicate: the CCTV clears Vin. He never stole it."
   },
   {
    "w": "valedictory",
@@ -3170,7 +3228,8 @@
    ],
    "root": "dict · say",
    "clue": "Saying farewell, as in a parting speech",
-   "parts": "vale (farewell) + dict (say) + -ory = saying farewell"
+   "parts": "vale (farewell) + dict (say) + -ory = saying farewell",
+   "hook": "VAL-edictory: Val's leaving speech, everyone in tears, then cake."
   },
   {
    "w": "jurisdiction",
@@ -3204,7 +3263,8 @@
    ],
    "root": "dict · say",
    "clue": "Power to say what the law is in a place",
-   "parts": "juris (law) + dict (say) + -ion = a saying of law"
+   "parts": "juris (law) + dict (say) + -ion = a saying of law",
+   "hook": "Sheriff brakes at the border: outside his JURY's-diction."
   },
   {
    "w": "egress",
@@ -3251,7 +3311,8 @@
    ],
    "root": "gress · step",
    "clue": "Stepping out: a way to leave",
-   "parts": "e- (out) + gress (step) = stepping out"
+   "parts": "e- (out) + gress (step) = stepping out",
+   "hook": "E-gress: E is for EXIT, the green sign."
   },
   {
    "w": "regress",
@@ -3302,7 +3363,8 @@
    ],
    "root": "gress · step",
    "clue": "To step back to a worse state",
-   "parts": "re- (back) + gress (step) = stepping back"
+   "parts": "re- (back) + gress (step) = stepping back",
+   "hook": "RE-gress: thirty years old and back to sucking his thumb."
   },
   {
    "w": "ambulatory",
@@ -3332,7 +3394,8 @@
    ],
    "root": "ambul · walk",
    "clue": "A covered place to walk round a church",
-   "parts": "ambul (walk) + -atory (place for) = place for walking"
+   "parts": "ambul (walk) + -atory (place for) = place for walking",
+   "hook": "AMBLE-atory: monks amble round the church, dry under its roof."
   },
   {
    "w": "preamble",
@@ -3383,7 +3446,8 @@
    ],
    "root": "amble · walk",
    "clue": "Words that walk in before the rest: an intro",
-   "parts": "pre- (before) + amble (walk) = walking before"
+   "parts": "pre- (before) + amble (walk) = walking before",
+   "hook": "PRE-AMBLE: the little ramble before the real speech begins."
   },
   {
    "w": "amble",
@@ -3435,7 +3499,8 @@
    "gaps": [
     "On Sundays we like to ___ along the beach with no plans at all.",
     "The old dog would ___ beside us, never hurrying, sniffing every post."
-   ]
+   ],
+   "hook": "RAMBLE without the R: amble, no rush, hands in pockets."
   },
   {
    "w": "retrograde",
@@ -3494,7 +3559,8 @@
    ],
    "root": "grad · step",
    "clue": "Stepping backward instead of forward",
-   "parts": "retro- (backward) + grad (step) + -e = stepping backward"
+   "parts": "retro- (backward) + grad (step) + -e = stepping backward",
+   "hook": "RETRO-GRADE: grades sliding back from A to F."
   },
   {
    "w": "digress",
@@ -3537,7 +3603,8 @@
    ],
    "root": "gress · step",
    "clue": "To step aside from the main subject",
-   "parts": "di- (apart) + gress (step) = stepping aside"
+   "parts": "di- (apart) + gress (step) = stepping aside",
+   "hook": "DI-gress: Di wanders off topic, and now it's llamas."
   },
   {
    "w": "ambulance-chaser",
@@ -3559,7 +3626,8 @@
    "gaps": [
     "Lawyers sneer at the ___ who trawls hospital waiting rooms for clients with injury claims.",
     "The ___ handed his business card to the crash victim before the paramedics had even arrived."
-   ]
+   ],
+   "hook": "A lawyer sprints behind the siren, waving his business card."
   },
   {
    "w": "gradient",
@@ -3597,7 +3665,8 @@
    ],
    "root": "grad · step",
    "clue": "A slope that climbs step by step",
-   "parts": "grad (step) + -ient (-ing) = stepping"
+   "parts": "grad (step) + -ient (-ing) = stepping",
+   "hook": "GRADE-ient: how would you grade that hill? Steep!"
   },
   {
    "w": "transgress",
@@ -3644,7 +3713,8 @@
    ],
    "root": "gress · step",
    "clue": "To step across a line you shouldn't",
-   "parts": "trans- (across) + gress (step) = stepping across"
+   "parts": "trans- (across) + gress (step) = stepping across",
+   "hook": "TRANS-GRASS: \"Keep off the grass!\" He crosses it anyway."
   },
   {
    "w": "regicide",
@@ -3669,7 +3739,8 @@
    ],
    "root": "cide · killing",
    "clue": "The killing of a king",
-   "parts": "regi (king) + -cide (killing) = king-killing"
+   "parts": "regi (king) + -cide (killing) = king-killing",
+   "hook": "Poor King REG: REG-icide, killed on his own throne."
   },
   {
    "w": "fratricide",
@@ -3694,7 +3765,8 @@
    ],
    "root": "cide · killing",
    "clue": "The killing of your own brother or sister",
-   "parts": "fratri (brother) + -cide (killing) = brother-killing"
+   "parts": "fratri (brother) + -cide (killing) = brother-killing",
+   "hook": "FRAT-ricide: Cain, the brat, kills his brother Abel."
   },
   {
    "w": "concise",
@@ -3749,7 +3821,8 @@
    ],
    "root": "cis · cut",
    "clue": "Cut down to the essentials; brief",
-   "parts": "con- (fully) + cis (cut) + -e = cut short"
+   "parts": "con- (fully) + cis (cut) + -e = cut short",
+   "hook": "Con-SIZE: cut to postcard size, with nothing missing."
   },
   {
    "w": "homicidal",
@@ -3783,7 +3856,8 @@
    ],
    "root": "cid · killing",
    "clue": "Bent on killing people",
-   "parts": "homi (person) + cid (killing) + -al = person-killing"
+   "parts": "homi (person) + cid (killing) + -al = person-killing",
+   "hook": "HOM-icidal: axe in hand, he's waiting at your HOMe."
   },
   {
    "w": "infanticide",
@@ -3808,7 +3882,8 @@
    ],
    "root": "cide · killing",
    "clue": "The killing of a baby",
-   "parts": "infanti (infant) + -cide (killing) = infant-killing"
+   "parts": "infanti (infant) + -cide (killing) = infant-killing",
+   "hook": "INFANT-icide: an empty cradle, the saddest crime there is."
   },
   {
    "w": "incision",
@@ -3842,7 +3917,8 @@
    ],
    "root": "cis · cut",
    "clue": "A cut into the body by a surgeon",
-   "parts": "in- (into) + cis (cut) + -ion = a cutting into"
+   "parts": "in- (into) + cis (cut) + -ion = a cutting into",
+   "hook": "IN-SCISSION: in go the SCISSors, the surgeon's first cut."
   },
   {
    "w": "genocide",
@@ -3876,7 +3952,8 @@
    ],
    "root": "cide · killing",
    "clue": "The killing of an entire people",
-   "parts": "geno (race, people) + -cide (killing) = race-killing"
+   "parts": "geno (race, people) + -cide (killing) = race-killing",
+   "hook": "GEN-ocide: whole GENerations of one people, wiped out."
   },
   {
    "w": "incisive",
@@ -3935,7 +4012,8 @@
    ],
    "root": "cis · cut",
    "clue": "Cutting right into the point; sharp and clear",
-   "parts": "in- (into) + cis (cut) + -ive = cutting into"
+   "parts": "in- (into) + cis (cut) + -ive = cutting into",
+   "hook": "Like an INCISor tooth, her in-CIS-ive remark bites straight in."
   },
   {
    "w": "caesura",
@@ -3969,7 +4047,8 @@
    ],
    "root": "caes · cut",
    "clue": "A cut in a line of verse: a pause",
-   "parts": "caes (cut) + -ura (act of) = a cutting"
+   "parts": "caes (cut) + -ura (act of) = a cutting",
+   "hook": "SEIZE-YOUR breath halfway through the line: cae-SUR-a."
   },
   {
    "w": "excise",
@@ -4012,7 +4091,8 @@
    ],
    "root": "cis · cut",
    "clue": "To cut something out",
-   "parts": "ex- (out) + cis (cut) + -e = cut out"
+   "parts": "ex- (out) + cis (cut) + -e = cut out",
+   "hook": "EX-cise: snip your ex out of every photo."
   },
   {
    "w": "abject",
@@ -4957,7 +5037,8 @@
    ],
    "root": "aquil · eagle",
    "clue": "Hooked like an eagle's beak, said of a nose",
-   "parts": "aquil (eagle) + -ine (like) = like an eagle"
+   "parts": "aquil (eagle) + -ine (like) = like an eagle",
+   "hook": "AQUA-line: an eagle hits the water, hooked nose first."
   },
   {
    "w": "bovine",
@@ -4991,7 +5072,8 @@
    ],
    "root": "bov · ox, cow",
    "clue": "Like a cow: slow, dull and placid",
-   "parts": "bov (ox, cow) + -ine (like) = like cattle"
+   "parts": "bov (ox, cow) + -ine (like) = like cattle",
+   "hook": "BO-VINE: a cow slowly chewing a vine all day."
   },
   {
    "w": "porcine",
@@ -5025,7 +5107,8 @@
    ],
    "root": "porc · pig",
    "clue": "Like a pig, in looks or habits",
-   "parts": "porc (pig) + -ine (like) = like a pig"
+   "parts": "porc (pig) + -ine (like) = like a pig",
+   "hook": "PORK-ine: anything piggy, from snout to curly tail."
   },
   {
    "w": "canine",
@@ -5059,7 +5142,8 @@
    ],
    "root": "can · dog",
    "clue": "Of dogs and their kind",
-   "parts": "can (dog) + -ine (of) = of dogs"
+   "parts": "can (dog) + -ine (of) = of dogs",
+   "hook": "K-9: the police dog unit is pure CANINE."
   },
   {
    "w": "simian",
@@ -5097,7 +5181,8 @@
    ],
    "root": "simi · ape",
    "clue": "Like an ape or monkey",
-   "parts": "simi (ape) + -an (of) = of apes"
+   "parts": "simi (ape) + -an (of) = of apes",
+   "hook": "SIM-ian: a monkey steals your SIM card and takes selfies."
   },
   {
    "w": "leonine",
@@ -5127,7 +5212,8 @@
    ],
    "root": "leon · lion",
    "clue": "Like a lion, as in a great mane of hair",
-   "parts": "leon (lion) + -ine (like) = like a lion"
+   "parts": "leon (lion) + -ine (like) = like a lion",
+   "hook": "LEO-nine: Leo shakes his golden mane and roars."
   },
   {
    "w": "lupine",
@@ -5161,7 +5247,8 @@
    ],
    "root": "lup · wolf",
    "clue": "Wolfish; of or like wolves",
-   "parts": "lup (wolf) + -ine (like) = like a wolf"
+   "parts": "lup (wolf) + -ine (like) = like a wolf",
+   "hook": "LOO-PINE: a wolf howls in the pine-fresh loo."
   },
   {
    "w": "feline",
@@ -5195,7 +5282,8 @@
    ],
    "root": "fel · cat",
    "clue": "Like a cat, sleek and graceful",
-   "parts": "fel (cat) + -ine (like) = like a cat"
+   "parts": "fel (cat) + -ine (like) = like a cat",
+   "hook": "FEEL-ine: feel the soft fur, then the cat's claws."
   },
   {
    "w": "equine",
@@ -5229,7 +5317,8 @@
    ],
    "root": "equ · horse",
    "clue": "To do with horses",
-   "parts": "equ (horse) + -ine (of) = of horses"
+   "parts": "equ (horse) + -ine (of) = of horses",
+   "hook": "Equ-WINE: a horse walks into a bar and orders wine."
   },
   {
    "w": "serpentine",
@@ -5280,7 +5369,8 @@
    ],
    "root": "serpent · snake",
    "clue": "Winding like a snake's path",
-   "parts": "serpent (snake) + -ine (like) = like a snake"
+   "parts": "serpent (snake) + -ine (like) = like a snake",
+   "hook": "SERPENT-ine: the mountain road slithers left, right, left."
   },
   {
    "w": "gregarious",
@@ -5858,7 +5948,8 @@
    ],
    "root": "pugn · fist fight",
    "clue": "Eager to put up the fists; quarrelsome",
-   "parts": "pugn (fist fight) + -acious (given to) = given to fighting"
+   "parts": "pugn (fist fight) + -acious (given to) = given to fighting",
+   "hook": "PUG-nacious: a tiny pug picks fights with every dog."
   },
   {
    "w": "repugnant",
@@ -5957,7 +6048,8 @@
    ],
    "root": "pugn · fight",
    "clue": "So nasty you want to fight back against it",
-   "parts": "re- (back) + pugn (fight) + -ant = fighting back"
+   "parts": "re- (back) + pugn (fight) + -ant = fighting back",
+   "hook": "Re-PUG-nant: pug breath after a bin raid. Vile!"
   },
   {
    "w": "impugn",
@@ -6016,7 +6108,8 @@
    ],
    "root": "pugn · fight",
    "clue": "To fight against a claim as false",
-   "parts": "im- (against) + pugn (fight) = fight against"
+   "parts": "im- (against) + pugn (fight) = fight against",
+   "hook": "Im-PEW-n: \"Pew! That story stinks. I don't believe it.\""
   },
   {
    "w": "rebellious",
@@ -6099,7 +6192,8 @@
    ],
    "root": "bell · war",
    "clue": "Making war again on those in charge",
-   "parts": "re- (again) + bell (war) + -ious = warring again"
+   "parts": "re- (again) + bell (war) + -ious = warring again",
+   "hook": "Re-BELL-ious: rings the school fire bell on purpose."
   },
   {
    "w": "duel",
@@ -6130,7 +6224,8 @@
    "gaps": [
     "Chess fans watched the ___ between two grandmasters, move by move.",
     "Pistols at dawn: in the old novel, he challenged his rival to a ___ in the fog."
-   ]
+   ],
+   "hook": "DUEL is DUAL: two people, two pistols, ten paces."
   },
   {
    "w": "pugilist",
@@ -6168,7 +6263,8 @@
    ],
    "root": "pug · fist",
    "clue": "Fights with the fists for a living",
-   "parts": "pug (fist) + -il + -ist (one who) = fist-fighter"
+   "parts": "pug (fist) + -il + -ist (one who) = fist-fighter",
+   "hook": "HUGE-ilist: a huge man in gloves, punching for pay."
   },
   {
    "w": "belligerent",
@@ -6219,7 +6315,8 @@
    ],
    "root": "bell · war",
    "clue": "Carrying on a war, or acting openly hostile",
-   "parts": "bell (war) + ger (wage) + -ent = waging war"
+   "parts": "bell (war) + ger (wage) + -ent = waging war",
+   "hook": "BELLY-gerent: he bumps you with his belly, wanting trouble."
   },
   {
    "w": "bellicose",
@@ -6265,7 +6362,8 @@
    ],
    "root": "bell · war",
    "clue": "Full of love for war; spoiling for a fight",
-   "parts": "bell (war) + -icose (full of) = full of war"
+   "parts": "bell (war) + -icose (full of) = full of war",
+   "hook": "BELL-icose: ding ding! He's up for round one again."
   },
   {
    "w": "antebellum",
@@ -6300,7 +6398,8 @@
    ],
    "root": "bell · war",
    "clue": "From the years before the war",
-   "parts": "ante- (before) + bell (war) + -um = before the war"
+   "parts": "ante- (before) + bell (war) + -um = before the war",
+   "hook": "Ante-BELLE-um: Southern belles dancing, the war not yet begun."
   },
   {
    "w": "polemic",
@@ -6351,7 +6450,8 @@
    ],
    "root": "polem · war",
    "clue": "A war waged in words on an idea",
-   "parts": "polem (war) + -ic (of) = warlike"
+   "parts": "polem (war) + -ic (of) = warlike",
+   "hook": "Po-LEMON-ic: words squirted like lemon in an enemy's eye."
   },
   {
    "w": "perspicacious",
@@ -6402,7 +6502,8 @@
    ],
    "root": "spic · look",
    "clue": "Sees right through things; sharp-witted",
-   "parts": "per- (through) + spic (look) + -acious = seeing through"
+   "parts": "per- (through) + spic (look) + -acious = seeing through",
+   "hook": "Per-SPEC-acious: with those specs, she sees through everyone."
   },
   {
    "w": "circumspect",
@@ -6461,7 +6562,8 @@
    ],
    "root": "spect · look",
    "clue": "Looks all around before acting",
-   "parts": "circum- (around) + spect (look) = looking around"
+   "parts": "circum- (around) + spect (look) = looking around",
+   "hook": "CIRCLE-inSPECT: circle the car and inspect it before buying."
   },
   {
    "w": "conspicuous",
@@ -6508,7 +6610,8 @@
    ],
    "root": "spic · look",
    "clue": "Draws every look; hard to miss",
-   "parts": "con- (fully) + spic (look) + -uous = fully seen"
+   "parts": "con- (fully) + spic (look) + -uous = fully seen",
+   "hook": "A SPICK and span white suit in mud: con-SPIC-uous."
   },
   {
    "w": "introspection",
@@ -6546,7 +6649,8 @@
    ],
    "root": "spect · look",
    "clue": "Looking inward at your own mind",
-   "parts": "intro- (inward) + spect (look) + -ion = looking inward"
+   "parts": "intro- (inward) + spect (look) + -ion = looking inward",
+   "hook": "INTRO-inSPECTION: shine the torch inside your own head."
   },
   {
    "w": "speculative",
@@ -6605,7 +6709,8 @@
    ],
    "root": "specul · watch, spy out",
    "clue": "Watching from afar and guessing, not proving",
-   "parts": "specul (watch, spy out) + -ative = given to watching"
+   "parts": "specul (watch, spy out) + -ative = given to watching",
+   "hook": "SPECK-ulative: a huge theory built on one speck of evidence."
   },
   {
    "w": "specious",
@@ -6664,7 +6769,8 @@
    ],
    "root": "spec · look, appearance",
    "clue": "Looks true but is false",
-   "parts": "spec (look) + -ious (full of) = good-looking"
+   "parts": "spec (look) + -ious (full of) = good-looking",
+   "hook": "\"I found a new SPECIES!\" SPECI-ous: it's a painted duck."
   },
   {
    "w": "auspicious",
@@ -6719,7 +6825,8 @@
    ],
    "root": "spic · look",
    "clue": "Looks like a good sign for the future",
-   "parts": "au (bird) + spic (look) + -ious = of bird-watching"
+   "parts": "au (bird) + spic (look) + -ious = of bird-watching",
+   "hook": "The opposite of sUSPICIOUS: AUSPICIOUS, every sign looks good."
   },
   {
    "w": "frontispiece",
@@ -6741,7 +6848,8 @@
    "gaps": [
     "Opposite the title page, the first edition carried a decorative ___ of the printer's mark.",
     "The old atlas opened with a stunning engraved ___ that faced the first page of text."
-   ]
+   ],
+   "hook": "FRONTIS-PIECE: open the book and the FRONT PIECE is art."
   },
   {
    "w": "respite",
@@ -6788,7 +6896,8 @@
    "gaps": [
     "After days of heatwave, the cool change brought welcome ___.",
     "The nurses took a ___ from the crowded ward with a ten-minute tea break."
-   ]
+   ],
+   "hook": "REST-BITE: sit down, grab a quick bite, then back."
   },
   {
    "w": "despicable",
@@ -6883,7 +6992,8 @@
    ],
    "root": "spic · look",
    "clue": "So bad everyone looks down on it",
-   "parts": "de- (down) + spic (look) + -able = to be looked down on"
+   "parts": "de- (down) + spic (look) + -able = to be looked down on",
+   "hook": "De-SPIT-able: so vile that even the llama spits."
   },
   {
    "w": "tenacious",
@@ -6934,7 +7044,8 @@
    ],
    "root": "ten · hold",
    "clue": "Holds on firmly and won't let go",
-   "parts": "ten (hold) + -acious (inclined to) = holding fast"
+   "parts": "ten (hold) + -acious (inclined to) = holding fast",
+   "hook": "TEN-acious: TEN fingers clamped round the last biscuit."
   },
   {
    "w": "impertinent",
@@ -7002,7 +7113,8 @@
    "gaps": [
     "An ___ child told the guest her hat looked silly.",
     "Don't be ___, young man; show your elders some respect."
-   ]
+   ],
+   "hook": "IMP-ertinent: a cheeky imp pokes out his tongue."
   },
   {
    "w": "untenable",
@@ -7049,7 +7161,8 @@
    ],
    "root": "ten · hold",
    "clue": "Can't be held, like a lost position",
-   "parts": "un- (not) + ten (hold) + -able = not holdable"
+   "parts": "un- (not) + ten (hold) + -able = not holdable",
+   "hook": "Un-TENT-able: no poles, no pegs, it can't stay up."
   },
   {
    "w": "tenet",
@@ -7095,7 +7208,8 @@
    ],
    "root": "ten · hold",
    "clue": "What a person holds to be true",
-   "parts": "ten (hold) + -et (he/she) = he holds"
+   "parts": "ten (hold) + -et (he/she) = he holds",
+   "hook": "TEN-et: one of the TEN rules you live by."
   },
   {
    "w": "abstinent",
@@ -7142,7 +7256,8 @@
    ],
    "root": "tin · hold",
    "clue": "Holds off from drink, sex or other pleasures",
-   "parts": "abs- (away) + tin (hold) + -ent = holding away"
+   "parts": "abs- (away) + tin (hold) + -ent = holding away",
+   "hook": "ABS-tinent: no beer, no wine, just sit-ups."
   },
   {
    "w": "pertinent",
@@ -7193,7 +7308,8 @@
    ],
    "root": "tin · hold",
    "clue": "Holds on to the matter at hand; relevant",
-   "parts": "per- (through) + tin (hold) + -ent = holding to, belonging"
+   "parts": "per- (through) + tin (hold) + -ent = holding to, belonging",
+   "hook": "PURR-tinent: at a cat meeting, only cat questions count."
   },
   {
    "w": "abstention",
@@ -7232,7 +7348,8 @@
    ],
    "root": "ten · hold",
    "clue": "Holding back your vote; not taking part",
-   "parts": "abs- (away) + ten (hold) + -tion = a holding back"
+   "parts": "abs- (away) + ten (hold) + -tion = a holding back",
+   "hook": "ABSENT-ion: he's in the room, but his vote is absent."
   },
   {
    "w": "retinue",
@@ -7274,7 +7391,8 @@
    ],
    "root": "tin · hold",
    "clue": "Attendants a VIP holds on to and keeps near",
-   "parts": "re- (back) + tin (hold) + -ue = those retained"
+   "parts": "re- (back) + tin (hold) + -ue = those retained",
+   "hook": "Retin-QUEUE: the queue of servants trailing behind the queen."
   },
   {
    "w": "sustenance",
@@ -7316,7 +7434,8 @@
    ],
    "root": "ten · hold",
    "clue": "Food that holds you up and keeps you going",
-   "parts": "sus- (up from under) + ten (hold) + -ance = a holding up"
+   "parts": "sus- (up from under) + ten (hold) + -ance = a holding up",
+   "hook": "SUSTAIN-ance: one pie to sustain you up the mountain."
   },
   {
    "w": "tenure",
@@ -7354,7 +7473,8 @@
    ],
    "root": "ten · hold",
    "clue": "The time you hold an office or post",
-   "parts": "ten (hold) + -ure = a holding"
+   "parts": "ten (hold) + -ure = a holding",
+   "hook": "TEN-YEAR: the professor's been in that chair ten years."
   },
   {
    "w": "innocuous",
@@ -7409,7 +7529,8 @@
    ],
    "root": "noc · harm",
    "clue": "Does no harm at all",
-   "parts": "in- (not) + noc (harm) + -uous = not harmful"
+   "parts": "in- (not) + noc (harm) + -uous = not harmful",
+   "hook": "In-KNOCK-uous: a knock from a kitten's paw, quite harmless."
   },
   {
    "w": "noxious",
@@ -7468,7 +7589,8 @@
    ],
    "root": "nox · harm",
    "clue": "Full of harm; poisonous",
-   "parts": "nox (harm) + -ious (full of) = harmful"
+   "parts": "nox (harm) + -ious (full of) = harmful",
+   "hook": "KNOCKS-us: one sniff of the gas knocks us flat."
   },
   {
    "w": "obnoxious",
@@ -7576,7 +7698,8 @@
    "gaps": [
     "Her ___ little brother flicked peas at her all through dinner.",
     "The ___ man in front kept talking loudly through the whole movie."
-   ]
+   ],
+   "hook": "Ob-KNOCKS-ious: he knocks at 3 a.m. to show off."
   },
   {
    "w": "pernicious",
@@ -7627,7 +7750,8 @@
    ],
    "root": "nic · death",
    "clue": "Harm that kills slowly and out of sight",
-   "parts": "per- (thoroughly) + nic (death) + -ious = thoroughly deadly"
+   "parts": "per- (thoroughly) + nic (death) + -ious = thoroughly deadly",
+   "hook": "Rhymes with VICIOUS, but creeps: per-NICIOUS damp rots the house."
   },
   {
    "w": "internecine",
@@ -7666,7 +7790,8 @@
    "gaps": [
     "The party's ___ feuds destroyed it from within, with members attacking one another.",
     "The ___ battles between departments wasted more time than any competitor ever did."
-   ]
+   ],
+   "hook": "Inter-NIECE-ine: nieces and aunts at war within one family."
   },
   {
    "w": "nectar",
@@ -7688,7 +7813,8 @@
    "gaps": [
     "Bees return to the hive loaded with ___ from hundreds of flowers, ready to turn it into honey.",
     "Honey is simply ___ that bees have collected and thickened."
-   ]
+   ],
+   "hook": "NECK-tar: a hummingbird tips sweet flower juice down its neck."
   },
   {
    "w": "necromancer",
@@ -7722,7 +7848,8 @@
    ],
    "root": "necro · corpse, the dead",
    "clue": "Seeks secrets by talking to the dead",
-   "parts": "necro (corpse) + mancer (diviner) = diviner by the dead"
+   "parts": "necro (corpse) + mancer (diviner) = diviner by the dead",
+   "hook": "NEC-ROMANCER: he whispers to skeletons, and they answer."
   },
   {
    "w": "nuisance",
@@ -7769,7 +7896,8 @@
    ],
    "root": "nuis · harm",
    "clue": "A small harm that keeps annoying you",
-   "parts": "nuis (harm) + -ance = a harming"
+   "parts": "nuis (harm) + -ance = a harming",
+   "hook": "NEW-sance: the new neighbour plays his new drums nightly."
   },
   {
    "w": "necrosis",
@@ -7803,7 +7931,8 @@
    ],
    "root": "necr · dead",
    "clue": "Death setting into living tissue",
-   "parts": "necr (dead) + -osis (condition) = a becoming dead"
+   "parts": "necr (dead) + -osis (condition) = a becoming dead",
+   "hook": "Ne-CROW-sis: crows circle the climber's dead, blackened toe."
   },
   {
    "w": "nocebo",
@@ -7828,7 +7957,8 @@
    ],
    "root": "noc · harm",
    "clue": "Harmless, yet does harm because you expect it",
-   "parts": "noc (harm) + -ebo (I will) = I will harm"
+   "parts": "noc (harm) + -ebo (I will) = I will harm",
+   "hook": "NO-cebo: told \"this will hurt\", the sugar pill hurts."
   },
   {
    "w": "moribund",
@@ -7879,7 +8009,8 @@
    ],
    "root": "mori · die",
    "clue": "On the way to dying",
-   "parts": "mori (die) + -bund (about to) = about to die"
+   "parts": "mori (die) + -bund (about to) = about to die",
+   "hook": "No MORE BUNS: the MORI-BUN-d bakery is nearly dead."
   },
   {
    "w": "mortify",
@@ -7917,7 +8048,8 @@
    ],
    "root": "mort · death",
    "clue": "To embarrass someone half to death",
-   "parts": "mort (death) + -ify (make) = make dead"
+   "parts": "mort (death) + -ify (make) = make dead",
+   "hook": "MORTI-fy: I could die! I called my teacher \"Mum\"."
   },
   {
    "w": "mortuary",
@@ -7946,7 +8078,8 @@
    ],
    "root": "mortu · dead",
    "clue": "Where the dead are kept before burial",
-   "parts": "mortu (dead) + -ary (place) = place of the dead"
+   "parts": "mortu (dead) + -ary (place) = place of the dead",
+   "hook": "MORTUARY: quiet guests, cold drawers, a label on each toe."
   },
   {
    "w": "rigor-mortis",
@@ -7980,7 +8113,8 @@
    ],
    "root": "mort · death",
    "clue": "The stiffening that follows death",
-   "parts": "rigor (stiffness) + mort (death) + -is = stiffness of death"
+   "parts": "rigor (stiffness) + mort (death) + -is = stiffness of death",
+   "hook": "RIGID-mortis: the corpse is stiff as an ironing board."
   },
   {
    "w": "amortise",
@@ -8014,7 +8148,8 @@
    ],
    "root": "mort · death",
    "clue": "To kill off a debt bit by bit",
-   "parts": "a- (to) + mort (death) + -ise (make) = bring to death"
+   "parts": "a- (to) + mort (death) + -ise (make) = bring to death",
+   "hook": "A-MORTgage-ise: nibble the mortgage to death, month by month."
   },
   {
    "w": "post-mortem",
@@ -8048,7 +8183,8 @@
    ],
    "root": "mort · death",
    "clue": "An exam carried out after death",
-   "parts": "post- (after) + mort (death) + -em = after death"
+   "parts": "post- (after) + mort (death) + -em = after death",
+   "hook": "POST-MORTEM: the doctor's visit after it's too late."
   },
   {
    "w": "mortician",
@@ -8077,7 +8213,8 @@
    ],
    "root": "mort · death",
    "clue": "Professional who cares for the dead",
-   "parts": "mort (death) + -ician (expert) = death expert"
+   "parts": "mort (death) + -ician (expert) = death expert",
+   "hook": "Mor-TICIAN: like a beauTICIAN, but his clients never complain."
   },
   {
    "w": "immortalise",
@@ -8115,7 +8252,8 @@
    ],
    "root": "mort · death",
    "clue": "Make famous so a name never dies",
-   "parts": "im- (not) + mort (death) + -alise (make) = make deathless"
+   "parts": "im- (not) + mort (death) + -alise (make) = make deathless",
+   "hook": "IMMORTAL-ise: carved in marble, his silly hat lives forever."
   },
   {
    "w": "mortification",
@@ -8162,7 +8300,8 @@
    ],
    "root": "mort · death",
    "clue": "Shame so deep you wish you were dead",
-   "parts": "mort (death) + -ific (making) + -ation = a making dead"
+   "parts": "mort (death) + -ific (making) + -ation = a making dead",
+   "hook": "MORTI-fication: trousers down on stage, wishing you were dead."
   },
   {
    "w": "memento-mori",
@@ -8196,7 +8335,8 @@
    ],
    "root": "mori · to die",
    "clue": "A keepsake reminding you that you must die",
-   "parts": "memento (remember) + mori (to die) = remember you must die"
+   "parts": "memento (remember) + mori (to die) = remember you must die",
+   "hook": "MEMENTO-mori: a souvenir skull that says \"one day, you.\""
   },
   {
    "w": "lucid",
@@ -8251,7 +8391,8 @@
    ],
    "root": "luc · light",
    "clue": "Clear as light; easy to follow",
-   "parts": "luc (light) + -id = full of light"
+   "parts": "luc (light) + -id = full of light",
+   "hook": "LUCY'D explain it, and even the dog understood: LUCID."
   },
   {
    "w": "elucidate",
@@ -8306,7 +8447,8 @@
    ],
    "root": "luc · light",
    "clue": "To shed light on; make clear",
-   "parts": "e- (out) + luc (light) + -idate (make) = bring into light"
+   "parts": "e- (out) + luc (light) + -idate (make) = bring into light",
+   "hook": "E-LUCY-DATE: Lucy explains exactly why our date went wrong."
   },
   {
    "w": "pellucid",
@@ -8365,7 +8507,8 @@
    ],
    "root": "luc · light",
    "clue": "Light passes right through it; crystal clear",
-   "parts": "pel- (through) + luc (light) + -id = light right through"
+   "parts": "pel- (through) + luc (light) + -id = light right through",
+   "hook": "POOL-ucid: a pool so clear you can count the tiles."
   },
   {
    "w": "translucent",
@@ -8404,7 +8547,8 @@
    ],
    "root": "luc · shine, light",
    "clue": "Lets light pass, but blurs the view",
-   "parts": "trans- (through) + luc (shine) + -ent = shining through"
+   "parts": "trans- (through) + luc (shine) + -ent = shining through",
+   "hook": "Trans-LOO-cent: frosted loo window, light gets in, faces don't."
   },
   {
    "w": "luminous",
@@ -8451,7 +8595,8 @@
    ],
    "root": "lumin · light",
    "clue": "Full of light; glowing",
-   "parts": "lumin (light) + -ous (full of) = full of light"
+   "parts": "lumin (light) + -ous (full of) = full of light",
+   "hook": "LOOM-inous: something green and glowing looms in the dark."
   },
   {
    "w": "luminary",
@@ -8502,7 +8647,8 @@
    ],
    "root": "lumin · light",
    "clue": "A shining light in their field",
-   "parts": "lumin (light) + -ary = a light, a lamp"
+   "parts": "lumin (light) + -ary = a light, a lamp",
+   "hook": "LUMIN-ary: so admired in her field, they ILLUMINate her statue."
   },
   {
    "w": "illuminati",
@@ -8535,7 +8681,8 @@
    ],
    "root": "lumin · light",
    "clue": "The supposedly enlightened ones with secret lore",
-   "parts": "il- (in) + lumin (light) + -ati (ones) = enlightened ones"
+   "parts": "il- (in) + lumin (light) + -ati (ones) = enlightened ones",
+   "hook": "Illumi-NUTTY: robed men who say they alone see the light."
   },
   {
    "w": "illustrious",
@@ -8582,7 +8729,8 @@
    ],
    "root": "lustr · light up",
    "clue": "Shining with fame for great deeds",
-   "parts": "il- (on) + lustr (light up) + -ious = lit up, brilliant"
+   "parts": "il- (on) + lustr (light up) + -ious = lit up, brilliant",
+   "hook": "ILLUSTR-ious: so admired they ILLUSTRate her on banknotes."
   },
   {
    "w": "luminescent",
@@ -8616,7 +8764,8 @@
    ],
    "root": "lumin · light",
    "clue": "Gives off cool light without heat",
-   "parts": "lumin (light) + -escent (becoming) = starting to glow"
+   "parts": "lumin (light) + -escent (becoming) = starting to glow",
+   "hook": "LUMIN-escent: the jellyfish glows like a lamp, yet stays cold."
   },
   {
    "w": "lustre",
@@ -8660,7 +8809,8 @@
    "gaps": [
     "Polishing restored the silver's soft shine and brought back all its original ___.",
     "Years of scandal robbed the brand of its former ___."
-   ]
+   ],
+   "hook": "LUST-re: a pearl so shiny you lust after it."
   },
   {
    "w": "verisimilitude",
@@ -8711,7 +8861,8 @@
    ],
    "root": "veri · true",
    "clue": "Looking like the truth; seeming real",
-   "parts": "veri (true) + simil (like) + -itude = likeness to truth"
+   "parts": "veri (true) + simil (like) + -itude = likeness to truth",
+   "hook": "VERY-SIMILAR-itude: the wax apple looks so real you bite."
   },
   {
    "w": "voir-dire",
@@ -8745,7 +8896,8 @@
    ],
    "root": "voir · true",
    "clue": "Truth-telling questions for would-be jurors",
-   "parts": "voir (true) + dire (to say) = to say the truth"
+   "parts": "voir (true) + dire (to say) = to say the truth",
+   "hook": "Voir-DEER: could a deer on the jury judge hunters fairly?"
   },
   {
    "w": "veracity",
@@ -8800,7 +8952,8 @@
    ],
    "root": "ver · true",
    "clue": "The quality of telling the truth",
-   "parts": "ver (true) + -acity (quality) = truthfulness"
+   "parts": "ver (true) + -acity (quality) = truthfulness",
+   "hook": "VERA-CITY: Vera's city, where nobody ever lies."
   },
   {
    "w": "verity",
@@ -8851,7 +9004,8 @@
    ],
    "root": "ver · true",
    "clue": "A truth held as a lasting principle",
-   "parts": "ver (true) + -ity (state) = trueness"
+   "parts": "ver (true) + -ity (state) = trueness",
+   "hook": "Don't ask VERITY about your haircut: she only speaks truth."
   },
   {
    "w": "aver",
@@ -8902,7 +9056,8 @@
    ],
    "root": "ver · true",
    "clue": "Declare to be true, firmly",
-   "parts": "a- (to) + ver (true) = affirm as true"
+   "parts": "a- (to) + ver (true) = affirm as true",
+   "hook": "A-VER: \"A FUR coat? It's fake, I swear!\""
   },
   {
    "w": "verdict",
@@ -8940,7 +9095,8 @@
    ],
    "root": "ver · true",
    "clue": "What a jury says is true",
-   "parts": "ver (true) + dict (said) = truly said"
+   "parts": "ver (true) + dict (said) = truly said",
+   "hook": "VERDICT: twelve people, one word: \"Guilty!\""
   },
   {
    "w": "veritable",
@@ -8978,7 +9134,8 @@
    ],
    "root": "verit · truth",
    "clue": "Truly deserving the name; real",
-   "parts": "verit (truth) + -able (fit for) = true, genuine"
+   "parts": "verit (truth) + -able (fit for) = true, genuine",
+   "hook": "VERY-TABLE: a very real mountain of food on the table."
   },
   {
    "w": "verily",
@@ -9015,7 +9172,8 @@
    ],
    "root": "ver · true",
    "clue": "Truly, in old-fashioned speech",
-   "parts": "ver (true) + -ily (in a way) = in truth"
+   "parts": "ver (true) + -ily (in a way) = in truth",
+   "hook": "VERY-ly: \"Verily, very truly, I love thee,\" says the knight."
   },
   {
    "w": "truism",
@@ -9061,7 +9219,8 @@
    ],
    "root": "tru · true",
    "clue": "So plainly right it's hardly worth saying",
-   "parts": "tru (true) + -ism = a mere truth"
+   "parts": "tru (true) + -ism = a mere truth",
+   "hook": "TRUE-ism: \"Water is wet.\" True, but why say it?"
   },
   {
    "w": "betrothed",
@@ -9099,7 +9258,8 @@
    ],
    "root": "troth · pledged faith",
    "clue": "The one you have pledged your faith to marry",
-   "parts": "be- (make) + troth (pledged faith) + -ed = pledged in faith"
+   "parts": "be- (make) + troth (pledged faith) + -ed = pledged in faith",
+   "hook": "\"BE TRUE. Here's a ring.\" Now we're BE-TROTHED."
   }
  ],
  "fakes": [

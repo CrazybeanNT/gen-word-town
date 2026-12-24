@@ -32,7 +32,8 @@
    ],
    "root": "zeit · time",
    "clue": "The spirit that marks a particular time",
-   "parts": "zeit (time) + geist (spirit) = spirit of the time"
+   "parts": "zeit (time) + geist (spirit) = spirit of the time",
+   "hook": "An era's GHOST: this zeit-GEIST wears flares and disco boots."
   },
   {
    "w": "schadenfreude",
@@ -75,7 +76,8 @@
    ],
    "root": "freude · joy",
    "clue": "Joy taken in another person's harm",
-   "parts": "schaden (harm) + freude (joy) = harm-joy"
+   "parts": "schaden (harm) + freude (joy) = harm-joy",
+   "hook": "SHADY-n-JOY: a shady little joy when your rival trips."
   },
   {
    "w": "angst",
@@ -139,7 +141,8 @@
    "gaps": [
     "Teenage poets fill notebooks with ___ about who they are and what life is for.",
     "Moving overseas for the first time filled her with an ___ she couldn't quite name or explain."
-   ]
+   ],
+   "hook": "ANG-ST: ANGry STomach at 3 a.m., no idea why."
   },
   {
    "w": "worldview",
@@ -177,7 +180,8 @@
    ],
    "root": "view · way of seeing",
    "clue": "Your way of seeing all of life",
-   "parts": "world + view (way of seeing) = view of the world"
+   "parts": "world + view (way of seeing) = view of the world",
+   "hook": "WORLD-VIEW: same rain: the farmer cheers, the bride weeps."
   },
   {
    "w": "gestalt",
@@ -204,7 +208,8 @@
    "gaps": [
     "Zooming in on one pixel tells you nothing; the ___ only appears when you step back and see the whole picture.",
     "Nobody in the band was exceptional alone, but the ___ of their sound together was something special."
-   ]
+   ],
+   "hook": "Ge-SALT: salt, flour, eggs: add them up, get cake."
   },
   {
    "w": "wanderlust",
@@ -234,7 +239,8 @@
    ],
    "root": "lust · desire",
    "clue": "A strong desire to roam far and wide",
-   "parts": "wander (roam) + lust (desire) = desire to roam"
+   "parts": "wander (roam) + lust (desire) = desire to roam",
+   "hook": "WANDER-LUST: passport by the bed, bag already packed."
   },
   {
    "w": "doppelganger",
@@ -272,7 +278,8 @@
    ],
    "root": "doppel · double",
    "clue": "Your double: a stranger who looks just like you",
-   "parts": "doppel (double) + ganger (goer) = double-goer"
+   "parts": "doppel (double) + ganger (goer) = double-goer",
+   "hook": "DOUBLE-ganger: your double just ordered your coffee."
   },
   {
    "w": "poltergeist",
@@ -310,7 +317,8 @@
    ],
    "root": "polter · make noise",
    "clue": "A ghost known for bangs and thrown things",
-   "parts": "polter (make noise) + geist (ghost) = noisy ghost"
+   "parts": "polter (make noise) + geist (ghost) = noisy ghost",
+   "hook": "PELTER-geist: a ghost pelting you with plates."
   },
   {
    "w": "earworm",
@@ -344,7 +352,8 @@
    ],
    "root": "worm · burrowing worm",
    "clue": "A tune that burrows into your head and stays",
-   "parts": "ear + worm (burrowing worm) = a worm in the ear"
+   "parts": "ear + worm (burrowing worm) = a worm in the ear",
+   "hook": "A WORM in your EAR, humming one chorus all day."
   },
   {
    "w": "kaput",
@@ -383,7 +392,8 @@
    "gaps": [
     "I plugged in the old toaster and it fizzed, sparked and went ___ for good.",
     "The washing machine is ___ again, so the whole family is hauling laundry to the laundromat."
-   ]
+   ],
+   "hook": "Ka-POOT: the car goes \"ka-poot\" and dies."
   },
   {
    "w": "kitsch",
@@ -443,7 +453,8 @@
    "gaps": [
     "Their lounge was a shrine to ___: plastic flamingos, a singing fish plaque and a velvet clown painting.",
     "Tourist shops sell mountains of ___, like snow globes and tea towels printed with koalas in sunglasses."
-   ]
+   ],
+   "hook": "KITSCH in the KITCHen: a singing plastic trout."
   },
   {
    "w": "ersatz",
@@ -491,7 +502,8 @@
    "gaps": [
     "The café served ___ coffee made from roasted chicory because real beans were impossible to get.",
     "The pie had ___ crab, really just fish paste dyed pink, and nobody was fooled."
-   ]
+   ],
+   "hook": "AIR-satz: coffee made of acorns and hot air."
   },
   {
    "w": "realpolitik",
@@ -530,7 +542,8 @@
    ],
    "root": "real · practical",
    "clue": "Politics of hard facts and power, not ideals",
-   "parts": "real (practical) + politik (politics) = practical politics"
+   "parts": "real (practical) + politik (politics) = practical politics",
+   "hook": "REAL-POLITICS: \"Forget ideals. We need their oil.\""
   },
   {
    "w": "leitmotif",
@@ -564,7 +577,8 @@
    ],
    "root": "leit · leading",
    "clue": "A guiding theme that keeps coming back",
-   "parts": "leit (leading) + motif (theme) = leading theme"
+   "parts": "leit (leading) + motif (theme) = leading theme",
+   "hook": "LIGHT-motif: lights dim, duh-dum, the shark's tune again."
   },
   {
    "w": "hinterland",
@@ -615,7 +629,8 @@
    ],
    "root": "hinter · behind",
    "clue": "The back country behind a coast or city",
-   "parts": "hinter (behind) + land (land) = land behind"
+   "parts": "hinter (behind) + land (land) = land behind",
+   "hook": "HINT-erland: just a hint of a town, miles inland."
   },
   {
    "w": "verboten",
@@ -670,7 +685,8 @@
    ],
    "root": "boten · bidden",
    "clue": "Bidden against by the rules: banned",
-   "parts": "ver- (away) + boten (bidden) = forbidden"
+   "parts": "ver- (away) + boten (bidden) = forbidden",
+   "hook": "Ver-BOAT-en: no boats, no swimming, no fun: forbidden!"
   },
   {
    "w": "putsch",
@@ -697,7 +713,8 @@
    "gaps": [
     "Soldiers stormed the radio station at dawn in a failed ___ that lasted barely a day.",
     "The general's ___ collapsed when the army refused to follow him and he fled the capital."
-   ]
+   ],
+   "hook": "When PUTSCH comes to shove, the generals grab the palace."
   },
   {
    "w": "diktat",
@@ -737,7 +754,8 @@
    "gaps": [
     "The new manager issued a ___ banning all talk about pay, and the staff weren't even consulted.",
     "The village hated the lord's ___ that every family hand over half its harvest, no questions asked."
-   ]
+   ],
+   "hook": "DIKTAT-or: the dictator's order, minus your opinion."
   },
   {
    "w": "bildungsroman",
@@ -767,7 +785,8 @@
    ],
    "root": "bildung · formation",
    "clue": "A novel about a youth being shaped by life",
-   "parts": "bildung (formation) + roman (novel) = formation novel"
+   "parts": "bildung (formation) + roman (novel) = formation novel",
+   "hook": "BUILDING-S-ROMAN: a novel that builds a boy into a man."
   },
   {
    "w": "wunderkind",
@@ -805,7 +824,8 @@
    ],
    "root": "wunder · wonder",
    "clue": "A wonder child, brilliant from a young age",
-   "parts": "wunder (wonder) + kind (child) = wonder child"
+   "parts": "wunder (wonder) + kind (child) = wonder child",
+   "hook": "WONDER-KID: chess champion at six, retired at nine."
   },
   {
    "w": "erstwhile",
@@ -852,7 +872,8 @@
    ],
    "root": "erst · first, formerly",
    "clue": "Of an earlier time; once but not now",
-   "parts": "erst (formerly) + while (time) = of former time"
+   "parts": "erst (formerly) + while (time) = of former time",
+   "hook": "ERST-WHILE: my FIRST husband, for a WHILE."
   },
   {
    "w": "henceforth",
@@ -895,7 +916,8 @@
    ],
    "root": "hence · from here",
    "clue": "From this point onward in time",
-   "parts": "hence (from here) + forth (onward) = from here on"
+   "parts": "hence (from here) + forth (onward) = from here on",
+   "hook": "HENS-FORTH: \"From now on, hens go first!\""
   },
   {
    "w": "hitherto",
@@ -934,7 +956,8 @@
    ],
    "root": "hither · to here",
    "clue": "Up to here in time; until now",
-   "parts": "hither (to here) + to (up to) = up to here"
+   "parts": "hither (to here) + to (up to) = up to here",
+   "hook": "HITHER-TO: the story up TO HERE... now turn the page."
   },
   {
    "w": "whence",
@@ -966,7 +989,8 @@
    "gaps": [
     "He asked the stranger ___ he had come, since nobody in the village recognised his accent.",
     "She walked back to the farm ___ she had run away as a girl, now fifty and ready to forgive."
-   ]
+   ],
+   "hook": "WHENCE: \"From WHERE came that smell?\" All eyes on Rex."
   },
   {
    "w": "wherewithal",
@@ -1004,7 +1028,8 @@
    ],
    "root": "withal · with it",
    "clue": "What you need to do it with: money, means",
-   "parts": "where (which) + withal (with it) = that with which"
+   "parts": "where (which) + withal (with it) = that with which",
+   "hook": "WHERE-WITH-ALL: where's the cash, with all these bills?"
   },
   {
    "w": "forthwith",
@@ -1055,7 +1080,8 @@
    ],
    "root": "forth · onward",
    "clue": "Going onward at once, with no delay",
-   "parts": "forth (onward) + with (along) = straight onward"
+   "parts": "forth (onward) + with (along) = straight onward",
+   "hook": "FORTH-WITH: go FORTH WITH that stinking bin. Now!"
   },
   {
    "w": "whither",
@@ -1082,7 +1108,8 @@
    "gaps": [
     "Lost at the crossroads, the pilgrims asked ___ the path would lead them.",
     "A shepherd watched the stag bolt into the mist, but could not tell ___ it was heading."
-   ]
+   ],
+   "hook": "WHITHER: \"WHERE TO, sir?\" asks the coachman."
   },
   {
    "w": "betwixt",
@@ -1116,7 +1143,8 @@
    ],
    "root": "twi · two",
    "clue": "Placed by two things, in the middle",
-   "parts": "be- (by) + twixt (twofold, two) = by the two"
+   "parts": "be- (by) + twixt (twofold, two) = by the two",
+   "hook": "Be-TWIX-t: caramel stuck between two Twix sticks."
   },
   {
    "w": "notwithstanding",
@@ -1154,7 +1182,8 @@
    ],
    "root": "withstand · oppose",
    "clue": "With this not opposing: in spite of it",
-   "parts": "not + withstand (oppose) + -ing = not opposing"
+   "parts": "not + withstand (oppose) + -ing = not opposing",
+   "hook": "NOT-with-STANDING: broken leg, can't stand, still won the race."
   },
   {
    "w": "albeit",
@@ -1180,7 +1209,8 @@
    "gaps": [
     "She won the race, ___ by only a hair's breadth.",
     "He agreed to help, ___ with a long sigh and a roll of his eyes."
-   ]
+   ],
+   "hook": "Al-BEE-it: a lovely picnic, although one bee came."
   },
   {
    "w": "berserk",
@@ -1232,7 +1262,8 @@
    "gaps": [
     "The toddler went ___ in the supermarket, screaming, kicking and hurling grapes down the aisle.",
     "The old Viking sagas describe warriors who went ___ and fought like wild animals, feeling no pain."
-   ]
+   ],
+   "hook": "BEAR-serk: a raging bear smashes up the whole bar."
   },
   {
    "w": "hustings",
@@ -1262,7 +1293,8 @@
    ],
    "root": "ting · assembly",
    "clue": "Assemblies where candidates court votes",
-   "parts": "hus (house) + ting (assembly) = house meeting"
+   "parts": "hus (house) + ting (assembly) = house meeting",
+   "hook": "HUSTLE-ings: politicians on stage, hustling for your vote."
   },
   {
    "w": "gainsay",
@@ -1304,7 +1336,8 @@
    ],
    "root": "gain · against",
    "clue": "Speak in opposition: deny or contradict",
-   "parts": "gain (against) + say (speak) = speak against"
+   "parts": "gain (against) + say (speak) = speak against",
+   "hook": "aGAINst-SAY: you say it's blue, he says it isn't."
   },
   {
    "w": "hapless",
@@ -1355,7 +1388,8 @@
    ],
    "root": "hap · luck",
    "clue": "With no luck at all",
-   "parts": "hap (luck) + -less (without) = without luck"
+   "parts": "hap (luck) + -less (without) = without luck",
+   "hook": "HAPPY-less: missed bus, flat tyre, bird poo. Poor chap."
   },
   {
    "w": "ransack",
@@ -1397,7 +1431,8 @@
    ],
    "root": "ran · house",
    "clue": "Search a house, wrecking as you go",
-   "parts": "ran (house) + sack (search) = search a house"
+   "parts": "ran (house) + sack (search) = search a house",
+   "hook": "RAN-SACK: they RAN in, filled a SACK, broke everything."
   },
   {
    "w": "mawkish",
@@ -1445,7 +1480,8 @@
    "gaps": [
     "The greeting card poem was so ___ it gave me a toothache: puppies, rainbows and weeping angels.",
     "The film's ___ ending, with violins and a tearful hug, made the whole cinema groan."
-   ]
+   ],
+   "hook": "MORE-KISS: more kisses, more tears, more violins. Yuck."
   },
   {
    "w": "thrall",
@@ -1497,7 +1533,8 @@
    "gaps": [
     "For years he lived in ___ to his charming, controlling boss, afraid to say no.",
     "The crowd stood in ___ as the magician made the elephant vanish, unable to look away."
-   ]
+   ],
+   "hook": "THRALL: one look from her and he'd CRAWL over glass."
   },
   {
    "w": "scathing",
@@ -1560,7 +1597,8 @@
    ],
    "root": "scath · harm",
    "clue": "Criticism so harsh it does harm",
-   "parts": "scath (harm) + -ing = harming"
+   "parts": "scath (harm) + -ing = harming",
+   "hook": "Like BATHING in acid: a S-CATHING review."
   },
   {
    "w": "midden",
@@ -1590,7 +1628,8 @@
    "gaps": [
     "Archaeologists dug into an ancient ___ and found oyster shells, bones and broken pots.",
     "The farmyard had a steaming ___ behind the barn where the dung was piled."
-   ]
+   ],
+   "hook": "HIDDEN in the MIDDEN: Viking bones, shells, one old shoe."
   },
   {
    "w": "gormless",
@@ -1636,7 +1675,8 @@
    ],
    "root": "gorm · heed, sense",
    "clue": "Lacking the sense to pay heed; dim",
-   "parts": "gorm (heed, sense) + -less (without) = without sense"
+   "parts": "gorm (heed, sense) + -less (without) = without sense",
+   "hook": "GORM-less: pushes a door marked \"pull\" for ten minutes."
   },
   {
    "w": "beseech",
@@ -1674,7 +1714,8 @@
    ],
    "root": "seech · seek",
    "clue": "Seek earnestly from someone; beg",
-   "parts": "be- (thoroughly) + seech (seek) = seek hard"
+   "parts": "be- (thoroughly) + seech (seek) = seek hard",
+   "hook": "Be-SCREECH: \"Pleeease!\" screeches the child at the ice-cream van."
   },
   {
    "w": "bequeath",
@@ -1713,7 +1754,8 @@
    ],
    "root": "queath · say, declare",
    "clue": "Declare who gets your things after death",
-   "parts": "be- (about) + queath (say) = declare (in a will)"
+   "parts": "be- (about) + queath (say) = declare (in a will)",
+   "hook": "BEQUEATH: Grandad's will left me his false TEETH."
   },
   {
    "w": "bemoan",
@@ -1760,7 +1802,8 @@
    ],
    "root": "moan · lament",
    "clue": "Lament over something; complain about it",
-   "parts": "be- (about) + moan (lament) = moan about"
+   "parts": "be- (about) + moan (lament) = moan about",
+   "hook": "Be-MOAN: moan, moan, moan about the price of cheese."
   },
   {
    "w": "forbear",
@@ -1803,7 +1846,8 @@
    ],
    "root": "bear · hold, carry",
    "clue": "Hold yourself away from doing it",
-   "parts": "for- (away) + bear (hold) = hold oneself away"
+   "parts": "for- (away) + bear (hold) = hold oneself away",
+   "hook": "FOUR-BEAR: four bears ahead. Hold back."
   },
   {
    "w": "beguile",
@@ -1846,7 +1890,8 @@
    ],
    "root": "guile · trickery",
    "clue": "Charm someone with trickery to deceive",
-   "parts": "be- (thoroughly) + guile (trickery) = trick fully"
+   "parts": "be- (thoroughly) + guile (trickery) = trick fully",
+   "hook": "She'll SMILE and be-GUILE you while lifting your watch."
   },
   {
    "w": "bedevil",
@@ -1884,7 +1929,8 @@
    ],
    "root": "devil · devil",
    "clue": "Plague like a demon, again and again",
-   "parts": "be- (affect) + devil (devil) = torment like a devil"
+   "parts": "be- (affect) + devil (devil) = torment like a devil",
+   "hook": "Be-DEVIL: a little devil keeps untying your shoelaces."
   },
   {
    "w": "beholden",
@@ -1922,7 +1968,8 @@
    ],
    "root": "hold · keep, bind",
    "clue": "Held in debt by a favour owed",
-   "parts": "be- (about) + hold (keep) + -en = held in debt"
+   "parts": "be- (about) + hold (keep) + -en = held in debt",
+   "hook": "Be-HOLDEN: he fixed my Holden; now I owe him."
   },
   {
    "w": "belittle",
@@ -1981,7 +2028,8 @@
    ],
    "root": "little · small",
    "clue": "Make it seem small and unimportant",
-   "parts": "be- (make) + little (small) = make small"
+   "parts": "be- (make) + little (small) = make small",
+   "hook": "Be-LITTLE: \"What a cute little job you've got.\" Ouch."
   },
   {
    "w": "forsake",
@@ -2019,7 +2067,8 @@
    ],
    "root": "sake · dispute, deny",
    "clue": "Deny and turn away from for good",
-   "parts": "for- (away) + sake (dispute) = renounce"
+   "parts": "for- (away) + sake (dispute) = renounce",
+   "hook": "For-SAKE: for goodness' sake, he left the dog behind!"
   },
   {
    "w": "wend",
@@ -2050,7 +2099,8 @@
    "gaps": [
     "The tourists ___ their way through the narrow alleys, stopping now and then at a bakery.",
     "After lunch, we ___ slowly homeward along the lazy river road, stopping for ice cream."
-   ]
+   ],
+   "hook": "WEND round the BEND: slow Wendy takes the winding road."
   },
   {
    "w": "wanton",
@@ -2094,7 +2144,8 @@
    "gaps": [
     "The vandals' ___ destruction of the playground, smashing swings for fun, outraged the neighbourhood.",
     "Smashing the empty bus shelter's windows was ___ vandalism, done purely out of spite."
-   ]
+   ],
+   "hook": "WONTON: hurling hot wontons at swans for no reason."
   },
   {
    "w": "uncouth",
@@ -2177,7 +2228,8 @@
    ],
    "root": "couth · known",
    "clue": "Unknown to polite ways; rude",
-   "parts": "un- (not) + couth (known) = unknown, strange"
+   "parts": "un- (not) + couth (known) = unknown, strange",
+   "hook": "UNCOUTH: picks his TOOTH with the bride's fork."
   },
   {
    "w": "steadfast",
@@ -2232,7 +2284,8 @@
    ],
    "root": "stead · place",
    "clue": "Fixed in its place; firmly loyal",
-   "parts": "stead (place) + fast (firm) = firm in place"
+   "parts": "stead (place) + fast (firm) = firm in place",
+   "hook": "STEADy and FAST-ened: storm or not, she won't budge."
   },
   {
    "w": "unkempt",
@@ -2282,7 +2335,8 @@
    ],
    "root": "kempt · combed",
    "clue": "Hair not combed; messy-looking",
-   "parts": "un- (not) + kempt (combed) = not combed"
+   "parts": "un- (not) + kempt (combed) = not combed",
+   "hook": "UN-KEPT: shirt untucked, hair wild, a bird's moved in."
   },
   {
    "w": "fulsome",
@@ -2349,7 +2403,8 @@
    ],
    "root": "ful · full",
    "clue": "Brimming over with praise; overdone",
-   "parts": "ful (full) + -some (tending to) = over-full"
+   "parts": "ful (full) + -some (tending to) = over-full",
+   "hook": "FULL-some: FULL of sugar: \"Oh genius! Oh radiant one!\""
   },
   {
    "w": "wizened",
@@ -2404,7 +2459,8 @@
    ],
    "root": "wizen · wither",
    "clue": "Withered and dried up by age",
-   "parts": "wizen (wither) + -ed = withered"
+   "parts": "wizen (wither) + -ed = withered",
+   "hook": "WIZARD-ened: an old wizard, wrinkled as a walnut."
   },
   {
    "w": "winsome",
@@ -2463,7 +2519,8 @@
    ],
    "root": "win · joy",
    "clue": "Full of delight; sweetly charming",
-   "parts": "win (OE wynn, joy) + -some (full of) = joyful"
+   "parts": "win (OE wynn, joy) + -some (full of) = joyful",
+   "hook": "WIN-SOME: that dimpled grin wins some hearts everywhere."
   },
   {
    "w": "ungainly",
@@ -2509,7 +2566,8 @@
    ],
    "root": "gain · handy, fit",
    "clue": "Not handy in movement; clumsy",
-   "parts": "un- (not) + gain (handy) + -ly = not handy"
+   "parts": "un- (not) + gain (handy) + -ly = not handy",
+   "hook": "Un-GAIN-ly: a giraffe on ice, gaining nothing but bruises."
   },
   {
    "w": "forlorn",
@@ -2572,7 +2630,8 @@
    ],
    "root": "lorn · lost",
    "clue": "Utterly lost and left; sad and alone",
-   "parts": "for- (completely) + lorn (lost) = utterly lost"
+   "parts": "for- (completely) + lorn (lost) = utterly lost",
+   "hook": "Left on the LAWN in the rain: a for-LORN teddy."
   },
   {
    "w": "wayward",
@@ -2635,7 +2694,8 @@
    ],
    "root": "way · away",
    "clue": "Turned off the right path; hard to steer",
-   "parts": "way (away) + ward (turned) = turned away"
+   "parts": "way (away) + ward (turned) = turned away",
+   "hook": "WAY-ward: goes his own WAY, never toward school."
   },
   {
    "w": "kith",
@@ -2666,7 +2726,8 @@
    "gaps": [
     "At the funeral, all his ___ and kin gathered, from the oldest cousins to the street neighbours.",
     "She moved overseas and left behind her ___ and kin, the neighbours and relatives of a lifetime."
-   ]
+   ],
+   "hook": "KITH: a lisped \"KISS\" hello for your friends and neighbours."
   },
   {
    "w": "kindred",
@@ -2713,7 +2774,8 @@
    ],
    "root": "kin · family",
    "clue": "Of one family; alike in nature",
-   "parts": "kin (family) + -red (state) = family bond"
+   "parts": "kin (family) + -red (state) = family bond",
+   "hook": "KIN-DREAD: my kin and I both dread mornings."
   },
   {
    "w": "thane",
@@ -2748,7 +2810,8 @@
    "gaps": [
     "In medieval Scotland, the ___ held a tract of land from the king and led men in his name.",
     "The king rewarded the brave ___ with a manor and a hundred acres of farmland."
-   ]
+   ],
+   "hook": "\"THANKS for the land, my king,\" says the THANE."
   },
   {
    "w": "churlish",
@@ -2827,7 +2890,8 @@
    ],
    "root": "churl · low-born man",
    "clue": "Mean-spirited and rude, as if low-born",
-   "parts": "churl (low-born man) + -ish (like) = like a churl"
+   "parts": "churl (low-born man) + -ish (like) = like a churl",
+   "hook": "C-HURL-ish: given a present, he HURLS it back."
   },
   {
    "w": "hearth",
@@ -2858,7 +2922,8 @@
    "gaps": [
     "We gathered around the ___, toasting marshmallows and warming our hands on a winter night.",
     "The ___ was swept clean of ashes each morning before the maid lit the new fire."
-   ]
+   ],
+   "hook": "HEART-h: the fire at the HEART of the home."
   },
   {
    "w": "bairn",
@@ -2898,7 +2963,8 @@
    "gaps": [
     "The Edinburgh nurse rocked the wee ___ to sleep and hummed an old lullaby.",
     "In her Glasgow accent, Granny called every little child a 'wee ___' and slipped them biscuits."
-   ]
+   ],
+   "hook": "BARE-n: a wee bare toddler escaping the bath."
   },
   {
    "w": "hussy",
@@ -2945,7 +3011,8 @@
    "gaps": [
     "Gossips in the 1950s called her a ___ for wearing red lipstick and dancing with strangers.",
     "The old novel's heroine was scolded as a brazen ___ after she answered back to the vicar."
-   ]
+   ],
+   "hook": "HUSSY: \"Hush! See? She winked at the vicar!\""
   },
   {
    "w": "husbandry",
@@ -2983,7 +3050,8 @@
    ],
    "root": "hus · house",
    "clue": "Care of a farm, as a householder's job",
-   "parts": "hus (house) + band (dweller) + -ry = householder's work"
+   "parts": "hus (house) + band (dweller) + -ry = householder's work",
+   "hook": "HUSBAND-ry: the husband's out feeding pigs and planting cabbages."
   },
   {
    "w": "moot",
@@ -3019,7 +3087,8 @@
    "gaps": [
     "Whether the shop should open on Sundays is now ___, since the council has banned it anyway.",
     "The argument over who to invite is ___: the venue only holds ten people, so the list is fixed."
-   ]
+   ],
+   "hook": "MOO-t: arguing about the gate after the cow's gone."
   },
   {
    "w": "kinsman",
@@ -3057,7 +3126,8 @@
    ],
    "root": "kin · family",
    "clue": "A man of your own family",
-   "parts": "kin (family) + -s + man = man of the family"
+   "parts": "kin (family) + -s + man = man of the family",
+   "hook": "KIN'S-MAN: a man with your family's enormous nose."
   },
   {
    "w": "fen",
@@ -3101,7 +3171,8 @@
    "gaps": [
     "Mist hung over the flat, soggy ___, where reeds grew and boots sank into the black mud.",
     "Drained for farmland, the East Anglian ___ was once a wet wilderness of reeds and eels."
-   ]
+   ],
+   "hook": "FEN: land so wet that even the HEN wears wellies."
   },
   {
    "w": "moorland",
@@ -3140,7 +3211,8 @@
    ],
    "root": "moor · wasteland",
    "clue": "Wild open wasteland up high, all heather",
-   "parts": "moor (wasteland) + land = wasteland country"
+   "parts": "moor (wasteland) + land = wasteland country",
+   "hook": "MORE-LAND: more land, more heather, more wind, no houses."
   },
   {
    "w": "knoll",
@@ -3180,7 +3252,8 @@
    "gaps": [
     "We spread the picnic rug on a grassy ___ with a view of the entire valley.",
     "The cottage sat on a small round ___, just high enough to stay dry when the creek flooded."
-   ]
+   ],
+   "hook": "KNOLL: what a MOLE calls a mountain."
   },
   {
    "w": "heath",
@@ -3220,7 +3293,8 @@
    "gaps": [
     "Gorse and low scrub covered the open ___, where ponies grazed and skylarks sang.",
     "Highwaymen once lurked on the lonely ___ outside London, waiting for coaches on the road."
-   ]
+   ],
+   "hook": "HEATH: HEATHer up to your knees, and wind."
   },
   {
    "w": "bracken",
@@ -3251,7 +3325,8 @@
    "gaps": [
     "We pushed through shoulder-high ___ that turned rusty orange every autumn and hid the hiking trail.",
     "Deer hid in the dying brown ___ on the hillside, and you only spotted them when they moved."
-   ]
+   ],
+   "hook": "BRACKEN: tall ferns CRACKLIN' as something comes closer."
   },
   {
    "w": "gloaming",
@@ -3302,7 +3377,8 @@
    ],
    "root": "gloam · twilight glow",
    "clue": "The fading glow at day's end",
-   "parts": "gloam (twilight) + -ing = twilight time"
+   "parts": "gloam (twilight) + -ing = twilight time",
+   "hook": "GLOWING, going, gone: the sky in the GLOAMING."
   },
   {
    "w": "copse",
@@ -3337,7 +3413,8 @@
    "gaps": [
     "Too small to call a forest, the ___ of six oaks still shaded the cattle at noon.",
     "The deer slipped into the ___ at the field's edge, hidden among a handful of birch."
-   ]
+   ],
+   "hook": "COPS in the COPSE: police hiding behind six trees."
   },
   {
    "w": "hedgerow",
@@ -3371,7 +3448,8 @@
    ],
    "root": "row · line",
    "clue": "A long line of bushes along a field",
-   "parts": "hedge (bush fence) + row (line) = a line of hedge"
+   "parts": "hedge (bush fence) + row (line) = a line of hedge",
+   "hook": "HEDGE-ROW: a row of hedge, full of hedgehogs."
   },
   {
    "w": "thicket",
@@ -3410,7 +3488,8 @@
    ],
    "root": "thick · dense",
    "clue": "A close-packed tangle of bushes",
-   "parts": "thick (dense) + -et (group) = dense growth"
+   "parts": "thick (dense) + -et (group) = dense growth",
+   "hook": "THICK-et: bushes so thick the ball never came back."
   },
   {
    "w": "eventide",
@@ -3453,7 +3532,8 @@
    ],
    "root": "tide · time",
    "clue": "The time when day ends, in old poems",
-   "parts": "even (evening) + tide (time) = evening time"
+   "parts": "even (evening) + tide (time) = evening time",
+   "hook": "EVEN-TIDE: even the tide goes quiet as evening falls."
   },
   {
    "w": "maelstrom",
@@ -3520,7 +3600,8 @@
    ],
    "root": "mael · grinding",
    "clue": "A grinding, swirling stream; wild chaos",
-   "parts": "mael (grind) + strom (stream) = grinding stream"
+   "parts": "mael (grind) + strom (stream) = grinding stream",
+   "hook": "MAIL-STORM: ten thousand letters whirling; the postman's sinking."
   },
   {
    "w": "poppycock",
@@ -3559,7 +3640,8 @@
    "gaps": [
     "'That's absolute ___!' he snorted, tossing the ridiculous newspaper aside.",
     "Don't believe a word of that ___: nobody ever grew a tree from a coin."
-   ]
+   ],
+   "hook": "POPPY-COCK: \"A cockerel made of poppies? Rubbish!\""
   },
   {
    "w": "foist",
@@ -3594,7 +3676,8 @@
    "gaps": [
     "Stop trying to ___ your old sofa on me; I told you I don't want it.",
     "The salesman tried to ___ a pricey warranty on every customer who walked in."
-   ]
+   ],
+   "hook": "He HOISTS his ugly sofa into your van: FOISTED!"
   },
   {
    "w": "filibuster",
@@ -3616,7 +3699,8 @@
    "gaps": [
     "To block the vote, the senator staged a ___ and spoke for eleven hours, reading from a cookbook.",
     "The council meeting dragged on because one member began a ___, talking until midnight so no vote could happen."
-   ]
+   ],
+   "hook": "FILL-i-BUSTER: fill nine hours reading recipes, bust the bill."
   },
   {
    "w": "bumpkin",
@@ -3668,7 +3752,8 @@
    "gaps": [
     "The city kids laughed at the ___ in gumboots who had never seen an escalator.",
     "He played the country ___ in the film, gaping at skyscrapers and tripping over his own boots."
-   ]
+   ],
+   "hook": "BUMPKIN: a PUMPKIN farmer, bumping into every city escalator."
   },
   {
    "w": "loiter",
@@ -3712,7 +3797,8 @@
    "gaps": [
     "Signs in the carpark said not to ___ there, and the guard moved on the teenagers hanging about doing nothing.",
     "Please don't ___ outside the shop after closing: either buy something or go home."
-   ]
+   ],
+   "hook": "LOITER: \"LATER, later,\" he says, leaning on the lamp post."
   },
   {
    "w": "furlough",
@@ -3760,7 +3846,8 @@
    "gaps": [
     "The soldier was granted a week's ___ and caught the first train home to see his wife.",
     "The airline sent half its staff on unpaid ___ while planes sat idle."
-   ]
+   ],
+   "hook": "FUR-LOW: the soldier's home, lying low with the cat."
   },
   {
    "w": "brackish",
@@ -3799,7 +3886,8 @@
    ],
    "root": "brack · salty",
    "clue": "Somewhat salty, like an estuary's water",
-   "parts": "brack (salty) + -ish (somewhat) = somewhat salty"
+   "parts": "brack (salty) + -ish (somewhat) = somewhat salty",
+   "hook": "BRACK-ish: \"Blech! This river tastes of sea.\""
   },
   {
    "w": "boorish",
@@ -3886,7 +3974,8 @@
    ],
    "root": "boor · farmer",
    "clue": "Rough-mannered, like a crude farmhand",
-   "parts": "boor (farmer) + -ish (like) = like a farmer"
+   "parts": "boor (farmer) + -ish (like) = like a farmer",
+   "hook": "BOAR-ish: eats like a wild boar, burps hello."
   },
   {
    "w": "uproar",
@@ -3953,7 +4042,8 @@
    ],
    "root": "roar · stir up",
    "clue": "A stirring-up: loud public protest",
-   "parts": "up (up) + roar (Dutch roer, stir) = a stirring up"
+   "parts": "up (up) + roar (Dutch roer, stir) = a stirring up",
+   "hook": "UP-ROAR: the whole crowd gets UP and ROARS."
   },
   {
    "w": "kvetch",
@@ -3992,7 +4082,8 @@
    "gaps": [
     "My uncle will ___ about the weather, the traffic and the price of coffee all through dinner.",
     "Every Monday the staff room fills with people who ___ about the boss and never do anything about it."
-   ]
+   ],
+   "hook": "KVETCH: \"FETCH my tea! Too hot! Too cold! My back!\""
   },
   {
    "w": "schlep",
@@ -4031,7 +4122,8 @@
    "gaps": [
     "I had to ___ three suitcases up four flights of stairs because the lift was broken.",
     "Why ___ to the other side of town for a loaf of bread when there's a bakery next door?"
-   ]
+   ],
+   "hook": "SCHLEP: a sofa, six flights, groaning on every STEP."
   },
   {
    "w": "shtick",
@@ -4061,7 +4153,8 @@
    "gaps": [
     "The comedian's ___ of pretending to be a nervous accountant got laughs at first but felt stale by the tenth show.",
     "Grumpy waiters are the restaurant's ___: part of the act, insulting customers and winning tips."
-   ]
+   ],
+   "hook": "SHTICK: he STICKS to it: same hat, same duck joke."
   },
   {
    "w": "schmooze",
@@ -4105,7 +4198,8 @@
    "gaps": [
     "At the networking night, he did nothing but ___ with directors, smiling and flattering to land a job.",
     "She hated to ___ the rich donors, laughing at their jokes and pouring champagne to win their money."
-   ]
+   ],
+   "hook": "SCHMOOZE: free BOOZE and \"Darling, I love your work!\""
   },
   {
    "w": "schmaltz",
@@ -4152,7 +4246,8 @@
    "gaps": [
     "The film was pure ___: slow-motion hugs, violin swells and a dying grandmother's last words.",
     "I like a love song, but this one is so full of ___ that I gag on the chorus."
-   ]
+   ],
+   "hook": "SCHMALTZ: a slow WALTZ, a dying puppy, violins."
   },
   {
    "w": "chutzpah",
@@ -4208,7 +4303,8 @@
    "gaps": [
     "It takes real ___ to borrow a friend's car, return it empty and then ask for a loan.",
     "She had the ___ to walk into the CEO's office uninvited and ask for a promotion."
-   ]
+   ],
+   "hook": "HOOTS-pah: breaks your window, then sells you a new one."
   },
   {
    "w": "dreck",
@@ -4247,7 +4343,8 @@
    "gaps": [
     "I spent two hours in front of the telly, watching worthless ___ and wondering where my night went.",
     "The garage sale was full of broken toys and cracked plates, nothing but ___."
-   ]
+   ],
+   "hook": "DRECK: what a WRECK of a film. Bin it."
   },
   {
    "w": "shtetl",
@@ -4281,7 +4378,8 @@
    ],
    "root": "shtet · town",
    "clue": "A little Jewish town of old Eastern Europe",
-   "parts": "shtet (town) + -l (little) = little town"
+   "parts": "shtet (town) + -l (little) = little town",
+   "hook": "SHTETL: SETTLE in a small Jewish town, fiddler included."
   },
   {
    "w": "klutz",
@@ -4312,7 +4410,8 @@
    "gaps": [
     "I'm such a ___: I tripped over the dog and spilled soup on the boss.",
     "The ___ at the party knocked over a cake, a lamp and a waiter in one go."
-   ]
+   ],
+   "hook": "KLUTZ: KLUNK, KLATTER, \"Sorry!\""
   },
   {
    "w": "mensch",
@@ -4338,7 +4437,8 @@
    "gaps": [
     "He's a real ___: he stayed late to help a stranger fix a flat tyre and refused any thanks.",
     "Everyone at the office called her a ___ for quietly covering a colleague's shift when his baby was sick."
-   ]
+   ],
+   "hook": "MENSCH: MENDS your fence, refuses money, brings soup."
   },
   {
    "w": "mercurial",
@@ -4389,7 +4489,8 @@
    ],
    "root": "mercur · swift messenger god",
    "clue": "Changeable, as if born under the swift planet",
-   "parts": "mercur (Mercury) + -ial (of) = born under Mercury"
+   "parts": "mercur (Mercury) + -ial (of) = born under Mercury",
+   "hook": "MERCURY-al: moods like a thermometer: up, down, up."
   },
   {
    "w": "jovial",
@@ -4452,7 +4553,8 @@
    ],
    "root": "jov · Jove, planet Jupiter",
    "clue": "Cheerful, as if born under the planet Jupiter",
-   "parts": "jov (Jove, Jupiter) + -ial (of) = born under Jupiter"
+   "parts": "jov (Jove, Jupiter) + -ial (of) = born under Jupiter",
+   "hook": "JO-vial: jolly Jo laughs until her belly wobbles."
   },
   {
    "w": "saturnine",
@@ -4503,7 +4605,8 @@
    ],
    "root": "saturn · slow, cold planet",
    "clue": "Gloomy, as if born under the cold, slow planet",
-   "parts": "saturn (Saturn) + -ine (of) = born under Saturn"
+   "parts": "saturn (Saturn) + -ine (of) = born under Saturn",
+   "hook": "SAT-ur-NINE: sat alone since nine, glaring at the wall."
   },
   {
    "w": "protean",
@@ -4558,7 +4661,8 @@
    ],
    "root": "prote · Proteus, shape-shifting god",
    "clue": "Takes many shapes, like the shifting sea god",
-   "parts": "prote (Proteus) + -an (like) = like Proteus"
+   "parts": "prote (Proteus) + -an (like) = like Proteus",
+   "hook": "Pro-TEA-n: he can turn into tea, a tree, a tiger."
   },
   {
    "w": "stentorian",
@@ -4613,7 +4717,8 @@
    ],
    "root": "stentor · herald with huge voice",
    "clue": "Loud as the herald who outshouted fifty men",
-   "parts": "stentor (Stentor) + -ian (like) = like Stentor's voice"
+   "parts": "stentor (Stentor) + -ian (like) = like Stentor's voice",
+   "hook": "Sten-ROAR-ian: his whisper is a roar that rattles windows."
   },
   {
    "w": "mnemonic",
@@ -4651,7 +4756,8 @@
    ],
    "root": "mnemon · mindful",
    "clue": "A trick that helps keep something in mind",
-   "parts": "mnemon (mindful) + -ic (of) = for being mindful"
+   "parts": "mnemon (mindful) + -ic (of) = for being mindful",
+   "hook": "\"Never Eat Soggy Weetbix\": north, east, south, west. MNEMONIC!"
   },
   {
    "w": "sisyphean",
@@ -4694,7 +4800,8 @@
    ],
    "root": "sisyph · Sisyphus, endless boulder-pusher",
    "clue": "Like pushing a boulder uphill forever",
-   "parts": "sisyph (Sisyphus) + -ean (like) = like Sisyphus's task"
+   "parts": "sisyph (Sisyphus) + -ean (like) = like Sisyphus's task",
+   "hook": "SIS-yphean: Sis folds laundry; more laundry appears. Forever."
   },
   {
    "w": "tantalise",
@@ -4741,7 +4848,8 @@
    ],
    "root": "tantal · Tantalus, ever-thirsty king",
    "clue": "Dangle what stays just out of reach",
-   "parts": "tantal (Tantalus) + -ise (make) = treat like Tantalus"
+   "parts": "tantal (Tantalus) + -ise (make) = treat like Tantalus",
+   "hook": "TANTRUM-lise: dangle the lolly, snatch it back. Tantrum!"
   },
   {
    "w": "bacchanalian",
@@ -4787,7 +4895,8 @@
    ],
    "root": "bacch · Bacchus, wine god",
    "clue": "Wild and boozy, like the wine god's feasts",
-   "parts": "bacch (Bacchus) + -analian (of his festival) = of his revels"
+   "parts": "bacch (Bacchus) + -analian (of his festival) = of his revels",
+   "hook": "BACK-CANAL-ian: woke up back on the canal, wearing grapes."
   },
   {
    "w": "herculean",
@@ -4838,7 +4947,8 @@
    ],
    "root": "hercul · Hercules, strongman hero",
    "clue": "Fit for the strongman hero's twelve labours",
-   "parts": "hercul (Hercules) + -ean (like) = like Hercules' labours"
+   "parts": "hercul (Hercules) + -ean (like) = like Hercules' labours",
+   "hook": "HERCULES-ean: one man, one fridge, nine flights of stairs."
   },
   {
    "w": "promethean",
@@ -4885,7 +4995,8 @@
    ],
    "root": "prometh · Prometheus, fire-stealing Titan",
    "clue": "Bold and inventive, like the Titan who stole fire",
-   "parts": "prometh (Prometheus) + -ean (like) = like Prometheus"
+   "parts": "prometh (Prometheus) + -ean (like) = like Prometheus",
+   "hook": "PROMETHEUS stole the gods' fire: now that's a bright idea."
   },
   {
    "w": "chimerical",
@@ -4944,7 +5055,8 @@
    ],
    "root": "chimer · Chimera, patchwork monster",
    "clue": "As unreal as a lion-goat-snake monster",
-   "parts": "chimer (Chimera) + -ical (like) = like the Chimera"
+   "parts": "chimer (Chimera) + -ical (like) = like the Chimera",
+   "hook": "Chi-MERRY-cal: a merry plan to ride unicorns to work."
   },
   {
    "w": "hermetic",
@@ -4987,7 +5099,8 @@
    ],
    "root": "herme · Hermes, legendary alchemist",
    "clue": "Sealed tight, the way alchemists sealed jars",
-   "parts": "herme (Hermes Trismegistus) + -tic (of) = of Hermes' art"
+   "parts": "herme (Hermes Trismegistus) + -tic (of) = of Hermes' art",
+   "hook": "HERMIT-ic: a hermit in a jam jar, lid screwed tight."
   },
   {
    "w": "halcyon",
@@ -5023,7 +5136,8 @@
    "gaps": [
     "She remembered the ___ summers of her childhood, long golden days by the lake with no worries.",
     "Looking back, those years before the war were the ___ days of the town, calm, bright and prosperous."
-   ]
+   ],
+   "hook": "HAL-SEA-on: Hal, the sea, that one perfect summer."
   },
   {
    "w": "odyssey",
@@ -5061,7 +5175,8 @@
    ],
    "root": "odyss · Odysseus, wandering hero",
    "clue": "A long trip like the Greek hero's voyage home",
-   "parts": "odyss (Odysseus) + -ey (story of) = the tale of Odysseus"
+   "parts": "odyss (Odysseus) + -ey (story of) = the tale of Odysseus",
+   "hook": "ODD-yssey: odd ships, odd monsters, ten years getting home."
   },
   {
    "w": "cassandra",
@@ -5097,7 +5212,8 @@
    "gaps": [
     "Everyone ignored the engineer's warnings about the faulty bridge, and she felt like a ___ until it cracked.",
     "The scientist, a modern ___, warned for decades about the coming flood, and no one listened."
-   ]
+   ],
+   "hook": "Cas-SANDRA: Sandra says the roof's falling. Nobody looks up."
   },
   {
    "w": "aphrodisiac",
@@ -5131,7 +5247,8 @@
    ],
    "root": "aphrodis · Aphrodite, love goddess",
    "clue": "Stirs desire, the love goddess's gift",
-   "parts": "aphrodis (Aphrodite) + -iac (of) = of Aphrodite"
+   "parts": "aphrodis (Aphrodite) + -iac (of) = of Aphrodite",
+   "hook": "Aphro-DIZZY-ac: one oyster, two candles, dizzy with desire."
   },
   {
    "w": "hector",
@@ -5179,7 +5296,8 @@
    "gaps": [
     "The coach would ___ the youngest players, barking and sneering until they cried on the bench.",
     "Don't ___ the waiter just because the soup is cold; ask nicely instead of shouting."
-   ]
+   ],
+   "hook": "HECK-tor: \"What the HECK are you doing? Faster!\""
   },
   {
    "w": "narcissist",
@@ -5218,7 +5336,8 @@
    ],
    "root": "narciss · youth who loved his reflection",
    "clue": "Gazes adoringly at their own reflection",
-   "parts": "narciss (Narcissus) + -ist (one who) = one like Narcissus"
+   "parts": "narciss (Narcissus) + -ist (one who) = one like Narcissus",
+   "hook": "Nar-SIS-sist: my sis kisses her own mirror goodnight."
   },
   {
    "w": "adonis",
@@ -5248,7 +5367,8 @@
    "gaps": [
     "The lifeguard was a tanned ___, and every head on the beach turned as he strolled by.",
     "She joked that her husband was no ___, but he had the kindest face in the world."
-   ]
+   ],
+   "hook": "A-DON-is: Don is so handsome that waitresses drop trays."
   },
   {
    "w": "draconian",
@@ -5299,7 +5419,8 @@
    ],
    "root": "dracon · Draco, harsh Athenian lawgiver",
    "clue": "Harsh as old Athens' death-for-everything laws",
-   "parts": "dracon (Draco) + -ian (like) = like Draco's laws"
+   "parts": "dracon (Draco) + -ian (like) = like Draco's laws",
+   "hook": "DRAGON-ian: \"One minute late? Feed him to the dragon!\""
   },
   {
    "w": "chauvinist",
@@ -5329,7 +5450,8 @@
    ],
    "root": "chauvin · Chauvin, blindly loyal soldier",
    "clue": "Like a blind patriot, but for men over women",
-   "parts": "chauvin (N. Chauvin) + -ist (one like) = a blind partisan"
+   "parts": "chauvin (N. Chauvin) + -ist (one like) = a blind partisan",
+   "hook": "SHOW-vinist: \"SHOW me a woman who can park,\" he snorts."
   },
   {
    "w": "maverick",
@@ -5381,7 +5503,8 @@
    "gaps": [
     "The ___ chef ignored every rule of French cooking and made his own bold dishes, and critics loved it.",
     "While the rest of the board voted the safe way, the ___ went his own way and backed a risky start-up."
-   ]
+   ],
+   "hook": "Mave-RICK: the herd goes left; Rick goes right."
   },
   {
    "w": "machiavellian",
@@ -5432,7 +5555,8 @@
    ],
    "root": "machiavell · Machiavelli, ruthless power writer",
    "clue": "Scheming for power like The Prince's author",
-   "parts": "machiavell (Machiavelli) + -ian (like) = like Machiavelli"
+   "parts": "machiavell (Machiavelli) + -ian (like) = like Machiavelli",
+   "hook": "Machia-VILLAIN: a villain who smiles, schemes and climbs."
   },
   {
    "w": "luddite",
@@ -5475,7 +5599,8 @@
    ],
    "root": "ludd · Ned Ludd, machine wrecker",
    "clue": "Smashes, or shuns, the new machines",
-   "parts": "ludd (Ned Ludd) + -ite (follower) = follower of Ludd"
+   "parts": "ludd (Ned Ludd) + -ite (follower) = follower of Ludd",
+   "hook": "Lud-LIGHT: \"A light bulb? Witchcraft! Pass me a candle.\""
   },
   {
    "w": "bowdlerise",
@@ -5513,7 +5638,8 @@
    ],
    "root": "bowdler · prudish Shakespeare editor",
    "clue": "Cut the rude bits, as he did to Shakespeare",
-   "parts": "bowdler (Thomas Bowdler) + -ise (do) = edit like Bowdler"
+   "parts": "bowdler (Thomas Bowdler) + -ise (do) = edit like Bowdler",
+   "hook": "BAWDY-lerise: bawdy bits out, \"Oh, sugar!\" in."
   },
   {
    "w": "martinet",
@@ -5553,7 +5679,8 @@
    "gaps": [
     "The sergeant was a ___ who inspected our beds with a ruler and punished one crooked sheet.",
     "Our old headmaster was a ___, ordering silent corridors and polished shoes, with no exceptions."
-   ]
+   ],
+   "hook": "MARTIN-et: Sergeant Martin inspects your socks at dawn."
   },
   {
    "w": "quisling",
@@ -5596,7 +5723,8 @@
    "gaps": [
     "When the army occupied the town, a local officer became a ___ and handed neighbours over to the enemy.",
     "The villagers spat at the ___ who had helped the invaders and given them the names of rebels."
-   ]
+   ],
+   "hook": "QUIZZED by the invaders, he happily gave names: QUISLING."
   },
   {
    "w": "gerrymander",
@@ -5630,7 +5758,8 @@
    ],
    "root": "gerry · governor who rigged a map",
    "clue": "Redraw voting maps for gain, as that governor did",
-   "parts": "gerry (Gerry) + mander (salamander) = Gerry-salamander"
+   "parts": "gerry (Gerry) + mander (salamander) = Gerry-salamander",
+   "hook": "GERRY-MEANDER: Gerry's voting border meanders round every rival."
   },
   {
    "w": "pyrrhic",
@@ -5659,7 +5788,8 @@
    ],
    "root": "pyrrh · Pyrrhus, king who won at huge loss",
    "clue": "A win that costs the winner nearly everything",
-   "parts": "pyrrh (Pyrrhus) + -ic (like) = like Pyrrhus's victory"
+   "parts": "pyrrh (Pyrrhus) + -ic (like) = like Pyrrhus's victory",
+   "hook": "PYRE-ic: you've won the castle, and it's on fire."
   },
   {
    "w": "quixotic",
@@ -5722,7 +5852,8 @@
    ],
    "root": "quixot · Don Quixote, deluded knight",
    "clue": "Noble but mad, like tilting at windmills",
-   "parts": "quixot (Don Quixote) + -ic (like) = like Quixote"
+   "parts": "quixot (Don Quixote) + -ic (like) = like Quixote",
+   "hook": "QUICK-sotic: \"QUICK, charge the giants!\" Sir, that's a windmill."
   },
   {
    "w": "malapropism",
@@ -5760,7 +5891,8 @@
    ],
    "root": "malaprop · Mrs Malaprop, word-mangler",
    "clue": "A word slip like hers: 'allegory on the Nile'",
-   "parts": "malaprop (Mrs Malaprop) + -ism (habit) = her word slips"
+   "parts": "malaprop (Mrs Malaprop) + -ism (habit) = her word slips",
+   "hook": "MAL-A-PROP: the wrong word props in: \"dancing the flamingo\"."
   },
   {
    "w": "pollyanna",
@@ -5800,7 +5932,8 @@
    "gaps": [
     "Even when the roof leaked and the dog ran off, the ___ just said it could be worse.",
     "Don't be such a ___: the project is three months late, and 'it'll all work out' isn't a plan."
-   ]
+   ],
+   "hook": "POLLY-ANNA: \"The house flooded? Lovely, an indoor pool!\""
   },
   {
    "w": "utopian",
@@ -5855,7 +5988,8 @@
    ],
    "root": "utop · More's 'no-place' ideal island",
    "clue": "Dreaming of a perfect island that is nowhere",
-   "parts": "utop (Utopia: no-place) + -ian (of) = of no-place"
+   "parts": "utop (Utopia: no-place) + -ian (of) = of no-place",
+   "hook": "YOU-topian: \"You'll all share and nobody will argue!\" Sure."
   },
   {
    "w": "lilliputian",
@@ -5905,7 +6039,8 @@
    ],
    "root": "lilliput · land of tiny people",
    "clue": "Tiny, like the people Gulliver met",
-   "parts": "lilliput (Lilliput) + -ian (of) = of Lilliput"
+   "parts": "lilliput (Lilliput) + -ian (of) = of Lilliput",
+   "hook": "Lilli-PUT-ian: PUT Lilli in your pocket; she fits."
   },
   {
    "w": "lothario",
@@ -5952,7 +6087,8 @@
    "gaps": [
     "The office ___ flirted with every new employee and had a different date each Friday.",
     "Everyone warned her about the old ___ who charmed women, then dropped them within a week."
-   ]
+   ],
+   "hook": "Lo-THERE-io: \"Hello THERE,\" he purrs, to every woman."
   },
   {
    "w": "gargantuan",
@@ -6011,7 +6147,8 @@
    ],
    "root": "gargantua · Rabelais's giant",
    "clue": "Huge, fit for the French tale's giant king",
-   "parts": "gargantua (Gargantua) + -n = huge as Gargantua"
+   "parts": "gargantua (Gargantua) + -n = huge as Gargantua",
+   "hook": "GARG-antuan: a giant GARGling the whole lake."
   },
   {
    "w": "serendipity",
@@ -6054,7 +6191,8 @@
    ],
    "root": "serendip · land of the lucky-finding princes",
    "clue": "Happy chance finds, like those tale princes made",
-   "parts": "serendip (Serendip) + -ity (quality) = the princes' knack"
+   "parts": "serendip (Serendip) + -ity (quality) = the princes' knack",
+   "hook": "Seren-DIP-ity: DIP into an old coat, find fifty dollars."
   },
   {
    "w": "pander",
@@ -6093,7 +6231,8 @@
    "gaps": [
     "Politicians sometimes ___ to the crowd, promising whatever the shouting voters want to hear.",
     "A good parent won't ___ to a child's every whim, handing over lollies to stop the tantrum."
-   ]
+   ],
+   "hook": "PANDA-r: the panda whines, so you feed it more cake."
   },
   {
    "w": "svengali",
@@ -6128,7 +6267,8 @@
    "gaps": [
     "The pushy manager acted like a ___ to the young singer, picking her songs, clothes and even her friends.",
     "Under the spell of a ___, the shy dancer did whatever her coach decided, even when she disagreed."
-   ]
+   ],
+   "hook": "SVEN-gali: Sven picks her songs, clothes and friends."
   },
   {
    "w": "laconic",
@@ -6191,7 +6331,8 @@
    ],
    "root": "lacon · Laconia, home of Sparta",
    "clue": "Sparing with words, as its people famously were",
-   "parts": "lacon (Laconia) + -ic (like) = like a Laconian"
+   "parts": "lacon (Laconia) + -ic (like) = like a Laconian",
+   "hook": "LACK-onic: he lacks words. \"Good trip?\" \"Yep.\""
   },
   {
    "w": "spartan",
@@ -6250,7 +6391,8 @@
    ],
    "root": "spart · Sparta, austere Greek city",
    "clue": "Bare and tough, like that soldier-city's life",
-   "parts": "spart (Sparta) + -an (of) = of Sparta"
+   "parts": "spart (Sparta) + -an (of) = of Sparta",
+   "hook": "SPAR-tan: a SPARse room: one bed, one blanket, no pillow."
   },
   {
    "w": "sybarite",
@@ -6297,7 +6439,8 @@
    ],
    "root": "sybar · Sybaris, luxury-loving city",
    "clue": "Lives for luxury, like that pampered Greek city",
-   "parts": "sybar (Sybaris) + -ite (person of) = a man of Sybaris"
+   "parts": "sybar (Sybaris) + -ite (person of) = a man of Sybaris",
+   "hook": "SIP-a-rite: sips champagne in a bath of milk."
   },
   {
    "w": "bedlam",
@@ -6357,7 +6500,8 @@
    "gaps": [
     "When the school bell rang, the corridor turned to ___, with shrieks, slammed lockers and stampeding feet.",
     "It was ___ in the kitchen on Christmas Eve, with kids yelling, pots boiling over and the dog barking."
-   ]
+   ],
+   "hook": "BED-LAMB: forty lambs jumping on the beds."
   },
   {
    "w": "meander",
@@ -6396,7 +6540,8 @@
    "gaps": [
     "The slow river will ___ through the farmland for miles, curving back on itself in lazy loops.",
     "On Sundays we ___ through the market with no plan, stopping wherever something catches our eye."
-   ]
+   ],
+   "hook": "ME-AND-HER: me and her, strolling nowhere in particular."
   },
   {
    "w": "shanghai",
@@ -6435,7 +6580,8 @@
    "gaps": [
     "Don't let them ___ you into running the school fete; they'll tell you it's just for an hour.",
     "Old sailors told tales of publicans who would ___ drunk men and ship them off to sea."
-   ]
+   ],
+   "hook": "\"Just hold this rope...\" and now you're sailing to SHANGHAI."
   },
   {
    "w": "bunkum",
@@ -6479,7 +6625,8 @@
    "gaps": [
     "That miracle diet is utter ___: you cannot lose ten kilos in a weekend by drinking tea.",
     "The ad's promise that a magic bracelet cures backache is complete ___."
-   ]
+   ],
+   "hook": "BUNK-um: tall tales told from the top bunk."
   },
   {
    "w": "byzantine",
@@ -6534,7 +6681,8 @@
    ],
    "root": "byzant · Byzantium, scheming empire",
    "clue": "Tangled like the old Eastern empire's court",
-   "parts": "byzant (Byzantium) + -ine (of) = of Byzantium"
+   "parts": "byzant (Byzantium) + -ine (of) = of Byzantium",
+   "hook": "Biz-ANT-ine: tax rules tangled like an ants' nest."
   },
   {
    "w": "stygian",
@@ -6580,7 +6728,8 @@
    ],
    "root": "styg · Styx, underworld river",
    "clue": "Dark as the river of the underworld",
-   "parts": "styg (Styx) + -ian (of) = of the Styx"
+   "parts": "styg (Styx) + -ian (of) = of the Styx",
+   "hook": "STY-gian: a pitch-dark pigsty, no torch, something breathing."
   },
   {
    "w": "sardonic",
@@ -6636,7 +6785,8 @@
    "gaps": [
     "His ___ smile and dry 'Great job, genius' made it clear he was mocking my burnt toast.",
     "She gave a ___ laugh when the boss said the free pizza would make up for the pay cut."
-   ]
+   ],
+   "hook": "SARD-onic: \"Lovely hotel,\" he sneers, packed in like a SARDine."
   },
   {
    "w": "maudlin",
@@ -6680,7 +6830,8 @@
    "gaps": [
     "After three drinks he turned ___, crying about his old dog and the girl who got away.",
     "The ___ drunk at the end of the bar wept into his beer about his lost youth."
-   ]
+   ],
+   "hook": "MAUD-lin: Maud sobs into her sherry: \"Nobody loves Maud.\""
   },
   {
    "w": "tawdry",
@@ -6731,7 +6882,8 @@
    ],
    "root": "awdry · St Audrey's fair lace",
    "clue": "Cheap and showy, like trinkets at a saint's fair",
-   "parts": "t- (Saint) + awdry (Audrey) = St Audrey's (lace)"
+   "parts": "t- (Saint) + awdry (Audrey) = St Audrey's (lace)",
+   "hook": "TORE-dry: the cheap sequin dress tore before it dried."
   },
   {
    "w": "philistine",
@@ -6771,7 +6923,8 @@
    "gaps": [
     "The ___ yawned through the opera, called the gallery 'a waste of space' and went to the pub.",
     "Only a ___ would use a priceless old painting as a dartboard."
-   ]
+   ],
+   "hook": "PHIL-istine: Phil uses the masterpiece as a dartboard."
   },
   {
    "w": "jeremiad",
@@ -6830,7 +6983,8 @@
    ],
    "root": "jeremi · Jeremiah, weeping prophet",
    "clue": "A long lament, like the weeping prophet's",
-   "parts": "jeremi (Jeremiah) + -ad (song of) = a Jeremiah lament"
+   "parts": "jeremi (Jeremiah) + -ad (song of) = a Jeremiah lament",
+   "hook": "JEREMY-ad: Jeremy moans for an hour about modern bread."
   },
   {
    "w": "jezebel",
@@ -6865,7 +7019,8 @@
    "gaps": [
     "In the old story, the scheming queen was cast as a wicked ___, plotting behind the king's back.",
     "The gossip columnist branded her a ___ for flirting, lying and stealing her sister's boyfriend."
-   ]
+   ],
+   "hook": "Jeze-BELL: wedding bells ring; she's stealing the groom."
   },
   {
    "w": "prodigal",
@@ -6920,7 +7075,8 @@
    ],
    "root": "prodig · squander",
    "clue": "Spends wildly, like the son in the parable",
-   "parts": "prodig (squander) + -al (given to) = given to squandering"
+   "parts": "prodig (squander) + -al (given to) = given to squandering",
+   "hook": "PROD-igal: buys a PRODuct daily: gold toaster, diamond dog lead."
   },
   {
    "w": "mammon",
@@ -6964,7 +7120,8 @@
    "gaps": [
     "The preacher warned that those who worship ___ end up serving gold instead of people.",
     "He gave up his high-paying job, tired of chasing ___ and wanting a life with meaning."
-   ]
+   ],
+   "hook": "MAM-MON: \"MAM! MONey! More money!\""
   },
   {
    "w": "shibboleth",
@@ -6990,7 +7147,8 @@
    "gaps": [
     "The soldier's accent was a ___ that exposed him; he couldn't pronounce the password's tricky sound.",
     "In some clubs, knowing the secret handshake is a ___ that proves you belong."
-   ]
+   ],
+   "hook": "Say \"SHIBBOLETH\" our way, or you're not one of us."
   },
   {
    "w": "solomonic",
@@ -7041,7 +7199,8 @@
    ],
    "root": "solomon · wise king of Israel",
    "clue": "As wise as the king who'd split the baby",
-   "parts": "solomon (King Solomon) + -ic (like) = like Solomon"
+   "parts": "solomon (King Solomon) + -ic (like) = like Solomon",
+   "hook": "SOLOMON-ic: two mums, one baby, one very wise king."
   },
   {
    "w": "behemoth",
@@ -7081,7 +7240,8 @@
    "gaps": [
     "The shipping ___ blocked the entire harbour, towering over the tugboats like a floating skyscraper.",
     "The cargo ship was a ___, longer than three football fields and so heavy it took six tugs to turn."
-   ]
+   ],
+   "hook": "Be-HE-MOTH: a moth so big he ate the wardrobe."
   },
   {
    "w": "nadir",
@@ -7128,7 +7288,8 @@
    "gaps": [
     "Having lost his job, his home and his dog in one month, he hit the ___ of his life.",
     "Our team's ___ came in the 0-10 loss, the worst moment of a dreadful season."
-   ]
+   ],
+   "hook": "NAY-DEER: no deer, no food, no fire. Rock bottom."
   },
   {
    "w": "zenith",
@@ -7176,7 +7337,8 @@
    "gaps": [
     "At the ___ of her career, she sold out stadiums on five continents.",
     "At noon the sun reaches its ___, directly overhead, before sliding down."
-   ]
+   ],
+   "hook": "ZEN-ith: perfectly ZEN, right at the top of the mountain."
   },
   {
    "w": "elixir",
@@ -7215,7 +7377,8 @@
    "gaps": [
     "The travelling salesman claimed his bottled ___ could cure baldness, gout and heartbreak.",
     "In the fairy tale the witch brewed a magic ___ that gave the king eternal youth."
-   ]
+   ],
+   "hook": "E-LICKS-ir: one lick cures warts, gout and sadness."
   },
   {
    "w": "talisman",
@@ -7255,7 +7418,8 @@
    "gaps": [
     "She kept a lucky coin as a ___ and rubbed it before every exam.",
     "The soldier carried his daughter's ribbon as a ___, believing it would keep him safe."
-   ]
+   ],
+   "hook": "Talis-MAN: a tiny tin man in your pocket for luck."
   },
   {
    "w": "garble",
@@ -7299,7 +7463,8 @@
    "gaps": [
     "The bad phone line seemed to ___ every word, so the message came out as nonsense.",
     "Don't ___ the instructions when you pass them on: one wrong step ruins the recipe."
-   ]
+   ],
+   "hook": "GARGLE the message and it comes out GARBLED."
   },
   {
    "w": "alchemy",
@@ -7334,7 +7499,8 @@
    "gaps": [
     "Medieval scholars spent years practising ___, mixing lead and mercury in hope of making gold.",
     "It was pure ___: the chef turned stale bread and a few eggs into a magical dessert."
-   ]
+   ],
+   "hook": "AL-CHEM-y: Al's CHEMistry set: lead in, gold out, allegedly."
   },
   {
    "w": "almanac",
@@ -7373,7 +7539,8 @@
    "gaps": [
     "The farmer checked his ___ for the tides, the full moon and next month's likely weather.",
     "Our grandfather's well-thumbed ___ lists sunrise times, planting dates and rainfall forecasts for each year."
-   ]
+   ],
+   "hook": "ALL-MAN-ac: all a man needs: tides, moons, planting dates."
   },
   {
    "w": "alcove",
@@ -7412,7 +7579,8 @@
    "gaps": [
     "A small desk sat in the ___ by the window, tucked away from the rest of the room.",
     "The statue stood in a shallow ___ in the wall, lit by a single lamp."
-   ]
+   ],
+   "hook": "AL-COVE: Al's cosy cove in the wall, with cushions."
   },
   {
    "w": "kismet",
@@ -7452,7 +7620,8 @@
    "gaps": [
     "When our paths crossed in a foreign airport after ten years, we called it ___.",
     "Was it ___ or coincidence, she wondered, that she met her husband at the one party she nearly skipped?"
-   ]
+   ],
+   "hook": "KISS-MET: the day they met, they kissed. Fate!"
   },
   {
    "w": "minaret",
@@ -7474,7 +7643,8 @@
    "gaps": [
     "The call to prayer drifted from the tall ___ beside the old mosque.",
     "We climbed the spiral stairs of the mosque's ___ for a view over the whole old city."
-   ]
+   ],
+   "hook": "MIN-aret: a ten-MINute climb up the mosque's thin tower."
   },
   {
    "w": "juggernaut",
@@ -7513,7 +7683,8 @@
    "gaps": [
     "Once the fan club got going, the campaign became an unstoppable ___ that flattened every critic.",
     "The truck, a hundred-tonne ___, thundered down the highway and nobody dared stand in its way."
-   ]
+   ],
+   "hook": "Jugger-NOT: a huge lorry that will NOT stop."
   },
   {
    "w": "pundit",
@@ -7561,7 +7732,8 @@
    "gaps": [
     "Every Sunday a TV ___ gives his opinion on who will win the grand final, and is often wrong.",
     "The football ___ predicted a win, then explained on the radio why he'd been wrong."
-   ]
+   ],
+   "hook": "PUN-dit: paid to make puns about football on telly."
   },
   {
    "w": "cushy",
@@ -7608,7 +7780,8 @@
    ],
    "root": "cush · khush, pleasant",
    "clue": "A job so pleasant it's barely work",
-   "parts": "cush (Hindi khush: pleasant) + -y = pleasant, easy"
+   "parts": "cush (Hindi khush: pleasant) + -y = pleasant, easy",
+   "hook": "CUSHion-y: paid to test cushions. What a job!"
   },
   {
    "w": "satrap",
@@ -7643,7 +7816,8 @@
    "gaps": [
     "The Persian king appointed a ___ to rule the distant province and send him taxes.",
     "The emperor feared the ___ in the far province, who had grown rich and might break away."
-   ]
+   ],
+   "hook": "SAT-TRAP: he SAT ruling his province, TRAPped under the emperor."
   },
   {
    "w": "doolally",
@@ -7703,7 +7877,8 @@
    "gaps": [
     "Three days stuck in the caravan with the kids and the rain, and I was going completely ___.",
     "Grandpa swears he saw a kangaroo on the bus, and Gran thinks he's gone ___."
-   ]
+   ],
+   "hook": "DOO-LALLY: singing \"doo-la-la\" to the letterbox."
   },
   {
    "w": "pukka",
@@ -7747,7 +7922,8 @@
    "gaps": [
     "That's a ___ chip shop: crisp batter, fresh fish and chips cooked just right.",
     "He gave me a ___ recipe for curry, straight from his grandmother in Mumbai, the real thing."
-   ]
+   ],
+   "hook": "PUCKER up and kiss it: PUKKA, the real thing."
   },
   {
    "w": "mandarin",
@@ -7786,7 +7962,8 @@
    "gaps": [
     "The ___ in the ministry spent thirty years behind a desk, and held more power than the minister.",
     "In imperial China, a ___ was a powerful official who passed gruelling exams to serve the emperor."
-   ]
+   ],
+   "hook": "MANDARIN: the top official peels an orange while ministers wait."
   },
   {
    "w": "chintzy",
@@ -7829,7 +8006,8 @@
    ],
    "root": "chintz · chhint, printed cotton",
    "clue": "Cheap and gaudy, like loud flowery cotton",
-   "parts": "chintz (Hindi chhint: printed cotton) + -y (like) = gaudy"
+   "parts": "chintz (Hindi chhint: printed cotton) + -y (like) = gaudy",
+   "hook": "CHINTZY: plastic flowers from someone too tight for real ones."
   },
   {
    "w": "mogul",
@@ -7868,7 +8046,8 @@
    "gaps": [
     "The film ___ owned six studios and could make or break any actor's career.",
     "Starting from one corner shop, she became a property ___ with a skyline of towers."
-   ]
+   ],
+   "hook": "Mo-GULL: the seagull who owns every chip shop."
   },
   {
    "w": "pariah",
@@ -7912,7 +8091,8 @@
    "gaps": [
     "After the cheating scandal he became a ___, and nobody at school would sit with him.",
     "The village treated the thief as a ___, and no one would speak to him, trade with him or even meet his eye."
-   ]
+   ],
+   "hook": "They avoid the PARIAH like a PIRANHA in the pool."
   },
   {
    "w": "kowtow",
@@ -7959,7 +8139,8 @@
    ],
    "root": "kow · knock",
    "clue": "Grovel, knocking your head to the floor",
-   "parts": "kow (Chinese ke: knock) + tow (tou: head) = knock the head"
+   "parts": "kow (Chinese ke: knock) + tow (tou: head) = knock the head",
+   "hook": "COW-TOW: towing the boss's cow, bowing all the way."
   },
   {
    "w": "taboo",
@@ -8007,7 +8188,8 @@
    "gaps": [
     "In some families, talking about money at the dinner table is ___, though no one made it a rule.",
     "Eating beef is ___ in many places where cattle are sacred, and offering it is a social disaster."
-   ]
+   ],
+   "hook": "Ta-BOO: say it and the whole room boos."
   },
   {
    "w": "boondocks",
@@ -8059,7 +8241,8 @@
    "gaps": [
     "They live way out in the ___, a two-hour drive from the nearest shop or petrol station.",
     "Our grandparents' farm is in the ___: dirt roads, no phone signal and one pub."
-   ]
+   ],
+   "hook": "Boon-DOCKS: no docks, no shops, one suspicious goat."
   },
   {
    "w": "amok",
@@ -8094,7 +8277,8 @@
    "gaps": [
     "The puppy ran ___ through the house, chewing shoes and knocking over lamps.",
     "At the sale the crowd went ___, pushing, grabbing and screaming over a toaster."
-   ]
+   ],
+   "hook": "A-MUCK: pigs loose in the wedding tent, muck everywhere."
   },
   {
    "w": "apparatchik",
@@ -8137,7 +8321,8 @@
    ],
    "root": "apparat · apparatus, machine",
    "clue": "A loyal cog in the party machine",
-   "parts": "apparat (machine) + -chik (man of) = a machine man"
+   "parts": "apparat (machine) + -chik (man of) = a machine man",
+   "hook": "Apparat-CHICK: a chick who cheeps whatever the party says."
   },
   {
    "w": "tycoon",
@@ -8172,7 +8357,8 @@
    "gaps": [
     "The shipping ___ owned a fleet of tankers, three islands and a yacht the size of a block.",
     "From a small chain of kiosks he built an empire and became a retail ___."
-   ]
+   ],
+   "hook": "TIE-COON: a raccoon in a tie who owns nine banks."
   },
   {
    "w": "honcho",
@@ -8224,7 +8410,8 @@
    "gaps": [
     "Who's the head ___ around here? I want to speak to the boss, not the receptionist.",
     "The new ___ at the studio fired half the staff on his first day."
-   ]
+   ],
+   "hook": "HONK-cho: one honk of his horn and everyone jumps."
   },
   {
    "w": "intelligentsia",
@@ -8267,7 +8454,8 @@
    ],
    "root": "intellig · understand",
    "clue": "A society's thinking, educated class",
-   "parts": "intellig (understand) + -entsia (-ence) = the understanding"
+   "parts": "intellig (understand) + -entsia (-ence) = the understanding",
+   "hook": "INTELLIGENT-sia: INTELLIGENT people, one café, forty opinions."
   },
   {
    "w": "kahuna",
@@ -8302,7 +8490,8 @@
    "gaps": [
     "You'll need the approval of the big ___ upstairs before this project goes ahead.",
     "At the surf club, the big ___ is the old president, and nothing happens without his say."
-   ]
+   ],
+   "hook": "Big KAHUNA: the giant TUNA all the other fish obey."
   },
   {
    "w": "galah",
@@ -8346,7 +8535,8 @@
    "gaps": [
     "A pink-and-grey ___ squawked from the gum tree, then dropped to the lawn to nibble seed.",
     "Stop acting like a ___ and put your hat on before you walk out into the sun."
-   ]
+   ],
+   "hook": "Ga-LAH: a pink parrot upside down, singing \"la la la\"."
   },
   {
    "w": "dilettante",
@@ -8397,7 +8587,8 @@
    ],
    "root": "dilett · delight",
    "clue": "Dabbles just for the delight of it",
-   "parts": "dilett (delight) + -ante (one who) = one who delights"
+   "parts": "dilett (delight) + -ante (one who) = one who delights",
+   "hook": "Dilet-AUNTIE: Auntie tried ukulele, then pottery, then neither."
   },
   {
    "w": "imbroglio",
@@ -8439,7 +8630,8 @@
    ],
    "root": "broglio · tangle",
    "clue": "A messy, awkward tangle of a situation",
-   "parts": "im- (in) + broglio (tangle) = in a tangle"
+   "parts": "im- (in) + broglio (tangle) = in a tangle",
+   "hook": "Im-BROLLY-o: forty brollies and one bride jammed in a doorway."
   },
   {
    "w": "peccadillo",
@@ -8493,7 +8685,8 @@
    ],
    "root": "peccad · sin",
    "clue": "Just a tiny sin, easily forgiven",
-   "parts": "peccad (sin) + -illo (little) = a little sin"
+   "parts": "peccad (sin) + -illo (little) = a little sin",
+   "hook": "PECK-adillo: the armadillo only pecked one crumb off your cake."
   },
   {
    "w": "grandee",
@@ -8564,7 +8757,8 @@
    ],
    "root": "grande · great",
    "clue": "A great noble, or anyone of high rank",
-   "parts": "grande (great) = a great noble of Spain"
+   "parts": "grande (great) = a great noble of Spain",
+   "hook": "GRAND-ee: grand hat, grand horse, grand opinion of himself."
   },
   {
    "w": "chiaroscuro",
@@ -8589,7 +8783,8 @@
    ],
    "root": "chiaro · clear, light",
    "clue": "Light set against dark in a painting",
-   "parts": "chiaro (light) + scuro (dark) = light-dark"
+   "parts": "chiaro (light) + scuro (dark) = light-dark",
+   "hook": "Chiar-OBSCURO: half her face candlelit, half OBSCURED."
   },
   {
    "w": "bravado",
@@ -8636,7 +8831,8 @@
    ],
    "root": "brav · bold",
    "clue": "Boldness put on show, often to hide fear",
-   "parts": "brav (bold) + -ado (show of) = a show of boldness"
+   "parts": "brav (bold) + -ado (show of) = a show of boldness",
+   "hook": "BRAVE-ado: \"Sharks? Ha!\" he says, knees knocking."
   },
   {
    "w": "cognoscenti",
@@ -8683,7 +8879,8 @@
    ],
    "root": "cognosc · know",
    "clue": "Those in the know about a field",
-   "parts": "cognosc (know) + -enti (those who) = those who know"
+   "parts": "cognosc (know) + -enti (those who) = those who know",
+   "hook": "Cogno-SCENT-i: they can name the wine by SCENT alone."
   },
   {
    "w": "fiasco",
@@ -8731,7 +8928,8 @@
    "gaps": [
     "The birthday party was a ___: the cake collapsed, the guest of honour got lost and the music broke.",
     "Our school concert ended in ___ when the stage collapsed and the lights fused mid-song."
-   ]
+   ],
+   "hook": "Fi-ASK-o: don't ASK. The cake exploded; the groom ran."
   },
   {
    "w": "bravura",
@@ -8790,7 +8988,8 @@
    ],
    "root": "brav · brave, bold",
    "clue": "A daring, dazzling show of skill",
-   "parts": "brav (brave) + -ura (quality) = boldness, spirit"
+   "parts": "brav (brave) + -ura (quality) = boldness, spirit",
+   "hook": "BRAVO-ra: no hands, no notes, perfect solo. Bravo!"
   },
   {
    "w": "aficionado",
@@ -8832,7 +9031,8 @@
    ],
    "root": "aficion · fondness",
    "clue": "A keen fan with a real fondness for a thing",
-   "parts": "aficion (fondness) + -ado (one made) = one made fond"
+   "parts": "aficion (fondness) + -ado (one made) = one made fond",
+   "hook": "A-FISH-ionado: a fish fan who knows every carp by name."
   }
  ],
  "fakes": [
