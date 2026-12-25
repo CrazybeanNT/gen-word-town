@@ -91,11 +91,13 @@ function chimney(g, x, y, z, h) { box(g, x, y - z, 3, 3, h, PAPER); top(g, x, y 
 var ROOF = [RED, BLUE, YELLOW, TREE, YELLOW];
 var SPECIAL = {
   radio: function (g, T, R, lit) { // loqui, to speak
-    var hh = 44 + 12 * T;
-    ln(g, [-22, 2, -13, -hh, -4, 8]); ln(g, [-19.5, -hh * 0.25, -6.5, -hh * 0.25 + 4, -17, -hh * 0.5, -9, -hh * 0.5 + 3, -15, -hh * 0.75]);
-    add(g, 'lb', 'M' + X(g, -21) + ' ' + Y(g, -hh - 3) + arcTo(g, 9, 1, -5, -hh - 3) + 'M' + X(g, -27) + ' ' + Y(g, -hh - 5) + arcTo(g, 15, 1, 1, -hh - 5));
-    add(g, RED, el(g, -13, -hh, 3.5, 3.5)); if (lit) g.lit += el(g, -13, -hh, 2.2, 2.2); // the warning light on top
-    var b = [10, 2, 14, 13]; box(g, 10, 2, 14, 13, 16, PAPER); wl(g, b, 0.7, 0, 7, 12); wl(g, b, 0.3, 5, 6, 7, lit); hip(g, 10, 2, 14, 13, 16, 11, R, 2);
+    var hh = 40 + 11 * T, h = 15, mx = 14, my = -h - 5, b = [2, 2, 15, 13], c = cor(2, 2, 15, 13), i, d = '';
+    box(g, 2, 2, 15, 13, h, PAPER); wl(g, b, 0.75, 0, 7, 11); wl(g, b, 0.3, 5, 7, 6, lit); wr(g, b, 0.5, 5, 12, 6, lit); // a flat-roofed studio, a wide window on the desk
+    add(g, RED, el(g, c.Lx + 22.5, c.Ly + 22.5 * K - 14, 1.8, 1.8)); // on air
+    top(g, 2, 2, 15, 13, h, R); for (i = 1; i < 4; i++) d += pl(g, [c.Fx + i * 6.5, c.Fy - i * 6.5 * K - h + 4, c.Fx + i * 6.5, c.Fy - i * 6.5 * K - h + 10]); add(g, 'ln', d); // vents under the eaves
+    ln(g, [mx - 9, my + 2, mx, my - hh, mx + 9, my + 8]); ln(g, [mx - 6.5, my - hh * 0.25, mx + 6.5, my - hh * 0.25 + 4, mx - 4, my - hh * 0.5, mx + 4, my - hh * 0.5 + 3, mx - 2, my - hh * 0.75]); // the mast stands on the roof
+    add(g, 'lb', 'M' + X(g, mx - 8) + ' ' + Y(g, my - hh - 3) + arcTo(g, 9, 1, mx + 8, my - hh - 3) + 'M' + X(g, mx - 14) + ' ' + Y(g, my - hh - 5) + arcTo(g, 15, 1, mx + 14, my - hh - 5));
+    add(g, RED, el(g, mx, my - hh, 3.5, 3.5)); if (lit) g.lit += el(g, mx, my - hh, 2.2, 2.2); // the warning light on top
   },
   clock: function (g, T, R, lit) { // chron, time
     var hh = 34 + 12 * T, b = [0, -9, 13, 13];
@@ -138,6 +140,10 @@ var SPECIAL = {
     ln(g, [sx + 3, sy + 3 * K - 9, sx + 15, sy + 15 * K - 9]); ln(g, [sx + 3, sy + 3 * K - 5, sx + 15, sy + 15 * K - 5]);
     gable(g, 0, 0, a, a - 3, h, 13, R, PAPER, 3); chimney(g, -6, -6, h + 8, 16);
     add(g, PAPER, el(g, -4, -h - 38, 5, 5) + el(g, 3, -h - 47, 4, 4));
+    var wx = c.Fx + (a - 3) * 1.5, wy = c.Fy - (a - 3) * 1.5 * K - h * 0.42, ex = wx + 16, ey = c.Fy - (a - 3) * 1.5 * K + 9, i, d = ''; // the printed sheet runs out of the wall, down to the stack
+    add(g, 'k', pg(g, [wx - 4, wy + 1, wx + 4, wy - 3, wx + 4, wy - 6, wx - 4, wy - 2])); add(g, PAPER, pg(g, [wx - 3, wy, wx + 3, wy - 3, ex + 3, ey - 3, ex - 3, ey]));
+    for (i = 1; i < 5; i++) d += pl(g, [wx - 2 + (ex - wx) * i / 5, wy - 0.5 + (ey - wy) * i / 5, wx + 2 + (ex - wx) * i / 5, wy - 2.5 + (ey - wy) * i / 5]); add(g, 'ln', d);
+    box(g, ex, ey + 2, 4.5, 4.5, 3 + 2 * T, PAPER); top(g, ex, ey + 2, 4.5, 4.5, 3 + 2 * T, PAPER);
   },
   crane: function (g, T, R, lit) { // wright, maker: a shipyard
     var hh = 40 + 8 * T, jy = -hh + 2;

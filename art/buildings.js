@@ -71,14 +71,15 @@ var BUILD = {}, BNAME = {};
   }));
   def('benemale', 'wishing well', function (g, T, R, lit) {
     if (T > 3) plinth(g, 22, 4);
-    if (T > 1) { cab(g, -8, -12, 7 + 3 * T, 9, 8 + 7 * T, R, lit, 'g', 8 + 2 * T); if (T > 2) chimney(g, -18, -18, 16 + 7 * T, 10); }
-    var r = 5 + 2 * T, x = 10, y = 12, t = y - 7, p = 10 + 5 * T;
-    cyl(g, x, y, r, r, 7, PAPER); add(g, WATER, el(g, x, t, r - 2, (r - 2) * K));
-    ln(g, [x - r + 1, t, x - r + 1, t - p]); ln(g, [x + r - 1, t, x + r - 1, t - p]); ln(g, [x - r - 1, t - p + 4, x + r + 1, t - p + 4]); ln(g, [x, t - p + 4, x, t - 5]);
+    var r = 6 + 2.5 * T, x = 0, y = 8, t = y - 8, p = 12 + 6 * T;
+    if (T > 2) { g.q = 1; cyl(g, x, y + 2, r + 7, r + 7, 2.5, DIRT); add(g, DIRT, el(g, x, y - 0.5, r + 7, (r + 7) * K)); g.q = 0; } // a stone step round it
+    cyl(g, x, y, r, r, 8, PAPER); add(g, 'ln', ring(g, x, y - 4, r)); add(g, WATER, el(g, x, t, r - 2, (r - 2) * K));
+    ln(g, [x - r + 1, t, x - r + 1, t - p]); ln(g, [x + r - 1, t, x + r - 1, t - p]); ln(g, [x - r - 1, t - p + 4, x + r + 3, t - p + 4]); ln(g, [x + r + 3, t - p + 4, x + r + 3, t - p + 8]); ln(g, [x, t - p + 4, x, t - 5]); // the windlass, its crank and the rope
     add(g, YELLOW, pg(g, [x - 2.5, t - 5, x + 2.5, t - 5, x + 2, t, x - 2, t]));
     if (T === 1) lantern(g, x + r - 1, t - p + 4, lit);
     if (T > 3) dome(g, x, t, r + 3, p, R); else add(g, R, pg(g, [x - r - 4, t - p + 2, x, t - p - 6 - T, x + r + 4, t - p + 2]));
-    if (T > 2) add(g, YELLOW, el(g, x - r - 7, y + 6, 2.2, 2.2) + el(g, x + r + 5, y + 4, 2.2, 2.2) + el(g, x - 2, y + r * K + 5, 2.2, 2.2));
+    if (T > 1) add(g, YELLOW, el(g, x - r - 7, y + 7, 2.2, 2.2) + el(g, x + r + 6, y + 5, 2.2, 2.2) + el(g, x - 2, y + r * K + 7, 2.2, 2.2)); // coins that missed
+    if (T > 2) { star(g, YELLOW, x + r + 8, t - p + 2, 4, 1.6, 4); star(g, YELLOW, x - r - 6, t - p - 6, 3, 1.2, 4); } // wishes on their way up
   });
   def('vert', 'windmill', sp('windmill', [0.78, 0.9, 1, 1.04], 4, function (g, R, lit) {
     cab(g, 26, 10, 8, 7, 14, R, lit);
@@ -129,10 +130,18 @@ var BUILD = {}, BNAME = {};
     add(g, MUTED, P(g, ['M', -24, -27, 'Q', -20, -20, -14, -27, 'z'])); disc(g, PAPER, -19, -29, 3);
   }
   function stones(g, x, y) { add(g, PAPER, el(g, x, y, 3, 3) + el(g, x + 6, y + 1, 3, 3) + el(g, x + 3, y - 4, 3, 3)); }
+  // an open shelter: a roof on four posts, with what it keeps (under) drawn between the back posts and the front one
+  function shelter(g, x, y, au, av, h, R, under, roof) {
+    var c = cor(x, y, au - 1, av - 1);
+    ln(g, [c.Bx, c.By, c.Bx, c.By - h]); ln(g, [c.Lx, c.Ly, c.Lx, c.Ly - h]); ln(g, [c.Rx, c.Ry, c.Rx, c.Ry - h]);
+    if (under) under(g);
+    ln(g, [c.Fx, c.Fy, c.Fx, c.Fy - h]);
+    if (roof === 'g') gable(g, x, y, au, av, h, 6 + au * 0.3, R, PAPER, 2); else hip(g, x, y, au, av, h, 6 + au * 0.3, R, 2);
+  }
   def('jac', 'catapult yard', function (g, T, R, lit) {
     var s = [0.7, 0.9, 1.1, 1.35][T - 1];
     if (T > 3) plinth(g, 22, 4);
-    if (T > 1) cab(g, 18, -12, 8 + T, 8, 11 + 2 * T, R, lit);
+    if (T > 1) shelter(g, 18, -12, 8 + T, 8, 9 + 2 * T, R, function (g) { stones(g, 13, -10); stones(g, 20, -13); if (T > 2) stones(g, 16.5, -16); }); // the shot store: a roof on posts over the piled stones
     at(g, -2, 6, s, catapult);
     if (T > 3) { g.q = 1; ln(g, [36, 6, 36, -3]); g.q = 0; add(g, YELLOW, el(g, 36, -8, 5, 5.8)); add(g, RED, el(g, 36, -8, 2.8, 3.3)); disc(g, 'k', 36, -8, 1.1); disc(g, PAPER, 34, -10, 2.3); } // the target stands downrange, a shot stuck in it
     stones(g, 18, 14);
@@ -277,15 +286,11 @@ var BUILD = {}, BNAME = {};
     add(g, YELLOW, d); if (lit) g.lit += d;
   }
   def('rog', 'question tower', function (g, T, R, lit) {
-    var s = [0.55, 0.8, 1, 1.3][T - 1], top0;
-    if (T < 3) { var a = T === 1 ? 8 : 13; cab(g, 0, 2, a, a - 1, T === 1 ? 11 : 17, R, lit); top0 = 2 - (T === 1 ? 11 : 17) - (8 + a * 0.35); }
-    else {
-      var aa = T > 3 ? 10 : 9, h = T > 3 ? 44 : 38, b = [0, 0, aa, aa];
-      if (T > 3) { plinth(g, 22, 4); cab(g, -22, -6, 8, 7, 12, R, lit); }
-      box(g, 0, 0, aa, aa, h, PAPER); door(g, b, 0.5); wl(g, b, 0.5, h * 0.6, 4, 7, lit); wr(g, b, 0.5, h * 0.4, 4, 7, lit); hip(g, 0, 0, aa, aa, h, 11, R, 2); top0 = -h - 11;
-      if (T > 3) cab(g, 22, 10, 8, 7, 12, R, lit);
-    }
-    ln(g, [0, top0 + 2, 0, top0 - 3]); qmark(g, 0, top0 - 3 - 29 * s, s, lit);
+    var s = [0.55, 0.75, 1, 1.3][T - 1], aa = [6.5, 7.5, 9, 10][T - 1], h = [13, 26, 38, 44][T - 1], rh = [7, 9, 11, 11][T - 1], b = [0, 0, aa, aa]; // a tower at every size
+    if (T > 3) { plinth(g, 22, 4); cab(g, -22, -6, 8, 7, 12, R, lit); }
+    box(g, 0, 0, aa, aa, h, PAPER); door(g, b, 0.5); if (T > 1) wl(g, b, 0.5, h * 0.6, 4, 7, lit); wr(g, b, 0.5, h * 0.4, 4, T > 1 ? 7 : 5, lit); hip(g, 0, 0, aa, aa, h, rh, R, 2);
+    if (T > 3) cab(g, 22, 10, 8, 7, 12, R, lit);
+    ln(g, [0, -h - rh + 2, 0, -h - rh - 3]); qmark(g, 0, -h - rh - 3 - 29 * s, s, lit);
   });
   function scales(g, x, y, s) { // y = the foot of the post
     ln(g, [x, y, x, y - 18 * s]); ln(g, [x - 11 * s, y - 15 * s, x + 11 * s, y - 15 * s]);
@@ -610,14 +615,20 @@ var BUILD = {}, BNAME = {};
     add(g, 'ln', P(g, ['M', 5, -33, 'Q', 17, -21, 13, -5, 'M', 5, -33, 'L', -10, -12, 'L', 13, -5]));
     bolt(g, -9, -12.5, 31, 9);
   }
+  function butt(g, x, y) { g.q = 1; ln(g, [x, y + 14, x, y + 5]); g.q = 0; add(g, YELLOW, el(g, x, y, 5, 5.8)); add(g, RED, el(g, x, y, 2.8, 3.3)); disc(g, 'k', x, y, 1.1); } // a straw target on a post
+  // a stone tower from the first level: the ballista stands on its fighting top, and the tower climbs under it
   def('ballein', 'ballista tower', function (g, T, R, lit) {
-    var s = [0.7, 0.85, 1.05, 1.3][T - 1], a = [0, 0, 10, 12][T - 1], h = [0, 0, 14, 18][T - 1];
-    if (T > 3) plinth(g, 22, 4);
-    if (T > 1) cab(g, -18, -12, 8 + T, 7, 10 + 2 * T, R, lit);
-    if (T > 2) { var b = [4, 2, a, a]; box(g, 4, 2, a, a, h, PAPER); door(g, b, 0.5); top(g, 4, 2, a, a, h, DIRT); teeth(g, 4, 2, a, a, h, PAPER); lift(g, -h); }
-    at(g, T > 2 ? 4 : 2, T > 2 ? 2 : 6, s, ballista);
-    if (T < 3) { g.q = 1; bolt(g, 14, 13, 14, 6); bolt(g, 16, 19, 14, 6); g.q = 0; }
-    if (T > 3) { bolt(g, 30, -57, 13, 5.5); ln(g, [22, -55, 28, -57]); ln(g, [20, -51, 27, -54]); }
+    var s = [0.7, 0.78, 0.9, 1.05][T - 1], a = [10, 9, 10, 11][T - 1], h = [5, 17, 27, 33][T - 1], b = [-4, 0, a, a], o = a + 2;
+    if (T > 3) { plinth(g, 22, 4); var w = [-25, -9, 7, 7]; box(g, -25, -9, 7, 7, 13, PAPER); wr(g, w, 0.5, 5, 3, 5, lit); top(g, -25, -9, 7, 7, 13, DIRT); teeth(g, -25, -9, 7, 7, 13, PAPER); } // a low bastion guards its back
+    box(g, -4, 0, a, a, h, PAPER);
+    if (T > 1) { door(g, b, 0.5); wr(g, b, 0.5, h * 0.42, 2.6, 7, lit); ln(g, [-4 - 2 * a, -h * 0.72, -4, 2 * a * K - h * 0.72, -4 + 2 * a, -h * 0.72]); } // an arrow slit, and a string course round it
+    if (T > 2) { wl(g, b, 0.5, h * 0.62, 2.6, 7, lit); wr(g, b, 0.5, h * 0.78 - 4, 2.6, 6, lit); box(g, -4, 2 - h, o, o, 4, PAPER); lift(g, -4); } // its top steps out over the walls
+    top(g, -4, T > 2 ? 2 - h : -h, T > 2 ? o : a, T > 2 ? o : a, 0, DIRT); teeth(g, -4, T > 2 ? 2 - h : -h, T > 2 ? o : a, T > 2 ? o : a, 0, PAPER);
+    at(g, -4, (T > 2 ? 2 : 0) - h, s, ballista); if (T > 2) lift(g, 4);
+    g.q = 1; bolt(g, 16, 16, 12, 5); if (T < 3) bolt(g, 19, 21, 12, 5); g.q = 0; // spare bolts by the door
+    if (T > 1) { butt(g, 32, -3); if (T > 2) disc(g, PAPER, 30.5, -5, 1.6); } // the target downrange, and a hit
+    if (T > 2) pflag(g, -4 - o * 2 + 1, -h - 2, 12, R);
+    if (T > 3) { bolt(g, 30, -h - 38, 13, 5.5); ln(g, [22, -h - 36, 28, -h - 38]); ln(g, [20, -h - 32, 27, -h - 35]); }
   });
   function badge(g, x, y, w, h) {
     add(g, PAPER, pg(g, [x - w / 2, y - h, x + w / 2, y - h, x + w / 2, y, x - w / 2, y]));
@@ -627,11 +638,14 @@ var BUILD = {}, BNAME = {};
   }
   def('onym', 'name-badge hall', function (g, T, R, lit) {
     if (T === 1) { ln(g, [-6, 10, -6, 2]); ln(g, [6, 10, 6, 2]); badge(g, 0, 2, 18, 12); cab(g, -20, -8, 6, 5, 9, R, lit); return; }
-    var au = [0, 12, 15, 17][T - 1], av = [0, 10, 11, 12][T - 1], h = [0, 15, 20, 24][T - 1], w = [0, 22, 30, 38][T - 1], rh = 8 + au * 0.35;
+    var au = [0, 10, 12, 13][T - 1], av = [0, 12, 14, 16][T - 1], h = [0, 18, 23, 27][T - 1], b = [0, 0, au, av], c = cor(0, 0, au, av), w = 2 * av;
     if (T > 3) plinth(g, 22, 4);
-    cab(g, 0, 0, au, av, h, R, lit);
-    ln(g, [-w * 0.3, -h - rh * 0.4, -w * 0.3, -h - rh - 2]); ln(g, [w * 0.3, -h - rh * 0.4, w * 0.3, -h - rh - 2]);
-    badge(g, 0, -h - rh - 2, w, w * 0.64);
+    box(g, 0, 0, au, av, h, PAPER); door(g, b, 0.5); wl(g, b, 0.5, h * 0.62, 5, 5, lit);
+    add(g, RED, rq(g, c, 0, w, h * 0.64, h)); add(g, 'p', rq(g, c, w * 0.2, w * 0.8, h * 0.78, h * 0.87)); // its whole front is the badge: the red band, the name written under it
+    add(g, 'ln', P(g, ['M', c.Fx + w * 0.14, c.Fy - w * 0.14 * K - h * 0.2, 'Q', c.Fx + w * 0.28, c.Fy - w * 0.28 * K - h * 0.56, c.Fx + w * 0.4, c.Fy - w * 0.4 * K - h * 0.26, 'Q', c.Fx + w * 0.52, c.Fy - w * 0.52 * K - h * 0.02, c.Fx + w * 0.63, c.Fy - w * 0.63 * K - h * 0.32, 'Q', c.Fx + w * 0.74, c.Fy - w * 0.74 * K - h * 0.5, c.Fx + w * 0.86, c.Fy - w * 0.86 * K - h * 0.24]));
+    top(g, 0, 0, au, av, h, R);
+    box(g, au - 2, K * (au - 2) - h, 2, 4, 3, MUTED); top(g, au - 2, K * (au - 2) - h, 2, 4, 3, MUTED); // the clip, and the lanyard it hangs by
+    add(g, 'lb', P(g, ['M', au - 4, K * (au - 2) - h - 4, 'Q', au - 18, -h - 22, au - 2, -h - 26 - T * 2, 'Q', au + 14, -h - 22, au, K * (au - 2) - h - 4]));
   });
   function knife(g, x, y, L) { add(g, '#B9B4AE', pg(g, [x, y, x + L * 0.3, y - L * 0.25, x + L * 0.3, y - L, x - 1, y - L])); add(g, PAPER, pg(g, [x + 0.4, y - 2, x + 1.8, y - 2.6, x + 0.8, y - L + 1, x - 0.4, y - L + 1])); add(g, DIRT, pg(g, [x - 0.5, y - L, x + L * 0.3 - 0.5, y - L, x + L * 0.3 - 0.5, y - L * 1.45, x - 0.5, y - L * 1.45])); add(g, 'k', el(g, x + L * 0.15, y - L * 1.15, 1, 1) + el(g, x + L * 0.15, y - L * 1.3, 1, 1)); }
   def('tome', 'split house', function (g, T, R, lit) {
@@ -661,11 +675,11 @@ var BUILD = {}, BNAME = {};
   }
   def('rhetoric', 'speech-bubble tower', function (g, T, R, lit) {
     if (T === 1) { box(g, 0, 4, 7, 6, 6, DIRT); top(g, 0, 4, 7, 6, 6, DIRT); g.q = 2; at(g, 0, -2, 1, function (g) { person(g, BLUE); }); g.q = 0; bubble(g, 14, -24, 8, 5.5, true); return; }
-    if (T === 2) { cab(g, 0, 2, 12, 10, 15, R, lit); bubble(g, 10, -40, 12, 8, true); return; }
-    var a = T > 3 ? 9 : 8, h = T > 3 ? 46 : 36, b = [-6, 0, a, a];
+    var a = [0, 7.5, 8, 9][T - 1], h = [0, 25, 36, 46][T - 1], b = [-6, 0, a, a], z = h * 0.5, bx = -6 + a + 2.5, by = K * (a + 2.5) - z;
     if (T > 3) plinth(g, 22, 4);
-    box(g, -6, 0, a, a, h, PAPER); door(g, b, 0.5); wl(g, b, 0.5, h * 0.6, 4, 7, lit); wr(g, b, 0.5, h * 0.5, 4, 7, lit); hip(g, -6, 0, a, a, h, 12, R, 2);
-    bubble(g, 16, -h - 4, T > 3 ? 18 : 14, T > 3 ? 11 : 9, true);
+    box(g, -6, 0, a, a, h, PAPER); door(g, b, 0.5); wl(g, b, 0.5, h * 0.6, 4, 7, lit); add(g, 'k', rq(g, cor(-6, 0, a, a), a - 2, a + 2, z, z + 9)); hip(g, -6, 0, a, a, h, T > 2 ? 12 : 10, R, 2);
+    box(g, bx, by, 2.5, 5, 4, DIRT); g.q = 2; at(g, bx, by - 4, 0.8, function (g) { person(g, BLUE); }); g.q = 0; // the speaker's balcony
+    bubble(g, 18, -h - 2, T > 3 ? 18 : T > 2 ? 14 : 11, T > 3 ? 11 : T > 2 ? 9 : 7.5, true);
     if (T > 3) bubble(g, -28, -h + 6, 8, 6, false);
   });
   def('polis', 'town hall', function (g, T, R, lit) {
@@ -881,7 +895,7 @@ var BUILD = {}, BNAME = {};
   function arrows(g, x, y, list) { var a = '', b = ''; list.forEach(function (q, i) { var p = pg(g, [x, y - q[0] - 3, x + q[1] * 13, y - q[0] - 3, x + q[1] * 17, y - q[0], x + q[1] * 13, y - q[0] + 3, x, y - q[0] + 3]); if (i % 2) b += p; else a += p; }); add(g, PAPER, a); if (b) add(g, YELLOW, b); }
   def('oeadverb', 'crossroads signpost', function (g, T, R, lit) {
     if (T > 1) { top(g, 0, 0, 40, 4, 0, DIRT); top(g, 0, 0, 4, 40, 0, DIRT); }
-    if (T > 1) { var au = [0, 11, 13, 14][T - 1], h = [0, 14, 18, 22][T - 1]; cab(g, -20, -14, au, 9, h, R, lit, 'g'); if (T > 3) chimney(g, -26, -18, h + 6, 12); if (T > 2) { ln(g, [-6, -8, -2, -10]); add(g, YELLOW, pg(g, [-3, -10, 3, -12, 3, -6, -3, -4])); } }
+    if (T > 1) { var au = [0, 9, 11, 12][T - 1], h = [0, 11, 13, 15][T - 1]; shelter(g, -20, -14, au, 7, h, R, function (g) { box(g, -20, -15, au - 3, 2, 4, DIRT); top(g, -20, -15, au - 3, 2, 4, DIRT); }, 'g'); if (T > 2) { ln(g, [-6, -8, -2, -10]); add(g, YELLOW, pg(g, [-3, -10, 3, -12, 3, -6, -3, -4])); } } // a wayside shelter and its bench, for whoever is choosing a road
     var ph = [24, 28, 36, 50][T - 1], px = T > 1 ? 12 : 0, py = T > 1 ? 10 : 4;
     box(g, px, py, T > 3 ? 2.6 : 1.6, T > 3 ? 2.6 : 1.6, ph, DIRT); if (T > 3) hip(g, px, py, 2.6, 2.6, ph, 5, R, 1);
     var L = [[ph - 3, 1], [ph - 9, -1], [ph - 15, 1], [ph - 21, -1], [ph - 27, 1], [ph - 33, -1], [ph - 39, 1]].slice(0, [3, 4, 5, 7][T - 1]);
@@ -1058,20 +1072,26 @@ var BUILD = {}, BNAME = {};
     add(g, MUTED, el(g, x, y - 30 * s, 3.6 * s, 3.6 * s)); add(g, 'p', el(g, x, y - 30 * s, 1.6 * s, 1.6 * s));
   }
   def('ten', 'anchor yard', grow([0.74, 0.78, 0.92, 1], function (g, T, R, lit) {
-    if (T > 1) cab(g, -10, -10, 11, 9, 13, R, lit, 'g');
-    if (T > 2) { var c = cor(16, -4, 8, 6); box(g, 16, -4, 8, 6, 9, DIRT); top(g, 16, -4, 8, 6, 9, DIRT); add(g, 'ln', pl(g, [c.Lx + 2, c.Ly - 9, c.Rx - 2, c.Ry - 9])); }
+    if (T > 1) cab(g, -16, -13, 9, 7, 10, R, lit, 'g'); // the chandler's hut, small beside what it sells
+    if (T > 2) { var c = cor(22, -8, 7, 5); box(g, 22, -8, 7, 5, 8, DIRT); top(g, 22, -8, 7, 5, 8, DIRT); add(g, 'ln', pl(g, [c.Lx + 2, c.Ly - 8, c.Rx - 2, c.Ry - 8])); }
     add(g, MUTED, el(g, -18, 18, 7, 3.5)); add(g, 'p', el(g, -18, 17, 3, 1.4)); // coiled chain
-    var as = T > 3 ? 1.2 : 1; anchorS(g, 6, 18, as);
-    g.q = 1; var ch = '', ci; for (ci = 0; ci <= 8; ci++) { var t = ci / 8, u = 1 - t, cx = u * u * -12 + 2 * t * u * -2 + t * t * (6 - 3.6 * as), cy = u * u * 17 + 2 * t * u * 18 + t * t * (18 - 30 * as); ch += ci % 2 ? el(g, cx, cy, 1.2, 2) : el(g, cx, cy, 2, 1.2); } add(g, MUTED, ch); g.q = 0; // the chain runs from the coil up to the anchor's ring
+    var as = T > 3 ? 1.2 : 1, ay = T > 1 ? 13 : 18, hh = 31 * as + 11;
+    if (T > 1) { box(g, -10, 19, 1.5, 1.5, hh, DIRT); add(g, DIRT, pg(g, [-13, 19 - hh, 25, 19 - hh, 25, 23 - hh, -13, 23 - hh])); ln(g, [6, 23 - hh, 6, ay - 29 * as]); } // a hoist: the anchor hangs from its beam
+    anchorS(g, 6, ay, as);
+    if (T > 1) box(g, 22, 19, 1.5, 1.5, hh, DIRT);
+    g.q = 1; var ch = '', ci; for (ci = 0; ci <= 8; ci++) { var t = ci / 8, u = 1 - t, cx = u * u * -12 + 2 * t * u * -2 + t * t * (6 - 3.6 * as), cy = u * u * 17 + 2 * t * u * 18 + t * t * (ay - 30 * as); ch += ci % 2 ? el(g, cx, cy, 1.2, 2) : el(g, cx, cy, 2, 1.2); } add(g, MUTED, ch); g.q = 0; // the chain runs from the coil up to the anchor's ring
   }));
   def('manus', 'capstan house', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
-    if (T > 1) cab(g, -8, -10, 13, 10, T > 2 ? 18 : 13, R, lit, 'h');
-    var x = 12, y = 14, i, d = '';
+    var x = T > 1 ? 4 : 12, y = T > 1 ? 6 : 14, i, d = '', ph = T > 2 ? 30 : 26, pr = 17;
+    function posts(front) { [0.9, 2.25, 3.9, 5.4].forEach(function (t) { var py = y + Math.sin(t) * pr * K; if ((Math.sin(t) > 0) === front) ln(g, [x + Math.cos(t) * pr, py, x + Math.cos(t) * pr, py - ph]); }); }
     g.q = 1; ln(g, [-36, y + 9, -21, y + 17]); ln(g, [-33, y + 6, -18, y + 14]); box(g, -27, y + 9, 5, 5, 8, DIRT); top(g, -27, y + 9, 5, 5, 8, DIRT); g.q = 0; // the crate it hauls, on a sledge
+    if (T > 1) posts(false);
     add(g, 'lb', P(g, ['M', x - 6, y - 8, 'Q', -8, y + 10, -22, y + 8]));
     for (i = 0; i < 4; i++) { var t = i * Math.PI / 2 + 0.4; d += P(g, ['M', x + Math.cos(t) * 7, y - 16 + Math.sin(t) * 3.5, 'L', x + Math.cos(t) * 20, y - 16 + Math.sin(t) * 10]); }
     cyl(g, x, y, 8, 6.5, 16, DIRT); add(g, 'ln', ring(g, x, y - 5, 7.6) + ring(g, x, y - 10, 7)); add(g, MUTED, el(g, x, y - 16, 6.5, 6.5 * K)); add(g, 'ln', d);
-    if (T > 3) pflag(g, -8, -36, 12, YELLOW);
+    if (T > 1) { posts(true); cone(g, x, y, pr + 3, ph, T > 2 ? 13 : 10, R); } // the house is a round roof on posts: the bars swing out under its eaves
+    if (T > 2) { cyl(g, x, y - ph - 9, 3.5, 3.5, 5, PAPER); cone(g, x, y - ph - 9, 5, 5, 5, R); } // a vent on the peak
+    if (T > 3) pflag(g, x, y - ph - 23, 10, YELLOW);
   }));
   function fish(g, x, y, s, col) { add(g, col || BLUE, P(g, ['M', x - 6 * s, y, 'Q', x, y - 4 * s, x + 5 * s, y, 'Q', x, y + 4 * s, x - 6 * s, y, 'z']) + pg(g, [x + 4 * s, y, x + 8 * s, y - 3 * s, x + 8 * s, y + 3 * s])); }
   def('emere', 'fish market', grow([0.64, 0.82, 0.94, 1], function (g, T, R, lit) {
@@ -1088,19 +1108,26 @@ var BUILD = {}, BNAME = {};
   }));
   def('levgrav', 'weigh house', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     if (T === 1) { scales(g, 0, 10, 1.1); add(g, DIRT, el(g, -12, 16, 4, 3) + el(g, 12, 16, 3, 2.4)); return; }
-    var h = T > 2 ? 20 : 15; cab(g, -4, -6, 13, 11, h, R, lit, 'g', 12);
-    scales(g, 18, 14, 0.9); add(g, DIRT, el(g, 4, 20, 4, 3) + el(g, 9, 22, 3, 2.4));
-    if (T > 2) { var c = cor(-4, -6, 13, 11); add(g, YELLOW, el(g, c.Fx + 11, c.Fy - 11 * K - h + 4, 4, 4)); scales(g, c.Fx + 11, c.Fy - 11 * K - h + 2, 0.35); }
+    var h = T > 2 ? 20 : 15, c = cor(-6, -8, 13, 11), dx = c.Fx + 11, dy = c.Fy - 11 * K - h - 1; cab(g, -6, -8, 13, 11, h, R, lit, 'g', 12);
+    archL(g, c, 3, 12, 8); // the wide door the loads come in by
+    add(g, YELLOW, el(g, dx, dy, 5.5, 5.5)); ln(g, [dx, dy, dx + 3, dy - 3.5]); disc(g, 'k', dx, dy, 1); // the dial on its gable
+    g.q = 1; box(g, 19, 15, 9, 7, 2, MUTED); top(g, 19, 15, 9, 7, 2, MUTED); g.q = 0; // the weighing floor
+    scales(g, 19, 13, T > 2 ? 1.35 : 1.15); box(g, 19 - 11 * (T > 2 ? 1.35 : 1.15), 13 - 6.5 * (T > 2 ? 1.35 : 1.15), 2.6, 2.6, 4, DIRT); // a crate in one pan
+    add(g, DIRT, el(g, 3, 22, 4, 3) + el(g, 8, 24, 3, 2.4)); if (T > 2) add(g, DIRT, el(g, 5.5, 19.5, 3.4, 2.6));
   }));
   function anvil(g, x, y, s) { add(g, '#B9B4AE', pg(g, [x - 9 * s, y - 9 * s, x + 9 * s, y - 9 * s, x + 6 * s, y - 5 * s, x + 3 * s, y - 5 * s, x + 4 * s, y, x - 4 * s, y, x - 3 * s, y - 5 * s, x - 6 * s, y - 5 * s])); }
   def('fac', 'smithy', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
-    anvil(g, 16, 18, 1); add(g, YELLOW, el(g, 20, 6, 1.5, 1.5) + el(g, 24, 9, 1.2, 1.2) + el(g, 13, 4, 1.2, 1.2));
-    if (T === 1) { flame(g, -6, 8, 0.9); add(g, 'k', pg(g, [-12, 9, 0, 9, -2, 4, -10, 4])); if (lit) g.lit += el(g, -6, 2, 4, 5); return; }
-    var b = [-6, -8, 14, 11], c = cor(-6, -8, 14, 11), h = T > 2 ? 17 : 13;
-    box(g, -6, -8, 14, 11, h, PAPER); add(g, 'k', lq(g, c, 6, 18, 0, 10)); var gl = lq(g, c, 8, 16, 0, 7); add(g, '#FF6A1A', gl); g.lit += gl;
-    wr(g, b, 0.5, h * 0.45, 5, 6, lit); gable(g, -6, -8, 14, 11, h, 10, R, PAPER, 2);
-    chimney(g, -14, -12, h + 8, 16); smoke(g, -14, -12 - h - 30);
-    if (T > 2) { chimney(g, 2, -12, h + 5, 12); add(g, 'k', pg(g, [20, 11, 32, 11, 30, 7, 22, 7])); flame(g, 26, 10, 0.6); if (lit) g.lit += el(g, 26, 6, 3, 4); } // a second fire, on its own hearth
+    var as = T > 1 ? 1.45 : 1;
+    if (T === 1) { anvil(g, 16, 18, 1); add(g, YELLOW, el(g, 20, 6, 1.5, 1.5) + el(g, 24, 9, 1.2, 1.2) + el(g, 13, 4, 1.2, 1.2)); flame(g, -6, 8, 0.9); add(g, 'k', pg(g, [-12, 9, 0, 9, -2, 4, -10, 4])); if (lit) g.lit += el(g, -6, 2, 4, 5); return; }
+    var b = [-8, -9, 14, 11], c = cor(-8, -9, 14, 11), h = T > 2 ? 17 : 13, sx = c.Fx + 11, sy = c.Fy - 11 * K - h - 2;
+    box(g, -8, -9, 14, 11, h, PAPER); archL(g, c, 4, 20, 8); var gl = lq(g, c, 8, 16, 0, 7); add(g, '#FF6A1A', gl); g.lit += gl; // the forge glows in a wide open arch
+    wr(g, b, 0.5, h * 0.3, 5, 5, lit); gable(g, -8, -9, 14, 11, h, 10, R, PAPER, 2);
+    add(g, MUTED, P(g, ['M', sx - 5, sy - 7, 'Q', sx - 7, sy + 4, sx, sy + 5, 'Q', sx + 7, sy + 4, sx + 5, sy - 7, 'L', sx + 2.2, sy - 7, 'Q', sx + 3.2, sy + 1, sx, sy + 1.5, 'Q', sx - 3.2, sy + 1, sx - 2.2, sy - 7, 'z'])); // a horseshoe on the gable
+    chimney(g, -16, -13, h + 8, 16); smoke(g, -16, -13 - h - 30);
+    g.q = 1; cyl(g, 15, 21, 5.5, 4, 5, DIRT); g.q = 0; anvil(g, 15, 16, as); // the anvil on its block, out in front
+    ln(g, [22, 2, 27, -8]); add(g, MUTED, pg(g, [23, -11, 31, -8, 30, -4.5, 22, -7.5])); // the hammer, mid-swing
+    add(g, YELLOW, el(g, 21, 6, 1.5, 1.5) + el(g, 26, 9, 1.2, 1.2) + el(g, 11, 2, 1.2, 1.2));
+    if (T > 2) { chimney(g, 0, -13, h + 5, 12); add(g, 'k', pg(g, [26, 21, 38, 21, 36, 17, 28, 17])); flame(g, 32, 20, 0.6); if (lit) g.lit += el(g, 32, 16, 3, 4); } // a second fire, on its own hearth
   }));
   def('torq', 'rope walk', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     var len = [12, 18, 22, 24][T - 1], b = [-2, -4, len, 6], i, d = '';
@@ -1115,21 +1142,24 @@ var BUILD = {}, BNAME = {};
   }));
   function nail(g, x, y, H, w) { add(g, PAPER, pg(g, [x - w, y - H, x + w, y - H, x + w, y - w * 2, x, y + w * 2, x - w, y - w * 2])); add(g, MUTED, el(g, x, y - H, w * 2.6, w * 1.2)); add(g, 'sh', pg(g, [x, y - H, x + w, y - H, x + w, y - w * 2, x, y + w * 2])); }
   def('pung', 'nail works', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
-    if (T > 1) { var h = T > 2 ? 18 : 13, c = cor(-6, -4, 13, 11), gl = lq(g, c, 3, 9, 0, 6); cab(g, -6, -4, 13, 11, h, R, lit, 'h'); chimney(g, -12, -6, h + 6, 12); add(g, '#FF6A1A', gl); if (lit) g.lit += gl; } // the forge mouth
+    if (T > 1) { var h = T > 2 ? 18 : 13, c = cor(-6, -4, 13, 11), gl = lq(g, c, 3, 9, 0, 6); cab(g, -6, -4, 13, 11, h, R, lit, 'h'); chimney(g, -14, -8, h + 6, 12); add(g, '#FF6A1A', gl); if (lit) g.lit += gl; // the forge mouth
+      nail(g, -6, -4 - h - 6, T > 2 ? 24 : 18, T > 2 ? 3 : 2.6); } // its trade, driven through the roof
     g.q = 1; cyl(g, 18, 18, 5, 3.5, 4, DIRT); if (T > 3) cyl(g, 26, 6, 4.4, 3, 4, DIRT); g.q = 0; // the sign nails are driven into stumps
     nail(g, 18, 14, T > 2 ? 34 : 24, 2.4);
+    if (T > 1) { nail(g, 6, 22, 11, 1.5); nail(g, 10.5, 24, 8, 1.3); if (T > 2) nail(g, 1.5, 20, 14, 1.6); } // the day's work, stood in a row
     if (T > 3) nail(g, 26, 2, 26, 2);
   }));
   def('acer', 'grindstone mill', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
-    if (T > 1) cab(g, -10, -10, 11, 10, T > 2 ? 18 : 13, R, lit, 'g');
-    var x = 12, y = 14, r = T > 2 ? 15 : 13;
-    if (T > 2) { var cc = cor(-10, -10, 11, 10); ln(g, [cc.Fx + 10, cc.Fy - 10 * K - 9, x, y - r - 3]); ln(g, [cc.Fx + 10, cc.Fy - 10 * K - 5, x, y - r + 3]); } // a belt from the mill inside drives it
-    box(g, x - 1, y + 2, 10, 4, 3, DIRT); add(g, WATER, pg(g, (function (c) { return [c.Lx + 1, c.Ly - 3, c.Bx, c.By - 2.5, c.Rx - 1, c.Ry - 3, c.Fx, c.Fy - 3.5]; })(cor(x - 1, y + 2, 10, 4)))); // grindstones run wet
-    add(g, DIRT, pg(g, [x - 9, y + 3, x - 7, y + 3, x + 1, y - r, x - 1, y - r]) + pg(g, [x + 9, y + 3, x + 7, y + 3, x - 1, y - r, x + 1, y - r]));
-    add(g, '#B9B4AE', el(g, x, y - r, r * 0.45, r)); add(g, 'sh', el(g, x + r * 0.12, y - r, r * 0.3, r * 0.9)); add(g, 'k', el(g, x, y - r, r * 0.12, r * 0.22));
-    add(g, YELLOW, el(g, x + 7, y - 4, 1.6, 1.6) + el(g, x + 11, y - 7, 1.3, 1.3) + el(g, x + 9, y - 1, 1.2, 1.2));
-    ln(g, [x, y - r, x + 6, y - r - 2, x + 6, y - r + 4]); // its crank
-    if (T > 2) sword(g, x - 16, y + 9, 0.9);
+    var x = T > 1 ? 0 : 12, y = T > 1 ? 8 : 14, r = T > 2 ? 15 : 13;
+    function wheel(g) {
+      box(g, x - 1, y + 2, 10, 4, 3, DIRT); add(g, WATER, pg(g, (function (c) { return [c.Lx + 1, c.Ly - 3, c.Bx, c.By - 2.5, c.Rx - 1, c.Ry - 3, c.Fx, c.Fy - 3.5]; })(cor(x - 1, y + 2, 10, 4)))); // grindstones run wet
+      add(g, DIRT, pg(g, [x - 9, y + 3, x - 7, y + 3, x + 1, y - r, x - 1, y - r]) + pg(g, [x + 9, y + 3, x + 7, y + 3, x - 1, y - r, x + 1, y - r]));
+      add(g, '#B9B4AE', el(g, x, y - r, r * 0.45, r)); add(g, 'sh', el(g, x + r * 0.12, y - r, r * 0.3, r * 0.9)); add(g, 'k', el(g, x, y - r, r * 0.12, r * 0.22));
+      add(g, YELLOW, el(g, x + 7, y - 4, 1.6, 1.6) + el(g, x + 11, y - 7, 1.3, 1.3) + el(g, x + 9, y - 1, 1.2, 1.2));
+      ln(g, [x, y - r, x + 6, y - r - 2, x + 6, y - r + 4]); // its crank
+    }
+    if (T > 1) shelter(g, x, y - 2, 14, 10, 2 * r + 5, R, wheel, 'g'); else wheel(g); // the mill is a roof over the stone, open on every side
+    if (T > 2) { g.q = 1; sword(g, x - 22, y + 12, 0.9); sword(g, x - 27, y + 9, 0.7); g.q = 0; } // blades wait their turn
   }));
   def('morph', 'casting foundry', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     if (T > 1) { var r = T > 2 ? 10 : 8, h = T > 2 ? 24 : 18; cyl(g, -8, -6, r, r * 0.7, h, PAPER); add(g, 'k', el(g, -8, -6 - h, r * 0.7, r * 0.7 * K)); smoke(g, -6, -6 - h - 8); var gl = pg(g, [-11, -6 + r * K, -5, -6 + r * K, -5, -6 + r * K - 7, -11, -6 + r * K - 7]); add(g, '#FF6A1A', gl); g.lit += gl; }
