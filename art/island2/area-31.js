@@ -93,9 +93,10 @@ env('cove', { ground: '#566170', speck: '#7A8696', shape: '-', moves: true, isle
   layers: [[INK, 40], ['#E7DCC6', 36], [HOT, 26]], flow: [[PAPER, 3, '5 17', 3.5]], // a warm run from the springs, between pale shingle banks
   spur: { 'v-': { p: [[0, -ENV.E], [0.02, -0.86], [0, -0.5]], layers: [[INK, 26], ['#B9B4AE', 22]] }, 'v+': { p: [[0, ENV.E], [-0.02, 0.86], [0, 0.5]], layers: [[INK, 26], ['#B9B4AE', 22]] } }, // shingle footpaths to the dry neighbours
   foot: { col: '#E7DCC6', edge: 1 },
-  props: [[0.42, 0.32, 'covepool'], [-0.36, -0.32, 'covepebbles'], [-0.3, -1.12, 'covepool'], [0.34, 1.1, 'coveglass'], [-1.0, 0.3, 'coveglass'], [1.12, -0.3, 'covepebbles'], [-0.34, 0.8, 'covepebbles'], [0.34, -0.78, 'coveglass'], [-1.1, -0.3, 'rock']] });
+  props: [[0.42, 0.32, 'covepool'], [-0.36, -0.32, 'covepebbles'], [0.34, 1.1, 'coveglass'], [-1.0, 0.3, 'coveglass'], [1.12, -0.3, 'covepebbles'], [-0.34, 0.8, 'covepebbles'], [0.34, -0.78, 'coveglass'], [-1.1, -0.3, 'rock']] });
 
 epic(31, 'The Steam Calliope', 'Hot steam plays its bright pipes: hear it, but do not touch', EK.AT_R, function (g, c, dark, id) {
+  g.s *= 0.76; // small enough to leave the neighbour behind it in view
   var hs = [56, 74, 92, 108, 92, 74, 56], i, x, y0 = -24, f;
   lift(g, -20); EK.drum(g, c(STONE), 36, 35, 10, 9); EK.disc(g, c(HOT), 31, -0.5);
   EK.bob(g, dark, id + 'w', 3, -2, 1, function (h) { add(h, 'p', pl(h, [-27, 2, -20, 2]) + pl(h, [19, 4, 26, 4]) + pl(h, [-8, 12, 2, 12])); });
@@ -106,7 +107,6 @@ epic(31, 'The Steam Calliope', 'Hot steam plays its bright pipes: hear it, but d
   add(g, c(RED), pg(g, [-33, y0 + 12, 33, y0 + 12, 33, y0 + 3, -33, y0 + 3])); add(g, c(BRASS), el(g, -24, y0 + 7.5, 2, 2) + el(g, -8, y0 + 7.5, 2, 2) + el(g, 8, y0 + 7.5, 2, 2) + el(g, 24, y0 + 7.5, 2, 2));
   EK.drift(g, dark, id + 's', 4.2, -16, 7, function (h, i) { var x = -27 + i * 9, y = y0 - hs[i] - 7; add(h, c(PAPER), el(h, x, y, 4.5, 4.5) + el(h, x + 3, y - 7, 3.5, 3.5)); }); // each pipe puffs in its turn
   ln(g, [-56, 14, -56, -34, -44, -34]); EK.sway(g, dark, id + 'g', 2.6, 5, function (h) { ln(h, [-47, -34, -47, -29]); add(h, c(BRONZE), el(h, -47, -20, 9, 9)); add(h, c('#E6B15C'), el(h, -47, -20, 6, 6)); add(h, c(BRONZE), el(h, -47, -20, 2.4, 2.4)); });
-  ln(g, [50, 12, 50, -26]); add(g, c(SHELL), el(g, 58, -38, 3.5, 3.5) + el(g, 54, -35, 5.5, 5.5)); add(g, c(SHELL), el(g, 47, -31, 9, 8)); add(g, c(PINK), el(g, 43, -30, 4.5, 6)); add(g, 'k', el(g, 42.5, -29.5, 2.4, 4)); // a shell for its horn
   ln(g, [30, 26, 30, 12]); mitt(g, 30, 13, 0.75, c(RED));
   [[-30, 14], [-14, 22]].forEach(function (p, k) { add(g, c(WAX), pg(g, [p[0] - 2.5, p[1], p[0] + 2.5, p[1], p[0] + 2.5, p[1] - 10, p[0] - 2.5, p[1] - 10])); EK.flicker(g, dark, id + 'c' + k, 1.4 + k * 0.5, 1, function (h) { EK.light(h, dark, EK.flame(h, c(YELLOW), p[0], p[1] - 10, 0.4)); }); });
   lift(g, 20);

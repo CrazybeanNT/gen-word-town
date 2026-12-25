@@ -125,7 +125,7 @@ ENV.P.landingshallows = function (g) { add(g, '#8FD3E8', el(g, 0, 0, 14, 6)); ad
 env('landing', { ground: '#F2DFA0', speck: '#E0C87E', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'], hub: [0, 0, 34, 16],
   layers: [[INK, 40], ['#C89A5E', 36], ['#8E6638', 36, ' stroke-dasharray="1.5 8" stroke-linecap="butt"']],
   bead: { kind: 'crate', n: 3, dur: 30 },
-  props: [[0.28, -1.0, 'bollard'], [-0.28, 1.0, 'bollard'], [0.32, 0.4, 'landingparcel'], [-1.12, -0.32, 'landingparcel'], [-0.32, -0.38, 'landingsack'], [1.12, 0.36, 'landingsack'], [1.15, -0.34, 'landingshallows'], [-0.36, 0.36, 'landingshallows'], [-1.15, 0.34, 'barrel'], [0.34, -0.36, 'crate']] });
+  props: [[0.28, -1.0, 'bollard'], [-0.28, 1.0, 'bollard'], [-1.1, -0.46, 'landingparcel'], [1.12, 0.36, 'landingsack'], [1.15, -0.34, 'landingshallows'], [-1.15, 0.34, 'barrel'], [0.34, -0.36, 'crate']] });
 
 epic(35, 'The Horn of Plenty', 'Give, trade, owe and pay: it never empties, it only changes hands', EK.AT_R, function (g, c, dark, id) {
   var i, N = 13;

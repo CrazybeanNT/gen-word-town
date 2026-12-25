@@ -140,9 +140,10 @@ ENV.P.terracestea = function (g) { var i; for (i = 0; i < 3; i++) { add(g, TREE,
 env('terraces', { ground: '#B9CC7E', speck: '#A4B96A', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], hub: [0, 0, 30, 14],
   layers: [[INK, 36], ['#CFC8B8', 32], ['#A9A294', 32, ' stroke-dasharray="1.5 9" stroke-linecap="butt"'], ['#C99A63', 20], ['#B98A55', 20, ' stroke-dasharray="7 9" stroke-linecap="butt"']],
   bead: { kind: 'person', n: 3, dur: 32 },
-  props: [[-0.3, -1.05, 'terraceswall'], [0.32, 1.08, 'terraceswall'], [1.12, -0.36, 'terraceswall'], [-1.1, 0.34, 'terraceswall'], [0.3, -0.42, 'terracesrack'], [-0.32, 0.4, 'terracesrack'], [1.15, 0.42, 'terracestea'], [-1.15, -0.42, 'terracestea'], [0.34, 0.36, 'terracestea'], [-0.36, -0.34, 'bush']] });
+  props: [[-0.66, -1.13, 'terraceswall'], [0.66, 1.13, 'terraceswall'], [0.7, -1.13, 'terraceswall'], [0.3, -0.42, 'terracesrack'], [-0.32, 0.4, 'terracesrack'], [1.15, 0.42, 'terracestea'], [-1.15, -0.42, 'terracestea'], [0.34, 0.36, 'terracestea'], [-0.36, -0.34, 'bush']] });
 
 epic(34, 'The Gossamer Web', 'Woven, stretched and bound in one night of work, and shaped to fool a fly', EK.AT_R, function (g, c, dark, id) {
+  g.s *= 0.76; // small enough to leave the neighbour behind it in view
   var H = 134, PX = 46, cx = 0, cy = -76, n = 12, k, s = '', nodes = [];
   function at2(k, f) { var a = (k + 0.5) * 2 * Math.PI / n; return [cx + 40 * f * Math.cos(a), cy + 50 * f * Math.sin(a)]; }
   function pole(x) {

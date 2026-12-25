@@ -108,7 +108,7 @@ ENV.B.quayporter = function (i) { var col = [BLUE, RED, TREE][i % 3]; return '<e
 env('quay', { ground: '#6F7E8C', speck: '#5C6A77', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], hub: [0, 0, 32, 15],
   layers: [[INK, 40], ['#DAD4C6', 36], ['#B5AD9C', 36, ' stroke-dasharray="1.5 12" stroke-linecap="butt"'], [PAPER, 2.5, ' stroke-dasharray="3 4 9 24" stroke-linecap="butt"']], // pale flags, their joints, and the chalk tally down the middle
   foot: { col: '#DAD4C6', edge: 1, joints: '#B5AD9C' }, bead: { kind: 'quayporter', n: 4, dur: 26 },
-  props: [[0.3, -1.05, 'bollard'], [-0.3, 1.05, 'bollard'], [1.12, 0.4, 'quaytimber'], [-0.34, -0.42, 'quaybale'], [0.34, 0.44, 'quayrope'], [-1.14, -0.36, 'quayrope'], [1.14, -0.34, 'pennant'], [-1.1, 0.38, 'quaygull'], [0.36, -0.4, 'quaygull']] });
+  props: [[0.3, -1.05, 'bollard'], [0.1, 1.0, 'bollard'], [1.12, 0.4, 'quaytimber'], [-1.14, -0.36, 'quayrope'], [1.14, -0.34, 'pennant'], [-1.1, 0.38, 'quaygull'], [0.36, -0.4, 'quaygull']] });
 
 epic(39, 'The Guild Mast', 'Every trade hangs its sign and speaks its own tongue from one mast', EK.AT_R, function (g, c, dark, id) {
   var H = 128, WOOD = '#B98A55', i, s = '';

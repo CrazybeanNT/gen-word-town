@@ -115,9 +115,10 @@ ENV.P.bluffwall = function (g) { box(g, 0, 0, 13, 2, 5, STONE); top(g, 0, 0, 13,
 env('bluff', { ground: '#93A593', speck: '#7F927F', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'], hub: [0, 0, 28, 13],
   layers: [[INK, 34], [STONE, 30], ['#8E8B86', 30, ' stroke-dasharray="1.5 8" stroke-linecap="butt"'], ['#F7F4EA', 18]],
   foot: { col: '#F7F4EA', edge: 1 },
-  props: [[0.3, -1.04, 'bluffblock'], [-0.3, 1.04, 'bluffslab'], [0.32, 0.42, 'bluffblock'], [-1.1, -0.32, 'bluffwall'], [1.1, 0.36, 'bluffwall'], [-0.32, -0.4, 'bluffslab'], [-0.36, 0.36, 'bluffwall'], [1.14, -0.3, 'bluffblock']] });
+  props: [[-0.3, 1.04, 'bluffslab'], [0.32, 0.42, 'bluffblock'], [-1.1, -0.32, 'bluffwall'], [1.1, 0.36, 'bluffwall'], [1.14, -0.3, 'bluffblock']] });
 
 epic(22, 'The Keystone Arch', 'Stones set, joined and shut fast: it has stood here since before the bluff', EK.AT_R, function (g, c, dark, id) {
+  g.s *= 0.76; // small enough to leave the neighbour behind it in view
   var HW = 36, IW = 18, SP = 58, RISE = 24, TZ = 104, D = 8, i, s = '', p, q, keystone;
   function pt(d, z, v) { v = v || 0; return [d + v, (d - v) * K - z]; }
   function poly(a) { var o = []; a.forEach(function (p) { o.push(p[0], p[1]); }); return pg(g, o); }

@@ -96,8 +96,8 @@ ENV.P.ridgeyew = function (g) { ln(g, [0, 1, 0, -4]); add(g, '#2F7A4A', pg(g, [-
 ENV.P.ridgeterrace = function (g) { add(g, STONE, pg(g, [-14, 0, 0, -7, 14, 0, 14, 3, 0, 10, -14, 3])); add(g, PALE, pg(g, [-14, 0, 0, -7, 14, 0, 0, 7])); };
 env('ridge', { ground: '#A6D99B', speck: '#C3E8B6', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'],
   layers: [[INK, 36], ['#CFCAC3', 32], [YELLOW, 15], [PURPLE, 11]], // grey flags with a royal runner down the middle
-  foot: { col: '#CFCAC3', edge: 1, joints: 1 }, bead: { kind: 'person', n: 3, dur: 34 },
-  props: [[-1.0, 0.3, 'pennant'], [1.0, -0.3, 'pennant'], [0.3, -1.05, 'flagb'], [-0.3, 1.05, 'flagb'], [0.36, 0.34, 'ridgeyew'], [-0.36, -0.34, 'ridgeyew'], [1.14, 0.34, 'ridgeyew'], [-1.14, -0.34, 'ridgeyew'], [-0.34, 0.36, 'ridgeterrace'], [0.34, -0.36, 'ridgeterrace'], [0.32, 1.12, 'urn'], [-0.3, -1.12, 'urn']] });
+  foot: { col: '#CFCAC3', edge: 1, joints: '#9A958E' }, bead: { kind: 'person', n: 3, dur: 34 },
+  props: [[-1.0, 0.3, 'pennant'], [1.0, -0.3, 'pennant'], [0.3, -1.05, 'flagb'], [-0.3, 1.05, 'flagb'], [-0.36, -0.34, 'ridgeyew'], [-1.14, -0.34, 'ridgeyew'], [-0.34, 0.36, 'ridgeterrace'], [0.34, -0.36, 'ridgeterrace'], [0.32, 1.12, 'urn']] });
 
 epic(29, 'The Sword in the Stone', 'Whoever is able to draw it is lord of the house, the law and the city', EK.AT_R, function (g, c, dark, id) {
   var STEEL = '#DDE3EA', ROCK = '#9A948C', i, d = '';

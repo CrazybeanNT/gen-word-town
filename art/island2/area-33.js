@@ -119,14 +119,14 @@ ENV.P.marshmound = function (g) { add(g, TREE, half(g, 0, 1, 10, 7, 1)); add(g, 
 ENV.B.marshfly = function (i) { return '<path d="M-6 -15h10"/><ellipse cx="-1" cy="-18" rx="4.5" ry="1.8" fill="' + PAPER + '"/><ellipse cx="-1" cy="-12.5" rx="4" ry="1.6" fill="' + PAPER + '"/><circle cx="5" cy="-15" r="2" fill="' + [BLUE, RED, CURE][i % 3] + '"/>'; };
 env('marsh', { ground: '#5DB98C', speck: '#3F9A70', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], bead: { kind: 'marshfly', n: 4, dur: 24 },
   layers: [[INK, 24], ['#C89B62', 20], ['#8A6238', 20, ' stroke-dasharray="1.5 6" stroke-linecap="butt"']],
-  props: [[1.1, 0.34, 'marshpool'], [-1.1, -0.34, 'marshpool'], [0.32, 0.4, 'marshpool'], [-0.32, -0.38, 'marshrush'], [1.14, -0.3, 'marshrush'], [-1.14, 0.3, 'marshmound'], [0.3, -0.36, 'marshmound'], [-0.34, 0.36, 'toad'], [0.28, -1.05, 'marshrush'], [-0.28, 1.05, 'reeds']] });
+  props: [[1.1, 0.34, 'marshpool'], [-1.1, -0.34, 'marshpool'], [0.32, 0.4, 'marshpool'], [1.14, -0.3, 'marshrush'], [-1.14, 0.3, 'marshmound'], [0.3, -0.36, 'marshmound'], [-0.34, 0.36, 'toad'], [0.28, -1.05, 'marshrush'], [-0.28, 1.05, 'reeds']] });
 
 epic(33, 'The Breathing Lotus', 'It opens and breathes each morning, and everything alive in the marsh was born in it', EK.AT_R, function (g, c, dark, id) {
   var PINK = '#F4A9C8', DEEP = '#DB6FA0', by = -56;
   function petal(h, a, len, wid, col) { var s = Math.sin(a), k = Math.cos(a), tx = len * s, ty = by - len * k, mx = tx * 0.45, my = by - len * k * 0.45; add(h, c(col), P(h, ['M', 0, by, 'Q', mx + wid * k, my + wid * s, tx, ty, 'Q', mx - wid * k, my - wid * s, 0, by, 'z'])); }
-  add(g, c('#3E6F7A'), el(g, 0, 0, 40, 19));
-  add(g, c(LEAF), el(g, -26, 3, 9, 4)); add(g, c(LEAF), el(g, 25, -2, 8.5, 3.8)); add(g, c(LEAF), el(g, 9, 11, 8, 3.4));
-  frog(g, -26, 0.5, 1, c(TREE), c(PAPER)); add(g, c(PAPER), el(g, 22.5, -4.5, 2.4, 2.9) + el(g, 27.5, -4, 2.4, 2.9));
+  add(g, c('#3E6F7A'), el(g, 0, -2, 27, 13));
+  add(g, c(LEAF), el(g, -15, 1, 7.5, 3.4)); add(g, c(LEAF), el(g, 15, -3, 7, 3.2)); add(g, c(LEAF), el(g, 6, 6, 6.5, 2.8));
+  frog(g, -15, -1.5, 1, c(TREE), c(PAPER)); add(g, c(PAPER), el(g, 12.5, -5.5, 2.4, 2.9) + el(g, 17.5, -5, 2.4, 2.9));
   cyl(g, 0, 0, 4.5, 3.5, 46, c(TREE));
   add(g, c(TREE), P(g, ['M', 0, -14, 'Q', -20, -32, -30, -15, 'Q', -14, -7, 0, -14, 'z'])); add(g, c(TREE), P(g, ['M', 0, -22, 'Q', 18, -40, 29, -25, 'Q', 14, -15, 0, -22, 'z']));
   petal(g, -0.38, 54, 12, DEEP); petal(g, 0.38, 54, 12, DEEP); petal(g, 0, 60, 13, DEEP);

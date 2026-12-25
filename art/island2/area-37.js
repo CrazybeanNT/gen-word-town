@@ -120,7 +120,7 @@ ENV.P.cavernscrystal = function (g) { add(g, '#7FE7F2', pg(g, [-6, 1, -7, -9, -3
 ENV.P.cavernspool = function (g) { add(g, '#5CE1E6', el(g, 0, 0, 12, 5)); add(g, 'p', pl(g, [-5, -0.5, 2, -0.5])); };
 env('caverns', { ground: '#5A4A86', speck: '#4B3D74', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], foot: { col: '#B7A6D9', stones: 1 }, moves: true, glow: true,
   layers: [[INK, 34], ['#372C5E', 30], ['#5CE1E6', 10]], flow: [['#E6FFFF', 4, '2 16', 3]], bead: { kind: 'wisp', n: 5, dur: 26 }, // a dark walk with a lit stream down its middle
-  props: [[-0.36, -0.36, 'cavernsshroom'], [0.36, 0.38, 'cavernscrystal'], [-0.34, 0.9, 'cavernspool'], [0.34, -0.9, 'cavernspool'], [-0.36, -1.1, 'cavernscrystal'], [0.36, 1.12, 'cavernsshroom'], [1.2, 0.34, 'cavernsshroom'], [-1.2, -0.32, 'cavernscrystal']] });
+  props: [[-0.36, -0.36, 'cavernsshroom'], [0.36, 0.38, 'cavernscrystal'], [-0.02, 0.95, 'cavernspool'], [-0.36, -1.1, 'cavernscrystal'], [0.36, 1.12, 'cavernsshroom'], [1.2, 0.34, 'cavernsshroom'], [-1.2, -0.32, 'cavernscrystal']] });
 
 epic(37, 'The Dreamcatcher', 'It catches the mind wandering, mad, afraid or asleep, and lets the stars through', EK.AT_R, function (g, c, dark, id) {
   var cy = -78, r = 40, ROCK = '#8E7CC0', web = '', k, j;

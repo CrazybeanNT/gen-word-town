@@ -111,7 +111,7 @@ ENV.B.handcart = function (i) { return '<path d="M-8 -7h11l-1.5 5h-8z" fill="' +
 env('causeway', { ground: '#8E8672', speck: '#7B735F', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'], hub: [0, 0, 30, 14],
   layers: [[INK, 38], ['#EFE8D6', 34], ['#CFC6AE', 34, ' stroke-dasharray="1.5 13" stroke-linecap="butt"'], ['#C2B89E', 15], ['#EFE8D6', 11]], // pale flags, their joints, and two wheel ruts
   foot: { col: '#EFE8D6', edge: 1, joints: '#CFC6AE' }, bead: { kind: 'handcart', n: 4, dur: 34 },
-  props: [[0.26, -1.0, 'bollard'], [-0.26, 1.0, 'bollard'], [0.3, 0.42, 'causewaylavender'], [-1.12, -0.3, 'causewaylavender'], [1.1, 0.34, 'causewaypool'], [-0.3, -0.36, 'causewaypool'], [1.14, 0.3, 'causewaywader'], [-0.34, -0.3, 'causewaywader']] });
+  props: [[-0.26, 1.0, 'bollard'], [-1.12, -0.3, 'causewaylavender'], [1.1, 0.34, 'causewaypool'], [1.14, 0.3, 'causewaywader']] });
 
 epic(21, 'The Rolling Tower', 'Led, pulled and pushed along the causeway, it carries whatever is sent', EK.AT_R, function (g, c, dark, id) {
   var cc = cor(0, -13, 21, 13), y = -19, i, tops = [];

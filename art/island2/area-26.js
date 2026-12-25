@@ -108,7 +108,7 @@ ENV.P.lagoonvent = function (g) { add(g, '#2B2730', pg(g, [-7, 1, -3, -7, 3, -7,
 ENV.P.lagooncoral = function (g) { add(g, '#FF8FA0', pg(g, [-6, 1, -8, -6, -5, -4, -3, -11, 0, -5, 3, -12, 5, -5, 8, -8, 6, 1])); };
 env('lagoon', { moves: true, isle: true, kind: 'water', ground: '#4A4550', speck: '#38343E', shape: '+',
   layers: [[INK, 50], ['#EAD9A6', 46], ['#22BFB4', 38], ['#86E8DA', 14]], flow: [[PAPER, 4, '2 30', 5]], // a pale shore, turquoise shallows, and glints that drift
-  props: [[0.3, 1.08, 'palm'], [-1.1, -0.32, 'palm'], [0.34, -0.36, 'palm'], [-0.34, 0.36, 'lagoonvent'], [1.1, 0.36, 'lagoonvent'], [-0.3, -1.08, 'lagooncoral'], [0.36, 0.3, 'lagooncoral'], [-0.36, -0.3, 'bigrock'], [1.12, -0.34, 'lagooncoral']] });
+  props: [[0.3, 1.08, 'palm'], [-1.1, -0.32, 'palm'], [0.34, -0.36, 'palm'], [-0.34, 0.36, 'lagoonvent'], [1.1, 0.36, 'lagoonvent'], [0.36, 0.3, 'lagooncoral'], [-0.36, -0.3, 'bigrock'], [1.12, -0.34, 'lagooncoral']] });
 
 epic(26, 'The Quintessence Crystal', 'Earth, water, fire and stars, and the fifth thing that holds them together', EK.AT_R, function (g, c, dark, id) {
   var xs = [-23, -14, -5, 5, 14, 23], ya = [-116, -111, -108, -108, -111, -116], yb = [-74, -69, -66, -66, -69, -74], cols = ['#B9703F', '#2E7BFF', PAPER, RED, '#2B2F6B'];

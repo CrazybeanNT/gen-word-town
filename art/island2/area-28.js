@@ -128,9 +128,10 @@ ENV.P.islesfish = function (g) { fish(g, -6, -2, 0.7, '#F28C3A'); fish(g, 3, 1, 
 env('isles', { ground: '#7FD3BE', speck: '#A8E6D4', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'],
   layers: [[INK, 26], ['#C89A5E', 22], [INK, 22, ' stroke-dasharray="1.5 7" stroke-linecap="butt"']],
   foot: { col: '#C89A5E', edge: 1, joints: 1 }, bead: { kind: 'person', n: 3, dur: 32 },
-  props: [[0.3, -1.02, 'islesbig'], [-1.12, -0.32, 'islesmid'], [1.1, 0.36, 'islesmid'], [-0.3, 1.05, 'islesstep'], [0.32, 0.4, 'islesstep'], [-0.32, -0.36, 'islesfish'], [1.15, -0.32, 'islesfish'], [-1.1, 0.36, 'islesfish'], [0.3, 1.12, 'islesfish']] });
+  props: [[0.3, -1.02, 'islesbig'], [-1.12, -0.32, 'islesmid'], [-0.3, 1.05, 'islesstep'], [0.32, 0.4, 'islesstep'], [-0.32, -0.36, 'islesfish']] });
 
 epic(28, 'The Domino Stair', 'One pip, two pips, doubles for equals, from the least tile to the greatest', EK.AT_R, function (g, c, dark, id) {
+  g.s *= 0.76; // small enough to leave the neighbour behind it in view
   var RS = [39, 27, 19, 11], YS = [0, -12, -25, -39], HS = [12, 13, 14, 13], N = [6, 5, 4], W = [5.5, 7.5, 9.5], cols = ['#B9B4AE', '#CFCAC3', '#B9B4AE', '#CFCAC3'], k;
   var PIPS = [[[0, 0]], [[-1, -1], [1, 1]], [[-1, -1], [0, 0], [1, 1]]];
   function slabOnEnd(h, x, y, w, ht, t) {

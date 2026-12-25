@@ -104,7 +104,7 @@ def('memor', 'elephant house', grow([1.1, 1.1, 1.08, 1.02], function (g, T, R, l
 }));
 
 def('mon', 'storm-flag mast', grow([1, 1, 1, 1], function (g, T, R, lit) {
-  var m = [42, 54, 64, 72][T - 1], yd = [12, 14, 16, 18][T - 1], t = -5 - m, yz = -5 - m * 0.68, d;
+  var m = [30, 42, 52, 60][T - 1], yd = [12, 14, 16, 18][T - 1], t = -5 - m, yz = -5 - m * 0.68, d;
   function cone(x, y, up) { ln(g, [x, y, x, y + 2]); add(g, 'k', up ? pg(g, [x - 4, y + 10, x + 4, y + 10, x, y + 2]) : pg(g, [x - 4, y + 2, x + 4, y + 2, x, y + 10])); return y + 10; }
   function sq(x, y) { add(g, RED, pg(g, [x, y, x + 11, y + 1.2, x + 11, y + 10.2, x, y + 9])); add(g, 'k', pg(g, [x + 3.5, y + 3.4, x + 7.5, y + 3.9, x + 7.5, y + 7.3, x + 3.5, y + 6.8])); }
   if (T > 3) cab(g, 17, 6, 7, 6, 11, R, lit, 'g'); // the keeper's hut
@@ -133,7 +133,7 @@ env('spinney', { ground: '#7FB08F', speck: '#EDE6B0', hub: [0, 0, 26, 12], glow:
   lines: [[[0.04, -ENV.E], [-0.07, -0.72], [0.07, -0.36], [0, 0], [-0.07, 0.36], [0.07, 0.72], [-0.02, ENV.E]]].concat(ENV.LINES['-']), arms: ['v-', 'v+'], only: ['u-', 'u+'],
   layers: [[INK, 28], ['#EFE3B4', 24], ['#CDB96F', 24, ' stroke-dasharray="2 11" stroke-linecap="round"']], // a leaf-strewn path
   foot: { col: '#EFE3B4', edge: 1 }, bead: { kind: 'firefly', n: 6, dur: 26 },
-  props: [[0.3, -1.04, 'spinneybirch'], [-0.3, 1.04, 'spinneylamp'], [0.32, 0.42, 'spinneystone'], [-1.1, -0.32, 'spinneylamp'], [1.1, 0.36, 'spinneybirch'], [-0.32, -0.4, 'spinneybirch'], [-0.36, 0.38, 'spinneystone'], [1.14, -0.3, 'spinneylamp'], [0.34, -0.36, 'spinneystone']] });
+  props: [[0.3, -1.04, 'spinneybirch'], [0.32, 0.42, 'spinneystone'], [-1.1, -0.32, 'spinneylamp'], [1.1, 0.36, 'spinneybirch'], [-0.36, 0.38, 'spinneystone']] });
 
 epic(23, 'The Thinking Cap', 'Set on the spinney, it feels, believes, reckons, remembers and warns', EK.AT_R, function (g, c, dark, id) {
   var R0 = 32, H = 112, i, s = '', beads = [RED, YELLOW, PAPER, TREE];

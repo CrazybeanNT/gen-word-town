@@ -748,7 +748,7 @@ function footpaths(c, a, G, roads, hard, soft, builds) {
     if (hard(x, y)) return 3;
     var hid = soft(x, y);
     if (!hid && goal(x, y, rim) < -1.5) return 2; // it ends where it can be seen
-    for (k in SIDES) { var S = SIDES[k]; if ((S[2] ? v : u) * S[3] > STEP / 2 - 0.135 && !(rim && roads[k])) return 3; }
+    for (k in SIDES) { var S = SIDES[k]; if ((S[2] ? v : u) * S[3] > STEP / 2 - (AREAS[a].isle && !roads[k] ? 0.2 : 0.135) && !(rim && roads[k])) return 3; }
     if (near(wet, x, y) < 5 || G.yards.some(function (h) { return h.wet && yard(h, x, y) < 5; })) return 3;
     if (G.props.some(function (p) { return /^fence/.test(p[2]) ? Math.abs(u - p[0]) < 0.45 && Math.abs(v - p[1]) < 0.16 : Math.abs(u - p[0]) * DX + Math.abs(v - p[1]) * DY < 13; })) return 3;
     return hid ? 4 : 1;
@@ -3007,7 +3007,7 @@ var ENVS = (function () {
         var P = plan(nb), wetMain = !!liquid || !!o.footWet, G = { dry: [], wet: [], stones: [], yards: [], foot: o.foot || { col: o.layers[1][0] }, rim: wetMain };
         function ln(L) { var w2 = L[2] && !L[2][2] && L[2][1] < L[1][1] ? L[2][1] : L[1][1] - 8; return { w: L[0][1], col: L[1][0], ext: (L[0][1] - L[1][1]) / 2 + Math.max(1, Math.min(4, (L[1][1] - w2) / 2 - 0.5)) }; } // ext: how far in its plain edge reaches
         function put(into, p, L, sharp) { var q = ln(L); q.p = p; q.sharp = sharp; into.push(q); }
-        P.lines.forEach(function (l) { put(wetMain ? G.wet : G.dry, l, o.layers, o.sharp); });
+        P.lines.forEach(function (l) { put(wetMain ? G.wet : G.dry, l, o.walk ? o.layers.slice(o.walk) : o.layers, o.sharp); }); // walk: the first layer a footpath meets, past any trim outside it
         P.spurs.forEach(function (q) {
           if (q.stones) { G.stones = G.stones.concat(q.p); return; }
           put(q.water ? G.wet : G.dry, q.p, q.layers, q.sharp);

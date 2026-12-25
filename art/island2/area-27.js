@@ -116,7 +116,7 @@ ENV.P.dunesshoot = function (g) { add(g, '#5CC46A', P(g, ['M', -1, 1, 'Q', -6, -
 ENV.P.dunescrest = function (g) { add(g, '#F8D4AC', P(g, ['M', -16, 3, 'Q', -6, -12, 4, -6, 'Q', 10, -3, 16, 3, 'z'])); add(g, 'ln', P(g, ['M', -8, 0, 'Q', -2, -5, 4, -6])); };
 env('dunes', { moves: true, isle: true, ground: '#F3B98D', speck: '#E2A275', lines: [[[-ENV.E, 0.02], [-0.75, -0.12], [-0.35, 0.1], [0, 0], [0.35, -0.1], [0.75, 0.12], [ENV.E, -0.05]]].concat(ENV.LINES.I), arms: ['u-', 'u+'], only: ['v-', 'v+'],
   layers: [[INK, 30], ['#FBDDB8', 26], ['#EFA869', 26, ' stroke-dasharray="2 9" stroke-linecap="butt"']], flow: [[PAPER, 3, '9 24', 7]], // a pale wind-rippled crest, sand trickling along it
-  props: [[0.3, 1.08, 'dunescrest'], [-0.3, -1.08, 'dunescrest'], [1.12, -0.36, 'dunescrest'], [-0.34, 0.4, 'reeds'], [0.36, -0.38, 'reeds'], [-1.1, 0.4, 'reeds'], [0.34, 0.4, 'dunespost'], [-1.12, -0.36, 'dunespost'], [-0.36, -0.4, 'dunesshoot'], [1.1, 0.4, 'dunesshoot'], [-0.34, 1.1, 'dunesshoot']] });
+  props: [[0.3, 1.08, 'dunescrest'], [1.12, -0.36, 'dunescrest'], [-0.34, 0.4, 'reeds'], [0.36, -0.38, 'reeds'], [-1.1, 0.4, 'reeds'], [0.34, 0.4, 'dunespost'], [-1.12, -0.36, 'dunespost'], [-0.36, -0.4, 'dunesshoot'], [1.1, 0.4, 'dunesshoot'], [-0.34, 1.1, 'dunesshoot']] });
 
 epic(27, 'The Phoenix Roost', 'Old at dusk, new at dawn: it burns down and rises first thing every day', EK.AT_R, function (g, c, dark, id) {
   var i, y = -10, FIRE = '#FF6A1A', d;

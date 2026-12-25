@@ -125,7 +125,7 @@ ENV.B.plateaudust = function () { return '<path d="M-6 -15h12M-4 -10h9M-3 -5h5M-
 env('plateau', { ground: '#CDAE4C', speck: '#B39538', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], hub: [0, 0, 30, 14],
   layers: [[INK, 36], ['#EBD49C', 32], ['#C29F5C', 32, ' stroke-dasharray="1.5 11" stroke-linecap="butt"']], // ochre flags and their joints
   foot: { col: '#EBD49C', edge: 1, joints: '#C29F5C' }, bead: { kind: 'plateaudust', n: 3, dur: 30 },
-  props: [[0.3, -1.05, 'plateaucypress'], [-0.3, 1.05, 'plateaucypress'], [-1.14, -0.36, 'plateaucypress'], [1.12, 0.4, 'plateauwall'], [-0.34, -0.42, 'plateauwall'], [0.34, 0.44, 'plateaugrass'], [1.14, -0.34, 'plateaugrass'], [-1.1, 0.36, 'plateaugrass']] });
+  props: [[0.3, -1.05, 'plateaucypress'], [0.2, 1.12, 'plateaucypress'], [-1.14, -0.36, 'plateaucypress'], [1.12, 0.4, 'plateauwall'], [0.34, 0.44, 'plateaugrass'], [-1.1, 0.36, 'plateaugrass']] });
 
 function oval(g, r, y, n) { var a = [], i; for (i = 0; i < n; i++) a.push(r * Math.cos(i * 2 * Math.PI / n), y + r * K * Math.sin(i * 2 * Math.PI / n)); return pg(g, a); }
 epic(38, 'The Plateau Labyrinth', 'Every way looks the same as the other; the rule is, you work it out yourself', EK.AT_R, function (g, c, dark, id) {

@@ -43,7 +43,7 @@ def('leg', 'open-book hall', grow([0.84, 0.92, 1, 1], function (g, T, R, lit) {
 }));
 
 def('clam', 'exclamation tower', grow([0.92, 0.96, 1, 1], function (g, T, R, lit) {
-  var H = [30, 40, 48, 56][T - 1], r0 = 4, r1 = [8.5, 9.5, 10.5, 11.5][T - 1], col = T > 2 ? RED : '#EF7F6E', z = 17, k;
+  var H = [30, 36, 40, 44][T - 1], r0 = 4, r1 = [8.5, 9.5, 10.5, 11.5][T - 1], col = T > 2 ? RED : '#EF7F6E', z = 17, k;
   function wave(x, y, d, s) { g.q = 2; add(g, 'ln', P(g, ['M', x, y - 4 * s, 'Q', x + d * 4 * s, y, x, y + 4 * s]) + P(g, ['M', x + d * 4, y - 7 * s, 'Q', x + d * (4 + 7 * s), y, x + d * 4, y + 7 * s])); g.q = 0; }
   cyl(g, 0, 2, 8.5, 8.5, 5, col); dome(g, 0, 2, 8.5, 5, col); add(g, 'k', half(g, 0, 2 + 8.5 * K, 2.6, 6, 1)); // the dot: a round hut
   add(g, 'ln', pl(g, [-2.5, -11, -2.5, -z]) + pl(g, [2.5, -11, 2.5, -z]) + pl(g, [0, -12, 0, -z]));
@@ -54,7 +54,7 @@ def('clam', 'exclamation tower', grow([0.92, 0.96, 1, 1], function (g, T, R, lit
     add(g, PAPER, 'M' + X(g, -r) + ' ' + Y(g, y) + arcTo(g, r, 0, r, y) + 'L' + X(g, r) + ' ' + Y(g, y - 3) + arcTo(g, r, 1, -r, y - 3) + 'z'); kind(g, 'w');
     g.q = 2; at(g, d * (r - 1), y - 2, 0.62, function (g) { person(g, BLUE); }); horn(g, d * (r + 1), y - 8, d, 0.45); g.q = 0; wave(d * (r + 11), y - 8, d, 0.8);
   });
-  if (T > 1) wave(r1 + 5, -z - H - 2, 1, 1); if (T > 3) wave(-r1 - 5, -z - H - 2, -1, 1);
+  if (T > 1) wave(r1 + 5, -z - H - 2, 1, 1); 
 }));
 
 def('orare', 'pulpit house', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
@@ -92,11 +92,12 @@ ENV.P.estuaryquills = function (g) { [[-6, -15, -0.5], [0, -20, 0], [6, -14, 0.6
 ENV.P.estuarybank = function (g) { add(g, '#FBF4DC', el(g, 0, 0, 15, 6)); add(g, 'ln', pl(g, [-7, 1, 2, 1]) + pl(g, [-2, -2, 6, -2])); };
 ENV.P.estuarybottle = function (g) { add(g, '#BFE3D8', pg(g, [-7, -1, 3, -5, 5, -1, -5, 3])); add(g, DIRT, pg(g, [3, -5, 7, -6.5, 8, -4, 5, -2.5])); };
 ENV.B.paperboat = function (i) { return '<path d="M-8 -3h16l-4 5h-8z" fill="' + PAPER + '"/><path d="M0 -3v-9l6 9z" fill="' + [PAPER, '#FBE9A8', '#F6C9C0'][i % 3] + '"/>'; };
-env('estuary', { moves: true, isle: true, kind: 'water', ground: '#E9DDB4', speck: '#D8C994',
+env('estuary', { moves: true, kind: 'water', ground: '#E9DDB4', speck: '#D8C994',
   lines: [[[0.04, -ENV.E], [0.2, -1.0], [-0.2, -0.7], [0.2, -0.36], [0, 0], [-0.2, 0.36], [0.2, 0.7], [-0.2, 1.0], [-0.04, ENV.E]]], // a channel that curls like a line of handwriting
-  spur: { 'u+': { p: [[ENV.E, 0], [0.8, 0.02], [0.52, 0]], layers: [[INK, 26], ['#C9A46E', 22]] } }, // a footpath from the dry side
+  spur: { 'u+': { p: [[ENV.E, 0], [0.8, 0.02], [0.2, 0]], layers: [[INK, 26], ['#C9A46E', 22]] } }, // a footpath from the dry side
+  foot: { col: '#C9A46E', edge: 1 },
   layers: [[INK, 28], ['#2B3F7A', 24], ['#4563A8', 9]], flow: [[PAPER, 2.5, '9 21', 4]], bead: { kind: 'paperboat', n: 4, dur: 30 },
-  props: [[0.86, -0.3, 'estuaryquills'], [-0.44, 0.06, 'estuaryquills'], [-1.1, 0.3, 'estuaryquills'], [0.44, 0.06, 'reeds'], [1.14, 0.36, 'estuarybank'], [-0.42, -0.2, 'estuarybank'], [-1.14, -0.3, 'estuarybottle'], [0.36, 1.12, 'reeds']] });
+  props: [[1.16, -0.34, 'estuaryquills'], [-0.44, 0.06, 'estuaryquills'], [-1.1, 0.3, 'estuaryquills'], [1.14, 0.36, 'estuarybank'], [-0.42, -0.2, 'estuarybank'], [-1.0, -0.14, 'estuarybottle'], [0.36, 1.12, 'reeds']] });
 
 epic(24, 'The Message in a Bottle', 'Written, read, cried aloud and prayed over: one letter the tide carries out', EK.AT_R, function (g, c, dark, id) {
   var GL = '#BFE3D8', r = 27, h = 62, y0 = -6, nk = 9, sh = 16, nh = 16, ty = y0 - h - sh - nh;
