@@ -1,7 +1,7 @@
-import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, ACTS, staged } from './art.js?v=47';
-import { villageState, ISLE } from './village.js?v=47';
-import { alive } from './streak.js?v=47';
-import { SAD, dust } from './fx.js?v=47';
+import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, ACTS, staged } from './art.js?v=48';
+import { villageState, ISLE } from './village.js?v=48';
+import { alive } from './streak.js?v=48';
+import { SAD, dust } from './fx.js?v=48';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 // reduced motion: the map's CSS animations (sheep, flowing water) are left out, as an image's own media queries may not see the setting
@@ -28,6 +28,21 @@ const box = d => { // rough bounds from the M/L points, padded for arcs and the 
   d.replace(/[ML](-?[\d.]+)[ ,](-?[\d.]+)/g, (m, x, y) => { x = +x; y = +y; if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; return m; });
   return [b[0] - 10, b[1] - 10, b[2] + 10, b[3] + 10];
 };
+// the true bounds, arcs and curves included: the rough ones miss most of a cloud, as its rings each start at their left edge
+export function reach(d) {
+  const b = [1e9, 1e9, -1e9, -1e9], p = (x, y) => { if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; };
+  let x = 0, y = 0;
+  for (const [, c, rest] of d.matchAll(/([MLQAa])([^a-zA-Z]*)/g)) {
+    const n = (rest.match(/-?[\d.]+/g) || []).map(Number);
+    if (c > 'A' && c !== 'a') { for (let i = 0; i < n.length; i += 2) p(x = n[i], y = n[i + 1]); continue; }
+    for (let i = 0; i < n.length; i += 7) { // an arc: half an ellipse fills its box; any other stays within a diameter of its ends
+      const X = n[i + 5] + (c === 'a' ? x : 0), Y = n[i + 6] + (c === 'a' ? y : 0), [rx, ry] = [n[i], n[i + 1]], half = Math.hypot((X - x) / rx, (Y - y) / ry) > 1.98, k = half ? 1 : 2;
+      if (half) { x = (x + X) / 2; y = (y + Y) / 2; }
+      p(x - k * rx, y - k * ry); p(x + k * rx, y + k * ry); p(x = X, y = Y);
+    }
+  }
+  return b;
+}
 const meets = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 const shine = d => `<path d="${d}" fill="${YELLOW}" stroke="none" filter="url(#halo)"/><path d="${d}" fill="${YELLOW}" stroke="none"/>`;
 function glowLayer(v, p) {
@@ -90,17 +105,17 @@ export function badge(b) {
   const [state, bg, color] = b.worn ? ['Damaged', RED, PAPER] : b.mastered >= b.size ? ['Complete', BLUE, PAPER] : b.level ? ['Growing', INK, YELLOW] : ['Not started', PAPER, INK];
   return { text: b.mastered + '/' + b.size, state, bg, color };
 }
-// The town map's live layer. The map is an image, so what moves on a tap is a patch: that corner is drawn again over a hole in the image, in its own order, so what stands in front stays in front.
+// The town map's live layer. The map is an image, so what moves on a tap is a patch: that corner is drawn again over a hole in the image, in its own order. The building itself plays on top of it all, clouds too: it comes forward as its outline fades and drops back when it is done.
 const shape = o => `<path d="${o.d}"${o.st === 'ln' || o.st === 'lb' ? ' fill="none"' : ''}/>`;
 const plain = ops => { let n = 0; return ops.filter(o => o.st === 'clip' ? (n++, false) : o.st === 'end' ? (n--, false) : !n && o.st !== 'raw'); }; // without crack marks and moving parts
-const bounds = ops => box(ops.filter(o => typeof o.d === 'string').map(o => o.d).join(''));
+const bounds = ops => reach(ops.filter(o => typeof o.d === 'string').map(o => o.d).join(''));
 function inFront(v, id) { // what stands in front of a building hides its outline too
-  const P = v.parts[id], t = v.depth[P.at], b = bounds(P.ops);
-  return v.depth.slice(P.at + 1).filter(d => d.body && Math.abs(d.x - t.x) < 160 && d.y - t.y < 220 && meets(b, box(d.body))).map(d => d.body)
+  const P = v.parts[id], [x0, y0, x1, y1] = bounds(P.ops), b = [x0 - 10, y0 - 10, x1 + 10, y1 + 10]; // with its outline
+  return v.depth.slice(P.at + 1).filter(d => d.body && meets(b, boxOf(d, d.body))).map(d => d.body)
     .concat(v.plots.filter(p => p.sign && p.id !== id && v.parts[p.id] && v.parts[p.id].at > P.at).map(p => p.sign.d)).map(d => `<path d="${d}"/>`).join('');
 }
 const cut = (id, hide) => `<mask id="${id}" maskUnits="userSpaceOnUse" x="-3000" y="-500" width="5000" height="3500"><rect x="-3000" y="-500" width="5000" height="3500" fill="#fff" stroke="none"/><g fill="#000" stroke="#000">${hide}</g></mask>`;
-const boxes = new WeakMap(), boxOf = o => { let b = boxes.get(o); if (!b) boxes.set(o, b = box(o.d)); return b; };
+const boxes = new WeakMap(), boxOf = (o, d) => { let b = boxes.get(o); if (!b) boxes.set(o, b = reach(d)); return b; };
 // how many acts a building has: three of its own, or the one its drawing's moving parts play together until those are made
 export const actCount = (v, id) => ACTS[idOf(v, id)] ? 3 : 1;
 const idOf = (v, id) => (v.plots.find(p => p.id === id) || { group: id }).group;
@@ -116,27 +131,38 @@ function parts(ops, moves) { // the building with each part that moves in a grou
   return s;
 }
 const thrown = ({ x, y, dx, dy, up, r }) => `<g class="m-over" style="--x:${dx}px"><g class="m-arc" style="--y:${dy}px;--u:${-up}px"><path class="m-shot" d="${ring(x, y, r)}" fill="${PAPER}"/></g></g>`;
+// its own moving parts (an epic's) under new names, so the copy in front can run faster than the one in place
+const renamed = d => { const names = [...d.matchAll(/@keyframes ([\w-]+)/g)].map(m => m[1]); return names.length ? d.replace(new RegExp('\\b(' + names.join('|') + ')\\b', 'g'), '$1f') : d; };
 const ALL = new Proxy({}, { get: () => 1 });
 // sel: the picked building (a plot id, or 'e' + area); fx: what it plays: '' at rest, an act's number, or what a damaged building does. hole: the corner of the image the patch stands in for
-export function live(v, sel, fx) {
+// how many of a building's first shapes are the ground it stands on: that never comes forward, or it would lie over the clouds and trees at its edge
+export function footing(ops, epic) {
+  const [a, b, c] = ops, w = a.d ? reach(a.d) : [0, 0, 0, 0], wide = w[2] - w[0] > (epic ? 30 : 50);
+  if (a.m || !wide || !epic && a.q !== 1) return 0;
+  return a.k === 't' ? 1 : a.k === 'w' && b.st === 'sh' && c.st === a.st && !c.m ? 3 : 0;
+}
+export function live(v, sel, fx, px = 1) { // px: screen pixels to a map unit
   const P = v.parts[sel];
   if (!P) return { art: '', ring: '', hole: null };
-  const t = v.depth[P.at], foot = `transform-origin:${t.x}px ${t.y + 8}px`, sad = SAD.includes(fx), rest = fx === '', whole = rest ? '' : sad ? fx : 'nudge', own = plain(P.ops), b = bounds(P.ops);
+  const t = v.depth[P.at], foot = `transform-origin:${t.x}px ${t.y + 8}px`, sad = SAD.includes(fx), rest = fx === '', own = plain(P.ops), b = bounds(P.ops), base = footing(P.ops, sel[0] === 'e');
   let art = '', hole = null, moves = {};
   if (!rest) {
     const q = v.plots.find(p => p.id === sel), mine = !sad && ACTS[q ? q.group : sel];
     const act = mine ? staged(mine[fx], t.x, t.y, q ? q.n >= 15 ? 4 : q.n >= 10 ? 3 : q.n >= 5 ? 2 : 1 : 4, P.ops, P.holes) : null;
     moves = act ? act.moves : sad ? {} : ALL;
     hole = [b[0] - 50, b[1] - 55, b[2] - b[0] + 130, b[3] - b[1] + 75].map(Math.round);
-    const [x, y, w, h] = hole, near = [x - 4, y - 4, x + w + 4, y + h + 4], n0 = v.ops.indexOf(P.ops[0]), n1 = v.ops.indexOf(P.ops[P.ops.length - 1]) + 1, lp = v.posts;
-    const by = ops => opsSvg(ops.filter(o => typeof o.d !== 'string' || !o.d || o.st === 'raw' || meets(near, boxOf(o)))), shots = P.ops.filter(o => o.m && o.m.shot && moves[o.m.k]).map(o => thrown(o.m.shot)).join('');
-    const body = act && act.raw ? P.ops.map(o => o.st === 'raw' ? { ...o, d: act.raw(o.d) } : o) : P.ops;
-    art = `${act ? `<style>${act.css}</style>` : ''}<clipPath id="patch"><rect x="${x - 1}" y="${y - 1}" width="${w + 2}" height="${h + 2}"/></clipPath><g clip-path="url(#patch)" style="--clock:-${(Date.now() / 1000 % 86400).toFixed(2)}s">${(v.env.match(/<style>[\s\S]*?<\/style>/g) || []).join('')}` +
-      `${by(v.ops.slice(0, n0))}${act ? act.back : ''}<g class="b-${whole}" style="${foot}">${parts(body, moves)}${act ? act.front : ''}</g>${by(v.ops.slice(n1))}` +
-      `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>${v.air}${v.isle ? '' : farFog}</g>${shots}${fx === 'dust' ? dust(Math.round((b[0] + b[2]) / 2), Math.round(b[1] + 12)) : ''}`;
+    const [x, y, w, h] = hole, near = [x - 6, y - 6, x + w + 6, y + h + 6], n0 = v.ops.indexOf(P.ops[0]), n1 = v.ops.indexOf(P.ops[P.ops.length - 1]) + 1, lp = v.posts;
+    const by = ops => opsSvg(ops.filter(o => typeof o.d !== 'string' || !o.d || o.st === 'raw' || meets(near, boxOf(o, o.d)))), shots = P.ops.filter(o => o.m && o.m.shot && moves[o.m.k]).map(o => thrown(o.m.shot)).join('');
+    const body = P.ops.map(o => o.st === 'raw' ? { ...o, d: renamed(act && act.raw ? act.raw(o.d) : o.d) } : o);
+    // the clip sits on whole pixels: anywhere else it softens the edge of each layer by itself, and a hairline of what is under the clouds shows through. It overlaps the hole by a pixel even zoomed right out
+    const snap = n => Math.round(n * px) / px, L = snap(x - 4), T = snap(y - 4);
+    art = `${act ? `<style>${act.css}</style>` : ''}<clipPath id="patch"><rect x="${L}" y="${T}" width="${snap(x + w + 4) - L}" height="${snap(y + h + 4) - T}"/></clipPath><g clip-path="url(#patch)" style="--clock:-${(Date.now() / 1000 % 86400).toFixed(2)}s">${(v.env.match(/<style>[\s\S]*?<\/style>/g) || []).join('')}` +
+      `${by(v.ops.slice(0, n0))}${opsSvg(P.ops.slice(0, base))}<g class="inplace">${opsSvg(P.ops.slice(base))}</g>${by(v.ops.slice(n1))}` +
+      `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>${v.air}${v.isle ? '' : farFog}</g>` +
+      `<g class="infront">${act ? act.back : ''}<g class="b-${sad ? fx : 'nudge'}" style="${foot}">${parts(body.slice(base), moves)}${act ? act.front : ''}</g>${shots}${fx === 'dust' ? dust(Math.round((b[0] + b[2]) / 2), Math.round(b[1] + 12)) : ''}</g>`;
   }
-  const line = ops => ops.map(shape).join(''), pair = ops => `<g stroke="${INK}" stroke-width="10">${line(ops)}</g><g stroke="${YELLOW}" stroke-width="7">${line(ops)}</g>`, late = own.filter(o => o.m && moves[o.m.k]);
-  return { art, hole, ring: `${cut('ringcut', line(own) + inFront(v, sel))}<g class="ring1${whole ? ' b-' + whole : ''}" style="${foot}" fill="none"><g mask="url(#ringcut)">${late.length ? `<g class="late">${pair(late)}</g>` : ''}${pair(own.filter(o => !late.includes(o)))}</g></g>` };
+  const line = own.map(shape).join('');
+  return { art, hole, ring: `${cut('ringcut', line + inFront(v, sel))}<g class="ring1${rest ? '' : ' away'}" fill="none"><g mask="url(#ringcut)"><g stroke="${INK}" stroke-width="10">${line}</g><g stroke="${YELLOW}" stroke-width="7">${line}</g></g></g>` };
 }
 // v.clouds has the puffs of every fog, area after area
 const puffs = (v, a) => { const f = v.areas.filter(x => x.state === 'fog'), n = v.clouds.length / f.length, i = f.findIndex(x => x.i === a); return v.clouds.slice(i * n, i * n + n); };
@@ -160,19 +186,24 @@ export function sunTimes(d = new Date()) {
   const clock = 600 + (dst ? 60 : 0) - eq + 720 - 4 * LON;
   return { rise: Math.round(clock - 4 * ha), set: Math.round(clock + 4 * ha) };
 }
-// the town's light by the phone's clock. Each key: [minutes from sunrise or sunset, phase, wash at the top, wash at the bottom, sun glow, glow strength, lamps, stars];
+// the town's light by the phone's clock. Each key: [minutes from sunrise or sunset, phase, wash at the top, wash at the bottom, lamps];
 // the wash multiplies, so white leaves the day exactly as drawn and every environment keeps its own colours
-const NIGHT = ['night', '#5A56BE', '#6C68D2', '#000000', 0, 1, 1], DAY = ['day', '#FFFFFF', '#FFFFFF', '#FFFFFF', 0, 0, 0];
-const sky = ({ rise, set }) => [[0, ...NIGHT], [rise - 30, ...NIGHT], [rise + 30, 'dawn', '#C2D2FF', '#F4C4E4', '#FFC6DC', 0.4, 0.35, 0.25], [rise + 120, ...DAY],
-  [set - 60, ...DAY], [set, 'sunset', '#EC94CE', '#FFE2B8', '#FF9A30', 0.45, 0.75, 0], [set + 60, ...NIGHT], [1440, ...NIGHT]];
+const NIGHT = ['night', '#5A56BE', '#6C68D2', 1], DAY = ['day', '#FFFFFF', '#FFFFFF', 0];
+const sky = ({ rise, set }) => [[0, ...NIGHT], [rise - 30, ...NIGHT], [rise + 30, 'dawn', '#C2D2FF', '#F4C4E4', 0.35], [rise + 120, ...DAY],
+  [set - 60, ...DAY], [set, 'sunset', '#EC94CE', '#FFE2B8', 0.75], [set + 60, ...NIGHT], [1440, ...NIGHT]];
 const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
+// the sea in that light, for the strip behind the phone's clock; no darker than black text can be read on (4.5 to 1), which white can be too
+export function strip(top) {
+  const at = (h, i) => parseInt(h.substr(i, 2), 16), lin = c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  const sea = [1, 3, 5].map(i => at(WATER, i) * at(top, i) / 255), bright = c => 0.2126 * lin(c[0] / 255) + 0.7152 * lin(c[1] / 255) + 0.0722 * lin(c[2] / 255);
+  let c = sea, k = 0; while (bright(c) < 0.178) { k += 0.01; c = sea.map(n => n + (255 - n) * k); }
+  return '#' + c.map(n => Math.round(n).toString(16).padStart(2, '0')).join('');
+}
 export const clockMin = (d = new Date()) => d.getHours() * 60 + d.getMinutes();
 export function light(min, sun0 = { rise: 360, set: 1110 }) {
-  const SKY = sky(sun0), UP = sun0.rise, DOWN = sun0.set + 30; // the sun's arc; the moon has the rest
+  const SKY = sky(sun0);
   let i = 0; while (SKY[i + 1][0] <= min && i < SKY.length - 2) i++;
-  const a = SKY[i], b = SKY[i + 1], f = (min - a[0]) / (b[0] - a[0]), t = f * f * (3 - 2 * f), n = k => +(a[k] + (b[k] - a[k]) * t).toFixed(3);
-  const sun = min >= UP && min < DOWN, arc = sun ? (min - UP) / (DOWN - UP) : ((min - DOWN + 1440) % 1440) / (1440 - DOWN + UP), alt = +Math.sin(Math.PI * arc).toFixed(3);
-  return { phase: f < 0.5 ? a[1] : b[1], top: mix(a[2], b[2], t), bottom: mix(a[3], b[3], t), glow: mix(a[4], b[4], t), ga: n(5), lamps: n(6), stars: n(7),
-    body: sun ? 'sun' : 'moon', arc: +arc.toFixed(3), alt, color: sun ? mix(YELLOW, '#FF7A1A', 1 - alt) : PAPER };
+  const a = SKY[i], b = SKY[i + 1], f = (min - a[0]) / (b[0] - a[0]), t = f * f * (3 - 2 * f);
+  return { phase: f < 0.5 ? a[1] : b[1], top: mix(a[2], b[2], t), bottom: mix(a[3], b[3], t), lamps: +(a[4] + (b[4] - a[4]) * t).toFixed(3) };
 }
 export { AREAS };

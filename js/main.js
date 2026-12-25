@@ -1,31 +1,32 @@
-import { index, grow } from './data.js?v=47';
-import * as Art from './art.js?v=47';
-import { ISLE } from './village.js?v=47';
-import { creditFar } from './placement.js?v=47';
-import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=47';
-import { latest, isNewer, applyUpdate } from './update.js?v=47';
-import { dayNum } from './days.js?v=47';
-import { applyFreezes } from './streak.js?v=47';
-import { startRun, startRepair } from './session.js?v=47';
-import { startBoss } from './boss.js?v=47';
-import { startEpic, epicState, readyAreas } from './epic.js?v=47';
-import { play as playAudio, stop as stopAudio } from './audio.js?v=47';
-import { vary } from './fx.js?v=47';
-import { sound, outcome, play as playSound } from './sfx.js?v=47';
-import * as home from './screens/home.js?v=47';
-import * as town from './screens/town.js?v=47';
-import * as bank from './screens/bank.js?v=47';
-import * as stats from './screens/stats.js?v=47';
-import * as play from './screens/play.js?v=47';
-import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=47';
-import * as collection from './screens/collection.js?v=47';
-import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=47';
+import { edge } from './ui.js?v=48';
+import { index, grow } from './data.js?v=48';
+import * as Art from './art.js?v=48';
+import { ISLE } from './village.js?v=48';
+import { creditFar } from './placement.js?v=48';
+import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=48';
+import { latest, isNewer, applyUpdate } from './update.js?v=48';
+import { dayNum } from './days.js?v=48';
+import { applyFreezes } from './streak.js?v=48';
+import { startRun, startRepair } from './session.js?v=48';
+import { startBoss } from './boss.js?v=48';
+import { startEpic, epicState, readyAreas } from './epic.js?v=48';
+import { play as playAudio, stop as stopAudio } from './audio.js?v=48';
+import { vary } from './fx.js?v=48';
+import { sound, outcome, play as playSound } from './sfx.js?v=48';
+import * as home from './screens/home.js?v=48';
+import * as town from './screens/town.js?v=48';
+import * as bank from './screens/bank.js?v=48';
+import * as stats from './screens/stats.js?v=48';
+import * as play from './screens/play.js?v=48';
+import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=48';
+import * as collection from './screens/collection.js?v=48';
+import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=48';
 
 const SCREENS = { home, quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, placeIntro, place, placeDone };
 const app = document.getElementById('app');
 const getJson = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 let far; // the second island's words, families and art: asked for once, shortly before they are needed
-const fetchFar = () => far = far || Promise.all([getJson('data/words-b.json'), getJson('data/groups-b.json'), import('./art2.js?v=47').catch(() => null)]).catch(() => { far = null; });
+const fetchFar = () => far = far || Promise.all([getJson('data/words-b.json'), getJson('data/groups-b.json'), import('./art2.js?v=48').catch(() => null)]).catch(() => { far = null; });
 const ctx = {
   state: null, data: null, today: dayNum(), screen: 'home', p: {},
   go(name, p = {}) {
@@ -50,6 +51,7 @@ const ctx = {
     ctx.today = dayNum();
     const S = SCREENS[ctx.screen];
     app.innerHTML = S.render(ctx, ctx.p);
+    if (ctx.screen !== 'town') edge(); // the village sets its own, by the hour
     if (ctx.undo && (ctx.screen === 'placeIntro' || ctx.screen === 'home'))
       app.insertAdjacentHTML('beforeend', '<div class="toast" role="status" style="bottom:110px;display:flex;align-items:center;justify-content:space-between;gap:12px">Progress deleted<button class="btn mid" data-act="undo" style="padding:0 14px">Undo</button></div>');
     if (S.mount) S.mount(ctx, app);

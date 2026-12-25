@@ -1,4 +1,4 @@
-import { vary } from './fx.js?v=47';
+import { vary } from './fx.js?v=48';
 export const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const P = {
   x: 'M6 6l12 12M18 6L6 18', back: 'M14.5 6l-6 6 6 6', bolt: 'M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z',
@@ -15,6 +15,12 @@ export const ICON_PATH = P;
 export const WAVE = '<svg width="36" height="22" viewBox="0 0 32 20" fill="none" stroke="#17153B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7c4-4 8 4 12 0s8-4 12 0M4 15c4-4 8 4 12 0s8-4 12 0"></path></svg>';
 // font size that keeps a word on one line in a stamp about this wide (Bricolage 800 averages ~0.62em a letter)
 export const fit = (w, max, width) => Math.max(18, Math.min(max, Math.floor(width / (String(w).length * 0.62))));
+// the strip behind the phone's clock takes the page's own background (iOS 26 passes over theme-color, others read it): the map's colour on the village, yellow elsewhere
+export function edge(color = '') {
+  const D = document, m = D.querySelector('meta[name=theme-color]');
+  D.documentElement.style.background = D.body.style.background = color; D.documentElement.style.setProperty('--edge', color);
+  if (m) m.content = color || '#FFC72C';
+}
 const TABS = [['home', 'bolt', 'Practice'], ['town', 'town', 'Village'], ['bank', 'book', 'Words'], ['stats', 'bars', 'Stats']];
 let tabWas = -1; // the tab the blue box slides from
 export function nav(cur) {

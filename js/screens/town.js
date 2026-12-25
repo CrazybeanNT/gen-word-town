@@ -1,18 +1,18 @@
-import { esc, nav } from '../ui.js?v=47';
-import { scene, place, bname, light, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=47';
-import { ISLE, choices, fogRule } from '../village.js?v=47';
-import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=47';
-import { PEEK } from '../peek.js?v=47';
-import { status } from '../scheduler.js?v=47';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=47';
-import { C } from '../constants.js?v=47';
-import { pick } from '../fx.js?v=47';
-import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=47';
+import { esc, nav, edge } from '../ui.js?v=48';
+import { scene, place, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=48';
+import { ISLE, choices, fogRule } from '../village.js?v=48';
+import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=48';
+import { PEEK } from '../peek.js?v=48';
+import { status } from '../scheduler.js?v=48';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=48';
+import { C } from '../constants.js?v=48';
+import { pick } from '../fx.js?v=48';
+import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=48';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', tour: -1, at: null, isle: -1, visit: null, fresh: false, help: false }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; isle: the island sailed to, or -1 for the one being built on
+const MOVE_MS = 1400; // a move and its fades, as in app.css
 const far = state => state.open.some(a => a >= ISLE);
 const view = ctx => scene(ctx.state, ctx.data, ctx.today, far(ctx.state) && ui.isle >= 0 ? { isle: ui.isle } : {});
 let RAIN = '', tick, here = {};
-const STARS = [[18, 52, 1.6], [31, 96, 1.2], [44, 44, 1.2], [57, 80, 1.8], [69, 40, 1.2], [80, 112, 1.4], [92, 62, 1.6], [8, 128, 1.2], [63, 132, 1.2]].map(([x, y, r]) => `<circle cx="${x}%" cy="${y}" r="${r}"/>`).join('');
 for (let y = 16; y < 1400; y += 44) for (let x = 20 + (y % 88 ? 26 : 0); x < 600; x += 52) RAIN += 'M' + x + ' ' + y + 'l-5 12';
 
 const layer = (id, inner = '') => `<svg id="${id}" width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${inner}</svg>`;
@@ -23,10 +23,8 @@ export function render(ctx) {
   return `<div class="scr tabbed full">
     <div class="map" id="map">
       <div class="world"><img src="${s.floor}" alt="" style="${place(s.v)}"><img src="${s.base}" alt="" style="${place(s.v)}">${layer('live')}</div>
-      <div class="wash"></div><div class="wash glow"></div>
-      <svg id="stars" width="100%" height="150" fill="${PAPER}" aria-hidden="true" style="position:absolute;left:0;pointer-events:none">${STARS}</svg>
+      <div class="wash"></div>
       <div class="world" id="world"><img class="nightimg" src="${s.night}" alt="" style="${place(s.v)}"><div id="hits"></div></div>
-      <svg id="sky" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;pointer-events:none;overflow:visible"></svg>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
     </div>
     <div class="mapchip">${streakChip(ctx.state, ctx.today)}</div>
@@ -101,22 +99,13 @@ function aim(map, at) {
   map.style.setProperty('--k', 1 / at[2]);
 }
 const origin = ({ VW, VH }, [ax, ay, z]) => [Math.round(VW / 2 - ax * z), Math.round(VH * 0.52 - ay * z)];
-const SUN = c => `<circle cx="16" cy="16" r="7" fill="${c}"/><path d="M16 2.5v3.5M16 26v3.5M2.5 16H6M26 16h3.5M6.5 6.5L9 9M23 23l2.5 2.5M6.5 25.5L9 23M23 9l2.5-2.5"/>`;
-const MOON = `<path d="M19 4.5A11.5 11.5 0 1 0 27.5 21A9.5 9.5 0 0 1 19 4.5z" fill="${PAPER}"/>`;
 const look = () => light(clockMin(), sunTimes());
-function sky(VW = 0, VH = 0) {
+function sky() {
   const map = document.getElementById('map'); if (!map) return null;
-  const L = look(), body = document.getElementById('sky'), [wash, glow] = map.querySelectorAll('.wash');
-  VW = VW || map.clientWidth; VH = VH || map.clientHeight;
-  const x = Math.round(VW * (0.1 + 0.8 * L.arc)), y = Math.round(parseFloat(getComputedStyle(map).paddingTop) + 50 + Math.min(76, VH * 0.18) * (1 - L.alt)), low = 1 - L.alt;
-  wash.style.background = `linear-gradient(${L.top}, ${L.bottom} 40%)`; // the top colour stays in the sky, so the ground keeps its own colour
-  glow.style.background = L.ga ? `radial-gradient(circle at ${x}px ${y}px, ${L.glow}${Math.round(L.ga * 255).toString(16).padStart(2, '0')}, ${L.glow}00 80%)` : 'none';
+  const L = look();
+  map.querySelector('.wash').style.background = `linear-gradient(${L.top}, ${L.bottom} 40%)`; // the top colour stays high up, so the ground keeps its own colour
   map.querySelector('.nightimg').style.opacity = L.lamps;
-  document.getElementById('stars').style.opacity = L.stars;
-  body.innerHTML = L.body === 'sun' ? SUN(L.color) : MOON;
-  body.style.left = x - 16 + 'px'; body.style.top = y - 16 + 'px';
-  body.style.transform = L.body === 'sun' ? `scale(${(1 + 0.5 * low).toFixed(2)})` : '';
-  body.style.filter = `drop-shadow(0 0 ${Math.round(L.body === 'sun' ? 3 + 9 * low : 6)}px ${L.color})`;
+  edge(strip(L.top));
   return L;
 }
 
@@ -130,12 +119,13 @@ function update(ctx) {
   const sel = v.plots.find(p => p.id === ui.sel), secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found), epic = v.epics.find(e => 'e' + e.a === ui.sel);
   const fogs = v.areas.filter(a => a.state === 'fog'), fog = fogs.find(a => 'f' + a.i === ui.sel);
   const at = sel || epic ? ui.sel : '', tap = !!ui.sel && ui.hop === ui.sel && !(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); ui.hop = '';
-  const worn = epic ? epic.dark : !!(sel && sel.worn), lit = live(v, at, tap && v.parts[at] ? pick(at, actCount(v, at), worn) : ''), cloud = fog && fogRing(v, fog.i, tap);
+  const worn = epic ? epic.dark : !!(sel && sel.worn), lit = live(v, at, tap && v.parts[at] ? pick(at, actCount(v, at), worn) : '', here.z * devicePixelRatio), cloud = fog && fogRing(v, fog.i, tap);
   document.getElementById('live').innerHTML = lit.art + (cloud ? cloud.art : '');
   // while a building moves, the image has a hole where the live layer draws that corner again; a tap in between simply starts over
   const img = map.querySelectorAll('.world > img')[1], h = lit.hole; clearTimeout(ui.done);
   img.style.clipPath = h ? `path(evenodd, "M-9 -9H9999V9999H-9zM${h[0] - (v.isle ? B[0] : 0)} ${h[1] - (v.isle ? B[1] : 0)}h${h[2]}v${h[3]}h${-h[2]}z")` : '';
-  if (h || cloud) ui.done = setTimeout(() => { const l = document.getElementById('live'); img.style.clipPath = ''; if (l) l.innerHTML = ''; }, 1250);
+  document.getElementById('hits').classList.toggle('moving', !!h); // an epic's tag is ringed too, and lets go of it for the move
+  if (h || cloud) ui.done = setTimeout(() => { const l = document.getElementById('live'); img.style.clipPath = ''; if (l) { l.innerHTML = ''; document.getElementById('hits').classList.remove('moving'); } }, MOVE_MS);
   const hit = (x, y, w, h, mark, fs, lh, aria, bg, color, data) =>
     `<button class="hit" ${data} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" aria-label="${esc(aria)}" aria-pressed="false">${mark ? `<span style="background:${bg};color:${color};font-size:${fs}px;line-height:${lh}px">${esc(mark)}</span>` : ''}</button>`;
   const near = v.plots.slice().sort((p, q) => p.y - q.y);
@@ -169,7 +159,7 @@ function update(ctx) {
   const VW = map.clientWidth, VH = map.clientHeight, [ax, ay, z = 1] = ui.at || [A.x, A.y - (v.epics.some(e => e.a === A.i && e.built) ? VH * 0.06 : 0)];
   here = { areas: v.areas, VW, VH, vb: B };
   aim(map, [ax, ay, zoomLimit(z, VW, VH, B)]); // from here on the map stays put: a pick never moves it
-  sky(VW, VH);
+  sky();
   const tags = document.getElementById('hits');
   if (tags.drawn !== hits) { tags.innerHTML = hits; tags.drawn = hits; } // most taps change only what is picked, and the rest is slow to build
   document.getElementById('ring').innerHTML = ring;

@@ -1,6 +1,6 @@
-import { C } from './constants.js?v=47';
-import { esc } from './ui.js?v=47';
-import { streak } from './streak.js?v=47';
+import { C } from './constants.js?v=48';
+import { esc } from './ui.js?v=48';
+import { streak } from './streak.js?v=48';
 export const DAY=[0];for(let L=1;L<=100;L++)DAY[L]=Math.max(DAY[L-1]+1,Math.round(1000*Math.pow((L-1)/99,1.8)));DAY[100]=1000;
 const MS=new Set([7,11,15,20,25,29,36,42,47,52,58,63,69,76,79,86,92,95,98,100]);
 export const isMilestone=L=>MS.has(L);

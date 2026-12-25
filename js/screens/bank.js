@@ -1,8 +1,8 @@
-import { esc, ic, nav, hear } from '../ui.js?v=47';
-import { status, isMastered } from '../scheduler.js?v=47';
-import { streak } from '../streak.js?v=47';
-import { C } from '../constants.js?v=47';
-import { troubleWords, startTrouble } from '../session.js?v=47';
+import { esc, ic, nav, hear } from '../ui.js?v=48';
+import { status, isMastered } from '../scheduler.js?v=48';
+import { streak } from '../streak.js?v=48';
+import { C } from '../constants.js?v=48';
+import { troubleWords, startTrouble } from '../session.js?v=48';
 const ui = { tab: 'mastered', open: null, q: '' };
 const TABS = [['mastered', 'Mastered'], ['learning', 'Learning'], ['new', 'New']];
 export function openTab(t) { ui.tab = t; ui.open = null; ui.q = ''; } // from Home's counts: the whole tab, unfiltered

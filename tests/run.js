@@ -760,12 +760,10 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const { light, clockMin } = Mp, at = (h, m = 0) => light(h * 60 + m);
     assert.deepStrictEqual([at(6, 30).phase, at(12).phase, at(18, 30).phase, at(23).phase, at(3).phase], ['dawn', 'day', 'sunset', 'night', 'night']);
     const noon = at(12), night = at(23);
-    assert.deepStrictEqual([noon.top, noon.bottom, noon.ga, noon.lamps, noon.stars, noon.body], ['#ffffff', '#ffffff', 0, 0, 0, 'sun']); // the day as drawn
-    assert.ok(noon.alt > 0.95);
-    assert.deepStrictEqual([night.lamps, night.stars, night.body], [1, 1, 'moon']);
+    assert.deepStrictEqual([noon.top, noon.bottom, noon.lamps, night.lamps], ['#ffffff', '#ffffff', 0, 1]); // the day as drawn
+    assert.ok(!/stars|"sky"|glow/.test(Tn.render({ state: store.blank(), data, today: T })), 'no sun, moon or stars over the map');
     assert.ok(at(19, 0).lamps > 0.5 && at(7).lamps > 0 && at(7).lamps < 1); // lamps on by dusk, going out at dawn
-    assert.ok(at(6, 30).arc < 0.2 && at(18, 30).arc > 0.8 && at(6, 30).alt < 0.5 && at(6, 30).color !== noon.color); // low and orange at either end of its arc
-    for (let m = 1; m < 1440; m++) { const a = light(m - 1), b = light(m); assert.ok(Math.abs(a.ga - b.ga) < 0.03 && Math.abs(a.lamps - b.lamps) < 0.04 && b.alt >= 0 && b.alt <= 1, 'jump at minute ' + m); }
+    for (let m = 1; m < 1440; m++) { const a = light(m - 1), b = light(m); assert.ok(Math.abs(a.lamps - b.lamps) < 0.04, 'jump at minute ' + m); }
     assert.strictEqual(clockMin(new Date(2026, 0, 1, 18, 45)), 1125);
   });
   test('day and night: each drawn thing keeps its own lit parts and body, back to front, for the night glow mask', () => {
@@ -1100,10 +1098,19 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.ok(!/id="pin"/.test(Tn.render({ state: st, data, today: T })));
     const rest = Mp.live(v, mill.id, ''), own = Mp.live(v, mill.id, 0), actor = Mp.live(v, mill.id, 1), sad = Mp.live(v, mill.id, 'creak'), none = Mp.live(v, '', '');
     assert.ok(rest.ring.includes(Art.YELLOW) && rest.art === '' && !rest.hole && !/class="[^"]*(b-|m-)/.test(rest.ring));
-    assert.ok(own.art.includes('m-spin') && own.ring.includes('late') && own.ring.includes('ring1 b-nudge') && !actor.art.includes('class="m ') && actor.art.includes('class="act"') && sad.art.includes('class="b-creak"') && !/class="(m|act)/.test(sad.art));
+    assert.ok(own.art.includes('m-spin') && own.ring.includes('ring1 away') && own.art.includes('class="b-nudge"') && !/b-|m-/.test(own.ring) && sad.ring.includes('ring1 away') && !rest.ring.includes('away') && !actor.art.includes('class="m ') && actor.art.includes('class="act"') && sad.art.includes('class="b-creak"') && !/class="(m|act)/.test(sad.art));
     assert.deepStrictEqual([none.ring, none.art, none.hole], ['', '', null]);
     const b = v.parts[mill.id].ops, h = own.hole; assert.ok(h[0] < mill.x && h[1] < mill.y - 60 && h[0] + h[2] > mill.x + 30 && h[1] + h[3] > mill.y && b.length);
     for (const p of v.plots.filter(p => p.n)) assert.ok(Mp.live(v, p.id, 0).ring, p.id);
+    const [, clip, top] = own.art.match(/^([\s\S]*)<g class="infront">([\s\S]*)$/); // the building and all it moves come after the clouds, over a copy of it in its own place
+    assert.ok(clip.includes('<g class="inplace">') && !/m-spin|act"/.test(clip.replace(/<style>[\s\S]*?<\/style>/g, '')) && top.includes('m-spin'));
+    const ms = +/MOVE_MS = (\d+)/.exec(fs.readFileSync(path.join(__dirname, '../js/screens/town.js'), 'utf8'))[1];
+    for (const px of [0.416, 0.7408, 1, 1.248, 3, 4.1]) { // on whole screen pixels and past the hole by one, or a hairline shows round the redrawn corner
+      const { art, hole: [hx, hy, hw, hh] } = Mp.live(v, '0-0', 0, px), [x, y, w, h] = art.match(/id="patch"><rect x="([\d.-]+)" y="([\d.-]+)" width="([\d.]+)" height="([\d.]+)"/).slice(1).map(n => n * px);
+      [x, y, x + w, y + h].forEach(n => assert.ok(Math.abs(n - Math.round(n)) < 1e-6, px + ': ' + n));
+      assert.ok(Math.min(hx * px - x, hy * px - y, x + w - (hx + hw) * px, y + h - (hy + hh) * px) >= 1, String(px));
+    }
+    ['infront', 'inplace', 'away'].forEach(n => assert.ok(css.includes(`animation:${n} ${ms / 1000}s`), n));
     st.words[data.byGroup.vert[0].w].rl = 1; assert.ok(!Mp.scene(st, data, T).v.parts[mill.id].ops.some(o => o.m), 'the parts of a damaged building stay put');
   });
   const DONE = 5; // the areas whose buildings have their three acts
@@ -1955,6 +1962,36 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     st.open.push(ready[0]); assert.strictEqual(Tn.idleInfo(st, data), null);
     const all = Object.assign(store.blank(), { open: Array.from({ length: 20 }, (x, i) => i), areasDone: 20 });
     assert.ok(Tn.idleInfo(all, data40) && !Tn.idleInfo(all, data)); // the landing across the water, once its words are loaded
+  });
+  test('fog: a building that moves takes nothing from the clouds or anything else that reaches into its corner of the map', () => {
+    const real = d => { // the bounds by walking along each path
+      const b = [1e9, 1e9, -1e9, -1e9]; Art.shapes(d).forEach(s => s.p.forEach(([x, y]) => { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); })); return b; };
+    let clouds = 0;
+    for (const [done, open] of [[0, [0]], [1, [0, 1]], [4, [0, 1, 2, 3, 4]]]) for (const n of [1, 15]) {
+      const v = Art.hamlet({ isle: 0, done, open, lv: Art.AREA_GROUPS.map(() => [n, n, n, n, n]), groups: Art.AREA_GROUPS, worn: {}, lit: {}, fresh: {}, epics: {}, sign: {} });
+      const all = v.ops.filter(o => typeof o.d === 'string' && o.d && o.st !== 'raw').map(o => ({ o, b: real(o.d) })), rims = v.areas.filter(a => a.state === 'fog').map(a => Mp.cloudPath(v, a.i));
+      for (const id of Object.keys(v.parts)) {
+        const { art, hole: [x, y, w, h] } = Mp.live(v, id, 0);
+        const P = v.parts[id], base = Mp.footing(P.ops, id[0] === 'e'), front = art.split('<g class="infront">')[1];
+        assert.ok(id[0] === 'e' || n < 15 || base === 3 || !(P.ops[0].k === 'w' && P.ops[0].q === 1 && P.ops[2].k === 't' && !P.ops[2].m), id);
+        P.ops.slice(0, base).forEach(o => assert.ok(art.includes(`"${o.d}"`) && !front.includes(`"${o.d}"`), id + ': the ground it stands on stays under the clouds'));
+        for (const { o, b } of all) if (!v.parts[id].ops.includes(o) && b[0] < x + w && x < b[2] && b[1] < y + h && y < b[3]) { assert.ok(art.includes(`"${o.d}"`), id + ' leaves out ' + o.d.slice(0, 40)); if (o.st === 'k' && rims.some(r => r.slice(0, 12) === o.d.slice(0, 12))) clouds++; }
+      }
+    }
+    assert.ok(clouds > 50, clouds + ' clouds beside a building');
+  });
+  test('status strip: the village paints the page behind the clock like its sea, by the hour and light enough for black text, and every other screen puts the yellow back', async () => {
+    const U = await R('ui.js'), was = globalThis.document, el = () => ({ style: { setProperty(k, x) { this[k] = x; } } }), meta = {}, html = el(), body = el();
+    const lum = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    globalThis.document = { documentElement: html, body, querySelector: () => meta };
+    try {
+      const at = h => Mp.strip(Mp.light(h * 60).top);
+      assert.strictEqual(at(12), Art.WATER.toLowerCase()); assert.notStrictEqual(at(12), at(23));
+      for (let h = 0; h < 24; h += 0.5) assert.ok((lum(at(h)) + 0.05) / 0.05 >= 4.5, h + ' ' + at(h));
+      U.edge(at(23)); assert.deepStrictEqual([html.style.background, body.style.background, html.style['--edge'], meta.content], Array(4).fill(at(23)));
+      U.edge(); assert.deepStrictEqual([html.style.background, body.style.background, meta.content], ['', '', '#FFC72C']);
+    } finally { globalThis.document = was; }
+    const main = fs.readFileSync(path.join(__dirname, '../js/main.js'), 'utf8'); assert.ok(/app\.innerHTML = S\.render\(ctx, ctx\.p\);\s+if \(ctx\.screen !== 'town'\) edge\(\);/.test(main), 'in the same step as the screen');
   });
   test('fog: a picked one is outlined round its whole cloud, and it is that area\'s cloud, on both islands', () => {
     for (const isle of [0, 1]) {
