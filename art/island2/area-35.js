@@ -12,10 +12,10 @@ def('don', 'present house', grow([1.05, 1.05, 1, 1], function (g, T, R, lit) {
   var a = [12, 14, 14, 15][T - 1], h = [16, 19, 17, 18][T - 1], b = [0, 0, a, a], z = h + 4;
   parcel(g, 0, 0, a, h, RED, YELLOW);
   wl(g, b, 0.8, 0, 6, 10); wl(g, b, 0.2, h * 0.45, 5, 6, lit); wr(g, b, 0.22, h * 0.45, 5, 6, lit); if (T > 1) wr(g, b, 0.78, h * 0.45, 5, 6, lit);
-  parcel(g, 0, -h, a + 1.5, 4, RED, YELLOW); // the lid
+  mv(g, 'hoist', 0, 0, function () { parcel(g, 0, -h, a + 1.5, 4, RED, YELLOW); // the lid
   if (T > 2) { parcel(g, 0, -z, 9, 11, BLUE, PAPER); wl(g, [0, -z, 9, 9], 0.22, 4, 4, 5, lit); z += 11; } // a second parcel stacked on the first
   g.q = 2; bow(g, 0, -z, [1, 1.35, 1.2, 1.4][T - 1], T > 2 ? PAPER : YELLOW);
-  if (T > 3) { ln(g, [-3, -z - 3, -19, -z + 8]); add(g, PAPER, pg(g, [-24, -z + 6, -17, -z + 6, -15, -z + 10, -17, -z + 16, -24, -z + 16])); add(g, 'k', el(g, -18.5, -z + 10, 1.2, 1.2)); ln(g, [-22, -z + 12, -19, -z + 12]); } // the gift tag
+  if (T > 3) { ln(g, [-3, -z - 3, -19, -z + 8]); add(g, PAPER, pg(g, [-24, -z + 6, -17, -z + 6, -15, -z + 10, -17, -z + 16, -24, -z + 16])); add(g, 'k', el(g, -18.5, -z + 10, 1.2, 1.2)); ln(g, [-22, -z + 12, -19, -z + 12]); } }, { far: [0, -7] }); // the gift tag
   g.q = 0;
   if (T > 1) parcel(g, 22, 13, 6, 7, BLUE, PAPER);
   if (T > 3) { parcel(g, -24, 12, 5, 9, PAPER, RED); }
@@ -68,7 +68,7 @@ def('deb', 'piggy bank', grow([0.9, 1, 1, 1.05], function (g, T, R, lit) {
   add(g, '#E88BA2', el(g, -rx - 0.5, y + 2, 4.6, 6.2)); add(g, 'k', el(g, -rx - 1.6, y, 1, 1.5) + el(g, -rx - 0.2, y + 4, 1, 1.5) + el(g, -rx * 0.62, y - 4, 1.7, 1.7));
   if (T > 1) add(g, YELLOW, pg(g, [-3.5, y - ry - 0.5, 8.5, y - ry - 0.5, 8.5, y - ry + 4.5, -3.5, y - ry + 4.5]));
   add(g, 'k', pg(g, [-1.5, y - ry + 1, 6.5, y - ry + 1, 6.5, y - ry + 3, -1.5, y - ry + 3])); // the slot in its back
-  g.q = 2; add(g, YELLOW, el(g, 2.5, y - ry - 6, 4, 4.4)); add(g, 'ln', pl(g, [2.5, y - ry - 8, 2.5, y - ry - 4])); g.q = 0;
+  g.q = 2; mv(g, 'drive', 0, 0, function () { add(g, YELLOW, el(g, 2.5, y - ry - 6, 4, 4.4)); add(g, 'ln', pl(g, [2.5, y - ry - 8, 2.5, y - ry - 4])); }, { far: [0, -8] }); g.q = 0;
   add(g, 'k', P(g, ['M', 0, y + ry - 0.6, 'L', 0, y + 7, 'Q', 3.5, y + 2, 7, y + 7, 'L', 7, y + ry - 1.6, 'z']));
   d = el(g, rx * 0.5, y - 2, 3, 3); add(g, 'k', d); if (lit) g.lit += d;
   if (T > 2) { g.q = 2; coins(g, rx + 9, 8, 1); coins(g, rx + 14, 2, 3); coins(g, rx + 17, -5, 5); g.q = 0; } // a stair of coins up to the slot
@@ -82,9 +82,9 @@ def('solv', 'toll booth', grow([1.2, 1.12, 1.12, 1.1], function (g, T, R, lit) {
   function arm(a, dir, up) { // the great striped bar, hinged on the booth, down across the lane or lifted clear
     var e = up ? [a[0] - 11, a[1] - L * 1.1] : [a[0] + dir * L, a[1] - dir * L * K], n = 5, tx = (e[0] - a[0]) / n, ty = (e[1] - a[1]) / n;
     if (!up) { box(g, e[0], e[1] + 10, 2, 2, 8, MUTED); top(g, e[0], e[1] + 10, 2, 2, 8, MUTED); }
-    seg(g, a[0] - tx * 0.9, a[1] - ty * 0.9, a[0], a[1], 4, MUTED); kind(g, 'w');
+    mv(g, 'pour', a[0], a[1], function () { seg(g, a[0] - tx * 0.9, a[1] - ty * 0.9, a[0], a[1], 4, MUTED); kind(g, 'w');
     for (i = 0; i < n; i++) { seg(g, a[0] + tx * i, a[1] + ty * i, a[0] + tx * (i + 1), a[1] + ty * (i + 1), 3.3, i % 2 ? PAPER : RED); kind(g, 'w'); }
-    if (!up) { g.q = 2; disc(g, RED, a[0] + tx * 2.5, a[1] + ty * 2.5, 5.5); add(g, 'p', pg(g, [a[0] + tx * 2.5 - 3.4, a[1] + ty * 2.5 - 1.2, a[0] + tx * 2.5 + 3.4, a[1] + ty * 2.5 - 1.2, a[0] + tx * 2.5 + 3.4, a[1] + ty * 2.5 + 1.2, a[0] + tx * 2.5 - 3.4, a[1] + ty * 2.5 + 1.2])); g.q = 0; } // no way through yet
+    if (!up) { g.q = 2; disc(g, RED, a[0] + tx * 2.5, a[1] + ty * 2.5, 5.5); add(g, 'p', pg(g, [a[0] + tx * 2.5 - 3.4, a[1] + ty * 2.5 - 1.2, a[0] + tx * 2.5 + 3.4, a[1] + ty * 2.5 - 1.2, a[0] + tx * 2.5 + 3.4, a[1] + ty * 2.5 + 1.2, a[0] + tx * 2.5 - 3.4, a[1] + ty * 2.5 + 1.2])); g.q = 0; } }, { a: up ? 9 * dir : -30 * dir }); // no way through yet
     disc(g, YELLOW, a[0], a[1], 4); disc(g, 'k', a[0], a[1], 1.2);
   }
   lane(V + 8, T > 1 ? 21 : 13); if (T > 1) lane(-21, -8);
@@ -104,7 +104,7 @@ def('mut', 'chameleon house', grow([1, 1.05, 1.1, 1.1], function (g, T, R, lit) 
   var col = ['#62C050', '#2BB5A6', '#F0823C', '#D556A8'][T - 1], c2 = [0, YELLOW, RED, YELLOW][T - 1], o = [], n = [], i, d;
   seg(g, -22, 14, -22, 2, 1.6, DIRT); seg(g, 19, 13, 19, -1, 1.6, DIRT);
   for (i = 0; i <= 14; i++) { var t = i / 14, a = -2 + t * 8.8, r = 10 * (1 - 0.78 * t), w = 2.6 * (1 - 0.6 * t); o.push(26 + (r + w) * Math.cos(a), 3 + (r + w) * Math.sin(a)); n.unshift(26 + (r - w) * Math.cos(a), 3 + (r - w) * Math.sin(a)); }
-  add(g, col, pg(g, o.concat(n))); // the tail, curled under the branch
+  mv(g, 'swing', 22, -6, function () { add(g, col, pg(g, o.concat(n))); }, { a: 9 }); // the tail, curled under the branch
   seg(g, -36, 4, 34, -3, 2.4, DIRT);
   if (T > 2) { g.q = 1; add(g, GRASS, pg(g, [-36, 4, -42, -3, -33, -1]) + pg(g, [-30, 6, -34, 13, -26, 9])); g.q = 0; }
   if (T > 3) add(g, BLUE, pg(g, [-8, -27, -5, -37, 0, -29, 4, -39, 8, -30, 12, -38, 16, -27, 20, -32, 22, -20])); // a crest along its back
@@ -116,7 +116,7 @@ def('mut', 'chameleon house', grow([1, 1.05, 1.1, 1.1], function (g, T, R, lit) 
   else add(g, PAPER, el(g, -19, -16.5, 4.6, 4.6));
   add(g, 'k', el(g, -20.5, -16.5, 1.8, 1.8) + P(g, ['M', 1, -4.6, 'L', 1, -11, 'Q', 4.5, -16, 8, -11, 'L', 8, -4.4, 'z']));
   d = el(g, T > 1 ? 12 : 14, -17, 3, 3); add(g, 'k', d); if (lit) g.lit += d;
-  if (T > 2) { g.q = 2; seg(g, -30, -11, -39, -16, 0.9, RED); add(g, RED, el(g, -40, -16.5, 2.2, 2.2)); add(g, PAPER, el(g, -44.5, -21.5, 2.2, 1.6)); add(g, 'k', el(g, -43, -20, 1.6, 1.6)); g.q = 0; } // its tongue, out after a fly
+  if (T > 2) { g.q = 2; mv(g, 'swing', -30, -11, function () { seg(g, -30, -11, -39, -16, 0.9, RED); add(g, RED, el(g, -40, -16.5, 2.2, 2.2)); add(g, PAPER, el(g, -44.5, -21.5, 2.2, 1.6)); add(g, 'k', el(g, -43, -20, 1.6, 1.6)); }, { a: 14 }); g.q = 0; } // its tongue, out after a fly
 }));
 
 ENV.P.landingparcel = function (g) { parcel(g, 0, 0, 5, 6, RED, YELLOW); parcel(g, 11, 3, 4, 4.5, BLUE, PAPER); };

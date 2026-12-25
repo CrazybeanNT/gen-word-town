@@ -4,7 +4,7 @@ function ant(g, x, y, s, leaf) {
   add(g, 'k', el(g, x - 2.6 * s, y, 1.8 * s, 1.5 * s) + el(g, x, y, 1.3 * s, 1.2 * s) + el(g, x + 2.4 * s, y - 0.3 * s, 1.5 * s, 1.4 * s));
   add(g, 'ln', pl(g, [x - 2 * s, y + 2.5 * s, x - 0.8 * s, y]) + pl(g, [x + s, y, x + 2 * s, y + 2.5 * s]));
 }
-ant = tagged(1, ant);
+ant = moving('drift', tagged(1, ant), 0, [5, 1.5]);
 
 def('labor', 'anthill', grow([1.1, 1.15, 1.15, 1.1], function (g, T, R, lit) {
   var h = [36, 44, 52, 60][T - 1], w = [18, 20, 22, 23][T - 1];
@@ -40,7 +40,7 @@ def('tex', 'weaver\'s loom', grow([1, 1, 1, 1], function (g, T, R, lit) {
   var k = T > 2 ? 6 : T > 1 ? 4 : 3, z0 = 5, dz = (cz - z0) / k;
   for (i = 0; i < k; i++) add(g, cols[i % (T > 1 ? 4 : 3)], lq(g, c, 3, 2 * au - 3, z0 + i * dz, z0 + (i + 1) * dz));
   if (T > 1) { s = ''; for (i = 0; i < 4; i++) { var m = 3 + (2 * au - 6) * (i + 0.5) / 4, z = z0 + dz * 1.5; s += pg(g, wp(m - 2.6, z).concat(wp(m, z + dz * 0.42), wp(m + 2.6, z), wp(m, z - dz * 0.42))); } add(g, 'k', s); }
-  add(g, 'ln', pl(g, wp(1, cz + 7).concat(wp(2 * au - 1, cz + 7))));
+  mv(g, 'bob', 0, 0, function () { add(g, 'ln', pl(g, wp(1, cz + 7).concat(wp(2 * au - 1, cz + 7)))); }, { far: [0, -4] });
   g.q = 0;
   box(g, 0, cy - h + 4, au, av, 4, WOOD); top(g, 0, cy - h + 4, au, av, 4, WOOD);
   box(g, 0, cy - 2.5, au, av, 3, WOOD);
@@ -51,8 +51,8 @@ def('tex', 'weaver\'s loom', grow([1, 1, 1, 1], function (g, T, R, lit) {
     g.q = 0;
   }
   if (T > 2) { // the shuttle flies across, trailing its thread
-    g.q = 2; var p = wp(-7, cz + 3), e = wp(4, cz + 1); add(g, 'ln', pl(g, [p[0] + 5, p[1] + 3, e[0], e[1]]) + pl(g, [p[0] - 9, p[1] - 6, p[0] - 13, p[1] - 8]) + pl(g, [p[0] - 8, p[1] - 2, p[0] - 13, p[1] - 4.5]));
-    add(g, YELLOW, pg(g, [p[0] - 7, p[1] - 4, p[0] - 1, p[1] - 3, p[0] + 7, p[1] + 4, p[0] + 1, p[1] + 3]));
+    g.q = 2; var p = wp(-7, cz + 3), e = wp(4, cz + 1); mv(g, 'drift', 0, 0, function () { add(g, 'ln', pl(g, [p[0] + 5, p[1] + 3, e[0], e[1]]) + pl(g, [p[0] - 9, p[1] - 6, p[0] - 13, p[1] - 8]) + pl(g, [p[0] - 8, p[1] - 2, p[0] - 13, p[1] - 4.5]));
+    add(g, YELLOW, pg(g, [p[0] - 7, p[1] - 4, p[0] - 1, p[1] - 3, p[0] + 7, p[1] + 4, p[0] + 1, p[1] + 3])); }, { far: [16, 16 * K] });
     g.q = 1; add(g, RED, el(g, au + 6, cy + au * K + 4, 3.6, 3.6)); add(g, BLUE, el(g, au + 12, cy + au * K + 1, 3, 3)); g.q = 0;
   }
 }));
@@ -64,7 +64,7 @@ def('fing', 'sandcastle', grow([1.1, 1.3, 1.3, 1.2], function (g, T, R, lit) {
     if (r > 6) { for (j = -1; j <= 1; j++) { var bx = x + j * r2 * 0.7, by = y - h + r2 * K * (1 - Math.abs(j) * 0.3); d += pg(g, [bx - r2 * 0.2, by, bx + r2 * 0.2, by, bx + r2 * 0.2, by - r2 * 0.42, bx - r2 * 0.2, by - r2 * 0.42]); }
     add(g, SAND, d); add(g, 'ln', ring(g, x, y - h * 0.78, r * 0.8)); }
     if (shell) { d = half(g, x - r * 0.1, y + r * K - h * 0.42, 2.6, 3.4, 1); add(g, PAPER, d); if (lit) g.lit += d; } // a shell pressed in for a window
-    if (fc) { g.q = 2; ln(g, [x, y - h, x, y - h - 11]); add(g, fc, pg(g, [x, y - h - 11, x + 7.5, y - h - 8.5, x, y - h - 5.5])); g.q = 0; }
+    if (fc) { g.q = 2; ln(g, [x, y - h, x, y - h - 11]); mv(g, 'wave', x, y - h - 11, function () { add(g, fc, pg(g, [x, y - h - 11, x + 7.5, y - h - 8.5, x, y - h - 5.5])); }); g.q = 0; }
   }
   function gate(x, y, w, hh) { add(g, 'k', P(g, ['M', x - w, y, 'L', x - w, y - hh, 'Q', x, y - hh - w * 1.6, x + w, y - hh, 'L', x + w, y, 'z'])); }
   g.q = 1; // the bucket and spade that made it
@@ -95,7 +95,7 @@ def('tend', 'big top', grow([1.05, 1.1, 1.1, 1.05], function (g, T, R, lit) {
     cone(g, x, y, r + 2, h, rh, PAPER);
     for (i = 1; i < n; i += 2) { a = rim(x, y, r + 2, h, i, n); b = rim(x, y, r + 2, h, i + 1, n); f += pg(g, [a[0], a[1], b[0], b[1], x, y - h - rh]); }
     add(g, col, f);
-    g.q = 2; ln(g, [x, y - h - rh, x, y - h - rh - 8]); add(g, fc, pg(g, [x, y - h - rh - 8, x + 8, y - h - rh - 5.5, x, y - h - rh - 3]));
+    g.q = 2; ln(g, [x, y - h - rh, x, y - h - rh - 8]); mv(g, 'wave', x, y - h - rh - 8, function () { add(g, fc, pg(g, [x, y - h - rh - 8, x + 8, y - h - rh - 5.5, x, y - h - rh - 3])); });
     if (r > 10) add(g, 'ln', pl(g, [x - r - 2, y - h, x - r - 9, y + 4]) + pl(g, [x + r + 2, y - h, x + r + 9, y + 4]) + pl(g, [x - r * 0.5, y - h + r * K * 0.9, x - r * 0.5 - 4, y + r * K + 6]) + pl(g, [x + r * 0.5, y - h + r * K * 0.9, x + r * 0.5 + 4, y + r * K + 6])); g.q = 0; // guy ropes pull it taut
   }
   var py = -h - rh * 0.72, i;

@@ -4,6 +4,8 @@ function beam(g, x0, y0, x1, y1, w, col) { add(g, col, pg(g, [x0 - w, y0, x0 + w
 function ladder(g, x0, y0, x1, y1, n) { var s = pl(g, [x0 - 1.8, y0, x1 - 1.8, y1]) + pl(g, [x0 + 1.8, y0, x1 + 1.8, y1]), i; for (i = 1; i < n; i++) { var x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; s += pl(g, [x - 1.8, y, x + 1.8, y]); } add(g, 'ln', s); }
 function flutter(g, x, y, s, col) { add(g, col, pg(g, [x, y, x - 5 * s, y - 5 * s, x - 6 * s, y + 2 * s]) + pg(g, [x, y, x + 5 * s, y - 5 * s, x + 6 * s, y + 2 * s])); add(g, 'k', el(g, x, y - s, 0.9 * s, 2.6 * s)); }
 
+flutter = moving('flap', flutter);
+
 def('psyche', 'butterfly pavilion', grow([0.8, 0.9, 1, 1.05], function (g, T, R, lit) {
   var ph = [15, 17, 19, 21][T - 1], y = -ph;
   function wing(d) {
@@ -15,11 +17,11 @@ def('psyche', 'butterfly pavilion', grow([0.8, 0.9, 1, 1.05], function (g, T, R,
   beam(g, -7, -3, -7, y, 1.2, PAPER); beam(g, 7, -3, 7, y, 1.2, PAPER);
   if (T > 3) lantern(g, 0, y + 2, lit);
   beam(g, -12, 4, -12, y, 1.3, PAPER); kind(g, 'w'); beam(g, 12, 4, 12, y, 1.3, PAPER); kind(g, 'w');
-  hind(-1); hind(1);
+  mv(g, 'flap', 0, y, function () { hind(-1); hind(1);
   wing(-1); wing(1);
   add(g, 'k', el(g, 0, y - 3, 2.4, 8));
   g.q = 2; add(g, 'ln', P(g, ['M', -1, y - 10, 'Q', -3, y - 20, -9, y - 23, 'M', 1, y - 10, 'Q', 3, y - 20, 9, y - 23]));
-  if (T > 2) add(g, YELLOW, el(g, -9, y - 23, 2, 2) + el(g, 9, y - 23, 2, 2) + el(g, -29, y - 17, 1.6, 1.6) + el(g, 29, y - 17, 1.6, 1.6) + el(g, -25, y - 7, 1.6, 1.6) + el(g, 25, y - 7, 1.6, 1.6));
+  if (T > 2) add(g, YELLOW, el(g, -9, y - 23, 2, 2) + el(g, 9, y - 23, 2, 2) + el(g, -29, y - 17, 1.6, 1.6) + el(g, 29, y - 17, 1.6, 1.6) + el(g, -25, y - 7, 1.6, 1.6) + el(g, 25, y - 7, 1.6, 1.6)); });
   g.q = 0;
   if (T > 3) { g.q = 2; flutter(g, -30, y + 12, 0.8, RED); flutter(g, 31, y - 30, 0.8, YELLOW); flutter(g, -24, y - 34, 0.7, PAPER); g.q = 0; }
 }));
@@ -43,17 +45,17 @@ def('mania', 'crooked house', grow([1, 1, 1, 1], function (g, T, R, lit) {
     x += dx; z += h;
     if (k < n - 1) { c = cor(x, -z, au + 1.5, av + 1.5); add(g, R, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, c.Rx, c.Ry, c.Bx, c.By])); kind(g, 't'); }
   }
-  roof(x, -z, AU[n - 1] + 2, AV[n - 1] + 2, -DX[n - 1] * 1.2, 14, R);
+  mv(g, 'swing', x, -z, function () { roof(x, -z, AU[n - 1] + 2, AV[n - 1] + 2, -DX[n - 1] * 1.2, 14, R);
   var qx = x - DX[n - 1] * 0.5 - 4, qy = -z - 5, bends = T > 3 ? 4 : 2, a = [qx - 2, qy, qx + 2, qy + 1.5], i;
   for (i = 1; i <= bends; i++) a.push(qx + 2 + (i % 2 ? 3 : -2), qy - i * 5); // the chimney goes up in bends
   for (i = bends; i >= 1; i--) a.push(qx - 2 + (i % 2 ? 3 : -2), qy - i * 5);
-  add(g, PAPER, pg(g, a)); kind(g, 'w'); if (T > 2) smoke(g, qx + (bends % 2 ? 3 : -2), qy - bends * 5 - 7);
+  add(g, PAPER, pg(g, a)); kind(g, 'w'); if (T > 2) smoke(g, qx + (bends % 2 ? 3 : -2), qy - bends * 5 - 7); }, { a: 5 });
 }));
 
 def('hypnos', 'four-poster inn', grow([0.85, 0.95, 1, 1], function (g, T, R, lit) {
   var au = 15, av = 10, h = [8, 9, 9, 10][T - 1], H = [23, 27, 28, 30][T - 1], c = cor(0, 0, au, av), b = [0, 0, au, av], WOOD = '#8A5A3C', i;
   function post(x, y) { beam(g, x, y, x, y - H, 1.4, WOOD); }
-  function drape(x, y) { g.q = 2; add(g, RED, pg(g, [x - 4, y - H, x + 4, y - H, x + 1.5, y - H * 0.5, x + 3.5, y - 2, x - 3.5, y - 2, x - 1.5, y - H * 0.5])); add(g, YELLOW, pg(g, [x - 2.2, y - H * 0.5 - 1.2, x + 2.2, y - H * 0.5 - 1.2, x + 2.2, y - H * 0.5 + 1.2, x - 2.2, y - H * 0.5 + 1.2])); g.q = 0; }
+  function drape(x, y) { g.q = 2; mv(g, 'swing', x, y - H, function () { add(g, RED, pg(g, [x - 4, y - H, x + 4, y - H, x + 1.5, y - H * 0.5, x + 3.5, y - 2, x - 3.5, y - 2, x - 1.5, y - H * 0.5])); add(g, YELLOW, pg(g, [x - 2.2, y - H * 0.5 - 1.2, x + 2.2, y - H * 0.5 - 1.2, x + 2.2, y - H * 0.5 + 1.2, x - 2.2, y - H * 0.5 + 1.2])); }, { a: 8 }); g.q = 0; }
   if (T > 3) { // a tower in a nightcap, behind the bed head
     var tx = c.Bx - 4, ty = c.By + 1, th = H + 12;
     cyl(g, tx, ty, 6, 6, th, PAPER); cwin(g, tx, ty, 6, th - 9, 2, 3, 5, lit);
@@ -92,7 +94,7 @@ def('physis', 'treehouse', grow([0.85, 0.92, 1, 1], function (g, T, R, lit) {
   g.q = 2;
   if (T > 1) { for (i = 0; i <= 2; i++) s += pl(g, [p.Fx + i * 8.5, p.Fy - i * 8.5 * K - 1.5, p.Fx + i * 8.5, p.Fy - i * 8.5 * K - 6.5]); add(g, 'ln', s + pl(g, [p.Fx, p.Fy - 6.5, p.Rx, p.Ry - 6.5])); lantern(g, p.Fx + 1, p.Fy - 1.5, lit); }
   if (T > 2) add(g, 'ln', P(g, ['M', p.Rx - 1, p.Ry - 1.5, 'Q', 15, -29, 18, -35.5, 'M', p.Rx - 1, p.Ry - 6.5, 'Q', 15, -34, 18, -40.5]));
-  ladder(g, -12, 6, p.Lx + 6, p.Ly + 6 * K - 1.5, 6);
+  mv(g, 'swing', p.Lx + 6, p.Ly + 6 * K - 1.5, function () { ladder(g, -12, 6, p.Lx + 6, p.Ly + 6 * K - 1.5, 6); }, { a: 7 });
   g.q = 0;
   add(g, TREE, el(g, -17, -27, 6, 5) + el(g, 19, T > 2 ? -22 : -27, 6, 5));
   if (T > 1) nest(2, -62); if (T > 3) nest(-27, -31);
@@ -104,12 +106,12 @@ def('kosmos', 'armillary sphere', grow([1, 1, 1, 1], function (g, T, R, lit) {
   cyl(g, 0, 2, 9, 7, 4, PAPER); cyl(g, 0, -2, 6, 4.5, 13, PAPER); band(g, 0, -11, 5, 4.7, 2.5, R);
   hoop(g, 0, y, r, r * 0.4, 3.2, BLUE);
   beam(g, -r * 0.34, y + r + 3, r * 0.34, y - r - 3, 1.1, T > 3 ? YELLOW : MUTED); // the axis the world turns on
-  if (T > 1) hoop(g, 0, y, r * 0.45, r, 3, RED);
+  if (T > 1) mv(g, 'flip', 0, y, function () { hoop(g, 0, y, r * 0.45, r, 3, RED); });
   if (T > 2) { // the sun's slanted road
     for (k = 0; k < 14; k++) { var t = k * Math.PI / 7, cs = Math.cos(t), sn = Math.sin(t); a.push(r * 0.87 * cs + r * 0.17 * sn, y - r * 0.4 * cs + r * 0.36 * sn); b.unshift(r * 0.63 * cs + r * 0.07 * sn, y - r * 0.29 * cs + r * 0.15 * sn); }
     add(g, YELLOW, pg(g, a) + pg(g, b));
   }
-  var ball = el(g, 0, y, r * 0.2, r * 0.2); add(g, T > 2 ? BLUE : YELLOW, ball); if (lit && T > 2) g.lit += ball;
+  var ball = el(g, 0, y, r * 0.2, r * 0.2); mv(g, 'beat', 0, y, function () { add(g, T > 2 ? BLUE : YELLOW, ball); }); if (lit && T > 2) g.lit += ball;
   hoop(g, 0, y, r + 1.5, r + 1.5, 3.4, BR);
   add(g, BR, el(g, r * 0.34, y - r - 4, 2, 2));
   if (T > 3) { g.q = 2; add(g, RED, el(g, r * 0.8, y - r * 0.33, 2.6, 2.6)); add(g, PAPER, el(g, -r * 0.75, y + r * 0.2, 2, 2)); star(g, YELLOW, r * 0.34, y - r - 9, 4.5, 1.9, 5); g.q = 0; } // small worlds going round

@@ -15,13 +15,13 @@ function slamp(g, x, y, lit) {
 }
 def('japanese', 'torii gate', grow([1, 1, 1, 1], function (g, T, R, lit) {
   var w = [10, 11, 12, 13][T - 1], h = [26, 30, 34, 38][T - 1], x = T > 2 ? -5 : 0, y = T > 2 ? 4 : 0;
-  g.q = 1; add(g, WATER, P(g, ['M', -28, 3, 'Q', -28, -9.5, 0, -9.5, 'Q', 28, -9.5, 28, 3, 'Q', 28, 15.5, 0, 15.5, 'Q', -28, 15.5, -28, 3, 'z'])); add(g, 'p', pl(g, [-21, 5, -13, 5]) + pl(g, [10, 11, 18, 11])); g.q = 0;
+  g.q = 1; add(g, WATER, P(g, ['M', -28, 3, 'Q', -28, -9.5, 0, -9.5, 'Q', 28, -9.5, 28, 3, 'Q', 28, 15.5, 0, 15.5, 'Q', -28, 15.5, -28, 3, 'z'])); mv(g, 'drift', 0, 0, function () { add(g, 'p', pl(g, [-21, 5, -13, 5]) + pl(g, [10, 11, 18, 11])); }, { far: [6, 0] }); g.q = 0;
   if (T > 2) torii(g, 14, -9, w * 0.7, h * 0.72, T);
   torii(g, x, y, w, h, T);
   if (T > 1) { slamp(g, x - w - 10, y + 4, lit); slamp(g, x + w - 12, y + w * K + 9, lit); }
   if (T > 3) { // the straw rope and its paper streamers
     g.q = 2; add(g, 'ln', P(g, ['M', x - w, y - w * K - h + 12, 'Q', x, y - h + 19, x + w, y + w * K - h + 12]));
-    [-0.5, 0, 0.5].forEach(function (f) { var px = x + f * w, py = y + f * w * K - h + 15.5 - Math.abs(f) * 3; add(g, PAPER, pg(g, [px - 1.6, py, px + 1.6, py, px + 2.6, py + 5, px - 0.6, py + 5])); }); g.q = 0;
+    [-0.5, 0, 0.5].forEach(function (f) { var px = x + f * w, py = y + f * w * K - h + 15.5 - Math.abs(f) * 3; mv(g, 'swing', px, py, function () { add(g, PAPER, pg(g, [px - 1.6, py, px + 1.6, py, px + 2.6, py + 5, px - 0.6, py + 5])); }, { a: 18 }); }); g.q = 0;
   }
 }));
 
@@ -36,7 +36,7 @@ def('hebrew', 'scroll house', grow([1, 1, 1, 1], function (g, T, R, lit) {
   if (T > 3) { ln(g, [cc.Bx, cc.By, cc.Bx, cc.By - H]); ln(g, [cc.Lx, cc.Ly, cc.Lx, cc.Ly - H]); ln(g, [cc.Rx, cc.Ry, cc.Rx, cc.Ry - H]); }
   add(g, PAPER, lq(g, c, 0, 2 * au, 2, h - 3)); kind(g, 'w');
   for (z = h - 7; z > (T > 1 ? 11 : 5); z -= 4.5, i++) s += pl(g, [c.Lx + 5, c.Ly + 5 * K - z, c.Lx + au - 1 - i % 2 * 3, c.Ly + (au - 1 - i % 2 * 3) * K - z]) + pl(g, [c.Lx + au + 2, c.Ly + (au + 2) * K - z, c.Lx + 2 * au - 5 - i % 3, c.Ly + (2 * au - 5 - i % 3) * K - z]);
-  add(g, 'ln', s);
+  mv(g, 'blink', 0, 0, function () { add(g, 'ln', s); });
   if (T > 1) archL(g, c, au - 3.5, au + 3.5, 5);
   roller(c.Lx, c.Ly); roller(c.Fx, c.Fy);
   if (T > 3) { // the canopy stands clear above the crowns so it never hides them
@@ -48,7 +48,7 @@ def('hebrew', 'scroll house', grow([1, 1, 1, 1], function (g, T, R, lit) {
 
 function still(g, x, y, s, lit) {
   at(g, x, y, s, function (g) {
-    box(g, 0, 0, 6.5, 6.5, 5, STONE); var f = lq(g, cor(0, 0, 6.5, 6.5), 4, 9, 0, 3.6); add(g, RED, f); if (lit) g.lit += f;
+    box(g, 0, 0, 6.5, 6.5, 5, STONE); var f = lq(g, cor(0, 0, 6.5, 6.5), 4, 9, 0, 3.6); mv(g, 'blink', 0, 0, function () { add(g, RED, f); }); if (lit) g.lit += f;
     add(g, COPPER, P(g, ['M', -9, -4, 'Q', -12.5, -15, -3, -20, 'L', -2, -27, 'Q', -2, -33, 4, -33, 'L', 17, -27, 'L', 17, -23, 'L', 5, -29, 'Q', 2, -29, 2, -27, 'L', 3, -20, 'Q', 12.5, -15, 9, -4, 'Q', 0, 1, -9, -4, 'z'])); kind(g, 'w');
     add(g, 'sh', P(g, ['M', 3, -20, 'Q', 12.5, -15, 9, -4, 'Q', 5, -1.5, 2, -1.6, 'Q', 7, -12, 2, -20, 'z'])); add(g, 'ln', pl(g, [-9.6, -11, 9.6, -11]));
   });
@@ -90,13 +90,14 @@ def('lawfrench', 'gavel hall', grow([1.12, 1.1, 1.08, 1], function (g, T, R, lit
   function hoop(f0, f1) { var x0 = N[0] + (F[0] - N[0]) * f0, y0 = N[1] + (F[1] - N[1]) * f0, x1 = N[0] + (F[0] - N[0]) * f1, y1 = N[1] + (F[1] - N[1]) * f1; return pg(g, [x0 - tx, y0 - ty, x1 - tx, y1 - ty, x1 + tx, y1 + ty, x0 + tx, y0 + ty]); }
   if (T > 1) { cyl(g, hx, hy + 1.5, r + 6.5, r + 6.5, 1.5, STONE); add(g, STONE, el(g, hx, hy, r + 6.5, (r + 6.5) * K)); }
   cyl(g, hx, hy, r + 3.5, r + 3.5, bz, DIRT); add(g, DIRT, el(g, hx, hy - bz, r + 3.5, (r + 3.5) * K)); kind(g, 't');
+  var d = r - 1.5 + Lh, cx = hx + d, cy = hy + d * K, z1 = bz + r - 2.25, b = [cx, cy - z1, Lh, av], c = cor(cx, cy, Lh, av + 0.6); var ex = cx + Lh, ey = cy + Lh * K;
+  mv(g, 'drive', 0, 0, function () { // the whole gavel comes down
   add(g, WOOD, cap(F, r)); add(g, WOOD, hoop(0, 1)); kind(g, 'w'); // tx, ty: where a round end's outline turns along the head
   add(g, YELLOW, hoop(0.12, 0.26) + (T > 1 ? hoop(0.72, 0.86) : '')); add(g, DIRT, cap(N, r)); add(g, 'ln', cap(N, r * 0.5));
-  var d = r - 1.5 + Lh, cx = hx + d, cy = hy + d * K, z1 = bz + r - 2.25, b = [cx, cy - z1, Lh, av], c = cor(cx, cy, Lh, av + 0.6);
   [0.42, 0.7, 0.98].forEach(function (t) { ln(g, [c.Lx + 2 * Lh * t, c.Ly + 2 * Lh * t * K, c.Lx + 2 * Lh * t, c.Ly + 2 * Lh * t * K - z1]); }); // on stilts, so it reads as a handle and not a wall
   box(g, b[0], b[1], Lh, av, 4.5, DIRT); for (i = 0; i < (T > 2 ? 4 : 3); i++) wl(g, b, (i + 0.6) / (T > 2 ? 4.2 : 3.2), 1.1, 2.6, 2.3, lit); top(g, b[0], b[1], Lh, av, 4.5, DIRT);
-  var ex = cx + Lh, ey = cy + Lh * K;
   box(g, ex - 1.5, ey - 1.5 * K - z1 + 1, 2, av + 1.1, 6.6, WOOD); top(g, ex - 1.5, ey - 1.5 * K - z1 + 1, 2, av + 1.1, 6.6, WOOD);
+  }, { far: [0, -6] });
   if (T > 2) {
     box(g, cx + Lh - 2.5, cy + (Lh - 2.5) * K, 2.5, av + 0.6, z1, PAPER); add(g, 'k', rq(g, c, av - 1.2, av + 2.4, 0, 6.5)); var s = '';
     [[-5.4, 0], [-5.6, -3.6], [-4.6, -7.4], [-1.6, -9.6], [2, -9.8], [5, -7.8], [6.2, -4.2], [6.2, -0.6]].forEach(function (p) { s += el(g, ex + p[0], ey - p[0] * K + p[1] - 1.5, 2.4, 2.4); });

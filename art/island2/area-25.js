@@ -11,6 +11,8 @@ function bat(g, x, y, s) { add(g, 'k', pg(g, [x, y - 1.5 * s, x + 3 * s, y - 4.5
 function eye(g, x, y, s, lit) { var d = P(g, ['M', x - 7 * s, y, 'Q', x, y - 7 * s, x + 7 * s, y, 'Q', x, y + 7 * s, x - 7 * s, y, 'z']); add(g, PAPER, d); if (lit) g.lit += d; add(g, BLUE, el(g, x, y, 2.8 * s, 2.8 * s)); add(g, 'k', el(g, x, y, 1.3 * s, 1.3 * s)); }
 var HAM = '#F08A7A';
 
+ham = moving('swing', ham, 14); bat = moving('wave', bat); eye = moving('unroll', eye); // a bat's wings beat, an eye shuts
+
 def('corp', 'tailor\'s dummy', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
   var w = [10, 11, 11.5, 12][T - 1], H = [25, 29, 31, 34][T - 1], p = [11, 13, 5, 5][T - 1], b = -p, LIN = '#EAD9BC';
   if (T > 3) { at(g, -25, 6, 0.5, function (g) { stand(g, 0, 0, 12); torso(g, 0, -12, 10, 24, RED); }); at(g, 26, 0, 0.5, function (g) { stand(g, 0, 0, 12); torso(g, 0, -12, 10, 24, BLUE); }); } // smaller forms in a row
@@ -18,9 +20,9 @@ def('corp', 'tailor\'s dummy', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
     var sh = T > 3 ? 14 : 12; cyl(g, 0, 2, 13, 12, sh, PAPER); add(g, 'k', half(g, 0, 2 + 13 * K, 3, 8, 1)); cwin(g, 4.5, 2, 12.5, 4, 2, 4, 5, lit);
     cyl(g, 0, 2 - sh, 14, 12, 2.5, R); add(g, R, el(g, 0, -sh - 0.5, 12, 12 * K)); kind(g, 't'); b = -sh - p; ln(g, [0, -sh, 0, b]);
   } else { g.q = 1; add(g, DIRT, el(g, 0, 2, 9, 4)); g.q = 0; stand(g, 0, 0, p); }
-  torso(g, 0, b, w, H, LIN);
+  mv(g, 'swing', 0, b + p, function () { torso(g, 0, b, w, H, LIN);
   if (T > 1) { g.q = 2; add(g, YELLOW, pg(g, [-w, b - H * 0.9, -w + 3.5, b - H * 0.93, w * 0.9, b - H * 0.2, w * 0.9 - 3, b - H * 0.13]) + pg(g, [w * 0.9 - 3, b - H * 0.13, w * 0.9, b - H * 0.2, w + 5, b + 4, w + 2, b + 5])); // the tape-measure sash
-    var s = '', i; for (i = 1; i < 6; i++) { var t = i / 6, x = -w + 1.7 + (w * 1.9 - 3) * t, y = b - H * (0.915 - 0.75 * t); s += pl(g, [x - 1.2, y + 1.6, x + 0.6, y - 0.8]); } add(g, 'ln', s); g.q = 0; }
+    var s = '', i; for (i = 1; i < 6; i++) { var t = i / 6, x = -w + 1.7 + (w * 1.9 - 3) * t, y = b - H * (0.915 - 0.75 * t); s += pl(g, [x - 1.2, y + 1.6, x + 0.6, y - 0.8]); } add(g, 'ln', s); g.q = 0; } }, { a: 6 });
   if (T > 2) { g.q = 2; ln(g, [-w - 7, b - H * 0.55, -w - 7, 2 - (T > 3 ? 14 : 12) + 13 * K]); add(g, MUTED, P(g, ['M', -w - 10, b - H * 0.55, 'L', -w - 4, b - H * 0.55, 'L', -w - 7, b - H * 0.55 - 5, 'z'])); g.q = 0; }
 }));
 
@@ -38,8 +40,8 @@ def('cor', 'drum tower', grow([0.92, 0.96, 1, 1], function (g, T, R, lit) {
   var q = T > 2 ? r * 0.62 : r;
   if (T > 3) { // a roof on posts, the beaters slung under it
     var ph = 17; ln(g, [-q + 1, ty, -q + 1, ty - ph]); ln(g, [q - 1, ty, q - 1, ty - ph]); cone(g, 0, ty, q + 4, ph, 12, R);
-    g.q = 2; ln(g, [-4, ty - ph, -6, ty - 6]); ln(g, [4, ty - ph, 7, ty - 9]); disc(g, PAPER, -6, ty - 4.5, 2.6); disc(g, PAPER, 7, ty - 7.5, 2.6); g.q = 0;
-  } else { g.q = 2; ln(g, [-3.5, ty - 2.5, -q - 3, ty - 17]); ln(g, [4, ty - 4, q + 2, ty - 19]); disc(g, PAPER, -3.5, ty - 2.5, 2.6); disc(g, PAPER, 4, ty - 4, 2.6); g.q = 0; } // two beaters at rest on the skin
+    g.q = 2; mv(g, 'drive', 0, 0, function () { ln(g, [-4, ty - ph, -6, ty - 6]); ln(g, [4, ty - ph, 7, ty - 9]); disc(g, PAPER, -6, ty - 4.5, 2.6); disc(g, PAPER, 7, ty - 7.5, 2.6); }, { far: [0, -6] }); g.q = 0;
+  } else { g.q = 2; mv(g, 'drive', 0, 0, function () { ln(g, [-3.5, ty - 2.5, -q - 3, ty - 17]); ln(g, [4, ty - 4, q + 2, ty - 19]); disc(g, PAPER, -3.5, ty - 2.5, 2.6); disc(g, PAPER, 4, ty - 4, 2.6); }, { far: [0, -8] }); g.q = 0; } // two beaters at rest on the skin
   if (T > 2) { g.q = 2; add(g, 'ln', P(g, ['M', q + 6, ty - 8, 'Q', q + 10, ty - 3, q + 6, ty + 2]) + P(g, ['M', -q - 6, ty - 8, 'Q', -q - 10, ty - 3, -q - 6, ty + 2])); g.q = 0; }
 }));
 
@@ -86,7 +88,7 @@ def('ocul', 'spectacles shop', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
   add(g, 'k', rq(g, c, 0, 2 * av - 1, z - 1.2, z + 1.2) + rq(g, c, 2 * av - 3, 2 * av - 1, z - 5, z)); // the arm, folded back along the side
   var p0 = at2(au * 0.5), p1 = at2(au * 1.5);
   add(g, 'k', P(g, ['M', p0[0] + rr * 0.5, p0[1] - 2, 'Q', (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - 7, p1[0] - rr * 0.5, p1[1] - 2, 'L', p1[0] - rr * 0.5, p1[1] + 1, 'Q', (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - 3.5, p0[0] + rr * 0.5, p0[1] + 1, 'z'])); // the bridge
-  [p0, p1].forEach(function (p) { add(g, 'k', el(g, p[0], p[1], rr * 0.95 + 1.7, rr + 1.7)); var d = el(g, p[0], p[1], rr * 0.95, rr); add(g, GL, d); if (lit) g.lit += d; add(g, 'p', pl(g, [p[0] - rr * 0.45, p[1] - rr * 0.1, p[0] - rr * 0.05, p[1] - rr * 0.55])); });
+  [p0, p1].forEach(function (p) { mv(g, 'unroll', p[0], p[1], function () { add(g, 'k', el(g, p[0], p[1], rr * 0.95 + 1.7, rr + 1.7)); var d = el(g, p[0], p[1], rr * 0.95, rr); add(g, GL, d); if (lit) g.lit += d; add(g, 'p', pl(g, [p[0] - rr * 0.45, p[1] - rr * 0.1, p[0] - rr * 0.05, p[1] - rr * 0.55])); }); });
   wl(g, b, 0.5, 0, 3.6, T > 1 ? 6 : 5);
   if (T > 1) { g.q = 2; var sx = au + av + 4, sy = 9; ln(g, [sx, sy, sx, sy - 9]); add(g, PAPER, pg(g, [sx - 5.5, sy - 9, sx + 5.5, sy - 9, sx + 5.5, sy - 25, sx - 5.5, sy - 25])); // the eye chart: rows of marks, smaller each line
     add(g, 'k', pg(g, [sx - 2, sy - 23, sx + 2, sy - 23, sx + 2, sy - 19.5, sx - 2, sy - 19.5])); add(g, 'ln', pl(g, [sx - 3.5, sy - 17, sx + 3.5, sy - 17]) + pl(g, [sx - 3.5, sy - 14.5, sx + 3.5, sy - 14.5]) + pl(g, [sx - 3.5, sy - 12, sx + 3.5, sy - 12])); g.q = 0; }

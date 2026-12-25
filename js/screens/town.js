@@ -1,13 +1,13 @@
-import { esc, nav } from '../ui.js?v=46';
-import { scene, place, bname, light, clockMin, sunTimes, badge, epicName, live, hasOwn, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=46';
-import { ISLE, choices, fogRule } from '../village.js?v=46';
-import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=46';
-import { PEEK } from '../peek.js?v=46';
-import { status } from '../scheduler.js?v=46';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=46';
-import { C } from '../constants.js?v=46';
-import { pick } from '../fx.js?v=46';
-import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=46';
+import { esc, nav } from '../ui.js?v=47';
+import { scene, place, bname, light, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=47';
+import { ISLE, choices, fogRule } from '../village.js?v=47';
+import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=47';
+import { PEEK } from '../peek.js?v=47';
+import { status } from '../scheduler.js?v=47';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=47';
+import { C } from '../constants.js?v=47';
+import { pick } from '../fx.js?v=47';
+import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=47';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', tour: -1, at: null, isle: -1, visit: null, fresh: false, help: false }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; isle: the island sailed to, or -1 for the one being built on
 const far = state => state.open.some(a => a >= ISLE);
 const view = ctx => scene(ctx.state, ctx.data, ctx.today, far(ctx.state) && ui.isle >= 0 ? { isle: ui.isle } : {});
@@ -130,32 +130,32 @@ function update(ctx) {
   const sel = v.plots.find(p => p.id === ui.sel), secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found), epic = v.epics.find(e => 'e' + e.a === ui.sel);
   const fogs = v.areas.filter(a => a.state === 'fog'), fog = fogs.find(a => 'f' + a.i === ui.sel);
   const at = sel || epic ? ui.sel : '', tap = !!ui.sel && ui.hop === ui.sel && !(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); ui.hop = '';
-  const worn = epic ? epic.dark : !!(sel && sel.worn), lit = live(v, at, tap && v.parts[at] ? pick(at, epic ? 'epic' : sel.group, hasOwn(v, at), worn) : ''), cloud = fog && fogRing(v, fog.i, tap);
+  const worn = epic ? epic.dark : !!(sel && sel.worn), lit = live(v, at, tap && v.parts[at] ? pick(at, actCount(v, at), worn) : ''), cloud = fog && fogRing(v, fog.i, tap);
   document.getElementById('live').innerHTML = lit.art + (cloud ? cloud.art : '');
   // while a building moves, the image has a hole where the live layer draws that corner again; a tap in between simply starts over
   const img = map.querySelectorAll('.world > img')[1], h = lit.hole; clearTimeout(ui.done);
   img.style.clipPath = h ? `path(evenodd, "M-9 -9H9999V9999H-9zM${h[0] - (v.isle ? B[0] : 0)} ${h[1] - (v.isle ? B[1] : 0)}h${h[2]}v${h[3]}h${-h[2]}z")` : '';
   if (h || cloud) ui.done = setTimeout(() => { const l = document.getElementById('live'); img.style.clipPath = ''; if (l) l.innerHTML = ''; }, 1250);
-  const hit = (x, y, w, h, on, mark, fs, lh, aria, bg, color, data) =>
-    `<button class="hit" ${data} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" aria-label="${esc(aria)}" aria-pressed="${on}">${mark ? `<span style="background:${bg};color:${color};font-size:${fs}px;line-height:${lh}px">${esc(mark)}</span>` : ''}</button>`;
+  const hit = (x, y, w, h, mark, fs, lh, aria, bg, color, data) =>
+    `<button class="hit" ${data} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" aria-label="${esc(aria)}" aria-pressed="false">${mark ? `<span style="background:${bg};color:${color};font-size:${fs}px;line-height:${lh}px">${esc(mark)}</span>` : ''}</button>`;
   const near = v.plots.slice().sort((p, q) => p.y - q.y);
   // the fogs come first, so a building always wins a tap over one
-  const hits = fogs.map(a => hit(a.x - 60, a.y - 44, 120, 60, a === fog, '', 12, 18, 'Area in the fog', '', '', `data-act="fog" data-id="f${a.i}"`)).join('') +
+  const hits = fogs.map(a => hit(a.x - 60, a.y - 44, 120, 60, '', 12, 18, 'Area in the fog', '', '', `data-act="fog" data-id="f${a.i}"`)).join('') +
     `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="#000" fill-opacity="0" stroke="none">` +
     fogs.map(a => `<path data-act="fog" data-id="f${a.i}" pointer-events="fill" d="${cloudPath(v, a.i)}"/>`).join('') + '</svg>' + v.plots.map(p => {
     const b = vs.b[p.a][p.k], bd = badge(b);
-    return hit(p.x - 28, p.y - 48, 56, 68, p === sel, '', 12, 18, // the number is on the building's own sign board
+    return hit(p.x - 28, p.y - 48, 56, 68, '', 12, 18, // the number is on the building's own sign board
       !p.n ? 'Empty plot' : bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`) +
       (p.sign ? `<i class="tsign" style="position:absolute;pointer-events:none;left:${p.sign.face[0]}px;top:${p.sign.face[1]}px;width:${p.sign.face[2] - p.sign.face[0]}px;height:${p.sign.face[3] - p.sign.face[1]}px"></i>` : '');
-  }).join('') + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, x === secret, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('') +
-    v.epics.map(e => hit(e.x - 14, e.built ? e.y - 104 : e.y - 62, 28, e.built ? 82 : 50, e === epic, e.built ? 'Epic' : '?', 12, 18, e.built ? epicName(state, e.a) : 'Mystery plot', e.dark ? MUTED : e.built ? BLUE : INK, e.built ? PAPER : YELLOW, `data-act="plot" data-id="e${e.a}"`)).join('') +
+  }).join('') + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('') +
+    v.epics.map(e => hit(e.x - 14, e.built ? e.y - 104 : e.y - 62, 28, e.built ? 82 : 50, e.built ? 'Epic' : '?', 12, 18, e.built ? epicName(state, e.a) : 'Mystery plot', e.dark ? MUTED : e.built ? BLUE : INK, e.built ? PAPER : YELLOW, `data-act="plot" data-id="e${e.a}"`)).join('') +
     // over the tap boxes: each building's own drawing with its sign, back to front, so a tap on what shows picks what shows
     `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="#000" fill-opacity="0" stroke="none">` +
     near.map(p => p.body ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.body}"/>` : '').join('') + '</svg>' +
     // and over the tags: a sign board under an epic's tag still picks its building
     `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:4" fill="#000" fill-opacity="0" stroke="none">` +
     near.map(p => p.sign && p.sign.d ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.sign.d}"/>` : '').join('') + '</svg>' +
-    layer('ring', cloud ? cloud.ring : lit.ring || (!sel || sel.n ? '' : `<path d="M${sel.x} ${sel.y - 24}l45 24l-45 24l-45 -24z" stroke-width="7"/><path d="M${sel.x} ${sel.y - 24}l45 24l-45 24l-45 -24z" stroke="${YELLOW}" stroke-width="4"/>`));
+    layer('ring'), ring = cloud ? cloud.ring : lit.ring || (!sel || sel.n ? '' : `<path d="M${sel.x} ${sel.y - 24}l45 24l-45 24l-45 -24z" stroke-width="7"/><path d="M${sel.x} ${sel.y - 24}l45 24l-45 24l-45 -24z" stroke="${YELLOW}" stroke-width="4"/>`);
   let info;
   if (fog) info = fogInfo(state, data, vs, fog.i);
   else if (epic) info = epicInfo(state, data, epic.a, today, epic.dark);
@@ -170,7 +170,10 @@ function update(ctx) {
   here = { areas: v.areas, VW, VH, vb: B };
   aim(map, [ax, ay, zoomLimit(z, VW, VH, B)]); // from here on the map stays put: a pick never moves it
   sky(VW, VH);
-  document.getElementById('hits').innerHTML = hits;
+  const tags = document.getElementById('hits');
+  if (tags.drawn !== hits) { tags.innerHTML = hits; tags.drawn = hits; } // most taps change only what is picked, and the rest is slow to build
+  document.getElementById('ring').innerHTML = ring;
+  tags.querySelectorAll('.hit').forEach(b => { const on = String(b.dataset.id === ui.sel); if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on); });
   tour(); if (document.fonts) document.fonts.ready.then(tour);
   map.querySelector('.world').addEventListener('transitionend', tour, { once: true }); // ring the map only where it has zoomed to
 }

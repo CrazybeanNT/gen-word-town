@@ -132,16 +132,11 @@ nav.main .slide{color:var(--paper)}
 .full,#info,nav.main,.coach{touch-action:pan-y}
 .see{margin:-12px -10px;padding:12px 10px;border:0;background:none;color:var(--blue);font-size:14px;line-height:19px;font-weight:800;text-decoration:underline}
 /* a tapped building, all of it (b-*) or the part that does its job (m-*, marked in the drawing by mv()): each starts and ends as drawn */
-.b-hop{animation:bhop .6s ease-out}.b-wobble{animation:bwobble .7s ease-in-out}.b-squash{animation:bsquash .6s ease-out}.b-peek{animation:bpeek .6s ease-out}.b-spring{animation:bspring .7s ease-out}.b-nudge{animation:bnudge .4s ease-out}
+.b-nudge{animation:bnudge .4s ease-out}
 /* a tapped fog only ever grows, as the map image still shows it behind */
 .puff{animation:puff .45s ease-out}
 @keyframes puff{30%{transform:scale(1.05,1.08)}60%{transform:none}78%{transform:scaleY(1.02)}}
 .b-creak{animation:creak 1.1s ease-in-out}.b-sag{animation:sag 1.1s ease-in-out}.b-dust{animation:shudder .5s linear}
-@keyframes bhop{25%{transform:translateY(-15px)}45%{transform:none}55%{transform:scale(1.05,.94)}72%{transform:translateY(-4px)}86%{transform:none}}
-@keyframes bwobble{20%{transform:rotate(-5deg)}45%{transform:rotate(4deg)}68%{transform:rotate(-2.4deg)}86%{transform:rotate(1.2deg)}}
-@keyframes bsquash{25%{transform:scale(1.1,.86)}52%{transform:scale(.95,1.09)}76%{transform:scale(1.02,.98)}}
-@keyframes bpeek{30%{transform:scale(.93,1.17)}62%{transform:scale(1.03,.97)}80%{transform:scale(.99,1.02)}}
-@keyframes bspring{18%{transform:scale(1.06,.9)}40%{transform:translateY(-8px) scale(.97,1.07)}60%{transform:scale(1.04,.95)}80%{transform:translateY(-2px)}}
 @keyframes bnudge{35%{transform:scale(1.02,1.05)}70%{transform:scale(1.01,.985)}}
 @keyframes creak{20%{transform:rotate(1.6deg)}50%{transform:rotate(-1.1deg)}75%{transform:rotate(.8deg)}}
 @keyframes sag{40%{transform:scale(1.02,.95)}60%{transform:scale(1.02,.955)}}
@@ -150,7 +145,7 @@ nav.main .slide{color:var(--paper)}
 .m-spin{animation-name:mspin;animation-timing-function:cubic-bezier(.2,.6,.3,1)}.m-wheel{animation-name:mwheel;animation-timing-function:cubic-bezier(.3,.3,.3,1)}.m-swing{animation-name:mswing}.m-pour{animation-name:mpour}.m-beat{animation-name:mbeat}
 .m-flick{animation-name:mflick}.m-gush{animation-name:mgush}.m-puff{animation-name:mpuff}.m-pulse{animation-name:mpulse}.m-ripple{animation-name:mripple}.m-wave{animation-name:mwave}.m-unroll{animation-name:munroll}
 .m-bob{animation-name:mbob}.m-hoist{animation-name:mhoist}.m-reel{animation-name:mreel}.m-drift{animation-name:mdrift}.m-fly{animation-name:mfly}.m-flow{animation:mflow .275s linear 4}.m-sag{animation-name:msag}
-.m-kick{animation-name:mkick}.m-shoot{animation-name:mshoot}.m-fling{animation-name:mfling}.m-flung{animation-name:mfling,mgone}.m-strike{animation-name:mstrike}.m-drive{animation-name:mdrive}.m-spray{animation:mspray .36s ease-out 3}
+.m-kick{animation-name:mkick}.m-shoot{animation-name:mshoot}.m-fling{animation-name:mfling}.m-flung{animation-name:mfling,mgone}.m-strike{animation-name:mstrike}.m-drive{animation-name:mdrive}.m-spray{animation:mspray .36s ease-out 3}.m-boom{animation:mkick 1s .27s ease-in-out}.m-orbit{animation:morbit 1.1s linear}.m-tilt{animation-name:mtilt}.m-turn{animation:mspin 1.1s linear}.m-flap{animation-name:mflap}.m-tick{animation-name:mtick}.m-sweep{animation-name:msweep}.m-flip{animation-name:msweep}.m-blink{animation:mblink .37s linear 3}
 @keyframes mspin{to{transform:rotate(var(--a))}}
 @keyframes mwheel{from{transform:var(--p) rotate(0deg) var(--q)}to{transform:var(--p) rotate(var(--a)) var(--q)}}
 @keyframes mswing{18%{transform:rotate(var(--a))}42%{transform:rotate(calc(var(--a)*-.8))}64%{transform:rotate(calc(var(--a)*.45))}84%{transform:rotate(calc(var(--a)*-.2))}}
@@ -176,6 +171,12 @@ nav.main .slide{color:var(--paper)}
 @keyframes mgone{0%,27%{opacity:1}28%,90%{opacity:0}}
 @keyframes mstrike{16%{transform:rotate(14deg);animation-timing-function:ease-in}32%{transform:rotate(var(--a))}52%{transform:rotate(6deg);animation-timing-function:ease-in}68%{transform:rotate(var(--a))}}
 @keyframes mdrive{28%{transform:translate(var(--x),var(--y));animation-timing-function:ease-in}40%{transform:translateY(1px)}62%{transform:translate(var(--x),calc(var(--y)*.6));animation-timing-function:ease-in}74%{transform:translateY(1px)}}
+@keyframes morbit{12.5%{transform:translate(calc(var(--ox)*-0.293 - var(--oa)*0.707),calc(var(--oy)*-0.293 + var(--ob)*0.707))}25.0%{transform:translate(calc(var(--ox)*-1.0 - var(--oa)*1.0),calc(var(--oy)*-1.0 + var(--ob)*1.0))}37.5%{transform:translate(calc(var(--ox)*-1.707 - var(--oa)*0.707),calc(var(--oy)*-1.707 + var(--ob)*0.707))}50.0%{transform:translate(calc(var(--ox)*-2.0 - var(--oa)*0.0),calc(var(--oy)*-2.0 + var(--ob)*0.0))}62.5%{transform:translate(calc(var(--ox)*-1.707 - var(--oa)*-0.707),calc(var(--oy)*-1.707 + var(--ob)*-0.707))}75.0%{transform:translate(calc(var(--ox)*-1.0 - var(--oa)*-1.0),calc(var(--oy)*-1.0 + var(--ob)*-1.0))}87.5%{transform:translate(calc(var(--ox)*-0.293 - var(--oa)*-0.707),calc(var(--oy)*-0.293 + var(--ob)*-0.707))}}
+@keyframes mtilt{40%,60%{transform:var(--p)}}
+@keyframes mflap{20%,60%{transform:scaleX(.6)}40%,80%{transform:none}}
+@keyframes mtick{25%,75%{transform:rotate(var(--a))}50%{transform:none}}
+@keyframes msweep{50%{transform:scaleX(-1)}}
+@keyframes mblink{50%{opacity:.25}}
 @keyframes mspray{from{transform:scale(.3);opacity:0}40%{opacity:1}to{transform:scale(1.7);opacity:0}}
 /* a stone in the air, and the small bits that fly over a building */
 .m-over{animation:mover .5s .3s linear backwards}.m-arc{animation:marc .5s .3s backwards}.m-shot{opacity:0;animation:mshot .5s .3s linear}

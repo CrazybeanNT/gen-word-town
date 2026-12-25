@@ -38,6 +38,7 @@ function lean(g, cx, cy, au, av, h, dx, col) { // box() cannot lean: this one's 
   return o;
 }
 function bat(g, x, y) { add(g, 'k', pg(g, [x - 6, y - 1, x - 2.5, y - 3.5, x, y - 1, x + 2.5, y - 3.5, x + 6, y - 1, x + 2.5, y + 0.5, x, y + 2.5, x - 2.5, y + 0.5])); }
+ghost = moving('bob', ghost, 0, [0, -5]); bat = moving('wave', bat);
 def('tim', 'haunted house', grow([1.1, 1.1, 1.15, 1.15], function (g, T, R, lit) {
   var au = [9, 10, 11, 11][T - 1], av = [8, 9, 9, 10][T - 1], h = [19, 21, 24, 27][T - 1], dx = -5 - T, WALL = '#6A6385', DARK = '#3B3552', w, e;
   if (T > 1) {
@@ -70,7 +71,7 @@ def('dol', 'teardrop fountain', grow([1.1, 1.15, 1.15, 1.2], function (g, T, R, 
   if (T > 1) { cyl(g, 0, 3, r + 5, r + 5, 3.5, S); g.q = 1; add(g, WATER, el(g, 0, -0.5, r + 3, (r + 3) * K)); g.q = 0; }
   cyl(g, 0, by + 1, r * 0.5, r, 8, S); g.q = 1; add(g, WATER, el(g, 0, by - 7, r - 2, (r - 2) * K)); add(g, 'p', pl(g, [-4, by - 6, 4, by - 6])); g.q = 0;
   add(g, S, P(g, ['M', a, by - 7, 'L', a, top + 10, 'Q', a, top, a - 10, top, 'L', -3, top, 'L', -3, top + 4, 'L', a - 10, top + 4, 'Q', a - 4, top + 4, a - 4, top + 10, 'L', a - 4, by - 7, 'z'])); kind(g, 'w');
-  g.q = 2; ln(g, [0, top + 4, 0, top + 6]); drop(g, 0, top + 5.5 + 2.5 * dr, dr, WATER); add(g, 'p', pl(g, [-dr * 0.45, top + 5.5 + 2.2 * dr, -dr * 0.45, top + 5.5 + 2.9 * dr]));
+  g.q = 2; mv(g, 'bob', 0, 0, function () { ln(g, [0, top + 4, 0, top + 6]); drop(g, 0, top + 5.5 + 2.5 * dr, dr, WATER); add(g, 'p', pl(g, [-dr * 0.45, top + 5.5 + 2.2 * dr, -dr * 0.45, top + 5.5 + 2.9 * dr])); }, { far: [0, 4] });
   if (T > 1) { drop(g, r + 1, -1, 1.8, WATER); drop(g, -r - 1, 0, 1.8, WATER); }
   g.q = 0;
   if (T > 2) {
@@ -90,13 +91,13 @@ def('rid', 'jack-in-the-box', grow([1, 1.05, 1.05, 1.05], function (g, T, R, lit
   g.q = 2; ln(g, [c.Fx + a, c.Fy - a * K - h / 2, c.Fx + a + 5, c.Fy - a * K - h / 2 - 1, c.Fx + a + 5, c.Fy - a * K - h / 2 - 6]); disc(g, PAPER, c.Fx + a + 5, c.Fy - a * K - h / 2 - 7, 2);
   var y0 = cy - h, n = Math.round(L / 3.2), y = y0 - L - f; s.push(0, y0 + 1);
   for (i = 1; i <= n; i++) s.push(i % 2 ? -4 : 4, y0 - (i - 0.5) * L / n);
-  s.push(0, y0 - L); ln(g, s);
-  if (T > 1) { ln(g, [x - 3, y + f + 3, x - f - 7, y + f - 3]); ln(g, [x + 3, y + f + 3, x + f + 7, y + f - 3]); disc(g, PAPER, x - f - 8, y + f - 4, 2.2); disc(g, PAPER, x + f + 8, y + f - 4, 2.2); }
+  s.push(0, y0 - L); mv(g, 'reel', 0, y0, function () { ln(g, s); }, { a: 1.3 });
+  mv(g, 'hoist', 0, 0, function () { if (T > 1) { ln(g, [x - 3, y + f + 3, x - f - 7, y + f - 3]); ln(g, [x + 3, y + f + 3, x + f + 7, y + f - 3]); disc(g, PAPER, x - f - 8, y + f - 4, 2.2); disc(g, PAPER, x + f + 8, y + f - 4, 2.2); }
   add(g, YELLOW, pg(g, [x - f - 3, y + f + 4, x - f * 0.6, y + f - 2, x - f * 0.3, y + f + 4, x, y + f - 1, x + f * 0.3, y + f + 4, x + f * 0.6, y + f - 2, x + f + 3, y + f + 4]));
   add(g, BLUE, pg(g, [x - f * 0.95, y - f * 0.3, x, y - f, x - f * 1.9, y - f * 1.9])); add(g, RED, pg(g, [x + f * 0.95, y - f * 0.3, x, y - f, x + f * 1.9, y - f * 1.9]));
   if (T > 3) add(g, YELLOW, pg(g, [x - f * 0.55, y - f * 0.8, x + f * 0.55, y - f * 0.8, x, y - f * 2.4]));
   face(g, x, y, f, PAPER, true); add(g, RED, el(g, x, y + f * 0.05, f * 0.18, f * 0.18));
-  add(g, YELLOW, el(g, x - f * 1.9, y - f * 1.9, 2, 2) + el(g, x + f * 1.9, y - f * 1.9, 2, 2) + (T > 3 ? el(g, x, y - f * 2.4, 2, 2) : ''));
+  add(g, YELLOW, el(g, x - f * 1.9, y - f * 1.9, 2, 2) + el(g, x + f * 1.9, y - f * 1.9, 2, 2) + (T > 3 ? el(g, x, y - f * 2.4, 2, 2) : '')); }, { far: [0, -0.3 * L] });
   if (T > 2) { pflag(g, c.Lx - 2, c.Ly + 4, h + 10, BLUE); pflag(g, c.Rx + 3, c.Ry + 4, h + 10, YELLOW); }
   if (T > 3) { star(g, YELLOW, -22, y + 6, 4, 1.7, 4); star(g, PAPER, 24, y + 12, 3.5, 1.5, 4); star(g, RED, -17, y - 12, 3, 1.3, 4); }
   g.q = 0;
@@ -106,8 +107,8 @@ def('pax', 'hammock house', grow([1.05, 1.1, 1.1, 1.1], function (g, T, R, lit) 
   var w = [15, 17, 18, 19][T - 1], h = [23, 25, 25, 26][T - 1], up = T > 2 ? 19 : 0, TH = '#D8B56A', y0 = 9, yr = y0 - h - up, i;
   function post(x) { add(g, DIRT, pg(g, [x - 1.8, y0, x + 1.8, y0, x + 1.8, yr, x - 1.8, yr])); kind(g, 'w'); }
   function ham(y, col, who) {
-    g.q = 2; add(g, col, P(g, ['M', -w, y, 'Q', 0, y + 17, w, y, 'Q', 0, y + 5, -w, y, 'z']));
-    if (who) { add(g, who, P(g, ['M', -w * 0.5, y + 3.4, 'Q', 0, y - 3, w * 0.55, y + 3.2, 'Q', 0, y + 7, -w * 0.5, y + 3.4, 'z'])); add(g, PAPER, el(g, -w * 0.5, y + 1, 3, 3)); }
+    g.q = 2; mv(g, 'sag', 0, y, function () { add(g, col, P(g, ['M', -w, y, 'Q', 0, y + 17, w, y, 'Q', 0, y + 5, -w, y, 'z']));
+    if (who) { add(g, who, P(g, ['M', -w * 0.5, y + 3.4, 'Q', 0, y - 3, w * 0.55, y + 3.2, 'Q', 0, y + 7, -w * 0.5, y + 3.4, 'z'])); add(g, PAPER, el(g, -w * 0.5, y + 1, 3, 3)); } });
     g.q = 0;
   }
   g.q = 1; add(g, '#CDBE8A', el(g, 0, y0 + 1, w + 5, 7)); g.q = 0;

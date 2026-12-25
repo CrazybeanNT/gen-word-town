@@ -12,6 +12,9 @@ function haspArch(g, x0, y0, x1, y1, w, L, r, col) {
   add(g, col, P(g, ['M', x0 - w, y0, 'L', x0 - w, y0 - L, 'C', x0 - w, y0 - L - r, x1 + w, y1 - L - r, x1 + w, y1 - L, 'L', x1 + w, y1, 'L', x1 - w, y1, 'L', x1 - w, y1 - L, 'C', x1 - w, y1 - L - r + 7, x0 + w, y0 - L - r + 7, x0 + w, y0 - L, 'L', x0 + w, y0, 'z'])); kind(g, 'r');
 }
 
+lionHead = moving('beat', lionHead);
+var tipRock = moving('swing', rockAt, 12, 0, 2);
+
 def('stare', 'obelisk', grow([1, 1, 1, 1], function (g, T, R, lit) {
   var a = [5, 5.5, 6, 6.5][T - 1], b = a * 0.55, h = [32, 44, 54, 62][T - 1], y = 2, tip = 6 + T;
   function w(z) { return 2 * (a + (b - a) * z / h); }
@@ -52,7 +55,7 @@ def('sed', 'stone throne', grow([1.05, 1.08, 1.1, 1.04], function (g, T, R, lit)
 
 def('pon', 'cairn', grow([1.4, 1.3, 1.2, 1.12], function (g, T, R, lit) {
   var C = [STONE, PAPER, '#D8D2C8'], n = T + 2, r = 5.4;
-  function pile(x, y, n, r) { var i, j; for (i = 0; i < n; i++) for (j = 0; j < n - i; j++) rockAt(g, x + (j - (n - i - 1) / 2) * r * 1.5, y - i * r * 1.12 + (j % 2) * 0.9, r, C[(i + j * 2) % 3]); return y - n * r * 1.12; }
+  function pile(x, y, n, r) { var i, j; for (i = 0; i < n; i++) for (j = 0; j < n - i; j++) (i === n - 1 ? tipRock : rockAt)(g, x + (j - (n - i - 1) / 2) * r * 1.5, y - i * r * 1.12 + (j % 2) * 0.9, r, C[(i + j * 2) % 3]); return y - n * r * 1.12; }
   if (T > 2) pile(-25, 2, 2, 3.6);
   if (T > 3) pile(21, -7, 2, 3.6);
   var t = pile(0, 8, n, r);
@@ -60,7 +63,7 @@ def('pon', 'cairn', grow([1.4, 1.3, 1.2, 1.12], function (g, T, R, lit) {
   if (T > 2) pile(24, 12, 2, 3.6);
   if (T > 3) {
     g.q = 2; ln(g, [0.5, t - 3, -30, 14]); ln(g, [-30, 17, -30, 9]);
-    [0.25, 0.45, 0.65, 0.85].forEach(function (f, i) { var x = 0.5 - 30.5 * f, y = t - 3 + (17 - t) * f; add(g, [BLUE, YELLOW, R, PAPER][i], pg(g, [x - 2.5, y - 1, x + 2.5, y - 4, x + 1, y + 4.5])); }); g.q = 0;
+    [0.25, 0.45, 0.65, 0.85].forEach(function (f, i) { var x = 0.5 - 30.5 * f, y = t - 3 + (17 - t) * f; mv(g, 'swing', x, y - 2, function () { add(g, [BLUE, YELLOW, R, PAPER][i], pg(g, [x - 2.5, y - 1, x + 2.5, y - 4, x + 1, y + 4.5])); }, { a: 20 }); }); g.q = 0;
   }
 }));
 
@@ -69,7 +72,7 @@ def('claud', 'padlock vault', grow([0.84, 0.94, 1, 1.04], function (g, T, R, lit
   if (T > 1) slab(g, 0, 0, au + 3, av + 3, 2, STONE);
   box(g, 0, 0, au, av, h, YELLOW); top(g, 0, 0, au, av, h, YELLOW);
   if (T > 2) { add(g, R, lq(g, c, 0, 2 * au, h - 5.5, h - 3.5) + lq(g, c, 0, 2 * au, 3.5, 5.5)); add(g, R, rq(g, c, 0, 2 * av, h - 5.5, h - 3.5) + rq(g, c, 0, 2 * av, 3.5, 5.5)); }
-  haspArch(g, -7, -7 * K - h, 7, 7 * K - h, w, 4, [15, 17, 19, 20][T - 1], STONE);
+  mv(g, 'hoist', 0, 0, function () { haspArch(g, -7, -7 * K - h, 7, 7 * K - h, w, 4, [15, 17, 19, 20][T - 1], STONE); }, { far: [0, -5] });
   if (T > 1) d = el(g, mx, my - 11, 3.6, 3.9) + pg(g, [mx - 1.6, my - 9, mx + 1.6, my - 9, mx + 3, my + 3 * K, mx - 3, my - 3 * K]);
   else d = el(g, mx, my - 10.5, 2.5, 2.7) + pg(g, [mx - 1, my - 9, mx + 1, my - 9, mx + 2, my - 4, mx - 2, my - 4]);
   add(g, 'k', d); if (lit) g.lit += d;
@@ -93,7 +96,7 @@ def('jung', 'covered bridge', grow([1.05, 1.05, 1.05, 1], function (g, T, R, lit
   function leg(u, a) { p = q(u, 0, 0); box(g, p[0], p[1], a, av, z0, STONE); }
   g.q = 1; add(g, WATER, quad([q(-gw, 19, 0), q(gw, 19, 0), q(gw, -19, 0), q(-gw, -19, 0)])); // the stream runs clear under it
   add(g, 'sh', quad([q(-gw, av, 0), q(gw, av, 0), q(gw, -av, 0), q(-gw, -av, 0)]));
-  add(g, 'p', pl(g, q(-gw + 4, -14, 0).concat(q(-gw + 4, -10, 0))) + pl(g, q(gw - 4, 17, 0).concat(q(gw - 4, 13, 0)))); g.q = 0;
+  mv(g, 'drift', 0, 0, function () { add(g, 'p', pl(g, q(-gw + 4, -14, 0).concat(q(-gw + 4, -10, 0))) + pl(g, q(gw - 4, 17, 0).concat(q(gw - 4, 13, 0)))); }, { far: [6, -6 * K] }); g.q = 0;
   add(g, DIRT, quad([q(-E, -av, 0), q(-au, -av, 0), q(-au, -av, z0)])); // the way up on the far bank
   leg(-au + 2.5, 2.5); if (T > 2) leg(0, 2); leg(au - 2.5, 2.5);
   box(g, 0, -z0, au, av, h, W);

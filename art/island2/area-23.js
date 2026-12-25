@@ -31,7 +31,7 @@ def('sent', 'sentry box', grow([1.15, 1.08, 1, 0.96], function (g, T, R, lit) {
   sentry(x0, y0, T > 1 ? 23 : 24, BLUE);
   if (T > 1) { // the barrier across the way
     g.q = 2; slab(g, bx, by, 1.8, 1.8, 9, MUTED);
-    for (i = 0; i < 4; i++) add(g, i % 2 ? PAPER : R, pg(g, [bx + L * i / 4, by - 9 - L * K * i / 4, bx + L * (i + 1) / 4, by - 9 - L * K * (i + 1) / 4, bx + L * (i + 1) / 4, by - 12.6 - L * K * (i + 1) / 4, bx + L * i / 4, by - 12.6 - L * K * i / 4]));
+    mv(g, 'pour', bx, by - 10.8, function () { for (i = 0; i < 4; i++) add(g, i % 2 ? PAPER : R, pg(g, [bx + L * i / 4, by - 9 - L * K * i / 4, bx + L * (i + 1) / 4, by - 9 - L * K * (i + 1) / 4, bx + L * (i + 1) / 4, by - 12.6 - L * K * (i + 1) / 4, bx + L * i / 4, by - 12.6 - L * K * i / 4])); }, { a: -32 });
     ln(g, [bx + L - 1, by - L * K + 1, bx + L - 1, by - L * K - 8]); g.q = 0;
   }
 }));
@@ -43,7 +43,7 @@ def('cred', 'fortune-teller\'s wagon', grow([1.05, 1.1, 1.1, 1.1], function (g, 
   box(g, 0, y, au, av, h, TREE);
   add(g, YELLOW, lq(g, c, 0, 2 * au, 0, 1.8)); if (T > 1) add(g, YELLOW, lq(g, c, 0, 2 * au, h - 1.8, h) + rq(g, c, 0, 2 * av, h - 1.8, h));
   wl(g, b, 0.5, 3.6, 8, 6, lit);
-  d = el(g, mx, my - 6.2, 2.4, 2.4); add(g, '#BFE0FF', d); add(g, 'k', pg(g, [mx - 2.2, my - 3.4, mx + 2.2, my - 3.4 + 0.5, mx + 2.6, my - 2.4, mx - 2.6, my - 2.9])); if (lit) g.lit += d;
+  d = el(g, mx, my - 6.2, 2.4, 2.4); mv(g, 'beat', mx, my - 6.2, function () { add(g, '#BFE0FF', d); }); add(g, 'k', pg(g, [mx - 2.2, my - 3.4, mx + 2.2, my - 3.4 + 0.5, mx + 2.6, my - 2.4, mx - 2.6, my - 2.9])); if (lit) g.lit += d;
   if (T > 2) { g.q = 2; star(g, YELLOW, c.Lx + 4, c.Ly + 4 * K - 6, 2.8, 1.2, 5); star(g, YELLOW, c.Fx - 4, c.Fy - 4 * K - 6, 2.8, 1.2, 5); g.q = 0; }
   wr(g, b, 0.5, 0, 5, 9);
   bowRoof(g, 0, y, au, av, h, rh, R, T > 1 ? YELLOW : PAPER);
@@ -56,7 +56,7 @@ def('cred', 'fortune-teller\'s wagon', grow([1.05, 1.1, 1.1, 1.1], function (g, 
     [0.25, 0.5, 0.75].forEach(function (f, i) { var x = tx + (px - tx) * f, yy = ty + (py - 30 - ty) * f; add(g, [BLUE, YELLOW, BLUE][i], pg(g, [x - 2.6, yy - 0.6, x + 2.6, yy + 0.6, x, yy + 6.5])); });
     add(g, YELLOW, P(g, ['M', px, py - 39, 'Q', px + 8, py - 34.5, px, py - 30, 'Q', px + 3.4, py - 34.5, px, py - 39, 'z'])); g.q = 0;
   }
-  if (T > 3) { g.q = 2; p = [0, y - h - rh + 1]; add(g, MUTED, pg(g, [p[0] - 2.4, p[1], p[0] + 2.4, p[1], p[0] + 1.6, p[1] - 3, p[0] - 1.6, p[1] - 3])); d = el(g, p[0], p[1] - 6.4, 3.6, 3.6); add(g, YELLOW, d); g.lit += d; g.on = (g.on || '') + d; g.q = 0; }
+  if (T > 3) { g.q = 2; p = [0, y - h - rh + 1]; add(g, MUTED, pg(g, [p[0] - 2.4, p[1], p[0] + 2.4, p[1], p[0] + 1.6, p[1] - 3, p[0] - 1.6, p[1] - 3])); d = el(g, p[0], p[1] - 6.4, 3.6, 3.6); mv(g, 'blink', 0, 0, function () { add(g, YELLOW, d); g.lit += d; g.on = (g.on || '') + d; }); g.q = 0; }
 }));
 
 def('put', 'abacus hall', grow([1, 1, 1, 1], function (g, T, R, lit) {
@@ -71,7 +71,7 @@ def('put', 'abacus hall', grow([1, 1, 1, 1], function (g, T, R, lit) {
     var z = 3 + 5.5 + i * gap, a = on(2, z), e = on(2 * au - 2, z), k = 1 + (i * 2 + 1) % 4, s = '', m = T > 2 ? 5 : 4;
     ln(g, [a[0], a[1], e[0], e[1]]);
     for (j = 0; j < m; j++) { p = on(j < k ? 5 + j * 3.8 : 2 * au - 5 - (m - 1 - j) * 3.8, z); s += el(g, p[0], p[1], 2, 3.1); }
-    add(g, COL[i % 4], s);
+    mv(g, 'drift', 0, 0, function () { add(g, COL[i % 4], s); }, { far: [3.5, 3.5 * K] });
   }
   g.q = 0;
   post(2 * au - 1.5);
@@ -83,7 +83,7 @@ def('put', 'abacus hall', grow([1, 1, 1, 1], function (g, T, R, lit) {
 
 def('memor', 'elephant house', grow([1.1, 1.1, 1.08, 1.02], function (g, T, R, lit) {
   var E = '#B9B4AE', D = '#8F8AA3', au = 11, av = 8, h = 22, cx = -6, cy = -2, c = cor(cx, cy, au, av), hu = au + 4.5, hx = cx + hu, hy = cy + hu * K, hz = 7, hh = 15, hc = cor(hx, hy - hz, 6, 5.5), mx = (hc.Fx + hc.Rx) / 2, my = (hc.Fy + hc.Ry) / 2 - 5, d;
-  g.q = 2; ln(g, [c.Lx, c.Ly - h + 4, c.Lx - 4, c.Ly - h + 13]); g.q = 0;
+  g.q = 2; mv(g, 'swing', c.Lx, c.Ly - h + 4, function () { ln(g, [c.Lx, c.Ly - h + 4, c.Lx - 4, c.Ly - h + 13]); }, { a: 24 }); g.q = 0;
   box(g, cx, cy, au, av, h, E);
   d = archL(g, c, 5, 2 * au - 6, 7); if (lit) g.lit += d; // the door is the gap between its legs
   add(g, 'k', rq(g, c, 4.5, 2 * av - 4.5, 0, 7));
@@ -98,15 +98,15 @@ def('memor', 'elephant house', grow([1.1, 1.1, 1.08, 1.02], function (g, T, R, l
     add(g, E, P(g, ['M', mx - 3.5, my + 3, 'L', mx + 4, my + 1, 'Q', mx + 12, my - 1, mx + 12, my - 19, 'L', mx + 7.5, my - 19, 'Q', mx + 7.5, my - 6, mx - 3.5, my - 4, 'z'])); kind(g, 'w');
     g.q = 1; add(g, WATER, el(g, mx + 17, my + 18, 9, 4.5)); g.q = 2;
     add(g, 'ln', P(g, ['M', mx + 9.7, my - 21, 'Q', mx + 12, my - 34, mx + 17, my + 14]) + P(g, ['M', mx + 9.7, my - 21, 'Q', mx + 20, my - 30, mx + 22, my + 15]));
-    add(g, WATER, el(g, mx + 9.7, my - 23, 2.4, 3) + el(g, mx + 15, my - 26, 1.8, 2.2)); g.q = 0;
-  } else { add(g, E, P(g, ['M', mx - 3.5, my - 5, 'L', mx + 3.5, my - 7, 'Q', mx + 5, my + 8, mx + 10, my + 11, 'L', mx + 7, my + 14.5, 'Q', mx - 2, my + 11, mx - 3.5, my - 5, 'z'])); kind(g, 'w'); }
+    mv(g, 'spray', mx + 9.7, my - 20, function () { add(g, WATER, el(g, mx + 9.7, my - 23, 2.4, 3) + el(g, mx + 15, my - 26, 1.8, 2.2)); }); g.q = 0;
+  } else { mv(g, 'swing', mx, my - 5, function () { add(g, E, P(g, ['M', mx - 3.5, my - 5, 'L', mx + 3.5, my - 7, 'Q', mx + 5, my + 8, mx + 10, my + 11, 'L', mx + 7, my + 14.5, 'Q', mx - 2, my + 11, mx - 3.5, my - 5, 'z'])); }, { a: 14 }); kind(g, 'w'); }
   add(g, PAPER, P(g, ['M', mx - 6.5, my + 1, 'L', mx - 3.4, my, 'Q', mx - 4, my + 8, mx - 10.5, my + 11.5, 'Q', mx - 7, my + 6, mx - 6.5, my + 1, 'z']) + P(g, ['M', mx + 4, my - 2.6, 'L', mx + 7, my - 3.8, 'Q', mx + 9, my + 3, mx + 15, my + 4.5, 'Q', mx + 6, my + 5, mx + 4, my - 2.6, 'z']));
 }));
 
 def('mon', 'storm-flag mast', grow([1, 1, 1, 1], function (g, T, R, lit) {
   var m = [30, 42, 52, 60][T - 1], yd = [12, 14, 16, 18][T - 1], t = -5 - m, yz = -5 - m * 0.68, d;
   function cone(x, y, up) { ln(g, [x, y, x, y + 2]); add(g, 'k', up ? pg(g, [x - 4, y + 10, x + 4, y + 10, x, y + 2]) : pg(g, [x - 4, y + 2, x + 4, y + 2, x, y + 10])); return y + 10; }
-  function sq(x, y) { add(g, RED, pg(g, [x, y, x + 11, y + 1.2, x + 11, y + 10.2, x, y + 9])); add(g, 'k', pg(g, [x + 3.5, y + 3.4, x + 7.5, y + 3.9, x + 7.5, y + 7.3, x + 3.5, y + 6.8])); }
+  function sq(x, y) { mv(g, 'wave', x < 0 ? x + 11 : x, y, function () { add(g, RED, pg(g, [x, y, x + 11, y + 1.2, x + 11, y + 10.2, x, y + 9])); add(g, 'k', pg(g, [x + 3.5, y + 3.4, x + 7.5, y + 3.9, x + 7.5, y + 7.3, x + 3.5, y + 6.8])); }); }
   if (T > 3) cab(g, 17, 6, 7, 6, 11, R, lit, 'g'); // the keeper's hut
   cyl(g, 0, 2, 8, 6.5, 6, '#B9B4AE'); add(g, '#B9B4AE', el(g, 0, -4, 6.5, 6.5 * K)); kind(g, 't');
   g.q = 2;

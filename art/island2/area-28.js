@@ -11,6 +11,8 @@ function unicornHead(g, x, y, s) {
   });
 }
 
+unicornHead = moving('swing', unicornHead, 10);
+
 def('unus', 'unicorn stable', onOwnIsland([0.9, 0.95, 1, 1], function (g, T, R, lit) {
   var au = [15, 16, 16, 16][T - 1], av = 10, h = 13, x = T > 2 ? 6 : 0, y = T > 2 ? 5 : 0, b = [x, y, au, av], c = cor(x, y, au, av);
   if (T > 2) {
@@ -39,6 +41,7 @@ function biplane(g, x, y, s, tail) { // nose down-left, so both wings show one o
   });
 }
 function windsock(g, x, y, h, d) { ln(g, [x, y, x, y - h]); add(g, RED, pg(g, [x, y - h, x + d * 5, y - h + 0.6, x + d * 5, y - h + 4.4, x, y - h + 5])); add(g, PAPER, pg(g, [x + d * 5, y - h + 0.6, x + d * 10, y - h + 1.4, x + d * 10, y - h + 3.8, x + d * 5, y - h + 4.4])); }
+biplane = moving('drift', biplane, 0, [-7, 4]); windsock = moving('wave', windsock);
 def('duo', 'biplane hangar', onOwnIsland([0.85, 0.95, 1, 1], function (g, T, R, lit) {
   var au = [15, 16, 17, 17][T - 1], av = [10, 11, 12, 12][T - 1], h = [21, 23, 25, 26][T - 1], cx = 6, cy = -8, c = cor(cx, cy, au, av), f = [], bk = [], i, n = 8;
   function arch(r, hh, dx, dy) { var a = [], i; for (i = 0; i <= n; i++) { var t = Math.PI * i / n, d = au - r * Math.cos(t); a.push(c.Lx + d + dx, c.Ly + d * K - hh * Math.sin(t) + dy); } return a; }
@@ -58,6 +61,7 @@ def('duo', 'biplane hangar', onOwnIsland([0.85, 0.95, 1, 1], function (g, T, R, 
 }));
 
 function leaf(g, x, y, d, s) { add(g, TREE, P(g, ['M', x, y, 'Q', x + d * 5 * s, y - 10 * s, x + d * 16 * s, y - 5 * s, 'Q', x + d * 9 * s, y + 4 * s, x, y, 'z'])); ln(g, [x, y, x + d * 11 * s, y - 3.5 * s]); }
+leaf = moving('swing', leaf, 11);
 def('magn', 'giant beanstalk', onOwnIsland([1, 1, 1, 1], function (g, T, R, lit) {
   var H = [44, 58, 72, 80][T - 1], n = 10, L = [], Rr = [], i, pts = [];
   function cx(t) { return 7 * Math.sin(t * H / 10) * (1 - 0.4 * t); }
@@ -93,7 +97,7 @@ def('min', 'model village', onOwnIsland([0.95, 1, 1, 1], function (g, T, R, lit)
   hs.sort(function (a, b) { return a[1] - b[1]; }).forEach(function (q, k) { if (k === 1) church(); weeHouse(g, q[0], q[1], 4.6, 3.8, 4.4, q[2], lit && k % 2); });
   if (T > 2) {
     g.q = 1; add(g, 'ln', pl(g, [-2, 23, 24, 9, 34, 14]) + pl(g, [-5, 21, 24, 6, 36, 12]));
-    for (i = 0; i < 3; i++) { var x = 4 + i * 8, y = 18 - i * 4.4; add(g, i ? [BLUE, YELLOW][i - 1] : 'k', pg(g, [x - 3.5, y, x + 3.5, y - 3.8, x + 3.5, y - 8, x - 3.5, y - 4.2])); }
+    mv(g, 'drift', 0, 0, function () { for (i = 0; i < 3; i++) { var x = 4 + i * 8, y = 18 - i * 4.4; add(g, i ? [BLUE, YELLOW][i - 1] : 'k', pg(g, [x - 3.5, y, x + 3.5, y - 3.8, x + 3.5, y - 8, x - 3.5, y - 4.2])); } }, { far: [8, -4.4] });
     g.q = 0;
   }
   g.q = 1; at(g, 21, -11, 1.5, function (g) { person(g, BLUE); }); if (T > 1) at(g, -21, 21, 1.5, function (g) { person(g, RED); }); g.q = 0; // full-size visitors, so the houses read as small
@@ -104,7 +108,7 @@ def('par', 'see-saw yard', onOwnIsland([0.88, 0.95, 1, 1], function (g, T, R, li
     at(g, x, y, s, function (g) {
       var L = 31, z = 16;
       hip(g, 0, 1, 7, 7, 0, z, RED, 0);
-      add(g, PAPER, pg(g, [-L, -z, L, -z, L + 3, -z - 3.2, -L + 3, -z - 3.2])); kind(g, 't'); add(g, '#C89A5E', pg(g, [-L, -z, L, -z, L, -z + 4, -L, -z + 4])); // drawn along the plot's diagonal, so level in the world is level on screen
+      mv(g, 'swing', 0, -z + 2, function () { add(g, PAPER, pg(g, [-L, -z, L, -z, L + 3, -z - 3.2, -L + 3, -z - 3.2])); kind(g, 't'); add(g, '#C89A5E', pg(g, [-L, -z, L, -z, L, -z + 4, -L, -z + 4])); // drawn along the plot's diagonal, so level in the world is level on screen
       add(g, YELLOW, el(g, 0, -z + 2, 2.6, 2.6));
       g.q = 2;
       [-1, 1].forEach(function (d) {
@@ -112,7 +116,7 @@ def('par', 'see-saw yard', onOwnIsland([0.88, 0.95, 1, 1], function (g, T, R, li
         if (T > 1) { add(g, BLUE, pg(g, [px - 5, -z - 0.4, px + 5, -z - 0.4, px + 7, -z - 3.4, px - 3, -z - 3.4])); add(g, 'ln', pl(g, [px - d * 7, -z - 2, px - d * 7, -z - 11]) + pl(g, [px - d * 7 - 2.5, -z - 11, px - d * 7 + 2.5, -z - 11])); }
         at(g, px + 1, -z - 2.5, 1.3, function (g) { person(g, col); });
         if (T > 2 && s === 1) pflag(g, d * (L + 2), -z - 2, 22, BLUE);
-      });
+      }); }, { a: 8 });
       g.q = 0;
     });
   }

@@ -1,7 +1,7 @@
-import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS } from './art.js?v=46';
-import { villageState, ISLE } from './village.js?v=46';
-import { alive } from './streak.js?v=46';
-import { BITS, bits } from './fx.js?v=46';
+import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, ACTS, staged } from './art.js?v=47';
+import { villageState, ISLE } from './village.js?v=47';
+import { alive } from './streak.js?v=47';
+import { SAD, dust } from './fx.js?v=47';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 // reduced motion: the map's CSS animations (sheep, flowing water) are left out, as an image's own media queries may not see the setting
@@ -101,36 +101,42 @@ function inFront(v, id) { // what stands in front of a building hides its outlin
 }
 const cut = (id, hide) => `<mask id="${id}" maskUnits="userSpaceOnUse" x="-3000" y="-500" width="5000" height="3500"><rect x="-3000" y="-500" width="5000" height="3500" fill="#fff" stroke="none"/><g fill="#000" stroke="#000">${hide}</g></mask>`;
 const boxes = new WeakMap(), boxOf = o => { let b = boxes.get(o); if (!b) boxes.set(o, b = box(o.d)); return b; };
-export const hasOwn = (v, id) => !!v.parts[id] && v.parts[id].ops.some(o => o.m);
+// how many acts a building has: three of its own, or the one its drawing's moving parts play together until those are made
+export const actCount = (v, id) => ACTS[idOf(v, id)] ? 3 : 1;
+const idOf = (v, id) => (v.plots.find(p => p.id === id) || { group: id }).group;
 const turned = (o, m) => { // a wheel is drawn squashed into its plane: unsquash it, turn it, squash it back
   const [a, b, c, d] = m.skew, k = a * d - b * c; return `--p:matrix(${m.skew},0,0);--q:matrix(${[d / k, -b / k, -c / k, a / k].map(n => +n.toFixed(4))},0,0);`; };
-function parts(ops) { // the building with each moving part in a group of its own
+function parts(ops, moves) { // the building with each part that moves in a group of its own; moves: which kinds, 1 for the rule in app.css or an animation
   let s = '', i = 0;
   while (i < ops.length) {
-    const m = ops[i].m; let j = i; while (j < ops.length && ops[j].m === m) j++;
+    const m = ops[i].m, w = m && moves[m.k]; let j = i; while (j < ops.length && ops[j].m === m) j++;
     const inner = opsSvg(ops.slice(i, j)); i = j;
-    s += m ? `<g class="m m-${m.k}" style="transform-origin:${m.x}px ${m.y}px;${m.a ? `--a:${m.k === 'reel' ? +m.a.toFixed(3) : m.a + 'deg'};` : ''}${m.far ? `--x:${m.far[0]}px;--y:${m.far[1]}px;` : ''}${m.skew ? turned(ops, m) : ''}">${inner}</g>` : inner;
+    s += w ? `<g class="${w === 1 ? 'm m-' + m.k : 'act'}" style="transform-origin:${m.x}px ${m.y}px;${w === 1 ? '' : `animation:${w};`}${m.a ? `--a:${m.k === 'reel' ? +m.a.toFixed(3) : m.a + 'deg'};` : ''}${m.far ? `--x:${m.far[0]}px;--y:${m.far[1]}px;` : ''}${m.skew ? turned(ops, m) : ''}${m.orbit ? ['ox', 'oy', 'oa', 'ob'].map((k, n) => `--${k}:${m.orbit[n]}px;`).join('') : ''}">${inner}</g>` : inner;
   }
   return s;
 }
-const thrown = ({ x, y, dx, dy, up, r }) => `<g class="m-over" style="--x:${dx}px"><g class="m-arc" style="--y:${dy}px;--u:${-up}px"><path class="m-shot" d="${ring(x, y, r)}" fill="${PAPER}"/></g></g>` +
-  [[-8, -5], [7, -6], [0, -10]].map(([bx, by]) => `<path class="bit" style="--x:${bx}px;--y:${by}px;--s:1.4;--t:760ms" d="${ring(x + dx, y + dy, 3)}" fill="${DIRT}"/>`).join('');
-// sel: the picked building (a plot id, or 'e' + area); fx: what it plays, '' at rest. hole: the corner of the image the patch stands in for
+const thrown = ({ x, y, dx, dy, up, r }) => `<g class="m-over" style="--x:${dx}px"><g class="m-arc" style="--y:${dy}px;--u:${-up}px"><path class="m-shot" d="${ring(x, y, r)}" fill="${PAPER}"/></g></g>`;
+const ALL = new Proxy({}, { get: () => 1 });
+// sel: the picked building (a plot id, or 'e' + area); fx: what it plays: '' at rest, an act's number, or what a damaged building does. hole: the corner of the image the patch stands in for
 export function live(v, sel, fx) {
   const P = v.parts[sel];
   if (!P) return { art: '', ring: '', hole: null };
-  const t = v.depth[P.at], foot = `transform-origin:${t.x}px ${t.y + 8}px`, whole = !fx || fx === 'own' ? '' : BITS[fx] && fx !== 'dust' ? 'nudge' : fx, own = plain(P.ops), b = bounds(P.ops);
-  let art = '', hole = null;
-  if (fx) {
+  const t = v.depth[P.at], foot = `transform-origin:${t.x}px ${t.y + 8}px`, sad = SAD.includes(fx), rest = fx === '', whole = rest ? '' : sad ? fx : 'nudge', own = plain(P.ops), b = bounds(P.ops);
+  let art = '', hole = null, moves = {};
+  if (!rest) {
+    const q = v.plots.find(p => p.id === sel), mine = !sad && ACTS[q ? q.group : sel];
+    const act = mine ? staged(mine[fx], t.x, t.y, q ? q.n >= 15 ? 4 : q.n >= 10 ? 3 : q.n >= 5 ? 2 : 1 : 4, P.ops, P.holes) : null;
+    moves = act ? act.moves : sad ? {} : ALL;
     hole = [b[0] - 50, b[1] - 55, b[2] - b[0] + 130, b[3] - b[1] + 75].map(Math.round);
-    const [x, y, w, h] = hole, near = [x - 40, y - 40, x + w + 40, y + h + 40], n0 = v.ops.indexOf(P.ops[0]), n1 = v.ops.indexOf(P.ops[P.ops.length - 1]) + 1, lp = v.posts;
-    const by = ops => opsSvg(ops.filter(o => typeof o.d !== 'string' || !o.d || o.st === 'raw' || meets(near, boxOf(o)))), shots = P.ops.filter(o => fx === 'own' && o.m && o.m.shot).map(o => thrown(o.m.shot)).join('');
-    art = `<clipPath id="patch"><rect x="${x - 1}" y="${y - 1}" width="${w + 2}" height="${h + 2}"/></clipPath><g clip-path="url(#patch)" style="--clock:-${(Date.now() / 1000 % 86400).toFixed(2)}s">${(v.env.match(/<style>[\s\S]*?<\/style>/g) || []).join('')}` +
-      `${by(v.ops.slice(0, n0))}<g class="b-${whole || 'none'}" style="${foot}">${fx === 'own' ? parts(P.ops) : opsSvg(P.ops)}</g>${by(v.ops.slice(n1))}` +
-      `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>${v.air}${v.isle ? '' : farFog}</g>${shots}${BITS[fx] ? bits(fx, Math.round((b[0] + b[2]) / 2), Math.round(b[1] + 12)) : ''}`;
+    const [x, y, w, h] = hole, near = [x - 4, y - 4, x + w + 4, y + h + 4], n0 = v.ops.indexOf(P.ops[0]), n1 = v.ops.indexOf(P.ops[P.ops.length - 1]) + 1, lp = v.posts;
+    const by = ops => opsSvg(ops.filter(o => typeof o.d !== 'string' || !o.d || o.st === 'raw' || meets(near, boxOf(o)))), shots = P.ops.filter(o => o.m && o.m.shot && moves[o.m.k]).map(o => thrown(o.m.shot)).join('');
+    const body = act && act.raw ? P.ops.map(o => o.st === 'raw' ? { ...o, d: act.raw(o.d) } : o) : P.ops;
+    art = `${act ? `<style>${act.css}</style>` : ''}<clipPath id="patch"><rect x="${x - 1}" y="${y - 1}" width="${w + 2}" height="${h + 2}"/></clipPath><g clip-path="url(#patch)" style="--clock:-${(Date.now() / 1000 % 86400).toFixed(2)}s">${(v.env.match(/<style>[\s\S]*?<\/style>/g) || []).join('')}` +
+      `${by(v.ops.slice(0, n0))}${act ? act.back : ''}<g class="b-${whole}" style="${foot}">${parts(body, moves)}${act ? act.front : ''}</g>${by(v.ops.slice(n1))}` +
+      `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>${v.air}${v.isle ? '' : farFog}</g>${shots}${fx === 'dust' ? dust(Math.round((b[0] + b[2]) / 2), Math.round(b[1] + 12)) : ''}`;
   }
-  const line = ops => ops.map(shape).join(''), pair = ops => `<g stroke="${INK}" stroke-width="10">${line(ops)}</g><g stroke="${YELLOW}" stroke-width="7">${line(ops)}</g>`, moves = fx === 'own' ? own.filter(o => o.m) : [];
-  return { art, hole, ring: `${cut('ringcut', line(own) + inFront(v, sel))}<g class="ring1${whole ? ' b-' + whole : ''}" style="${foot}" fill="none"><g mask="url(#ringcut)">${moves.length ? `<g class="late">${pair(moves)}</g>` : ''}${pair(own.filter(o => !moves.includes(o)))}</g></g>` };
+  const line = ops => ops.map(shape).join(''), pair = ops => `<g stroke="${INK}" stroke-width="10">${line(ops)}</g><g stroke="${YELLOW}" stroke-width="7">${line(ops)}</g>`, late = own.filter(o => o.m && moves[o.m.k]);
+  return { art, hole, ring: `${cut('ringcut', line(own) + inFront(v, sel))}<g class="ring1${whole ? ' b-' + whole : ''}" style="${foot}" fill="none"><g mask="url(#ringcut)">${late.length ? `<g class="late">${pair(late)}</g>` : ''}${pair(own.filter(o => !late.includes(o)))}</g></g>` };
 }
 // v.clouds has the puffs of every fog, area after area
 const puffs = (v, a) => { const f = v.areas.filter(x => x.state === 'fog'), n = v.clouds.length / f.length, i = f.findIndex(x => x.i === a); return v.clouds.slice(i * n, i * n + n); };

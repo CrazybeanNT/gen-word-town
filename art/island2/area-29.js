@@ -20,8 +20,8 @@ def('reg', 'sceptre spire', grow([1, 1, 1, 1], function (g, T, R, lit) {
     add(g, RED, el(g, 0, y - 5.5, 2, 2.4)); if (T > 2) add(g, BLUE, el(g, -4.6, y - 7.5, 1.4, 1.6) + el(g, 4.6, y - 7.5, 1.4, 1.6));
     y -= 13;
   }
-  var orb = el(g, 0, y - 6, 6.5, 6.5); add(g, YELLOW, orb); kind(g, 'r'); if (lit) g.lit += el(g, 0, y - 6, 2.5, 2.5);
-  add(g, 'ln', P(g, ['M', -6.5, y - 6, 'Q', 0, y - 2.5, 6.5, y - 6]) + pl(g, [0, y - 12.5, 0, y - 19]) + pl(g, [-3, y - 16, 3, y - 16]));
+  mv(g, 'beat', 0, y, function () { var orb = el(g, 0, y - 6, 6.5, 6.5); add(g, YELLOW, orb); kind(g, 'r'); if (lit) g.lit += el(g, 0, y - 6, 2.5, 2.5);
+  add(g, 'ln', P(g, ['M', -6.5, y - 6, 'Q', 0, y - 2.5, 6.5, y - 6]) + pl(g, [0, y - 12.5, 0, y - 19]) + pl(g, [-3, y - 16, 3, y - 16])); });
 }));
 
 def('lex', 'law tablets', grow([1, 1, 1, 1], function (g, T, R, lit) {
@@ -33,7 +33,7 @@ def('lex', 'law tablets', grow([1, 1, 1, 1], function (g, T, R, lit) {
     add(g, col, pg(g, a.map(function (v, k) { return k % 2 ? y0 + a[k - 1] * K - v : x0 + v; }))); kind(g, 'w');
     if (!cut) return;
     for (k = 0; k < (T > 1 ? 5 : 4); k++) { var zz = 5 + k * (h - 4) / 4, th = T > 2 ? 0.9 : 0.35; s += pg(g, [x0 + 3, y0 + 3 * K - zz + th, x0 + w - 3, y0 + (w - 3) * K - zz + th, x0 + w - 3, y0 + (w - 3) * K - zz - th, x0 + 3, y0 + 3 * K - zz - th]); }
-    add(g, T > 2 ? YELLOW : 'k', s); if (lit && T > 2) g.lit += s;
+    mv(g, 'blink', 0, 0, function () { add(g, T > 2 ? YELLOW : 'k', s); }); if (lit && T > 2) g.lit += s;
   }
   for (i = 0; i < steps; i++) { var e = (steps - i - 1) * 3; box(g, 1.5, 1 - i * 3.5, au + e, av + e, 3.5, STONE); top(g, 1.5, 1 - i * 3.5, au + e, av + e, 3.5, STONE); }
   if (T > 3) post(c.Bx, c.By);
@@ -54,7 +54,7 @@ def('dom', 'great dome', grow([1, 1, 1, 1], function (g, T, R, lit) {
   }
   dome(g, 0, y, r - 1, h, R);
   add(g, 'ln', P(g, ['M', -r * 0.45, y - h - 2, 'Q', -r * 0.4, y - h - r * 0.75, 0, y - h - r + 1]) + P(g, ['M', r * 0.45, y - h - 2, 'Q', r * 0.4, y - h - r * 0.75, 0, y - h - r + 1]));
-  if (T > 1) { var ty = y - h - r + 2; cyl(g, 0, ty, 3.6, 3.6, 6, PAPER); slit(g, 0, ty + 2.5, lit); dome(g, 0, ty, 4.2, 6, R); ln(g, [0, ty - 10, 0, ty - 15]); add(g, YELLOW, el(g, 0, ty - 16, 1.8, 1.8)); } // the lantern on top
+  if (T > 1) { var ty = y - h - r + 2; cyl(g, 0, ty, 3.6, 3.6, 6, PAPER); slit(g, 0, ty + 2.5, lit); dome(g, 0, ty, 4.2, 6, R); ln(g, [0, ty - 10, 0, ty - 15]); mv(g, 'beat', 0, ty - 16, function () { add(g, YELLOW, el(g, 0, ty - 16, 1.8, 1.8)); }); } // the lantern on top
   if (T > 3) wing(1);
 }));
 
@@ -72,7 +72,7 @@ def('pot', 'power station', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
   if (T > 1) tower(4, -15, 10, 34);
   tower(-13, -6, 12, [38, 40, 42, 44][T - 1]);
   box(g, bx, by, 12, 8, hb, BRICK); wl(g, b, 0.17, 3, 3.5, 7, lit); wl(g, b, 0.83, 3, 3.5, 7, lit); wr(g, b, 0.5, 0, 5, 8); top(g, bx, by, 12, 8, hb, MUTED);
-  var zp = zapPath(g, c.Lx + 12, c.Ly + 12 * K - 6.5, 0.62); add(g, YELLOW, zp); if (lit) g.lit += zp;
+  var zp = zapPath(g, c.Lx + 12, c.Ly + 12 * K - 6.5, 0.62); mv(g, 'blink', 0, 0, function () { add(g, YELLOW, zp); }); if (lit) g.lit += zp;
   if (T > 2) { g.q = 2; pylon(-20, 16, 30); wire(-28, 16 - 21.6, c.Lx + 2, c.Ly - hb); if (T > 3) { pylon(27, 13, 26); wire(35, 13 - 18.7, c.Rx - 2, c.Ry - hb); wire(-12, 16 - 21.6, 19, 13 - 18.7); } g.q = 0; }
 }));
 
@@ -87,7 +87,7 @@ def('civ', 'city gate', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
   }
   wall(-1); if (T > 1) wall(1);
   box(g, 0, 0, au, av, h, PAPER); var a = archL(g, c, au - 5.5, au + 5.5, 8); if (lit) g.lit += lq(g, c, au - 2, au + 2, 0, 3); teeth(g, 0, 0, au, av, h, PAPER);
-  if (T > 1) { var kx = c.Lx + au, ky = c.Ly + au * K - h + 4.5; g.q = 2; add(g, YELLOW, el(g, kx, ky, 3.8, 4.2)); add(g, PAPER, el(g, kx, ky, 2.6, 3)); ln(g, [kx, ky - 2.4, kx, ky, kx + 1.8, ky + 1]); g.q = 0; } // the clock over the arch
+  if (T > 1) { var kx = c.Lx + au, ky = c.Ly + au * K - h + 4.5; g.q = 2; add(g, YELLOW, el(g, kx, ky, 3.8, 4.2)); add(g, PAPER, el(g, kx, ky, 2.6, 3)); mv(g, 'spin', kx, ky, function () { ln(g, [kx, ky - 2.4, kx, ky, kx + 1.8, ky + 1]); }, { a: 720 }); g.q = 0; } // the clock over the arch
   tower(-1); tower(1);
   if (T > 3) { g.q = 2; add(g, RED, lq(g, c, au - 2.2, au + 2.2, h - 19, h - 9.5)); g.q = 0; }
 }));

@@ -6,6 +6,8 @@ function helm(g, x, y, r) { // a ship's wheel: rim, hub, and spokes that run on 
   add(g, 'ln', d); add(g, DIRT, el(g, x, y, r * 0.24, r * 0.27));
 }
 
+helm = moving('swing', helm, 40);
+
 def('nautical', 'wheelhouse', grow([1.05, 1.1, 1.12, 1.1], function (g, T, R, lit) {
   var au = 11, av = 8, h = 14, b = [4, -5, au, av], c = cor(4, -5, au, av), r = [12.5, 13, 13, 13][T - 1], ub = [4, -5 - h - 2, 6.5, 5], i;
   box(g, b[0], b[1], au, av, h, PAPER); add(g, BLUE, lq(g, c, 0, 2 * au, 0, 3) + rq(g, c, 0, 2 * av, 0, 3));
@@ -58,14 +60,14 @@ def('bookmaking', 'book press', grow([1.05, 1.05, 1.08, 1.05], function (g, T, R
   for (i = 2; i < H - z - 1; i += 3.5) s += pl(g, [-2, -z - i, 2, -z - i - 1.8]); add(g, 'ln', s);
   up(1);
   box(g, 0, -H, L + 2.6, 3, 4, WOOD); top(g, 0, -H, L + 2.6, 3, 4, WOOD);
-  var hy = -H - (T > 1 ? 11 : 7); g.q = 2; ln(g, [-11, hy - 6, 11, hy + 6]); add(g, R, el(g, -11, hy - 6, 2.4, 2.4) + el(g, 11, hy + 6, 2.4, 2.4)); g.q = 0; // the bar that turns it
+  var hy = -H - (T > 1 ? 11 : 7); g.q = 2; mv(g, 'flip', 0, hy, function () { ln(g, [-11, hy - 6, 11, hy + 6]); add(g, R, el(g, -11, hy - 6, 2.4, 2.4) + el(g, 11, hy + 6, 2.4, 2.4)); }); g.q = 0; // the bar that turns it
   if (T > 3) { g.q = 1; box(g, -15, 17, 6, 4.5, 6, PAPER); top(g, -15, 17, 6, 4.5, 6, PAPER); var c = cor(-15, 17, 6, 4.5); add(g, 'ln', pl(g, [c.Lx, c.Ly - 2, c.Fx, c.Fy - 2, c.Rx, c.Ry - 2]) + pl(g, [c.Lx, c.Ly - 4, c.Fx, c.Fy - 4, c.Rx, c.Ry - 4])); g.q = 0; } // paper waiting its turn
 }));
 
 def('music', 'piano house', grow([1.05, 1.05, 1.08, 1.05], function (g, T, R, lit) {
   var au = 13, av = 8, h = [10, 11, 12, 12][T - 1], lg = 5, BODY = '#4A4458', b = [-3, -3 - lg, au, av], c = cor(b[0], b[1], au, av), kz = h - 6, i, s = '';
   function pt(u, v, z) { return [b[0] + u - v, b[1] + (u + v) * K - z]; }
-  function keys(u0, z, w) { var d = '', v; add(g, PAPER, pg(g, pt(u0, av, z).concat(pt(u0 + w, av, z), pt(u0 + w, -av, z), pt(u0, -av, z)))); for (v = -av + 2; v < av; v += 2.3) d += pl(g, pt(u0, v, z).concat(pt(u0 + w * 0.6, v, z))); add(g, 'ln', d); }
+  function keys(u0, z, w) { mv(g, 'bob', 0, 0, function () { var d = '', v; add(g, PAPER, pg(g, pt(u0, av, z).concat(pt(u0 + w, av, z), pt(u0 + w, -av, z), pt(u0, -av, z)))); for (v = -av + 2; v < av; v += 2.3) d += pl(g, pt(u0, v, z).concat(pt(u0 + w * 0.6, v, z))); add(g, 'ln', d); }, { far: [0, 1.6] }); }
   function leg(u, v) { var p = pt(u, v, 0); return pg(g, [p[0] - 1.3, p[1], p[0] + 1.3, p[1], p[0] + 1.3, p[1] + lg + 0.5, p[0] - 1.3, p[1] + lg + 0.5]); }
   add(g, 'k', leg(-au + 2, -av + 2) + leg(-au + 2, av - 1) + leg(au - 1, av - 1) + leg(au - 1, -av + 2)); // it stands on a piano's legs
   box(g, b[0], b[1], au, av, h, BODY);
@@ -78,7 +80,7 @@ def('music', 'piano house', grow([1.05, 1.05, 1.08, 1.05], function (g, T, R, li
   ln(g, pt(au - 4, av - 3, h).concat(pt(au - 4, -av + 4, h + 15)));
   g.q = 2;
   if (T > 2) { var x = c.Lx + 1, y = c.Ly - h + 2; add(g, YELLOW, P(g, ['M', x, y, 'L', x, y - 19, 'Q', x + 6, y - 24, x + 11, y - 16, 'L', x + 3.5, y, 'z'])); add(g, BODY, P(g, ['M', x + 1.8, y - 3, 'L', x + 1.8, y - 17, 'Q', x + 5.5, y - 19.5, x + 8.2, y - 15, 'z'])); add(g, 'ln', pl(g, [x + 3.6, y - 17.8, x + 3.2, y - 6]) + pl(g, [x + 5.6, y - 17.4, x + 4.4, y - 9])); } // a harp at the tail
-  if (T > 3) [[14, -h - 30, 0], [23, -h - 23, 1], [-14, -h - 34, 1]].forEach(function (q) { add(g, 'k', el(g, q[0], q[1], 2.4, 1.9)); ln(g, [q[0] + 2.2, q[1], q[0] + 2.2, q[1] - 8]); if (q[2]) ln(g, [q[0] + 2.2, q[1] - 8, q[0] + 5.5, q[1] - 5.5]); }); // notes float out
+  if (T > 3) [[14, -h - 30, 0], [23, -h - 23, 1], [-14, -h - 34, 1]].forEach(function (q) { mv(g, 'hoist', 0, 0, function () { add(g, 'k', el(g, q[0], q[1], 2.4, 1.9)); ln(g, [q[0] + 2.2, q[1], q[0] + 2.2, q[1] - 8]); if (q[2]) ln(g, [q[0] + 2.2, q[1] - 8, q[0] + 5.5, q[1] - 5.5]); }, { far: [2, -8] }); }); // notes float out
   g.q = 0;
 }));
 
@@ -93,10 +95,10 @@ def('games', 'house of cards', grow([1.1, 1.1, 1.1, 1.05], function (g, T, R, li
   for (r = 0; r < rows; r++) {
     var m = rows - r, z = r * (H + 0.8);
     if (r) { add(g, PAPER, pg(g, (function () { var u0 = -m * s - s * 0.6, u1 = m * s + s * 0.6; return [u0 - w, u0 * K + w * K - z, u1 - w, u1 * K + w * K - z, u1 + w, u1 * K - w * K - z, u0 + w, u0 * K - w * K - z]; })())); kind(g, 't'); } // a card laid flat carries the next floor
-    for (i = 0; i < m; i++) A((2 * i - m + 1) * s, z);
+    for (i = 0; i < m; i++) { if (r < rows - 1) A((2 * i - m + 1) * s, z); else mv(g, 'swing', 0, -z, function () { A(0, z); }, { a: 7 }); } // the top pair wobbles
   }
   g.q = 2;
-  if (T > 2) { var y = -rows * (H + 0.8) + 1.5; add(g, RED, pg(g, [-3, y - 2, 3, y - 2, 1.8, y - 9, -1.8, y - 9]) + pg(g, [-5.5, y + 1.5, 5.5, y + 1.5, 4.5, y - 2.5, -4.5, y - 2.5]) + el(g, 0, y - 12.5, 4.5, 4.5)); } // a pawn on top
+  if (T > 2) { var y = -rows * (H + 0.8) + 1.5; mv(g, 'bob', 0, 0, function () { add(g, RED, pg(g, [-3, y - 2, 3, y - 2, 1.8, y - 9, -1.8, y - 9]) + pg(g, [-5.5, y + 1.5, 5.5, y + 1.5, 4.5, y - 2.5, -4.5, y - 2.5]) + el(g, 0, y - 12.5, 4.5, 4.5)); }, { far: [0, -5] }); } // a pawn on top
   if (T > 3) { ln(g, [17, 9, 32, -20]); ln(g, [32, 9, 17, -20]); add(g, YELLOW, el(g, 19, 5, 3, 3) + el(g, 30, 5, 3, 3)); } // crossed foils
   g.q = 0;
 }));

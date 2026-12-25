@@ -2,6 +2,8 @@
 function bar(g, x, y, x1, y1, w, col) { var L = Math.sqrt((x1 - x) * (x1 - x) + (y1 - y) * (y1 - y)), nx = -(y1 - y) / L * w, ny = (x1 - x) / L * w; add(g, col, pg(g, [x - nx, y - ny, x1 - nx, y1 - ny, x1 + nx, y1 + ny, x + nx, y + ny])); }
 function wheel(g, x, y, r) { var d = '', k; add(g, DIRT, el(g, x, y, r * 0.9, r)); add(g, PAPER, el(g, x, y, r * 0.68, r * 0.76)); for (k = 0; k < 4; k++) { var a = (k + 0.5) * Math.PI / 4; d += pl(g, [x - r * 0.9 * Math.cos(a), y - r * Math.sin(a), x + r * 0.9 * Math.cos(a), y + r * Math.sin(a)]); } add(g, 'ln', d); add(g, 'k', el(g, x, y, 1.6, 1.8)); }
 
+wheel = moving('spin', wheel, 360);
+
 def('nomos', 'metronome tower', grow([1, 1.05, 1.1, 1.08], function (g, T, R, lit) {
   var h = [36, 42, 42, 48][T - 1], a = 11, b = 3.4, z = T > 2 ? 11 : 3, f = cor(0, -z, a, a), t = cor(0, -z - h, b, b), WOOD = '#B9773F', i, s = '';
   function lf(u, q) { var x0 = f.Lx + (f.Fx - f.Lx) * u, y0 = f.Ly + (f.Fy - f.Ly) * u, x1 = t.Lx + (t.Fx - t.Lx) * u, y1 = t.Ly + (t.Fy - t.Ly) * u; return [x0 + (x1 - x0) * q, y0 + (y1 - y0) * q]; }
@@ -17,9 +19,9 @@ def('nomos', 'metronome tower', grow([1, 1.05, 1.1, 1.08], function (g, T, R, li
   add(g, 'ln', s);
   var p = lf(0.5, 0.14), e = lf(0.5, 1), tx = e[0] - 13, ty = e[1] - (T > 1 ? 9 : 5), wx = p[0] + (tx - p[0]) * 0.66, wy = p[1] + (ty - p[1]) * 0.66;
   g.q = 2;
-  bar(g, p[0], p[1], tx, ty, 0.8, 'k'); // the arm, caught mid-swing
+  mv(g, 'tick', p[0], p[1], function () { bar(g, p[0], p[1], tx, ty, 0.8, 'k'); // the arm, caught mid-swing
   if (T > 1) add(g, YELLOW, pg(g, [wx - 4.5, wy - 2.5, wx + 2.5, wy - 4.5, wx + 4, wy + 2.5, wx - 3, wy + 4.5])); else add(g, MUTED, el(g, wx, wy, 2.6, 2.6));
-  add(g, 'k', el(g, p[0], p[1], 1.5, 1.5));
+  add(g, 'k', el(g, p[0], p[1], 1.5, 1.5)); }, { a: 40 });
   if (T > 3) { // the key that winds it, and the beat it gives out
     var k0 = [(f.Fx + f.Rx) / 2 + 1, (f.Fy + f.Ry) / 2 - 12];
     ln(g, [k0[0] - 3, k0[1] + 1.6, k0[0] + 5, k0[1] - 2.8]); add(g, YELLOW, el(g, k0[0] + 7.5, k0[1] - 6, 2.6, 3.2) + el(g, k0[0] + 8.5, k0[1] - 0.5, 2.6, 3.2));
@@ -62,8 +64,8 @@ def('hodos', 'helter-skelter', grow([1, 1.05, 1.08, 1.08], function (g, T, R, li
   cone(g, 0, 0, r1 + 3, h, 9, R);
   if (T > 2) { g.q = 1; [[r0 + 13, 11], [-r0 - 7, 7], [r0 + 3, 15]].slice(0, T > 3 ? 3 : 2).forEach(function (q) { add(g, PAPER, P(g, ['M', q[0] - 2.5, q[1], 'L', q[0] - 2.5, q[1] - 5, 'Q', q[0], q[1] - 8.5, q[0] + 2.5, q[1] - 5, 'L', q[0] + 2.5, q[1], 'z'])); ln(g, [q[0] - 1, q[1] - 3.5, q[0] + 1, q[1] - 3.5]); }); g.q = 0; } // milestones
   g.q = 2; ln(g, [0, -h - 9, 0, -h - (T > 3 ? 24 : 13)]);
-  if (T > 3) { var y = -h - 24; add(g, RED, pg(g, [0, y, 9, y, 12, y + 2.5, 9, y + 5, 0, y + 5])); add(g, BLUE, pg(g, [0, y + 6, -9, y + 6, -12, y + 8.5, -9, y + 11, 0, y + 11])); add(g, YELLOW, pg(g, [0, y + 12, 7, y + 12, 10, y + 14.5, 7, y + 17, 0, y + 17])); } // which way next
-  else add(g, YELLOW, el(g, 0, -h - 13, 2, 2));
+  if (T > 3) { var y = -h - 24; mv(g, 'flip', 0, y, function () { add(g, RED, pg(g, [0, y, 9, y, 12, y + 2.5, 9, y + 5, 0, y + 5])); add(g, BLUE, pg(g, [0, y + 6, -9, y + 6, -12, y + 8.5, -9, y + 11, 0, y + 11])); add(g, YELLOW, pg(g, [0, y + 12, 7, y + 12, 10, y + 14.5, 7, y + 17, 0, y + 17])); }); } // which way next
+  else mv(g, 'beat', 0, -h - 13, function () { add(g, YELLOW, el(g, 0, -h - 13, 2, 2)); });
   g.q = 0;
 }));
 
@@ -90,7 +92,7 @@ def('autos', 'robot house', grow([1, 1.04, 1.08, 1.05], function (g, T, R, lit) 
   g.q = 2; ln(g, [0, ty, 0, ty - 8]); add(g, RED, el(g, 0, ty - 9.5, 2.2, 2.2));
   if (T > 3) { ln(g, [-4, ty + 1, -7, ty - 6]); ln(g, [4, ty + 1, 7, ty - 6]); add(g, YELLOW, el(g, -7.4, ty - 7, 1.7, 1.7) + el(g, 7.4, ty - 7, 1.7, 1.7)); }
   g.q = 0;
-  arm(1, T > 1);
+  mv(g, 'swing', au + 2.8, (au + 2.8) * K - hz - (T > 1 ? h - 5 : h - 13), function () { arm(1, T > 1); }, { a: 12 });
 }));
 
 def('homos', 'odd-one-out row', grow([1.05, 1.05, 1.05, 1.05], function (g, T, R, lit) {
@@ -103,7 +105,7 @@ def('homos', 'odd-one-out row', grow([1.05, 1.05, 1.05, 1.05], function (g, T, R
       cyl(g, x, y, r, r, th, BLUE); drs += pg(g, [x - 2, y + r * K, x + 2, y + r * K, x + 2, y - 5, x - 2, y - 5]);
       var w = el(g, x, y - 13, 2.4, 2.6) + (T > 2 ? el(g, x, y - 21, 2.4, 2.6) : ''); add(g, YELLOW, w); if (lit) g.lit += w;
       dome(g, x, y, r + 1.4, th, R === RED ? PAPER : RED); g.q = 2; ln(g, [x, y - th - 6, x, y - th - 13]);
-      if (T > 1) add(g, BLUE, pg(g, [x, y - th - 14, x + 7, y - th - 11.5, x, y - th - 9])); else add(g, YELLOW, el(g, x, y - th - 13, 1.8, 1.8));
+      if (T > 1) mv(g, 'wave', x, y - th - 14, function () { add(g, BLUE, pg(g, [x, y - th - 14, x + 7, y - th - 11.5, x, y - th - 9])); }); else mv(g, 'beat', x, y - th - 13, function () { add(g, YELLOW, el(g, x, y - th - 13, 1.8, 1.8)); });
       g.q = 0;
     } else { // the same front, door and gable every time
       add(g, PAPER, pg(g, p(a, av, 0).concat(p(a, -av, 0), p(a, -av, h), p(a, av, h)))); kind(g, 'w');

@@ -1098,33 +1098,34 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const st = store.blank(); masterAll(st, areaWords(0));
     const { v } = Mp.scene(st, data, T), mill = v.plots.find(p => p.group === 'vert');
     assert.ok(!/id="pin"/.test(Tn.render({ state: st, data, today: T })));
-    const rest = Mp.live(v, mill.id, ''), own = Mp.live(v, mill.id, 'own'), hop = Mp.live(v, mill.id, 'hop'), none = Mp.live(v, '', '');
+    const rest = Mp.live(v, mill.id, ''), own = Mp.live(v, mill.id, 0), actor = Mp.live(v, mill.id, 1), sad = Mp.live(v, mill.id, 'creak'), none = Mp.live(v, '', '');
     assert.ok(rest.ring.includes(Art.YELLOW) && rest.art === '' && !rest.hole && !/class="[^"]*(b-|m-)/.test(rest.ring));
-    assert.ok(own.art.includes('m-spin') && own.ring.includes('late') && !hop.art.includes('class="m ') && hop.art.includes('class="b-hop"') && hop.ring.includes('ring1 b-hop'));
+    assert.ok(own.art.includes('m-spin') && own.ring.includes('late') && own.ring.includes('ring1 b-nudge') && !actor.art.includes('class="m ') && actor.art.includes('class="act"') && sad.art.includes('class="b-creak"') && !/class="(m|act)/.test(sad.art));
     assert.deepStrictEqual([none.ring, none.art, none.hole], ['', '', null]);
     const b = v.parts[mill.id].ops, h = own.hole; assert.ok(h[0] < mill.x && h[1] < mill.y - 60 && h[0] + h[2] > mill.x + 30 && h[1] + h[3] > mill.y && b.length);
-    for (const p of v.plots.filter(p => p.n)) assert.ok(Mp.live(v, p.id, 'hop').ring, p.id);
-    st.words[data.byGroup.vert[0].w].rl = 1; assert.ok(!Mp.hasOwn(Mp.scene(st, data, T).v, mill.id), 'the parts of a damaged building stay put');
+    for (const p of v.plots.filter(p => p.n)) assert.ok(Mp.live(v, p.id, 0).ring, p.id);
+    st.words[data.byGroup.vert[0].w].rl = 1; assert.ok(!Mp.scene(st, data, T).v.parts[mill.id].ops.some(o => o.m), 'the parts of a damaged building stay put');
   });
-  test('effects: every building has a set of three or more that exist, no neighbours share one, and every move marked in the art has its animation', () => {
-    const rule = n => css.includes('.' + n + '{'), kinds = new Set(), own = [];
-    Art.AREA_GROUPS.forEach((gs, a) => { const seen = new Set(); gs.forEach(g => {
-      const set = Fx.SETS[g]; assert.ok(set && set.length >= 3 && new Set(set).size === set.length, g);
-      set.forEach(f => assert.ok(Fx.BITS[f] || (Fx.WHOLE.includes(f) && rule('b-' + f)), g + ' ' + f)); assert.ok(!set.some(f => Fx.SAD.includes(f)), g);
-      const key = set.slice().sort().join(); assert.ok(!seen.has(key), 'area ' + a + ' ' + g); seen.add(key);
-    }); });
+  const DONE = 5; // the areas whose buildings have their three acts
+  test('effects: every building and epic of the done areas has exactly three acts of its own, all different at every size, and every move marked in the art has its animation', () => {
+    const rule = n => css.includes('.' + n + '{'), kinds = new Set(), seen = new Map(), at = [1, 5, 10, 15];
+    at.forEach(lv => { const v = Art.hamlet({ isle: 0, done: 40, open: Art.AREA_GROUPS.map((g, i) => i), lv: Art.AREA_GROUPS.map(() => [lv, lv, lv, lv, lv]), groups: Art.AREA_GROUPS, worn: {}, lit: {}, fresh: {}, epics: Object.fromEntries(Art.EPICS.map((e, a) => [a, 1])) });
+      Object.values(v.parts).forEach(p => p.ops.forEach(o => { if (o.m) { kinds.add(o.m.k); assert.ok([o.m.x, o.m.y].every(Number.isFinite), o.m.k); } }));
+      const mine = v.plots.filter(p => p.a < DONE).map(p => [p.id, p.group]).concat(Array.from({ length: DONE }, (_, a) => ['e' + a, 'e' + a])); assert.strictEqual(mine.length, DONE * 6);
+      mine.forEach(([id, g]) => { assert.strictEqual(Mp.actCount(v, id), 3, g); assert.strictEqual(Art.ACTS[g].length, 3, g);
+        [0, 1, 2].forEach(n => { const { art } = Mp.live(v, id, n); assert.ok(!/NaN|undefined/.test(art) && (/class="(m m-|act")/.test(art) || /^e\d/.test(id)), g + ' ' + n + ' at level ' + lv);
+          assert.ok(!/class="bit"/.test(art), g + ' has a flight of bits'); }); }); });
+    for (const [g, set] of Object.entries(Art.ACTS)) set.forEach((f, n) => { const src = f.toString(), key = src.includes('arguments') || /apply/.test(src) ? g + n : src; assert.ok(!seen.has(key), g + ' plays what ' + seen.get(key) + ' plays'); seen.set(key, g); });
+    const acts = fs.readFileSync(path.join(__dirname, '../art/acts-island1.js'), 'utf8'); kinds.forEach(k => assert.ok(rule('m-' + k) || acts.includes(`a.move('${k}'`), 'm-' + k));
     Fx.SAD.forEach(f => assert.ok(rule('b-' + f), f)); assert.ok(rule('b-nudge'));
-    { const isle = 0, all = Art.AREA_GROUPS.map(() => [20, 20, 20, 20, 20]), v = Art.hamlet({ isle, done: 40, open: Art.AREA_GROUPS.map((g, i) => i), lv: all, groups: Art.AREA_GROUPS, worn: {}, lit: {}, fresh: {}, epics: {} });
-      v.plots.forEach(p => { if (!v.parts[p.id]) return; if (Mp.hasOwn(v, p.id)) own.push(p.group); v.parts[p.id].ops.forEach(o => { if (o.m) { kinds.add(o.m.k); assert.ok([o.m.x, o.m.y].every(Number.isFinite), p.group); } }); }); }
-    kinds.forEach(k => assert.ok(rule('m-' + k), 'm-' + k));
-    Art.AREA_GROUPS.slice(0, 5).flat().forEach(g => assert.ok(own.includes(g), g + ' has a part that does its job'));
-    console.log('     ' + own.length + ' of the first island\'s 100 buildings have a moving part');
+    console.log('     ' + Object.keys(Art.ACTS).length + ' buildings have three acts');
   });
-  test('effects: the own move plays first and about half the time, nothing twice in a row, and a damaged building only the sad ones', () => {
-    const rnd = seeded(3), run = (id, worn, n = 400) => Array.from({ length: n }, () => Fx.pick(id, 'vert', true, worn, rnd)), a = run('t1', false), w = run('t2', true), noRepeat = l => l.every((x, i) => !i || x !== l[i - 1]);
-    assert.strictEqual(a[0], 'own'); assert.ok(noRepeat(a) && noRepeat(w)); const share = a.filter(x => x === 'own').length / a.length; assert.ok(share > 0.38 && share < 0.52, share);
-    assert.ok(Fx.SETS.vert.every(f => a.includes(f)) && w.every(f => Fx.SAD.includes(f)) && new Set(w).size === 3);
+  test('effects: a tap plays one of the three acts, never the same twice in a row, all as often, and a damaged building only the sad ones', () => {
+    const rnd = seeded(3), run = (id, worn, n = 3000) => Array.from({ length: n }, () => Fx.pick(id, 3, worn, rnd)), a = run('t1', false), w = run('t2', true), noRepeat = l => l.every((x, i) => !i || x !== l[i - 1]);
+    assert.ok(noRepeat(a) && noRepeat(w)); [0, 1, 2].forEach(n => { const share = a.filter(x => x === n).length / a.length; assert.ok(share > 0.31 && share < 0.36, share); });
+    assert.ok(w.every(f => Fx.SAD.includes(f)) && new Set(w).size === 3); assert.strictEqual(Fx.pick('one', 1, false, rnd), 0); assert.strictEqual(Fx.pick('one', 1, false, rnd), 0);
     const b = Array.from({ length: 60 }, () => Fx.vary('t', 3, rnd)); assert.ok(noRepeat(b) && new Set(b).size === 3); assert.ok(noRepeat(Array.from({ length: 20 }, () => Fx.vary('u', 2, rnd))));
+    assert.deepStrictEqual(Object.keys(Fx).sort(), ['SAD', 'dust', 'pick', 'vary'], 'no other effect to reach from a tap');
   });
   await test('tabs: the blue box slides from the last tab, and only when the tab changed', async () => {
     const { nav } = await R('ui.js'); nav('home');

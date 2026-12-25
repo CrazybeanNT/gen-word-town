@@ -5,6 +5,9 @@ function frog(g, x, y, s, col, eye) { add(g, col || LEAF, el(g, x, y, 4.2 * s, 3
 function bee(g, x, y, col, wing) { add(g, wing || PAPER, el(g, x - 0.5, y - 2.8, 2.2, 1.6)); add(g, col || YELLOW, el(g, x, y, 3, 2.2)); ln(g, [x, y - 2.2, x, y + 2.2]); }
 function cross12(g, x, y, a, b) { return pg(g, [x - a, y - b, x + a, y - b, x + a, y - a, x + b, y - a, x + b, y + a, x + a, y + a, x + a, y + b, x - a, y + b, x - a, y + a, x - b, y + a, x - b, y - a, x - a, y - a]); }
 
+frog = moving('bob', frog, 0, [0, -5]);
+bee = (function (fn) { return function (g) { var r = arguments; mv(g, 'orbit', 0, 0, function () { fn.apply(null, r); }, { orbit: [4, 0, 0, 3] }); }; })(bee);
+
 def('viv', 'terrarium', grow([1.1, 1.15, 1.2, 1.25], function (g, T, R, lit) {
   var r = [13, 14, 15, 16][T - 1], h = [12, 18, 23, 28][T - 1], i;
   function one(x, y, r, h, big) {
@@ -68,7 +71,7 @@ def('san', 'apothecary', grow([1.15, 1.2, 1.25, 1.25], function (g, T, R, lit) {
     add(g, YELLOW, d); if (lit) g.lit += d;
   }
   add(g, PAPER, el(g, 0, yt, r, r * K)); kind(g, 't'); add(g, MUTED, el(g, 0, yt + 0.5, r - 2.5, (r - 2.5) * K));
-  g.q = 2; add(g, DIRT, pg(g, [-4, yt, 2.5, yt + 1.5, tx + 2.4, ty + 1.5, tx - 1.6, ty - 1.5])); add(g, DIRT, el(g, tx + 0.6, ty - 0.5, 3.6, 3.6));
+  g.q = 2; mv(g, 'swing', 0, yt, function () { add(g, DIRT, pg(g, [-4, yt, 2.5, yt + 1.5, tx + 2.4, ty + 1.5, tx - 1.6, ty - 1.5])); add(g, DIRT, el(g, tx + 0.6, ty - 0.5, 3.6, 3.6)); }, { a: 11 });
   if (T > 3) smoke(g, -8, yt - 7);
   g.q = 0;
 }));
@@ -89,8 +92,8 @@ def('spir', 'bellows house', grow([1.15, 1.2, 1.25, 1.25], function (g, T, R, li
   box(g, b[0], b[1], b[2], b[3], 13, '#B9B4AE'); wl(g, b, 0.5, 0, 6, 9.5, lit); top(g, b[0], b[1], b[2], b[3], 13, '#B9B4AE');
   board(yb, 'w');
   for (i = 0; i <= 2 * n; i++) { d = [i % 2 ? xL - 4 : xL + 4, yb - op * i / (2 * n)]; a.push(d[0], d[1]); if (i % 2 === 0 && i && i < 2 * n) s += pl(g, [d[0], d[1], xH - 2, yb - 1]); }
-  add(g, RED, pg(g, a)); kind(g, 'w'); add(g, 'ln', s); // the pleated leather bag, drawn wide open
-  board(yT, 'r');
+  mv(g, 'reel', 0, yb, function () { add(g, RED, pg(g, a)); kind(g, 'w'); add(g, 'ln', s); // the pleated leather bag, drawn wide open
+  board(yT, 'r'); }, { a: 0.8 });
   add(g, MUTED, pg(g, [xH - 1, yb - 4, xH + 13, yb - 1, xH + 13, yb + 2.5, xH - 1, yb + 3])); add(g, BRASS, pg(g, [xH - 3, yb - 5, xH + 2, yb - 4.5, xH + 2, yb + 3.5, xH - 3, yb + 4]));
   g.q = 1; box(g, 26, 9, 5, 5, 8, '#B9B4AE'); top(g, 26, 9, 5, 5, 8, 'k'); flame(g, 26, 2, T > 1 ? 1 : 0.8); d = el(g, 26, -4, 3, 4); if (lit) g.lit += d; // the hearth it blows on
   if (T > 1) { g.q = 2; add(g, PAPER, el(g, 28, -24, 3, 3) + el(g, 32, -31, 4, 4)); } g.q = 0;
@@ -102,13 +105,13 @@ def('genus', 'hatchery', grow([1.1, 1.12, 1.15, 1.2], function (g, T, R, lit) {
   if (T > 3) { c = cor(0, y + 3, 13, 12); ln(g, [c.Bx, c.By, c.Bx, c.By - 40]); ln(g, [c.Lx, c.Ly, c.Lx, c.Ly - 40]); ln(g, [c.Rx, c.Ry, c.Rx, c.Ry - 40]); }
   g.q = 1; add(g, NEST, el(g, 0, y + 3, N, N * K)); add(g, SOIL, el(g, 0, y + 3, N - 4, (N - 4) * K)); g.q = 0;
   if (T > 2) { egg(g, -rx - 1, y - 2, 5.5, 5.5, '#F2B6A0'); add(g, 'k', el(g, -rx - 2.5, y - 6, 1, 1) + el(g, -rx + 0.5, y - 9, 1, 1) + el(g, -rx - 3, y - 2, 1, 1)); }
-  egg(g, 0, y + 2, rx, rx, PAPER);
+  mv(g, 'swing', 0, y + rx * 0.7, function () { egg(g, 0, y + 2, rx, rx, PAPER);
   add(g, 'k', pg(g, [-rx * 0.8, yc + 1, -rx * 0.5, yc - 3, -rx * 0.2, yc + 0.5, rx * 0.15, yc - 3.5, rx * 0.5, yc, rx * 0.8, yc - 2.5, rx * 0.84, yc + 3, rx * 0.5, yc + 5.5, rx * 0.15, yc + 2.5, -rx * 0.2, yc + 6, -rx * 0.5, yc + 3, -rx * 0.84, yc + 5]));
-  g.q = 2; add(g, YELLOW, pg(g, [-1, yc - 0.5, 8.5, yc + 2.5, -1, yc + 4.5])); add(g, PAPER, el(g, -4.5, yc + 1.8, 1.5, 1.5)); g.q = 0; // the beak, and an eye in the dark
+  g.q = 2; add(g, YELLOW, pg(g, [-1, yc - 0.5, 8.5, yc + 2.5, -1, yc + 4.5])); add(g, PAPER, el(g, -4.5, yc + 1.8, 1.5, 1.5)); g.q = 0; }, { a: 6 }); // the beak, and an eye in the dark
   if (T > 1) { egg(g, -N + 7.5, y + 6, 5.5, 5.5, '#9CC9E8'); add(g, 'k', el(g, -N + 6, y + 3, 1, 1) + el(g, -N + 9, y, 1, 1) + el(g, -N + 9.5, y + 5, 1, 1)); egg(g, N - 8, y + 5, 6.5, 6, '#F0DDA8'); }
   g.q = 1; add(g, NEST, P(g, ['M', -N, y + 3, 'Q', 0, y + 3 + 2.2 * N * K, N, y + 3, 'Q', 0, y + 3 + 0.95 * N * K, -N, y + 3, 'z']));
   add(g, 'ln', pl(g, [-N * 0.55, y + 3 + N * K * 0.55, -N * 0.3, y + 3 + N * K * 0.85]) + pl(g, [0, y + 3 + N * K * 0.7, N * 0.25, y + 3 + N * K * 0.95]) + pl(g, [N * 0.5, y + 3 + N * K * 0.5, N * 0.68, y + 3 + N * K * 0.62]));
-  if (T > 2) { add(g, YELLOW, el(g, N - 1, y + 1, 4.6, 4)); add(g, YELLOW, el(g, N + 1, y - 4.5, 3.2, 3.2)); add(g, RED, pg(g, [N + 3.8, y - 5.5, N + 7.5, y - 4.2, N + 3.8, y - 3])); add(g, 'k', el(g, N + 1.6, y - 5.2, 0.8, 0.8)); } // one is out already
+  if (T > 2) { mv(g, 'bob', 0, 0, function () { add(g, YELLOW, el(g, N - 1, y + 1, 4.6, 4)); add(g, YELLOW, el(g, N + 1, y - 4.5, 3.2, 3.2)); add(g, RED, pg(g, [N + 3.8, y - 5.5, N + 7.5, y - 4.2, N + 3.8, y - 3])); add(g, 'k', el(g, N + 1.6, y - 5.2, 0.8, 0.8)); }, { far: [0, -5] }); } // one is out already
   g.q = 0;
   if (T > 3) { hip(g, 0, y + 3, 13, 12, 40, 9, R, 2); lantern(g, c.Lx + 6, c.Ly + 6 * K - 40, lit); lantern(g, c.Rx - 6, c.Ry + 6 * K - 40, lit); } // a roof and lamps to keep them warm
 }));

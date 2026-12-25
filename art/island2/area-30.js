@@ -19,9 +19,9 @@ def('fort', 'martello tower', grow([1.15, 1.15, 1.1, 1.08], function (g, T, R, l
   cyl(g, 0, -h, r2 + 1.5, r2 + 1.5, 3, STONE); add(g, ROCK, el(g, 0, -h - 3, r2 + 1.5, (r2 + 1.5) * K)); kind(g, 't');
   teethAt(n / 2, n);
   g.q = 2;
-  if (T > 1) { i = [0, 26, 28, 38][T - 1]; ln(g, [-4, -h - (T > 3 ? 12 : 7), -4, -h - i]); add(g, RED, pg(g, [-4, -h - i, -17, -h - i + 4.5, -4, -h - i + 9])); } // the flag they never took
+  if (T > 1) { i = [0, 26, 28, 38][T - 1]; ln(g, [-4, -h - (T > 3 ? 12 : 7), -4, -h - i]); mv(g, 'wave', -4, -h - i, function () { add(g, RED, pg(g, [-4, -h - i, -17, -h - i + 4.5, -4, -h - i + 9])); }); } // the flag they never took
   if (T > 3) { g.q = 0; cyl(g, 0, -h - 1, 7.5, 7, 9, STONE); add(g, ROCK, el(g, 0, -h - 10, 7, 7 * K)); kind(g, 't'); g.q = 2; } // the gun is raised on a turret of its own
-  gun(-1, -h - (T > 3 ? 9 : 2), 1.7);
+  mv(g, 'boom', 0, 0, function () { gun(-1, -h - (T > 3 ? 9 : 2), 1.7); }, { far: [-4, 2], shot: [21, -h - (T > 3 ? 9 : 2) - 16, 24, 14, 10, 2] });
   g.q = 0; teethAt(0, n / 2);
   if (T > 3) { g.q = 1; add(g, MUTED, el(g, -31, 13, 3, 3) + el(g, -25, 15.5, 3, 3) + el(g, -28, 10, 3, 3)); g.q = 0; }
 }));
@@ -42,9 +42,9 @@ def('val', 'treasure house', grow([1.3, 1.35, 1.4, 1.4], function (g, T, R, lit)
     if (T > 3) { disc(g, RED, c.Lx + au - 4, c.Ly + (au - 4) * K - h - 6, 2.2); disc(g, ICE, c.Lx + au + 5, c.Ly + (au + 5) * K - h - 6.5, 2.2); }
   }
   var f = arc(0);
-  add(g, lid, pg(g, arc(-2 * au).concat(rev(f)))); kind(g, 'r');
+  mv(g, 'bob', 0, 0, function () { add(g, lid, pg(g, arc(-2 * au).concat(rev(f)))); kind(g, 'r');
   ds.concat(T > 1 ? [au] : []).forEach(function (d) { add(g, MUTED, pg(g, arc(d - 1.5 - 2 * au).concat(rev(arc(d + 1.5 - 2 * au))))); });
-  add(g, lid, pg(g, f)); add(g, 'sh', pg(g, f));
+  add(g, lid, pg(g, f)); add(g, 'sh', pg(g, f)); }, { far: [0, open ? -4 : -2] });
   if (T > 1) lift(g, 2);
 }));
 
@@ -58,10 +58,10 @@ def('dur', 'diamond mine', grow([1.25, 1.3, 1.35, 1.35], function (g, T, R, lit)
   add(g, ROCK, pg(g, [-24, 8, -20, -8, -10, -20, 3, -24, 15, -15, 23, 6, 12, 11, -12, 11])); kind(g, 'w'); add(g, 'sh', pg(g, [3, -24, 15, -15, 23, 6, 12, 11, 8, -6]));
   var m = pg(g, [-7, 11, -7, -6, 5, -6, 5, 11]); add(g, 'k', m); if (lit) g.lit += pg(g, [-3, 4, 1, 4, 1, -1, -3, -1]);
   add(g, DIRT, pg(g, [-10, 11, -7, 11, -7, -7, -10, -7]) + pg(g, [5, 11, 8, 11, 8, -7, 5, -7]) + pg(g, [-12, -7, 10, -7, 10, -10.5, -12, -10.5]));
-  gem(g, -1, T > 1 ? -15 : -14, T > 2 ? 1.45 : 1.25, ICE); g.q = 2; star(g, PAPER, 7, -30, 3.6, 1.2, 4); g.q = 0;
+  mv(g, 'beat', -1, T > 1 ? -23 : -22, function () { gem(g, -1, T > 1 ? -15 : -14, T > 2 ? 1.45 : 1.25, ICE); }); g.q = 2; star(g, PAPER, 7, -30, 3.6, 1.2, 4); g.q = 0;
   if (T > 1) {
     add(g, 'ln', pl(g, [-4, 11, -20, 20]) + pl(g, [2, 11, -14, 20]) + pl(g, [-9, 13, -3, 13]) + pl(g, [-15, 16.5, -9, 16.5]));
-    box(g, -11, 14, 4, 3, 4, MUTED); top(g, -11, 14, 4, 3, 4, 'k'); add(g, ICE, pg(g, [-14, 10, -11, 6, -8, 10]));
+    mv(g, 'drift', 0, 0, function () { box(g, -11, 14, 4, 3, 4, MUTED); top(g, -11, 14, 4, 3, 4, 'k'); add(g, ICE, pg(g, [-14, 10, -11, 6, -8, 10])); }, { far: [-5, 2.8] });
   }
   if (T > 2) { crystal(g, 15, 10, 0.8, ICE); crystal(g, 19, 11, 0.55, PAPER); }
   if (T > 3) { crystal(g, -20, 10, 0.7, '#B79BE8'); gem(g, 11, -18, 0.7, '#B79BE8'); }
@@ -77,7 +77,7 @@ def('vinc', 'triumphal arch', grow([1.5, 1.5, 1.35, 1.35], function (g, T, R, li
   if (T > 3) add(g, 'ln', pl(g, [c.Lx + 4, c.Ly + 4 * K - h * 0.8, c.Lx + 7, c.Ly + 7 * K - h * 0.8]) + pl(g, [c.Lx + 2 * au - 7, c.Ly + (2 * au - 7) * K - h * 0.8, c.Lx + 2 * au - 4, c.Ly + (2 * au - 4) * K - h * 0.8]));
   box(g, 0, -h, au + 1.5, av + 1.5, 2, STONE); top(g, 0, -h, au + 1.5, av + 1.5, 2, STONE);
   y = -h - 2; box(g, 0, y, au - 1, av - 1, ah, PAPER); top(g, 0, y, au - 1, av - 1, ah, T > 1 ? STONE : PAPER);
-  x = -av + 1; y += (av - 1) * K - ah / 2; add(g, TREE, el(g, x, y, 3.6, 3.6)); add(g, PAPER, el(g, x, y, 1.5, 1.5));
+  x = -av + 1; y += (av - 1) * K - ah / 2; mv(g, 'beat', x, y, function () { add(g, TREE, el(g, x, y, 3.6, 3.6)); add(g, PAPER, el(g, x, y, 1.5, 1.5)); });
   if (T > 1) add(g, RED, pg(g, [x - 1.5, y + 3, x + 1.5, y + 3, x + 3, y + 7, x, y + 5, x - 3, y + 7]));
   if (T > 3) {
     var BZ = '#6FA58C', t = -h - 2 - ah; g.q = 2;
@@ -111,7 +111,7 @@ def('stru', 'beaver lodge', grow([1.25, 1.3, 1.3, 1.3], function (g, T, R, lit) 
     var mx = (x0 + x1) / 2, my = (y0 + y1) / 2; g.q = 1; add(g, WATER, pg(g, [mx - 3, my - 1, mx + 3, my + 1, mx + 1, my + 9, mx - 7, my + 7])); g.q = 0;
     add(g, BR, pg(g, [mx - 5, my + 1, mx - 3, my + 1, mx - 3, my - 13, mx - 5, my - 13]) + pg(g, [mx + 3, my + 3, mx + 5, my + 3, mx + 5, my - 11, mx + 3, my - 11]) + pg(g, [mx - 6, my - 13, mx + 6, my - 10.5, mx + 6, my - 13.5, mx - 6, my - 16])); add(g, MUTED, pg(g, [mx - 3, my - 9, mx + 3, my - 7.5, mx + 3, my - 2.5, mx - 3, my - 4]));
   }
-  g.q = 1; add(g, '#4A3020', pg(g, [6, 15.5, 0, 17, 1, 19.5, 7, 17.5])); add(g, DK, el(g, 11, 14, 5, 3.6) + el(g, 16, 11.5, 2.7, 2.5)); add(g, 'k', el(g, 17, 11, 0.7, 0.7)); g.q = 0;
+  g.q = 1; mv(g, 'swing', 7, 16.5, function () { add(g, '#4A3020', pg(g, [6, 15.5, 0, 17, 1, 19.5, 7, 17.5])); }, { a: 24 }); add(g, DK, el(g, 11, 14, 5, 3.6) + el(g, 16, 11.5, 2.7, 2.5)); add(g, 'k', el(g, 17, 11, 0.7, 0.7)); g.q = 0;
 }));
 
 ENV.P.cragheather = function (g) { add(g, '#5E7A4A', pg(g, [-7, 1, -4, -5, 0, 0, 4, -6, 7, 1])); add(g, '#C27AD0', el(g, -4, -6, 2.2, 2.6) + el(g, 4, -7, 2.2, 2.6) + el(g, 0, -3, 2, 2.2)); };

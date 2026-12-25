@@ -11,7 +11,7 @@ def('duc', 'aqueduct', grow([1, 1, 1, 1], function (g, T, R, lit) {
     top(g, 0, -z, au, av, h, t < tiers - 1 ? '#B9B4AE' : PAPER); z += h;
   }
   top(g, 0, -z, au, av - 1.6, 0, WATER); // the channel it leads the water along
-  var x = au + 1, y = au * K + 1; g.q = 2; add(g, WATER, pg(g, [x - 2.5, y - z - 1, x + 1.5, y - z - 2.5, x + 3.5, y + 2, x - 1.5, y + 2])); g.q = 1; // and spills from its low end
+  var x = au + 1, y = au * K + 1; g.q = 2; mv(g, 'gush', x, y - z - 1, function () { add(g, WATER, pg(g, [x - 2.5, y - z - 1, x + 1.5, y - z - 2.5, x + 3.5, y + 2, x - 1.5, y + 2])); }); g.q = 1; // and spills from its low end
   if (T > 3) cyl(g, x + 1, y + 4, 7, 7, 3, '#B9B4AE'); add(g, WATER, el(g, x + 1, y + (T > 3 ? 1 : 3), T > 3 ? 5.5 : 7, T > 3 ? 3 : 3.5)); g.q = 0;
   if (T > 1) { g.q = 1; tr(g, -au - 2, 6, 0.55); g.q = 0; }
 }));
@@ -27,7 +27,7 @@ def('mitt', 'semaphore tower', grow([1, 1, 1, 1], function (g, T, R, lit) {
   add(g, MUTED, pg(g, [-1.6, -h, 1.6, -h, 1.2, -h - m, -1.2, -h - m]));
   for (k = beams - 1; k >= 0; k--) { // each beam and its two end arms are set to a different sign
     var y = -h - m + 2 + k * 14, A = [[0.45, 1.9, -1.2], [-0.5, 0.9, 2.4], [0.15, -1.6, 1.6]][k], L = 13 - k, e0 = [-L * Math.cos(A[0]), L * Math.sin(A[0])], e1 = [-e0[0], -e0[1]];
-    bar(g, e0[0], y + e0[1], A[1], 7, 1.5, RED); bar(g, e1[0], y + e1[1], A[2], 7, 1.5, RED);
+    mv(g, 'swing', e0[0], y + e0[1], function () { bar(g, e0[0], y + e0[1], A[1], 7, 1.5, RED); }, { a: 40 }); mv(g, 'swing', e1[0], y + e1[1], function () { bar(g, e1[0], y + e1[1], A[2], 7, 1.5, RED); }, { a: -40 });
     bar(g, e0[0], y + e0[1], A[0], 2 * L, 1.7, 'k'); disc(g, YELLOW, 0, y, 2.4);
   }
   if (T > 2) { ln(g, [0, -h - m, 14, -h - 2]); [[0.4, BLUE], [0.6, YELLOW], [0.8, RED]].forEach(function (q) { var x = 14 * q[0], y = -h - m + (m - 2) * q[0]; add(g, q[1], pg(g, [x, y, x + 5.5, y + 1.5, x + 1.2, y + 5.5])); }); } // signal flags down the halyard
@@ -43,7 +43,7 @@ def('ferre', 'cable-car station', grow([0.95, 1, 1, 1], function (g, T, R, lit) 
     add(g, MUTED, pg(g, [x - 5, y - h, x + 5, y - h, x + 5, y - h - 2.5, x - 5, y - h - 2.5])); add(g, YELLOW, el(g, x - 4, y - h - 3.5, 1.8, 1.8) + el(g, x + 4, y - h - 3.5, 1.8, 1.8));
   }
   function on(t) { var u = 1 - t, y0 = ay - hA - 4, y1 = by - hB - 4; return [u * u * ax + 2 * u * t * (ax + bx) / 2 + t * t * bx, u * u * y0 + 2 * u * t * ((y0 + y1) / 2 + sag) + t * t * y1]; }
-  function car(t, col) { var p = on(t), x = p[0], y = p[1]; ln(g, [x, y, x, y + 4]); add(g, col, pg(g, [x - 6, y + 4, x + 6, y + 4, x + 6.5, y + 14, x - 6.5, y + 14])); var w = pg(g, [x - 4.4, y + 6.5, x + 4.4, y + 6.5, x + 4.4, y + 10, x - 4.4, y + 10]); add(g, PAPER, w); if (lit) g.lit += w; }
+  function car(t, col) { mv(g, 'drift', 0, 0, function () { var p = on(t), x = p[0], y = p[1]; ln(g, [x, y, x, y + 4]); add(g, col, pg(g, [x - 6, y + 4, x + 6, y + 4, x + 6.5, y + 14, x - 6.5, y + 14])); var w = pg(g, [x - 4.4, y + 6.5, x + 4.4, y + 6.5, x + 4.4, y + 10, x - 4.4, y + 10]); add(g, PAPER, w); if (lit) g.lit += w; }, { far: [on(t + 0.1)[0] - on(t)[0], on(t + 0.1)[1] - on(t)[1]] }); }
   pylon(bx, by, hB);
   g.q = 2; if (!(g.w > 3)) add(g, 'ln', P(g, ['M', ax - 8, ay + 3, 'L', ax, ay - hA - 4, 'Q', (ax + bx) / 2, (ay - hA + by - hB) / 2 - 4 + sag, bx, by - hB - 4, 'L', bx + 7, by - 4]));
   [[0.5], [0.3, 0.72], [0.34, 0.74], [0.24, 0.52, 0.8]][T - 1].forEach(function (t, i) { if (!(g.w > 3)) car(t, [RED, YELLOW, BLUE][i]); }); g.q = 0; // no cable, no cars
@@ -69,13 +69,13 @@ def('trah', 'drawbridge', grow([1.1, 1.05, 1, 1], function (g, T, R, lit) {
     i = q(0, V - 1.5, h - 5); box(g, i[0], i[1], w + 6, 1.8, 4, DIRT); top(g, i[0], i[1], w + 6, 1.8, 4, DIRT); // the beam the chains run over
   }
   if (T > 2) tower(au - 2);
-  if (T > 3) { var wy = V * -K - h - 9; g.q = 2; add(g, DIRT, el(g, V - 4, wy, 10, 11)); add(g, PAPER, el(g, V - 4, wy, 7, 8)); spokes(g, V - 4, wy, 10, 11, 3, 0.5); add(g, 'k', el(g, V - 4, wy, 1.8, 2)); g.q = 0; } // the winding wheel over the gate
+  if (T > 3) { var wy = V * -K - h - 9; g.q = 2; mv(g, 'spin', V - 4, wy, function () { add(g, DIRT, el(g, V - 4, wy, 10, 11)); add(g, PAPER, el(g, V - 4, wy, 7, 8)); spokes(g, V - 4, wy, 10, 11, 3, 0.5); add(g, 'k', el(g, V - 4, wy, 1.8, 2)); }, { a: 360 }); g.q = 0; } // the winding wheel over the gate
   var A = q(-w, 9, 1), B = q(w, 9, 1), C = q(w, FAR, 5), D = q(-w, FAR, 5), seam = '';
   g.q = 1; add(g, 'sh', quad([q(-w, 7, 0), q(w, 7, 0), q(w, FAR, 0), q(-w, FAR, 0)])); g.q = 0; // its shadow on the water shows it is off the far bank
-  add(g, '#8A5A32', quad([D, C, [C[0], C[1] + 2.5], [D[0], D[1] + 2.5]]) + quad([C, B, [B[0], B[1] + 2.5], [C[0], C[1] + 2.5]]));
+  mv(g, 'tilt', A[0], A[1], function () { add(g, '#8A5A32', quad([D, C, [C[0], C[1] + 2.5], [D[0], D[1] + 2.5]]) + quad([C, B, [B[0], B[1] + 2.5], [C[0], C[1] + 2.5]]));
   add(g, '#D9A866', quad([A, B, C, D])); kind(g, 't');
-  [0.5].forEach(function (t) { seam += pl(g, [A[0] + (D[0] - A[0]) * t, A[1] + (D[1] - A[1]) * t, B[0] + (C[0] - B[0]) * t, B[1] + (C[1] - B[1]) * t]); }); add(g, 'ln', seam);
-  g.q = 2; add(g, 'ln', pl(g, q(-w, 9, h - 3).concat(D)) + pl(g, q(w, 9, h - 3).concat(C))); g.q = 0; // the chains
+  [0.5].forEach(function (t) { seam += pl(g, [A[0] + (D[0] - A[0]) * t, A[1] + (D[1] - A[1]) * t, B[0] + (C[0] - B[0]) * t, B[1] + (C[1] - B[1]) * t]); }); add(g, 'ln', seam); }, { skew: [1, 0.2, 0, 1 - 0.2 / K] });
+  g.q = 2; [[-w, D], [w, C]].forEach(function (e) { var p = q(e[0], 9, h - 3); mv(g, 'tilt', p[0], p[1], function () { ln(g, p.concat(e[1])); }, { skew: [1, 0.4, 0, 1] }); }); g.q = 0; // the chains
 }));
 
 def('pell', 'paddle steamer', function (g, T, R, lit) {
@@ -92,7 +92,7 @@ def('pell', 'paddle steamer', function (g, T, R, lit) {
     funnel(T > 1 ? -5 : -3); if (T > 2) funnel(1);
     if (T > 2) { p = on(L - 9, 5); box(g, p[0], p[1], 2.6, 2.6, 5, PAPER); wl(g, [p[0], p[1], 2.6, 2.6], 0.5, 1.5, 3, 2.5, lit); top(g, p[0], p[1], 2.6, 2.6, 5, BLUE); } // the wheelhouse
     var wx = c.Lx + L + 2, wy = c.Ly + (L + 2) * K - 2, r = [9, 10, 11, 11][T - 1]; // the wheel that pushes it, on the near side
-    add(g, DIRT, el(g, wx, wy, r * 0.9, r)); add(g, PAPER, el(g, wx, wy, r * 0.62, r * 0.7)); spokes(g, wx, wy, r * 0.9, r, 4, 0.5);
+    mv(g, 'spin', wx, wy, function () { add(g, DIRT, el(g, wx, wy, r * 0.9, r)); add(g, PAPER, el(g, wx, wy, r * 0.62, r * 0.7)); spokes(g, wx, wy, r * 0.9, r, 4, 0.5); }, { a: 360 });
     add(g, R, half(g, wx, wy - 2, r * 0.9 + 2.5, r + 2.5, 1)); kind(g, 'r');
     if (T > 3) { // bunting from stern to funnel to bow
       g.q = 2; var a = on(-L + 1, 0), m = on(-5, 21), e = [tx - 2, ty - hh - 1], fl = ['', '', ''];

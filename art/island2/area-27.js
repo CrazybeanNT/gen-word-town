@@ -11,7 +11,7 @@ def('temp', 'hourglass house', grow([1, 1, 1, 1], function (g, T, R, lit) {
   box(g, 0, y, a, a, b, DIRT); top(g, 0, y, a, a, b, DIRT);
   if (T > 3) { wl(g, bx, 0.5, 0, 6, 9, lit); wr(g, bx, 0.5, 4, 4, 5, lit); } // a doorway in the base
   post(-px); post(px);
-  g.q = 2; glass(g, w, y0, m, t); g.q = 0;
+  g.q = 2; mv(g, 'swing', 0, m, function () { glass(g, w, y0, m, t); }, { a: 13 }); g.q = 0;
   box(g, 0, t, a, a, 3, DIRT); top(g, 0, t, a, a, 3, DIRT);
   if (T > 1) { g.q = 1; add(g, SAND, P(g, ['M', -px - 12, y + 6, 'Q', -px - 6, y - 6, -px, y + 8, 'z'])); ln(g, [-px - 3, y + 2, -px + 3, y - 9]); g.q = 0; } // spilt sand and a shovel
   if (T > 2) { ln(g, [px, m, px + 5, m]); gear(g, px + 7, m, T > 3 ? 8 : 7); } // the gear that turns it over
@@ -63,7 +63,7 @@ def('novsen', 'scaffolded ruin', grow([1, 1.05, 1, 1], function (g, T, R, lit) {
   [z1].concat(T > 1 ? [zt - 5] : []).forEach(function (z) { add(g, W, pg(g, [].concat(p(u0 - 3, z), p(u1 + 3, z), p(u1 + 3, z + 3.6), p(u0 - 3, z + 3.6)))); });
   [u0, u1].forEach(function (d) { var e = p(d, 0); add(g, W, pg(g, [e[0] - 1.6, e[1], e[0] + 1.6, e[1], e[0] + 1.6, e[1] - zt, e[0] - 1.6, e[1] - zt])); });
   i = T > 2 ? p(na + 2, z1 + 3.6) : [cx + 3, cy + 3 * K - hn]; if (!(g.w > 3)) at(g, i[0], i[1], 0.85, function (g) { person(g, BLUE); }); // the mason, up on his work
-  if (T > 3) { var tx = cx, ty = cy - hn - 11; ln(g, [tx, ty + 4, tx + 22, ty - 4]); ln(g, [tx + 22, ty - 4, tx + 22, ty + 14]); add(g, PAPER, pg(g, [tx + 18.5, ty + 14, tx + 25.5, ty + 14, tx + 25.5, ty + 20, tx + 18.5, ty + 20])); } // a hoist lifts the next block
+  if (T > 3) { var tx = cx, ty = cy - hn - 11; ln(g, [tx, ty + 4, tx + 22, ty - 4]); mv(g, 'reel', tx + 22, ty - 4, function () { ln(g, [tx + 22, ty - 4, tx + 22, ty + 14]); }, { a: 0.6 }); mv(g, 'hoist', 0, 0, function () { add(g, PAPER, pg(g, [tx + 18.5, ty + 14, tx + 25.5, ty + 14, tx + 25.5, ty + 20, tx + 18.5, ty + 20])); }, { far: [0, -7.2] }); } // a hoist lifts the next block
   g.q = 0;
 }));
 
@@ -75,7 +75,7 @@ def('dies', 'sundial court', grow([0.95, 1, 1, 1], function (g, T, R, lit) {
   cyl(g, 0, y, r, r, 4, STONE); add(g, PAPER, el(g, 0, z, r, r * K)); kind(g, 't');
   for (i = 0; i < 8; i++) { a = i * Math.PI / 4 + 0.39; s += pl(g, [Math.cos(a) * r * 0.66, z + Math.sin(a) * r * 0.66 * K, Math.cos(a) * r * 0.9, z + Math.sin(a) * r * 0.9 * K]); }
   add(g, 'ln', s);
-  add(g, 'sh', pg(g, [-9, z - 9 * K, 9, z + 9 * K, r * 0.82, z - 4.5])); // the shadow that marks the hour
+  mv(g, 'swing', 0, z, function () { add(g, 'sh', pg(g, [-9, z - 9 * K, 9, z + 9 * K, r * 0.82, z - 4.5])); }, { a: 12 }); // the shadow that marks the hour
   add(g, R, pg(g, [-9, z - 9 * K, 9, z + 9 * K, -9, z - 9 * K - bh])); kind(g, 'w'); // the blade
   d = pg(g, [9, z + 9 * K, 12, z + 9 * K - 1.6, -6, z - 9 * K - bh - 1.6, -9, z - 9 * K - bh]); add(g, R, d); add(g, 'sh', d);
   if (T > 1) for (i = 0; i < 5; i++) stoneAt(Math.PI * (0.1 + i * 0.2), T > 2 ? 7 : 5); // hour stones

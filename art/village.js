@@ -17,7 +17,8 @@ function add(g, st, d) { var l = g.ops[g.ops.length - 1]; if (l && l.st === st &
 function mv(g, k, x, y, fn, o) {
   if (g.m || g.w) return fn(g);
   var m = g.m = { k: k, x: X(g, x), y: Y(g, y) }; o = o || {};
-  if (o.a != null) m.a = o.a; if (o.far) m.far = [n1(o.far[0] * g.s), n1(o.far[1] * g.s)]; if (o.skew) m.skew = o.skew; // skew: the plane a turning wheel is drawn in, as a matrix a, b, c, d
+  if (o.a != null) m.a = o.a; if (o.far) m.far = [n1(o.far[0] * g.s), n1(o.far[1] * g.s)]; if (o.skew) m.skew = o.skew; if (o.orbit) m.orbit = o.orbit.map(function (n) { return n1(n * g.s); }); // orbit: where on its ring a thing starts, from the middle: x, y, then the ring's half width times y / half height and half height times x / half width
+  // skew: the plane a turning wheel is drawn in, as a matrix a, b, c, d
   if (o.shot) { var h = o.shot; m.shot = { x: X(g, h[0]), y: Y(g, h[1]), dx: n1(h[2] * g.s), dy: n1(h[3] * g.s), up: n1(h[4] * g.s), r: n1(h[5] * g.s) }; } // something thrown: from, how far, how high, how big
   fn(g); g.m = undefined;
 }
@@ -112,7 +113,7 @@ var SPECIAL = {
     var hh = 34 + 12 * T, b = [0, -9, 13, 13];
     box(g, 0, 0, 20, 20, 9, DIRT); top(g, 0, 0, 20, 20, 9, DIRT);
     box(g, 0, -9, 13, 13, hh, PAPER); wl(g, b, 0.5, 0, 8, 12); wr(g, b, 0.5, hh * 0.4, 5, 8, lit);
-    add(g, PAPER, el(g, -6.5, -hh + 17, 5.8, 6.4)); ln(g, [-6.5, -hh + 13, -6.5, -hh + 17, -4, -hh + 19]);
+    add(g, PAPER, el(g, -6.5, -hh + 17, 5.8, 6.4)); mv(g, 'spin', -6.5, -hh + 17, function () { ln(g, [-6.5, -hh + 13, -6.5, -hh + 17, -4, -hh + 19]); }, { a: 720 });
     hip(g, 0, -9, 13, 13, hh, 18, R, 3);
   },
   windmill: function (g, T, R, lit) { // vert, to turn
@@ -139,8 +140,8 @@ var SPECIAL = {
     var hh = 16 + 5 * T, r = 16 + 2 * T;
     cyl(g, 0, 0, r, r, hh, PAPER); add(g, 'k', pg(g, [-4, r * K, 4, r * K, 4, r * K - 12, -4, r * K - 12]));
     add(g, BLUE, 'M' + X(g, -r) + ' ' + Y(g, -hh) + 'A' + n1(r * g.s) + ' ' + n1(r * g.s) + ' 0 0 1 ' + X(g, r) + ' ' + Y(g, -hh) + arcTo(g, r, 1, -r, -hh) + 'z'); kind(g, 'r');
-    var sl = pg(g, [-5, -hh - r + 2, 1, -hh - r + 0.5, 4, -hh - 4, -3, -hh - 2]); add(g, PAPER, sl); if (lit) g.lit += sl; ln(g, [-1, -hh - r * 0.6, 14, -hh - r - 9]);
-    add(g, YELLOW, el(g, 14, -hh - r - 9, 3, 3));
+    var sl = pg(g, [-5, -hh - r + 2, 1, -hh - r + 0.5, 4, -hh - 4, -3, -hh - 2]); add(g, PAPER, sl); if (lit) g.lit += sl; mv(g, 'swing', -1, -hh - r * 0.6, function () { ln(g, [-1, -hh - r * 0.6, 14, -hh - r - 9]);
+    add(g, YELLOW, el(g, 14, -hh - r - 9, 3, 3)); }, { a: 20 });
   },
   printing: function (g, T, R, lit) { // graph, to write
     var a = 18 + 3 * T, h = 18 + 4 * T, b = [0, 0, a, a - 3], c = cor(0, 0, a, a - 3);
@@ -148,10 +149,10 @@ var SPECIAL = {
     var sx = c.Lx + 5, sy = c.Ly + 5 * K - 6; add(g, YELLOW, pg(g, [sx, sy, sx + 18, sy + 18 * K, sx + 18, sy + 18 * K - 13, sx, sy - 13]));
     ln(g, [sx + 3, sy + 3 * K - 9, sx + 15, sy + 15 * K - 9]); ln(g, [sx + 3, sy + 3 * K - 5, sx + 15, sy + 15 * K - 5]);
     gable(g, 0, 0, a, a - 3, h, 13, R, PAPER, 3); chimney(g, -6, -6, h + 8, 16);
-    add(g, PAPER, el(g, -4, -h - 38, 5, 5) + el(g, 3, -h - 47, 4, 4));
+    mv(g, 'puff', -4, -h - 36, function () { add(g, PAPER, el(g, -4, -h - 38, 5, 5) + el(g, 3, -h - 47, 4, 4)); });
     var wx = c.Fx + (a - 3) * 1.5, wy = c.Fy - (a - 3) * 1.5 * K - h * 0.42, ex = wx + 16, ey = c.Fy - (a - 3) * 1.5 * K + 9, i, d = ''; // the printed sheet runs out of the wall, down to the stack
     add(g, 'k', pg(g, [wx - 4, wy + 1, wx + 4, wy - 3, wx + 4, wy - 6, wx - 4, wy - 2])); add(g, PAPER, pg(g, [wx - 3, wy, wx + 3, wy - 3, ex + 3, ey - 3, ex - 3, ey]));
-    for (i = 1; i < 5; i++) d += pl(g, [wx - 2 + (ex - wx) * i / 5, wy - 0.5 + (ey - wy) * i / 5, wx + 2 + (ex - wx) * i / 5, wy - 2.5 + (ey - wy) * i / 5]); add(g, 'ln', d);
+    for (i = 1; i < 5; i++) d += pl(g, [wx - 2 + (ex - wx) * i / 5, wy - 0.5 + (ey - wy) * i / 5, wx + 2 + (ex - wx) * i / 5, wy - 2.5 + (ey - wy) * i / 5]); mv(g, 'flow', 0, 0, function () { add(g, 'ln', d); }, { far: [(ex - wx) / 5, (ey - wy) / 5] });
     box(g, ex, ey + 2, 4.5, 4.5, 3 + 2 * T, PAPER); top(g, ex, ey + 2, 4.5, 4.5, 3 + 2 * T, PAPER);
   },
   crane: function (g, T, R, lit) { // wright, maker: a shipyard
@@ -159,7 +160,7 @@ var SPECIAL = {
     if (T < 4) top(g, 0, 0, 28, 20, 0, DIRT);
     g.q = 1; var tl = function (a) { return a.map(function (v, i) { return i % 2 ? v - 3 - 4 * (a[i - 1] + 34) / 40 : v; }); }; // a boat on the slip: on stocks, its stern raised up the rails
     [[-23, 12], [-7, 10.5]].forEach(function (q) { box(g, q[0], q[1], 3, 2.5, 4, DIRT); top(g, q[0], q[1], 3, 2.5, 4, DIRT); }); // the chocks it stands on
-    add(g, BLUE, pg(g, tl([-32, 2, 4, 2, -2, 14, -25, 14]))); add(g, PAPER, pg(g, tl([-34, -2, 6, -2, 4, 3, -32, 3]))); g.q = 0;
+    mv(g, 'boat', -14, 8, function () { add(g, BLUE, pg(g, tl([-32, 2, 4, 2, -2, 14, -25, 14]))); add(g, PAPER, pg(g, tl([-34, -2, 6, -2, 4, 3, -32, 3]))); }); g.q = 0;
     box(g, 18, -2, 2.5, 2.5, hh, DIRT); top(g, 18, -2, 2.5, 2.5, hh, DIRT);
     box(g, 18, 0, 7, 7, 11, PAPER); wl(g, [18, 0, 7, 7], 0.5, 3, 5, 5, lit); top(g, 18, 0, 8, 8, 11, R);
     ln(g, [18, jy + 18, 2, jy + 9]); var rope = -36 - jy, up = Math.min(14, rope * 0.6); mv(g, 'reel', -14, jy + 13, function () { ln(g, [-14, jy + 13, -14, -23]); }, { a: 1 - up / rope });
@@ -959,7 +960,7 @@ function hamlet(st) {
     var n0 = ops.length, g = pen(t.x, t.y, 1, ops), body = '';
     t.draw(g); lit += g.lit;
     var mine = ops.slice(n0), pid = t.own ? t.own.id : t.part;
-    if (pid && mine.length) parts[pid] = { ops: mine, at: depth.length };
+    if (pid && mine.length) parts[pid] = { ops: mine, at: depth.length, holes: g.holes || [] };
     if (!t.fog) drawn.push({ own: t.own ? plots.indexOf(t.own) : -1, ops: mine }); // the fog grid has the clouds
     if (t.own) { t.own.paint = paintGrid(mine); t.own.girth = girthOf(mine, t.x, t.y); t.own.end = ops.length; t.own.holes = g.holes; t.own.boxes = g.boxes; t.own.cyls = g.cyls; t.own.di = depth.length; }
     for (var j = n0; j < ops.length; j++) if (SOLID(ops[j].st)) body += ops[j].d;

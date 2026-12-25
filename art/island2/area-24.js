@@ -15,8 +15,8 @@ def('scrib', 'inkwell tower', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
   if (T > 2) add(g, 'k', pg(g, [-2.6, r * K - 0.5, 2.6, r * K - 0.5, 2.6, r * K - 8, -2.6, r * K - 8]));
   cyl(g, 0, -h, r - 1.5, 5.5, 4, INKB); cyl(g, 0, -h - 4, 5.5, 5.5, 3, INKB);
   add(g, PAPER, el(g, 0, -h - 7, 6.6, 6.6 * K)); kind(g, 't'); add(g, 'k', el(g, 0, -h - 7, 4.4, 4.4 * K));
-  if (T > 3) { g.q = 2; feather(g, -2, -z + 1, -15, -z - 30, 5, YELLOW); g.q = 0; }
-  g.q = 2; feather(g, 1, -z + 1.5, 13 + T, -z - q, 5.5 + T * 0.6, PAPER); g.q = 0;
+  if (T > 3) { g.q = 2; mv(g, 'swing', -2, -z + 1, function () { feather(g, -2, -z + 1, -15, -z - 30, 5, YELLOW); }, { a: 9 }); g.q = 0; }
+  g.q = 2; mv(g, 'swing', 1, -z + 1.5, function () { feather(g, 1, -z + 1.5, 13 + T, -z - q, 5.5 + T * 0.6, PAPER); }, { a: 12 }); g.q = 0;
   if (T > 1) { g.q = 1; add(g, PAPER, pg(g, [r + 2, 10, r + 15, 4, r + 19, 9, r + 6, 15])); add(g, 'ln', pl(g, [r + 6, 10.5, r + 13, 7.2]) + pl(g, [r + 8, 12.5, r + 14, 9.8])); g.q = 0; } // a written sheet
 }));
 
@@ -37,14 +37,14 @@ def('leg', 'open-book hall', grow([0.84, 0.92, 1, 1], function (g, T, R, lit) {
   var m = f(au, h + 3), l = f(0, h + e), r = f(2 * au, h + e), l2 = f(0, h + 2.5), r2 = f(2 * au, h + 2.5), q1 = f(au / 2, h + e + 4), q2 = f(1.5 * au, h + e + 4);
   add(g, PAPER, P(g, ['M', l2[0], l2[1], 'L', l[0], l[1], 'Q', q1[0], q1[1], m[0], m[1], 'Q', q2[0], q2[1], r[0], r[1], 'L', r2[0], r2[1], 'z'])); kind(g, 'w'); // the page ends, as the reader sees them
   add(g, 'ln', P(g, ['M', l[0], l[1] + 2.2, 'Q', q1[0], q1[1] + 2.2, m[0], m[1] + 1.4, 'Q', q2[0], q2[1] + 2.2, r[0], r[1] + 2.2]) + pl(g, [m[0], m[1], m[0], m[1] + 3]));
-  { g.q = 2; add(g, RED, pg(g, [m[0] - 1.6, m[1] + 1, m[0] + 1.6, m[1] + 1, m[0] + 1.6, m[1] + 13, m[0], m[1] + 10.5, m[0] - 1.6, m[1] + 13])); g.q = 0; } // ribbon marker
-  if (T > 2) { g.q = 2; var a0 = f(au, h + 3, av * 0.4), a1 = f(au, h + 3, av * 1.9); [[-5, 15], [4, 17]].slice(0, T - 2).forEach(function (o) { add(g, PAPER, P(g, ['M', a0[0], a0[1], 'Q', a0[0] + o[0] * 0.2, a0[1] - o[1] * 0.7, a0[0] + o[0], a0[1] - o[1], 'L', a1[0] + o[0], a1[1] - o[1], 'Q', a1[0] + o[0] * 0.2, a1[1] - o[1] * 0.7, a1[0], a1[1], 'z'])); }); g.q = 0; } // pages turning
+  { g.q = 2; mv(g, 'swing', m[0], m[1], function () { add(g, RED, pg(g, [m[0] - 1.6, m[1] + 1, m[0] + 1.6, m[1] + 1, m[0] + 1.6, m[1] + 13, m[0], m[1] + 10.5, m[0] - 1.6, m[1] + 13])); }, { a: 18 }); g.q = 0; } // ribbon marker
+  if (T > 2) { g.q = 2; var a0 = f(au, h + 3, av * 0.4), a1 = f(au, h + 3, av * 1.9); [[-5, 15], [4, 17]].slice(0, T - 2).forEach(function (o) { mv(g, 'wave', a0[0], a0[1], function () { add(g, PAPER, P(g, ['M', a0[0], a0[1], 'Q', a0[0] + o[0] * 0.2, a0[1] - o[1] * 0.7, a0[0] + o[0], a0[1] - o[1], 'L', a1[0] + o[0], a1[1] - o[1], 'Q', a1[0] + o[0] * 0.2, a1[1] - o[1] * 0.7, a1[0], a1[1], 'z'])); }); }); g.q = 0; } // pages turning
   if (T > 3) { g.q = 1; at(g, au + 10, 11, 0.8, function (g) { person(g, BLUE); }); g.q = 0; books(g, au + 3, 16); }
 }));
 
 def('clam', 'exclamation tower', grow([0.92, 0.96, 1, 1], function (g, T, R, lit) {
   var H = [30, 36, 40, 44][T - 1], r0 = 4, r1 = [8.5, 9.5, 10.5, 11.5][T - 1], col = T > 2 ? RED : '#EF7F6E', z = 17, k;
-  function wave(x, y, d, s) { g.q = 2; add(g, 'ln', P(g, ['M', x, y - 4 * s, 'Q', x + d * 4 * s, y, x, y + 4 * s]) + P(g, ['M', x + d * 4, y - 7 * s, 'Q', x + d * (4 + 7 * s), y, x + d * 4, y + 7 * s])); g.q = 0; }
+  function wave(x, y, d, s) { g.q = 2; mv(g, 'pulse', x, y, function () { add(g, 'ln', P(g, ['M', x, y - 4 * s, 'Q', x + d * 4 * s, y, x, y + 4 * s]) + P(g, ['M', x + d * 4, y - 7 * s, 'Q', x + d * (4 + 7 * s), y, x + d * 4, y + 7 * s])); }); g.q = 0; }
   cyl(g, 0, 2, 8.5, 8.5, 5, col); dome(g, 0, 2, 8.5, 5, col); add(g, 'k', half(g, 0, 2 + 8.5 * K, 2.6, 6, 1)); // the dot: a round hut
   add(g, 'ln', pl(g, [-2.5, -11, -2.5, -z]) + pl(g, [2.5, -11, 2.5, -z]) + pl(g, [0, -12, 0, -z]));
   cyl(g, 0, -z, r0, r1, H, col); add(g, col, el(g, 0, -z - H, r1, r1 * K)); kind(g, 't');
@@ -84,8 +84,8 @@ def('littera', 'pillar box', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
   if (T > 3) { var w = pg(g, [-3, r * K - 4.5, 3, r * K - 4.5, 3, r * K - 13, -3, r * K - 13]); add(g, 'k', w); if (lit) g.lit += w; }
   cyl(g, 0, -h, r + 2, r + 2, 2.5, RED); add(g, RED, 'M' + X(g, -r - 2) + ' ' + Y(g, -h - 2.5) + 'Q' + X(g, 0) + ' ' + Y(g, -h - 13) + ' ' + X(g, r + 2) + ' ' + Y(g, -h - 2.5) + arcTo(g, r + 2, 1, -r - 2, -h - 2.5) + 'z'); kind(g, 'r');
   if (T > 3) crown(g, 0, -h - 7, 0.9); else disc(g, 'k', 0, -h - 8.5, 1.8);
-  if (T > 1) { g.q = 2; [[-14, 5, 1], [-21, -5, 0.9], [-15, -14, 0.8], [-23, -19, 0.7], [-12, -24, 0.7]].slice(0, T + 1).forEach(function (p) { letter(g, p[0], y + p[1], p[2]); }); g.q = 0; } // letters fluttering out
-  if (T === 1) { g.q = 2; letter(g, -9, y + 1, 0.8); g.q = 0; }
+  if (T > 1) { g.q = 2; [[-14, 5, 1], [-21, -5, 0.9], [-15, -14, 0.8], [-23, -19, 0.7], [-12, -24, 0.7]].slice(0, T + 1).forEach(function (p) { mv(g, 'drift', 0, 0, function () { letter(g, p[0], y + p[1], p[2]); }, { far: [-5, -7] }); }); g.q = 0; } // letters fluttering out
+  if (T === 1) { g.q = 2; mv(g, 'drift', 0, 0, function () { letter(g, -9, y + 1, 0.8); }, { far: [-5, -7] }); g.q = 0; }
 }));
 
 ENV.P.estuaryquills = function (g) { [[-6, -15, -0.5], [0, -20, 0], [6, -14, 0.6]].forEach(function (q) { ln(g, [q[0] * 0.4, 1, q[0], q[1]]); add(g, PAPER, P(g, ['M', q[0] * 0.6, q[1] * 0.45, 'Q', q[0] - 3.5, q[1] * 0.8, q[0], q[1], 'Q', q[0] + 3.5, q[1] * 0.7, q[0] * 0.6, q[1] * 0.45, 'z'])); }); };

@@ -24,7 +24,7 @@ def('thesis', 'shelf tower', grow([1, 1, 1, 1], function (g, T, R, lit) {
   box(g, 0, -H, au + 1, av + 1, 2.5, R); top(g, 0, -H, au + 1, av + 1, 2.5, R);
   if (T > 3) { add(g, R, pg(g, [c.Lx - 1, c.Ly - H - 2.5, c.Fx - 1, c.Fy - H - 2.5, (c.Lx + c.Fx) / 2 - 1, (c.Ly + c.Fy) / 2 - H - 13])); kind(g, 'r'); }
   g.q = 2;
-  if (T > 1) ladder(g, c.Lx + 3, c.Ly + 9, c.Lx + 8, c.Ly + 8 * K - H * 0.62, T + 3);
+  if (T > 1) mv(g, 'drift', 0, 0, function () { ladder(g, c.Lx + 3, c.Ly + 9, c.Lx + 8, c.Ly + 8 * K - H * 0.62, T + 3); }, { far: [au * 0.7, au * 0.7 * K] });
   if (T > 3) ladder(g, c.Fx - 9, c.Fy + 4, c.Fx - 5, c.Fy - 5 * K - H * 0.4, 5);
   if (T > 2) amphora(g, c.Fx + 7, c.Fy - 1, 11);
   g.q = 0;
@@ -32,7 +32,7 @@ def('thesis', 'shelf tower', grow([1, 1, 1, 1], function (g, T, R, lit) {
 
 def('agog', 'schoolhouse', grow([1, 1, 1, 1], function (g, T, R, lit) {
   var au = 14, av = 8, h = [20, 20, 21, 22][T - 1], rh = 7, cx = -1, cy = -4, b = [cx, cy, au, av], c = cor(cx, cy, au, av), ph = h + [5, 8, 10, 12][T - 1], i, s = '';
-  function bell(x, y) { g.q = 2; add(g, YELLOW, P(g, ['M', x - 3, y, 'Q', x - 2.6, y - 6, x, y - 6.5, 'Q', x + 2.6, y - 6, x + 3, y, 'z'])); add(g, 'k', el(g, x, y + 0.8, 1.1, 1.1)); g.q = 0; }
+  function bell(x, y) { g.q = 2; mv(g, 'swing', x, y - 6.5, function () { add(g, YELLOW, P(g, ['M', x - 3, y, 'Q', x - 2.6, y - 6, x, y - 6.5, 'Q', x + 2.6, y - 6, x + 3, y, 'z'])); add(g, 'k', el(g, x, y + 0.8, 1.1, 1.1)); }, { a: 24 }); g.q = 0; }
   function pencil(x, y, col) { // the end posts are giant pencils, points up
     add(g, col, pg(g, [x - 4.2, y - 1, x, y + 1.2, x + 4.2, y - 1, x + 4.2, y - ph, x - 4.2, y - ph])); kind(g, 'w'); ln(g, [x, y, x, y - ph + 1]);
     add(g, '#F3D9A8', pg(g, [x - 4.2, y - ph, x - 2.1, y - ph + 1.5, x, y - ph, x + 2.1, y - ph + 1.5, x + 4.2, y - ph, x, y - ph - 13])); add(g, 'k', pg(g, [x - 1.8, y - ph - 7.5, x + 1.8, y - ph - 7.5, x, y - ph - 13]));
@@ -62,18 +62,18 @@ def('pher', 'ferris wheel', grow([1, 1, 1, 1], function (g, T, R, lit) {
   var r = [14, 19, 23, 26][T - 1], n = [4, 6, 8, 8][T - 1], hy = -r - 8, i, s = '', lamps = '';
   box(g, 0, 3, 14, 6, 3, '#B9B4AE'); top(g, 0, 3, 14, 6, 3, '#B9B4AE');
   beam(g, -r * 0.55 + 4, -2, 3, hy - 2, 1.5, MUTED); beam(g, r * 0.55 + 4, -2, 3, hy - 2, 1.5, MUTED); // the far frame
-  hoop(g, 0, hy, r, r, 2.4, RED);
+  mv(g, 'turn', 0, hy, function () { hoop(g, 0, hy, r, r, 2.4, RED);
   if (T > 1) add(g, 'ln', el(g, 0, hy, r * 0.5, r * 0.5));
   for (i = 0; i < n; i++) { var a = (i + 0.5) * 2 * Math.PI / n; s += pl(g, [0, hy, (r - 2) * Math.cos(a), hy + (r - 2) * Math.sin(a)]); }
-  add(g, 'ln', s);
+  add(g, 'ln', s); }, { a: 360 });
   g.q = 2;
   for (i = 0; i < n; i++) { // each car hangs level wherever the wheel has carried it
     var t = (i + 0.5) * 2 * Math.PI / n, x = r * Math.cos(t), y = hy + r * Math.sin(t), col = [BLUE, YELLOW, RED, PAPER][i % 4];
-    ln(g, [x, y, x, y + 2.5]); add(g, col, pg(g, [x - 4, y + 2.5, x + 4, y + 2.5, x + 4, y + 5, x + 3, y + 5, x + 3, y + 10, x - 3, y + 10, x - 3, y + 5, x - 4, y + 5]));
+    mv(g, 'orbit', 0, 0, function () { ln(g, [x, y, x, y + 2.5]); add(g, col, pg(g, [x - 4, y + 2.5, x + 4, y + 2.5, x + 4, y + 5, x + 3, y + 5, x + 3, y + 10, x - 3, y + 10, x - 3, y + 5, x - 4, y + 5])); }, { orbit: [r * Math.cos(t), r * Math.sin(t), r * Math.sin(t), r * Math.cos(t)] });
 
     if (T > 3) lamps += el(g, r * Math.cos(t + Math.PI / n), hy + r * Math.sin(t + Math.PI / n), 1.8, 1.8);
   }
-  if (T > 3) { add(g, YELLOW, lamps); g.lit += lamps; g.on = (g.on || '') + lamps; }
+  if (T > 3) { mv(g, 'turn', 0, hy, function () { add(g, YELLOW, lamps); }, { a: 360 }); g.lit += lamps; g.on = (g.on || '') + lamps; }
   g.q = 0;
   beam(g, -r * 0.55, 3, 0, hy, 1.7, PAPER); kind(g, 'w'); beam(g, r * 0.55, 3, 0, hy, 1.7, PAPER); kind(g, 'w');
   disc(g, YELLOW, 0, hy, 3);
@@ -84,7 +84,7 @@ def('pher', 'ferris wheel', grow([1, 1, 1, 1], function (g, T, R, lit) {
 def('trop', 'sunflower tower', grow([1.15, 1.1, 1.05, 1], function (g, T, R, lit) {
   var h = [28, 38, 46, 52][T - 1], hr = [11, 12, 13, 14][T - 1], LEAF = '#5FB04A', i;
   function leaf(y, d, s) { add(g, LEAF, P(g, ['M', d * 3, y, 'Q', d * 9 * s, y - 9 * s, d * 17 * s, y - 4 * s, 'Q', d * 10 * s, y + 3 * s, d * 3, y, 'z'])); kind(g, 't'); add(g, 'ln', pl(g, [d * 3, y, d * 13 * s, y - 3.5 * s])); }
-  function head(x, y, r) { g.q = 2; petals(g, x, y, r, 9, YELLOW); g.q = 0; add(g, DIRT, el(g, x, y, r * 0.52, r * 0.52)); kind(g, 'r'); add(g, 'k', el(g, x - r * 0.18, y - r * 0.1, 1, 1) + el(g, x + r * 0.2, y - r * 0.15, 1, 1) + el(g, x, y + r * 0.2, 1, 1)); }
+  function head(x, y, r) { mv(g, 'swing', x, y + r * 0.6, function () { g.q = 2; petals(g, x, y, r, 9, YELLOW); g.q = 0; add(g, DIRT, el(g, x, y, r * 0.52, r * 0.52)); kind(g, 'r'); add(g, 'k', el(g, x - r * 0.18, y - r * 0.1, 1, 1) + el(g, x + r * 0.2, y - r * 0.15, 1, 1) + el(g, x, y + r * 0.2, 1, 1)); }, { a: 9 }); }
   if (T > 3) { cyl(g, 0, 2, 13, 13, 7, PAPER); cwin(g, 0, 2, 13, 2, 3, 3, 3.5, lit); cone(g, 0, 2, 14.5, 7, 7, DIRT); add(g, 'k', el(g, -6, -6, 1, 1) + el(g, 5, -5.5, 1, 1) + el(g, -1, -3.5, 1, 1) + el(g, 9, -3.5, 1, 1) + el(g, -10, -3.5, 1, 1)); } // a roof tiled with seeds
   if (T > 2) { add(g, 'ln', P(g, ['M', 2, -h * 0.5, 'Q', 16, -h * 0.5, 17, -h * 0.7])); head(17, -h * 0.7 - 5, 7); }
   if (T > 3) { add(g, 'ln', P(g, ['M', -2, -h * 0.62, 'Q', -17, -h * 0.62, -18, -h * 0.84])); head(-18, -h * 0.84 - 5, 7); }
@@ -111,7 +111,7 @@ def('stasis', 'stilt house', grow([1, 1, 1, 1], function (g, T, R, lit) {
   else gable(g, b[0], b[1], b[2], b[3], 10, 8, R, PAPER, 2.2);
   g.q = 2;
   if (T > 1) { for (i = 0; i <= 3; i++) s += pl(g, [p.Fx + i * 6.6, p.Fy - i * 6.6 * K - 2, p.Fx + i * 6.6, p.Fy - i * 6.6 * K - 7]); add(g, 'ln', s + pl(g, [p.Fx, p.Fy - 7, p.Rx, p.Ry - 7])); } // a rail along the open side
-  ladder(g, p.Lx + 5, p.Ly + 5 * K + L + 3, p.Lx + 9, p.Ly + 9 * K - 1, Math.round(L / 4));
+  mv(g, 'swing', p.Lx + 9, p.Ly + 9 * K - 1, function () { ladder(g, p.Lx + 5, p.Ly + 5 * K + L + 3, p.Lx + 9, p.Ly + 9 * K - 1, Math.round(L / 4)); }, { a: 7 });
   g.q = 0;
 }));
 
