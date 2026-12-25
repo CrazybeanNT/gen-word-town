@@ -1173,7 +1173,7 @@ function sty(st) {
 // --- Word Town buildings: one per word family (data/groups.json id), each shaped by what its root means.
 // BUILD[id](g, T, R, lit): T = 1 hut (levels 1-4), 2 house (5-9), 3 grand (10-14), 4 landmark (15-20); R = the area's roof colour.
 // Units are the kit's: a plot is a diamond of half-size 24, so au + av <= 46 keeps a building on its plot.
-var BUILD = {}, BNAME = {};
+var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-2 art (js/art2.js)
 (function () {
   function def(id, name, fn) { BUILD[id] = fn; BNAME[id] = name; }
   function lift(g, dy, dx) { g.oy += dy * g.s; g.ox += (dx || 0) * g.s; }
@@ -2507,6 +2507,7 @@ var BUILD = {}, BNAME = {};
     if (T > 2) { g.q = 1; add(g, TREE, el(g, -22, -6, 7, 6) + el(g, 20, -14, 6, 5)); g.q = 0; }
     if (T > 3) at(g, -24, 22, 0.8, function () { guard(0, 0); });
   }));
+  Object.assign(KIT, { def: def, lift: lift, at: at, plinth: plinth, P: P, dome: dome, disc: disc, ring: ring, band: band, half: half, door: door, cab: cab, lq: lq, rq: rq, archL: archL, teeth: teeth, cwin: cwin, star: star, tr: tr, smoke: smoke, crowd: crowd, flame: flame, brazier: brazier, lantern: lantern, pflag: pflag, sp: sp, balloon: balloon, scroll: scroll, logs: logs, axe: axe, catapult: catapult, stones: stones, shelter: shelter, ravine: ravine, lion: lion, sheep: sheep, shroom: shroom, mirror: mirror, gear: gear, flask: flask, horn: horn, qmark: qmark, scales: scales, stork: stork, cross: cross, spire: spire, bootP: bootP, ruin: ruin, washline: washline, tub: tub, stall: stall, bust: bust, sword: sword, gazebo: gazebo, block: block, heart: heart, doves: doves, crown: crown, face: face, temple: temple, cloud: cloud, amphora: amphora, owl: owl, books: books, figure: figure, bolt: bolt, ballista: ballista, butt: butt, badge: badge, knife: knife, bubble: bubble, barrel: barrel, dlamp: dlamp, tophat: tophat, parasol: parasol, awning: awning, booth: booth, easel: easel, palette: palette, cake: cake, starfort: starfort, cannon: cannon, swan: swan, eiffel: eiffel, cuckoo: cuckoo, turret: turret, arrows: arrows, stone: stone, scarecrow: scarecrow, crows: crows, canalhouse: canalhouse, bagel: bagel, cart: cart, orrery: orrery, statueOn: statueOn, bookroof: bookroof, globe: globe, onion: onion, minaret: minaret, cactus: cactus, grow: grow, anchorS: anchorS, fish: fish, anvil: anvil, nail: nail, scope: scope, yurt: yurt, tent: tent, camel: camel });
 })();
 
 // ---- art/river.js
@@ -3118,6 +3119,7 @@ var ENVS = (function () {
   var BROOK = [[INK, 16], ['#2E4F4A', 12], ['#3C6A60', 6]];
   // props sit where the feature leaves room ('I' frees v = 0, '-' frees u = 0), never on a link;
   // (0.9, 0) stays clear for the secret lots
+  KIT.env = { make: make, P: P, B: B, LINES: LINES, E: E, BUTT: BUTT, square: square, sp: sp, smooth: smooth, fire: fire, gate: gate, FOOT: FOOT, BROOK: BROOK, STONE_PATH: STONE_PATH, LANE_GREEN: LANE_GREEN, WAR: WAR };
   return {
     river: RIVER,
     green: make({ ground: GRASS, speck: '#7DBB52', fringe: [TREE, 1], shape: '-', layers: [[INK, 30], ['#CFA36A', 26], ['#DDB884', 12]], hub: [0, 0, 34, 15],
@@ -3595,6 +3597,7 @@ var EPICS = (function () {
     ['The Moon Gate', 'An old stone door to somewhere otherworldly', moongate, AT_R],
     ['The Elder Tree', 'Every beast, myth and story lives somewhere in its branches', worldtree, AT_R]
   ];
+  KIT.epic = { dimHex: dimHex, colour: colour, part: part, anim: anim, frames: frames, flicker: flicker, bob: bob, drift: drift, sway: sway, raw: raw, light: light, disc: disc, drum: drum, slab: slab, dome: dome, star: star, flame: flame, folk: folk, onLeft: onLeft, onRight: onRight, rot: rot, spin: spin, AT_R: AT_R, AT_L: AT_L };
   return E.map(function (e, a) { return { name: e[0], line: e[1], at: e[3], draw: function (g, dark) { e[2](g, colour(dark), dark, 'ep' + a); } }; });
 })();
 
@@ -3700,4 +3703,5 @@ var PORT = 25, AREAS = AREA_ROWS.map(function (r, i) {
     }) };
 });
 
-export { shapes, inside, hamlet, AREAS, AREA_GROUPS, W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED, WATER, HOME, BNAME, CELLS, familyLandmarkPicture, opsSvg, EPICS, puffs, STEP, ENVS, SIDES };
+KIT = Object.assign({ n1, gp, hash, CI, pen, add, tagged, kind, X, Y, pl, pg, el, ln, cor, box, top, hip, gable, mansard, arcTo, cyl, cone, wl, wr, hole, spare, rows, flag, chimney, tree, rock, person, boat, sign, opsSvg, opsBox, drawPlot, edgeUV, halfT, K, Z, DX, DY, STEP, SIDES, INK, PAPER, YELLOW, BLUE, RED, MUTED, GOLD, GRASS, TREE, DIRT, WATER, SAND, TEAL, SHINE, FOAM, SLATE, ROOF, SPECIAL, WEAR, FLAGS, LAMP, LAND, BUILD, BNAME, ENVS, EPICS }, KIT);
+export { shapes, inside, hamlet, AREAS, AREA_GROUPS, W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED, WATER, HOME, BNAME, CELLS, familyLandmarkPicture, opsSvg, EPICS, puffs, STEP, ENVS, SIDES, KIT };
