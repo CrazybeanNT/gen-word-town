@@ -991,6 +991,18 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual([...bad].slice(0, 8), []);
     assert.ok(behind.size <= 1, 'behind another building\'s sign only as a last resort: ' + [...behind]); // 475 paths here, one with no other way
   });
+  test('lane ends: the farm lane lies under the wharf boardwalk and ends inside its boards, and the hold\'s lanes stop clear of the moat\'s round end', () => {
+    const env = Art.hamlet({ done: 1, open: [0, 1] }).env, wharf = env.slice(env.indexOf('id="ev1"')), nb = { 'u-': 'sea', 'u+': 'green', 'v-': 'fog', 'v+': 'sea' };
+    const lane = wharf.lastIndexOf('stroke="#DDB884" stroke-width="12"'), boards = wharf.indexOf('stroke-width="46"');
+    assert.ok(lane > 0 && boards > lane, 'every layer of the lane is drawn before the boardwalk, so its outline runs unbroken across the lane');
+    const G = Art.ENVS.wharf.geo(nb), spur = G.dry.find(L => L.col === '#CFA36A'), main = G.dry.find(L => L.col === '#F2B544'), end = spur.p[spur.p.length - 1];
+    assert.ok(Math.abs(main.p[0][0]) < 1e-9 && end[1] === 0, 'the boardwalk runs down the middle, the lane straight at it');
+    // on the screen the two cross at an angle (cos 0.537, sin 0.843): both corners of the lane's square end must lie under the boards' fill, short of their far edge
+    const across = Math.abs(end[0]) * 70.7 * 0.843, corner = spur.w / 2 * 0.537, fill = (main.w - 4) / 2;
+    assert.ok(across + corner < fill - 1 && across - corner > -fill + 1, 'its end is hidden under the boards: ' + (across + corner).toFixed(1) + ' of ' + fill);
+    const H = Art.ENVS.hold.geo({ 'u-': 'mount', 'u+': 'agora', 'v-': 'mount', 'v+': 'sea' }), moat = H.wet[0];
+    assert.strictEqual(H.dry.length, 2); for (const L of H.dry) { const e = L.p[L.p.length - 1]; assert.ok(Math.hypot((e[0] - e[1]) * 62, (e[0] + e[1]) * 34) > moat.w / 2 + L.w / 2, 'a lane of the hold ends clear of the moat'); }
+  });
   test('wharf: crates splash into the sea until its shipyard stands, and only then does a ship call for them', () => {
     const k = Art.AREA_GROUPS[1].indexOf(Art.ENVS.wharf.ship), wharf = lv => Art.hamlet({ done: 1, open: [0, 1], lv: [[5, 5, 5, 5, 5], lv] }).links;
     assert.ok(k >= 0, 'the wharf has its shipyard');

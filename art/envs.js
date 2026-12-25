@@ -337,9 +337,9 @@ var ENVS = (function () {
         s += '<path d="' + sk + '" fill="' + o.speck + '" stroke="none"/>' + mix(c, a, nb, P.ends);
         var ms = P.lines.map(function (l) { return path(c, l, o.sharp); }), m = ms.join(''), hub = o.hub && (o.hub[4] ? o.hub[4](c) : oval(c, o.hub));
         var ss = P.spurs.filter(function (q) { return !q.stones; }), n = Math.max.apply(null, [o.layers.length].concat(ss.map(function (q) { return q.layers.length; })));
-        if (!liquid) ss.forEach(function (q) { if (q.water) q.layers.forEach(function (L) { s += stroke(path(c, q.p, q.sharp), L[0], L[1], L[2]); (q.pads || []).forEach(function (h) { s += pad(oval(c, h), L); }); }); }); // water lies under a dry band, which keeps its outline
+        ss.forEach(function (q) { if (q.under || (q.water && !liquid)) q.layers.forEach(function (L) { s += stroke(path(c, q.p, q.sharp), L[0], L[1], L[2]); (q.pads || []).forEach(function (h) { s += pad(oval(c, h), L); }); }); }); // water, or a lane of another make, lies under the band, which keeps its outline across it
         for (i = 0; i < n; i++) { // layer by layer, so arms, spurs and yards join with no seams
-          ss.forEach(function (q) { var L = q.layers[i]; if (!L || (q.water && !liquid)) return; s += stroke(path(c, q.p, q.sharp), L[0], L[1], L[2]); (q.pads || []).forEach(function (h) { s += pad(oval(c, h), L); }); });
+          ss.forEach(function (q) { var L = q.layers[i]; if (!L || q.under || (q.water && !liquid)) return; s += stroke(path(c, q.p, q.sharp), L[0], L[1], L[2]); (q.pads || []).forEach(function (h) { s += pad(oval(c, h), L); }); });
           var L = o.layers[i]; if (!L) continue;
           if (m) s += stroke(m, L[0], L[1], L[2]);
           if (hub) s += pad(hub, L);
@@ -409,7 +409,7 @@ var ENVS = (function () {
       flock: 2,
       props: [[0.22, 0.62, 'hay'], [-0.26, 0.95, 'tree'], [1.12, -0.6, 'tree'], [0, 1.1, 'fence', 'v+'], [0, 1.1, 'fenceo', '+v+']] }),
     wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']], coast: { 'v+': PAPER }, pier: { 'v+': 1 },
-      spur: { 'u+': { p: [[E, 0], [0.6, 0], [0.345, 0]], layers: [[INK, 30, BUTT], ['#CFA36A', 26, BUTT], ['#DDB884', 12, BUTT]] } }, // the farm's own path, carried on to the boardwalk and ending square under its edge
+      spur: { 'u+': { p: [[E, 0], [0.6, 0], [0.15, 0]], under: true, layers: [[INK, 30, BUTT], ['#CFA36A', 26, BUTT], ['#DDB884', 12, BUTT]] } }, // the farm's own path, carried on under the boardwalk, whose edge ends it
       foot: { col: '#D9DEE2', edge: 1, joints: 1 }, ship: 'capere', // pale flagstones on the quay; the shipyard brings the ship
       bead: { kind: 'crate', n: 5, dur: 20 }, props: [[0.8, 0.3, 'crate'], [-0.8, 0, 'barrel'], [-0.52, 0.04, 'bollard'], [-1.06, 0.02, 'crate']] }),
     gorge: make({ foot: { col: '#B9B4AE', edge: 1 }, isle: true, ground: '#D2693F', speck: '#B9552F', layers: [[INK, 44], ['#7A2E2A', 40], ['#A63F2E', 24], ['#D9A066', 6]], fogCut: { 'v-': 1.0 }, fogEnd: ['scree'],
@@ -452,7 +452,7 @@ var ENVS = (function () {
       spur: { 'v-': { p: [[0, -E], [0, -0.38]], layers: [[INK, 20], ['#FF5FA2', 17]] }, 'v+': { p: [[0, E], [0, 1.15], [-0.5, 0.93]], layers: BROOK, water: true } },
       props: [[0, 0.76, 'blossom'], [0.26, -0.92, 'blossom'], [-0.24, -0.62, 'pot'], [0.26, 1.0, 'bench']] }),
     hold: make({ foot: { col: '#B9B4AE', edge: 1, joints: 1 }, moves: true, isle: true, kind: 'water', ground: '#77738A', speck: '#66627A', lines: [[[0, 0], [0, 0.6], [0, E]]], mouth: { 'v+': 'wgate' }, layers: [[INK, 40], ['#9C98AE', 36], [INK, 26], ['#2E7BFF', 22]], flow: [['#BFE0FF', 3, '8 16', 2.5]],
-      spur: { 'v-': { p: [[0, -E], [0.01, -0.7], [0.03, -0.36]], layers: [[INK, 20], ['#B9B4AE', 16]] }, 'u-': { p: [[-E, 0], [-0.62, 0], [-0.3, 0]], layers: [[INK, 20], ['#B9B4AE', 16]] } },
+      spur: { 'v-': { p: [[0, -E], [0.01, -0.7], [0.02, -0.48]], layers: [[INK, 20], ['#B9B4AE', 16]] }, 'u-': { p: [[-E, 0], [-0.62, 0], [-0.48, 0]], layers: [[INK, 20], ['#B9B4AE', 16]] } }, // both stop clear of the moat's round end, so each keeps its own closed end
       props: [[-0.8, 0.24, 'pennant'], [0.55, 0, 'flagb'], [0.28, 0.9, 'flagb'], [-0.28, 0.9, 'pennant']] }),
     sands: make({ isle: true, ground: '#EDB35E', speck: '#DC9E48', shape: '+', arms: ['u+'], only: ['u-', 'v+'], coast: { 'u+': '#18C2B0' }, layers: [[INK, 32], ['#F4D9A2', 28], ['#18C2B0', 6, ' stroke-dasharray="5 7" stroke-linecap="butt"']], bead: { kind: 'camel', n: 3, dur: 30 },
       props: [[-0.3, 1.08, 'palm'], [0.02, -0.82, 'palm'], [0, -0.52, 'urn'], [0.3, 1.1, 'cactus'], [-0.24, 0.55, 'rug']] }),
