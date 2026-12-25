@@ -30,8 +30,7 @@ def('viv', 'terrarium', grow([1.1, 1.15, 1.2, 1.25], function (g, T, R, lit) {
 function skep(g, x, y, r) { cyl(g, x, y, r, r * 0.96, r * 0.42, STRAW); cyl(g, x, y - r * 0.42, r * 0.96, r * 0.76, r * 0.42, STRAW); dome(g, x, y, r * 0.76, r * 0.84, STRAW); add(g, 'k', half(g, x, y + r * K - 0.5, r * 0.24, r * 0.34, 1)); }
 function hex(g, x, y, r) { return pg(g, [x - r, y, x - r / 2, y - r * 0.87, x + r / 2, y - r * 0.87, x + r, y, x + r / 2, y + r * 0.87, x - r / 2, y + r * 0.87]); }
 def('bio', 'beehive', grow([1.15, 1.15, 1.2, 1.2], function (g, T, R, lit) {
-  var c, d = '', top0;
-  if (T > 3) { c = cor(0, 6, 12, 12); ln(g, [c.Bx, c.By, c.Bx, c.By - 42]); ln(g, [c.Lx, c.Ly, c.Lx, c.Ly - 42]); ln(g, [c.Rx, c.Ry, c.Rx, c.Ry - 42]); }
+  var c, d = '', top0, y;
   if (T < 3) {
     box(g, 0, 6, T > 1 ? 15 : 12, 8, 4, DIRT); top(g, 0, 6, T > 1 ? 15 : 12, 8, 4, DIRT);
     skep(g, T > 1 ? -5 : 0, 1, T > 1 ? 12 : 11); if (T > 1) skep(g, 13, 5, 6.5);
@@ -42,15 +41,16 @@ def('bio', 'beehive', grow([1.15, 1.15, 1.2, 1.2], function (g, T, R, lit) {
     add(g, YELLOW, d); if (lit) g.lit += d;
     top(g, 0, 6, 11, 10, 9, DIRT);
     box(g, 0, -3, 10, 9, 8, R); add(g, 'k', lq(g, cor(0, -3, 10, 9), 6, 14, 1.5, 3.5)); top(g, 0, -3, 10, 9, 8, DIRT);
-    skep(g, 0, -12, 9.5); skep(g, 20, 9, 5.5);
-    top0 = -30;
+    if (T > 3) { box(g, 0, -11, 9, 8, 8, BLUE); add(g, 'k', lq(g, cor(0, -11, 9, 8), 5, 13, 1.5, 3.5)); top(g, 0, -11, 9, 8, 8, DIRT); skep(g, -22, 10, 5.5); }
+    y = T > 3 ? -19 : -12; skep(g, 0, y, 9.5); skep(g, 20, 9, 5.5);
+    if (T > 3) { cone(g, 0, y, 10, 9.5, 13, R); g.q = 2; disc(g, YELLOW, 0, y - 23.5, 2); g.q = 0; } // a pointed rain hat of its own, so it is not the open canopy next door
+    top0 = y - 18;
   }
-  g.q = 2; bee(g, -17, top0 + 8); bee(g, 14, top0 + 2);
-  if (T > 1) bee(g, -9, top0 - 5);
+  g.q = 2; bee(g, -17, top0 + 8); bee(g, T > 3 ? 18 : 14, top0 + 2);
+  if (T > 1) bee(g, T > 3 ? -15 : -9, top0 - 5);
   if (T > 2) bee(g, 22, top0 + 16);
-  if (T > 3) bee(g, -22, top0 + 24);
+  if (T > 3) bee(g, -23, top0 + 24);
   g.q = 0;
-  if (T > 3) hip(g, 0, 6, 12, 12, 42, 9, R, 2);
 }));
 
 def('san', 'apothecary', grow([1.15, 1.2, 1.25, 1.25], function (g, T, R, lit) {
@@ -73,25 +73,27 @@ def('san', 'apothecary', grow([1.15, 1.2, 1.25, 1.25], function (g, T, R, lit) {
   g.q = 0;
 }));
 
-def('spir', 'bellows house', grow([1.15, 1.2, 1.25, 1.3], function (g, T, R, lit) {
-  var L = [19, 21, 23, 25][T - 1], d = [6, 7, 8, 8.5][T - 1], op = [9, 11, 13, 15][T - 1], y0 = [-7, -9, -11, -12][T - 1], x0 = -L / 2 - 3.5, x1 = x0 + L, yT = y0 - op, px = x0 + 9, i;
-  function pear(yL, col, k) { add(g, col, P(g, ['M', x1, y0, 'Q', x0 + L * 0.45, yL - d - 4, x0, yL - d * 0.6, 'Q', x0 - 5, yL + d * 0.2, x0 + 3, yL + d, 'Q', x0 + L * 0.55, yL + d + 3, x1, y0, 'z'])); kind(g, k); }
-  function grip(y) { add(g, DIRT, pg(g, [x0 - 9, y - 1.4, x0 + 1, y - 2.2, x0 + 1, y + 2.2, x0 - 9, y + 1.4])); }
+def('spir', 'bellows house', grow([1.15, 1.2, 1.25, 1.25], function (g, T, R, lit) {
+  var xL = -25, xH = 9, yb = -11, op = [20, 24, 26, 28][T - 1], yT = yb - op, WOOD = '#C58B4E', b = [-8, 5, 9, 7], n = T > 1 ? 4 : 3, a = [xH, yb - 1.5], s = '', i, d;
+  function board(yE, k) { // a paddle: wide at the grip, narrow at the nozzle
+    add(g, WOOD, pg(g, [xL - 12, yE - 2.2, xL + 2, yE - 2.2, xL + 2, yE + 2.2, xL - 12, yE + 2.2])); kind(g, k);
+    add(g, WOOD, P(g, ['M', xH, yb + 1, 'Q', xL + 16, yE + 6, xL + 4, yE + 5, 'Q', xL - 6, yE, xL + 4, yE - 4, 'Q', xL + 18, yE - 4 + (yb - yE) * 0.2, xH, yb - 3, 'z'])); kind(g, k);
+  }
   if (T > 2) { // the lever that works it, on its post
-    add(g, DIRT, pg(g, [px - 1.6, 8, px + 1.6, 8, px + 1.6, yT - 17, px - 1.6, yT - 17])); kind(g, 'w');
-    g.q = 2; add(g, MUTED, pg(g, [x0 - 8, yT - 9, x0 - 7, yT - 12, x1 - 1, yT - 21, x1 - 2, yT - 18])); ln(g, [x0 - 7, yT - 10, x0 - 7, yT - 1]); ln(g, [x1 - 2, yT - 19, x1 - 2, yT - 9]); disc(g, PAPER, x1 - 2, yT - 8, 2); g.q = 0;
+    add(g, DIRT, pg(g, [-1.8, 4, 1.8, 4, 1.8, yT - 14, -1.8, yT - 14])); kind(g, 'w');
+    g.q = 2; add(g, MUTED, pg(g, [xL - 9, yT - 7, xL - 8, yT - 10.5, 17, yT - 18, 16, yT - 14.5])); ln(g, [xL - 8, yT - 8, xL - 8, yT - 2]); ln(g, [16, yT - 16, 16, yT - 6]); disc(g, PAPER, 16, yT - 4, 3); g.q = 0;
   }
   if (T > 3) { // and a vane to show which way the wind is breathing
-    g.q = 2; ln(g, [px, yT - 17, px, yT - 31]); ln(g, [px - 9, yT - 27, px + 7, yT - 27]); add(g, RED, pg(g, [px + 6, yT - 30.5, px + 12, yT - 27, px + 6, yT - 23.5])); add(g, RED, pg(g, [px - 9, yT - 30, px - 5, yT - 27, px - 9, yT - 24, px - 11, yT - 27])); disc(g, YELLOW, px, yT - 32, 2); g.q = 0;
+    g.q = 2; ln(g, [0, yT - 14, 0, yT - 27]); ln(g, [-9, yT - 23, 7, yT - 23]); add(g, RED, pg(g, [6, yT - 26.5, 12, yT - 23, 6, yT - 19.5]) + pg(g, [-9, yT - 26, -5, yT - 23, -9, yT - 20, -11, yT - 23])); g.q = 0;
   }
-  ln(g, [x0 + 4, y0 + 4, x0 + 1, 10]); ln(g, [x1 - 5, y0 + 4, x1 - 2, 10]); ln(g, [x0 + 9, y0 + 4, x0 + 12, 13]); ln(g, [x1 - 10, y0 + 4, x1 - 13, 13]); ln(g, [x0 + 2.5, 5, x1 - 3.5, 5]);
-  grip(y0 + 2); pear(y0 + 2, DIRT, 'w');
-  add(g, RED, pg(g, [x0 - 2.5, yT + d * 0.2, x0 - 2.5, y0 + 2 + d * 0.2, x0 + 3, y0 + 2 + d, x1 - 2, y0 + 2, x1 - 2, y0 - 1, x0 + 3, yT + d])); kind(g, 'w');
-  for (i = 1; i < 3; i++) ln(g, [x1 - 3, y0 + 0.5, x0 + 1, yT + d + (y0 + 2 - yT) * i / 3]);
-  grip(yT); pear(yT, DIRT, 'r');
-  add(g, 'k', el(g, x0 + L * 0.36, yT + 1, 2.6, 1.6));
-  add(g, MUTED, pg(g, [x1 - 3, y0 - 3, x1 + 10, y0 - 0.5, x1 + 10, y0 + 2.5, x1 - 3, y0 + 4.5])); add(g, BRASS, pg(g, [x1 - 4, y0 - 3.6, x1 - 0.5, y0 - 3, x1 - 0.5, y0 + 4.4, x1 - 4, y0 + 5]));
-  g.q = 2; add(g, PAPER, el(g, x1 + 14, y0 + 1, 2.6, 2.6) + el(g, x1 + 19.5, y0 - 2, 3.8, 3.8)); if (T > 1) { add(g, PAPER, el(g, x1 + 17, y0 - 9, 3, 3)); brazier(g, x1 + 15, 11, 1, lit); } g.q = 0;
+  box(g, b[0], b[1], b[2], b[3], 13, '#B9B4AE'); wl(g, b, 0.5, 0, 6, 9.5, lit); top(g, b[0], b[1], b[2], b[3], 13, '#B9B4AE');
+  board(yb, 'w');
+  for (i = 0; i <= 2 * n; i++) { d = [i % 2 ? xL - 4 : xL + 4, yb - op * i / (2 * n)]; a.push(d[0], d[1]); if (i % 2 === 0 && i && i < 2 * n) s += pl(g, [d[0], d[1], xH - 2, yb - 1]); }
+  add(g, RED, pg(g, a)); kind(g, 'w'); add(g, 'ln', s); // the pleated leather bag, drawn wide open
+  board(yT, 'r');
+  add(g, MUTED, pg(g, [xH - 1, yb - 4, xH + 13, yb - 1, xH + 13, yb + 2.5, xH - 1, yb + 3])); add(g, BRASS, pg(g, [xH - 3, yb - 5, xH + 2, yb - 4.5, xH + 2, yb + 3.5, xH - 3, yb + 4]));
+  g.q = 1; box(g, 26, 9, 5, 5, 8, '#B9B4AE'); top(g, 26, 9, 5, 5, 8, 'k'); flame(g, 26, 2, T > 1 ? 1 : 0.8); d = el(g, 26, -4, 3, 4); if (lit) g.lit += d; // the hearth it blows on
+  if (T > 1) { g.q = 2; add(g, PAPER, el(g, 28, -24, 3, 3) + el(g, 32, -31, 4, 4)); } g.q = 0;
 }));
 
 function egg(g, x, y, rx, ry, col) { add(g, col, P(g, ['M', x - rx, y, 'Q', x - rx, y - ry * 1.9, x, y - ry * 1.9, 'Q', x + rx, y - ry * 1.9, x + rx, y, 'Q', x + rx, y + ry * 0.7, x, y + ry * 0.7, 'Q', x - rx, y + ry * 0.7, x - rx, y, 'z'])); kind(g, 'w'); }
