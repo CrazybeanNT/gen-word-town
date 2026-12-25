@@ -44,10 +44,10 @@ export function reach(d) {
 }
 const meets = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 const shine = d => `<path d="${d}" fill="${YELLOW}" stroke="none" filter="url(#halo)"/><path d="${d}" fill="${YELLOW}" stroke="none"/>`;
-function glowLayer(v, p) {
-  const things = v.depth, near = (a, b) => b.body && Math.abs(b.x - a.x) < 160 && b.y - a.y < 220; // only bodies close in front are measured
+function glowLayer(v, p, over) {
+  const things = v.depth.concat(over), near = (a, b) => b.body && Math.abs(b.x - a.x) < 160 && b.y - a.y < 220; // only bodies close in front are measured
   let free = v.lamps.replace(/M[-\d.]+ [-\d.]+a2\.5 2\.5 0 1 0 5 0a2\.5 2\.5 0 1 0 -5 0z/g, '') + HEAD(p, 3.5), masks = '', hidden = '';
-  things.forEach((t, i) => {
+  v.depth.forEach((t, i) => {
     if (!t.lit) return;
     const lb = box(t.lit); let front = '';
     for (let j = i + 1; j < things.length && things[j].y - t.y < 220; j++) { const f = things[j]; if (near(t, f) && meets(lb, f.b || (f.b = box(f.body)))) front += f.body; }
@@ -65,7 +65,8 @@ const cache = new Map();
 // opts: { fresh: {id: 1}, jump: id, lift: true, epicRise: area or 'bridge' } for the reward screens
 export function scene(state, data, today, opts = {}) {
   const vs = villageState(state, data, today), built = bridged(state), up = alive(state, today), sideOf = id => id === 'bridge' || parseInt(id, 10) >= ISLE ? 1 : 0;
-  const halves = [0, 1].map(isle => { // each side is drawn again only when something on it has changed
+  let far; // drawn first: the bridge, or its fog, stands in front of the near shore's windows and outlines
+  const halves = [1, 0].map(isle => { // each side is drawn again only when something on it has changed
     const mine = i => (i < ISLE ? 0 : 1) === isle;
     const st = { isle, done: isle ? state.areasDone : Math.min(state.areasDone, ISLE), open: isle ? state.open : state.open.slice(0, ISLE), lv: [], alive: up, worn: {}, lit: {}, fresh: {}, epics: {}, sign: {} };
     vs.b.forEach((a, i) => {
@@ -77,23 +78,25 @@ export function scene(state, data, today, opts = {}) {
     if (opts.jump != null && sideOf(opts.jump) === isle) st.jump = opts.jump;
     if (opts.epicRise != null && sideOf(opts.epicRise) === isle) st.epicRise = opts.epicRise;
     if (opts.lift && mine(state.open[state.areasDone])) st.lift = true;
-    if (isle) st.bridge = built ? 'built' : 'fog';
-    return half(st, data);
-  });
+    st.bridge = built ? 'built' : 'fog';
+    const s = half(st, data, isle ? [] : far.depth.filter(d => d.y < 1060)); // nothing else over there reaches this far up
+    if (isle) far = s.v; else s.v.over = far;
+    return s;
+  }).reverse();
   const [n, f] = halves.map(h => h.v), all = k => n[k].concat(f[k]), [x, y, w, h] = f.vb;
   // both sides as one: what the screens place things by. Until the bridge is built the far side is only fog, so the map stops at the first shore; mist: the fog over the bridge
   const v = { areas: built ? Object.assign(n.areas.slice(), f.areas) : n.areas, clouds: built ? all('clouds') : n.clouds, plots: all('plots'), secrets: all('secrets'), epics: all('epics'), bridge: f.bridge, mist: f.mist, bank: f.clouds, cur: curArea(state),
     vb: built ? [x, 0, n.vb[2] - x, y + h] : n.vb };
   return { halves, v, vs, alive: up };
 }
-function half(st, data) {
+function half(st, data, over) {
   const key = JSON.stringify(st) + still();
   if (cache.has(key)) return cache.get(key);
   const v = hamlet(Object.assign({ groups: data.areas }, st)), lp = v.posts, B = v.vb; // a lamp post at each edge of an open area, unless a fog cloud in front would cover it; the signs keep off the same list
   const s = {
     v, base: blobUrl(svg(ground(v) + paths(v.ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air, B)),
     floor: blobUrl(svg(ground(v), B)), // the ground alone, under the town map: what a tapped building's patch stands on
-    night: blobUrl(svg(glowLayer(v, lp), B)),
+    night: blobUrl(svg(glowLayer(v, lp, over), B)),
     rise: v.rise.length ? blobUrl(svg(paths(v.rise), B)) : '',
     lift: v.lift.length ? blobUrl(svg(`<path d="${v.lift[0].d}" fill="${INK}" stroke="none"/><path d="${v.lift[1].d}" fill="${PAPER}" stroke="none"/>`, B)) : ''
   };
@@ -123,9 +126,9 @@ export function badge(b) {
 const shape = o => `<path d="${o.d}"${o.st === 'ln' || o.st === 'lb' ? ' fill="none"' : ''}/>`;
 const plain = ops => { let n = 0; return ops.filter(o => o.st === 'clip' ? (n++, false) : o.st === 'end' ? (n--, false) : !n && o.st !== 'raw'); }; // without crack marks and moving parts
 const bounds = ops => reach(ops.filter(o => typeof o.d === 'string').map(o => o.d).join(''));
-function inFront(v, id) { // what stands in front of a building hides its outline too
+function inFront(v, id) { // what stands in front of a building hides its outline too; v.over: the far side, drawn over the near one
   const P = v.parts[id], [x0, y0, x1, y1] = bounds(P.ops), b = [x0 - 10, y0 - 10, x1 + 10, y1 + 10]; // with its outline
-  return v.depth.slice(P.at + 1).filter(d => d.body && meets(b, boxOf(d, d.body))).map(d => d.body)
+  return v.depth.slice(P.at + 1).concat(v.over ? v.over.depth : []).filter(d => d.body && meets(b, boxOf(d, d.body))).map(d => d.body)
     .concat(v.plots.filter(p => p.sign && p.id !== id && v.parts[p.id] && v.parts[p.id].at > P.at).map(p => p.sign.d)).map(d => `<path d="${d}"/>`).join('');
 }
 const cut = (id, hide) => `<mask id="${id}" maskUnits="userSpaceOnUse" x="-3000" y="-500" width="5000" height="3500"><rect x="-3000" y="-500" width="5000" height="3500" fill="#fff" stroke="none"/><g fill="#000" stroke="#000">${hide}</g></mask>`;
@@ -172,7 +175,7 @@ export function live(v, sel, fx, px = 1) { // px: screen pixels to a map unit
     const snap = n => Math.round(n * px) / px, L = snap(x - 4), T = snap(y - 4);
     art = `${act ? `<style>${act.css}</style>` : ''}<clipPath id="patch"><rect x="${L}" y="${T}" width="${snap(x + w + 4) - L}" height="${snap(y + h + 4) - T}"/></clipPath><g clip-path="url(#patch)" style="--clock:-${(Date.now() / 1000 % 86400).toFixed(2)}s">${(v.env.match(/<style>[\s\S]*?<\/style>/g) || []).join('')}` +
       `${by(v.ops.slice(0, n0))}${opsSvg(P.ops.slice(0, base))}<g class="inplace">${opsSvg(P.ops.slice(base))}</g>${by(v.ops.slice(n1))}` +
-      `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>${v.air}</g>` +
+      `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>${v.air}${v.over ? by(v.over.ops) : ''}</g>` +
       `<g class="infront">${act ? act.back : ''}<g class="b-${sad ? fx : 'nudge'}" style="${foot}">${parts(body.slice(base), moves)}${act ? act.front : ''}</g>${shots}${fx === 'dust' ? dust(Math.round((b[0] + b[2]) / 2), Math.round(b[1] + 12)) : ''}</g>`;
   }
   const line = own.map(shape).join('');

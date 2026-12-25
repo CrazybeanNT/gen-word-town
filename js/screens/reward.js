@@ -34,7 +34,7 @@ export const epicEnd = {
     if (!e.won) return `<div class="scr g14">${head(label, e.steps ? 'The plot stirs' : 'Not this time', 34)}
       <div class="card pad" style="flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
         <div class="stamp y" style="font-size:${e.steps ? 40 : 64}px;line-height:76px">${e.steps || '?'}</div>
-        <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${e.steps ? 'Come back tomorrow' : bridge ? BRIDGE_TEST.pass + ' of ' + BRIDGE_TEST.words + ' right builds it · try again tomorrow' : 'Nothing was damaged · try again tomorrow'}</div></div>
+        <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${e.steps ? 'Come back tomorrow' : bridge ? BRIDGE_TEST.pass + ' of ' + BRIDGE_TEST.words + ' right lifts the fog · try again tomorrow' : 'Nothing was damaged · try again tomorrow'}</div></div>
       <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
     const s = scene(state, data, today, { epicRise: a });
     return `<div class="scr g14 scroll">${head(label, epicName(state, a), 34)}

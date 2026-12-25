@@ -570,7 +570,10 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   test('playthrough: all 1,000 words mastered, every area unlocks on a random pick, no Pick for words with < 2 synonyms', () => {
     const st = store.blank(), rnd = seeded(21), opened = [];
     let day = T, sessions = 0;
-    for (; day < T + 1500 && st.areasDone < data.areas.length; day++) {
+    let gate = 0; // the day the bridge test was ready
+    const over = () => data.words.every(w => sch.isMastered(st.words[w.w]) || (st.words[w.w] || {}).rl);
+    for (; day < T + 1500 && !(st.areasDone === data.areas.length && over()); day++) {
+      if (!gate && st.areasDone === data.areas.length) gate = day;
       for (let k = 0; k < 3; k++) {
         const run = S.startRun(st, data, day, rnd);
         for (const it of run.items) if (it.type !== 'realfake' || it.real) assert.ok(V.isOpen(st, data, data.byW[it.w].group), it.w + ' is still in the fog');
@@ -589,6 +592,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const left = data.words.filter(w => sch.status(st.words[w.w]) !== 'mastered').length;
     assert.ok(data.words.every(w => sch.isMastered(st.words[w.w]) || st.words[w.w].rl || data.areaOf[w.group] === 0), 'every word was mastered');
     assert.ok(V.villageState(st, data, day).b.slice(1).flat().every(b => b.level === 20), 'every building is full');
+    assert.ok(gate && gate < day, 'the bridge test comes before the last word is mastered');
     assert.ok(day - T < 135, 'as fast as before v55: ' + (day - T) + ' days');
     console.log('     all 20 areas after ' + (day - T) + ' days, ' + sessions + ' sessions (3 a day, 95% right); ' + left + ' words not mastered at the end (relapsed), title ' + X.titleAt(st.xp));
   });
@@ -1105,7 +1109,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   const Fx = await R('fx.js'), css = fs.readFileSync(path.join(__dirname, '../css/app.css'), 'utf8');
   test('town map: the picked building is ringed, and only a tap makes it move, over a hole in the image', () => {
     const st = store.blank(); masterAll(st, areaWords(0));
-    const { v } = Mp.scene(st, data, T), mill = v.plots.find(p => p.group === 'vert');
+    const { v } = Mp.scene(st, data, T).halves[0], mill = v.plots.find(p => p.group === 'vert');
     assert.ok(!/id="pin"/.test(Tn.render({ state: st, data, today: T })));
     const rest = Mp.live(v, mill.id, ''), own = Mp.live(v, mill.id, 0), actor = Mp.live(v, mill.id, 1), sad = Mp.live(v, mill.id, 'creak'), none = Mp.live(v, '', '');
     assert.ok(rest.ring.includes(Art.YELLOW) && rest.art === '' && !rest.hole && !/class="[^"]*(b-|m-)/.test(rest.ring));
@@ -1122,7 +1126,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       assert.ok(Math.min(hx * px - x, hy * px - y, x + w - (hx + hw) * px, y + h - (hy + hh) * px) >= 1, String(px));
     }
     ['infront', 'inplace', 'away'].forEach(n => assert.ok(css.includes(`animation:${n} ${ms / 1000}s`), n));
-    st.words[data.byGroup.vert[0].w].rl = 1; assert.ok(!Mp.scene(st, data, T).v.parts[mill.id].ops.some(o => o.m), 'the parts of a damaged building stay put');
+    st.words[data.byGroup.vert[0].w].rl = 1; assert.ok(!Mp.scene(st, data, T).halves[0].v.parts[mill.id].ops.some(o => o.m), 'the parts of a damaged building stay put');
   });
   // all 120 of an island, epics too, at each of the four sizes
   const threeActs = isle => {
@@ -1161,7 +1165,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   test('sounds: each kind of press has its own, a right answer chimes and one that makes a building whole gets the flourish', () => {
     const st = store.blank(), g = data.areas[0][0], ws = data.byGroup[g]; masterAll(st, ws);
     const ctx = (screen, x = {}) => Object.assign({ state: st, data, today: T, screen }, x), of = (screen, act, x) => Sx.sound(ctx(screen, x), act);
-    assert.deepStrictEqual(['tab', 'sail', 'btab', 'plot', 'fog', 'start', 'words', 'check', 'qclose', 'sound'].map(a => of('town', a)), ['tab', 'tab', 'tab', 'tok', 'tok', 'tap', 'tap', 'tap', 'tap', '']);
+    assert.deepStrictEqual(['tab', 'btab', 'plot', 'fog', 'start', 'words', 'check', 'qclose', 'sound'].map(a => of('town', a)), ['tab', 'tab', 'tok', 'tok', 'tap', 'tap', 'tap', 'tap', '']);
     assert.strictEqual(of('place', 'ans'), 'tap'); // the level test never says right or wrong
     const run = (phase, x = {}, i = 0) => ({ run: { i, items: [Object.assign({ w: ws[0].w, phase }, x), { w: ws[1].w }], answers: [] } });
     const says = (ok, grade, x) => { const c = ctx('play', run('done', x)); c.run.answers.push({ ok, g: grade }); return Sx.outcome(c, 'opt'); };
@@ -1252,11 +1256,12 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.strictEqual(Mp.nearestArea(as, 290, 210), 0);
     assert.strictEqual(Mp.nearestArea(as, 210, 500), 2);
   });
-  test('town zoom: between the whole island and 2x, and the map point under the fingers stays under them', () => {
+  test('town zoom: between the whole map and 2x, and the map point under the fingers stays under them', () => {
     const as = [{ i: 0, x: 100, y: 200, state: 'cur' }, { i: 1, x: 300, y: 200, state: 'fog' }, { i: 2, x: 200, y: 600, state: 'done' }];
-    assert.strictEqual(Mp.zoomLimit(0.1, 390, 600), Math.min(390 / Art.W, 600 / Art.H));
-    assert.strictEqual(Mp.zoomLimit(5, 390, 600), 2);
-    assert.strictEqual(Mp.zoomLimit(1.3, 390, 600), 1.3);
+    const vb = [0, 0, Art.W, Art.H];
+    assert.strictEqual(Mp.zoomLimit(0.1, 390, 600, vb), Math.min(390 / Art.W, 600 / Art.H));
+    assert.strictEqual(Mp.zoomLimit(5, 390, 600, vb), 2);
+    assert.strictEqual(Mp.zoomLimit(1.3, 390, 600, vb), 1.3);
     assert.deepStrictEqual(Mp.panZoom(as, [200, 400], 1, 2, [50, 0], [50, 0]), [225, 400, 2]);
     assert.deepStrictEqual(Mp.panZoom(as, [200, 400], 1, 1, [0, 0], [30, -20]), [170, 420, 1]); // a drag
     assert.deepStrictEqual(Mp.panZoom(as, [100, 600], 0.5, 0.5, [0, 0], [100, -100]), [100, 600, 0.5]); // clamped
@@ -1640,7 +1645,10 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual([st.words[w].rl, V.buildingInfo(st, data, g0, T + 1).worn], [0, 0]);
   });
 
-  const Ep = await R('epic.js');
+  const Ep = await R('epic.js'), { grow } = await R('data.js');
+  const hasFar = fs.existsSync(path.join(__dirname, '..', 'data', 'words-b.json'));
+  const farJson = hasFar ? { words: read('words-b.json'), groups: read('groups-b.json') } : require('../tools/stub-far.js')(); // made-up words stand in until the real file is merged
+  const data40 = grow(data, farJson.words, farJson.groups);
   const start = ctx => { const c = Object.assign({ today: T }, ctx); return Tn.goHtml(c, null) + Tn.moreHtml(c); }; // all that replaced the Practice page
   // plays a challenge round as the UI does: decide(run, i) says whether answer i is right. cut: close the app after that many answers and resume from the saved copies
   const reload = st => store.migrate(store.parseSave(JSON.stringify(st)));
@@ -1663,7 +1671,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     S.finish(run, st, data, day);
     return { st, run, e: Ep.settle(run, st, data, day) };
   };
-  const readyAt = (a, D = data) => { // the ones before it already built; on the second island, the whole first island and that one area
+  const readyAt = (a, D = data) => { // the ones before it already built; over the bridge, the whole first side and that one area
     const st = store.blank(), first = Math.min(a, 20); st.placement = { level: 2 }; st.open = [...Array(Math.min(a + 2, 20)).keys()].concat(a < 20 ? [] : [a]);
     for (const i of a < 20 ? [...Array(a + 1).keys()] : st.open) masterAll(st, D.areas[i].flatMap(g => D.byGroup[g]));
     V.updateAreas(st, D, T); for (let i = 0; i < first; i++) st.epics[i] = { won: true }; return st;
@@ -1762,7 +1770,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     masterAll(st, areaWords(2).slice(0, 46)); assert.deepStrictEqual([from(10, 2), from(10, 0)], [4, 6]); // the last few of an area leave room
     masterAll(st, areaWords(2)); V.updateAreas(st, data, T); assert.strictEqual(from(10, 0), 10); // while the next area waits to be picked
   });
-  test('fog: after the first area it lifts once every word is started, a placement word only once checked; an island ends only when it is mastered', () => {
+  test('fog: after the first area it lifts once every word is started, a placement word only once checked; the 20th readies the bridge test once every word so far is started', () => {
     const st = store.blank(); masterAll(st, a0.slice(0, 25)); V.updateAreas(st, data, T); V.chooseArea(st, 1);
     const ws = areaWords(1), ar = () => V.villageState(st, data, T).area(1);
     learn(st, ws.slice(0, 6)); assert.deepStrictEqual([V.fogText(ar()), ar().got, Tn.where(st, data)], ['44 new words until area 3', 6, 'Area 2 of 20 · 44 new words until area 3']);
@@ -1771,9 +1779,13 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     sch.grade(st.words[ws[49].w], false, 'gap', T); // checked and wrong: started all the same
     assert.deepStrictEqual([V.updateAreas(st, data, T), Tn.where(st, data)], [[2], 'Area 2 of 20 · choose the next']); assert.ok(V.choices(st).length);
     assert.strictEqual(Ep.epicState(st, data, 1, T), 'locked');
-    const last = store.blank(); last.open = data.areas.map((x, a) => a); last.areasDone = 19; masterAll(last, data.words); learn(last, [areaWords(4)[0], areaWords(19)[0]]);
-    assert.deepStrictEqual([V.updateAreas(last, data, T), Tn.where(last, data)], [[], 'Area 20 of 20 · 2 words to finish the island']);
-    masterAll(last, data.words); assert.deepStrictEqual(V.updateAreas(last, data, T), [20]);
+    const last = store.blank(); last.open = data.areas.map((x, a) => a); last.areasDone = 19; masterAll(last, data.words); delete last.words[areaWords(0)[7].w]; delete last.words[areaWords(19)[0].w]; // one in the first area, which only had to be half mastered
+    assert.deepStrictEqual([V.updateAreas(last, data, T), Tn.where(last, data), Ep.epicState(last, data, 'bridge', T)], [[], 'Area 20 of 20 · 2 new words until the bridge test', 'locked']);
+    learn(last, [areaWords(0)[7], areaWords(19)[0]]); // started is enough: mastered only the very last area asks for
+    assert.deepStrictEqual([V.updateAreas(last, data, T), Tn.where(last, data), Ep.epicState(last, data, 'bridge', T)], [[20], 'All 20 areas open · bridge test ready', 'ready']);
+    const end = store.blank(); end.open = [...Array(40).keys()]; end.areasDone = 39; masterAll(end, data40.words); learn(end, [areaWords(4)[0]]);
+    assert.deepStrictEqual([V.updateAreas(end, data40, T), V.fogText(V.villageState(end, data40, T).area(39))], [[], '1 word to finish the village']);
+    masterAll(end, data40.words); assert.deepStrictEqual(V.updateAreas(end, data40, T), [40]);
   });
   test('fog: the end screen counts words started towards the fog, and an area is complete only when mastered; so is a secret lot', () => {
     const st = store.blank(); masterAll(st, a0); V.updateAreas(st, data, T); V.chooseArea(st, 2);
@@ -1898,12 +1910,12 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   });
   test('epics: a damaged building darkens the built epic (no lights, no motion) until it is mended; it is never lost', () => {
     const { st } = win(epicReady(), 0);
-    const lit = Mp.scene(st, data, T).v;
+    const lit = Mp.scene(st, data, T).halves[0].v;
     assert.deepStrictEqual([lit.epics[0].built, lit.epics[0].dark], [true, false]);
     assert.ok(/class="ep0f"/.test(Art.opsSvg(lit.ops)));
     assert.ok(lit.depth.some(t => t.lit && t.body) && lit.depth.every(t => !/[<>]/.test(t.body))); // its bulbs join the night mask; its moving chairs stay out of it
     Object.assign(st.words[a0[3].w], { rl: 1, gp: 0 });
-    const dark = Mp.scene(st, data, T + 1).v;
+    const dark = Mp.scene(st, data, T + 1).halves[0].v;
     assert.deepStrictEqual([dark.epics[0].built, dark.epics[0].dark], [true, true]);
     assert.ok(!/ep0f/.test(Art.opsSvg(dark.ops)));
     assert.ok(dark.lit.length < lit.lit.length);
@@ -1914,7 +1926,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.strictEqual(Mp.scene(st, data, T + 1).v.epics[0].dark, false); // lit again the moment its area's last broken word is mended
   });
   test('epics: nothing of an epic shows before it is won: no drawing, name or line on the map, the card or behind the arrow', () => {
-    const E0 = Art.EPICS[0], st = epicReady(), v = Mp.scene(st, data, T).v, info = Tn.epicInfo(st, data, 0, T);
+    const E0 = Art.EPICS[0], st = epicReady(), v = Mp.scene(st, data, T).halves[0].v, info = Tn.epicInfo(st, data, 0, T);
     assert.ok(!/ep0[bf]/.test(Art.opsSvg(v.ops)));
     assert.deepStrictEqual(Object.keys(v.epics[0]).sort(), ['a', 'built', 'dark', 'x', 'y']);
     assert.strictEqual(Mp.epicName(st, 0), '');
@@ -1963,9 +1975,9 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   });
   test('epics: the win screen raises the epic on its own layer; the map draws it in place', () => {
     const { st } = win(epicReady(), 0);
-    const up = Mp.scene(st, data, T, { epicRise: 0 }).v;
+    const up = Mp.scene(st, data, T, { epicRise: 0 }).halves[0].v;
     assert.ok(/ep0f/.test(Art.opsSvg(up.rise)) && !/ep0f/.test(Art.opsSvg(up.ops)));
-    assert.ok(/ep0f/.test(Art.opsSvg(Mp.scene(st, data, T).v.ops)));
+    assert.ok(/ep0f/.test(Art.opsSvg(Mp.scene(st, data, T).halves[0].v.ops)));
   });
   await test('epics: every epic stands clear: no fog cloud is drawn over it, even with every other area still in fog', () => {
     const cell = b => [(Art.CELLS[b][0] + Art.CELLS[b][1]) / 2 * Art.STEP, (Art.CELLS[b][1] - Art.CELLS[b][0]) / 2 * Art.STEP];
@@ -1982,16 +1994,14 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     });
   });
 
-  // the second island's words and art are loaded only once the first island is complete
-  const { grow } = await R('data.js'), crypto = require('crypto'), fx = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v39.json'), 'utf8'));
-  const hasFar = fs.existsSync(path.join(__dirname, '..', 'data', 'words-b.json'));
-  const farJson = hasFar ? { words: read('words-b.json'), groups: read('groups-b.json') } : require('../tools/stub-far.js')(); // made-up words stand in until the real file is merged
-  const data40 = grow(data, farJson.words, farJson.groups), PORT = V.PORT, ISLE = V.ISLE;
+  // the far side's words and art are loaded only when the bridge is near
+  const crypto = require('crypto'), fx = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v39.json'), 'utf8'));
+  const PORT = V.PORT, ISLE = V.ISLE;
   const sha = x => crypto.createHash('sha1').update(JSON.stringify(x)).digest('hex');
   const mem = raw => ({ d: { [store.KEY]: raw }, getItem(k) { return this.d[k] ?? null; }, setItem(k, v) { this.d[k] = v; }, removeItem(k) { delete this.d[k]; } });
   // the marks on moving parts split a run of thin lines into several paths: joined up again, they must be the lines v39 drew
   const asDrawn = ops => ops.reduce((l, { m, ...o }) => { const p = l[l.length - 1]; if (p && p.st === o.st && p.q === o.q && ['sh', 'ln', 'lb', 'k', 'p'].includes(o.st)) p.d += o.d; else l.push(o); return l; }, []);
-  const drawn = v => { const o = Object.assign({}, v); delete o.isle; delete o.vb; delete o.parts; o.ops = asDrawn(o.ops); return sha(o); }; // v39 drew one island and said nothing of which, nor listed each building's own drawing
+  const drawn = v => { const o = Object.assign({}, v); for (const k of ['isle', 'vb', 'bridge', 'mist', 'over']) delete o[k]; delete o.parts; o.ops = asDrawn(o.ops); return sha(o); }; // v39 drew one island and said nothing of which or of a bridge, nor listed each building's own drawing
   const beside = (a, b) => Math.abs(Art.CELLS[a][0] - Art.CELLS[b][0]) === 1 && Math.abs(Art.CELLS[a][1] - Art.CELLS[b][1]) === 1;
   const playOn = (st, D, day, rnd, acc = 0.95) => { // one session as the app runs it, then the next area picked if one waits
     const run = S.startRun(st, D, day, rnd); run.ready = Ep.readyAreas(st, D, day);
@@ -2029,8 +2039,8 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     let went; Tn.act.choose({ state: st, data, go: (n, p) => { went = [n, p.n, p.sel]; } });
     assert.deepStrictEqual(went, ['unlock', 2, -1]);
     st.open.push(ready[0]); assert.notStrictEqual(Tn.next({ state: st, data, today: T }).act, 'choose');
-    const all = Object.assign(store.blank(), { open: Array.from({ length: 20 }, (x, i) => i), areasDone: 20 });
-    assert.ok(Tn.next({ state: all, data: data40, today: T }).act === 'choose' && Tn.next({ state: all, data, today: T }).act !== 'choose'); // the landing across the water, once its words are loaded
+    const all = Object.assign(store.blank(), { open: Array.from({ length: 20 }, (x, i) => i), areasDone: 20 }), won = Object.assign(store.blank(), all, { epics: { bridge: { won: true, t: T } } }), n = (s, d) => Tn.next({ state: s, data: d, today: T });
+    assert.deepStrictEqual([n(all, data).act, n(all, data).a, n(won, data40).act], ['epic', 'bridge', 'choose']); assert.ok(!['choose', 'epic'].includes(n(won, data).act)); // over the bridge once its words are loaded
   });
   test('fog: a building that moves takes nothing from the clouds or anything else that reaches into its corner of the map', () => {
     const real = d => { // the bounds by walking along each path
@@ -2089,9 +2099,9 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const main = fs.readFileSync(path.join(__dirname, '../js/main.js'), 'utf8'); assert.ok(main.includes("ctx.screen = SCREENS[name] ? name : 'town'") && main.includes("ctx.run ? 'play' : ctx.state.placement ? 'town' : 'placeIntro'"));
     const js = path.join(__dirname, '../js'); for (const f of fs.readdirSync(js, { recursive: true }).filter(f => f.endsWith('.js'))) assert.ok(!/go\('home'\)|home\.js/.test(fs.readFileSync(path.join(js, f), 'utf8')), f);
   });
-  test('fog: a picked one is outlined round its whole cloud, and it is that area\'s cloud, on both islands', () => {
+  test('fog: a picked one is outlined round its whole cloud, and it is that area\'s cloud, on both sides', () => {
     for (const isle of [0, 1]) {
-      const st = store.blank(); if (isle) { st.open = Array.from({ length: 20 }, (x, i) => i).concat(PORT); st.areasDone = 20; }
+      const st = store.blank(); if (isle) { st.open = Array.from({ length: 20 }, (x, i) => i).concat(PORT); st.areasDone = 20; st.epics.bridge = { won: true }; }
       const v = Mp.scene(st, data40, T).v, fogs = v.areas.filter(A => A.state === 'fog');
       assert.strictEqual(fogs.length, 19);
       for (const A of fogs) {
@@ -2166,11 +2176,10 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       const now = S.plan(st, data, meta.day, seeded(7)).items.filter(it => it.type !== 'realfake'); assert.ok(now.length >= 10 && now.every(it => V.isOpen(st, data, data.byW[it.w].group)), k + ': a full session, none of it from the fog');
       const old = S.startRun(st, data, meta.day, seeded(7), JSON.parse(JSON.stringify(meta.plan))), copy = store.load(mem(save)); while (old.i < old.items.length) { S.answerItem(old, copy, true); old.i++; }
       assert.ok(S.finish(old, copy, data, meta.day).xp.total > 0, k + ': a session planned by the old rules still finishes');
-      const s = Mp.scene(st, data, meta.day);
-      assert.strictEqual(s.v.isle, 0); assert.strictEqual(drawn(s.v), meta.scene, k + ': the town is drawn as v39 drew it, its mended buildings as whole ones');
-      assert.ok(!/Sail/.test(Tn.render({ state: st, data, today: meta.day })), 'no way across yet');
+      const s = Mp.scene(st, data, meta.day), [near, far] = s.halves.map(h => h.v);
+      assert.ok(!V.bridged(st) && !s.v.bridge && !far.land && !far.plots.length, 'the bridge and all past it are in fog'); assert.strictEqual(drawn(near), meta.scene, k + ': the town is drawn as v39 drew it, its mended buildings as whole ones');
       V.updateAreas(st, data, meta.day); // on opening the village: every word of its area is already started
-      assert.strictEqual(Tn.where(st, data), k === 'mid' ? 'Area 8 of 20 · choose the next' : meta.where, k);
+      assert.strictEqual(Tn.where(st, data), k === 'mid' ? 'Area 8 of 20 · choose the next' : 'All 20 areas open · bridge test ready', k);
     }
   });
   test('old saves: area 2 just opened under the old rule, words mastered in the fog, a session half done: nothing is lost and it plays on; a waiting pick stays', () => {
@@ -2183,7 +2192,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual([st2.open, st2.areasDone], [[0, 3], 1]); assert.ok(Object.keys(st.words).every(w => st2.words[w].seen));
     const wait = store.blank(); masterAll(wait, a0.slice(0, 25)); wait.areasDone = 1; V.updateAreas(wait, data, T); assert.deepStrictEqual([wait.areasDone, V.choices(wait)], [1, [1, 2, 3, 4]]);
   });
-  test('old saves: a building an older version mended in gold draws as one never damaged, on both islands', () => {
+  test('old saves: a building an older version mended in gold draws as one never damaged, on both sides', () => {
     const { save, meta } = fx.saves.all, st = store.load(mem(save)), never = JSON.parse(save), rec = (s, w) => s.words[w.w] || {};
     const gilt = data.groups.map(g => g.id).filter(g => data.byGroup[g].some(w => rec(st, w).gold) && !data.byGroup[g].some(w => rec(st, w).rl));
     assert.ok(gilt.length > 5, 'the save holds mended buildings');
@@ -2195,11 +2204,11 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       const ids = d => Art.familyLandmarkPicture(g, d).replace(/wtc\d+/g, 'id'); // each drawing numbers its own clip paths
       assert.strictEqual(ids({ lv: b.level, worn: 2, gold: 3 }), ids({ lv: b.level, worn: 2 }), g + ', broken again');
     }
-    assert.strictEqual(drawn(Mp.scene(st, data, meta.day).v), drawn(Mp.scene(never, data, meta.day).v));
+    assert.strictEqual(drawn(Mp.scene(st, data, meta.day).halves[0].v), drawn(Mp.scene(never, data, meta.day).halves[0].v));
     const every = Object.fromEntries(data40.areas.flatMap((a, i) => a.map((g, k) => [i + '-' + k, 3])));
     for (const isle of [0, 1]) {
       const town = { isle, done: 40, open: [...Array(40).keys()], groups: data40.areas };
-      assert.strictEqual(sha(Art.hamlet(Object.assign({ gold: every }, town))), sha(Art.hamlet(town)), 'island ' + (isle + 1));
+      assert.strictEqual(sha(Art.hamlet(Object.assign({ gold: every }, town))), sha(Art.hamlet(town)), 'side ' + (isle + 1));
     }
   });
   test('old saves: a hand-written save of the v39 shape loads with every field kept, and plays on', () => {
@@ -2215,7 +2224,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     for (const w of Object.keys(before.words)) assert.ok(st.words[w], w + ' is still there');
     store.save(st, ls); assert.deepStrictEqual(store.load(ls), st);
   });
-  test('first island: every area keeps its place, name, families and drawing from v39, whatever is loaded', () => {
+  test('first side: every area keeps its place, name, families and drawing from v39, whatever is loaded', () => {
     assert.deepStrictEqual(Art.CELLS.slice(0, ISLE), fx.cells);
     assert.deepStrictEqual(Art.AREAS.slice(0, ISLE).map(A => [A.name, A.sec, A.land, A.meaning, A.hint, A.secret]), fx.areas);
     assert.deepStrictEqual([Art.AREA_GROUPS.slice(0, ISLE), data.areas, data40.areas.slice(0, ISLE)], [fx.groups, fx.groups, fx.groups]);
@@ -2223,9 +2232,9 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const sts = { fresh: {}, cur: { done: 0, cur: [20, 12, 7, 3, 1], groups }, done5: { done: 5, open, cur: [20, 15, 10, 5, 0], groups, alive: true }, done20: { done: 20, groups },
       worn: { done: 12, open, groups, worn: { '0-0': 1, '3-2': 3, '4-4': 5 }, epics: { 0: 'lit', 3: 'dark' }, alive: true } };
     for (const k in sts) assert.strictEqual(drawn(Art.hamlet(sts[k])), fx.draw[k], k);
-    for (const k of ['mid', 'all']) assert.strictEqual(drawn(Mp.scene(store.load(mem(fx.saves[k].save)), data40, fx.saves[k].meta.day).v), fx.saves[k].meta.scene, k + ' with the second island loaded');
+    for (const k of ['mid', 'all']) assert.strictEqual(drawn(Mp.scene(store.load(mem(fx.saves[k].save)), data40, fx.saves[k].meta.day).halves[0].v), fx.saves[k].meta.scene, k + ' with the far side loaded');
   });
-  test('first island: with the second island loaded, sessions, choices and unlock rules are the same until the first is complete', () => {
+  test('first side: with the far side loaded, sessions, choices and unlock rules are the same until the first is complete', () => {
     const { save, meta } = fx.saves.mid, st = store.load(mem(save)), rnd = seeded(9), mix = (D, day) => S.plan(st, D, day, seeded(day)).items.map(i => i.type === 'realfake' && !i.real ? 'fake' : i.type + ' ' + i.w); // which made-up word is shown may differ
     for (let d = meta.day; d < meta.day + 40; d++) {
       assert.deepStrictEqual(mix(data40, d), mix(data, d), 'day ' + d);
@@ -2235,17 +2244,17 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.ok(st.areasDone > 7 && st.areasDone < ISLE, 'areas done: ' + st.areasDone);
     assert.strictEqual(V.needOf(0, 50), 25); assert.strictEqual(V.needOf(PORT, 50), 50);
   });
-  test('map speed: drawing the first island lays out and draws nothing of the second, loaded or not', () => {
+  test('map speed: drawing the first side lays out and draws nothing of the far one, loaded or not', () => {
     const st = store.load(mem(fx.saves.mid.save)), day = fx.saves.mid.meta.day;
-    const t0 = Date.now(), a = Mp.scene(st, data, day, { fresh: { '0-0': 1 } }).v, t1 = Date.now(), b = Mp.scene(st, data40, day, { fresh: { '0-1': 1 } }).v, t2 = Date.now(); // fresh: so neither comes from the scene cache
+    const t0 = Date.now(), a = Mp.scene(st, data, day, { fresh: { '0-0': 1 } }).halves[0].v, t1 = Date.now(), b = Mp.scene(st, data40, day, { fresh: { '0-1': 1 } }).halves[0].v, t2 = Date.now(); // fresh: so neither comes from the scene cache
     assert.deepStrictEqual([b.ops.length, b.plots.length, b.areas.length, b.clouds.length, b.depth.length], [a.ops.length, a.plots.length, 20, a.clouds.length, a.depth.length]);
     assert.ok(b.plots.every(p => p.a < ISLE) && b.areas.every(A => A.i < ISLE) && b.epics.every(e => e.a < ISLE));
-    assert.ok(t2 - t1 < (t1 - t0) * 1.5 + 150, 'with the second island loaded: ' + (t2 - t1) + ' ms, without: ' + (t1 - t0) + ' ms');
+    assert.ok(t2 - t1 < (t1 - t0) * 1.5 + 150, 'with the far side loaded: ' + (t2 - t1) + ' ms, without: ' + (t1 - t0) + ' ms');
     const far = Art.hamlet({ isle: 1, done: 20, open: st.open.concat([...Array(40).keys()].filter(i => !st.open.includes(i)).slice(0, 20 - st.open.length)), groups: data40.areas });
-    assert.ok(far.plots.length === 0 && !far.env && far.ops.length <= 40 && far.areas.filter(Boolean).every(A => A.state === 'fog'), 'the second island in fog is only its clouds');
-    console.log('     first island drawn in ' + (t1 - t0) + ' ms, ' + (t2 - t1) + ' ms with the second island loaded');
+    assert.ok(far.plots.length === 0 && !far.env && far.ops.length <= 40 && far.areas.filter(Boolean).every(A => A.state === 'fog'), 'the far side in fog is only its clouds');
+    console.log('     first side drawn in ' + (t1 - t0) + ' ms, ' + (t2 - t1) + ' ms with the far side loaded');
   });
-  await test('loading: the second island\'s words and art are fetched only when needed, kept by the worker once fetched, and no audio is ever precached', async () => {
+  await test('loading: the far side\'s words and art are fetched only when needed, kept by the worker once fetched, and no audio is ever precached', async () => {
     const root = path.join(__dirname, '..'), src = f => fs.readFileSync(path.join(root, f), 'utf8'), sw = src('sw.js'), shell = /const SHELL = \[([\s\S]*?)\];/.exec(sw)[1], far = ['data/words-b.json', 'data/groups-b.json', 'js/art2.js'];
     for (const f of far) assert.ok(!shell.includes(f) && !src('index.html').includes(f.split('/')[1]), f + ' is not part of the first download');
     assert.ok(!shell.includes('audio/') && !src('index.html').includes('audio/'));
@@ -2267,17 +2276,24 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual(later.put, []);
   });
 
-  test('second island: 20 areas in a block of 5 by 4, none beside the first island, reached only when the first is complete, through one landing area', () => {
+  // a save at the bridge test: all 20 areas open, every word started, and nothing past them
+  const atBridge = () => { const st = store.blank(); st.placement = { level: 2 }; st.open = [...Array(ISLE).keys()]; learn(st, data.words); st.areasDone = ISLE - 1; assert.deepStrictEqual(V.updateAreas(st, data, T), [ISLE]); return st; };
+  const missing = n => (run, i) => i >= n; // the first n answers wrong
+  const farNames = Art.AREAS.slice(ISLE).map(A => A.name).concat(Art.BRIDGE.name, Art.BRIDGE.line, data40.areas.slice(ISLE).flat().map(g => Art.BNAME[g]).filter(Boolean)), bare = (html, what, but) => farNames.forEach(x => assert.ok(x === but || !html.includes(esc(x)), what + ' shows ' + x));
+  test('far side: 20 areas in a block of 5 by 4, none beside the first side, reached only over the bridge, through one area', () => {
     const far = Art.CELLS.slice(ISLE), near = Art.CELLS.slice(0, ISLE);
     assert.deepStrictEqual([Art.CELLS.length, Art.AREAS.length, new Set(Art.CELLS.map(String)).size, new Set(Art.AREAS.map(A => A.land)).size, new Set(Art.AREAS.map(A => A.name)).size], [40, 40, 40, 40, 40]);
     assert.ok(Art.AREAS.every((A, a) => A.isle === (a < ISLE ? 0 : 1) && A.hint && A.meaning && A.plots.length === 5));
     for (let a = ISLE; a < 40; a++) { assert.ok(!near.some((c, b) => beside(a, b)), 'area ' + (a + 1)); const n = far.filter((c, i) => beside(a, ISLE + i)).length; assert.ok(n >= 2 && n <= 4, 'area ' + (a + 1) + ' has ' + n + ' neighbours'); }
-    const v = Art.hamlet({ isle: 1, done: 40, open: [...Array(40).keys()], groups: data40.areas }), B = v.vb;
-    for (const A of v.areas.filter(Boolean)) assert.ok(A.x - 155 >= B[0] + 40 && A.x + 155 <= B[0] + B[2] - 40 && A.y - 85 >= B[1] + 100 && A.y + 85 <= B[1] + B[3] - 40, A.name + ' lies inside the picture');
+    const v = Art.hamlet({ isle: 1, done: 40, open: [...Array(40).keys()], groups: data40.areas, bridge: 'built' }), B = v.vb;
+    for (const A of v.areas.filter(Boolean)) assert.ok(A.x - 155 >= B[0] + 40 && A.x + 155 <= B[0] + B[2] - 40 && A.y - 85 >= B[1] + 40 && A.y + 85 <= B[1] + B[3] - 40, A.name + ' lies inside the picture');
+    const b = Mp.reach(v.depth[v.parts.bridge.at].body); assert.ok(b[0] > B[0] && b[1] > B[1] && b[2] < B[0] + B[2] && b[3] < B[1] + B[3], 'the bridge lies inside the picture');
     const st = store.blank(); st.open = [...Array(19).keys()]; st.areasDone = 19;
-    assert.ok(!V.choices(st, data40).some(a => a >= ISLE)); // one area of the first island still to open
-    st.open.push(19); assert.deepStrictEqual(V.choices(st, data40), []); // and it is not finished
-    st.areasDone = 20;
+    assert.ok(!V.choices(st, data40).some(a => a >= ISLE)); // one area of the first side still to open
+    st.open.push(19); assert.deepStrictEqual(V.choices(st, data40), []);
+    st.areasDone = 20; assert.deepStrictEqual(V.choices(st, data40), [], 'not before the bridge');
+    V.chooseArea(st, PORT, data40); assert.strictEqual(st.open.length, 20);
+    st.epics.bridge = { won: true, t: T };
     assert.deepStrictEqual([V.choices(st, data40), V.choices(st, data), V.choices(st)], [[PORT], [], []]);
     V.chooseArea(st, 30, data40); assert.strictEqual(st.open.length, 20);
     V.chooseArea(st, PORT, data40); assert.deepStrictEqual([st.open[20], V.choices(st, data40)], [PORT, []]);
@@ -2285,56 +2301,104 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.ok(next.length >= 2 && next.every(a => a >= ISLE && beside(a, PORT)));
     st.open = [...Array(40).keys()]; st.areasDone = 40; assert.deepStrictEqual(V.choices(st, data40), []);
   });
-  test('second island: a save with all 20 areas done is offered the landing, looks first, confirms, and lands on the new island with nothing of it given away', () => {
-    const { save, meta } = fx.saves.all, st = store.load(mem(save)), day = meta.day, ctx = { state: st, data, today: day, p: { n: 20 }, save() {}, render() {} };
-    assert.ok(Rw.unlock.render(ctx, ctx.p).includes('Island complete') && start(ctx).includes('All 20 areas complete')); // before its files have loaded: as v39
+  test('bridge test: ready once all 20 areas are open and every word in them is started; one word from each, 18 right to pass, one try a game day', () => {
+    const early = atBridge(); early.areasDone = 19; delete early.words[areaWords(8)[3].w]; V.updateAreas(early, data, T);
+    assert.deepStrictEqual([Ep.epicState(early, data, 'bridge', T), Tn.bridgeFog(early, data, T).note, Tn.bridgeFog(early, data, T).act], ['locked', '1 new word until the bridge test', '']);
+    const two = store.blank(); two.open = [0, 1]; two.areasDone = 1; assert.strictEqual(Tn.bridgeFog(two, data, T).note, '2 of 20 areas open · open them all for the bridge test');
+    const st = atBridge(), fog = Tn.bridgeFog(st, data, T), N = d => Tn.next({ state: st, data, today: d });
+    assert.ok(/data-act="epic" data-a="bridge"/.test(fog.act) && fog.note === 'Bridge test · 18 of 20 right lifts it'); assert.deepStrictEqual([N(T).act, N(T).a, N(T).label], ['epic', 'bridge', 'Bridge test']);
+    for (const seed of [1, 2, 3]) { const run = Ep.startEpic(st, data, 'bridge', T, seeded(seed)); assert.strictEqual(run.items.length, 20); assert.strictEqual(new Set(run.items.map(it => data.areaOf[data.byW[it.w].group])).size, 20, 'one from each area'); }
+    const lost = round(reload(st), 'bridge', T, missing(3));
+    assert.deepStrictEqual([lost.e.won, lost.st.epics.bridge, lost.run.answers.length], [false, { won: false, t: T }, 3]); // the third miss ends it
+    assert.deepStrictEqual([Ep.epicState(lost.st, data, 'bridge', T), Ep.epicState(lost.st, data, 'bridge', T + 1), V.total(lost.st, data), V.choices(lost.st, data40)], ['wait', 'ready', 20, []]);
+    assert.ok(!Tn.bridgeFog(lost.st, data, T).act && /again tomorrow/.test(Tn.bridgeFog(lost.st, data, T).note) && Tn.next({ state: lost.st, data, today: T }).a !== 'bridge');
+    assert.ok(Rw.epicEnd.render({ state: lost.st, data, today: T, reward: { epic: lost.e } }).includes('18 of 20 right'));
+    const passed = round(lost.st, 'bridge', T + 1, missing(2), 7); // the app closed halfway
+    assert.deepStrictEqual([passed.e.won, passed.st.epics.bridge, passed.run.answers.length, V.bridged(passed.st)], [true, { won: true, t: T + 1 }, 20, true]);
+    assert.deepStrictEqual([Ep.epicState(passed.st, data, 'bridge', T + 9), V.choices(passed.st, data40)], ['built', [PORT]]);
+    const end = Rw.epicEnd.render({ state: passed.st, data, today: T + 1, reward: { epic: passed.e } }); assert.ok(end.includes(esc(Art.BRIDGE.name)) && end.includes('Epic built · the bridge') && end.includes('class="rise epic"'));
+  });
+  test('bridge: in fog with all past it until the test is passed; then the bridge is clear and each far area keeps its fog until it is opened', () => {
+    const st = atBridge(), two = store.blank(); two.open = [0, 1]; two.areasDone = 1;
+    for (const s0 of [store.blank(), two, st]) for (const D of [data, data40]) {
+      const s = Mp.scene(s0, D, T), far = s.halves[1].v, html = Tn.render({ state: s0, data: D, today: T, p: {} });
+      assert.ok(!s.v.bridge && !far.parts.bridge && !far.land && !far.env && !far.plots.length && !far.secrets.length && !far.epics.length && !far.posts.length, 'nothing over there is drawn');
+      assert.ok(far.areas.filter(Boolean).every(A => A.state === 'fog'));
+      assert.ok(far.mist.length >= 9 && s.v.areas.length === ISLE && s.v.vb[0] === 0, 'the map ends at the first shore');
+      bare(html, 'the map');
+      const o = Mp.fogRing(s.halves[1].v, 'bridge', true); assert.ok(o.ring && o.art);
+      bare(JSON.stringify(Tn.bridgeFog(s0, D, T)), 'the card');
+    }
+    st.epics.bridge = { won: true, t: T };
+    const s = Mp.scene(st, data40, T), far = s.halves[1].v, html = Tn.render({ state: st, data: data40, today: T, p: {} });
+    assert.ok(s.v.bridge && far.parts.bridge && !far.mist.length && far.land);
+    assert.deepStrictEqual([s.v.areas.filter(A => A.state === 'fog').length, far.plots.length], [20, 0], 'all 20 far areas are still in fog');
+    bare(html.split(esc(Art.BRIDGE.name)).join(''), 'the map');
+    V.chooseArea(st, PORT, data40); const on = Mp.scene(st, data40, T);
+    assert.deepStrictEqual([on.v.areas[PORT].state, on.v.areas.filter(A => A.state === 'fog').length, on.v.plots.filter(p => p.a >= ISLE).length], ['cur', 19, 5]);
+    const rise = Mp.scene(Object.assign(reload(st), { open: st.open.slice(0, ISLE) }), data40, T, { epicRise: 'bridge' }).halves[1]; assert.ok(rise.rise && rise.lift, 'the reward screen lifts the fog off the bridge');
+  });
+  test('bridge: 20 areas and 100 plots are counted until it is built, then 40 and 200; an old save already over there has it; export and import keep it', () => {
+    const st = atBridge(), n = (s, D) => [V.total(s, D), +/of (\d+)<\/span><\/button>/.exec(St.render({ state: s, data: D, today: T }))[1]]; // the app holds only the first 20 areas until then
+    assert.deepStrictEqual(n(st, data), [20, 100]); assert.strictEqual(V.total(st, data40), 20);
+    const built = reload(st); built.epics.bridge = { won: true, t: T }; assert.deepStrictEqual(n(built, data40), [40, 200]);
+    const old = reload(st); old.open.push(PORT); old.areasDone = 20; delete old.epics.bridge; // from before the bridge
+    assert.ok(V.bridged(old) && Mp.scene(old, data40, T).v.bridge && Ep.epicState(old, data40, 'bridge', T) === 'built'); assert.deepStrictEqual([V.total(old, data40), V.curArea(old)], [40, PORT]);
+    assert.ok(Mp.scene(old, data40, T).v.areas.filter(A => A.state === 'fog').length === 19 && Tn.next({ state: old, data: data40, today: T }).a !== 'bridge');
+    for (const s of [st, built, old, round(reload(st), 'bridge', T, missing(3)).st]) { const back = reload(s), ls = mem(null); store.save(s, ls); assert.deepStrictEqual([back, store.load(ls)], [JSON.parse(JSON.stringify(s)), JSON.parse(JSON.stringify(s))]); assert.strictEqual(V.bridged(back), V.bridged(s)); }
+    assert.strictEqual(Tn.where(built, data, T), 'Go online once to load the next areas');
+  });
+  test('bridge: a save with all 20 areas mastered still takes the test, then chooses to go over, with nothing given away', () => {
+    const { save, meta } = fx.saves.all, day = meta.day, ctx = { data, today: day, p: { n: 20 }, save() {}, render() {} };
+    ctx.state = store.load(mem(save)); assert.ok(start(ctx).includes('Bridge test') && !V.choices(ctx.state, data40).length);
+    const st = ctx.state = round(ctx.state, 'bridge', day).st; assert.ok(V.bridged(st));
     ctx.data = data40; P.creditFar(st, data40, day);
     const credited = data40.words.filter(w => data40.areaOf[w.group] >= ISLE && w.lvl < st.placement.level);
     assert.ok(credited.length > 0 && credited.every(w => sch.status(st.words[w.w]) === 'known') && st.placement.far === 1);
     const n = Object.keys(st.words).length; P.creditFar(st, data40, day + 1); assert.strictEqual(Object.keys(st.words).length, n, 'credited once');
-    assert.ok(start(ctx).includes('Area 20 of 20 · choose the next'));
-    const names = Art.AREAS.slice(ISLE).map(A => A.name), secrets = names.concat(data40.areas.slice(ISLE).flat().map(g => Art.BNAME[g]).filter(Boolean)), bare = (html, what) => secrets.forEach(x => assert.ok(!html.includes(esc(x)), what + ' shows ' + x));
+    assert.ok(start(ctx).includes('Area 20 of 40 · choose the next'));
     const html = Rw.unlock.render(ctx, ctx.p);
-    assert.ok(html.includes('Across the water') && html.includes(esc(Art.AREAS[PORT].hint)) && /data-act="pick" disabled/.test(html) && (html.match(/data-act="look"/g) || []).length === 2); bare(html, 'the choice');
+    assert.ok(html.includes(esc(Art.AREAS[PORT].hint)) && /data-act="pick" disabled/.test(html) && (html.match(/data-act="look"/g) || []).length === 2); bare(html, 'the choice');
     Rw.unlock.act.pick(ctx, {}); assert.strictEqual(st.open.length, 20, 'nothing chosen before a look');
     ctx.p.sel = PORT; assert.ok(!/data-act="pick" disabled/.test(Rw.unlock.render(ctx, ctx.p)));
     Rw.unlock.act.pick(ctx, {}); assert.deepStrictEqual([st.open.length, st.open[20], V.curArea(st)], [21, PORT, PORT]);
     const lifted = Rw.unlock.render(ctx, ctx.p);
-    assert.ok(lifted.includes('Fog lifted') && lifted.includes('A new island') && lifted.includes(esc(Art.AREAS[PORT].name)) && lifted.includes('Area 20 of 40 · '));
-    const s = Mp.scene(st, data40, day), other = names.filter(x => x !== Art.AREAS[PORT].name);
-    assert.deepStrictEqual([s.v.isle, s.v.areas[PORT].state, s.v.areas.filter(A => A && A.state === 'fog').length, s.v.plots.length], [1, 'cur', 19, 5]);
-    assert.ok(s.v.plots.every(p => !p.built), 'its plots are empty until a word is mastered');
+    assert.ok(lifted.includes('Fog lifted') && lifted.includes('Over the bridge') && lifted.includes(esc(Art.AREAS[PORT].name)) && lifted.includes('Area 20 of 40 · '));
+    const s = Mp.scene(st, data40, day), mineP = s.v.plots.filter(p => p.a >= ISLE);
+    assert.deepStrictEqual([mineP.length, mineP.some(p => p.built), s.v.areas.filter(A => A.state === 'done').length], [5, false, 20]); // empty until a word is mastered; the first side is all still there
     const home = start(ctx), town = Tn.render(ctx);
-    assert.ok(home.includes('Area 21 of 40 · 50 new words until area 22') && /data-act="sail"/.test(town));
-    other.forEach(x => assert.ok(!home.includes(esc(x)) && !town.includes(esc(x)), x));
-    assert.strictEqual(Mp.scene(st, data40, day, { isle: 0 }).v.areas.filter(A => A.state === 'done').length, 20); // the first island is still all there
+    assert.ok(home.includes('Area 21 of 40 · 50 new words until area 22'));
+    Art.AREAS.slice(ISLE).map(A => A.name).filter(x => x !== Art.AREAS[PORT].name).forEach(x => assert.ok(!home.includes(esc(x)) && !town.includes(esc(x)), x));
+    for (const h of [html, lifted, home, town]) assert.ok(!/\bisland|across the water|\blanding|\bsail\b/i.test(h.replace(/<style>[\s\S]*?<\/style>/g, '')), 'one map, one village');
     const fresh = S.plan(st, data40, day, seeded(5)).items.filter(i => i.type === 'intro'), mine = new Set(data40.areas[PORT].flatMap(g => data40.byGroup[g]).map(w => w.w));
-    assert.ok(fresh.length > 0 && fresh.every(i => mine.has(i.w)), 'new words come from the landing area');
+    assert.ok(fresh.length > 0 && fresh.every(i => mine.has(i.w)), 'new words come from the first far area');
     const rnd = seeded(41); let d = day, opened = [];
     for (; d < day + 400 && st.areasDone < 23; d++) for (let k = 0; k < 3; k++) opened.push(...playOn(st, data40, d, rnd).opened);
     assert.deepStrictEqual(opened, [21, 22, 23]); assert.ok(st.open.slice(20).every(a => a >= ISLE));
     const was = JSON.parse(save); for (const w of Object.keys(was.words)) assert.ok(st.words[w] && st.words[w].n >= was.words[w].n, w); // nothing of the old save lost on the way
     assert.ok(st.xp > was.xp && Object.keys(was.seals).every(g => st.seals[g] === was.seals[g]) && Object.keys(was.epics).every(a => st.epics[a].won >= was.epics[a].won));
-    const back = store.migrate(store.parseSave(JSON.stringify(st))); assert.deepStrictEqual(back, st);
+    assert.deepStrictEqual(reload(st), st);
     assert.ok(Rw.city.render({ state: st, data: data40, today: d, reward: playOn(st, data40, d, rnd) }).includes('of 40'));
-    console.log('     three areas of the second island done ' + (d - day) + ' days after landing');
+    console.log('     three far areas done ' + (d - day) + ' days after crossing');
   });
-  test('playthrough: a new player goes through all 40 areas, the second island loading when the first is complete; every pick is beside an open area', () => {
-    const st = store.blank(), rnd = seeded(23), opened = [];
-    let day = T, D = data, sessions = 0;
+  test('playthrough: a new player goes through all 40 areas, taking the bridge test when it is ready; every pick is beside an open area', () => {
+    let st = store.blank(), day = T, D = data, sessions = 0, tries = 0, crossed = 0;
+    const rnd = seeded(23), opened = [];
     for (; day < T + 3000 && st.areasDone < 40; day++) for (let k = 0; k < 3; k++) {
       opened.push(...playOn(st, D, day, rnd).opened); sessions++;
-      if (D === data && st.areasDone >= ISLE) { D = data40; P.creditFar(st, D, day); const c = V.choices(st, D); assert.deepStrictEqual(c, [PORT]); V.chooseArea(st, PORT, D); } // what main.js does once the first island is complete
+      if (Ep.epicState(st, D, 'bridge', day) !== 'ready') continue;
+      const r = round(st, 'bridge', day, () => rnd() < 0.95, -1, 5 + tries++, D); st = r.st;
+      if (r.e.won) { crossed = day; D = data40; P.creditFar(st, D, day); assert.deepStrictEqual(V.choices(st, D), [PORT]); V.chooseArea(st, PORT, D); }
     }
     assert.deepStrictEqual(opened, Array.from({ length: 40 }, (_, i) => i + 1));
-    assert.deepStrictEqual([st.open.slice(0, ISLE).every(a => a < ISLE), st.open[ISLE], new Set(st.open).size], [true, PORT, 40]);
+    assert.deepStrictEqual([st.open.slice(0, ISLE).every(a => a < ISLE), st.open[ISLE], new Set(st.open).size, st.epics.bridge.won], [true, PORT, 40, true]);
     const left = D.words.filter(w => sch.status(st.words[w.w]) !== 'mastered').length, t = X.titleAt(st.xp);
-    console.log('     all 40 areas after ' + (day - T) + ' days, ' + sessions + ' sessions (3 a day, 95% right); ' + left + ' words not mastered at the end, title ' + t + ' of ' + X.TITLES);
+    console.log('     bridge built on day ' + (crossed - T) + ' at try ' + tries + '; all 40 areas after ' + (day - T) + ' days, ' + sessions + ' sessions (3 a day, 95% right); ' + left + ' words not mastered at the end, title ' + t + ' of ' + X.TITLES);
     assert.ok(day - T < 300, 'as fast as before v55: ' + (day - T) + ' days');
-    assert.ok(t > 60 && X.need(X.TITLES) > st.xp, 'the titles outlast both islands');
+    assert.ok(t > 60 && X.need(X.TITLES) > st.xp, 'the titles outlast all 40 areas');
     assert.ok(start({ state: st, data: D, today: day }).includes('All 40 areas complete'));
   });
-  test('second island: its special plots open and are won by the same twenty rules, each once, with their own riddles, on this island\'s areas only', () => {
+  test('far side: its special plots open and are won by the same twenty rules, each once, with their own riddles, on that side\'s areas only', () => {
     const had = Art.EPICS.slice(), stub = { name: 'Test epic', line: 'A test line', at: [0, -0.9], draw() {} };
     for (let a = ISLE; a < 40; a++) if (!Art.EPICS[a]) Art.EPICS[a] = stub; // areas whose art is not drawn yet
     try {
@@ -2353,7 +2417,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       Ep.CHALLENGES.forEach(c => assert.ok(!first.has(c.riddle[0])));
     } finally { Art.EPICS.length = had.length; had.forEach((e, i) => { Art.EPICS[i] = e; }); }
   });
-  test('second island: with no drawing of its own yet a family gets a plain building, and an area with no ground of its own still draws', () => {
+  test('far side: with no drawing of its own yet a family gets a plain building, and an area with no ground of its own still draws', () => {
     const lv = Art.AREAS.map(() => [1, 6, 12, 20, 0]), v = Art.hamlet({ isle: 1, done: 40, open: [...Array(40).keys()], lv, groups: data40.areas, sign: Object.fromEntries(Art.AREAS.flatMap((A, a) => [0, 1, 2, 3, 4].map(k => [a + '-' + k, ['7', '#000', '#fff']]))) });
     assert.strictEqual(v.plots.length, 100); assert.ok(v.plots.every(p => p.a >= ISLE && p.built === (p.k !== 4)));
     for (const p of v.plots) if (p.built) assert.ok(p.body && p.box[2] > p.box[0], p.id + ' is drawn');
@@ -2368,7 +2432,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   });
 
   (await R('art2.js')).install(Art); // last, as it adds the second island's names for good
-  test('effects: every building and epic of the second island has its three acts too, 240 in all', () => { threeActs(1); assert.strictEqual(Object.keys(Art.ACTS).length, 240); });
+  test('effects: every building and epic of the far side has its three acts too, and the bridge: 241 in all', () => { threeActs(1); assert.strictEqual(Object.keys(Art.ACTS).length, 241); assert.deepStrictEqual([Art.ACTS.bridge.length, new Set(Art.ACTS.bridge.map(String)).size], [3, 3]); });
 
   console.log('\n' + passed + ' passed' + (process.exitCode ? ', some FAILED' : ''));
 })();

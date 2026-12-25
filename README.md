@@ -1,6 +1,6 @@
 # Word Town
 
-A personal vocabulary app: 2,000 words in 200 root groups, on two islands of 20 areas × 5 buildings, one building per group. Every word you master builds a village; the second island opens across the water once the first is complete, and its words and art are downloaded only then. Sessions only use words from areas whose fog has lifted. Once every word in the newest area has been started (in the first area, half its words mastered), you choose which neighbouring area the fog lifts off next; buildings in earlier areas keep growing as their words are mastered. An island is complete once all its words are mastered (half are enough in the first area). It's a static site, made for an iPhone home screen and served from GitHub Pages.
+A personal vocabulary app: 2,000 words in 200 root groups, on one map of 40 areas × 5 buildings, one building per group. Every word you master builds a village. Areas 21 to 40 lie across a strait, in fog with the bridge to them, until the bridge test is passed; their words and art are downloaded only when the test is near. Sessions only use words from areas whose fog has lifted. Once every word in the newest area has been started (in the first area, half its words mastered), you choose which neighbouring area the fog lifts off next; buildings in earlier areas keep growing as their words are mastered. Once the first 20 areas are open and every word in them is started, the bridge test is ready: 20 words, one from each area, 18 right to pass, one try a day. It's a static site, made for an iPhone home screen and served from GitHub Pages.
 
 ## Run locally
 
@@ -13,11 +13,11 @@ There is no build step. The app is plain ES modules and uses relative URLs only,
 
 ## Data
 
-- `data/groups.json`, `data/groups-b.json`: 100 groups each (id, name, origin, note), one file per island.
-- `data/words-1.json` … `words-5.json` (first island), `words-6.json` … `words-10.json` (second): the word entries (`w, group, lvl, pos, say, m, ex, gap, syn, ant, near`, and optionally `gaps`, `hook`: the memory hook a miss shows, and `root`, `clue`, `parts`: the Root question, see below), plus 60 `fakes` per file.
+- `data/groups.json`, `data/groups-b.json`: 100 groups each (id, name, origin, note), one file per side of the bridge.
+- `data/words-1.json` … `words-5.json` (areas 1 to 20), `words-6.json` … `words-10.json` (21 to 40): the word entries (`w, group, lvl, pos, say, m, ex, gap, syn, ant, near`, and optionally `gaps`, `hook`: the memory hook a miss shows, and `root`, `clue`, `parts`: the Root question, see below), plus 60 `fakes` per file.
 - Root questions show only the root a word uses (`root`, "form · gloss", the form spelt as in the word, e.g. "greg · flock" for egregious) and a short `clue` that leads from the root to the meaning; the answer card highlights the form inside the word and shows `parts` ("e- (out) + greg (flock) = out of the flock"). A word whose link to its root is too weak to clue fairly has none of the three and never gets a Root question.
-- `node tools/merge-words.js` merges them into `data/words.json` and `data/words-b.json`, the two files the app loads, the second only once the first island is complete. The word files decide which words belong to each group, and the script rewrites the word lists in the groups files to match. It fails unless every group has exactly 10 words, no headword appears twice across both islands, and every word names a real group.
-- `node tools/merge-words.js --stub` is for development: it tops groups up with entries marked `[stub]` and leaves groups.json alone; with no second-island files it writes a made-up island (`tools/stub-far.js`). While it's in use, Stats shows a red "Stub word data" chip.
+- `node tools/merge-words.js` merges them into `data/words.json` and `data/words-b.json`, the two files the app loads, the second only when the bridge is near. The word files decide which words belong to each group, and the script rewrites the word lists in the groups files to match. It fails unless every group has exactly 10 words, no headword appears twice across both files, and every word names a real group.
+- `node tools/merge-words.js --stub` is for development: it tops groups up with entries marked `[stub]` and leaves groups.json alone; with no files for areas 21 to 40 it writes made-up ones (`tools/stub-far.js`). While it's in use, Stats shows a red "Stub word data" chip.
 
 ## Audio
 

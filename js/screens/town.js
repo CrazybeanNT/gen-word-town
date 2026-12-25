@@ -189,6 +189,7 @@ export function goHtml(ctx) {
 export function where(state, data, today = 0) {
   const done = state.areasDone, of = total(state, data);
   if (done >= ISLE && !bridged(state)) return `All ${ISLE} areas open · bridge test ${epicState(state, data, 'bridge', today) === 'ready' ? 'ready' : 'again tomorrow'}`;
+  if (bridged(state) && data.areas.length <= ISLE) return 'Go online once to load the next areas';
   return done >= data.areas.length ? `All ${done} areas complete` : choices(state, data).length ? `Area ${done} of ${of} · choose the next` : `Area ${done + 1} of ${of} · ${fogText(villageState(state, data, 0).area(curArea(state)))}`;
 }
 export function moreHtml(ctx) {
