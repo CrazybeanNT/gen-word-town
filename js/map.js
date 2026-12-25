@@ -1,7 +1,7 @@
-import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, ACTS, staged } from './art.js?v=50';
-import { villageState, ISLE } from './village.js?v=50';
-import { alive } from './streak.js?v=50';
-import { SAD, dust } from './fx.js?v=50';
+import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, ACTS, staged } from './art.js?v=51';
+import { villageState, ISLE } from './village.js?v=51';
+import { alive } from './streak.js?v=51';
+import { SAD, dust } from './fx.js?v=51';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 // reduced motion: the map's CSS animations (sheep, flowing water) are left out, as an image's own media queries may not see the setting
@@ -35,10 +35,10 @@ export function reach(d) {
   for (const [, c, rest] of d.matchAll(/([MLQAa])([^a-zA-Z]*)/g)) {
     const n = (rest.match(/-?[\d.]+/g) || []).map(Number);
     if (c > 'A' && c !== 'a') { for (let i = 0; i < n.length; i += 2) p(x = n[i], y = n[i + 1]); continue; }
-    for (let i = 0; i < n.length; i += 7) { // an arc: half an ellipse fills its box; any other stays within a diameter of its ends
-      const X = n[i + 5] + (c === 'a' ? x : 0), Y = n[i + 6] + (c === 'a' ? y : 0), [rx, ry] = [n[i], n[i + 1]], half = Math.hypot((X - x) / rx, (Y - y) / ry) > 1.98, k = half ? 1 : 2;
-      if (half) { x = (x + X) / 2; y = (y + Y) / 2; }
-      p(x - k * rx, y - k * ry); p(x + k * rx, y + k * ry); p(x = X, y = Y);
+    for (let i = 0; i < n.length; i += 7) { // an arc: half an ellipse or less stays within half its chord of the chord's middle, more within a diameter of its ends
+      const X = n[i + 5] + (c === 'a' ? x : 0), Y = n[i + 6] + (c === 'a' ? y : 0), half = Math.hypot((X - x) / n[i], (Y - y) / n[i + 1]) / 2, short = !n[i + 3] || half > 0.99, k = short ? half : 2, turned = n[i + 2] % 180, rx = k * (turned ? Math.max(n[i], n[i + 1]) : n[i]), ry = k * (turned ? Math.max(n[i], n[i + 1]) : n[i + 1]);
+      if (short) { x = (x + X) / 2; y = (y + Y) / 2; }
+      p(x - rx, y - ry); p(x + rx, y + ry); p(x = X, y = Y);
     }
   }
   return b;
@@ -136,7 +136,7 @@ const ALL = new Proxy({}, { get: () => 1 });
 // sel: the picked building (a plot id, or 'e' + area); fx: what it plays: '' at rest, an act's number, or what a damaged building does. hole: the corner of the image the patch stands in for
 // how many of a building's first shapes are the ground it stands on: that never comes forward, or it would lie over the clouds and trees at its edge
 export function footing(ops, epic) {
-  const flat = o => { if (o.m || !o.d || o.st === 'raw') return false; const b = reach(o.d), w = b[2] - b[0]; return w >= (epic ? 36 : o.q === 1 ? 50 : 72) && b[3] - b[1] < w * (epic ? 0.75 : 0.56); };
+  const flat = o => { if (o.m || !o.d || o.st === 'raw' || o.st === 'clip') return false; const b = reach(o.d), w = b[2] - b[0]; return w >= (epic ? 36 : o.q === 1 ? 50 : 72) && b[3] - b[1] < w * (epic ? 0.75 : 0.56); };
   let n = 0; while (n < ops.length && (flat(ops[n]) || n && ops[n].st === 'sh' && !ops[n].m)) n++;
   return n;
 }
@@ -152,7 +152,7 @@ export function live(v, sel, fx, px = 1) { // px: screen pixels to a map unit
     hole = [b[0] - 50, b[1] - 55, b[2] - b[0] + 130, b[3] - b[1] + 75].map(Math.round);
     const [x, y, w, h] = hole, near = [x - 6, y - 6, x + w + 6, y + h + 6], n0 = v.ops.indexOf(P.ops[0]), n1 = v.ops.indexOf(P.ops[P.ops.length - 1]) + 1, lp = v.posts;
     const by = ops => opsSvg(ops.filter(o => typeof o.d !== 'string' || !o.d || o.st === 'raw' || meets(near, boxOf(o, o.d)))), shots = P.ops.filter(o => o.m && o.m.shot && moves[o.m.k]).map(o => thrown(o.m.shot)).join('');
-    const body = P.ops.map(o => o.st === 'raw' ? { ...o, d: renamed(act && act.raw ? act.raw(o.d) : o.d) } : o);
+    const body = P.ops.map(o => o.st === 'raw' ? { ...o, d: renamed(o.d) } : o);
     // the clip sits on whole pixels: anywhere else it softens the edge of each layer by itself, and a hairline of what is under the clouds shows through. It overlaps the hole by a pixel even zoomed right out
     const snap = n => Math.round(n * px) / px, L = snap(x - 4), T = snap(y - 4);
     art = `${act ? `<style>${act.css}</style>` : ''}<clipPath id="patch"><rect x="${L}" y="${T}" width="${snap(x + w + 4) - L}" height="${snap(y + h + 4) - T}"/></clipPath><g clip-path="url(#patch)" style="--clock:-${(Date.now() / 1000 % 86400).toFixed(2)}s">${(v.env.match(/<style>[\s\S]*?<\/style>/g) || []).join('')}` +

@@ -3674,7 +3674,6 @@ function staged(fn, x, y, T, ops, holes) {
     // marked parts play their own rule, or the frames given
     play: function () { for (var i = 0; i < arguments.length; i++) R.moves[arguments[i]] = 1; },
     move: function (k, fr, o) { R.moves[k] = frames(fr, o); },
-    speed: function (f, name) { R.raw = function (d) { return d.indexOf(name + '{') < 0 ? d : d.replace(/(\d*\.?\d+)s infinite/g, function (_, v) { return +(v / f).toFixed(3) + 's infinite'; }).replace(/animation-delay:-(\d*\.?\d+)s/g, function (_, v) { return 'animation-delay:-' + (v / f).toFixed(3) + 's'; }); }; }, // an epic's own motion, f times as fast
     // where a marked part turns, a door's step (i: which door), a window's sill
     mark: function (k, i) { var m = ops.filter(function (o) { return o.m && o.m.k === k; }).map(function (o) { return o.m; }).filter(function (m, j, l) { return l.indexOf(m) === j; })[i || 0]; return m && [(m.x - x) / s, (m.y - y) / s]; },
     door: function (i) { var h = holes.filter(function (q) { return q.door; })[i || 0]; return h && [(h.x - x) / s, (h.y - y) / s, h.k]; },
@@ -3913,19 +3912,25 @@ function staged(fn, x, y, T, ops, holes) {
   });
 
   // ---- the epics of 1 to 5
-  acts('e0', function (a) { a.speed(2.5, ''); }, function (a) { // one rider lets go, and has brought a parasol
+  acts('e0', function (a) { // one of the horses is off its pole and going round on its own
+    var f = [], i; for (i = 0; i <= 14; i++) { var t = Math.PI * (1.08 - 1.16 * i / 14); f.push([n1(i * 100 / 14), -46 * Math.cos(t) * -1, 4 + 46 * K * Math.sin(t) - (i % 2 ? 5 : 0), i % 2 ? -8 : 6, 1, 1, i % 14 ? 1 : 0]); }
+    a.k(0, 0, f, ALL(P.beast(PAPER, 9, 8, { neck: 0.8, tail: 3 }), function (g) { add(g, RED, pg(g, [-3, -14, 5, -14, 6, -8, -4, -8])); add(g, YELLOW, pg(g, [0, -28, 2, -28, 2, -14, 0, -14])); }), { ease: 'linear', size: 1.2 });
+  }, function (a) { // one rider lets go, and has brought a parasol
     a.k(50, -50, [[0, 0, 0, 0, 1, 1, 0], [6, 0, 0, 0, 1, 1, 1, 'ease-out'], [26, 12, -22, 10, 1, 1, 1, 'ease-in-out'], [44, 14, 0, -10], [62, 8, 20, 10], [80, 13, 42, -8], [92, 12, 54, 0, 1, 1, 1], [100, 12, 54, 0, 1, 1, 0]], function (g) { add(g, PAPER, el(g, 0, 0, 5, 3.6)); add(g, 'k', el(g, 4.5, -2, 2, 2)); ln(g, [0, -3, 0, -18]); add(g, RED, B.P(g, ['M', -11, -17, 'Q', -9, -27, 0, -27, 'Q', 9, -27, 11, -17, 'Q', 5.5, -20, 0, -17, 'Q', -5.5, -20, -11, -17, 'z'])); });
   }, function (a) { // the keeper throws the lever over
     a.prop(-30, 6, man(BLUE, RED), { size: 1.2 }); a.prop(-19, 8, function (g) { add(g, MUTED, pg(g, [-4, 0, 4, 0, 3, -4, -3, -4])); });
     a.k(-19, 5, [[0, 0, 0, -30, 1, 1, 0], [8, 0, 0, -30, 1, 1, 1], [28, 0, 0, 34], [42, 0, 0, 34], [60, 0, 0, -34], [74, 0, 0, -34], [92, 0, 0, -30, 1, 1, 1], [100, 0, 0, -30, 1, 1, 0]], function (g) { ln(g, [0, 0, 0, -16]); add(g, YELLOW, el(g, 0, -17, 2.4, 2.4)); });
   });
-  acts('e1', function (a) { a.speed(3, 'b'); }, function (a) { // the ropewalker takes the beam
+  acts('e1', function (a) { // one more sack for the pan, from the ground
+    a.s(-58, 24, [[14, 0, 0, -14], [24, 0, -3, 12], [36, 0, 0, 0], [66, 0, -6], [74, 0, 0]], ALL(man(RED, 0), function (g) { ln(g, [-3, -7, -5, -13]); ln(g, [3, -7, 5, -13]); }), { size: 1.3 });
+    a.toss(-56, 4, -44, -68, 18, P.sack, { from: 20, to: 60, spin: 340 });
+  }, function (a) { // the ropewalker takes the beam
     a.k(-44, -117, [[0, 0, 0, 0, 1, 1, 0], [8, 6, 0, 8, 1, 1, 1], [22, 18, 0, -8], [36, 32, 0, 9], [50, 44, -7, 0], [60, 52, 0, -9], [74, 66, 0, 9], [88, 80, 0, -6, 1, 1, 1], [100, 88, 0, 0, 1, 1, 0]], ALL(man(RED, 0), function (g) { ln(g, [-14, -6, 14, -8]); }), { ease: 'linear' });
   }, function (a) { // a barrel is rolled out to be weighed
     a.go(-6, 2, -38, 20, P.barrel, 4, 0, { spin: -400, size: 1.1 }); a.go(4, 0, -28, 18, man(BLUE, YELLOW), 5, 2);
   });
-  acts('e2', function (a) { // a great shout
-    a.speed(3, 's'); [0, 1, 2].forEach(function (i) { a.k(-22, -138, [[0, 0, 0, 0, 0.5, 0.5, 0], [8 + i * 18, 0, 0, 0, 0.5, 0.5, 0], [16 + i * 18, 0, -3, 0, 0.7, 0.7, 1], [50 + i * 18, 0, -16, 0, 1.5, 1.5, 0], [100, 0, -16]], function (g) { add(g, 'lb', B.P(g, ['M', -22, -6, 'Q', 0, -24, 22, -6])); }); });
+  acts('e2', function (a) { // so that is what was stuck in it
+    [[-42, -26, -1, 0], [-20, -44, -1, 10], [30, -34, 1, 20]].forEach(function (q) { a.k(-22, -132, [[0, 0, 6, 0, q[2] * 0.4, 0.4, 0], [6 + q[3], 0, 6, 0, q[2] * 0.4, 0.4, 0], [14 + q[3], q[0] * 0.2, q[1] * 0.35, 0, q[2] * 0.8, 1, 1], [28 + q[3], q[0] * 0.6, q[1] * 0.7, 0, q[2], 0.75], [42 + q[3], q[0], q[1], 0, q[2], 1.1], [66 + q[3], q[0] * 1.4, q[1] * 1.3, 0, q[2], 0.8, 1], [78 + q[3], q[0] * 1.6, q[1] * 1.5, 0, q[2], 1, 0], [100, q[0] * 1.6, q[1] * 1.5]], P.bird(q[3] === 10 ? YELLOW : PAPER), { size: 1.2 }); });
   }, function (a) { // the windows light, floor by floor
     var b = [0, -8, 10, 10], w = function (z, r) { return function (g) { var c = cor(b[0], b[1], b[2], b[3]), x = r ? c.Fx + 7.5 : c.Lx + 7.5, y = r ? c.Fy - 7.5 * K - z : c.Ly + 7.5 * K - z, k = r ? -K : K; add(g, YELLOW, pg(g, [x, y, x + 5, y + 5 * k, x + 5, y + 5 * k - 9, x, y - 9])); }; };
     [0, 1, 2].forEach(function (i) { [0, 1].forEach(function (r) { var t = 6 + i * 20 + r * 10; a.k(0, 0, [[0, 0, 0, 0, 1, 1, 0], [t, 0, 0, 0, 1, 1, 0], [t + 3, 0, 0, 0, 1, 1, 1], [84, 0, 0, 0, 1, 1, 1], [100, 0, 0, 0, 1, 1, 0]], w(14 + i * 24, r)); }); });
@@ -3941,7 +3946,10 @@ function staged(fn, x, y, T, ops, holes) {
     var f = [], i; for (i = 0; i <= 12; i++) { var t = Math.PI * (0.06 + 0.88 * i / 12); f.push([n1(i * 100 / 12), 30 * Math.cos(t), 30 * K * Math.sin(t) - (i % 2 ? 2 : 0), i % 2 ? 5 : -5, 1, 1, i % 12 ? 1 : 0]); }
     a.k(0, -6, f, ALL(man(BLUE, 0), function (g) { ln(g, [3, -7, 3, -22]); add(g, RED, B.P(g, ['M', -7, -20, 'Q', -5, -29, 3, -29, 'Q', 11, -29, 13, -20, 'z'])); }), { ease: 'linear' });
   });
-  acts('e4', function (a) { a.speed(3, 'g'); }, function (a) { // the whistle is pulled
+  acts('e4', function (a) { // finished goods, one after another
+    a.prop(26, 16, function (g) { add(g, MUTED, pg(g, [-6, 0, 26, 16, 26, 19, -6, 3])); ln(g, [2, 6, 2, 14]); ln(g, [22, 16, 22, 24]); });
+    [0, 1, 2].forEach(function (i) { a.k(24, 14, [[0, 0, 0, 0, 0.5, 0.5, 0], [6 + i * 18, 0, 0, 0, 0.5, 0.5, 0], [12 + i * 18, 2, 1, 0, 1, 1, 1], [50 + i * 18, 24, 13, 0, 1, 1, 1], [58 + i * 18, 30, 26, 40, 1, 1, 1], [63 + i * 18, 31, 28, 60, 1, 1, 0], [100, 31, 28]], function (g) { ln(g, [6, -5, 9, -8]); add(g, [RED, YELLOW, BLUE][i], B.P(g, ['M', -6, -8, 'L', 6, -8, 'Q', 7, 0, 0, 0, 'Q', -7, 0, -6, -8, 'z'])); add(g, PAPER, el(g, 0, -8.6, 3, 1.6)); }, { ease: 'linear' }); });
+  }, function (a) { // the whistle is pulled
     a.prop(-14, -52, ALL(function (g) { ln(g, [0, 0, 0, -6]); add(g, YELLOW, pg(g, [-2.4, -6, 2.4, -6, 2.4, -14, -2.4, -14])); }));
     [0, 1, 2].forEach(function (i) { var t = 14 + i * 24; a.k(-14, -68, [[0, 0, 0, 0, 0.3, 0.3, 0], [t, 0, 0, 0, 0.3, 0.3, 0], [t + 5, -4, -4, 0, 0.8, 0.8, 1], [t + 26, -18, -20, 0, 1.6, 1.6, 0], [100, -18, -20]], function (g) { add(g, PAPER, el(g, 0, 0, 5, 4) + el(g, -5, 2, 4, 3.4)); }); });
     a.k(-26, 12, [[0, 0, 0, 0, 1, 1, 0], [8, 0, 0, 0, 1, 1, 1], [16, 0, 0, 0, 1.1, 0.82], [28, 0, 0, 0, 1, 1], [40, 0, 0, 0, 1.1, 0.82], [52, 0, 0, 0, 1, 1], [64, 0, 0, 0, 1.1, 0.82], [76, 0, 0, 0, 1, 1], [92, 0, 0, 0, 1, 1, 1], [100, 0, 0, 0, 1, 1, 0]], ALL(man(BLUE, MUTED), function (g) { ln(g, [2, -8, 4, -16, 11, -62]); }));
@@ -4120,28 +4128,40 @@ function staged(fn, x, y, T, ops, holes) {
   });
 
   // ---- the epics of 6 to 10
-  acts('e5', function (a) { a.speed(5, '5b'); }, function (a) { // a ship keeps clear of the rock
+  acts('e5', function (a) { // the keeper does his rounds with a lantern
+    a.k(0, -80, [[0, -15, 0, 0, 1, 1, 0], [10, -15, 0, 0, 1, 1, 1], [22, -7, 2, 6], [34, 2, 3, -6], [46, 10, 2, 6], [54, 14, 0, 0], [60, 14, 0, 0, -1, 1], [72, 4, 3, -6, -1, 1], [84, -6, 2, 6, -1, 1], [93, -14, 0, 0, -1, 1, 1], [100, -15, 0, 0, -1, 1, 0]], ALL(man(BLUE, YELLOW), function (g) { ln(g, [2, -7, 9, -12]); ln(g, [9, -12, 9, -9]); add(g, YELLOW, pg(g, [6, -9, 12, -9, 12, -1, 6, -1])); }), { size: 1.1 });
+  }, function (a) { // a ship keeps clear of the rock
     var f = [], i; for (i = 0; i <= 8; i++) f.push([i * 12.5, 84 * i / 8, 14 * Math.sin(Math.PI * i / 8), i % 2 ? 6 : -6, 1, 1, i % 8 ? 1 : 0]); a.k(-42, 10, f, function (g) { boat(g, BLUE); }, { size: 1.2 });
   }, function (a) { // something under it wants the lamp
     [[-34, 1, 0], [32, -1, 5]].forEach(function (q) { a.pop(q[0], 12, 0, 36, function (g) { add(g, '#8A5AA8', B.P(g, ['M', -5 * q[1], 6, 'Q', -9 * q[1], -16, 2 * q[1], -22, 'Q', 9 * q[1], -26, 5 * q[1], -31, 'Q', 13 * q[1], -29, 10 * q[1], -21, 'Q', 6 * q[1], -14, 6 * q[1], 6, 'z'])); add(g, PAPER, el(g, 0, -6, 1.6, 1.6) + el(g, 0, -12, 1.5, 1.5) + el(g, 4 * q[1], -18, 1.4, 1.4)); }, [[34 + q[2], 0, 0, 9], [48 + q[2], 0, 0, -9], [62 + q[2], 0, 0, 7]], { w: 20 }); });
   });
-  acts('e6', function (a) { a.speed(9, '6v'); }, function (a) { // the needle hunts for north
+  acts('e6', function (a) { // a kite, flown from the very top
+    a.k(0, -112, [[0, 0, 0, 40, 1, 1, 0], [10, 0, 0, 30, 1, 1, 1], [28, 0, 0, -8], [44, 0, 0, 26], [60, 0, 0, -14], [76, 0, 0, 20], [92, 0, 0, 34, 1, 1, 1], [100, 0, 0, 44, 1, 1, 0]], function (g) { ln(g, [0, 0, -30, -26]); add(g, RED, pg(g, [-30, -26, -40, -28, -42, -44, -28, -38])); add(g, YELLOW, pg(g, [-30, -26, -28, -38, -42, -44])); ln(g, [-30, -26, -26, -18, -31, -13, -26, -6]); add(g, BLUE, pg(g, [-28, -16, -22, -18, -23, -13])); });
+  }, function (a) { // the needle hunts for north
     a.s(0, -94, [[24, 0, 0, 260], [40, 0, 0, 170], [54, 0, 0, 230], [66, 0, 0, 190], [78, 0, 0, 215], [90, 0, 0, 205]], function (g) { add(g, RED, pg(g, [-3, 0, 3, 0, 0, -20])); add(g, PAPER, pg(g, [-3, 0, 3, 0, 0, 20])); add(g, 'k', el(g, 0, 0, 1.6, 1.6)); }, { stay: 1 });
   }, function (a) { // footsteps, with nobody in them
     var i; for (i = 0; i < 8; i++) { var t = i / 7, s = 6 + i * 9; a.k(-38 + 76 * t, 6 + 16 * (1 - Math.abs(2 * t - 1)) + (i % 2 ? 3 : -2), [[0, 0, 0, 80, 1, 1, 0], [s, 0, 0, 80, 1.3, 1.3, 0], [s + 5, 0, 0, 80, 1, 1, 1], [s + 26, 0, 0, 80, 1, 1, 1], [Math.min(99, s + 34), 0, 0, 80, 1, 1, 0], [100, 0, 0, 80, 1, 1, 0]], function (g) { add(g, 'k', el(g, 0, -1.6, 1.7, 2.6) + el(g, 0, 2.6, 1.2, 1.3)); }, { size: 1.5 }); }
   });
-  acts('e7', function (a) { a.speed(5, '7p'); }, function (a) { // the bookworm surfaces
+  acts('e7', function (a) { // a sea story, opened at the good part
+    a.pop(-40, 14, 0, 26, function (g) { add(g, WATER, B.P(g, ['M', -15, 6, 'L', -15, -4, 'Q', -9, -10, -5, -3, 'Q', 0, -9, 5, -3, 'Q', 10, -9, 15, -4, 'L', 15, 6, 'z'])); put(0, -5, function (h) { boat(h, RED); }, 0.9)(g); }, [[34, 0, 0, 9], [44, 0, 1, -9], [54, 0, 0, 9], [64, 0, 0, 0]], { w: 18 });
+    a.prop(-40, 16, function (g) { add(g, PAPER, B.P(g, ['M', 0, 2, 'Q', -9, -6, -20, -2, 'L', -20, 7, 'Q', -9, 4, 0, 11, 'Q', 9, 4, 20, 7, 'L', 20, -2, 'Q', 9, -6, 0, 2, 'z'])); ln(g, [0, 2, 0, 11]); });
+  }, function (a) { // the bookworm surfaces
     var f = [[0, -14, 6, 0, 0.6, 0.6, 0], [10, -10, 4, 0, 0.8, 0.8, 1], [28, 0, 0, 0, 1, 1], [42, 0, 0, 14], [56, 0, 0, -10], [68, 0, 0, 10], [88, -10, 4, 0, 0.8, 0.8, 1], [100, -14, 6, 0, 0.6, 0.6, 0]]; a.k(40, -32, f, function (g) { add(g, TREE, B.P(g, ['M', -16, 8, 'Q', -8, 9, -5, 2, 'Q', -3, -10, 5, -9, 'Q', 12, -8, 10, -1, 'Q', 5, -4, 2, 3, 'Q', -3, 16, -16, 14, 'z'])); add(g, 'k', el(g, 5.6, -5, 1, 1)); add(g, 'ln', el(g, 5.6, -5, 2.6, 2.6)); add(g, RED, pg(g, [2, -8, 9, -10, 8, -15, 2, -13])); });
   }, function (a) { // the librarian and the ladder
     a.s(-44, 12, [[24, 10, 6], [40, 10, 6], [58, 18, 10], [80, 18, 10]], function (g) { ln(g, [-4, 0, 3, -58]); ln(g, [4, 0, 11, -58]); for (var i = 1; i < 9; i++) ln(g, [-4 + i * 0.8, -i * 6.4, 4 + i * 0.8, -i * 6.4]); }, { stay: 1 });
     a.k(-39, 2, [[0, 0, 0, 0, 1, 1, 0], [8, 0, 0, 0, 1, 1, 1], [24, 11, -4, 5], [32, 12, -13, -5], [40, 13, -22, 5], [58, 22, -30, -5], [80, 22, -30, 0, 1, 1], [93, 22, -30, 0, 1, 1, 1], [100, 22, -30, 0, 1, 1, 0]], ALL(man('#8A5AA8', 0), function (g) { add(g, YELLOW, pg(g, [-9, -9, -3, -9, -3, -2, -9, -2])); }), { size: 1.1 });
   });
-  acts('e8', function (a) { a.speed(4, ''); }, function (a) { // a raven takes the arm
+  acts('e8', function (a) { // whatever lit the lantern has got out
+    a.k(26, -84, [[0, 0, 0, 0, 0.2, 0.2, 0], [10, 0, 0, 0, 0.4, 0.4, 1], [26, -8, -14, 8, 1, 1], [42, -26, -8, -8, 1, 1.08], [58, -38, 10, 8, 1, 0.94], [74, -24, 26, -8, 1, 1.08], [90, -44, 40, 0, 1, 1, 1], [100, -52, 44, 0, 1, 1, 0]], function (g) { add(g, PAPER, B.P(g, ['M', -8, 9, 'Q', -11, -12, 0, -12, 'Q', 11, -12, 8, 9, 'L', 4, 5, 'L', 0, 10, 'L', -4, 5, 'z'])); add(g, 'k', el(g, -3, -3, 1.6, 2.2) + el(g, 3, -3, 1.6, 2.2) + el(g, 0, 2.4, 1.7, 1.2)); }, { size: 1.1 });
+  }, function (a) { // a raven takes the arm
     a.k(20, -122, [[0, -46, -26, 0, 1, 1, 0], [10, -38, -22, 0, 1, 1, 1], [32, 0, 0, 0], [40, 0, 0, 0, 1, 0.86], [48, 0, 0, 0, 1, 1], [56, 0, 0, 16], [64, 0, 0, 0], [70, 0, 0, 16], [78, 0, 0, 0], [94, 30, -26, -16, 1, 1, 1], [100, 38, -32, -16, 1, 1, 0]], P.bird('#3A2F5B'), { size: 1.2 });
   }, function (a) { // a hand from under the moss
     a.pop(-22, 14, 0, 22, function (g) { add(g, PAPER, B.P(g, ['M', -3, 6, 'L', -3, -8, 'Q', -7, -10, -7, -15, 'L', -4.6, -15, 'L', -3.4, -11, 'L', -3, -19, 'L', -0.8, -19, 'L', -0.2, -12, 'L', 0.8, -20, 'L', 3, -20, 'L', 3, -12, 'L', 5, -18, 'L', 7, -17, 'Q', 6, -9, 3, -7, 'L', 3, 6, 'z'])); ln(g, [-3, -3, 3, -3]); }, [[34, 0, 0, 20], [44, 0, 0, -16], [54, 0, 0, 20], [64, 0, 0, -12]], { w: 14 });
   });
-  acts('e9', function (a) { a.speed(4, ''); }, function (a) { // the star steps out for a bow
+  acts('e9', function (a) { // the hook, for the comic who will not stop
+    a.k(-22, 26, [[0, 4, -2, 0, 1, 1, 0], [8, 0, 0, 0, 1, 1, 1], [18, 0, 0, 12], [28, 0, 0, -12], [38, 0, 0, 12], [48, 0, 0, 0], [54, 0, 0, 16], [78, -36, -5, 26, 1, 1, 1], [90, -48, -7, 26, 1, 1, 0], [100, -48, -7]], ALL(man(YELLOW, RED), function (g) { ln(g, [-3, -7, -9, -11]); ln(g, [3, -7, 9, -12]); add(g, 'k', el(g, 0.6, -9.6, 1.3, 1.5)); }), { size: 1.4 });
+    a.k(-22, 17, [[0, -52, -7, 0, 1, 1, 0], [26, -44, -6, 0, 1, 1, 1], [48, 4, 0, 0], [54, 0, 0, 0], [78, -36, -5, 0, 1, 1, 1], [90, -48, -7, 0, 1, 1, 0], [100, -48, -7]], function (g) { add(g, 'ln', B.P(g, ['M', -34, 1, 'L', 0, 1, 'Q', 6, 1, 6, -5, 'Q', 5, -11, -1, -9])); });
+  }, function (a) { // the star steps out for a bow
     a.k(-18, 0, [[0, 0, 0, 0, 0.8, 0.8, 0], [10, 0, 0, 0, 0.9, 0.9, 1], [28, -8, 10, 0, 1.2, 1.2], [42, -8, 10, 46], [56, -8, 10, 46], [68, -8, 10, 0], [90, 0, 0, 0, 0.9, 0.9, 1], [100, 0, 0, 0, 0.8, 0.8, 0]], ALL(function (g) { add(g, '#8A5AA8', pg(g, [-3, -10, 3, -10, 8, 0, -8, 0])); }, man(YELLOW, 0), function (g) { add(g, 'k', pg(g, [-6, -14.6, 6, -14.6, 6, -16, 3, -16, 3, -22, -3, -22, -3, -16, -6, -16])); }));
   }, function (a) { // roses from the stalls
     [[-46, 26, -16, 4, 0], [44, 24, 2, 12, 16], [-30, 34, -8, 8, 32]].forEach(function (q) { a.toss(q[0], q[1], q[2], q[3], 40, function (g) { ln(g, [0, 0, 0, 11]); ln(g, [0, 6, 3, 4]); add(g, RED, el(g, 0, -2, 3.6, 3.4)); add(g, 'ln', el(g, 0.4, -2, 1.5, 1.4)); }, { from: 4 + q[4], to: 42 + q[4], spin: 420, end: 0 }); });
@@ -4317,27 +4337,39 @@ function staged(fn, x, y, T, ops, holes) {
   });
 
   // ---- the epics of 11 to 15
-  acts('e10', function (a) { a.speed(4, ''); }, function (a) { // one more off the springboard
+  acts('e10', function (a) { // a dog goes through the hoop
+    a.prop(2, 30, ALL(man(RED, YELLOW), function (g) { ln(g, [2, -7, 9, -13]); })); a.prop(20, 10, function (g) { add(g, 'ln', el(g, 0, 0, 7, 12)); add(g, 'lb', el(g, 0, 0, 7, 12)); });
+    a.k(20, 22, [[0, 46, 4, 0, -1, 1, 0], [10, 38, 3, 0, -1, 1, 1], [20, 28, -1, 6, -1, 1], [28, 20, 3, 0, -1, 1], [44, 0, -8, 0, -1, 1], [60, -20, 8, -10, -1, 1], [70, -30, 3, 6, -1, 1], [80, -40, 7, 0, -1, 1, 1], [92, -52, 5, 0, -1, 1, 0], [100, -52, 5]], P.beast(CAP, 7, 5, { ears: 4, tail: 8 }));
+  }, function (a) { // one more off the springboard
     a.prop(36, 18, function (g) { add(g, DIRT, pg(g, [-4, 0, 4, 0, 0, -6])); ln(g, [-12, -2, 12, -9]); }); a.k(27, 14, [[0, 0, 0, 0, 1, 1, 0], [8, 0, 0, 0, 1, 1, 1], [18, 0, 2, 0, 1.1, 0.8, 1, 'ease-out'], [48, 12, -96, -360, 1, 1, 1, 'ease-in'], [80, 22, 4, -720, 1, 1], [86, 22, 6, -720, 1.15, 0.8], [93, 22, 4, -720, 1, 1, 1], [100, 22, 4, -720, 1, 1, 0]], put(0, 6, ALL(man(RED, YELLOW), function (g) { ln(g, [-3, -7, -7, -11]); ln(g, [3, -7, 7, -11]); })), { size: 1.2 });
   }, function (a) { // and a juggler to keep them watching
     var x = -30, y = 26; a.prop(x, y, ALL(man(BLUE, YELLOW), function (g) { ln(g, [-3, -7, -7, -9]); ln(g, [3, -7, 7, -9]); }), { size: 1.2 }); [0, 1, 2].forEach(function (i) { var f = [], j; for (j = 0; j <= 9; j++) { var t = (j + i * 2) % 6; f.push([8 + j * 9, [-9, -7, 0, 7, 9, 0][t], [0, -13, -22, -13, 0, 1.6][t]]); } a.s(x, y - 12, f, P.ball(2.6, [RED, YELLOW, TREE][i]), { ease: 'linear', stay: 1 }); });
   });
-  acts('e11', function (a) { a.speed(9, '11h'); }, function (a) { // they bow to it all together
+  acts('e11', function (a) { // a llama brings the harvest
+    a.go(56, 18, -44, 26, ALL(P.beast(PAPER, -8, 9, { neck: 0.95, ears: 5, tail: 3 }), function (g) { add(g, RED, pg(g, [-6, -14, 6, -14, 7, -7, -7, -7])); add(g, YELLOW, el(g, -3, -15, 3, 3) + el(g, 3, -15, 3, 3)); }), 6, 3, { size: 1.3 });
+  }, function (a) { // they bow to it all together
     [-22, 0, 22].forEach(function (x, i) { a.s(x, 24 - Math.abs(x) * 0.25, [[20, 0, 0, 0, 1, 1], [32, 0, 2, 0, 1.15, 0.5], [44, 0, 2, 0, 1.15, 0.5], [54, 0, 0, 0, 1, 1], [66, 0, 2, 0, 1.15, 0.5], [78, 0, 2, 0, 1.15, 0.5]], ALL(man([PAPER, RED, PAPER][i], 0), function (g) { ln(g, [-3, -7, -5, -14]); ln(g, [3, -7, 5, -14]); })); });
   }, function (a) { // a golden dish is carried up the steps
     a.go(-40, 14, -9, -10, ALL(man(BLUE, 0), function (g) { ln(g, [-2.6, -7, -4, -15]); ln(g, [2.6, -7, 4, -15]); add(g, YELLOW, B.P(g, ['M', -8, -17, 'Q', 0, -11, 8, -17, 'z'])); add(g, RED, el(g, -3, -18, 2.2, 2.2)); add(g, TREE, el(g, 2, -18.6, 2.4, 2.4)); }), 6, 3, { size: 1.1 });
   });
-  acts('e12', function (a) { a.speed(5, ''); }, function (a) { // the horn is blown from the platform
+  acts('e12', function (a) { // a rider takes the news to the next one
+    a.go(-56, 14, 48, 30, ALL(P.beast('#8A5A3C', 9, 9, { neck: 0.75, tail: 3 }), put(-1, -10, ALL(man(BLUE, MUTED), function (g) { ln(g, [2, -7, 7, -18]); B.flame(g, 7, -18, 0.6); }))), 6, 6, { size: 1.15 });
+  }, function (a) { // the horn is blown from the platform
     a.prop(-12, -76, man(BLUE, MUTED), { size: 1.1 }); a.s(-14, -87, [[20, 0, 0, 14], [30, 0, 0, 0, 1.15, 1.15], [48, 0, 0, 0, 1.2, 1.2], [56, 0, 0, 6, 1, 1], [64, 0, 0, 0, 1.15, 1.15], [80, 0, 0, 0, 1.2, 1.2]], function (g) { add(g, YELLOW, B.P(g, ['M', 0, 0, 'Q', -8, 3, -14, -4, 'L', -19, -11, 'L', -11, -9, 'Q', -7, -2, 0, -2, 'z'])); });
   }, function (a) { // up the ladder with more fuel
     a.prop(0, 8, function (g) { ln(g, [-4, 0, -4, -78]); ln(g, [4, 0, 4, -78]); for (var i = 1; i < 11; i++) ln(g, [-4, -i * 7, 4, -i * 7]); }); var f = [[0, 0, 0, 0, 1, 1, 0]], i; for (i = 0; i <= 9; i++) f.push([8 + i * 9.4, i % 2 ? 1 : -1, -i * 7.4, i % 2 ? 6 : -6, 1, 1, 1]); f.push([100, 0, -70, 0, 1, 1, 0]); a.k(0, 7, f, ALL(man(RED, MUTED), function (g) { add(g, DIRT, pg(g, [-7, -9, 7, -9, 7, -6.4, -7, -6.4]) + pg(g, [-6, -11.6, 8, -11.6, 8, -9, -6, -9])); }), { size: 1.15 });
   });
-  acts('e13', function (a) { a.speed(4, ''); }, function (a) { // the comet they were waiting for
+  acts('e13', function (a) { // the observatory cat takes the slide
+    a.k(-2, -88, [[0, 6, 2, 0, -1, 1, 0], [10, 2, 1, 0, -1, 1, 1], [24, -5, 4, -30, -1, 1], [32, -5, 4, -30, -1, 1, 1, 'ease-in'], [54, -40, 52, -50, -1, 1, 1, 'ease-in'], [70, -50, 100, 0, -1, 1], [76, -50, 102, 0, -1.15, 0.75], [82, -50, 100, 0, -1, 1], [94, -58, 100, 0, -1, 1, 1], [100, -64, 99, 0, -1, 1, 0]], P.beast('k', 7, 6, { ears: 4, tail: 11 }));
+  }, function (a) { // the comet they were waiting for
     a.k(0, -122, [[0, 46, -26, 0, 1, 1, 0], [10, 38, -23, 0, 1, 1, 1], [84, -50, 8, 0, 1, 1, 1], [100, -64, 13, 0, 1, 1, 0]], function (g) { g.q = 1; add(g, WATER, pg(g, [0, -3.6, 34, -16, 22, -9, 32, -7, 0, 3.4])); g.q = 0; add(g, PAPER, el(g, 0, 0, 5, 4.6)); }, { ease: 'linear' });
   }, function (a) { // the astronomer puts his head out
     a.pop(6, -103, 0.2, 16, ALL(function (g) { add(g, '#8A5AA8', pg(g, [-4, -8, 4, -8, 5, 3, -5, 3])); }, man('#8A5AA8', 0), function (g) { add(g, BLUE, pg(g, [-3.6, -13, 3.6, -13, 1, -22])); ln(g, [3, -6, 6, -10]); add(g, YELLOW, pg(g, [2, -10, 13, -15, 14, -12, 3, -8])); }), [[34, 0, 0, -12], [48, 0, 0, 10], [62, 0, 0, -8]], { w: 18 });
   });
-  acts('e14', function (a) { a.speed(5, ''); }, function (a) { // the first dance, on the plate
+  acts('e14', function (a) { // the bouquet goes to whoever jumps highest
+    a.toss(0, -108, 44, 12, 14, function (g) { add(g, TREE, pg(g, [-3, 0, 3, 0, 0, 10])); [[-3.4, -2, RED], [3.4, -2, PAPER], [0, -4.6, PINK]].forEach(function (q) { add(g, q[2], el(g, q[0], q[1], 3.4, 3.2)); }); }, { from: 8, to: 58, spin: 360 });
+    [[44, 28, PINK, 0], [28, 32, YELLOW, 6]].forEach(function (q) { a.s(q[0], q[1], [[20 + q[3], 0, -4], [28 + q[3], 0, 0], [46 + q[3], 0, q[3] ? -5 : -9], [58 + q[3], 0, 0], [70 + q[3], 0, q[3] ? 0 : -6], [80 + q[3], 0, 0]], ALL(man(q[2], 0), function (g) { ln(g, [-3, -7, -6, -14]); ln(g, [3, -7, 6, -14]); }), { size: 1.2 }); });
+  }, function (a) { // the first dance, on the plate
     var f = [[0, -26, 0, 0, 1, 1, 0]], i; for (i = 0; i <= 8; i++) f.push([8 + i * 10.5, -26 + 52 * i / 8, 10 * Math.sin(Math.PI * i / 8), 0, i % 2 ? 0.3 : (i % 4 ? -1 : 1), 1, 1]); f.push([100, 26, 0, 0, 1, 1, 0]); a.k(0, 14, f, ALL(put(-3.6, 0, man('k', 'k')), put(3.6, 0, ALL(function (g) { add(g, PAPER, pg(g, [-2, -8, 2, -8, 7, 0, -6, 0])); }, man(PAPER, 0), function (g) { add(g, PAPER, B.P(g, ['M', -2, -13, 'Q', 5, -14, 6, -5, 'L', 3, -7, 'Q', 3, -10, -2, -13, 'z'])); }))), { size: 1.3 });
   }, function (a) { // the first slice slides out
     a.s(6, 8, [[22, 0, 0, 0, 1, 1], [44, 26, 12, 0, 1.15, 1.15], [54, 26, 10, -5], [64, 26, 12, 4], [80, 26, 12, 0]], function (g) { add(g, MUTED, pg(g, [-14, 1, 14, 1, 10, 4, -10, 4])); add(g, YELLOW, pg(g, [-10, 0, 10, 0, 10, -13, -10, -13])); add(g, RED, pg(g, [-10, -5, 10, -5, 10, -8, -10, -8])); add(g, PINK, pg(g, [-11, -13, 10, -13, 13, -18, -4, -18])); add(g, PAPER, el(g, 0, -18, 3, 2.4)); add(g, RED, el(g, 0, -21, 2.2, 2.2)); }, { stay: 1 });
@@ -4502,27 +4534,41 @@ function staged(fn, x, y, T, ops, holes) {
   });
 
   // ---- the epics of 16 to 20
-  acts('e15', function (a) { a.speed(5, ''); }, function (a) { // the royal coach
+  acts('e15', function (a) { // the dragon looks round to see who is in
+    a.k(20, -28, [[0, -22, 6, 0, 1, 1, 0], [6, -22, 6, 0, 1, 1, 1], [26, 6, 0, 0], [36, 6, 0, 10], [46, 6, 0, -6], [56, 6, 0, 8], [66, 6, 0, 0], [92, -22, 6, 0, 1, 1, 1], [100, -22, 6, 0, 1, 1, 0]], function (g) { add(g, TREE, B.P(g, ['M', -10, 22, 'Q', 2, 16, 4, 0, 'Q', 4, -12, 14, -13, 'L', 24, -12, 'Q', 30, -9, 28, -4, 'L', 16, -2, 'Q', 13, 4, 12, 10, 'Q', 6, 28, -10, 32, 'z'])); add(g, YELLOW, pg(g, [10, -12, 8, -20, 15, -13]) + pg(g, [15, -13, 15, -20, 20, -12.6])); add(g, PAPER, el(g, 16, -9, 2.4, 2.4)); add(g, 'k', el(g, 17, -9, 1, 1.4) + el(g, 26, -8, 0.8, 0.8)); }, { back: 1, size: 1.2 });
+  }, function (a) { // the royal coach
     a.go(-52, 16, 34, 28, function (g) { add(g, YELLOW, B.P(g, ['M', -11, -7, 'Q', -13, -20, 0, -20, 'Q', 13, -20, 11, -7, 'z'])); add(g, WATER, pg(g, [-5, -10, 5, -10, 4, -17, -4, -17])); add(g, CAP, el(g, 0, -12, 2.4, 2.6)); add(g, RED, pg(g, [-3, -20, -4, -25, -1.4, -22.6, 0, -26, 1.4, -22.6, 4, -25, 3, -20])); add(g, PAPER, el(g, -8, -4, 5, 5) + el(g, 8, -4, 5, 5)); add(g, 'ln', pl(g, [-12, -4, -4, -4]) + pl(g, [-8, -8, -8, 0]) + pl(g, [4, -4, 12, -4]) + pl(g, [8, -8, 8, 0])); ln(g, [13, -5, 22, -6]); B.at(g, 26, 1, 1, P.beast(PAPER, 7, 7, { neck: 0.9, ears: 3, tail: 3 })); }, 8, 1.2);
   }, function (a) { // out by the window on knotted sheets
     a.k(14, -52, [[0, 0, 0, 0, 1, 0.05, 0], [6, 0, 0, 0, 1, 0.08, 1], [24, 0, 0, 0, 1, 1], [40, 0, 0, 4], [56, 0, 0, -4], [72, 0, 0, 3], [93, 0, 0, 0, 1, 1, 1], [100, 0, 0, 0, 1, 1, 0]], function (g) { for (var i = 0; i < 6; i++) add(g, PAPER, pg(g, [-1.4, i * 9, 1.4, i * 9, 2.6, i * 9 + 5, 0.8, i * 9 + 9, -0.8, i * 9 + 9, -2.6, i * 9 + 5])); }); var f = [[0, 0, 0, 0, 1, 1, 0], [24, 0, 0, 0, 1, 1, 0]], i; for (i = 0; i <= 7; i++) f.push([28 + i * 8, i % 2 ? 1.6 : -1.6, i * 7.4, i % 2 ? 7 : -7, 1, 1, 1]); f.push([93, 6, 56, 0, 1, 1, 1], [100, 10, 58, 0, 1, 1, 0]); a.k(14, -42, f, ALL(man(PAPER, 0), function (g) { ln(g, [-3, -1.6, 3, -1.6]); ln(g, [-3.4, -4.4, 3.4, -4.4]); ln(g, [-2.6, -7, -1, -14]); ln(g, [2.6, -7, 1, -13]); }), { size: 1.1 });
   });
-  acts('e16', function (a) { a.speed(4, ''); }, function (a) { // the quick way across town
+  acts('e16', function (a) { // somebody rubbed the lamp
+    a.k(-34, 12, [[0, 0, 0, 0, 0.1, 0.05, 0], [14, 0, 0, 0, 0.1, 0.05, 1], [34, 0, 0, 0, 1.1, 1.15], [44, 0, 0, -5, 1, 1], [56, 0, 0, 5, 1, 1.05], [68, 0, 0, 0, 1, 1], [90, 0, 0, 0, 0.1, 0.05, 1], [98, 0, 0, 0, 0.1, 0.05, 0], [100, 0, 0]], function (g) { add(g, WATER, B.P(g, ['M', 0, 0, 'Q', -7, -8, 1, -13, 'Q', -10, -15, -9, -28, 'L', 9, -28, 'Q', 11, -16, 4, -12, 'Q', -2, -7, 0, 0, 'z'])); ln(g, [-8, -26, -13, -20, -4, -19]); ln(g, [8, -26, 13, -20, 4, -19]); add(g, WATER, el(g, 0, -33, 5, 5)); add(g, RED, B.P(g, ['M', -6, -35, 'Q', 0, -46, 6, -35, 'z'])); add(g, 'k', el(g, -1.8, -32.6, 0.8, 0.8) + el(g, 1.8, -32.6, 0.8, 0.8)); });
+    a.s(-40, 22, [[10, 0, 0, -10], [16, 0, 0, 8], [22, 0, 0, -6], [28, 0, 0, 0]], function (g) { add(g, YELLOW, B.P(g, ['M', -9, -6, 'Q', -2, -11, 3, -6, 'Q', 8, -5, 13, -10, 'Q', 12, 0, 2, 1, 'L', -4, 1, 'Q', -9, -1, -9, -6, 'z'])); add(g, 'ln', B.P(g, ['M', -9, -6, 'Q', -15, -8, -13, -3, 'Q', -11, -1, -8, -2])); });
+  }, function (a) { // the quick way across town
     var f = [], i; for (i = 0; i <= 8; i++) f.push([i * 12.5, -50 + 100 * i / 8, -16 * Math.sin(Math.PI * i / 8) + (i % 2 ? 3 : -3), i % 2 ? 8 : -8, 1, 1, i % 8 ? 1 : 0]); a.k(0, -44, f, ALL(function (g) { add(g, RED, B.P(g, ['M', -15, 0, 'Q', -8, -5, 0, 0, 'Q', 8, 5, 15, -1, 'L', 15, 3, 'Q', 8, 8, 0, 3, 'Q', -8, -1, -15, 4, 'z'])); add(g, YELLOW, pg(g, [-15, 0, -18, 1, -18, 4, -15, 4]) + pg(g, [15, -1, 18, -1, 18, 2, 15, 3])); }, put(0, 1, ALL(man(BLUE, 0), function (g) { add(g, PAPER, B.P(g, ['M', -4, -10, 'Q', -4, -16, 0, -16, 'Q', 4, -16, 4, -10.6, 'z'])); }))));
   }, function (a) { // up it comes, to the pipe
     a.prop(-32, 22, ALL(man(PAPER, RED), function (g) { ln(g, [3, -8, 11, -4]); add(g, YELLOW, el(g, 11, -4, 2, 1.7)); })); a.k(-13, 17, [[0, 0, 0, 0, 1, 0.05, 0], [10, 0, 0, 0, 1, 0.1, 1], [30, 0, 0, 0, 1, 1], [42, 0, 0, 12], [54, 0, 0, -12], [66, 0, 0, 12], [76, 0, 0, 0], [90, 0, 0, 0, 1, 0.1, 1], [100, 0, 0, 0, 1, 0.05, 0]], function (g) { add(g, TREE, B.P(g, ['M', -2.6, 0, 'Q', -8, -8, -1, -13, 'Q', 4, -17, -1, -23, 'L', 3, -25, 'Q', 9, -17, 3, -11, 'Q', -2, -7, 2.6, 0, 'z'])); add(g, TREE, el(g, -1, -25, 5, 3.6)); add(g, 'k', el(g, -3, -26, 0.8, 0.8)); ln(g, [-6, -24.6, -9.4, -25.6]); }); a.prop(-13, 24, function (g) { add(g, DIRT, B.P(g, ['M', -7, -8, 'Q', -9, 0, 0, 0, 'Q', 9, 0, 7, -8, 'z'])); add(g, 'k', el(g, 0, -8, 7, 2.4)); ln(g, [-7, -4, 7, -4]); });
   });
-  acts('e17', function (a) { a.speed(4, ''); }, function (a) { // the new bill goes up
+  acts('e17', function (a) { // a mime, and a rope that is not there
+    a.k(-30, 26, [[0, -8, -1, 0, 1, 1, 0], [10, 0, 0, 0, 1, 1, 1], [20, 0, 0, 16], [32, -7, 0, -18], [42, -3, 0, 14], [54, -11, 0, -18], [64, -7, 0, 14], [76, -15, 0, -20], [82, -20, 0, -70], [92, -20, 0, -70, 1, 1, 1], [100, -20, 0, -70, 1, 1, 0]], ALL(function (g) { ln(g, [-3, -6, 8, -8]); ln(g, [3, -7, 11, -8]); }, man(PAPER, 'k'), function (g) { ln(g, [-3.4, -7, 3.4, -7]); ln(g, [-3.8, -4, 3.8, -4]); add(g, RED, pg(g, [-2.4, -9, 2.4, -9, 1.6, -7.6, -1.6, -7.6])); }), { size: 1.4 });
+  }, function (a) { // the new bill goes up
     a.k(0, -62, [[0, 0, 0, 0, 1, 0.05, 0], [10, 0, 0, 0, 1, 0.08, 1], [52, 0, 0, 0, 1, 1], [93, 0, 0, 0, 1, 1, 1], [100, 0, 0, 0, 1, 1, 0]], function (g) { add(g, YELLOW, pg(g, [-13, 0, 11, 0, 11, 44, -13, 44])); add(g, BLUE, el(g, -1, 13, 6, 6)); ln(g, [-9, 26, 7, 26]); ln(g, [-9, 31, 7, 31]); ln(g, [-5, 36, 3, 36]); }); a.s(20, -54, [[18, -14, 4, 0], [28, -26, 12, 0], [38, -10, 20, 0], [48, -26, 28, 0], [58, -10, 38, 0], [70, 2, 44, 0]], function (g) { ln(g, [0, 0, 18, 26]); add(g, DIRT, pg(g, [-7, -3, 5, -3, 5, 1, -7, 1])); add(g, PAPER, pg(g, [-7, -6, 5, -6, 5, -3, -7, -3])); }, { stay: 1 });
   }, function (a) { // madame and the poodle
     a.go(-46, 16, 26, 26, ALL(function (g) { add(g, PINK, pg(g, [-2.6, -8, 2.6, -8, 6, 0, -6, 0])); }, man(PINK, 0), function (g) { add(g, RED, el(g, 0, -13, 6, 1.7)); ln(g, [3, -7, 7, -7, 15, -6]); }, put(20, 1, function (g) { ln(g, [-4, -5, -4, 0]); ln(g, [3, -5, 3, 0]); add(g, PAPER, el(g, -5, -7, 3.6, 3.4) + el(g, 0, -6, 4, 2.4) + el(g, 3, -8, 3.6, 3.6)); add(g, PAPER, el(g, 6, -13, 3.2, 3) + el(g, -9, -11, 2, 2) + el(g, -4, -1, 1.7, 1.4) + el(g, 3, -1, 1.7, 1.4)); add(g, 'k', el(g, 7.4, -13, 0.6, 0.6) + el(g, 9.4, -12, 0.7, 0.7)); })), 9, 1.6, { size: 1.15 });
   });
-  acts('e18', function (a) { a.speed(5, ''); }, function (a) { // a traveller comes through from somewhere else
+  acts('e18', function (a) { // fishing in it, and something bites
+    a.k(-52, 22, [[0, -6, -2, 0, 1, 1, 0], [10, 0, 0, 0, 1, 1, 1], [40, 0, 0, 6], [48, 0, 0, 14], [56, 0, 0, 6], [62, 0, 0, 14], [74, -2, 0, -22], [92, 0, 0, 0, 1, 1, 1], [100, 0, 0, 0, 1, 1, 0]], ALL(man(BLUE, YELLOW), function (g) { ln(g, [2, -7, 7, -9]); ln(g, [4, -5, 22, -32]); }), { size: 1.4 });
+    a.k(-22, -24, [[0, 0, 0, 0, 0.1, 1, 0], [14, 0, 0, 0, 0.1, 1, 1], [30, 0, 0, 0, 1, 1], [62, 0, 0, 0, 1, 1, 1], [68, 0, 0, 0, 0.3, 1, 0], [100, 0, 0]], function (g) { ln(g, [0, 0, 18, -14]); });
+    a.k(-6, -38, [[0, 0, 0, 0, 0.2, 0.2, 0], [60, 0, 0, 0, 0.2, 0.2, 0], [64, 0, 0, 40, 0.5, 0.5, 1], [76, -22, -16, 200, 1, 1], [90, -42, 34, 400, 1, 1, 1], [100, -46, 50, 460, 1, 1, 0]], function (g) { add(g, '#8A5A3C', B.P(g, ['M', -5, -9, 'L', 2, -9, 'L', 2, -1, 'Q', 10, 0, 10, 6, 'L', -5, 6, 'z'])); }, { size: 1.2 });
+  }, function (a) { // a traveller comes through from somewhere else
     a.k(-6, -34, [[0, 0, 0, 0, 0.1, 0.1, 0], [10, 0, 0, 90, 0.2, 0.2, 1], [34, 0, 6, 340, 0.8, 0.8], [46, -8, 40, 360, 1.3, 1.3], [54, -8, 42, 360, 1.5, 1.1], [62, -8, 40, 372, 1.3, 1.3], [72, -8, 40, 350], [82, -8, 40, 360], [92, -8, 40, 360, 1.3, 1.3, 1], [100, -8, 40, 360, 1.3, 1.3, 0]], ALL(function (g) { add(g, '#8A5AA8', pg(g, [-3, -9, 3, -9, 6, 0, -6, 0])); }, man('#8A5AA8', 0), function (g) { add(g, '#8A5AA8', B.P(g, ['M', -4.4, -8, 'Q', -4.6, -16, 0, -17, 'Q', 4.6, -16, 4.4, -8, 'Q', 2.6, -13, 0, -13, 'Q', -2.6, -13, -4.4, -8, 'z'])); }));
   }, function (a) { // it takes whatever is lying about
     [[-46, 16, 0, 0], [40, 22, 12, 1], [-30, 28, 24, 2]].forEach(function (q) { a.k(-6, -38, [[0, q[0], q[1] + 38, 0, 1.2, 1.2, 0], [q[2] + 2, q[0], q[1] + 38, 0, 1.2, 1.2, q[2] ? 0 : 0], [q[2] + 10, q[0], q[1] + 38, 0, 1.2, 1.2, 1], [q[2] + 18, q[0] * 0.9, (q[1] + 38) * 0.9, 30], [q[2] + 38, q[0] * 0.3, (q[1] + 38) * 0.45, 260, 0.9, 0.9], [q[2] + 58, 0, 0, 620, 0.25, 0.25, 1], [q[2] + 66, 0, 0, 720, 0.05, 0.05, 0], [100, 0, 0, 720, 0.05, 0.05, 0]], [function (g) { add(g, '#8A5A3C', B.P(g, ['M', -4, -10, 'L', 2, -10, 'L', 2, -4, 'Q', 8, -4, 8, 0, 'L', -4, 0, 'z'])); }, function (g) { add(g, DIRT, el(g, 0, -4, 5, 5)); ln(g, [-5, -4, 5, -4]); }, function (g) { add(g, BLUE, pg(g, [-6, -8, 6, -8, 6, 0, -6, 0])); add(g, PAPER, pg(g, [-6, 0, 6, 0, 6, 1.8, -6, 1.8])); }][q[3]]); });
   });
-  acts('e19', function (a) { a.speed(3, ''); }, function (a) { // higher
+  acts('e19', function (a) { // windfalls, and a customer
+    [[-26, -62, 30, 0], [24, -66, 26, 12], [40, -58, 20, 24]].forEach(function (q) { var d = q[2] - q[1]; a.k(q[0], q[1], [[0, 0, 0, 0, 1, 1, 0], [2 + q[3], 0, 0, 0, 1, 1, 0], [8 + q[3], 0, 0, 12, 1, 1, 1], [14 + q[3], 0, 0, -12, 1, 1, 1, 'ease-in'], [34 + q[3], 0, d, 60, 1, 1, 1, 'ease-out'], [42 + q[3], 4, d - 12, 120, 1, 1, 1, 'ease-in'], [50 + q[3], 8, d, 180], [92, 8, d, 180, 1, 1, 1], [100, 8, d, 180, 1, 1, 0]], function (g) { add(g, RED, el(g, 0, 0, 4.4, 4.2)); ln(g, [0, -4, 1, -7]); }); });
+    a.k(-62, 26, [[0, -8, -1, 0, 1, 1, 0], [30, -4, -1, 0, 1, 1, 1], [42, 6, 0, 4], [54, 16, 2, -4], [66, 26, 3, 4], [80, 34, 5, 0], [93, 36, 5, 0, 1, 1, 1], [100, 36, 5, 0, 1, 1, 0]], function (g) { add(g, '#8A5A3C', pg(g, [-11, 0, -12, -6, -8, -6, -7, -12, -3, -9, 0, -14, 3, -9, 6, -11, 7, -5, 12, -2, 8, 1])); add(g, 'k', el(g, 12, -2, 1.2, 1.1) + el(g, 7, -4, 0.8, 0.8)); });
+  }, function (a) { // higher
     a.prop(-28, -84, function (g) { ln(g, [-6, 0, 6, 0]); }); a.s(-28, -84, [[16, 0, 0, 16], [32, 0, 0, -20], [50, 0, 0, 22], [68, 0, 0, -20], [86, 0, 0, 10]], ALL(function (g) { ln(g, [-5, 0, -5, 62]); ln(g, [5, 0, 5, 62]); add(g, DIRT, pg(g, [-7, 61, 7, 61, 7, 64, -7, 64])); }, put(0, 62, ALL(man(RED, 0), function (g) { ln(g, [-3, -7, -5, -12]); ln(g, [3, -7, 5, -12]); ln(g, [-1, 1, 3, 6]); }), 1.2)));
   }, function (a) { // a squirrel with an acorn
     a.k(2, 6, [[0, -30, 12, 0, 1, 1, 0], [8, -26, 11, 0, 1, 1, 1], [16, -16, 5, -14], [24, -8, 6, 6], [32, 0, -4, -80], [44, 4, -24, -96], [54, -4, -42, -80], [64, 4, -60, -96], [76, -2, -80, -84], [90, 0, -96, -90, 1, 1, 1], [100, 0, -102, -90, 1, 1, 0]], function (g) { add(g, '#B5552E', B.P(g, ['M', -5, -1, 'Q', -16, -2, -14, -10, 'Q', -12, -16, -7, -13, 'Q', -10, -8, -4, -5, 'z'])); add(g, '#B5552E', el(g, 0, -3.6, 6, 3.6)); add(g, '#B5552E', el(g, 7, -6.4, 3, 2.7)); add(g, 'k', el(g, 8, -7, 0.6, 0.6)); add(g, DIRT, el(g, 10.6, -4.6, 1.9, 2)); }, { size: 1.15 });

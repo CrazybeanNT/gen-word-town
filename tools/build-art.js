@@ -1,5 +1,5 @@
 // Wraps the village drawing kit (plain scripts in art/) into one ES module: js/art.js.
-// The second island (art/island2/area-21.js .. area-40.js) goes to js/art2.js, loaded only when it is needed: install(A) adds it to the art module A.
+// The second island (art/island2/area-21.js .. area-40.js, acts-island2.js) goes to js/art2.js, loaded only when it is needed: install(A) adds it to the art module A.
 // Run after changing anything in art/: node tools/build-art.js
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url');
 const root = path.join(__dirname, '..');
@@ -28,6 +28,7 @@ const load = f => import(pathToFileURL(path.join(out, f)).href + '?t=' + Date.no
     const f = path.join(root, 'art', 'island2', 'area-' + nn + '.js'); if (!fs.existsSync(f) || (only && only !== nn)) continue;
     s2 += '\n// ---- art/island2/area-' + nn + '.js\n(function () {\n' + fs.readFileSync(f, 'utf8') + '\n})();\n'; done.push(nn);
   }
+  s2 += '\n// ---- art/acts-island2.js\n' + fs.readFileSync(path.join(root, 'art', 'acts-island2.js'), 'utf8');
   s2 += '}\n';
   fs.writeFileSync(path.join(out, 'art2.js'), s2);
   (await load('art2.js')).install(A); // a file that cannot be read or run fails the build here

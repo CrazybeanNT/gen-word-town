@@ -58,7 +58,6 @@ function staged(fn, x, y, T, ops, holes) {
     // marked parts play their own rule, or the frames given
     play: function () { for (var i = 0; i < arguments.length; i++) R.moves[arguments[i]] = 1; },
     move: function (k, fr, o) { R.moves[k] = frames(fr, o); },
-    speed: function (f, name) { R.raw = function (d) { return d.indexOf(name + '{') < 0 ? d : d.replace(/(\d*\.?\d+)s infinite/g, function (_, v) { return +(v / f).toFixed(3) + 's infinite'; }).replace(/animation-delay:-(\d*\.?\d+)s/g, function (_, v) { return 'animation-delay:-' + (v / f).toFixed(3) + 's'; }); }; }, // an epic's own motion, f times as fast
     // where a marked part turns, a door's step (i: which door), a window's sill
     mark: function (k, i) { var m = ops.filter(function (o) { return o.m && o.m.k === k; }).map(function (o) { return o.m; }).filter(function (m, j, l) { return l.indexOf(m) === j; })[i || 0]; return m && [(m.x - x) / s, (m.y - y) / s]; },
     door: function (i) { var h = holes.filter(function (q) { return q.door; })[i || 0]; return h && [(h.x - x) / s, (h.y - y) / s, h.k]; },

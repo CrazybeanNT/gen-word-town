@@ -1115,21 +1115,27 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     ['infront', 'inplace', 'away'].forEach(n => assert.ok(css.includes(`animation:${n} ${ms / 1000}s`), n));
     st.words[data.byGroup.vert[0].w].rl = 1; assert.ok(!Mp.scene(st, data, T).v.parts[mill.id].ops.some(o => o.m), 'the parts of a damaged building stay put');
   });
-  const DONE = 20; // the areas whose buildings have their three acts
-  test('effects: every building and epic of the done areas has exactly three acts of its own, all different at every size, and every move marked in the art has its animation', () => {
-    const rule = n => css.includes('.' + n + '{'), kinds = new Set(), seen = new Map(), at = [1, 5, 10, 15];
-    const front = art => art.split('<g class="infront">')[1], own = art => (art.match(/animation:[^;}"]*infinite/g) || []).join();
-    at.forEach(lv => { const v = Art.hamlet({ isle: 0, done: 40, open: Art.AREA_GROUPS.map((g, i) => i), lv: Art.AREA_GROUPS.map(() => [lv, lv, lv, lv, lv]), groups: Art.AREA_GROUPS, worn: {}, lit: {}, fresh: {}, epics: Object.fromEntries(Art.EPICS.map((e, a) => [a, 1])) });
+  // all 120 of an island, epics too, at each of the four sizes
+  const threeActs = isle => {
+    const rule = n => css.includes('.' + n + '{'), kinds = new Set(), seen = new Map(), first = isle * 20, front = art => art.split('<g class="infront">')[1];
+    [1, 5, 10, 15].forEach(lv => { const v = Art.hamlet({ isle, done: 40, open: Art.AREA_GROUPS.map((g, i) => i), lv: Art.AREA_GROUPS.map(() => [lv, lv, lv, lv, lv]), groups: Art.AREA_GROUPS, worn: {}, lit: {}, fresh: {}, epics: Object.fromEntries(Art.EPICS.map((e, a) => [a, 1])) });
       Object.values(v.parts).forEach(p => p.ops.forEach(o => { if (o.m) { kinds.add(o.m.k); assert.ok([o.m.x, o.m.y].every(Number.isFinite), o.m.k); } }));
-      const mine = v.plots.filter(p => p.a < DONE).map(p => [p.id, p.group]).concat(Array.from({ length: DONE }, (_, a) => ['e' + a, 'e' + a])); assert.strictEqual(mine.length, DONE * 6);
+      const mine = v.plots.filter(p => p.n).map(p => [p.id, p.group]).concat(Array.from({ length: 20 }, (_, i) => ['e' + (first + i), 'e' + (first + i)])); assert.strictEqual(new Set(mine.map(m => m[1])).size, 120);
       mine.forEach(([id, g]) => { assert.strictEqual(Mp.actCount(v, id), 3, g); assert.strictEqual(Art.ACTS[g].length, 3, g);
-        [0, 1, 2].forEach(n => { const { art } = Mp.live(v, id, n); assert.ok(!/NaN|undefined/.test(art) && (/class="(m m-|act")/.test(art) || /^e\d/.test(id)), g + ' ' + n + ' at level ' + lv);
-          if (/a\.speed\(/.test(Art.ACTS[g][n])) assert.notStrictEqual(own(front(art)), own(front(Mp.live(v, id, [0, 1, 2].find(k => !/a\.speed\(/.test(Art.ACTS[g][k]))).art)), g + ' runs its own motion faster');
-          assert.ok(!/class="bit"/.test(art), g + ' has a flight of bits'); }); }); });
-    for (const [g, set] of Object.entries(Art.ACTS)) set.forEach((f, n) => { const src = f.toString(), key = src.includes('arguments') || /apply/.test(src) || /^e\d/.test(g) && src.includes('a.speed(') ? g + n : src; assert.ok(!seen.has(key), g + ' plays what ' + seen.get(key) + ' plays'); seen.set(key, g); });
-    const acts = fs.readFileSync(path.join(__dirname, '../art/acts-island1.js'), 'utf8'); kinds.forEach(k => assert.ok(rule('m-' + k) || acts.includes(`a.move('${k}'`), 'm-' + k));
+        const arts = [0, 1, 2].map(n => { const { art, hole } = Mp.live(v, id, n); assert.ok(!/NaN|undefined/.test(art) && /class="(m m-|act")/.test(front(art)), g + ' ' + n + ' at level ' + lv); assert.ok(hole[2] < 420 && hole[3] < 420, g + ' has a sane corner: ' + hole);
+          assert.ok(!/class="bit"/.test(art), g + ' has a flight of bits'); return front(art).replace(/<style>[\s\S]*?<\/style>/g, '').replace(/\bact[a-z]?\d+\b/g, ''); });
+        assert.strictEqual(new Set(arts).size, 3, g + ' plays the same thing twice at level ' + lv); }); });
+    // a damaged building only creaks, sags or sheds dust, however far gone it is
+    for (const worn of [1, 2, 4, 9]) { const v = Art.hamlet({ isle, done: 40, open: Art.AREA_GROUPS.map((g, i) => i), lv: Art.AREA_GROUPS.map(() => [10, 10, 10, 10, 10]), groups: Art.AREA_GROUPS, worn: Object.fromEntries(Art.AREA_GROUPS.flatMap((g, a) => g.map((_, k) => [a + '-' + k, worn]))) });
+      v.plots.filter(p => p.n).forEach(p => ['', ...Fx.SAD].forEach(f => { const { art, ring } = Mp.live(v, p.id, f); assert.ok(ring && !/NaN|undefined|class="act/.test(art + ring), p.group + ' damaged ' + worn + ' ' + f); })); }
+    // no act is another's, on this building or any other; the one-liners that set a building's own marked parts going differ in what they move, and a building has only one
+    for (const [g, set] of Object.entries(Art.ACTS)) { const src = set.map(f => f.toString()), own = s => /apply/.test(s); assert.ok(src.filter(own).length < 2, g);
+      src.forEach(s => { if (own(s)) return; assert.ok(!seen.has(s), g + ' plays what ' + seen.get(s) + ' plays'); seen.set(s, g); }); }
+    const acts = fs.readFileSync(path.join(__dirname, `../art/acts-island${isle + 1}.js`), 'utf8'); kinds.forEach(k => assert.ok(rule('m-' + k) || acts.includes(`a.move('${k}'`), 'm-' + k));
+  };
+  test('effects: every building and epic of the first island has exactly three acts of its own, all different at every size, and every move marked in the art has its animation', () => {
+    threeActs(0); const rule = n => css.includes('.' + n + '{');
     Fx.SAD.forEach(f => assert.ok(rule('b-' + f), f)); assert.ok(rule('b-nudge'));
-    console.log('     ' + Object.keys(Art.ACTS).length + ' buildings have three acts');
   });
   test('effects: a tap plays one of the three acts, never the same twice in a row, all as often, and a damaged building only the sad ones', () => {
     const rnd = seeded(3), run = (id, worn, n = 3000) => Array.from({ length: n }, () => Fx.pick(id, 3, worn, rnd)), a = run('t1', false), w = run('t2', true), noRepeat = l => l.every((x, i) => !i || x !== l[i - 1]);
@@ -2294,6 +2300,9 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.strictEqual(new Set(X.TIERS.flatMap(t => t.titles)).size, 120);
     for (let n = 101; n <= 120; n++) assert.ok(X.need(n) > X.need(n - 1) && X.titleName(n).length <= 30);
   });
+
+  (await R('art2.js')).install(Art); // last, as it adds the second island's names for good
+  test('effects: every building and epic of the second island has its three acts too, 240 in all', () => { threeActs(1); assert.strictEqual(Object.keys(Art.ACTS).length, 240); });
 
   console.log('\n' + passed + ' passed' + (process.exitCode ? ', some FAILED' : ''));
 })();
