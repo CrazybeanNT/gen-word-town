@@ -1,13 +1,13 @@
-import { esc, fit, ICON_PATH } from '../ui.js?v=55';
-import { TIERS, TITLES, need, titleName, fmt } from '../xp.js?v=55';
-import { C } from '../constants.js?v=55';
-import { scene, place, bname, epicName, AREAS } from '../map.js?v=55';
-import { EPICS } from '../art.js?v=55';
-import { status } from '../scheduler.js?v=55';
-import { isOpen, choices, chooseArea, areaLevel, fogText, total, ISLE } from '../village.js?v=55';
-import { INK, PAPER, YELLOW, BLUE } from '../art.js?v=55';
-import { sealHtml, sealText } from './collection.js?v=55';
-import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js?v=55';
+import { esc, fit, ICON_PATH } from '../ui.js?v=56';
+import { TIERS, TITLES, need, titleName, fmt } from '../xp.js?v=56';
+import { C } from '../constants.js?v=56';
+import { scene, place, bname, epicName, AREAS } from '../map.js?v=56';
+import { EPICS } from '../art.js?v=56';
+import { status } from '../scheduler.js?v=56';
+import { isOpen, choices, chooseArea, areaLevel, fogText, total, ISLE } from '../village.js?v=56';
+import { INK, PAPER, YELLOW, BLUE } from '../art.js?v=56';
+import { sealHtml, sealText } from './collection.js?v=56';
+import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js?v=56';
 const tabsUi = { tab: 'next', open: -1 };
 const icon = k => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="${ICON_PATH[k]}"></path></svg>`;
 const head = (label, title, size = 34) => `<div class="head"><div class="lbl">${esc(label)}</div><h1 class="stamp" style="font-size:${size}px;line-height:${size + 10}px">${esc(title)}</h1></div>`;
@@ -130,7 +130,7 @@ export const city = {
     // the way to the next fog, then the way to every word mastered
     const fog = ready || state.open.indexOf(a) >= state.areasDone, need = fog ? ar.need : ar.words, got = fog ? ar.got : ar.mastered, of = fog ? ar.of : [a];
     const gained = Math.min(got, (fog && ar.by === 'started' ? r.started : r.mastered).filter(w => of.includes(data.areaOf[data.byW[w].group])).length), before = got - gained;
-    const way = ready ? 'Fog ready to lift' : fog ? fogText(ar) : got < need ? need - got + ' word' + (need - got === 1 ? '' : 's') + ' to master' : 'Area complete';
+    const way = ready ? 'Next area ready to open' : fog ? fogText(ar) : got < need ? need - got + ' word' + (need - got === 1 ? '' : 's') + ' to master' : 'Area complete';
     const row = (name, count, words) => `<div style="display:flex;align-items:baseline;gap:8px;font-size:15px;line-height:20px;min-width:0"><span style="flex-shrink:0;font-weight:800">${esc(name)}</span>
         ${count ? `<span style="flex-shrink:0;font-size:13px;font-weight:800" class="muted">${count}</span>` : ''}<span class="grow" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(words.join(' · '))}</span></div>`;
     const plot = gid => { const [ai, k] = ids[gid].split('-').map(Number), b = s.vs.b[ai][k], bn = bname(data, ai, k); return [bn[0].toUpperCase() + bn.slice(1), b.mastered + '/' + b.size]; };

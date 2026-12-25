@@ -1,6 +1,6 @@
-import { C } from './constants.js?v=55';
-import { status } from './scheduler.js?v=55';
-import { CELLS, AREAS } from './art.js?v=55';
+import { C } from './constants.js?v=56';
+import { status } from './scheduler.js?v=56';
+import { CELLS, AREAS } from './art.js?v=56';
 export const total = (state, data) => state.open.length > ISLE ? data.areas.length : ISLE;
 export const ISLE = 20, PORT = AREAS.findIndex(A => A.port); // areas to an island; where the second island is landed on
 export function levelOf(mastered, size) { return size ? Math.round(C.LEVELS * mastered / size) : 0; }
@@ -28,7 +28,7 @@ export function villageState(state, data, today) {
   const area = a => {
     const i = state.open.indexOf(a), last = i % ISLE === ISLE - 1, by = a === 0 || last ? 'mastered' : 'started', of = last ? state.open.slice(i - ISLE + 1, i + 1) : [a];
     const need = of.reduce((n, x) => n + needOf(x, words(x)), 0), got = of.reduce((n, x) => n + Math.min(needOf(x, words(x)), by === 'started' ? sum(x, y => y.started) : mastered(x)), 0);
-    return { words: words(a), mastered: mastered(a), by, last, of, need, got, left: need - got, lifts: got >= need };
+    return { words: words(a), mastered: mastered(a), by, last, next: i + 2, of, need, got, left: need - got, lifts: got >= need };
   };
   return { b, area, done: state.areasDone, cur: curArea(state) };
 }
@@ -57,7 +57,7 @@ export function choices(state, data) {
   const near = CELLS.map((c, a) => a).filter(a => a < n && !state.open.includes(a) && state.open.some(b => beside(a, b)));
   return near.length ? near : [PORT]; // nothing left beside an open area: the first island is complete
 }
-export const fogText = ({ left, by, last }) => left + (by === 'started' ? ' new' : '') + ' word' + (left === 1 ? '' : 's') + (last ? ' to finish the island' : ' to lift the fog');
+export const fogText = ({ left, by, last, next }) => { const n = left + (by === 'started' ? ' new' : '') + ' word' + (left === 1 ? '' : 's'); return last ? n + ' to finish the island' : by === 'started' ? `${n} until area ${next}` : `Master ${n} to open area ${next}`; };
 // how hard an area's words are, for the choice of the next one: hard = words of level 3 and up
 export function areaLevel(data, a) {
   const l = data.areas[a].flatMap(g => data.byGroup[g] || []).map(w => w.lvl), avg = l.reduce((n, x) => n + x, 0) / l.length;

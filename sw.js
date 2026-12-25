@@ -1,7 +1,7 @@
 // Offline support. Each version's app files are cached whole when its worker installs, and always served from there.
 // Audio: cached the first time it plays, then served from cache.
 // The cache name has an underscore because v33's Update button deletes every "wordtown-" cache except the audio.
-const CACHE = 'wordtown_v55', AUDIO = 'wordtown-audio', V = CACHE.split('_v')[1];
+const CACHE = 'wordtown_v56', AUDIO = 'wordtown-audio', V = CACHE.split('_v')[1];
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'fonts/bricolage-latin.woff2', 'fonts/bricolage-latin-ext.woff2',
   'data/words.json', 'data/groups.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
   'js/guard.js', 'js/main.js', 'js/art.js', 'js/audio.js', 'js/sfx.js', 'js/fx.js', 'js/constants.js', 'js/data.js', 'js/days.js', 'js/map.js', 'js/peek.js', 'js/placement.js', 'js/scheduler.js',

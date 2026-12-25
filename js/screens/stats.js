@@ -1,13 +1,13 @@
-import { isOpen } from '../village.js?v=55';
-import { esc, ic, nav, fit } from '../ui.js?v=55';
-import { status, isMastered } from '../scheduler.js?v=55';
-import { streak } from '../streak.js?v=55';
-import { weekStart, isoDay } from '../days.js?v=55';
-import { fmt, titleAt, titleName, titleSoft } from '../xp.js?v=55';
-import { migrate, blank, parseSave } from '../store.js?v=55';
-import { isOn, setOn, play } from '../sfx.js?v=55';
-import { openTab } from './bank.js?v=55';
-import { APP_VERSION } from '../constants.js?v=55';
+import { isOpen } from '../village.js?v=56';
+import { esc, ic, nav, fit } from '../ui.js?v=56';
+import { status, isMastered } from '../scheduler.js?v=56';
+import { streak } from '../streak.js?v=56';
+import { weekStart, isoDay } from '../days.js?v=56';
+import { fmt, titleAt, titleName, titleSoft } from '../xp.js?v=56';
+import { migrate, blank, parseSave } from '../store.js?v=56';
+import { isOn, setOn, play } from '../sfx.js?v=56';
+import { openTab } from './bank.js?v=56';
+import { APP_VERSION } from '../constants.js?v=56';
 const ui = { del: false };
 // a save from before md counts from the start
 export function masteredHistory(state, data, today, n = 8) {
@@ -51,7 +51,7 @@ export function render(ctx) {
     <div class="card pad row" style="flex-shrink:0"><div class="grow" style="font-size:17px;line-height:22px;font-weight:800">Sound</div>
       <button class="btn mid${isOn() ? ' on blue' : ''}" data-act="sound" role="switch" aria-checked="${isOn()}" aria-label="Button sounds" style="width:64px">${isOn() ? 'On' : 'Off'}</button></div>
     <button class="card pad row" data-act="tour" style="flex-shrink:0;text-align:left"><span class="grow" style="font-size:17px;line-height:22px;font-weight:800">How the village works</span></button>
-    <div class="card pad row" style="flex-shrink:0"><div class="grow" style="font-size:15px;line-height:20px;font-weight:700">Version ${APP_VERSION}${ctx.update === 0 ? ' · Up to date' : ''}</div>
+    <div class="card pad row" style="flex-shrink:0"><div class="grow" style="font-size:15px;line-height:20px;font-weight:700">Version ${APP_VERSION}${ctx.update === 0 ? ' · Up to date' : ''}<div id="scrfacts" class="muted" style="font-size:13px;line-height:17px;font-weight:600"></div></div>
       ${ctx.update ? `<button class="btn mid blue" data-act="update" style="padding:0 14px">Update to ${ctx.update}</button>` : `<button class="btn sq" data-act="check" aria-label="Check for updates">${ic('refresh')}</button>`}</div>
     ${ui.del ? `<div class="sheet" id="delsheet" role="dialog" aria-label="Delete progress" style="flex-shrink:0">
       <div class="res no">${ic('x')}Delete progress?</div>
@@ -83,6 +83,9 @@ export const act = {
   delyes: ctx => { ui.del = false; ctx.deleteSave(); }
 };
 export function mount() {
+  // what the phone gives the page, to settle why a bar shows behind the clock
+  const box = document.getElementById('scrfacts'), probe = document.createElement('div'); probe.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-top)'; document.body.append(probe);
+  if (box) box.textContent = `Screen ${probe.offsetHeight} · ${innerHeight} of ${screen.height} · iOS ${((navigator.userAgent.match(/Version\/([\d.]+)/) || navigator.userAgent.match(/OS ([\d_]+)/) || [])[1] || '?').replace(/_/g, '.')}`; probe.remove();
   if (!navigator.storage || !navigator.storage.persisted) return;
   navigator.storage.persisted().then(on => { const el = document.getElementById('locked'); if (el && on) el.textContent = 'Storage: locked ✓'; }).catch(() => {});
 }

@@ -1543,7 +1543,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual([half.reward.mended, half.reward.repair.left], [[half.order[0]], [half.order[1]]]);
     assert.ok(half.html.includes(Mp.AREAS[0].name) && !half.html.includes(Mp.AREAS[1].name) && half.html.includes('Area 1 of 20'));
     assert.ok(half.html.includes('1 mended') && half.html.includes('Still broken') && half.html.includes(half.order[1]));
-    assert.ok(!/\+0 words|No new buildings|to lift the fog/.test(half.html));
+    assert.ok(!/\+0 words|No new buildings|until area/.test(half.html));
     const none = repair(() => false);
     assert.ok(none.html.includes('Not mended yet') && none.html.includes('Still broken'));
     const all = repair(() => true);
@@ -1759,9 +1759,9 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   test('fog: after the first area it lifts once every word is started, a placement word only once checked; an island ends only when it is mastered', () => {
     const st = store.blank(); masterAll(st, a0.slice(0, 25)); V.updateAreas(st, data, T); V.chooseArea(st, 1);
     const ws = areaWords(1), ar = () => V.villageState(st, data, T).area(1);
-    learn(st, ws.slice(0, 6)); assert.deepStrictEqual([V.fogText(ar()), ar().got, Tn.where(st, data)], ['44 new words to lift the fog', 6, 'Area 2 of 20 · 44 new words to lift the fog']);
+    learn(st, ws.slice(0, 6)); assert.deepStrictEqual([V.fogText(ar()), ar().got, Tn.where(st, data)], ['44 new words until area 3', 6, 'Area 2 of 20 · 44 new words until area 3']);
     learn(st, ws.slice(0, 49)); st.words[ws[49].w] = { k: 1, due: T };
-    assert.deepStrictEqual([V.updateAreas(st, data, T), V.fogText(ar())], [[], '1 new word to lift the fog']);
+    assert.deepStrictEqual([V.updateAreas(st, data, T), V.fogText(ar())], [[], '1 new word until area 3']);
     sch.grade(st.words[ws[49].w], false, 'gap', T); // checked and wrong: started all the same
     assert.deepStrictEqual([V.updateAreas(st, data, T), Tn.where(st, data)], [[2], 'Area 2 of 20 · choose the next']); assert.ok(V.choices(st).length);
     assert.strictEqual(Ep.epicState(st, data, 1, T), 'locked');
@@ -1772,8 +1772,8 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   test('fog: the end screen counts words started towards the fog, and an area is complete only when mastered; so is a secret lot', () => {
     const st = store.blank(); masterAll(st, a0); V.updateAreas(st, data, T); V.chooseArea(st, 2);
     const ws = areaWords(2), play = n => { const run = S.startRun(st, data, T, seeded(3), ws.filter(w => !st.words[w.w]).slice(0, n).map(w => ({ w: w.w, type: 'intro' }))); while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; } const reward = S.finish(run, st, data, T); return Rw.city.render({ state: st, data, today: T, reward }); };
-    const some = play(6); assert.ok(some.includes('44 new words to lift the fog') && some.includes('6 / 50') && some.includes('growx"'));
-    const all = play(44); assert.ok(all.includes('Fog ready to lift') && all.includes('50 / 50') && !/omplete/.test(all));
+    const some = play(6); assert.ok(some.includes('44 new words until area 3') && some.includes('6 / 50') && some.includes('growx"'));
+    const all = play(44); assert.ok(all.includes('Next area ready to open') && all.includes('50 / 50') && !/omplete/.test(all));
     const lot = () => Mp.scene(st, data, T).v.secrets.find(x => x.a === 2).found;
     V.chooseArea(st, V.choices(st)[0]); assert.strictEqual(lot(), false);
     const repair = () => { Object.assign(st.words[ws[0].w], { rl: 1, gp: 0, md: T }); const run = S.startRepair(st, data, ws[0].group, T + 1, seeded(3)); S.answerItem(run, st, true); run.i++; return Rw.city.render({ state: st, data, today: T + 1, reward: S.finish(run, st, data, T + 1) }); };
@@ -2013,7 +2013,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   test('fog: its card says what lifts it by the real rule, and a pick that is waiting always shows with its button', () => {
     const st = store.blank(); st.open = [0, 1]; st.areasDone = 1;
     const say = (a, D = data) => Tn.fogInfo(st, D, V.villageState(st, D, T), a), left = V.villageState(st, data, T).area(1).left, fogs = data.areas.map((x, a) => a).filter(a => !st.open.includes(a));
-    const promised = fogs.filter(a => say(a).note.startsWith(left + ' new words to lift the fog'));
+    const promised = fogs.filter(a => say(a).note.startsWith(left + ' new words until area '));
     assert.ok(fogs.every(a => promised.includes(a) || say(a).note === 'Lift a fog next to it first') && fogs.every(a => !say(a).act && Tn.card(say(a)).includes(PEEK[a])));
     st.areasDone = 2; const ready = V.choices(st, data);
     assert.deepStrictEqual(promised, ready);
@@ -2102,7 +2102,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const visit = n => { ctx.p = {}; if (n) st.villageVisits = n; return Tn.render(ctx); }, help = h => h.includes('aria-label="How the village works"');
     const first = visit(); assert.ok(help(first)); st.villageVisits = 3; assert.ok(help(Tn.render(ctx))); // drawn again on the same visit
     st.villageDay = T; assert.ok(help(visit(3)), 'all of the third day'); ctx.today = T + 1; assert.ok(!help(visit(3))); ctx.today = T; delete st.villageDay; // old saves counted visits: that count goes on
-    assert.ok(/id="info"[^>]* hidden/.test(first) && !/areas complete|data-act="view"|lift the fog|lit windows|<h1/.test(first) && first.includes('data-act="quill"'));
+    assert.ok(/id="info"[^>]* hidden/.test(first) && !/areas complete|data-act="view"|until area|lit windows|<h1/.test(first) && first.includes('data-act="quill"'));
     assert.deepStrictEqual([visit(1), visit(2), visit(3), visit(9)].map(help), [true, true, false, false]);
     assert.strictEqual(st.xp, 7);
     assert.ok(St.render(ctx).includes('data-act="tour"'));
@@ -2177,7 +2177,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     store.save(st, ls); store.saveRun(run, ls);
     const st2 = store.load(ls), run2 = store.loadRun(ls); assert.deepStrictEqual(st2, JSON.parse(JSON.stringify(st))); assert.ok(store.runFits(run2, data));
     while (run2.i < run2.items.length) { S.answerItem(run2, st2, true); run2.i++; }
-    const reward = S.finish(run2, st2, data, T); assert.ok(Rw.city.render({ state: st2, data, today: T, reward }).includes('44 new words to lift the fog'));
+    const reward = S.finish(run2, st2, data, T); assert.ok(Rw.city.render({ state: st2, data, today: T, reward }).includes('44 new words until area 3'));
     assert.deepStrictEqual([st2.open, st2.areasDone], [[0, 3], 1]); assert.ok(Object.keys(st.words).every(w => st2.words[w].seen));
     const wait = store.blank(); masterAll(wait, a0.slice(0, 25)); wait.areasDone = 1; V.updateAreas(wait, data, T); assert.deepStrictEqual([wait.areasDone, V.choices(wait)], [1, [1, 2, 3, 4]]);
   });
@@ -2303,7 +2303,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual([s.v.isle, s.v.areas[PORT].state, s.v.areas.filter(A => A && A.state === 'fog').length, s.v.plots.length], [1, 'cur', 19, 5]);
     assert.ok(s.v.plots.every(p => !p.built), 'its plots are empty until a word is mastered');
     const home = start(ctx), town = Tn.render(ctx);
-    assert.ok(home.includes('Area 21 of 40 · 50 new words to lift the fog') && /data-act="sail"/.test(town));
+    assert.ok(home.includes('Area 21 of 40 · 50 new words until area 22') && /data-act="sail"/.test(town));
     other.forEach(x => assert.ok(!home.includes(esc(x)) && !town.includes(esc(x)), x));
     assert.strictEqual(Mp.scene(st, data40, day, { isle: 0 }).v.areas.filter(A => A.state === 'done').length, 20); // the first island is still all there
     const fresh = S.plan(st, data40, day, seeded(5)).items.filter(i => i.type === 'intro'), mine = new Set(data40.areas[PORT].flatMap(g => data40.byGroup[g]).map(w => w.w));
