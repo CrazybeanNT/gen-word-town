@@ -1,12 +1,12 @@
-import { esc, nav } from '../ui.js?v=39';
-import { scene, place, bname, groupLabel, light, clockMin, sunTimes, badge, epicName, tagSpot, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=39';
-import { ISLE, total } from '../village.js?v=39';
-import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=39';
-import { status } from '../scheduler.js?v=39';
-import { unlock } from '../audio.js?v=39';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=39';
-import { C } from '../constants.js?v=39';
-import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=39';
+import { esc, nav } from '../ui.js?v=40';
+import { scene, place, bname, groupLabel, light, clockMin, sunTimes, badge, epicName, tagSpot, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=40';
+import { ISLE, total } from '../village.js?v=40';
+import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=40';
+import { status } from '../scheduler.js?v=40';
+import { unlock } from '../audio.js?v=40';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=40';
+import { C } from '../constants.js?v=40';
+import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=40';
 const ui = { view: 'area', area: -1, sel: '', phase: '', tour: -1, at: null, isle: -1 }; // isle: the island sailed to, or -1 for the one being built on
 const far = state => state.open.some(a => a >= ISLE);
 const view = ctx => scene(ctx.state, ctx.data, ctx.today, far(ctx.state) && ui.isle >= 0 ? { isle: ui.isle } : {});
