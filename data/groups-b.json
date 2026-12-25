@@ -1,0 +1,4904 @@
+{
+ "groups": [
+  {
+   "id": "duc",
+   "name": "ducere · to lead",
+   "origin": "latin",
+   "note": "From Latin ducere (ductus), to lead, and dux, a leader",
+   "words": [
+    {
+     "w": "conducive",
+     "lvl": 1
+    },
+    {
+     "w": "conduit",
+     "lvl": 1
+    },
+    {
+     "w": "abduction",
+     "lvl": 1
+    },
+    {
+     "w": "duchy",
+     "lvl": 2
+    },
+    {
+     "w": "deduce",
+     "lvl": 2
+    },
+    {
+     "w": "viaduct",
+     "lvl": 3
+    },
+    {
+     "w": "reductive",
+     "lvl": 3
+    },
+    {
+     "w": "inducement",
+     "lvl": 3
+    },
+    {
+     "w": "ductile",
+     "lvl": 3
+    },
+    {
+     "w": "induct",
+     "lvl": 4
+    }
+   ],
+   "pic": "arches that lead water along"
+  },
+  {
+   "id": "mitt",
+   "name": "mittere · to send",
+   "origin": "latin",
+   "note": "From Latin mittere (missus), to send, let go",
+   "words": [
+    {
+     "w": "intermittent",
+     "lvl": 1
+    },
+    {
+     "w": "demise",
+     "lvl": 1
+    },
+    {
+     "w": "dismissive",
+     "lvl": 2
+    },
+    {
+     "w": "emissary",
+     "lvl": 2
+    },
+    {
+     "w": "omission",
+     "lvl": 1
+    },
+    {
+     "w": "inadmissible",
+     "lvl": 3
+    },
+    {
+     "w": "remiss",
+     "lvl": 3
+    },
+    {
+     "w": "surmise",
+     "lvl": 3
+    },
+    {
+     "w": "missive",
+     "lvl": 3
+    },
+    {
+     "w": "noncommittal",
+     "lvl": 4
+    }
+   ],
+   "pic": "arms that send a message far"
+  },
+  {
+   "id": "ferre",
+   "name": "ferre · to carry, bear",
+   "origin": "latin",
+   "note": "From Latin ferre, to carry, bear, and its past participle latus, carried",
+   "words": [
+    {
+     "w": "referendum",
+     "lvl": 1
+    },
+    {
+     "w": "inference",
+     "lvl": 2
+    },
+    {
+     "w": "preferential",
+     "lvl": 2
+    },
+    {
+     "w": "elated",
+     "lvl": 2
+    },
+    {
+     "w": "superlative",
+     "lvl": 3
+    },
+    {
+     "w": "deferential",
+     "lvl": 3
+    },
+    {
+     "w": "confer",
+     "lvl": 2
+    },
+    {
+     "w": "proliferate",
+     "lvl": 3
+    },
+    {
+     "w": "proffer",
+     "lvl": 4
+    },
+    {
+     "w": "collate",
+     "lvl": 4
+    }
+   ],
+   "pic": "a car carried on a wire"
+  },
+  {
+   "id": "trah",
+   "name": "trahere · to pull, draw",
+   "origin": "latin",
+   "note": "From Latin trahere (tractus), to pull, draw, and tractare, to drag about, handle",
+   "words": [
+    {
+     "w": "traction",
+     "lvl": 1
+    },
+    {
+     "w": "portrayal",
+     "lvl": 1
+    },
+    {
+     "w": "treatise",
+     "lvl": 2
+    },
+    {
+     "w": "distraught",
+     "lvl": 2
+    },
+    {
+     "w": "protracted",
+     "lvl": 2
+    },
+    {
+     "w": "abstraction",
+     "lvl": 2
+    },
+    {
+     "w": "retract",
+     "lvl": 3
+    },
+    {
+     "w": "intractable",
+     "lvl": 3
+    },
+    {
+     "w": "detract",
+     "lvl": 3
+    },
+    {
+     "w": "entreat",
+     "lvl": 4
+    }
+   ],
+   "pic": "a bridge pulled up by chains"
+  },
+  {
+   "id": "pell",
+   "name": "pellere · to drive, push",
+   "origin": "latin",
+   "note": "From Latin pellere (pulsus), to drive, push, and appellare, to drive toward, call upon",
+   "words": [
+    {
+     "w": "compulsory",
+     "lvl": 1
+    },
+    {
+     "w": "repeal",
+     "lvl": 1
+    },
+    {
+     "w": "propulsion",
+     "lvl": 2
+    },
+    {
+     "w": "expulsion",
+     "lvl": 2
+    },
+    {
+     "w": "impulsive",
+     "lvl": 2
+    },
+    {
+     "w": "dispel",
+     "lvl": 3
+    },
+    {
+     "w": "repellent",
+     "lvl": 3
+    },
+    {
+     "w": "appellation",
+     "lvl": 3
+    },
+    {
+     "w": "repulse",
+     "lvl": 4
+    },
+    {
+     "w": "impel",
+     "lvl": 4
+    }
+   ],
+   "pic": "a boat its wheel pushes along"
+  },
+  {
+   "id": "stare",
+   "name": "stare · sistere · to stand",
+   "origin": "latin",
+   "note": "From Latin stare (status), to stand, and sistere, to make stand, to stop",
+   "words": [
+    {
+     "w": "stature",
+     "lvl": 1
+    },
+    {
+     "w": "destitute",
+     "lvl": 1
+    },
+    {
+     "w": "obstinate",
+     "lvl": 2
+    },
+    {
+     "w": "armistice",
+     "lvl": 2
+    },
+    {
+     "w": "statute",
+     "lvl": 2
+    },
+    {
+     "w": "restitution",
+     "lvl": 3
+    },
+    {
+     "w": "desist",
+     "lvl": 3
+    },
+    {
+     "w": "substantiate",
+     "lvl": 3
+    },
+    {
+     "w": "extant",
+     "lvl": 4
+    },
+    {
+     "w": "subsist",
+     "lvl": 4
+    }
+   ],
+   "pic": "a stone that stands for ever"
+  },
+  {
+   "id": "sed",
+   "name": "sedere · to sit",
+   "origin": "latin",
+   "note": "From Latin sedere (sessus), to sit",
+   "words": [
+    {
+     "w": "sedentary",
+     "lvl": 1
+    },
+    {
+     "w": "sediment",
+     "lvl": 1
+    },
+    {
+     "w": "insidious",
+     "lvl": 2
+    },
+    {
+     "w": "dissident",
+     "lvl": 2
+    },
+    {
+     "w": "subsidiary",
+     "lvl": 2
+    },
+    {
+     "w": "sedate",
+     "lvl": 3
+    },
+    {
+     "w": "supersede",
+     "lvl": 3
+    },
+    {
+     "w": "besiege",
+     "lvl": 3
+    },
+    {
+     "w": "seance",
+     "lvl": 4
+    },
+    {
+     "w": "assiduous",
+     "lvl": 4
+    }
+   ],
+   "pic": "a great seat to sit in"
+  },
+  {
+   "id": "pon",
+   "name": "ponere · to put, place",
+   "origin": "latin",
+   "note": "From Latin ponere (positus), to put, place",
+   "words": [
+    {
+     "w": "disposition",
+     "lvl": 1
+    },
+    {
+     "w": "composite",
+     "lvl": 1
+    },
+    {
+     "w": "repository",
+     "lvl": 2
+    },
+    {
+     "w": "proponent",
+     "lvl": 2
+    },
+    {
+     "w": "juxtaposition",
+     "lvl": 2
+    },
+    {
+     "w": "exponent",
+     "lvl": 3
+    },
+    {
+     "w": "impostor",
+     "lvl": 3
+    },
+    {
+     "w": "posit",
+     "lvl": 3
+    },
+    {
+     "w": "expound",
+     "lvl": 4
+    },
+    {
+     "w": "apposite",
+     "lvl": 4
+    }
+   ],
+   "pic": "stones placed one on another"
+  },
+  {
+   "id": "claud",
+   "name": "claudere · to shut",
+   "origin": "latin",
+   "note": "From Latin claudere (clausus), to shut",
+   "words": [
+    {
+     "w": "disclosure",
+     "lvl": 1
+    },
+    {
+     "w": "inconclusive",
+     "lvl": 2
+    },
+    {
+     "w": "claustrophobic",
+     "lvl": 2
+    },
+    {
+     "w": "preclude",
+     "lvl": 3
+    },
+    {
+     "w": "recluse",
+     "lvl": 3
+    },
+    {
+     "w": "seclusion",
+     "lvl": 3
+    },
+    {
+     "w": "enclosure",
+     "lvl": 2
+    },
+    {
+     "w": "clause",
+     "lvl": 1
+    },
+    {
+     "w": "sluice",
+     "lvl": 4
+    },
+    {
+     "w": "exclusionary",
+     "lvl": 4
+    }
+   ],
+   "pic": "a vault shut with a lock"
+  },
+  {
+   "id": "jung",
+   "name": "jungere · jugum · to join, yoke",
+   "origin": "latin",
+   "note": "From Latin jungere (junctus), to join, and its sister jugum, a yoke",
+   "words": [
+    {
+     "w": "injunction",
+     "lvl": 1
+    },
+    {
+     "w": "adjoining",
+     "lvl": 2
+    },
+    {
+     "w": "junta",
+     "lvl": 2
+    },
+    {
+     "w": "juncture",
+     "lvl": 2
+    },
+    {
+     "w": "adjunct",
+     "lvl": 3
+    },
+    {
+     "w": "disjointed",
+     "lvl": 2
+    },
+    {
+     "w": "conjugal",
+     "lvl": 3
+    },
+    {
+     "w": "subjugate",
+     "lvl": 4
+    },
+    {
+     "w": "enjoin",
+     "lvl": 4
+    },
+    {
+     "w": "conjunction",
+     "lvl": 1
+    }
+   ],
+   "pic": "a bridge that joins two banks"
+  },
+  {
+   "id": "sent",
+   "name": "sentire · to feel",
+   "origin": "latin",
+   "note": "From Latin sentire (sensus), to feel, perceive",
+   "words": [
+    {
+     "w": "sentient",
+     "lvl": 2
+    },
+    {
+     "w": "sentimental",
+     "lvl": 1
+    },
+    {
+     "w": "dissent",
+     "lvl": 1
+    },
+    {
+     "w": "assent",
+     "lvl": 2
+    },
+    {
+     "w": "resent",
+     "lvl": 1
+    },
+    {
+     "w": "sensuous",
+     "lvl": 3
+    },
+    {
+     "w": "consensual",
+     "lvl": 2
+    },
+    {
+     "w": "nonsensical",
+     "lvl": 2
+    },
+    {
+     "w": "sensibility",
+     "lvl": 2
+    },
+    {
+     "w": "insensible",
+     "lvl": 4
+    }
+   ],
+   "pic": "a guard who senses danger"
+  },
+  {
+   "id": "cred",
+   "name": "credere · to believe",
+   "origin": "latin",
+   "note": "From Latin credere (creditus), to believe, trust",
+   "words": [
+    {
+     "w": "credence",
+     "lvl": 2
+    },
+    {
+     "w": "credulous",
+     "lvl": 4
+    },
+    {
+     "w": "credible",
+     "lvl": 1
+    },
+    {
+     "w": "credential",
+     "lvl": 3
+    },
+    {
+     "w": "creed",
+     "lvl": 1
+    },
+    {
+     "w": "credo",
+     "lvl": 3
+    },
+    {
+     "w": "discredit",
+     "lvl": 1
+    },
+    {
+     "w": "accredit",
+     "lvl": 4
+    },
+    {
+     "w": "miscreant",
+     "lvl": 4
+    },
+    {
+     "w": "creditor",
+     "lvl": 2
+    }
+   ],
+   "pic": "a wagon where you believe your fortune"
+  },
+  {
+   "id": "put",
+   "name": "putare · censere · to think, reckon",
+   "origin": "latin",
+   "note": "From Latin putare, to think, reckon, prune (computare gave French 'count'), and censere, to assess, judge",
+   "words": [
+    {
+     "w": "putative",
+     "lvl": 2
+    },
+    {
+     "w": "impute",
+     "lvl": 4
+    },
+    {
+     "w": "indisputable",
+     "lvl": 2
+    },
+    {
+     "w": "amputate",
+     "lvl": 3
+    },
+    {
+     "w": "reputable",
+     "lvl": 1
+    },
+    {
+     "w": "disrepute",
+     "lvl": 3
+    },
+    {
+     "w": "recount",
+     "lvl": 2
+    },
+    {
+     "w": "deputation",
+     "lvl": 3
+    },
+    {
+     "w": "accountable",
+     "lvl": 1
+    },
+    {
+     "w": "censure",
+     "lvl": 2
+    }
+   ],
+   "pic": "beads for reckoning sums"
+  },
+  {
+   "id": "memor",
+   "name": "memor · mens · mindful, mind",
+   "origin": "latin",
+   "note": "From Latin memor, mindful, remembering, and mens (mentis), mind",
+   "words": [
+    {
+     "w": "memoir",
+     "lvl": 1
+    },
+    {
+     "w": "memorandum",
+     "lvl": 1
+    },
+    {
+     "w": "commemorate",
+     "lvl": 1
+    },
+    {
+     "w": "immemorial",
+     "lvl": 3
+    },
+    {
+     "w": "memorabilia",
+     "lvl": 2
+    },
+    {
+     "w": "remembrance",
+     "lvl": 1
+    },
+    {
+     "w": "mentality",
+     "lvl": 1
+    },
+    {
+     "w": "demented",
+     "lvl": 2
+    },
+    {
+     "w": "in-memoriam",
+     "lvl": 3
+    },
+    {
+     "w": "compos-mentis",
+     "lvl": 4
+    }
+   ],
+   "pic": "an elephant that never forgets"
+  },
+  {
+   "id": "mon",
+   "name": "monere · cavere · to warn, beware",
+   "origin": "latin",
+   "note": "From Latin monere (monitus), to warn, remind (whence monstrum, an omen, and monstrare, to show), and cavere (cautus), to beware",
+   "words": [
+    {
+     "w": "admonish",
+     "lvl": 4
+    },
+    {
+     "w": "premonition",
+     "lvl": 3
+    },
+    {
+     "w": "monumental",
+     "lvl": 1
+    },
+    {
+     "w": "precaution",
+     "lvl": 1
+    },
+    {
+     "w": "monstrosity",
+     "lvl": 3
+    },
+    {
+     "w": "demonstrative",
+     "lvl": 3
+    },
+    {
+     "w": "muster",
+     "lvl": 1
+    },
+    {
+     "w": "caveat",
+     "lvl": 2
+    },
+    {
+     "w": "cautionary",
+     "lvl": 2
+    },
+    {
+     "w": "demonstrable",
+     "lvl": 3
+    }
+   ],
+   "pic": "flags that warn of a storm"
+  },
+  {
+   "id": "scrib",
+   "name": "scribere · to write",
+   "origin": "latin",
+   "note": "From Latin scribere (scriptus), to write",
+   "words": [
+    {
+     "w": "scripture",
+     "lvl": 1
+    },
+    {
+     "w": "scribe",
+     "lvl": 2
+    },
+    {
+     "w": "ascribe",
+     "lvl": 3
+    },
+    {
+     "w": "transcribe",
+     "lvl": 3
+    },
+    {
+     "w": "conscript",
+     "lvl": 3
+    },
+    {
+     "w": "postscript",
+     "lvl": 2
+    },
+    {
+     "w": "nondescript",
+     "lvl": 3
+    },
+    {
+     "w": "prescriptive",
+     "lvl": 3
+    },
+    {
+     "w": "inscribe",
+     "lvl": 4
+    },
+    {
+     "w": "unscripted",
+     "lvl": 3
+    }
+   ],
+   "pic": "a quill that writes in ink"
+  },
+  {
+   "id": "leg",
+   "name": "legere · to read, gather, choose",
+   "origin": "latin",
+   "note": "From Latin legere (lectus), to gather, choose, read",
+   "words": [
+    {
+     "w": "legible",
+     "lvl": 2
+    },
+    {
+     "w": "lectern",
+     "lvl": 3
+    },
+    {
+     "w": "predilection",
+     "lvl": 3
+    },
+    {
+     "w": "diligent",
+     "lvl": 2
+    },
+    {
+     "w": "negligent",
+     "lvl": 1
+    },
+    {
+     "w": "cull",
+     "lvl": 2
+    },
+    {
+     "w": "selective",
+     "lvl": 1
+    },
+    {
+     "w": "intelligible",
+     "lvl": 3
+    },
+    {
+     "w": "electorate",
+     "lvl": 1
+    },
+    {
+     "w": "recollect",
+     "lvl": 3
+    }
+   ],
+   "pic": "a book lying open to read"
+  },
+  {
+   "id": "clam",
+   "name": "clamare · plorare · to cry out",
+   "origin": "latin",
+   "note": "From Latin clamare, to cry out, with sister root plorare, to cry out, wail",
+   "words": [
+    {
+     "w": "clamour",
+     "lvl": 3
+    },
+    {
+     "w": "acclaim",
+     "lvl": 1
+    },
+    {
+     "w": "proclamation",
+     "lvl": 1
+    },
+    {
+     "w": "reclaim",
+     "lvl": 1
+    },
+    {
+     "w": "disclaimer",
+     "lvl": 1
+    },
+    {
+     "w": "claimant",
+     "lvl": 2
+    },
+    {
+     "w": "counterclaim",
+     "lvl": 4
+    },
+    {
+     "w": "implore",
+     "lvl": 2
+    },
+    {
+     "w": "deplore",
+     "lvl": 3
+    },
+    {
+     "w": "exploratory",
+     "lvl": 2
+    }
+   ],
+   "pic": "a tower that cries out loud"
+  },
+  {
+   "id": "orare",
+   "name": "orare · fari · to pray, speak",
+   "origin": "latin",
+   "note": "From Latin orare, to speak, pray, with sister root fari (fatus), to speak",
+   "words": [
+    {
+     "w": "oratory",
+     "lvl": 2
+    },
+    {
+     "w": "oracle",
+     "lvl": 1
+    },
+    {
+     "w": "inexorable",
+     "lvl": 3
+    },
+    {
+     "w": "adoration",
+     "lvl": 2
+    },
+    {
+     "w": "affable",
+     "lvl": 3
+    },
+    {
+     "w": "ineffable",
+     "lvl": 3
+    },
+    {
+     "w": "preface",
+     "lvl": 1
+    },
+    {
+     "w": "fabled",
+     "lvl": 2
+    },
+    {
+     "w": "infantile",
+     "lvl": 2
+    },
+    {
+     "w": "fatalism",
+     "lvl": 4
+    }
+   ],
+   "pic": "a pulpit to speak and pray from"
+  },
+  {
+   "id": "littera",
+   "name": "littera · liber · letter, book",
+   "origin": "latin",
+   "note": "From Latin littera, letter, with sister root liber (libellus), book",
+   "words": [
+    {
+     "w": "illiterate",
+     "lvl": 1
+    },
+    {
+     "w": "literal",
+     "lvl": 1
+    },
+    {
+     "w": "literati",
+     "lvl": 4
+    },
+    {
+     "w": "alliteration",
+     "lvl": 3
+    },
+    {
+     "w": "obliterate",
+     "lvl": 2
+    },
+    {
+     "w": "literacy",
+     "lvl": 1
+    },
+    {
+     "w": "red-letter-day",
+     "lvl": 3
+    },
+    {
+     "w": "letterhead",
+     "lvl": 3
+    },
+    {
+     "w": "dead-letter",
+     "lvl": 3
+    },
+    {
+     "w": "libel",
+     "lvl": 1
+    }
+   ],
+   "pic": "a box for posting letters"
+  },
+  {
+   "id": "corp",
+   "name": "corpus · body",
+   "origin": "latin",
+   "note": "From Latin corpus (corporis), body",
+   "words": [
+    {
+     "w": "corpus",
+     "lvl": 1
+    },
+    {
+     "w": "corporal",
+     "lvl": 1
+    },
+    {
+     "w": "incorporate",
+     "lvl": 1
+    },
+    {
+     "w": "corset",
+     "lvl": 2
+    },
+    {
+     "w": "habeas-corpus",
+     "lvl": 2
+    },
+    {
+     "w": "corporeal",
+     "lvl": 3
+    },
+    {
+     "w": "corporatism",
+     "lvl": 3
+    },
+    {
+     "w": "esprit-de-corps",
+     "lvl": 3
+    },
+    {
+     "w": "corpulent",
+     "lvl": 4
+    },
+    {
+     "w": "corsage",
+     "lvl": 4
+    }
+   ],
+   "pic": "a dummy the shape of a body"
+  },
+  {
+   "id": "cor",
+   "name": "cor · kardia · heorte · heart",
+   "origin": "latin",
+   "note": "From Latin cor (cordis), heart, with its Greek sister kardia and Old English cousin heorte, heart",
+   "words": [
+    {
+     "w": "accord",
+     "lvl": 1
+    },
+    {
+     "w": "cardiac",
+     "lvl": 1
+    },
+    {
+     "w": "cardiovascular",
+     "lvl": 1
+    },
+    {
+     "w": "concord",
+     "lvl": 2
+    },
+    {
+     "w": "discord",
+     "lvl": 2
+    },
+    {
+     "w": "cordial",
+     "lvl": 2
+    },
+    {
+     "w": "heartland",
+     "lvl": 2
+    },
+    {
+     "w": "cardiologist",
+     "lvl": 3
+    },
+    {
+     "w": "concordat",
+     "lvl": 4
+    },
+    {
+     "w": "cri-de-coeur",
+     "lvl": 4
+    }
+   ],
+   "pic": "a drum that beats like a heart"
+  },
+  {
+   "id": "carn",
+   "name": "caro · sarx · flesh",
+   "origin": "latin",
+   "note": "From Latin caro (carnis), flesh, with one Greek cousin from sarx, flesh",
+   "words": [
+    {
+     "w": "reincarnation",
+     "lvl": 2
+    },
+    {
+     "w": "carnage",
+     "lvl": 1
+    },
+    {
+     "w": "carnal",
+     "lvl": 2
+    },
+    {
+     "w": "incarnate",
+     "lvl": 2
+    },
+    {
+     "w": "carnivorous",
+     "lvl": 2
+    },
+    {
+     "w": "carnation",
+     "lvl": 3
+    },
+    {
+     "w": "carrion",
+     "lvl": 3
+    },
+    {
+     "w": "sarcophagus",
+     "lvl": 3
+    },
+    {
+     "w": "charcuterie",
+     "lvl": 4
+    },
+    {
+     "w": "charnel-house",
+     "lvl": 4
+    }
+   ],
+   "pic": "meat hung up to smoke"
+  },
+  {
+   "id": "sangu",
+   "name": "sanguis · haima · blod · blood",
+   "origin": "latin",
+   "note": "From Latin sanguis (sanguinis), blood, Greek haima, blood, and Old English blod, blood",
+   "words": [
+    {
+     "w": "haemorrhage",
+     "lvl": 2
+    },
+    {
+     "w": "leukaemia",
+     "lvl": 2
+    },
+    {
+     "w": "sanguine",
+     "lvl": 3
+    },
+    {
+     "w": "sangria",
+     "lvl": 3
+    },
+    {
+     "w": "anaemic",
+     "lvl": 3
+    },
+    {
+     "w": "haemoglobin",
+     "lvl": 3
+    },
+    {
+     "w": "consanguinity",
+     "lvl": 4
+    },
+    {
+     "w": "bloodthirsty",
+     "lvl": 2
+    },
+    {
+     "w": "lifeblood",
+     "lvl": 3
+    },
+    {
+     "w": "bloodletting",
+     "lvl": 3
+    }
+   ],
+   "pic": "a manor that thirsts for blood"
+  },
+  {
+   "id": "ocul",
+   "name": "oculus · ops · eye",
+   "origin": "latin",
+   "note": "From Latin oculus, eye, and Greek ops, eye, and opsis, sight",
+   "words": [
+    {
+     "w": "synopsis",
+     "lvl": 1
+    },
+    {
+     "w": "cyclops",
+     "lvl": 2
+    },
+    {
+     "w": "optics",
+     "lvl": 1
+    },
+    {
+     "w": "biopsy",
+     "lvl": 2
+    },
+    {
+     "w": "ocular",
+     "lvl": 2
+    },
+    {
+     "w": "monocle",
+     "lvl": 3
+    },
+    {
+     "w": "myopic",
+     "lvl": 3
+    },
+    {
+     "w": "optometrist",
+     "lvl": 3
+    },
+    {
+     "w": "inoculate",
+     "lvl": 4
+    },
+    {
+     "w": "trompe-l-oeil",
+     "lvl": 4
+    }
+   ],
+   "pic": "glasses to help the eye"
+  },
+  {
+   "id": "terra",
+   "name": "terra · earth, land",
+   "origin": "latin",
+   "note": "From Latin terra, earth, land",
+   "words": [
+    {
+     "w": "terrain",
+     "lvl": 1
+    },
+    {
+     "w": "territorial",
+     "lvl": 1
+    },
+    {
+     "w": "terrestrial",
+     "lvl": 2
+    },
+    {
+     "w": "subterranean",
+     "lvl": 2
+    },
+    {
+     "w": "terracotta",
+     "lvl": 2
+    },
+    {
+     "w": "terra-incognita",
+     "lvl": 3
+    },
+    {
+     "w": "interment",
+     "lvl": 3
+    },
+    {
+     "w": "terrarium",
+     "lvl": 3
+    },
+    {
+     "w": "terra-firma",
+     "lvl": 3
+    },
+    {
+     "w": "terrine",
+     "lvl": 4
+    }
+   ],
+   "pic": "earth baked into pots"
+  },
+  {
+   "id": "aqua",
+   "name": "aqua · hydor · water",
+   "origin": "latin",
+   "note": "From Latin aqua, water, and its Greek sister hydor, water",
+   "words": [
+    {
+     "w": "aquatic",
+     "lvl": 1
+    },
+    {
+     "w": "hydraulic",
+     "lvl": 1
+    },
+    {
+     "w": "aqueduct",
+     "lvl": 2
+    },
+    {
+     "w": "hydroelectric",
+     "lvl": 2
+    },
+    {
+     "w": "aquifer",
+     "lvl": 2
+    },
+    {
+     "w": "hydrant",
+     "lvl": 3
+    },
+    {
+     "w": "aquamarine",
+     "lvl": 3
+    },
+    {
+     "w": "hydroponic",
+     "lvl": 3
+    },
+    {
+     "w": "dehydrate",
+     "lvl": 3
+    },
+    {
+     "w": "hydrangea",
+     "lvl": 4
+    }
+   ],
+   "pic": "a tank that holds the water"
+  },
+  {
+   "id": "ignis",
+   "name": "ignis · pyr · flamma · fire, flame",
+   "origin": "latin",
+   "note": "From Latin ignis and Greek pyr, fire, with the sister roots Latin flamma, flame, and flagrare, to blaze",
+   "words": [
+    {
+     "w": "ignite",
+     "lvl": 1
+    },
+    {
+     "w": "inflammatory",
+     "lvl": 1
+    },
+    {
+     "w": "flammable",
+     "lvl": 2
+    },
+    {
+     "w": "flamboyant",
+     "lvl": 2
+    },
+    {
+     "w": "flagrant",
+     "lvl": 2
+    },
+    {
+     "w": "igneous",
+     "lvl": 3
+    },
+    {
+     "w": "pyre",
+     "lvl": 3
+    },
+    {
+     "w": "pyrotechnics",
+     "lvl": 3
+    },
+    {
+     "w": "conflagration",
+     "lvl": 3
+    },
+    {
+     "w": "pyromaniac",
+     "lvl": 4
+    }
+   ],
+   "pic": "a hill with fire inside"
+  },
+  {
+   "id": "aster",
+   "name": "astron · stella · steorra · star",
+   "origin": "greek",
+   "note": "From Greek astron (aster), star, and its Latin sister stella, star, with their Old English cousin steorra, star",
+   "words": [
+    {
+     "w": "starry-eyed",
+     "lvl": 3
+    },
+    {
+     "w": "astronomical",
+     "lvl": 1
+    },
+    {
+     "w": "star-crossed",
+     "lvl": 3
+    },
+    {
+     "w": "stellar",
+     "lvl": 1
+    },
+    {
+     "w": "constellation",
+     "lvl": 2
+    },
+    {
+     "w": "interstellar",
+     "lvl": 2
+    },
+    {
+     "w": "asterisk",
+     "lvl": 2
+    },
+    {
+     "w": "astral",
+     "lvl": 3
+    },
+    {
+     "w": "astrophysics",
+     "lvl": 3
+    },
+    {
+     "w": "lodestar",
+     "lvl": 4
+    }
+   ],
+   "pic": "a rocket bound for the stars"
+  },
+  {
+   "id": "mare",
+   "name": "mare · navis · sea, ship",
+   "origin": "latin",
+   "note": "From Latin mare, sea, and navis, ship, with its Greek cousin naus, ship",
+   "words": [
+    {
+     "w": "maritime",
+     "lvl": 1
+    },
+    {
+     "w": "marina",
+     "lvl": 1
+    },
+    {
+     "w": "nausea",
+     "lvl": 1
+    },
+    {
+     "w": "mariner",
+     "lvl": 2
+    },
+    {
+     "w": "nave",
+     "lvl": 2
+    },
+    {
+     "w": "navigable",
+     "lvl": 2
+    },
+    {
+     "w": "marinade",
+     "lvl": 3
+    },
+    {
+     "w": "nautical",
+     "lvl": 1
+    },
+    {
+     "w": "ultramarine",
+     "lvl": 4
+    },
+    {
+     "w": "circumnavigate",
+     "lvl": 4
+    }
+   ],
+   "pic": "a ship built for the sea"
+  },
+  {
+   "id": "temp",
+   "name": "tempus · aevum · aion · time, age",
+   "origin": "latin",
+   "note": "From Latin tempus (temporis), time, with sister root aevum, an age, and its Greek cousin aion",
+   "words": [
+    {
+     "w": "temporal",
+     "lvl": 1
+    },
+    {
+     "w": "tempus-fugit",
+     "lvl": 2
+    },
+    {
+     "w": "tempestuous",
+     "lvl": 3
+    },
+    {
+     "w": "contemporaneous",
+     "lvl": 2
+    },
+    {
+     "w": "extemporaneous",
+     "lvl": 4
+    },
+    {
+     "w": "pro-tem",
+     "lvl": 3
+    },
+    {
+     "w": "longevity",
+     "lvl": 2
+    },
+    {
+     "w": "primeval",
+     "lvl": 3
+    },
+    {
+     "w": "temperance",
+     "lvl": 2
+    },
+    {
+     "w": "aeon",
+     "lvl": 3
+    }
+   ],
+   "pic": "sand that tells the time"
+  },
+  {
+   "id": "ann",
+   "name": "annus · year",
+   "origin": "latin",
+   "note": "From Latin annus, year (enn- inside compounds)",
+   "words": [
+    {
+     "w": "annals",
+     "lvl": 2
+    },
+    {
+     "w": "annuity",
+     "lvl": 2
+    },
+    {
+     "w": "perennial",
+     "lvl": 1
+    },
+    {
+     "w": "biennial",
+     "lvl": 2
+    },
+    {
+     "w": "centennial",
+     "lvl": 2
+    },
+    {
+     "w": "millennium",
+     "lvl": 1
+    },
+    {
+     "w": "superannuation",
+     "lvl": 2
+    },
+    {
+     "w": "per-annum",
+     "lvl": 2
+    },
+    {
+     "w": "quadrennial",
+     "lvl": 4
+    },
+    {
+     "w": "anno-domini",
+     "lvl": 3
+    }
+   ],
+   "pic": "a ring for every year"
+  },
+  {
+   "id": "novsen",
+   "name": "novus · senex · new, old",
+   "origin": "latin",
+   "note": "From Latin novus, new, and senex (senis), old; senior, older",
+   "words": [
+    {
+     "w": "novice",
+     "lvl": 1
+    },
+    {
+     "w": "renovate",
+     "lvl": 2
+    },
+    {
+     "w": "supernova",
+     "lvl": 2
+    },
+    {
+     "w": "novella",
+     "lvl": 2
+    },
+    {
+     "w": "nouveau-riche",
+     "lvl": 3
+    },
+    {
+     "w": "novitiate",
+     "lvl": 4
+    },
+    {
+     "w": "senile",
+     "lvl": 2
+    },
+    {
+     "w": "seniority",
+     "lvl": 2
+    },
+    {
+     "w": "senescence",
+     "lvl": 3
+    },
+    {
+     "w": "surly",
+     "lvl": 3
+    }
+   ],
+   "pic": "an old wall made new"
+  },
+  {
+   "id": "dies",
+   "name": "dies · day",
+   "origin": "latin",
+   "note": "From Latin dies, day; diurnus, daily, which gave French jour",
+   "words": [
+    {
+     "w": "dismal",
+     "lvl": 2
+    },
+    {
+     "w": "meridian",
+     "lvl": 1
+    },
+    {
+     "w": "adjourn",
+     "lvl": 3
+    },
+    {
+     "w": "sojourn",
+     "lvl": 3
+    },
+    {
+     "w": "circadian",
+     "lvl": 2
+    },
+    {
+     "w": "journeyman",
+     "lvl": 2
+    },
+    {
+     "w": "diurnal",
+     "lvl": 3
+    },
+    {
+     "w": "quotidian",
+     "lvl": 4
+    },
+    {
+     "w": "per-diem",
+     "lvl": 3
+    },
+    {
+     "w": "carpe-diem",
+     "lvl": 1
+    }
+   ],
+   "pic": "a shadow that marks the day"
+  },
+  {
+   "id": "prim",
+   "name": "primus · prior · first, former",
+   "origin": "latin",
+   "note": "From Latin primus, first, with sister root prior, former, earlier",
+   "words": [
+    {
+     "w": "primacy",
+     "lvl": 3
+    },
+    {
+     "w": "primordial",
+     "lvl": 2
+    },
+    {
+     "w": "primate",
+     "lvl": 2
+    },
+    {
+     "w": "primer",
+     "lvl": 1
+    },
+    {
+     "w": "subprime",
+     "lvl": 3
+    },
+    {
+     "w": "priory",
+     "lvl": 2
+    },
+    {
+     "w": "primus-inter-pares",
+     "lvl": 4
+    },
+    {
+     "w": "primitive",
+     "lvl": 1
+    },
+    {
+     "w": "principality",
+     "lvl": 3
+    },
+    {
+     "w": "a-priori",
+     "lvl": 4
+    }
+   ],
+   "pic": "the top step for first place"
+  },
+  {
+   "id": "unus",
+   "name": "unus · monos · one",
+   "origin": "latin",
+   "note": "From Latin unus, one, with sister root Greek monos, alone, single",
+   "words": [
+    {
+     "w": "unilateral",
+     "lvl": 1
+    },
+    {
+     "w": "monopoly",
+     "lvl": 1
+    },
+    {
+     "w": "uniformity",
+     "lvl": 2
+    },
+    {
+     "w": "unify",
+     "lvl": 2
+    },
+    {
+     "w": "monotonous",
+     "lvl": 2
+    },
+    {
+     "w": "monochrome",
+     "lvl": 2
+    },
+    {
+     "w": "monolith",
+     "lvl": 3
+    },
+    {
+     "w": "monogamy",
+     "lvl": 3
+    },
+    {
+     "w": "monosyllabic",
+     "lvl": 4
+    },
+    {
+     "w": "monoculture",
+     "lvl": 4
+    }
+   ],
+   "pic": "a horse with one horn"
+  },
+  {
+   "id": "duo",
+   "name": "duo · bi- · two",
+   "origin": "latin",
+   "note": "From Latin duo, two, with sister root bi- (bis), twice, two",
+   "words": [
+    {
+     "w": "dubious",
+     "lvl": 1
+    },
+    {
+     "w": "bipartisan",
+     "lvl": 1
+    },
+    {
+     "w": "bilateral",
+     "lvl": 1
+    },
+    {
+     "w": "duality",
+     "lvl": 2
+    },
+    {
+     "w": "duplex",
+     "lvl": 2
+    },
+    {
+     "w": "duplicity",
+     "lvl": 3
+    },
+    {
+     "w": "bigamy",
+     "lvl": 3
+    },
+    {
+     "w": "bicameral",
+     "lvl": 4
+    },
+    {
+     "w": "redouble",
+     "lvl": 4
+    },
+    {
+     "w": "bisect",
+     "lvl": 4
+    }
+   ],
+   "pic": "a plane with two wings"
+  },
+  {
+   "id": "magn",
+   "name": "magnus · megas · great",
+   "origin": "latin",
+   "note": "From Latin magnus, great (major, greater; maximus, greatest; magister, master), with sister root Greek megas, great",
+   "words": [
+    {
+     "w": "magnitude",
+     "lvl": 1
+    },
+    {
+     "w": "majestic",
+     "lvl": 1
+    },
+    {
+     "w": "omega",
+     "lvl": 1
+    },
+    {
+     "w": "magistrate",
+     "lvl": 1
+    },
+    {
+     "w": "maxim",
+     "lvl": 2
+    },
+    {
+     "w": "magnate",
+     "lvl": 2
+    },
+    {
+     "w": "maestro",
+     "lvl": 2
+    },
+    {
+     "w": "magnify",
+     "lvl": 3
+    },
+    {
+     "w": "magisterial",
+     "lvl": 3
+    },
+    {
+     "w": "maximalist",
+     "lvl": 4
+    }
+   ],
+   "pic": "a stalk for a great giant"
+  },
+  {
+   "id": "min",
+   "name": "minor · minuere · less, to lessen",
+   "origin": "latin",
+   "note": "From Latin minor, less, and minuere (minutus), to lessen",
+   "words": [
+    {
+     "w": "diminish",
+     "lvl": 1
+    },
+    {
+     "w": "administer",
+     "lvl": 1
+    },
+    {
+     "w": "minimalist",
+     "lvl": 2
+    },
+    {
+     "w": "diminutive",
+     "lvl": 2
+    },
+    {
+     "w": "minuscule",
+     "lvl": 2
+    },
+    {
+     "w": "minimise",
+     "lvl": 2
+    },
+    {
+     "w": "minutiae",
+     "lvl": 3
+    },
+    {
+     "w": "minstrel",
+     "lvl": 3
+    },
+    {
+     "w": "minutely",
+     "lvl": 3
+    },
+    {
+     "w": "minuet",
+     "lvl": 4
+    }
+   ],
+   "pic": "a town made very small"
+  },
+  {
+   "id": "par",
+   "name": "par · aequus · equal",
+   "origin": "latin",
+   "note": "From Latin par, equal, with sister root Latin aequus, level, equal",
+   "words": [
+    {
+     "w": "parity",
+     "lvl": 1
+    },
+    {
+     "w": "disparity",
+     "lvl": 1
+    },
+    {
+     "w": "equilibrium",
+     "lvl": 1
+    },
+    {
+     "w": "equitable",
+     "lvl": 2
+    },
+    {
+     "w": "egalitarian",
+     "lvl": 2
+    },
+    {
+     "w": "equate",
+     "lvl": 2
+    },
+    {
+     "w": "disparage",
+     "lvl": 3
+    },
+    {
+     "w": "peerless",
+     "lvl": 3
+    },
+    {
+     "w": "iniquity",
+     "lvl": 3
+    },
+    {
+     "w": "nonpareil",
+     "lvl": 4
+    }
+   ],
+   "pic": "two sides kept equal"
+  },
+  {
+   "id": "reg",
+   "name": "regere · rex · to rule, king",
+   "origin": "latin",
+   "note": "From Latin regere (rectus), to rule or guide straight, and rex (regis), king",
+   "words": [
+    {
+     "w": "regent",
+     "lvl": 1
+    },
+    {
+     "w": "regimen",
+     "lvl": 2
+    },
+    {
+     "w": "rectify",
+     "lvl": 2
+    },
+    {
+     "w": "viceroy",
+     "lvl": 2
+    },
+    {
+     "w": "regalia",
+     "lvl": 3
+    },
+    {
+     "w": "incorrigible",
+     "lvl": 3
+    },
+    {
+     "w": "dirge",
+     "lvl": 3
+    },
+    {
+     "w": "adroit",
+     "lvl": 3
+    },
+    {
+     "w": "interregnum",
+     "lvl": 4
+    },
+    {
+     "w": "rectitude",
+     "lvl": 4
+    }
+   ],
+   "pic": "a rod only a king may hold"
+  },
+  {
+   "id": "lex",
+   "name": "lex · law",
+   "origin": "latin",
+   "note": "From Latin lex (legis), law, and legare, to appoint by law",
+   "words": [
+    {
+     "w": "illegitimate",
+     "lvl": 1
+    },
+    {
+     "w": "delegate",
+     "lvl": 1
+    },
+    {
+     "w": "legislate",
+     "lvl": 2
+    },
+    {
+     "w": "loyalist",
+     "lvl": 2
+    },
+    {
+     "w": "paralegal",
+     "lvl": 3
+    },
+    {
+     "w": "relegate",
+     "lvl": 3
+    },
+    {
+     "w": "underprivileged",
+     "lvl": 2
+    },
+    {
+     "w": "collegial",
+     "lvl": 3
+    },
+    {
+     "w": "legalistic",
+     "lvl": 3
+    },
+    {
+     "w": "legalese",
+     "lvl": 4
+    }
+   ],
+   "pic": "the law set in stone"
+  },
+  {
+   "id": "dom",
+   "name": "dominus · domus · oikos · lord, house",
+   "origin": "latin",
+   "note": "From Latin dominus, lord, master, and domus, house, with Greek oikos, house",
+   "words": [
+    {
+     "w": "dominion",
+     "lvl": 1
+    },
+    {
+     "w": "madonna",
+     "lvl": 1
+    },
+    {
+     "w": "predominant",
+     "lvl": 2
+    },
+    {
+     "w": "condominium",
+     "lvl": 2
+    },
+    {
+     "w": "diocese",
+     "lvl": 1
+    },
+    {
+     "w": "domineering",
+     "lvl": 3
+    },
+    {
+     "w": "domicile",
+     "lvl": 3
+    },
+    {
+     "w": "parochial",
+     "lvl": 2
+    },
+    {
+     "w": "domesticate",
+     "lvl": 4
+    },
+    {
+     "w": "prima-donna",
+     "lvl": 3
+    }
+   ],
+   "pic": "a dome over the lord of the house"
+  },
+  {
+   "id": "pot",
+   "name": "posse · potens · to be able, powerful",
+   "origin": "latin",
+   "note": "From Latin posse, to be able, and potens, powerful",
+   "words": [
+    {
+     "w": "potent",
+     "lvl": 1
+    },
+    {
+     "w": "impotent",
+     "lvl": 2
+    },
+    {
+     "w": "omnipotent",
+     "lvl": 2
+    },
+    {
+     "w": "posse",
+     "lvl": 2
+    },
+    {
+     "w": "empower",
+     "lvl": 1
+    },
+    {
+     "w": "potentate",
+     "lvl": 4
+    },
+    {
+     "w": "dispossess",
+     "lvl": 4
+    },
+    {
+     "w": "self-possessed",
+     "lvl": 3
+    },
+    {
+     "w": "power-broker",
+     "lvl": 3
+    },
+    {
+     "w": "powerhouse",
+     "lvl": 1
+    }
+   ],
+   "pic": "a house full of power"
+  },
+  {
+   "id": "civ",
+   "name": "civis · urbs · citizen, city",
+   "origin": "latin",
+   "note": "From Latin civis, citizen, and urbs, city",
+   "words": [
+    {
+     "w": "civic",
+     "lvl": 1
+    },
+    {
+     "w": "civility",
+     "lvl": 2
+    },
+    {
+     "w": "citadel",
+     "lvl": 1
+    },
+    {
+     "w": "citizenry",
+     "lvl": 2
+    },
+    {
+     "w": "urbane",
+     "lvl": 3
+    },
+    {
+     "w": "suburbia",
+     "lvl": 3
+    },
+    {
+     "w": "conurbation",
+     "lvl": 4
+    },
+    {
+     "w": "urbanisation",
+     "lvl": 3
+    },
+    {
+     "w": "civvies",
+     "lvl": 4
+    },
+    {
+     "w": "cityscape",
+     "lvl": 3
+    }
+   ],
+   "pic": "the way in for every citizen"
+  },
+  {
+   "id": "fort",
+   "name": "fortis · strong",
+   "origin": "latin",
+   "note": "From Latin fortis, strong",
+   "words": [
+    {
+     "w": "enforceable",
+     "lvl": 2
+    },
+    {
+     "w": "reinforce",
+     "lvl": 1
+    },
+    {
+     "w": "forte",
+     "lvl": 2
+    },
+    {
+     "w": "fortitude",
+     "lvl": 2
+    },
+    {
+     "w": "effortless",
+     "lvl": 2
+    },
+    {
+     "w": "fortify",
+     "lvl": 3
+    },
+    {
+     "w": "forcible",
+     "lvl": 3
+    },
+    {
+     "w": "force-majeure",
+     "lvl": 3
+    },
+    {
+     "w": "perforce",
+     "lvl": 4
+    },
+    {
+     "w": "fortissimo",
+     "lvl": 4
+    }
+   ],
+   "pic": "a fort too strong to take"
+  },
+  {
+   "id": "val",
+   "name": "valere · to be strong, be worth",
+   "origin": "latin",
+   "note": "From Latin valere, to be strong, to be worth",
+   "words": [
+    {
+     "w": "prevalent",
+     "lvl": 1
+    },
+    {
+     "w": "invaluable",
+     "lvl": 1
+    },
+    {
+     "w": "avail",
+     "lvl": 2
+    },
+    {
+     "w": "validate",
+     "lvl": 2
+    },
+    {
+     "w": "valiant",
+     "lvl": 2
+    },
+    {
+     "w": "ambivalent",
+     "lvl": 2
+    },
+    {
+     "w": "valour",
+     "lvl": 3
+    },
+    {
+     "w": "devalue",
+     "lvl": 3
+    },
+    {
+     "w": "convalescent",
+     "lvl": 3
+    },
+    {
+     "w": "countervailing",
+     "lvl": 4
+    }
+   ],
+   "pic": "a chest for things of worth"
+  },
+  {
+   "id": "dur",
+   "name": "durus · firmus · hard, firm",
+   "origin": "latin",
+   "note": "From Latin durus, hard, with sister root firmus, firm, strong",
+   "words": [
+    {
+     "w": "durable",
+     "lvl": 1
+    },
+    {
+     "w": "endurance",
+     "lvl": 1
+    },
+    {
+     "w": "duress",
+     "lvl": 2
+    },
+    {
+     "w": "infirmary",
+     "lvl": 2
+    },
+    {
+     "w": "affirm",
+     "lvl": 2
+    },
+    {
+     "w": "infirm",
+     "lvl": 3
+    },
+    {
+     "w": "firmament",
+     "lvl": 3
+    },
+    {
+     "w": "unconfirmed",
+     "lvl": 2
+    },
+    {
+     "w": "obdurate",
+     "lvl": 4
+    },
+    {
+     "w": "firmware",
+     "lvl": 2
+    }
+   ],
+   "pic": "the hardest stone of all"
+  },
+  {
+   "id": "vinc",
+   "name": "vincere · domare · to conquer, tame",
+   "origin": "latin",
+   "note": "From Latin vincere (victus), to conquer, with sister root domare, to tame, subdue (Greek daman in adamant)",
+   "words": [
+    {
+     "w": "invincible",
+     "lvl": 1
+    },
+    {
+     "w": "victorious",
+     "lvl": 1
+    },
+    {
+     "w": "convict",
+     "lvl": 1
+    },
+    {
+     "w": "adamant",
+     "lvl": 2
+    },
+    {
+     "w": "evict",
+     "lvl": 2
+    },
+    {
+     "w": "unconvincing",
+     "lvl": 3
+    },
+    {
+     "w": "indomitable",
+     "lvl": 3
+    },
+    {
+     "w": "undaunted",
+     "lvl": 3
+    },
+    {
+     "w": "vanquish",
+     "lvl": 3
+    },
+    {
+     "w": "evince",
+     "lvl": 4
+    }
+   ],
+   "pic": "an arch for the conqueror"
+  },
+  {
+   "id": "stru",
+   "name": "struere · to build",
+   "origin": "latin",
+   "note": "From Latin struere (structus), to pile up, build",
+   "words": [
+    {
+     "w": "instrumental",
+     "lvl": 1
+    },
+    {
+     "w": "constructive",
+     "lvl": 1
+    },
+    {
+     "w": "obstruct",
+     "lvl": 2
+    },
+    {
+     "w": "indestructible",
+     "lvl": 2
+    },
+    {
+     "w": "instructive",
+     "lvl": 2
+    },
+    {
+     "w": "restructure",
+     "lvl": 2
+    },
+    {
+     "w": "superstructure",
+     "lvl": 3
+    },
+    {
+     "w": "industrious",
+     "lvl": 3
+    },
+    {
+     "w": "deconstruct",
+     "lvl": 3
+    },
+    {
+     "w": "construe",
+     "lvl": 4
+    }
+   ],
+   "pic": "a dam the beavers build"
+  },
+  {
+   "id": "aud",
+   "name": "audire · auris · akouein · to hear, ear",
+   "origin": "latin",
+   "note": "From Latin audire (auditus), to hear, with sister roots Latin auris, ear, and Greek akouein, to hear",
+   "words": [
+    {
+     "w": "inaudible",
+     "lvl": 2
+    },
+    {
+     "w": "auditorium",
+     "lvl": 1
+    },
+    {
+     "w": "audition",
+     "lvl": 1
+    },
+    {
+     "w": "auditory",
+     "lvl": 2
+    },
+    {
+     "w": "obedient",
+     "lvl": 2
+    },
+    {
+     "w": "audiovisual",
+     "lvl": 2
+    },
+    {
+     "w": "obeisance",
+     "lvl": 4
+    },
+    {
+     "w": "aural",
+     "lvl": 3
+    },
+    {
+     "w": "acoustic",
+     "lvl": 1
+    },
+    {
+     "w": "audiology",
+     "lvl": 4
+    }
+   ],
+   "pic": "a shell you hear the sea in"
+  },
+  {
+   "id": "tang",
+   "name": "tangere · to touch",
+   "origin": "latin",
+   "note": "From Latin tangere (tactus), to touch",
+   "words": [
+    {
+     "w": "tangible",
+     "lvl": 1
+    },
+    {
+     "w": "tangent",
+     "lvl": 2
+    },
+    {
+     "w": "tactile",
+     "lvl": 2
+    },
+    {
+     "w": "tact",
+     "lvl": 2
+    },
+    {
+     "w": "intact",
+     "lvl": 1
+    },
+    {
+     "w": "contagion",
+     "lvl": 3
+    },
+    {
+     "w": "contiguous",
+     "lvl": 3
+    },
+    {
+     "w": "contingent",
+     "lvl": 2
+    },
+    {
+     "w": "integer",
+     "lvl": 2
+    },
+    {
+     "w": "attain",
+     "lvl": 1
+    }
+   ],
+   "pic": "a hand held out to touch"
+  },
+  {
+   "id": "son",
+   "name": "sonus · sound",
+   "origin": "latin",
+   "note": "From Latin sonus, sound, and sonare, to sound",
+   "words": [
+    {
+     "w": "sonorous",
+     "lvl": 4
+    },
+    {
+     "w": "sonic",
+     "lvl": 1
+    },
+    {
+     "w": "resonate",
+     "lvl": 2
+    },
+    {
+     "w": "dissonance",
+     "lvl": 3
+    },
+    {
+     "w": "consonant",
+     "lvl": 2
+    },
+    {
+     "w": "unison",
+     "lvl": 2
+    },
+    {
+     "w": "sonata",
+     "lvl": 2
+    },
+    {
+     "w": "sonnet",
+     "lvl": 2
+    },
+    {
+     "w": "supersonic",
+     "lvl": 2
+    },
+    {
+     "w": "resound",
+     "lvl": 4
+    }
+   ],
+   "pic": "a gong that makes a great sound"
+  },
+  {
+   "id": "cand",
+   "name": "candere · clarus · splendere · to shine, clear",
+   "origin": "latin",
+   "note": "From Latin candere, to shine or glow white, and clarus, clear, bright, with sister root splendere, to shine",
+   "words": [
+    {
+     "w": "candid",
+     "lvl": 1
+    },
+    {
+     "w": "incandescent",
+     "lvl": 3
+    },
+    {
+     "w": "incendiary",
+     "lvl": 3
+    },
+    {
+     "w": "incense",
+     "lvl": 2
+    },
+    {
+     "w": "candelabra",
+     "lvl": 3
+    },
+    {
+     "w": "chandelier",
+     "lvl": 1
+    },
+    {
+     "w": "clarion",
+     "lvl": 3
+    },
+    {
+     "w": "claret",
+     "lvl": 3
+    },
+    {
+     "w": "declarative",
+     "lvl": 3
+    },
+    {
+     "w": "resplendent",
+     "lvl": 4
+    }
+   ],
+   "pic": "a candle that shines clear"
+  },
+  {
+   "id": "ard",
+   "name": "ardere · fervere · torrere · to burn, boil, scorch",
+   "origin": "latin",
+   "note": "From Latin ardere, to burn (with its parent arere, to be dry), and fervere, to boil, with sister roots torrere, to scorch, bullire, to bubble or boil, and urere, to burn",
+   "words": [
+    {
+     "w": "ardent",
+     "lvl": 2
+    },
+    {
+     "w": "arson",
+     "lvl": 1
+    },
+    {
+     "w": "arid",
+     "lvl": 1
+    },
+    {
+     "w": "fervent",
+     "lvl": 2
+    },
+    {
+     "w": "effervescent",
+     "lvl": 3
+    },
+    {
+     "w": "ferment",
+     "lvl": 2
+    },
+    {
+     "w": "torrid",
+     "lvl": 3
+    },
+    {
+     "w": "torrent",
+     "lvl": 1
+    },
+    {
+     "w": "combustion",
+     "lvl": 2
+    },
+    {
+     "w": "ebullient",
+     "lvl": 4
+    }
+   ],
+   "pic": "a kettle on the boil"
+  },
+  {
+   "id": "am",
+   "name": "amare · amicus · carus · to love, friend, dear",
+   "origin": "latin",
+   "note": "From Latin amare, to love, and amicus, friend, with their sister carus, dear",
+   "words": [
+    {
+     "w": "amiable",
+     "lvl": 2
+    },
+    {
+     "w": "amicable",
+     "lvl": 2
+    },
+    {
+     "w": "amity",
+     "lvl": 2
+    },
+    {
+     "w": "enmity",
+     "lvl": 2
+    },
+    {
+     "w": "inimical",
+     "lvl": 4
+    },
+    {
+     "w": "enamoured",
+     "lvl": 3
+    },
+    {
+     "w": "amorous",
+     "lvl": 3
+    },
+    {
+     "w": "cherish",
+     "lvl": 1
+    },
+    {
+     "w": "amateurish",
+     "lvl": 3
+    },
+    {
+     "w": "caress",
+     "lvl": 2
+    }
+   ],
+   "pic": "a seat for two friends in the roses"
+  },
+  {
+   "id": "tim",
+   "name": "timere · terrere · tremere · formido · to fear, frighten, tremble, dread",
+   "origin": "latin",
+   "note": "From Latin timere, to fear, and terrere, to frighten, with their sisters tremere, to tremble, trepidus, alarmed, and formido, dread",
+   "words": [
+    {
+     "w": "formidable",
+     "lvl": 1
+    },
+    {
+     "w": "intimidate",
+     "lvl": 1
+    },
+    {
+     "w": "deter",
+     "lvl": 1
+    },
+    {
+     "w": "terrorise",
+     "lvl": 2
+    },
+    {
+     "w": "enfant-terrible",
+     "lvl": 4
+    },
+    {
+     "w": "tremor",
+     "lvl": 2
+    },
+    {
+     "w": "tremulous",
+     "lvl": 4
+    },
+    {
+     "w": "tremolo",
+     "lvl": 3
+    },
+    {
+     "w": "trepidation",
+     "lvl": 3
+    },
+    {
+     "w": "intrepid",
+     "lvl": 2
+    }
+   ],
+   "pic": "a house to make you afraid"
+  },
+  {
+   "id": "dol",
+   "name": "dolere · plangere · miser · to grieve, lament, wretched",
+   "origin": "latin",
+   "note": "From Latin dolere, to grieve or hurt, with its sisters plangere and lamentari, to lament, lugere, to mourn, miser, wretched, and Greek algos, pain",
+   "words": [
+    {
+     "w": "condolence",
+     "lvl": 2
+    },
+    {
+     "w": "indolent",
+     "lvl": 3
+    },
+    {
+     "w": "doleful",
+     "lvl": 4
+    },
+    {
+     "w": "plaintive",
+     "lvl": 3
+    },
+    {
+     "w": "nostalgia",
+     "lvl": 1
+    },
+    {
+     "w": "complainant",
+     "lvl": 2
+    },
+    {
+     "w": "lament",
+     "lvl": 1
+    },
+    {
+     "w": "lugubrious",
+     "lvl": 4
+    },
+    {
+     "w": "commiserate",
+     "lvl": 4
+    },
+    {
+     "w": "miser",
+     "lvl": 3
+    }
+   ],
+   "pic": "a fountain that weeps"
+  },
+  {
+   "id": "rid",
+   "name": "ridere · jocus · ludus · to laugh, jest, play",
+   "origin": "latin",
+   "note": "From Latin ridere (risus), to laugh, and jocus, a jest, with their sister ludere (lusus), to play",
+   "words": [
+    {
+     "w": "derision",
+     "lvl": 2
+    },
+    {
+     "w": "ridicule",
+     "lvl": 1
+    },
+    {
+     "w": "risible",
+     "lvl": 4
+    },
+    {
+     "w": "jocular",
+     "lvl": 3
+    },
+    {
+     "w": "jeopardy",
+     "lvl": 1
+    },
+    {
+     "w": "ludicrous",
+     "lvl": 1
+    },
+    {
+     "w": "collusion",
+     "lvl": 2
+    },
+    {
+     "w": "interlude",
+     "lvl": 2
+    },
+    {
+     "w": "allude",
+     "lvl": 3
+    },
+    {
+     "w": "delude",
+     "lvl": 3
+    }
+   ],
+   "pic": "a jester that jumps out laughing"
+  },
+  {
+   "id": "pax",
+   "name": "pax · quies · peace, rest",
+   "origin": "latin",
+   "note": "From Latin pax (pacis), peace, and quies (quietus), rest",
+   "words": [
+    {
+     "w": "pacifist",
+     "lvl": 2
+    },
+    {
+     "w": "appease",
+     "lvl": 2
+    },
+    {
+     "w": "acquiesce",
+     "lvl": 3
+    },
+    {
+     "w": "quiescent",
+     "lvl": 4
+    },
+    {
+     "w": "requiem",
+     "lvl": 2
+    },
+    {
+     "w": "peaceable",
+     "lvl": 3
+    },
+    {
+     "w": "tranquil",
+     "lvl": 2
+    },
+    {
+     "w": "disquiet",
+     "lvl": 3
+    },
+    {
+     "w": "unrequited",
+     "lvl": 3
+    },
+    {
+     "w": "coy",
+     "lvl": 2
+    }
+   ],
+   "pic": "a quiet place to rest"
+  },
+  {
+   "id": "viv",
+   "name": "vivere · vita · to live, life",
+   "origin": "latin",
+   "note": "From Latin vivere (victus), to live, and its noun vita, life",
+   "words": [
+    {
+     "w": "vivid",
+     "lvl": 1
+    },
+    {
+     "w": "survivalist",
+     "lvl": 3
+    },
+    {
+     "w": "viable",
+     "lvl": 1
+    },
+    {
+     "w": "vitality",
+     "lvl": 2
+    },
+    {
+     "w": "vivacious",
+     "lvl": 3
+    },
+    {
+     "w": "convivial",
+     "lvl": 3
+    },
+    {
+     "w": "revitalise",
+     "lvl": 4
+    },
+    {
+     "w": "vivisection",
+     "lvl": 3
+    },
+    {
+     "w": "curriculum-vitae",
+     "lvl": 2
+    },
+    {
+     "w": "bon-vivant",
+     "lvl": 4
+    }
+   ],
+   "pic": "a glass house full of living things"
+  },
+  {
+   "id": "bio",
+   "name": "bios · life",
+   "origin": "greek",
+   "note": "From Greek bios, life",
+   "words": [
+    {
+     "w": "antibiotic",
+     "lvl": 1
+    },
+    {
+     "w": "biodiversity",
+     "lvl": 1
+    },
+    {
+     "w": "amphibious",
+     "lvl": 2
+    },
+    {
+     "w": "aerobic",
+     "lvl": 2
+    },
+    {
+     "w": "biopic",
+     "lvl": 2
+    },
+    {
+     "w": "bionic",
+     "lvl": 2
+    },
+    {
+     "w": "biodegradable",
+     "lvl": 3
+    },
+    {
+     "w": "symbiosis",
+     "lvl": 3
+    },
+    {
+     "w": "probiotic",
+     "lvl": 3
+    },
+    {
+     "w": "biosphere",
+     "lvl": 2
+    }
+   ],
+   "pic": "a hive humming with life"
+  },
+  {
+   "id": "san",
+   "name": "sanus · salus · healthy, health",
+   "origin": "latin",
+   "note": "From Latin sanus, healthy, and salus (salut-), health, with its parent salvus, safe",
+   "words": [
+    {
+     "w": "sanity",
+     "lvl": 1
+    },
+    {
+     "w": "sanitation",
+     "lvl": 1
+    },
+    {
+     "w": "salvage",
+     "lvl": 1
+    },
+    {
+     "w": "salvation",
+     "lvl": 1
+    },
+    {
+     "w": "sanatorium",
+     "lvl": 2
+    },
+    {
+     "w": "salvo",
+     "lvl": 2
+    },
+    {
+     "w": "salutary",
+     "lvl": 3
+    },
+    {
+     "w": "salutation",
+     "lvl": 3
+    },
+    {
+     "w": "salubrious",
+     "lvl": 4
+    },
+    {
+     "w": "cordon-sanitaire",
+     "lvl": 4
+    }
+   ],
+   "pic": "cures to make you healthy"
+  },
+  {
+   "id": "spir",
+   "name": "spirare · to breathe",
+   "origin": "latin",
+   "note": "From Latin spirare, to breathe, and spiritus, breath",
+   "words": [
+    {
+     "w": "aspire",
+     "lvl": 1
+    },
+    {
+     "w": "spirited",
+     "lvl": 1
+    },
+    {
+     "w": "conspire",
+     "lvl": 2
+    },
+    {
+     "w": "respirator",
+     "lvl": 3
+    },
+    {
+     "w": "uninspired",
+     "lvl": 3
+    },
+    {
+     "w": "sprightly",
+     "lvl": 3
+    },
+    {
+     "w": "transpire",
+     "lvl": 3
+    },
+    {
+     "w": "mean-spirited",
+     "lvl": 3
+    },
+    {
+     "w": "dispirited",
+     "lvl": 4
+    },
+    {
+     "w": "perspire",
+     "lvl": 4
+    }
+   ],
+   "pic": "bellows that breathe in and out"
+  },
+  {
+   "id": "genus",
+   "name": "genus · gignere · kind, to beget",
+   "origin": "latin",
+   "note": "From Latin genus (gener-), kind, gens, clan, and gignere (genitus), to beget",
+   "words": [
+    {
+     "w": "ingenious",
+     "lvl": 1
+    },
+    {
+     "w": "degenerate",
+     "lvl": 1
+    },
+    {
+     "w": "congenital",
+     "lvl": 2
+    },
+    {
+     "w": "progeny",
+     "lvl": 2
+    },
+    {
+     "w": "gentry",
+     "lvl": 2
+    },
+    {
+     "w": "disingenuous",
+     "lvl": 2
+    },
+    {
+     "w": "genteel",
+     "lvl": 3
+    },
+    {
+     "w": "engender",
+     "lvl": 3
+    },
+    {
+     "w": "congenial",
+     "lvl": 3
+    },
+    {
+     "w": "primogeniture",
+     "lvl": 4
+    }
+   ],
+   "pic": "eggs of every kind hatching"
+  },
+  {
+   "id": "labor",
+   "name": "labor · opus · work",
+   "origin": "latin",
+   "note": "From Latin labor, toil, and opus (operis), a work",
+   "words": [
+    {
+     "w": "laborious",
+     "lvl": 2
+    },
+    {
+     "w": "laboured",
+     "lvl": 3
+    },
+    {
+     "w": "elaboration",
+     "lvl": 2
+    },
+    {
+     "w": "collaborate",
+     "lvl": 1
+    },
+    {
+     "w": "magnum-opus",
+     "lvl": 3
+    },
+    {
+     "w": "uncooperative",
+     "lvl": 3
+    },
+    {
+     "w": "operatic",
+     "lvl": 2
+    },
+    {
+     "w": "inure",
+     "lvl": 4
+    },
+    {
+     "w": "inoperable",
+     "lvl": 3
+    },
+    {
+     "w": "operetta",
+     "lvl": 4
+    }
+   ],
+   "pic": "workers who never stop"
+  },
+  {
+   "id": "tex",
+   "name": "texere · tekton · techne · to weave, build",
+   "origin": "latin",
+   "note": "From Latin texere (textus), to weave, with its Greek cousins tekton, builder, and techne, craft",
+   "words": [
+    {
+     "w": "pretext",
+     "lvl": 1
+    },
+    {
+     "w": "subtext",
+     "lvl": 2
+    },
+    {
+     "w": "textile",
+     "lvl": 1
+    },
+    {
+     "w": "architectural",
+     "lvl": 1
+    },
+    {
+     "w": "textual",
+     "lvl": 2
+    },
+    {
+     "w": "contextual",
+     "lvl": 2
+    },
+    {
+     "w": "subtlety",
+     "lvl": 2
+    },
+    {
+     "w": "technocrat",
+     "lvl": 4
+    },
+    {
+     "w": "tectonic",
+     "lvl": 3
+    },
+    {
+     "w": "technicality",
+     "lvl": 2
+    }
+   ],
+   "pic": "threads woven into cloth"
+  },
+  {
+   "id": "fing",
+   "name": "fingere · to shape, feign",
+   "origin": "latin",
+   "note": "From Latin fingere (fictus), to shape, mould or make up, and figura, a shape",
+   "words": [
+    {
+     "w": "figment",
+     "lvl": 3
+    },
+    {
+     "w": "feign",
+     "lvl": 3
+    },
+    {
+     "w": "configure",
+     "lvl": 2
+    },
+    {
+     "w": "fictitious",
+     "lvl": 1
+    },
+    {
+     "w": "effigy",
+     "lvl": 2
+    },
+    {
+     "w": "figurine",
+     "lvl": 2
+    },
+    {
+     "w": "figurative",
+     "lvl": 1
+    },
+    {
+     "w": "disfigure",
+     "lvl": 4
+    },
+    {
+     "w": "figurehead",
+     "lvl": 2
+    },
+    {
+     "w": "transfiguration",
+     "lvl": 4
+    }
+   ],
+   "pic": "a castle shaped by hand, only pretend"
+  },
+  {
+   "id": "tend",
+   "name": "tendere · to stretch",
+   "origin": "latin",
+   "note": "From Latin tendere (tensus, tentus), to stretch",
+   "words": [
+    {
+     "w": "contentious",
+     "lvl": 1
+    },
+    {
+     "w": "ostensible",
+     "lvl": 3
+    },
+    {
+     "w": "ostentatious",
+     "lvl": 3
+    },
+    {
+     "w": "portent",
+     "lvl": 4
+    },
+    {
+     "w": "pretentious",
+     "lvl": 2
+    },
+    {
+     "w": "tensile",
+     "lvl": 2
+    },
+    {
+     "w": "tendon",
+     "lvl": 1
+    },
+    {
+     "w": "tendentious",
+     "lvl": 4
+    },
+    {
+     "w": "intensify",
+     "lvl": 2
+    },
+    {
+     "w": "attentive",
+     "lvl": 1
+    }
+   ],
+   "pic": "canvas stretched tight on ropes"
+  },
+  {
+   "id": "lig",
+   "name": "ligare · nectere · to bind",
+   "origin": "latin",
+   "note": "From Latin ligare, to bind, and nectere (nexus), to tie",
+   "words": [
+    {
+     "w": "ligament",
+     "lvl": 1
+    },
+    {
+     "w": "ligature",
+     "lvl": 3
+    },
+    {
+     "w": "obligatory",
+     "lvl": 1
+    },
+    {
+     "w": "liable",
+     "lvl": 1
+    },
+    {
+     "w": "alloy",
+     "lvl": 2
+    },
+    {
+     "w": "lien",
+     "lvl": 3
+    },
+    {
+     "w": "reliance",
+     "lvl": 1
+    },
+    {
+     "w": "unfurl",
+     "lvl": 4
+    },
+    {
+     "w": "nexus",
+     "lvl": 2
+    },
+    {
+     "w": "annex",
+     "lvl": 2
+    }
+   ],
+   "pic": "staves bound with hoops"
+  },
+  {
+   "id": "don",
+   "name": "dare · donare · to give",
+   "origin": "latin",
+   "note": "From Latin dare (datus), to give, and donare, to give as a gift",
+   "words": [
+    {
+     "w": "donor",
+     "lvl": 1
+    },
+    {
+     "w": "dowager",
+     "lvl": 2
+    },
+    {
+     "w": "mandate",
+     "lvl": 1
+    },
+    {
+     "w": "condone",
+     "lvl": 2
+    },
+    {
+     "w": "dowry",
+     "lvl": 2
+    },
+    {
+     "w": "rendition",
+     "lvl": 2
+    },
+    {
+     "w": "addendum",
+     "lvl": 2
+    },
+    {
+     "w": "extradite",
+     "lvl": 3
+    },
+    {
+     "w": "endow",
+     "lvl": 3
+    },
+    {
+     "w": "perdition",
+     "lvl": 4
+    }
+   ],
+   "pic": "a gift wrapped up to give"
+  },
+  {
+   "id": "merc",
+   "name": "merx · pretium · venum · goods, price, sale",
+   "origin": "latin",
+   "note": "From Latin merx, goods, with sister roots pretium, price, and venum, sale",
+   "words": [
+    {
+     "w": "merchandise",
+     "lvl": 1
+    },
+    {
+     "w": "vendor",
+     "lvl": 1
+    },
+    {
+     "w": "mercenary",
+     "lvl": 2
+    },
+    {
+     "w": "mercantile",
+     "lvl": 2
+    },
+    {
+     "w": "merciless",
+     "lvl": 2
+    },
+    {
+     "w": "commercialism",
+     "lvl": 3
+    },
+    {
+     "w": "depreciate",
+     "lvl": 3
+    },
+    {
+     "w": "appraise",
+     "lvl": 3
+    },
+    {
+     "w": "appreciable",
+     "lvl": 3
+    },
+    {
+     "w": "venal",
+     "lvl": 4
+    }
+   ],
+   "pic": "goods bought and swapped"
+  },
+  {
+   "id": "deb",
+   "name": "debere · habere · to owe, to have",
+   "origin": "latin",
+   "note": "From Latin debere, to owe, and habere, to have, hold",
+   "words": [
+    {
+     "w": "debit",
+     "lvl": 1
+    },
+    {
+     "w": "endeavour",
+     "lvl": 1
+    },
+    {
+     "w": "inhibit",
+     "lvl": 2
+    },
+    {
+     "w": "indebted",
+     "lvl": 2
+    },
+    {
+     "w": "undue",
+     "lvl": 2
+    },
+    {
+     "w": "habitual",
+     "lvl": 2
+    },
+    {
+     "w": "debtor",
+     "lvl": 3
+    },
+    {
+     "w": "rehabilitate",
+     "lvl": 3
+    },
+    {
+     "w": "prohibitive",
+     "lvl": 3
+    },
+    {
+     "w": "debenture",
+     "lvl": 4
+    }
+   ],
+   "pic": "what you have and what you owe"
+  },
+  {
+   "id": "solv",
+   "name": "solvere · lyein · laxus · to loosen, pay",
+   "origin": "latin",
+   "note": "From Latin solvere (solutus), to loosen, pay, with its Greek cousin lyein, to loosen, and sister root laxus, loose",
+   "words": [
+    {
+     "w": "lax",
+     "lvl": 1
+    },
+    {
+     "w": "catalyst",
+     "lvl": 1
+    },
+    {
+     "w": "analytical",
+     "lvl": 1
+    },
+    {
+     "w": "paralysis",
+     "lvl": 2
+    },
+    {
+     "w": "resolute",
+     "lvl": 2
+    },
+    {
+     "w": "insolvent",
+     "lvl": 3
+    },
+    {
+     "w": "absolve",
+     "lvl": 3
+    },
+    {
+     "w": "insoluble",
+     "lvl": 3
+    },
+    {
+     "w": "absolutism",
+     "lvl": 4
+    },
+    {
+     "w": "dissolute",
+     "lvl": 4
+    }
+   ],
+   "pic": "pay, and the bar is loosed"
+  },
+  {
+   "id": "mut",
+   "name": "mutare · alter · to change, other",
+   "origin": "latin",
+   "note": "From Latin mutare, to change, with sister root alter, the other",
+   "words": [
+    {
+     "w": "commute",
+     "lvl": 1
+    },
+    {
+     "w": "altercation",
+     "lvl": 2
+    },
+    {
+     "w": "altruism",
+     "lvl": 2
+    },
+    {
+     "w": "mews",
+     "lvl": 3
+    },
+    {
+     "w": "immutable",
+     "lvl": 3
+    },
+    {
+     "w": "mutate",
+     "lvl": 3
+    },
+    {
+     "w": "permutation",
+     "lvl": 3
+    },
+    {
+     "w": "unadulterated",
+     "lvl": 3
+    },
+    {
+     "w": "transmute",
+     "lvl": 4
+    },
+    {
+     "w": "moult",
+     "lvl": 4
+    }
+   ],
+   "pic": "a lizard that changes colour"
+  },
+  {
+   "id": "thesis",
+   "name": "tithenai · theke · locare · to put, place",
+   "origin": "greek",
+   "note": "From Greek tithenai (thesis), to put, place, and its noun theke, a place to put things, with the Latin sister root locare (locus), to place",
+   "words": [
+    {
+     "w": "synthesis",
+     "lvl": 1
+    },
+    {
+     "w": "hypothetical",
+     "lvl": 1
+    },
+    {
+     "w": "boutique",
+     "lvl": 1
+    },
+    {
+     "w": "thematic",
+     "lvl": 2
+    },
+    {
+     "w": "prosthetic",
+     "lvl": 2
+    },
+    {
+     "w": "parenthesis",
+     "lvl": 3
+    },
+    {
+     "w": "apothecary",
+     "lvl": 3
+    },
+    {
+     "w": "anathema",
+     "lvl": 3
+    },
+    {
+     "w": "bodega",
+     "lvl": 3
+    },
+    {
+     "w": "locus",
+     "lvl": 2
+    }
+   ],
+   "pic": "a place to put each thing"
+  },
+  {
+   "id": "agog",
+   "name": "agein · hegeisthai · agere · to lead",
+   "origin": "greek",
+   "note": "From Greek agein and hegeisthai, to lead, with the Latin sister root agere, to drive, lead",
+   "words": [
+    {
+     "w": "synagogue",
+     "lvl": 1
+    },
+    {
+     "w": "agitate",
+     "lvl": 3
+    },
+    {
+     "w": "pedagogy",
+     "lvl": 2
+    },
+    {
+     "w": "strategist",
+     "lvl": 2
+    },
+    {
+     "w": "axiom",
+     "lvl": 2
+    },
+    {
+     "w": "hegemony",
+     "lvl": 2
+    },
+    {
+     "w": "exegesis",
+     "lvl": 3
+    },
+    {
+     "w": "cogent",
+     "lvl": 3
+    },
+    {
+     "w": "stratagem",
+     "lvl": 3
+    },
+    {
+     "w": "intransigent",
+     "lvl": 4
+    }
+   ],
+   "pic": "a teacher leading the children"
+  },
+  {
+   "id": "pher",
+   "name": "pherein · portare · to carry",
+   "origin": "greek",
+   "note": "From Greek pherein (phoros), to carry, bear, with the Latin sister root portare, to carry",
+   "words": [
+    {
+     "w": "purport",
+     "lvl": 3
+    },
+    {
+     "w": "periphery",
+     "lvl": 2
+    },
+    {
+     "w": "paraphernalia",
+     "lvl": 2
+    },
+    {
+     "w": "pheromone",
+     "lvl": 3
+    },
+    {
+     "w": "semaphore",
+     "lvl": 3
+    },
+    {
+     "w": "portmanteau",
+     "lvl": 3
+    },
+    {
+     "w": "oesophagus",
+     "lvl": 3
+    },
+    {
+     "w": "phosphorescent",
+     "lvl": 4
+    },
+    {
+     "w": "amphora",
+     "lvl": 4
+    },
+    {
+     "w": "ampoule",
+     "lvl": 4
+    }
+   ],
+   "pic": "a wheel that carries you round"
+  },
+  {
+   "id": "trop",
+   "name": "tropos · strephein · volvere · a turn",
+   "origin": "greek",
+   "note": "From Greek tropos, a turn, and strephein (strophe), to turn, with the Latin sister root volvere, to roll, turn round",
+   "words": [
+    {
+     "w": "convoluted",
+     "lvl": 2
+    },
+    {
+     "w": "retrieve",
+     "lvl": 1
+    },
+    {
+     "w": "devolve",
+     "lvl": 3
+    },
+    {
+     "w": "entropy",
+     "lvl": 2
+    },
+    {
+     "w": "contrived",
+     "lvl": 2
+    },
+    {
+     "w": "trove",
+     "lvl": 2
+    },
+    {
+     "w": "strobe",
+     "lvl": 3
+    },
+    {
+     "w": "psychotropic",
+     "lvl": 3
+    },
+    {
+     "w": "troubadour",
+     "lvl": 3
+    },
+    {
+     "w": "voluble",
+     "lvl": 4
+    }
+   ],
+   "pic": "a flower that turns to the sun"
+  },
+  {
+   "id": "stasis",
+   "name": "histanai · stasis · standan · to stand",
+   "origin": "greek",
+   "note": "From Greek histanai (stasis), to make stand, to stand, with the Old English sister root standan, to stand",
+   "words": [
+    {
+     "w": "ecstatic",
+     "lvl": 1
+    },
+    {
+     "w": "systemic",
+     "lvl": 1
+    },
+    {
+     "w": "systematic",
+     "lvl": 1
+    },
+    {
+     "w": "stasis",
+     "lvl": 2
+    },
+    {
+     "w": "standoffish",
+     "lvl": 4
+    },
+    {
+     "w": "apostasy",
+     "lvl": 3
+    },
+    {
+     "w": "metastasis",
+     "lvl": 3
+    },
+    {
+     "w": "upstanding",
+     "lvl": 3
+    },
+    {
+     "w": "histogram",
+     "lvl": 4
+    },
+    {
+     "w": "antihistamine",
+     "lvl": 4
+    }
+   ],
+   "pic": "a house that stands on legs"
+  },
+  {
+   "id": "psyche",
+   "name": "psyche · soul, mind",
+   "origin": "greek",
+   "note": "From Greek psyche, breath, soul, mind",
+   "words": [
+    {
+     "w": "psyche",
+     "lvl": 1
+    },
+    {
+     "w": "psychedelic",
+     "lvl": 1
+    },
+    {
+     "w": "psychotic",
+     "lvl": 1
+    },
+    {
+     "w": "psychiatry",
+     "lvl": 1
+    },
+    {
+     "w": "psychoanalysis",
+     "lvl": 2
+    },
+    {
+     "w": "psychoactive",
+     "lvl": 2
+    },
+    {
+     "w": "psychosomatic",
+     "lvl": 3
+    },
+    {
+     "w": "psychometric",
+     "lvl": 3
+    },
+    {
+     "w": "parapsychology",
+     "lvl": 4
+    },
+    {
+     "w": "psychodrama",
+     "lvl": 4
+    }
+   ],
+   "pic": "the soul as a butterfly"
+  },
+  {
+   "id": "mania",
+   "name": "mania · phobos · madness, fear",
+   "origin": "greek",
+   "note": "From Greek mania, madness, frenzy, and phobos, fear, panic",
+   "words": [
+    {
+     "w": "mania",
+     "lvl": 1
+    },
+    {
+     "w": "homophobia",
+     "lvl": 1
+    },
+    {
+     "w": "phobia",
+     "lvl": 2
+    },
+    {
+     "w": "xenophobia",
+     "lvl": 2
+    },
+    {
+     "w": "maniacal",
+     "lvl": 3
+    },
+    {
+     "w": "hydrophobic",
+     "lvl": 3
+    },
+    {
+     "w": "agoraphobia",
+     "lvl": 3
+    },
+    {
+     "w": "egomaniac",
+     "lvl": 3
+    },
+    {
+     "w": "megalomania",
+     "lvl": 4
+    },
+    {
+     "w": "arachnophobia",
+     "lvl": 4
+    }
+   ],
+   "pic": "a house gone quite mad"
+  },
+  {
+   "id": "hypnos",
+   "name": "hypnos · somnus · dormire · koma · narke · sleep",
+   "origin": "greek",
+   "note": "From Greek hypnos and Latin somnus, sleep, with sister roots Latin dormire, to sleep, and Greek koma, deep sleep, and narke, numbness",
+   "words": [
+    {
+     "w": "insomnia",
+     "lvl": 1
+    },
+    {
+     "w": "dormant",
+     "lvl": 1
+    },
+    {
+     "w": "hypnosis",
+     "lvl": 2
+    },
+    {
+     "w": "hypnotic",
+     "lvl": 2
+    },
+    {
+     "w": "dormitory",
+     "lvl": 2
+    },
+    {
+     "w": "narcotic",
+     "lvl": 2
+    },
+    {
+     "w": "comatose",
+     "lvl": 3
+    },
+    {
+     "w": "dormer",
+     "lvl": 3
+    },
+    {
+     "w": "narcolepsy",
+     "lvl": 3
+    },
+    {
+     "w": "hypnotherapy",
+     "lvl": 4
+    }
+   ],
+   "pic": "a bed for a long sleep"
+  },
+  {
+   "id": "physis",
+   "name": "physis · crescere · nature, growth",
+   "origin": "greek",
+   "note": "From Greek physis, nature, from phyein, to grow, which also gave phyton, a plant, with sister root Latin crescere, to grow",
+   "words": [
+    {
+     "w": "physiology",
+     "lvl": 1
+    },
+    {
+     "w": "physicist",
+     "lvl": 1
+    },
+    {
+     "w": "physique",
+     "lvl": 2
+    },
+    {
+     "w": "metaphysical",
+     "lvl": 2
+    },
+    {
+     "w": "biophysics",
+     "lvl": 3
+    },
+    {
+     "w": "physiotherapy",
+     "lvl": 3
+    },
+    {
+     "w": "physicality",
+     "lvl": 3
+    },
+    {
+     "w": "accrue",
+     "lvl": 2
+    },
+    {
+     "w": "accretion",
+     "lvl": 3
+    },
+    {
+     "w": "neophyte",
+     "lvl": 4
+    }
+   ],
+   "pic": "a home in the heart of nature"
+  },
+  {
+   "id": "kosmos",
+   "name": "kosmos · ordo · order, world",
+   "origin": "greek",
+   "note": "From Greek kosmos, order, ornament, the ordered world, with sister root Latin ordo, order, rank",
+   "words": [
+    {
+     "w": "cosmos",
+     "lvl": 1
+    },
+    {
+     "w": "cosmic",
+     "lvl": 1
+    },
+    {
+     "w": "cosmetic",
+     "lvl": 1
+    },
+    {
+     "w": "cosmology",
+     "lvl": 2
+    },
+    {
+     "w": "microcosm",
+     "lvl": 2
+    },
+    {
+     "w": "cosmonaut",
+     "lvl": 3
+    },
+    {
+     "w": "cosmetology",
+     "lvl": 3
+    },
+    {
+     "w": "inordinate",
+     "lvl": 3
+    },
+    {
+     "w": "ordain",
+     "lvl": 3
+    },
+    {
+     "w": "macrocosm",
+     "lvl": 4
+    }
+   ],
+   "pic": "the ordered rings of the world"
+  },
+  {
+   "id": "nomos",
+   "name": "nomos · ethos · law, custom",
+   "origin": "greek",
+   "note": "From Greek nomos, law, custom (from nemein, to allot, manage, pasture), and ethos, custom, character",
+   "words": [
+    {
+     "w": "autonomy",
+     "lvl": 1
+    },
+    {
+     "w": "ethos",
+     "lvl": 2
+    },
+    {
+     "w": "economical",
+     "lvl": 1
+    },
+    {
+     "w": "taxonomy",
+     "lvl": 2
+    },
+    {
+     "w": "nomadic",
+     "lvl": 2
+    },
+    {
+     "w": "unethical",
+     "lvl": 2
+    },
+    {
+     "w": "metronome",
+     "lvl": 3
+    },
+    {
+     "w": "numismatic",
+     "lvl": 3
+    },
+    {
+     "w": "agronomy",
+     "lvl": 4
+    },
+    {
+     "w": "anomie",
+     "lvl": 4
+    }
+   ],
+   "pic": "a beat that lays down the law"
+  },
+  {
+   "id": "ergon",
+   "name": "ergon · orgia · work, rites",
+   "origin": "greek",
+   "note": "From Greek ergon, work (also -ourgia, a working, and argos, not working, idle), and orgia, secret rites, from the same root",
+   "words": [
+    {
+     "w": "energise",
+     "lvl": 4
+    },
+    {
+     "w": "synergy",
+     "lvl": 2
+    },
+    {
+     "w": "liturgy",
+     "lvl": 2
+    },
+    {
+     "w": "metallurgy",
+     "lvl": 2
+    },
+    {
+     "w": "ergonomic",
+     "lvl": 3
+    },
+    {
+     "w": "lethargy",
+     "lvl": 3
+    },
+    {
+     "w": "allergen",
+     "lvl": 3
+    },
+    {
+     "w": "orgy",
+     "lvl": 2
+    },
+    {
+     "w": "neurosurgeon",
+     "lvl": 3
+    },
+    {
+     "w": "dramaturgy",
+     "lvl": 4
+    }
+   ],
+   "pic": "a wheel worked by walking"
+  },
+  {
+   "id": "hodos",
+   "name": "hodos · dromos · way, course",
+   "origin": "greek",
+   "note": "From Greek hodos, way, road, and dromos, a running, a course",
+   "words": [
+    {
+     "w": "exodus",
+     "lvl": 1
+    },
+    {
+     "w": "periodic",
+     "lvl": 1
+    },
+    {
+     "w": "synod",
+     "lvl": 2
+    },
+    {
+     "w": "methodical",
+     "lvl": 2
+    },
+    {
+     "w": "episodic",
+     "lvl": 2
+    },
+    {
+     "w": "odometer",
+     "lvl": 3
+    },
+    {
+     "w": "velodrome",
+     "lvl": 3
+    },
+    {
+     "w": "hippodrome",
+     "lvl": 3
+    },
+    {
+     "w": "palindrome",
+     "lvl": 4
+    },
+    {
+     "w": "dromedary",
+     "lvl": 4
+    }
+   ],
+   "pic": "a road that winds round and down"
+  },
+  {
+   "id": "autos",
+   "name": "autos · idios · self, one's own",
+   "origin": "greek",
+   "note": "From Greek autos, self, and idios, one's own, private",
+   "words": [
+    {
+     "w": "autopsy",
+     "lvl": 1
+    },
+    {
+     "w": "autopilot",
+     "lvl": 1
+    },
+    {
+     "w": "autoimmune",
+     "lvl": 2
+    },
+    {
+     "w": "automate",
+     "lvl": 2
+    },
+    {
+     "w": "idiocy",
+     "lvl": 2
+    },
+    {
+     "w": "idiom",
+     "lvl": 2
+    },
+    {
+     "w": "idiosyncratic",
+     "lvl": 3
+    },
+    {
+     "w": "automaton",
+     "lvl": 3
+    },
+    {
+     "w": "authenticate",
+     "lvl": 3
+    },
+    {
+     "w": "automotive",
+     "lvl": 1
+    }
+   ],
+   "pic": "a machine that works by itself"
+  },
+  {
+   "id": "homos",
+   "name": "homos · heteros · same, other",
+   "origin": "greek",
+   "note": "From Greek homos, same (also homoios, like, and homalos, even), and heteros, other",
+   "words": [
+    {
+     "w": "anomaly",
+     "lvl": 1
+    },
+    {
+     "w": "heterosexual",
+     "lvl": 1
+    },
+    {
+     "w": "homogeneous",
+     "lvl": 2
+    },
+    {
+     "w": "heterogeneous",
+     "lvl": 2
+    },
+    {
+     "w": "homeopathy",
+     "lvl": 2
+    },
+    {
+     "w": "homeostasis",
+     "lvl": 3
+    },
+    {
+     "w": "homily",
+     "lvl": 3
+    },
+    {
+     "w": "homoerotic",
+     "lvl": 3
+    },
+    {
+     "w": "heterodox",
+     "lvl": 4
+    },
+    {
+     "w": "heteronormative",
+     "lvl": 4
+    }
+   ],
+   "pic": "all the same but one"
+  },
+  {
+   "id": "nautical",
+   "name": "Trades · ships and sailing",
+   "origin": "other",
+   "note": "Themed: words from ships and sailing",
+   "words": [
+    {
+     "w": "berth",
+     "lvl": 1
+    },
+    {
+     "w": "fathom",
+     "lvl": 1
+    },
+    {
+     "w": "mainstay",
+     "lvl": 2
+    },
+    {
+     "w": "leeway",
+     "lvl": 2
+    },
+    {
+     "w": "adrift",
+     "lvl": 2
+    },
+    {
+     "w": "bulwark",
+     "lvl": 3
+    },
+    {
+     "w": "broadside",
+     "lvl": 3
+    },
+    {
+     "w": "scuttle",
+     "lvl": 3
+    },
+    {
+     "w": "doldrums",
+     "lvl": 3
+    },
+    {
+     "w": "becalmed",
+     "lvl": 4
+    }
+   ],
+   "pic": "the helm that steers the ship"
+  },
+  {
+   "id": "building",
+   "name": "Trades · architecture",
+   "origin": "other",
+   "note": "Themed: words from building and architecture",
+   "words": [
+    {
+     "w": "facade",
+     "lvl": 1
+    },
+    {
+     "w": "cornerstone",
+     "lvl": 1
+    },
+    {
+     "w": "edifice",
+     "lvl": 2
+    },
+    {
+     "w": "atrium",
+     "lvl": 2
+    },
+    {
+     "w": "mezzanine",
+     "lvl": 2
+    },
+    {
+     "w": "buttress",
+     "lvl": 3
+    },
+    {
+     "w": "parapet",
+     "lvl": 3
+    },
+    {
+     "w": "vestibule",
+     "lvl": 3
+    },
+    {
+     "w": "cloistered",
+     "lvl": 3
+    },
+    {
+     "w": "lintel",
+     "lvl": 4
+    }
+   ],
+   "pic": "every piece of a building at once"
+  },
+  {
+   "id": "bookmaking",
+   "name": "Trades · books and printing",
+   "origin": "other",
+   "note": "Themed: words from books, printing and publishing",
+   "words": [
+    {
+     "w": "stereotype",
+     "lvl": 1
+    },
+    {
+     "w": "imprint",
+     "lvl": 1
+    },
+    {
+     "w": "abridged",
+     "lvl": 2
+    },
+    {
+     "w": "facsimile",
+     "lvl": 2
+    },
+    {
+     "w": "boilerplate",
+     "lvl": 3
+    },
+    {
+     "w": "rubric",
+     "lvl": 3
+    },
+    {
+     "w": "proofread",
+     "lvl": 3
+    },
+    {
+     "w": "blurb",
+     "lvl": 3
+    },
+    {
+     "w": "typeface",
+     "lvl": 3
+    },
+    {
+     "w": "marginalia",
+     "lvl": 4
+    }
+   ],
+   "pic": "a press that binds the pages"
+  },
+  {
+   "id": "music",
+   "name": "Italian · music",
+   "origin": "other",
+   "note": "Themed: Italian words from music",
+   "words": [
+    {
+     "w": "tempo",
+     "lvl": 1
+    },
+    {
+     "w": "diva",
+     "lvl": 1
+    },
+    {
+     "w": "virtuoso",
+     "lvl": 2
+    },
+    {
+     "w": "crescendo",
+     "lvl": 2
+    },
+    {
+     "w": "a-cappella",
+     "lvl": 2
+    },
+    {
+     "w": "staccato",
+     "lvl": 3
+    },
+    {
+     "w": "coda",
+     "lvl": 3
+    },
+    {
+     "w": "falsetto",
+     "lvl": 3
+    },
+    {
+     "w": "impresario",
+     "lvl": 3
+    },
+    {
+     "w": "sotto-voce",
+     "lvl": 4
+    }
+   ],
+   "pic": "a hall for Italian music"
+  },
+  {
+   "id": "games",
+   "name": "Trades · chess, fencing and cards",
+   "origin": "other",
+   "note": "Themed: words from chess, fencing and card tables",
+   "words": [
+    {
+     "w": "ante",
+     "lvl": 1
+    },
+    {
+     "w": "swashbuckling",
+     "lvl": 4
+    },
+    {
+     "w": "gambit",
+     "lvl": 2
+    },
+    {
+     "w": "stalemate",
+     "lvl": 2
+    },
+    {
+     "w": "endgame",
+     "lvl": 2
+    },
+    {
+     "w": "parry",
+     "lvl": 2
+    },
+    {
+     "w": "feint",
+     "lvl": 3
+    },
+    {
+     "w": "blue-chip",
+     "lvl": 3
+    },
+    {
+     "w": "renege",
+     "lvl": 4
+    },
+    {
+     "w": "croupier",
+     "lvl": 4
+    }
+   ],
+   "pic": "a house built from a pack of cards"
+  },
+  {
+   "id": "japanese",
+   "name": "Japanese · loanwords",
+   "origin": "other",
+   "note": "Themed: words borrowed from Japanese",
+   "words": [
+    {
+     "w": "sensei",
+     "lvl": 2
+    },
+    {
+     "w": "zen",
+     "lvl": 1
+    },
+    {
+     "w": "haiku",
+     "lvl": 2
+    },
+    {
+     "w": "shogun",
+     "lvl": 2
+    },
+    {
+     "w": "kamikaze",
+     "lvl": 2
+    },
+    {
+     "w": "rickshaw",
+     "lvl": 2
+    },
+    {
+     "w": "bonsai",
+     "lvl": 3
+    },
+    {
+     "w": "futon",
+     "lvl": 3
+    },
+    {
+     "w": "umami",
+     "lvl": 3
+    },
+    {
+     "w": "geisha",
+     "lvl": 3
+    }
+   ],
+   "pic": "a gate from Japan"
+  },
+  {
+   "id": "hebrew",
+   "name": "Hebrew · loanwords",
+   "origin": "other",
+   "note": "Themed: words that came into English from Hebrew",
+   "words": [
+    {
+     "w": "jubilee",
+     "lvl": 1
+    },
+    {
+     "w": "messiah",
+     "lvl": 1
+    },
+    {
+     "w": "kosher",
+     "lvl": 2
+    },
+    {
+     "w": "armageddon",
+     "lvl": 2
+    },
+    {
+     "w": "leviathan",
+     "lvl": 2
+    },
+    {
+     "w": "sabbatical",
+     "lvl": 2
+    },
+    {
+     "w": "cabal",
+     "lvl": 2
+    },
+    {
+     "w": "manna",
+     "lvl": 3
+    },
+    {
+     "w": "cherub",
+     "lvl": 3
+    },
+    {
+     "w": "shekel",
+     "lvl": 4
+    }
+   ],
+   "pic": "a scroll of old Hebrew words"
+  },
+  {
+   "id": "celtic",
+   "name": "Celtic and Scots · loanwords",
+   "origin": "other",
+   "note": "Themed: words from Irish, Scottish Gaelic and Scots",
+   "words": [
+    {
+     "w": "brogue",
+     "lvl": 4
+    },
+    {
+     "w": "blarney",
+     "lvl": 4
+    },
+    {
+     "w": "galore",
+     "lvl": 2
+    },
+    {
+     "w": "banshee",
+     "lvl": 2
+    },
+    {
+     "w": "cairn",
+     "lvl": 2
+    },
+    {
+     "w": "smithereens",
+     "lvl": 3
+    },
+    {
+     "w": "gumption",
+     "lvl": 3
+    },
+    {
+     "w": "feckless",
+     "lvl": 3
+    },
+    {
+     "w": "dour",
+     "lvl": 3
+    },
+    {
+     "w": "kerfuffle",
+     "lvl": 4
+    }
+   ],
+   "pic": "a copper still from the glens"
+  },
+  {
+   "id": "latinphrase",
+   "name": "Latin · phrases",
+   "origin": "latin",
+   "note": "Themed: Latin phrases used whole in English",
+   "words": [
+    {
+     "w": "ad-hoc",
+     "lvl": 1
+    },
+    {
+     "w": "status-quo",
+     "lvl": 1
+    },
+    {
+     "w": "de-facto",
+     "lvl": 2
+    },
+    {
+     "w": "quid-pro-quo",
+     "lvl": 2
+    },
+    {
+     "w": "mea-culpa",
+     "lvl": 2
+    },
+    {
+     "w": "ad-nauseam",
+     "lvl": 3
+    },
+    {
+     "w": "modus-operandi",
+     "lvl": 3
+    },
+    {
+     "w": "persona-non-grata",
+     "lvl": 3
+    },
+    {
+     "w": "prima-facie",
+     "lvl": 3
+    },
+    {
+     "w": "sine-qua-non",
+     "lvl": 4
+    }
+   ],
+   "pic": "a Roman round house with a motto"
+  },
+  {
+   "id": "lawfrench",
+   "name": "Law French · the courts",
+   "origin": "french",
+   "note": "Themed: words from Law French, the Norman French of the English courts",
+   "words": [
+    {
+     "w": "culprit",
+     "lvl": 1
+    },
+    {
+     "w": "plaintiff",
+     "lvl": 1
+    },
+    {
+     "w": "mayhem",
+     "lvl": 1
+    },
+    {
+     "w": "escrow",
+     "lvl": 2
+    },
+    {
+     "w": "larceny",
+     "lvl": 2
+    },
+    {
+     "w": "bailiff",
+     "lvl": 2
+    },
+    {
+     "w": "foreclose",
+     "lvl": 3
+    },
+    {
+     "w": "acquit",
+     "lvl": 3
+    },
+    {
+     "w": "rejoinder",
+     "lvl": 4
+    },
+    {
+     "w": "embezzle",
+     "lvl": 4
+    }
+   ],
+   "pic": "the hammer of the court"
+  }
+ ]
+}

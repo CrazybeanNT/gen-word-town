@@ -1,4 +1,4 @@
-"""Record every word and example sentence in data/words.json with edge-tts.
+"""Record every word and example sentence in data/words.json and data/words-b.json with edge-tts.
 
 Usage: .venv/Scripts/python tools/make-audio.py
 Skips files that already exist, so re-running after adding words only records the new ones.
@@ -32,7 +32,8 @@ async def record(text: str, path: Path, sem: asyncio.Semaphore) -> bool:
 
 async def main() -> None:
     OUT.mkdir(exist_ok=True)
-    words = json.loads((ROOT / "data" / "words.json").read_text(encoding="utf-8"))["words"]
+    files = [ROOT / "data" / f for f in ("words.json", "words-b.json")]
+    words = [w for f in files if f.exists() for w in json.loads(f.read_text(encoding="utf-8"))["words"]]
     sem = asyncio.Semaphore(CONCURRENCY)
     jobs = []
     for x in words:
