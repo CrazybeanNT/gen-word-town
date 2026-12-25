@@ -1,17 +1,17 @@
-import { esc, ic, nav, edge } from '../ui.js?v=53';
-import { plan } from '../session.js?v=53';
-import { bossWords, bossOpen } from '../boss.js?v=53';
-import { backupDue } from '../store.js?v=53';
-import { exportSave, dueTomorrow } from './stats.js?v=53';
-import { scene, place, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=53';
-import { ISLE, choices, fogRule, total, villageState, curArea } from '../village.js?v=53';
-import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=53';
-import { PEEK } from '../peek.js?v=53';
-import { status } from '../scheduler.js?v=53';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=53';
-import { C } from '../constants.js?v=53';
-import { pick } from '../fx.js?v=53';
-import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=53';
+import { esc, ic, nav, edge } from '../ui.js?v=54';
+import { plan } from '../session.js?v=54';
+import { bossWords, bossOpen } from '../boss.js?v=54';
+import { backupDue } from '../store.js?v=54';
+import { exportSave, dueTomorrow } from './stats.js?v=54';
+import { scene, place, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=54';
+import { ISLE, choices, fogRule, total, villageState, curArea } from '../village.js?v=54';
+import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=54';
+import { PEEK } from '../peek.js?v=54';
+import { status } from '../scheduler.js?v=54';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=54';
+import { C } from '../constants.js?v=54';
+import { pick } from '../fx.js?v=54';
+import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=54';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', tour: -1, at: null, isle: -1, visit: null, help: false }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; isle: the island sailed to, or -1 for the one being built on
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const far = state => state.open.some(a => a >= ISLE);
@@ -231,7 +231,7 @@ export function moreHtml(ctx) {
 export function fogInfo(state, data, vs, a) {
   const rule = fogRule(state, data, a), left = vs.area(vs.cur).left;
   return { title: 'In the fog', chip: rule === 'pick' ? 'Ready' : '?', chipBg: rule === 'pick' ? BLUE : INK, chipColor: rule === 'pick' ? PAPER : YELLOW, words: esc(PEEK[a]),
-    note: rule === 'pick' ? 'Ready to lift' : rule === 'next' ? left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog · if you pick this one' : 'Lift a fog next to it first', act: rule === 'pick' ? CHOOSE : '' };
+    note: rule === 'pick' ? 'Ready to lift' : rule === 'next' ? left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog' : 'Lift a fog next to it first', act: rule === 'pick' ? CHOOSE : '' };
 }
 // a building's card; its word list stays closed until See words is tapped
 export function plotInfo(state, data, p, b, open) {

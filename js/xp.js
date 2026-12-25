@@ -1,4 +1,4 @@
-import { C } from './constants.js?v=53';
+import { C } from './constants.js?v=54';
 export const TIERS = [
   { name: 'The Mumblers', titles: ['Mumbler', 'Grunter', 'Pointer-at-Things', 'Um-er', 'Small Talker', 'Plain Speaker', 'Sentence Finisher', 'Spell Checker', 'Word Noticer', 'Dictionary Owner'] },
   { name: 'The Dabblers', titles: ['Bookworm', 'Crossword Dabbler', 'Pun Apologist', 'Word Nerd', 'Synonym Seeker', 'Thesaurus Thumber', 'Comma Defender', 'Pocket Pedant', 'Etymology Tourist', 'Quiz Night Ringer'] },
