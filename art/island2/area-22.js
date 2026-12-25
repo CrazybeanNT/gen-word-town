@@ -86,21 +86,27 @@ def('claud', 'padlock vault', grow([0.84, 0.94, 1, 1.04], function (g, T, R, lit
   }
 }));
 
-def('jung', 'covered bridge', grow([1, 1, 1, 1], function (g, T, R, lit) {
-  var au = [13, 16, 18, 20][T - 1], av = 5.5, h = 17, W = '#B98A55', c = cor(0, 0, au, av), gw = T > 2 ? au * 0.62 : au * 0.48, d, s = '', a, b;
-  g.q = 1; a = uv(-gw, -19); b = uv(gw, -19); add(g, WATER, pg(g, [a[0], a[1], b[0], b[1], b[0] + 50, b[1] - 50 * K, a[0] + 50, a[1] - 50 * K])); add(g, 'p', pl(g, [a[0] + 5, a[1] + 1, a[0] + 9, a[1] - 1.2]) + pl(g, [b[0] - 3, b[1] - 6, b[0] + 1, b[1] - 8.2])); g.q = 0;
-  if (T > 1) { g.q = 2; add(g, 'ln', pl(g, [c.Lx - 7, c.Ly - 7 * K + 2 - 6, c.Lx, c.Ly - 8]) + pl(g, [c.Lx - 7, c.Ly - 7 * K + 2, c.Lx - 7, c.Ly - 7 * K - 4])); g.q = 0; }
-  box(g, 0, 0, au, av, h, W);
-  add(g, STONE, lq(g, c, 0, au - gw, 0, 8) + lq(g, c, au + gw, 2 * au, 0, 8)); add(g, WATER, lq(g, c, au - gw, au + gw, 0, 3)); add(g, 'k', lq(g, c, au - gw, au + gw, 3, 8));
-  if (T > 2) add(g, STONE, lq(g, c, au - 2, au + 2, 0, 8)); // a pier in the stream carries the second span
-  d = lq(g, c, 2.5, 2 * au - 2.5, 11, 14.5); add(g, 'k', d); if (lit) g.lit += d;
-  for (d = 7; d < 2 * au - 5; d += 6) s += lq(g, c, d, d + 1.6, 11, 14.5);
+def('jung', 'covered bridge', grow([1.05, 1.05, 1.05, 1], function (g, T, R, lit) {
+  var au = [13, 15, 16, 17][T - 1], av = 5.5, z0 = 10, h = 12, W = '#B98A55', E = 22.5, c = cor(0, -z0, au, av), b = [0, -z0, au, av], gw = au - 5, d, s = '', p, sp;
+  function q(u, v, z) { return [u + v, (u - v) * K - z]; }
+  function quad(a) { return pg(g, [].concat.apply([], a)); }
+  function leg(u, a) { p = q(u, 0, 0); box(g, p[0], p[1], a, av, z0, STONE); }
+  g.q = 1; add(g, WATER, quad([q(-gw, 19, 0), q(gw, 19, 0), q(gw, -19, 0), q(-gw, -19, 0)])); // the stream runs clear under it
+  add(g, 'sh', quad([q(-gw, av, 0), q(gw, av, 0), q(gw, -av, 0), q(-gw, -av, 0)]));
+  add(g, 'p', pl(g, q(-gw + 4, -14, 0).concat(q(-gw + 4, -10, 0))) + pl(g, q(gw - 4, 17, 0).concat(q(gw - 4, 13, 0)))); g.q = 0;
+  add(g, DIRT, quad([q(-E, -av, 0), q(-au, -av, 0), q(-au, -av, z0)])); // the way up on the far bank
+  leg(-au + 2.5, 2.5); if (T > 2) leg(0, 2); leg(au - 2.5, 2.5);
+  box(g, 0, -z0, au, av, h, W);
+  sp = T > 2 ? [[2.5, au - 1.5], [au + 1.5, 2 * au - 2.5]] : [[2.5, 2 * au - 2.5]];
+  sp.forEach(function (e) { d = lq(g, c, e[0], e[1], 4, 9.5); add(g, 'k', d); if (lit) g.lit += d; }); // open sides, posts between
+  for (d = 1; d < 4; d++) s += lq(g, c, au * d / 2 - 1.2, au * d / 2 + 1.2, 4, 9.5);
   add(g, W, s);
-  add(g, STONE, rq(g, c, 0, 2 * av, 0, 8)); add(g, 'sh', rq(g, c, 0, 2 * av, 0, 8)); add(g, 'k', rq(g, c, 2, 2 * av - 2, 8, 15));
-  gable(g, 0, 0, au, av, h, 7, R, W, 2);
-  if (T > 1) { g.q = 2; add(g, 'ln', pl(g, [c.Fx, c.Fy - 8, c.Fx + 7, c.Fy + 7 * K - 3]) + pl(g, [c.Fx + 7, c.Fy + 7 * K + 2, c.Fx + 7, c.Fy + 7 * K - 4]) + pl(g, [c.Rx, c.Ry - 8, c.Rx + 7, c.Ry + 7 * K - 3]) + pl(g, [c.Rx + 7, c.Ry + 7 * K + 2, c.Rx + 7, c.Ry + 7 * K - 4])); g.q = 0; }
-  if (T > 2) { lantern(g, c.Rx + 1.5, c.Ry - h - 1, lit); lantern(g, c.Fx - 1, c.Fy - h + 1, lit); }
-  if (T > 3) { b = [0, -h - 3, 3.6, 3.6]; box(g, 0, -h - 3, 3.6, 3.6, 11, W); wl(g, b, 0.5, 4, 3, 4.5, lit); wr(g, b, 0.5, 4, 3, 4.5, lit); gable(g, 0, -h - 3, 3.6, 3.6, 11, 6, R, W, 1.5); }
+  add(g, 'k', rq(g, c, 2, 2 * av - 2, 0, 9.5));
+  gable(g, 0, -z0, au, av, h, 8, R, W, 2.5);
+  add(g, DIRT, quad([q(au, -av, z0), q(E, -av, 0), q(au, -av, 0)])); kind(g, 'w'); // and down on the near one
+  add(g, '#E9CFA0', quad([q(au, -av, z0), q(au, av, z0), q(E, av, 0), q(E, -av, 0)])); kind(g, 't');
+  if (T > 1) { lantern(g, c.Fx - 1, c.Fy - h + 1, lit); lantern(g, c.Rx + 1.5, c.Ry - h - 1, lit); }
+  if (T > 3) { p = -z0 - h - 3; b = [0, p, 4, 4]; box(g, 0, p, 4, 4, 12, W); wl(g, b, 0.5, 5, 3, 4.5, lit); wr(g, b, 0.5, 5, 3, 4.5, lit); gable(g, 0, p, 4, 4, 12, 6, R, W, 1.5); pflag(g, 0, p - 17, 10, BLUE); }
 }));
 
 ENV.P.bluffblock = function (g) { box(g, 0, 0, 6, 5, 7, PAPER); top(g, 0, 0, 6, 5, 7, '#ECE7DA'); };
