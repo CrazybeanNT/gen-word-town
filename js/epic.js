@@ -1,12 +1,13 @@
 import { status, typeFor, canPick, Grade } from './scheduler.js?v=59';
 import { startRun, shuffle, banned } from './session.js?v=59';
 import { epicBuilt } from './map.js?v=59';
+import { ISLE, bridged } from './village.js?v=59';
 import { EPICS, AREAS } from './art.js?v=59';
 // Each area's "?" plot asks a riddle; working out what it wants and doing it builds the epic.
 // A round challenge is played from the plot, once per game day. A watch challenge is done in normal play.
 // Challenge play never grades words, so a miss there cracks nothing. state.epics[a] = { won, t: day of the last try, o: first day open, p: progress }
 const areaWords = (data, a) => data.areas[a].flatMap(g => data.byGroup[g] || []);
-const upTo = (state, a) => state.open.slice(0, state.open.indexOf(a) + 1).filter(b => AREAS[b].isle === AREAS[a].isle); // the areas opened so far on a's island, a the last of them
+const upTo = (state, a) => state.open.slice(0, state.open.indexOf(a) + 1).filter(b => AREAS[b].isle === AREAS[a].isle); // the areas opened so far on a's side of the bridge, a the last of them
 const openWords = (state, data, a) => upTo(state, a).flatMap(i => areaWords(data, i));
 const pickOne = (xs, rnd) => xs[Math.floor(rnd() * xs.length)];
 const misses = run => run.answers.filter(x => !x.ok).length;
@@ -108,9 +109,9 @@ export const CHALLENGES = [
     items: (state, data, a, today, rnd) => ({ items: cycle(state, data, state.open.filter(b => AREAS[b].isle === AREAS[a].isle).flatMap((b, i) => shuffle(areaWords(data, b).filter(quizzable), rnd).slice(0, i % 2 ? 1 : 2)), rnd, ['gap', 'same', 'pick', 'means', 'family', 'realfake']), lives: 2 }),
     judge: run => done(run) && misses(run) <= 2 ? 'won' : 'lost' }
 ];
-// the second island's areas, in order: which of the challenges above each plays by, and its own riddle
+// the far side's areas, in order: which of the challenges above each plays by, and its own riddle
 const FAR = [
-  [16, ['A parcel from every stop along the road, and none dropped', 'One word from each area of this island, in the order you opened them', 'Get one word right from each area opened on this island, first to last']],
+  [16, ['A parcel from every stop along the road, and none dropped', 'One word from each area on this side of the bridge, in the order you opened them', 'Get one word right from each area opened on this side of the bridge, first to last']],
   [3, ['Eight stones, each resting on the last: one slip and they all come down', 'Set eight in place without a break', 'Get eight right in a row']],
   [13, ['Weigh each thought: is it what it claims to be?', 'Is that the meaning? Judge well, nearly every time', 'Say whether each meaning is right, with one miss at most']],
   [2, ['Some of what the tide carries was never written at all', 'Tell the true words from the forged ones', 'Pick out every real word and every made-up one']],
@@ -118,7 +119,7 @@ const FAR = [
   [0, ['Take one thing alone, and take it whole', 'A single family, start to finish, without a fault', 'Get every word right in a round from one family']],
   [11, ['It is new every dawn: so must you be, four dawns running', 'Return each day, four days without a gap', 'Play a session four days in a row']],
   [10, ['From the least to the greatest, and one stumble topples the lot', 'Easiest first, hardest last, no falls', 'Get every word right as they get harder; a miss ends it']],
-  [12, ['Only a sure hand draws it out: one slip is forgiven, not two', 'The hardest words of this island, with one miss allowed', 'Get through the hardest words here with one miss at most']],
+  [12, ['Only a sure hand draws it out: one slip is forgiven, not two', 'The hardest words on this side of the bridge, with one miss allowed', 'Get through the hardest words here with one miss at most']],
   [15, ['What falls on it, it bears and hands back: but only so many times', 'Missed words return; clear them before your misses run out', 'Clear every word, with three misses at most along the way']],
   [17, ['Every pipe has its own note: sound them all, again and again', 'Each kind of question, several times round, none missed', 'Answer every kind of question right, round after round']],
   [9, ['Fair, then foul, then fair again: so the needle swings', 'A right answer, then a wrong one, turn about', 'Alternate right and wrong answers to the end']],
@@ -129,13 +130,19 @@ const FAR = [
   [8, ['It hangs where your worst slips gather', 'Meet the words you have missed most, and miss none now', 'Get your most-missed words all right']],
   [18, ['In here the right way is the one that looks wrong', 'To get through, choose wrongly every time', 'Answer every question wrong']],
   [7, ['Every sign hangs under its own guild', 'Say which family each word belongs to', 'Match every word to its root']],
-  [19, ['A piece from every shore of this island, and two at most lost to the tide', 'Words from every area here, in every kind of question', 'A long round from every area of this island, with two misses at most']]
+  [19, ['A piece from every shore on this side of the bridge, and two at most lost to the tide', 'Words from every area here, in every kind of question', 'A long round from every area on this side of the bridge, with two misses at most']]
 ];
 export const ruleOf = a => a < CHALLENGES.length ? a : FAR[a - CHALLENGES.length][0];
 const ALL = CHALLENGES.concat(FAR.map(([rule, riddle]) => ({ ...CHALLENGES[rule], riddle })));
+// the test that builds the bridge: one word from each area before it. a is 'bridge' wherever an epic has its area's number
+export const BRIDGE_TEST = { words: ISLE, pass: ISLE - 2,
+  items: (state, data, a, today, rnd) => ({ items: shuffle(state.open.slice(0, ISLE), rnd).map(i => item(state, pickOne(areaWords(data, i), rnd), rnd)), lives: 2 }),
+  judge: run => done(run) && misses(run) <= 2 ? 'won' : 'lost' };
+const ruleFor = a => a === 'bridge' ? BRIDGE_TEST : ALL[a];
 
 // '' (no epic here, or the area is still in the fog), 'locked', 'ready', 'wait' (tried today: again the next game day) or 'built'
 export function epicState(state, data, a, today) {
+  if (a === 'bridge') return bridged(state) ? 'built' : state.areasDone < ISLE ? 'locked' : (state.epics.bridge || {}).t >= today ? 'wait' : 'ready';
   if (!EPICS[a] || !state.open.includes(a)) return '';
   if (epicBuilt(state, a)) return 'built';
   // a broken word is not mastered, so this also means no building in the area is damaged
@@ -150,7 +157,7 @@ export const isRound = a => !!ALL[a].items;
 export const steps = (state, a) => { const C = ALL[a], p = (state.epics[a] || {}).p; return C.of ? tally(Math.min(C.of, p ? p.n : 0), C.of) : ''; };
 export const readyAreas = (state, data, today) => data.areas.map((x, a) => a).filter(a => epicState(state, data, a, today) === 'ready');
 export function startEpic(state, data, a, today, rnd = Math.random) {
-  const { items, ...rules } = ALL[a].items(state, data, a, today, rnd);
+  const { items, ...rules } = ruleFor(a).items(state, data, a, today, rnd);
   return Object.assign(startRun(state, data, today, rnd, items), rules, { epic: a });
 }
 // after finish(): a round's result, or what a normal session did for the watch challenges open when it started. Gives { a, won, steps } or null.
@@ -160,7 +167,7 @@ export function settle(run, state, data, today) {
   if (run.epic != null) {
     const a = run.epic;
     if (epicState(state, data, a, today) === 'ready') { // only an open plot's round counts
-      const e = rec(a), r = ALL[a].judge(run, e);
+      const e = rec(a), r = ruleFor(a).judge(run, e);
       e.t = today; e.won = r === 'won';
       if (r === 'step') e.p = { d: today, n: (e.p ? e.p.n : 0) + 1 };
       out = { a, won: e.won, steps: r === 'step' ? steps(state, a) : '' };

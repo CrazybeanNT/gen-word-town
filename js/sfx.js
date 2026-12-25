@@ -54,7 +54,7 @@ export function play(kind) { // call from a tap: iOS starts sound only inside on
 // iOS can hand back a context that says it runs but is silent once the app has been away or the phone locked: start afresh on the next tap
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden) drop(); });
 
-const TABS = ['tab', 'sail', 'btab', 'rtab'], ANSWERS = ['yn', 'opt', 'check'];
+const TABS = ['tab', 'btab', 'rtab'], ANSWERS = ['yn', 'opt', 'check'];
 const whole = (ctx, gid) => { const b = isOpen(ctx.state, ctx.data, gid) && buildingInfo(ctx.state, ctx.data, gid, ctx.today); return b && !b.worn ? b : null; };
 // the sound of a press, known before it acts; '' for none, null when only its outcome tells (then ask outcome())
 export function sound(ctx, act) {

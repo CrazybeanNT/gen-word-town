@@ -854,4 +854,22 @@
   }, function (a) { // a squirrel with an acorn
     a.k(2, 6, [[0, -30, 12, 0, 1, 1, 0], [8, -26, 11, 0, 1, 1, 1], [16, -16, 5, -14], [24, -8, 6, 6], [32, 0, -4, -80], [44, 4, -24, -96], [54, -4, -42, -80], [64, 4, -60, -96], [76, -2, -80, -84], [90, 0, -96, -90, 1, 1, 1], [100, 0, -102, -90, 1, 1, 0]], function (g) { add(g, '#B5552E', B.P(g, ['M', -5, -1, 'Q', -16, -2, -14, -10, 'Q', -12, -16, -7, -13, 'Q', -10, -8, -4, -5, 'z'])); add(g, '#B5552E', el(g, 0, -3.6, 6, 3.6)); add(g, '#B5552E', el(g, 7, -6.4, 3, 2.7)); add(g, 'k', el(g, 8, -7, 0.6, 0.6)); add(g, DIRT, el(g, 10.6, -4.6, 1.9, 2)); }, { size: 1.15 });
   });
+
+  // ---- the bridge
+  var at = BRIDGE.at, over = function (s, w) { return at(s, w, BRIDGE.deck(s)); };
+  acts('bridge', function (a) { // a ship goes under
+    a.play('flap'); var p = at(0.5, -7, 0), q = at(0.5, 7, 0);
+    a.go(p[0], p[1], q[0], q[1], function (g) { add(g, DIRT, pg(g, [-15, -4, 15, -4, 10, 4, -10, 4])); ln(g, [0, -4, 0, -27]); add(g, RED, pg(g, [2, -26, 2, -7, 14, -8])); add(g, PAPER, pg(g, [-2, -24, -2, -7, -11, -8])); }, 4, 1.5, { back: true });
+  }, function (a) { // a procession crosses, flags up
+    [0, 1, 2, 3].forEach(function (i) {
+      var s0 = 0.34 + i * 0.045, o = over(s0, 0.1), fr = [], j;
+      for (j = 0; j <= 10; j++) { var p = over(s0 + j * 0.022, 0.1); fr.push([j * 10, p[0] - o[0], p[1] - o[1] - (j % 2 ? 2.5 : 0), 0, 1, 1, j && j < 10 ? 1 : 0]); }
+      a.k(o[0], o[1], fr, man([BLUE, RED, TREE, YELLOW][i], INK, P.stick(16, [YELLOW, BLUE, RED, PAPER][i])), { ease: 'linear' });
+    });
+  }, function (a) { // fireworks over the towers
+    [[0.27, -30, 0, YELLOW], [0.73, -40, 14, RED], [0.5, -70, 28, PAPER], [0.36, -10, 42, PINK], [0.64, -14, 50, YELLOW]].forEach(function (q) {
+      var p = at(q[0], 0, 175 + q[1] * -0.5), f = q[2];
+      a.k(p[0], p[1], [[0, 0, 46, 0, 0.1, 0.1, 0], [f + 1, 0, 46, 0, 0.12, 0.12, 1, 'ease-out'], [f + 14, 0, 0, 0, 0.12, 0.12, 1, 'ease-out'], [f + 32, 0, 0, 20, 1.25, 1.25, 1], [f + 46, 0, 5, 26, 1.4, 1.4, 0], [100, 0, 5, 26, 1.4, 1.4, 0]], function (g) { var i, d = ''; for (i = 0; i < 10; i++) { var t = i * Math.PI / 5, x = Math.cos(t), y = Math.sin(t); d += pl(g, [x * 7, y * 7, x * 17, y * 17]); add(g, q[3], el(g, x * 21, y * 21, 3, 3)); } add(g, 'ln', d); });
+    });
+  });
 })();

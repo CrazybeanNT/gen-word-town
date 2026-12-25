@@ -117,7 +117,7 @@ nav.main .slide{color:var(--paper)}
 .world img{position:absolute;left:0;top:0;width:865px;height:1100px;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
 .hit{position:absolute;border:0;border-radius:14px;background:transparent;padding:0;display:flex;align-items:flex-end;justify-content:center}
 .hit span{position:relative;z-index:3;scale:var(--k,1);flex-shrink:0;width:max-content;min-width:22px;padding:0 6px;border:2px solid var(--ink);border-radius:14px;font-weight:800;white-space:nowrap}
-.hit[data-id^=e] span{scale:min(var(--k,1),1)} /* an epic's tag shrinks with the map when zoomed out, so it never spreads over its neighbours' signs */
+:is(.hit[data-id^=e],.hit[data-id=bridge]) span{scale:min(var(--k,1),1)} /* an epic's tag shrinks with the map when zoomed out, so it never spreads over its neighbours' signs */
 .hit span{transition:box-shadow .12s}.hit[data-act=plot][aria-pressed=true] span{box-shadow:0 0 0 3px var(--g),0 0 0 5px var(--ink)}#hits.moving .hit[data-act=plot] span{box-shadow:none}
 /* one column, so the button and a card never overlap */
 #dock{position:absolute;z-index:2;left:12px;right:12px;bottom:16px;display:flex;flex-direction:column;gap:12px;pointer-events:none}#dock>*{pointer-events:auto}
@@ -130,10 +130,8 @@ nav.main .slide{color:var(--paper)}
 /* the map runs up behind the phone's clock */
 .scr.full{flex:1;padding:0}
 .full .map{border:0;border-radius:0;padding-top:env(safe-area-inset-top)}
-.mapchip,.mapbtn{position:absolute;z-index:2;top:calc(var(--top) + 12px)}
+.mapchip{position:absolute;z-index:2;top:calc(var(--top) + 12px)}
 .mapchip{right:12px;padding:2px 10px 3px 4px;border:2px solid var(--ink);border-radius:14px;background:var(--paper)}
-.mapbtn{width:48px;height:44px;font-size:18px}
-.mapbtn.sail{right:12px;top:calc(var(--top) + 72px);width:76px;font-size:15px}
 /* two fingers here must not zoom the page; #info scrolls, so it needs its own */
 .full,#info,nav.main{touch-action:pan-y}
 .see{margin:-12px -10px;padding:12px 10px;border:0;background:none;color:var(--blue);font-size:14px;line-height:19px;font-weight:800;text-decoration:underline}

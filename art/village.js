@@ -471,18 +471,18 @@ function stageOf(lv) { return lv >= 15 ? 4 : lv >= 10 ? 3 : lv >= 5 ? 2 : lv >= 
 var STEP = 2.5, PLOT = [[-0.7, -0.7], [0.7, -0.7], [0, 0], [-0.7, 0.7], [0.7, 0.7]], DECO = [[0, -0.9], [-0.9, 0], [0.9, 0], [0, 0.9]];
 // which plot each building stands on, where the plot order would hide an area's landmark behind a tall neighbour: the theatre's stage comes to the front (its tall garret to the side, where it hides nothing in the area behind), the stockade's tower out from behind the split house
 var PLOT_AT = { 9: [4, 1, 2, 0, 3], 12: [0, 1, 2, 4, 3] };
-// the second island, by area number: 5 by 4, its first row the shore that faces the first island. It lies far to the south-west, so no cell is beside one of the first island's
-var ISLE2 = [[24, 21, 26, 28, 27], [23, 22, 25, 33, 31], [32, 29, 30, 34, 35], [37, 38, 36, 39, 40]];
+// the far side of the strait, areas 21 to 40 by number: 5 by 4, its first row the shore that faces the first side. No cell is beside one of the first side's: only the bridge joins them
+var FAR_SIDE = [[24, 21, 26, 28, 27], [23, 22, 25, 33, 31], [32, 29, 30, 34, 35], [37, 38, 36, 39, 40]];
 // block positions as [column, row], Hall Green first, then outward (edge neighbours before corner ones): the order the fog lifts
 var CELLS = (function () {
   var a = [], r;
   for (r = -5; r <= 4; r++) (r % 2 ? [-1, 1] : [0, 2]).forEach(function (c) { a.push([c, r]); });
   a.sort(function (p, q) { return (Math.hypot(p[0] * 150, p[1] * 92) - Math.hypot(q[0] * 150, q[1] * 92)) || (Math.atan2(p[1], p[0]) - Math.atan2(q[1], q[0])); });
-  ISLE2.forEach(function (row, v) { row.forEach(function (n, u) { a[n - 1] = [u - v - 12, u + v + 8]; }); });
+  FAR_SIDE.forEach(function (row, v) { row.forEach(function (n, u) { a[n - 1] = [u - v - 6, u + v + 4]; }); });
   return a;
 })();
-// [x, y, width, height]
-var VIEW = [[0, 0, W, H], [-2170, 1105, 1485, 930]], VB = VIEW[0];
+// each side's drawing on the one map, [x, y, width, height]: the second takes in the whole bridge
+var VIEW = [[0, 0, W, H], [-1330, 730, 1590, 1010]], VB = VIEW[0];
 function puffs(cu, cv) {
   var out = [], t = [-0.62, 0, 0.62];
   t.forEach(function (du, i) { t.forEach(function (dv, j) {
@@ -836,7 +836,7 @@ function hangOps(b, t) {
 //   sign: {id: [number, board colour, text colour]} }
 function hamlet(st) {
   function gid(a, k) { var t = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : st.groups; return t ? t[a][k] : ''; }
-  var isle = st.isle || 0, done = st.done || 0, open = st.open || AREAS.slice(0, 20 * (isle + 1)).map(function (A, i) { return i; }), cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], epics = [], rise = [], lift = [], clouds = [];
+  var isle = st.isle || 0, done = st.done || 0, open = st.open || AREAS.slice(0, 20 * (isle + 1)).map(function (A, i) { return i; }), cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], epics = [], rise = [], lift = [], clouds = [], bridge = null, mist = [];
   var ways = [], env = '', air = '', links = '', css = {}, lit = '', marks = '', road = '', lamps = '', land = '', tuft = '', flowerY = '', flowerP = '', ripple = '', i;
   VB = VIEW[isle];
   function thing(x, y, draw, fog) { things.push({ x: x, y: y, draw: draw, fog: fog }); }
@@ -861,7 +861,7 @@ function hamlet(st) {
     if (A.isle !== isle) return; // one island to a drawing
     var rank = open.indexOf(a) < 0 ? 99 : open.indexOf(a), cell = CELLS[a], cu = (cell[0] + cell[1]) / 2 * STEP, cv = (cell[1] - cell[0]) / 2 * STEP, c = gp(cu, cv), h = STEP / 2, sum = 0;
     var dia = [gp(cu - h, cv - h), gp(cu + h, cv - h), gp(cu + h, cv + h), gp(cu - h, cv + h)], dpath = 'M' + dia.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
-    land += dpath;
+    if (st.bridge !== 'fog') land += dpath; // before the bridge is built the far side is only fog: no shore shows between the clouds
     if (rank > done || (rank === done && st.lift)) { // one cloud per area: ink rim first, then the paper, so the puffs merge
       var rim = '', body = '';
       puffs(cu, cv).forEach(function (p) { rim += CI(p[0], p[1], p[2] + 2.5); body += CI(p[0], p[1], p[2]); if (rank > done) clouds.push([p[0], p[1], p[2] + 2.5]); });
@@ -921,6 +921,17 @@ function hamlet(st) {
     });
     areas[a] = { i: a, name: A.name, land: A.land, x: Math.round(c[0]), y: Math.round(c[1]), state: rank < done ? 'done' : 'cur', words: sum };
   });
+  if (isle && st.bridge) { // drawn from the middle of its span, so all that stands on the far shore is in front of it
+    var ba = CELLS[BRIDGE.from], bu = (ba[0] + ba[1]) / 2 * STEP, bv = (ba[1] - ba[0]) / 2 * STEP, bm = gp(bu + BRIDGE.t, bv + 1.25), bx = bm[0] - 155, by = bm[1] + 85, rises = st.epicRise === 'bridge';
+    if (st.bridge === 'fog' || rises) [2.75, 5.1].forEach(function (d) { // the areas' own fog, over the strait
+      var rim = '', body = ''; puffs(bu, bv + d).forEach(function (p) { rim += CI(p[0], p[1], p[2] + 2.5); body += CI(p[0], p[1], p[2]); mist.push([p[0], p[1], p[2] + 2.5]); });
+      if (rises) lift = lift.length ? [{ st: 'k', d: lift[0].d + rim }, { st: 'p', d: lift[1].d + body }] : [{ st: 'k', d: rim }, { st: 'p', d: body }];
+      else thing(gp(bu, bv + d)[0], gp(bu, bv + d)[1] + DY, function (g) { add(g, 'k', rim); add(g, 'p', body); }, 1);
+    });
+    if (rises) { var bg = pen(bx, by, 1, rise); BRIDGE.draw(bg); lit += bg.lit; }
+    else if (st.bridge === 'built') { thing(bx, by, BRIDGE.draw); things[things.length - 1].part = 'bridge'; }
+    if (st.bridge === 'built') bridge = { x: Math.round(bx), y: Math.round(by) };
+  }
   // a lamp post stands at the middle of each side, or steps along it to the nearest spot clear of everything that crosses there
   var moved = {};
   Object.keys(ends).forEach(function (a) {
@@ -930,6 +941,7 @@ function hamlet(st) {
       var px = Math.round(c[0]) + (S[2] ? -S[3] : S[3]) * 77.5, py = Math.round(c[1]) + S[3] * 42.5, dx = S[2] ? 62 : -62;
       if (melded(a, s)) { moved[Math.round(px) + ' ' + Math.round(py)] = null; return; } // no road, no lamp post
       function clear(t) {
+        if (bridge && a === PORT && s === 'v-' && Math.abs(t - BRIDGE.t) < 0.4) return false; // the bridge lands here
         return all.every(function (e) { return Math.abs(t - e.t) > (e.stones ? 0.16 : Math.max(halfT(e.layers[0][1]) + 0.1, e.water ? 0.44 : 0)); }) && // a liquid has a bridge, a slab or a gate over it
           things.every(function (h) { return h.fog || Math.abs(h.x - px - dx * t) > 22 || h.y - py - 34 * t < -11 || h.y - py - 34 * t > 24; }); // nor on or behind a rock, a gate or a tree
       }
@@ -939,7 +951,7 @@ function hamlet(st) {
   });
   var lp = lampPosts(areas, moved);
   lp.forEach(function (q) { lamps += CI(q[0], n1(q[1] - 5), 2.5); });
-  for (i = 0; i < 70; i++) ripple += 'M' + Math.round(VB[0] + hash(i, 21) * VB[2]) + ' ' + Math.round(VB[1] + hash(i, 23) * VB[3]) + 'l9 4';
+  for (i = 0; i < 70; i++) { var rx = Math.round(VB[0] + hash(i, 21) * VB[2]), ry = Math.round(VB[1] + hash(i, 23) * VB[3]); if (!isle || rx < 20 || ry > 1110) ripple += 'M' + rx + ' ' + ry + 'l9 4'; } // the far side's drawing lies over the first side's land
   // walking sheep pass in front of some things and behind others, so between each two things near them there is a layer to fill once their way is known
   var folds = [];
   AREAS.forEach(function (A, a) {
@@ -1051,7 +1063,7 @@ function hamlet(st) {
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= 20 * (isle + 1);
   function nz(s) { return s || 'M0 0'; }
-  return { env: Object.keys(css).join('') + env, air: air, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, ways: ways, posts: lp, land: land, ripple: ripple, clouds: clouds,
+  return { env: Object.keys(css).join('') + env, air: air, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, ways: ways, posts: lp, land: land, ripple: ripple, clouds: clouds,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all, isle: isle, vb: VB };
 }
 function SOLID(st) { return st !== 'sh' && st !== 'ln' && st !== 'lb' && st !== 'clip' && st !== 'end' && st !== 'raw'; }

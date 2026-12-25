@@ -106,7 +106,7 @@ export async function change(ctx, e) {
     if (!confirm('Replace your progress with this backup?')) return;
     localStorage.setItem('wordtown.beforeimport', JSON.stringify(ctx.state)); // one level of undo, by hand
     const mine = ctx.state; ctx.state = s;
-    if (!await ctx.fit()) { ctx.state = mine; return ctx.toast('This backup needs the second island · go online and try again'); }
+    if (!await ctx.fit()) { ctx.state = mine; return ctx.toast('This backup needs words not on this phone yet · go online and try again'); }
     ctx.save(); ctx.render(); ctx.toast('Backup imported'); // after the render, which would wipe it
   } catch (err) { ctx.toast('That file is not a Word Town backup'); }
 }

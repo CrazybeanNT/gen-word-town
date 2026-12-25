@@ -3,36 +3,35 @@ import { plan } from '../session.js?v=59';
 import { bossWords, bossOpen } from '../boss.js?v=59';
 import { backupDue } from '../store.js?v=59';
 import { exportSave, dueTomorrow } from './stats.js?v=59';
-import { scene, place, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=59';
-import { ISLE, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=59';
-import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=59';
+import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, ringsOf, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=59';
+import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=59';
+import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=59';
 import { PEEK } from '../peek.js?v=59';
 import { status } from '../scheduler.js?v=59';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=59';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=59';
 import { C } from '../constants.js?v=59';
 import { pick } from '../fx.js?v=59';
 import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=59';
-const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, isle: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; isle: the island sailed to, or -1 for the one being built on
+const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
-const far = state => state.open.some(a => a >= ISLE);
-const view = ctx => scene(ctx.state, ctx.data, ctx.today, far(ctx.state) && ui.isle >= 0 ? { isle: ui.isle } : {});
+const view = ctx => scene(ctx.state, ctx.data, ctx.today);
 let RAIN = '', tick, here = {};
 for (let y = 16; y < 1400; y += 44) for (let x = 20 + (y % 88 ? 26 : 0); x < 600; x += 52) RAIN += 'M' + x + ' ' + y + 'l-5 12';
 
 const layer = (id, inner = '') => `<svg id="${id}" width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${inner}</svg>`;
 export function render(ctx) {
-  ui.isle = -1;
+  const side = AREAS[curArea(ctx.state)].isle;
+  if (ui.side !== side) { ui.side = side; ui.area = -1; } // the first visit after crossing the bridge starts over there
   if (ui.visit !== ctx.p) Object.assign(ui, { visit: ctx.p, sel: '' }); // ctx.p is new on each visit, and kept when the screen only draws again
   const s = view(ctx);
   return `<div class="scr tabbed full">
     <div class="map" id="map">
-      <div class="world"><img src="${s.floor}" alt="" style="${place(s.v)}"><img src="${s.base}" alt="" style="${place(s.v)}">${layer('live')}</div>
+      <div class="world">${s.halves.map(h => pics({ halves: [h] }, 'floor') + pics({ halves: [h] }, 'base')).join('')}${layer('live')}</div>
       <div class="wash"></div>
-      <div class="world" id="world"><img class="nightimg" src="${s.night}" alt="" style="${place(s.v)}"><div id="hits"></div></div>
+      <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="hits"></div></div>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
     </div>
     <div class="mapchip">${streakChip(ctx.state, ctx.today)}</div>
-    ${far(ctx.state) ? '<button class="btn mapbtn sail" data-act="sail" aria-label="Sail to the other island">Sail</button>' : ''}
     <div id="dock"><div id="go"></div><div class="card" id="info" aria-live="polite" hidden></div></div>
   </div>${nav('town')}`;
 }
@@ -102,51 +101,55 @@ function sky() {
   const map = document.getElementById('map'); if (!map) return null;
   const L = look();
   map.querySelector('.wash').style.background = `linear-gradient(${L.top}, ${L.bottom} 40%)`; // the top colour stays high up, so the ground keeps its own colour
-  map.querySelector('.nightimg').style.opacity = L.lamps;
+  map.querySelectorAll('.nightimg').forEach(i => { i.style.opacity = L.lamps; });
   edge(strip(L.top));
   return L;
 }
 
 function update(ctx) {
-  const { state, data, today } = ctx, s = view(ctx), v = s.v, vs = s.vs, map = document.getElementById('map'), B = v.vb;
+  const { state, data, today } = ctx, s = view(ctx), v = s.v, vs = s.vs, map = document.getElementById('map');
   if (!map) return;
-  map.querySelectorAll('.world > img').forEach((img, i) => { const u = [s.floor, s.base, s.night][i]; if (img.getAttribute('src') !== u) { img.src = u; img.style.cssText = place(v); } }); // after a sail
+  const urls = [...s.halves.flatMap(h => [h.floor, h.base]), ...s.halves.map(h => h.night)];
+  map.querySelectorAll('.world img').forEach((img, i) => { if (img.getAttribute('src') !== urls[i]) img.src = urls[i]; });
   ui.phase = look().phase;
-  const home = v.areas[v.cur] ? v.cur : state.open.findLast(a => v.areas[a]); // on the other island: its last area opened
-  const A = v.areas[v.areas[ui.area] && v.areas[ui.area].state !== 'fog' ? ui.area : home];
-  const sel = v.plots.find(p => p.id === ui.sel), secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found), epic = v.epics.find(e => 'e' + e.a === ui.sel);
-  const fogs = v.areas.filter(a => a.state === 'fog'), fog = fogs.find(a => 'f' + a.i === ui.sel);
-  const at = sel || epic ? ui.sel : '', tap = !!ui.sel && ui.hop === ui.sel && !(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); ui.hop = '';
-  const worn = epic ? epic.dark : !!(sel && sel.worn), lit = live(v, at, tap && v.parts[at] ? pick(at, actCount(v, at), worn) : '', here.z * devicePixelRatio), cloud = fog && fogRing(v, fog.i, tap);
+  const A = v.areas[v.areas[ui.area] && v.areas[ui.area].state !== 'fog' ? ui.area : v.cur];
+  const sel = v.plots.find(p => p.id === ui.sel), secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found), epic = v.epics.find(e => 'e' + e.a === ui.sel), bridge = v.bridge && ui.sel === 'bridge';
+  const fogs = v.areas.filter(a => a.state === 'fog'), fog = v.bridge ? fogs.find(a => 'f' + a.i === ui.sel) : [...fogs, { i: 'bridge' }].find(a => 'f' + a.i === ui.sel);
+  const at = sel || epic || bridge ? ui.sel : '', tap = !!ui.sel && ui.hop === ui.sel && !(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); ui.hop = '';
+  const worn = epic ? epic.dark : !!(sel && sel.worn), n = Math.max(0, s.halves.findIndex(h => h.v.parts[at])), { v: side, base } = s.halves[n], lit = live(side, at, tap && side.parts[at] ? pick(at, actCount(side, at), worn) : '', here.z * devicePixelRatio), cloud = fog && fogRing(v, fog.i, tap);
   document.getElementById('live').innerHTML = lit.art + (cloud ? cloud.art : '');
   // while a building moves, the image has a hole where the live layer draws that corner again; a tap in between simply starts over
-  const img = map.querySelectorAll('.world > img')[1], h = lit.hole; clearTimeout(ui.done);
-  img.style.clipPath = h ? `path(evenodd, "M-9 -9H9999V9999H-9zM${h[0] - (v.isle ? B[0] : 0)} ${h[1] - (v.isle ? B[1] : 0)}h${h[2]}v${h[3]}h${-h[2]}z")` : '';
+  const img = [...map.querySelectorAll('.world > img')].find(i => i.getAttribute('src') === base), h = lit.hole, B = side.vb; clearTimeout(ui.done);
+  map.querySelectorAll('.world > img').forEach(i => { i.style.clipPath = ''; });
+  img.style.clipPath = h ? `path(evenodd, "M-9 -9H9999V9999H-9zM${h[0] - B[0]} ${h[1] - B[1]}h${h[2]}v${h[3]}h${-h[2]}z")` : '';
   document.getElementById('hits').classList.toggle('moving', !!h); // an epic's tag is ringed too, and lets go of it for the move
   if (h || cloud) ui.done = setTimeout(() => { const l = document.getElementById('live'); img.style.clipPath = ''; if (l) { l.innerHTML = ''; document.getElementById('hits').classList.remove('moving'); } }, MOVE_MS);
   const hit = (x, y, w, h, mark, fs, lh, aria, bg, color, data) =>
     `<button class="hit" ${data} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" aria-label="${esc(aria)}" aria-pressed="false">${mark ? `<span style="background:${bg};color:${color};font-size:${fs}px;line-height:${lh}px">${esc(mark)}</span>` : ''}</button>`;
   const near = v.plots.slice().sort((p, q) => p.y - q.y);
   // the fogs come first, so a building always wins a tap over one
-  const hits = fogs.map(a => hit(a.x - 60, a.y - 44, 120, 60, '', 12, 18, 'Area in the fog', '', '', `data-act="fog" data-id="f${a.i}"`)).join('') +
+  const hits = fogs.map(a => hit(a.x - 60, a.y - 44, 120, 60, '', 12, 18, 'Area in the fog', '', '', `data-act="fog" data-id="f${a.i}"`)).join('') + (v.bridge ? '' : hit(v.mist[4][0] - 60, v.mist[4][1] - 30, 120, 60, '', 12, 18, 'Fog over the water', '', '', 'data-act="fog" data-id="fbridge"')) +
     `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="#000" fill-opacity="0" stroke="none">` +
-    fogs.map(a => `<path data-act="fog" data-id="f${a.i}" pointer-events="fill" d="${cloudPath(v, a.i)}"/>`).join('') + '</svg>' + v.plots.map(p => {
+    fogs.map(a => `<path data-act="fog" data-id="f${a.i}" pointer-events="fill" d="${cloudPath(v, a.i)}"/>`).join('') + (v.bridge ? '' : `<path data-act="fog" data-id="fbridge" pointer-events="fill" d="${cloudPath(v, 'bridge')}${ringsOf(v.bank)}"/>`) + '</svg>' + v.plots.map(p => {
     const b = vs.b[p.a][p.k], bd = badge(b);
     return hit(p.x - 28, p.y - 48, 56, 68, '', 12, 18, // the number is on the building's own sign board
       !p.n ? 'Empty plot' : bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`) +
       (p.sign ? `<i class="tsign" style="position:absolute;pointer-events:none;left:${p.sign.face[0]}px;top:${p.sign.face[1]}px;width:${p.sign.face[2] - p.sign.face[0]}px;height:${p.sign.face[3] - p.sign.face[1]}px"></i>` : '');
   }).join('') + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('') +
     v.epics.map(e => hit(e.x - 14, e.built ? e.y - 104 : e.y - 62, 28, e.built ? 82 : 50, e.built ? 'Epic' : '?', 12, 18, e.built ? epicName(state, e.a) : 'Mystery plot', e.dark ? MUTED : e.built ? BLUE : INK, e.built ? PAPER : YELLOW, `data-act="plot" data-id="e${e.a}"`)).join('') +
+    (v.bridge ? hit(v.bridge.x - 45, v.bridge.y - 48, 90, 68, 'Epic', 12, 18, BRIDGE.name, BLUE, PAPER, 'data-act="plot" data-id="bridge"') : '') +
     // over the tap boxes: each building's own drawing with its sign, back to front, so a tap on what shows picks what shows
-    `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="#000" fill-opacity="0" stroke="none">` +
+    `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="#000" fill-opacity="0" stroke="none">${v.bridge ? `<path data-act="plot" data-id="bridge" pointer-events="fill" d="${bodyOf(s.halves[1].v)}"/>` : ''}` +
     near.map(p => p.body ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.body}"/>` : '').join('') + '</svg>' +
     // and over the tags: a sign board under an epic's tag still picks its building
     `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:4" fill="#000" fill-opacity="0" stroke="none">` +
     near.map(p => p.sign && p.sign.d ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.sign.d}"/>` : '').join('') + '</svg>' +
     layer('ring'), ring = cloud ? cloud.ring : lit.ring || (!sel || sel.n ? '' : `<path d="M${sel.x} ${sel.y - 24}l45 24l-45 24l-45 -24z" stroke-width="7"/><path d="M${sel.x} ${sel.y - 24}l45 24l-45 24l-45 -24z" stroke="${YELLOW}" stroke-width="4"/>`);
   let info = null;
-  if (fog) info = fogInfo(state, data, vs, fog.i);
+  if (fog && fog.i === 'bridge') info = bridgeFog(state, data, today);
+  else if (fog) info = fogInfo(state, data, vs, fog.i);
   else if (epic) info = epicInfo(state, data, epic.a, today, epic.dark);
+  else if (bridge) info = { title: BRIDGE.name, chip: 'Epic', chipBg: BLUE, chipColor: PAPER, words: esc(BRIDGE.line) };
   else if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[secret.a].name, words: 'Something stands here once every word in the area is mastered', note: '' };
   else if (sel && !sel.n) info = { title: 'Empty plot', chip: 'Surprise', chipBg: PAPER, chipColor: INK, words: 'Building starts when you master a word that belongs here' };
   else if (sel) info = plotInfo(state, data, sel, vs.b[sel.a][sel.k], ui.words === sel.id);
@@ -155,17 +158,19 @@ function update(ctx) {
   const go = document.getElementById('go'); go.innerHTML = info ? '' : goHtml(ctx); // an open card has the space to itself
   // a built epic towers over its area: the view starts a little higher
   const VW = map.clientWidth, VH = map.clientHeight, [ax, ay, z = 1] = ui.at || [A.x, A.y - (v.epics.some(e => e.a === A.i && e.built) ? VH * 0.06 : 0)];
-  here = { areas: v.areas, VW, VH, vb: B };
-  aim(map, [ax, ay, zoomLimit(z, VW, VH, B)]); // from here on the map stays put: a pick never moves it
+  here = { areas: v.areas, VW, VH, vb: v.vb };
+  aim(map, [ax, ay, zoomLimit(z, VW, VH, v.vb)]); // from here on the map stays put: a pick never moves it
   sky();
   const tags = document.getElementById('hits');
   if (tags.drawn !== hits) { tags.innerHTML = hits; tags.drawn = hits; } // most taps change only what is picked, and the rest is slow to build
   document.getElementById('ring').innerHTML = ring;
   tags.querySelectorAll('.hit').forEach(b => { const on = String(b.dataset.id === ui.sel); if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on); });
 }
+const bodyOf = v => v.depth[v.parts.bridge.at].body;
 const CHOOSE = '<button class="btn mid blue" data-act="choose" style="padding:0 14px;align-self:flex-start">Choose</button>';
 export function next({ state, data, today }) {
   if (choices(state, data).length) return { act: 'choose', icon: 'town', label: 'Pick the next area', sub: 'The next fog is yours to lift' };
+  if (epicState(state, data, 'bridge', today) === 'ready') return { act: 'epic', a: 'bridge', icon: 'bolt', label: 'Bridge test', sub: `${BRIDGE_TEST.words} words · ${BRIDGE_TEST.pass} right lifts the fog` };
   const { counts, capped } = plan(state, data, today, () => 0.5), n = counts.due + counts.fresh;
   if (n) return { act: 'start', icon: 'bolt', n, label: `Start · ${n} word${n === 1 ? '' : 's'}`, sub: `${counts.due} to review · ${capped ? 'new words done' : counts.fresh + ' new'}` };
   const boss = bossOpen(state, today) ? bossWords(state, data, today).length : 0;
@@ -181,8 +186,9 @@ export function goHtml(ctx) {
   return `<button class="btn main${tone}" ${at}>${ic(N.icon, 26)}<span><b>${esc(N.label)}</b><span>${esc(N.sub)}</span></span>${N.done ? dot : ''}</button>` +
     (N.done ? '' : `<button class="btn more" data-act="more" aria-label="More${dot ? ', something new' : ''}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>${dot}</button>`);
 }
-export function where(state, data) {
+export function where(state, data, today = 0) {
   const done = state.areasDone, of = total(state, data);
+  if (done >= ISLE && !bridged(state)) return `All ${ISLE} areas open · bridge test ${epicState(state, data, 'bridge', today) === 'ready' ? 'ready' : 'again tomorrow'}`;
   return done >= data.areas.length ? `All ${done} areas complete` : choices(state, data).length ? `Area ${done} of ${of} · choose the next` : `Area ${done + 1} of ${of} · ${fogText(villageState(state, data, 0).area(curArea(state)))}`;
 }
 export function moreHtml(ctx) {
@@ -190,7 +196,7 @@ export function moreHtml(ctx) {
   const row = (title, sub, btn = '') => `<div class="card pad row"><div class="grow" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(title)}</div>${sub ? `<div class="muted" style="font-size:13px;line-height:17px;font-weight:600">${esc(sub)}</div>` : ''}</div>${btn}</div>`;
   const btn = (act, label, cls = ' blue') => `<button class="btn mid${cls}" data-act="${act}" style="flex-shrink:0;padding:0 14px">${label}</button>`;
   return `<div class="qwrap" data-act="qclose"><div class="sheet" role="dialog" aria-modal="true" aria-label="More">
-    <div style="font-size:15px;line-height:20px;font-weight:700">${esc(where(state, data))}</div>
+    <div style="font-size:15px;line-height:20px;font-weight:700">${esc(where(state, data, today))}</div>
     ${!N.n && N.act !== 'choose' ? row('Practise more', '', btn('start', ic('bolt', 18) + 'Start')) : ''}
     ${!bossOpen(state, today) ? '' : n ? row('Weekly boss', `${n} tough words · win +${C.BOSS.xp} XP`, btn('boss', 'Fight', ' red')) : row('Weekly boss · resting', `Wakes at ${C.BOSS.min} missed or learning words`)}
     ${a < 0 ? '' : row('Mystery plot · ' + AREAS[a].name, '“' + riddle(state, a, today) + '”', isRound(a) ? btn('epic" data-a="' + a, 'Try') : '')}
@@ -228,8 +234,16 @@ export function epicInfo(state, data, a, today, dark) {
     words: `Master all ${p.n} words here, with no building damaged, to open it. Then solve its riddle to build what’s hidden here`, note: p.mastered + ' of ' + p.n + ' mastered' };
   return { title: 'Mystery plot', chip: 'Riddle', chipBg: INK, chipColor: YELLOW, sub, words: '“' + esc(riddle(state, a, today)) + '”',
     note: [steps(state, a), st === 'wait' ? 'Tried today · again the next game day' : ''].filter(Boolean).join(' · '),
-    act: st === 'ready' && isRound(a) ? `<button class="btn mid blue" data-act="epic" data-a="${a}" style="padding:0 14px;align-self:flex-start">Try</button>` : '' };
+    act: st === 'ready' && isRound(a) ? TRY(a) : '' };
 }
+// the fog over the bridge: what it takes to lift it, and nothing of what lies past it
+export function bridgeFog(state, data, today) {
+  const st = epicState(state, data, 'bridge', today), n = state.open.length, T = BRIDGE_TEST, ready = st === 'ready';
+  return { title: 'In the fog', chip: ready ? 'Ready' : '?', chipBg: ready ? BLUE : INK, chipColor: ready ? PAPER : YELLOW, words: 'Waves lap · and the road runs on into the mist',
+    note: st !== 'locked' ? `Bridge test · ${T.pass} of ${T.words} right lifts it` + (ready ? '' : ' · tried today, again tomorrow') : n < ISLE ? `${n} of ${ISLE} areas open · open them all for the bridge test` : fogText(villageState(state, data, today).area(state.open[ISLE - 1])),
+    act: ready ? TRY('bridge') : '' };
+}
+const TRY = a => `<button class="btn mid blue" data-act="epic" data-a="${a}" style="padding:0 14px;align-self:flex-start">Try</button>`;
 const brokenBy = (state, data, gid) => (data.byGroup[gid] || []).filter(w => (state.words[w.w] || {}).rl);
 export function fixHtml(state, data, gid) {
   const broken = brokenBy(state, data, gid);
@@ -248,7 +262,6 @@ export function roots(name) {
 }
 export const act = {
   ...quillActs,
-  sail: ctx => { ui.isle = 1 - view(ctx).v.isle; ui.area = -1; ui.sel = ''; ui.at = null; update(ctx); },
   fog: (ctx, d) => { ui.words = ''; ui.sel = ui.hop = d.id; update(ctx); },
   choose: ctx => { const a = +ui.sel.slice(1); ctx.go('unlock', { n: ctx.state.areasDone, sel: ui.sel[0] === 'f' && choices(ctx.state, ctx.data).includes(a) ? a : -1 }); },
   start: ctx => { ctx.startSession(); },
@@ -258,7 +271,7 @@ export const act = {
   repair: (ctx, d) => { ctx.startSession(false, d.g); },
   words: (ctx, d) => { ui.words = ui.words === d.id ? '' : d.id; update(ctx); document.querySelector('.see').focus(); },
   plot: (ctx, d) => { if (ui.sel !== d.id) ui.words = ''; ui.sel = ui.hop = d.id; update(ctx); },
-  epic: (ctx, d) => { ctx.startSession(false, null, +d.a); }
+  epic: (ctx, d) => { ctx.startSession(false, null, d.a === 'bridge' ? d.a : +d.a); }
 };
 export const resize = update;
 export const news = ctx => { if (!ui.sel) update(ctx); }; // a move in play is left alone: closing the card draws the button again

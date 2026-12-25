@@ -1,8 +1,10 @@
 import { C } from './constants.js?v=59';
 import { status } from './scheduler.js?v=59';
 import { CELLS, AREAS } from './art.js?v=59';
-export const total = (state, data) => state.open.length > ISLE ? data.areas.length : ISLE;
-export const ISLE = 20, PORT = AREAS.findIndex(A => A.port); // areas to an island; where the second island is landed on
+export const ISLE = 20, PORT = AREAS.findIndex(A => A.port); // areas to each side of the bridge; the far one the bridge lands at, the first to open over there
+// the bridge's record sits with the epics'. A save from before the bridge that already has far areas counts as having built it
+export const bridged = state => !!(state.epics.bridge && state.epics.bridge.won) || state.open.some(a => a >= ISLE);
+export const total = (state, data) => bridged(state) ? data.areas.length : ISLE;
 export function levelOf(mastered, size) { return size ? Math.round(C.LEVELS * mastered / size) : 0; }
 export function buildingInfo(state, data, gid, today) {
   const ws = data.byGroup[gid] || [];
@@ -24,11 +26,11 @@ export function villageState(state, data, today) {
   // a broken word still counts: a slip cracks its building but never holds back the fog
   const mastered = a => sum(a, x => x.mastered + x.worn);
   // what lifts the next fog. The first area: half its words mastered. After it: every word started.
-  // The last area of an island: the whole island mastered, as nothing else would promise a finished island
+  // The last area before the bridge: every word so far started, which readies the bridge test. The very last: every word mastered
   const area = a => {
-    const i = state.open.indexOf(a), last = i % ISLE === ISLE - 1, by = a === 0 || last ? 'mastered' : 'started', of = last ? state.open.slice(i - ISLE + 1, i + 1) : [a];
-    const need = of.reduce((n, x) => n + needOf(x, words(x)), 0), got = of.reduce((n, x) => n + Math.min(needOf(x, words(x)), by === 'started' ? sum(x, y => y.started) : mastered(x)), 0);
-    return { words: words(a), mastered: mastered(a), by, last, next: i + 2, of, need, got, left: need - got, lifts: got >= need };
+    const i = state.open.indexOf(a), gate = i === ISLE - 1, last = i === 2 * ISLE - 1, all = gate || last, by = last || (a === 0 && !gate) ? 'mastered' : 'started', of = all ? state.open.slice(0, i + 1) : [a];
+    const goal = x => all ? words(x) : needOf(x, words(x)), need = of.reduce((n, x) => n + goal(x), 0), got = of.reduce((n, x) => n + Math.min(goal(x), by === 'started' ? sum(x, y => y.started) : mastered(x)), 0);
+    return { words: words(a), mastered: mastered(a), by, gate, last, next: i + 2, of, need, got, left: need - got, lifts: got >= need };
   };
   return { b, area, done: state.areasDone, cur: curArea(state) };
 }
@@ -50,14 +52,14 @@ export function levelMap(state, data, today) {
   return m;
 }
 const beside = (a, b) => Math.abs(CELLS[a][0] - CELLS[b][0]) === 1 && Math.abs(CELLS[a][1] - CELLS[b][1]) === 1; // diamonds sharing an edge
-// data: without it, or before the second island's words are loaded, only the first island's areas
+// data: without it, or before the far side's words are loaded, only the first side's areas
 export function choices(state, data) {
   const n = data ? data.areas.length : ISLE;
   if (state.areasDone < state.open.length || state.open.length >= n) return [];
-  const near = CELLS.map((c, a) => a).filter(a => a < n && !state.open.includes(a) && state.open.some(b => beside(a, b)));
-  return near.length ? near : [PORT]; // nothing left beside an open area: the first island is complete
+  if (state.open.length === ISLE) return bridged(state) ? [PORT] : [];
+  return CELLS.map((c, a) => a).filter(a => a < n && !state.open.includes(a) && state.open.some(b => beside(a, b)));
 }
-export const fogText = ({ left, by, last, next }) => { const n = left + (by === 'started' ? ' new' : '') + ' word' + (left === 1 ? '' : 's'); return last ? n + ' to finish the island' : by === 'started' ? `${n} until area ${next}` : `Master ${n} to open area ${next}`; };
+export const fogText = ({ left, by, gate, last, next }) => { const n = left + (by === 'started' ? ' new' : '') + ' word' + (left === 1 ? '' : 's'); return last ? n + ' to finish the village' : gate ? n + ' until the bridge test' : by === 'started' ? `${n} until area ${next}` : `Master ${n} to open area ${next}`; };
 // how hard an area's words are, for the choice of the next one: hard = words of level 3 and up
 export function areaLevel(data, a) {
   const l = data.areas[a].flatMap(g => data.byGroup[g] || []).map(w => w.lvl), avg = l.reduce((n, x) => n + x, 0) / l.length;

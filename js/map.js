@@ -1,8 +1,9 @@
-import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, ACTS, staged } from './art.js?v=59';
-import { villageState, ISLE } from './village.js?v=59';
+import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged } from './art.js?v=59';
+import { villageState, bridged, curArea, ISLE } from './village.js?v=59';
 import { alive } from './streak.js?v=59';
 import { SAD, dust } from './fx.js?v=59';
-// Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
+// Renders each side of the bridge once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
+// The two lie on one map, the far side over the near one, with nothing painted where there is only water: the page's own blue shows there.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 // reduced motion: the map's CSS animations (sheep, flowing water) are left out, as an image's own media queries may not see the setting
 const still = () => !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -12,14 +13,12 @@ const ground = v => `<path d="${v.ripple}" stroke="${PAPER}"/><path d="${v.land}
   `<path d="${v.marks}" stroke-dasharray="4 4"/>`;
 const paths = opsSvg;
 // --clock: the sheep's walk keeps to the time of day, so a redraw finds them where they were
-const svg = (inner, box, { w = box[2], h = box[3], sw = 2, water = false } = {}) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" style="--clock:-${(Date.now() / 1000 % 86400).toFixed(2)}s" width="${w}" height="${h}" viewBox="${box.join(' ')}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">` +
-  (water ? `<rect x="${box[0] - 50}" y="${box[1] - 50}" width="${box[2] + 100}" height="${box[3] + 100}" fill="${WATER}" stroke="none"/>` : '') + inner + '</svg>';
-// [x, y, radius]
-const FAR = [[52, 1048, 30], [88, 1034, 34], [128, 1050, 30], [74, 1066, 28], [112, 1070, 26]];
+const svg = (inner, box) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" style="--clock:-${(Date.now() / 1000 % 86400).toFixed(2)}s" width="${box[2]}" height="${box[3]}" viewBox="${box.join(' ')}" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">` + inner + '</svg>';
 const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
-const farFog = `<path d="${FAR.map(([x, y, r]) => ring(x, y, r + 2.5)).join('')}" fill="${INK}" stroke="none"/><path d="${FAR.map(([x, y, r]) => ring(x, y, r)).join('')}" fill="${PAPER}" stroke="none"/>`;
-export const place = v => v.isle ? `left:${v.vb[0]}px;top:${v.vb[1]}px;width:${v.vb[2]}px;height:${v.vb[3]}px` : '';
+const place = v => `left:${v.vb[0]}px;top:${v.vb[1]}px;width:${v.vb[2]}px;height:${v.vb[3]}px`;
+// one kind of a scene's images, 'base', 'night', 'rise' or 'lift': those of the near side first
+export const pics = (s, kind, cls = '', css = '') => s.halves.map(h => h[kind] ? `<img${cls ? ` class="${cls}"` : ''} src="${h[kind]}" alt="" style="${place(h.v)}${css}">` : '').join('');
 const blobUrl = s => URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' }));
 const POST = p => p.map(([x, y]) => `M${x} ${y + 4}v-14`).join('');
 const HEAD = (p, r) => p.map(([x, y]) => `M${x - r} ${y - 12}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`).join('');
@@ -63,39 +62,55 @@ function glowLayer(v, p) {
 }
 
 const cache = new Map();
-// opts: { fresh: {id: 1}, jump: id, lift: true } for the reward screens; isle: which island (default: the one being built on)
+// opts: { fresh: {id: 1}, jump: id, lift: true, epicRise: area or 'bridge' } for the reward screens
 export function scene(state, data, today, opts = {}) {
-  const vs = villageState(state, data, today);
-  const st = { isle: opts.isle ?? (vs.cur < ISLE ? 0 : 1), done: state.areasDone, open: state.open, lv: vs.b.map(a => a.map(b => b.level)), groups: data.areas, alive: alive(state, today),
-    worn: {}, lit: {}, fresh: opts.fresh || {}, jump: opts.jump, lift: !!opts.lift, epics: {}, epicRise: opts.epicRise };
-  vs.b.forEach((a, i) => a.forEach((b, k) => { const id = i + '-' + k; if (b.worn) st.worn[id] = b.worn; if (b.lit) st.lit[id] = 1; }));
-  vs.b.forEach((a, i) => { if (epicBuilt(state, i)) st.epics[i] = a.some(b => b.worn) ? 'dark' : 'lit'; }); // dark until every building there is mended
-  st.sign = {}; vs.b.forEach((a, i) => a.forEach((b, k) => { const bd = badge(b); st.sign[i + '-' + k] = [String(b.mastered), bd.bg, bd.color]; }));
+  const vs = villageState(state, data, today), built = bridged(state), up = alive(state, today), sideOf = id => id === 'bridge' || parseInt(id, 10) >= ISLE ? 1 : 0;
+  const halves = [0, 1].map(isle => { // each side is drawn again only when something on it has changed
+    const mine = i => (i < ISLE ? 0 : 1) === isle;
+    const st = { isle, done: isle ? state.areasDone : Math.min(state.areasDone, ISLE), open: isle ? state.open : state.open.slice(0, ISLE), lv: [], alive: up, worn: {}, lit: {}, fresh: {}, epics: {}, sign: {} };
+    vs.b.forEach((a, i) => {
+      if (!mine(i)) return;
+      st.lv[i] = a.map(b => b.level);
+      a.forEach((b, k) => { const id = i + '-' + k, bd = badge(b); if (b.worn) st.worn[id] = b.worn; if (b.lit) st.lit[id] = 1; if ((opts.fresh || {})[id]) st.fresh[id] = 1; st.sign[id] = [String(b.mastered), bd.bg, bd.color]; });
+      if (epicBuilt(state, i)) st.epics[i] = a.some(b => b.worn) ? 'dark' : 'lit'; // dark until every building there is mended
+    });
+    if (opts.jump != null && sideOf(opts.jump) === isle) st.jump = opts.jump;
+    if (opts.epicRise != null && sideOf(opts.epicRise) === isle) st.epicRise = opts.epicRise;
+    if (opts.lift && mine(state.open[state.areasDone])) st.lift = true;
+    if (isle) st.bridge = built ? 'built' : 'fog';
+    return half(st, data);
+  });
+  const [n, f] = halves.map(h => h.v), all = k => n[k].concat(f[k]), [x, y, w, h] = f.vb;
+  // both sides as one: what the screens place things by. Until the bridge is built the far side is only fog, so the map stops at the first shore; mist: the fog over the bridge
+  const v = { areas: built ? Object.assign(n.areas.slice(), f.areas) : n.areas, clouds: built ? all('clouds') : n.clouds, plots: all('plots'), secrets: all('secrets'), epics: all('epics'), bridge: f.bridge, mist: f.mist, bank: f.clouds, cur: curArea(state),
+    vb: built ? [x, 0, n.vb[2] - x, y + h] : n.vb };
+  return { halves, v, vs, alive: up };
+}
+function half(st, data) {
   const key = JSON.stringify(st) + still();
   if (cache.has(key)) return cache.get(key);
-  const v = hamlet(st), lp = v.posts, B = v.vb; // a lamp post at each edge of an open area, unless a fog cloud in front would cover it; the signs keep off the same list
-  const map = ops => blobUrl(svg(ground(v) + paths(ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air + (v.isle ? '' : farFog), B, { water: true }));
+  const v = hamlet(Object.assign({ groups: data.areas }, st)), lp = v.posts, B = v.vb; // a lamp post at each edge of an open area, unless a fog cloud in front would cover it; the signs keep off the same list
   const s = {
-    v, vs, alive: st.alive, base: map(v.ops),
-    floor: blobUrl(svg(ground(v), B, { water: true })), // the ground alone, under the town map: what a tapped building's patch stands on
+    v, base: blobUrl(svg(ground(v) + paths(v.ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air, B)),
+    floor: blobUrl(svg(ground(v), B)), // the ground alone, under the town map: what a tapped building's patch stands on
     night: blobUrl(svg(glowLayer(v, lp), B)),
     rise: v.rise.length ? blobUrl(svg(paths(v.rise), B)) : '',
     lift: v.lift.length ? blobUrl(svg(`<path d="${v.lift[0].d}" fill="${INK}" stroke="none"/><path d="${v.lift[1].d}" fill="${PAPER}" stroke="none"/>`, B)) : ''
   };
   cache.set(key, s);
-  if (cache.size > 4) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'floor', 'night', 'rise', 'lift'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
+  if (cache.size > 8) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'floor', 'night', 'rise', 'lift'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
   return s;
 }
 export const epicBuilt = (state, a) => !!(EPICS[a] && state.epics[a] && state.epics[a].won);
-export const epicName = (state, a) => epicBuilt(state, a) ? EPICS[a].name : '';
+export const epicName = (state, a) => a === 'bridge' ? BRIDGE.name : epicBuilt(state, a) ? EPICS[a].name : '';
 // a group's label: its root ("pend"), or for theme groups (no single root) the groups.json name ("French · the table")
 export function groupLabel(data, gid) {
   const g = data.groupById[gid];
   return !g ? gid : /^Themed/.test(g.note) ? g.name : g.name.split(' · ')[0];
 }
 const within = (as, k, n) => Math.min(Math.max(n, Math.min(...as.map(a => a[k]))), Math.max(...as.map(a => a[k])));
-export const clampPan = (areas, x, y) => { const as = areas.filter(Boolean); return [within(as, 'x', x), within(as, 'y', y)]; }; // an island's areas keep their own numbers, so the list has gaps
-export const zoomLimit = (z, VW, VH, vb = [0, 0, W, H]) => Math.min(2, Math.max(Math.min(VW / vb[2], VH / vb[3]), z));
+export const clampPan = (areas, x, y) => { const as = areas.filter(Boolean); return [within(as, 'x', x), within(as, 'y', y)]; }; // the list can have gaps
+export const zoomLimit = (z, VW, VH, vb) => Math.min(2, Math.max(Math.min(VW / vb[2], VH / vb[3]), z));
 // p and q: the gesture's centre at its start and now, in screen px from the view's anchor; the map point under p ends up under q
 export const panZoom = (areas, [ax, ay], z0, z1, [px, py], [qx, qy]) => [...clampPan(areas, ax + px / z0 - qx / z1, ay + py / z0 - qy / z1), z1];
 export const nearestArea = (areas, x, y) => areas.filter(a => a.state !== 'fog').reduce((b, a) => Math.hypot(a.x - x, a.y - y) < Math.hypot(b.x - x, b.y - y) ? a : b).i;
@@ -133,7 +148,7 @@ const thrown = ({ x, y, dx, dy, up, r }) => `<g class="m-over" style="--x:${dx}p
 // its own moving parts (an epic's) under new names, so the copy in front can run faster than the one in place
 const renamed = d => { const names = [...d.matchAll(/@keyframes ([\w-]+)/g)].map(m => m[1]); return names.length ? d.replace(new RegExp('\\b(' + names.join('|') + ')\\b', 'g'), '$1f') : d; };
 const ALL = new Proxy({}, { get: () => 1 });
-// sel: the picked building (a plot id, or 'e' + area); fx: what it plays: '' at rest, an act's number, or what a damaged building does. hole: the corner of the image the patch stands in for
+// sel: the picked building (a plot id, 'e' + area, or 'bridge'); fx: what it plays: '' at rest, an act's number, or what a damaged building does. hole: the corner of the image the patch stands in for
 // how many of a building's first shapes are the ground it stands on: that never comes forward, or it would lie over the clouds and trees at its edge
 export function footing(ops, epic) {
   const flat = o => { if (o.m || !o.d || o.st === 'raw' || o.st === 'clip') return false; const b = reach(o.d), w = b[2] - b[0]; return w >= (epic ? 36 : o.q === 1 ? 50 : 72) && b[3] - b[1] < w * (epic ? 0.75 : 0.56); };
@@ -157,18 +172,19 @@ export function live(v, sel, fx, px = 1) { // px: screen pixels to a map unit
     const snap = n => Math.round(n * px) / px, L = snap(x - 4), T = snap(y - 4);
     art = `${act ? `<style>${act.css}</style>` : ''}<clipPath id="patch"><rect x="${L}" y="${T}" width="${snap(x + w + 4) - L}" height="${snap(y + h + 4) - T}"/></clipPath><g clip-path="url(#patch)" style="--clock:-${(Date.now() / 1000 % 86400).toFixed(2)}s">${(v.env.match(/<style>[\s\S]*?<\/style>/g) || []).join('')}` +
       `${by(v.ops.slice(0, n0))}${opsSvg(P.ops.slice(0, base))}<g class="inplace">${opsSvg(P.ops.slice(base))}</g>${by(v.ops.slice(n1))}` +
-      `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>${v.air}${v.isle ? '' : farFog}</g>` +
+      `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>${v.air}</g>` +
       `<g class="infront">${act ? act.back : ''}<g class="b-${sad ? fx : 'nudge'}" style="${foot}">${parts(body.slice(base), moves)}${act ? act.front : ''}</g>${shots}${fx === 'dust' ? dust(Math.round((b[0] + b[2]) / 2), Math.round(b[1] + 12)) : ''}</g>`;
   }
   const line = own.map(shape).join('');
   return { art, hole, ring: `${cut('ringcut', line + inFront(v, sel))}<g class="ring1${rest ? '' : ' away'}" fill="none"><g mask="url(#ringcut)"><g stroke="${INK}" stroke-width="10">${line}</g><g stroke="${YELLOW}" stroke-width="7">${line}</g></g></g>` };
 }
-// v.clouds has the puffs of every fog, area after area
-const puffs = (v, a) => { const f = v.areas.filter(x => x.state === 'fog'), n = v.clouds.length / f.length, i = f.findIndex(x => x.i === a); return v.clouds.slice(i * n, i * n + n); };
-export const cloudPath = (v, a, by = 0) => puffs(v, a).map(([x, y, r]) => ring(x, y, r + by)).join('');
+// v.clouds has the puffs of every fog, area after area. a: an area, or 'bridge'
+const puffs = (v, a) => { if (a === 'bridge') return v.mist; const f = v.areas.filter(x => x.state === 'fog'), n = v.clouds.length / f.length, i = f.findIndex(x => x.i === a); return v.clouds.slice(i * n, i * n + n); };
+export const ringsOf = (ps, by = 0) => ps.map(([x, y, r]) => ring(x, y, r + by)).join('');
+export const cloudPath = (v, a, by = 0) => ringsOf(puffs(v, a), by);
 export function fogRing(v, a, hop) {
   const wide = n => `stroke-width:calc(${n}px*max(1,var(--k,1)))`; // zoomed out it stays as wide on screen
-  const A = v.areas[a], d = cloudPath(v, a), foot = `transform-origin:${A.x}px ${A.y + 45}px`;
+  const A = a === 'bridge' ? { x: v.mist[4][0], y: v.mist[4][1] } : v.areas[a], d = cloudPath(v, a), foot = `transform-origin:${A.x}px ${A.y + 45}px`;
   return { art: hop ? `<g class="puff" style="${foot}" stroke="none"><path d="${d}" fill="${INK}"/><path d="${cloudPath(v, a, -2.5)}" fill="${PAPER}"/></g>` : '',
     ring: `${cut('ringcut', `<path d="${d}"/>`)}<g class="ring1${hop ? ' puff' : ''}" style="${foot}" fill="none"><g mask="url(#ringcut)"><path d="${d}" stroke="${INK}" style="${wide(12)}"/><path class="fogline" d="${d}" stroke="${YELLOW}" style="${wide(9)}"/></g></g>` };
 }

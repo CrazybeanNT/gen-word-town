@@ -1,7 +1,7 @@
 import { edge } from './ui.js?v=59';
 import { index, grow } from './data.js?v=59';
 import * as Art from './art.js?v=59';
-import { ISLE, updateAreas } from './village.js?v=59';
+import { ISLE, bridged, updateAreas } from './village.js?v=59';
 import { creditFar } from './placement.js?v=59';
 import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=59';
 import { latest, isNewer, applyUpdate } from './update.js?v=59';
@@ -24,26 +24,26 @@ import { intro as placeIntro, test as place, done as placeDone } from './screens
 const SCREENS = { quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, placeIntro, place, placeDone };
 const app = document.getElementById('app');
 const getJson = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
-let far; // the second island's words, families and art: asked for once, shortly before they are needed
+let far; // the far side's words, families and art: asked for once, shortly before the bridge can be built
 const fetchFar = () => far = far || Promise.all([getJson('data/words-b.json'), getJson('data/groups-b.json'), import('./art2.js?v=59').catch(() => null)]).catch(() => { far = null; });
 const ctx = {
-  state: null, data: null, today: dayNum(), screen: 'town', p: {},
+  state: null, data: null, base: null, today: dayNum(), screen: 'town', p: {},
   go(name, p = {}) {
     ctx.screen = SCREENS[name] ? name : 'town'; ctx.p = p;
     if (ctx.screen === 'town') updateAreas(ctx.state, ctx.data, ctx.today); // a save from before v55 may already have earned its next area
     ctx.render();
     const n = ctx.data.areas.length;
-    if (name !== 'play') ctx.fit().then(() => { if (ctx.data.areas.length > n && ['town', 'unlock'].includes(ctx.screen)) ctx.render(); }); // the second island has just loaded: these screens show it
+    if (name !== 'play') ctx.fit().then(() => { if (ctx.data.areas.length > n && ['town', 'unlock'].includes(ctx.screen)) ctx.render(); }); // the far side has just loaded: these screens show it
   },
-  // false: the save is already on the second island and it could not be loaded
+  // false: the save already has areas over the bridge and they could not be loaded
   async fit() {
     const s = ctx.state, there = s.open.some(a => a >= ISLE);
+    if (!bridged(s)) { ctx.data = ctx.base; if (s.areasDone >= ISLE - 2) fetchFar(); return true; } // another save, or none, may have had them loaded
     if (ctx.data.areas.length > ISLE) return true;
-    if (!there && s.areasDone < ISLE) { if (s.areasDone >= ISLE - 2) fetchFar(); return true; }
     const got = await fetchFar();
     if (!got) return !there;
     if (ctx.data.areas.length > ISLE) return true;
-    if (got[2]) try { got[2].install(Art); } catch (e) { console.error(e); } // without its art the island still plays, on plain buildings
+    if (got[2]) try { got[2].install(Art); } catch (e) { console.error(e); } // without its art the far side still plays, on plain buildings
     ctx.data = grow(ctx.data, got[0], got[1]);
     creditFar(ctx.state, ctx.data, ctx.today); save(ctx.state);
     return true;
@@ -101,9 +101,9 @@ addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout((
 (async function boot() {
   // a failed or unfinished load is left to guard.js
   const [words, groups] = await Promise.all(['data/words.json', 'data/groups.json'].map(getJson));
-  ctx.data = index(words, groups);
+  ctx.data = ctx.base = index(words, groups);
   ctx.state = load();
-  if (!await ctx.fit()) throw new Error('the second island did not load');
+  if (!await ctx.fit()) throw new Error('the far side did not load');
   if (applyFreezes(ctx.state, ctx.today)) ctx.save();
   const run = ctx.state.placement && loadRun();
   ctx.run = runFits(run, ctx.data) ? run : null;

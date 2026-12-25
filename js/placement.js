@@ -41,7 +41,7 @@ export function result(p, data, today) {
   if (!guessing) p.log.forEach(x => { if (x.kind === 'pair' && x.ok) known.add(x.w); });
   return { level, guessing, known: [...known] };
 }
-// the level found on the first island credits the second island's easier words too, once, when they load
+// the level found on the first side of the bridge credits the far side's easier words too, once, when they load
 export function creditFar(state, data, today) {
   const p = state.placement;
   if (!p || p.far || data.areas.length <= ISLE) return;
