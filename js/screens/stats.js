@@ -1,11 +1,11 @@
-import { esc, ic, nav } from '../ui.js?v=44';
-import { status, isMastered } from '../scheduler.js?v=44';
-import { streak } from '../streak.js?v=44';
-import { weekStart, isoDay } from '../days.js?v=44';
-import { fmt } from '../xp.js?v=44';
-import { migrate, blank, parseSave } from '../store.js?v=44';
-import { isOn, setOn, play } from '../sfx.js?v=44';
-import { APP_VERSION } from '../constants.js?v=44';
+import { esc, ic, nav } from '../ui.js?v=45';
+import { status, isMastered } from '../scheduler.js?v=45';
+import { streak } from '../streak.js?v=45';
+import { weekStart, isoDay } from '../days.js?v=45';
+import { fmt } from '../xp.js?v=45';
+import { migrate, blank, parseSave } from '../store.js?v=45';
+import { isOn, setOn, play } from '../sfx.js?v=45';
+import { APP_VERSION } from '../constants.js?v=45';
 const ui = { del: false };
 // a save from before md counts from the start
 export function masteredHistory(state, data, today, n = 8) {
@@ -48,6 +48,7 @@ export function render(ctx) {
     </div>
     <div class="card pad row" style="flex-shrink:0"><div class="grow" style="font-size:17px;line-height:22px;font-weight:800">Sound</div>
       <button class="btn mid${isOn() ? ' on blue' : ''}" data-act="sound" role="switch" aria-checked="${isOn()}" aria-label="Button sounds" style="width:64px">${isOn() ? 'On' : 'Off'}</button></div>
+    <button class="card pad row" data-act="tour" style="flex-shrink:0;text-align:left"><span class="grow" style="font-size:17px;line-height:22px;font-weight:800">How the village works</span></button>
     <div class="card pad row" style="flex-shrink:0"><div class="grow" style="font-size:15px;line-height:20px;font-weight:700">Version ${APP_VERSION}${ctx.update === 0 ? ' · Up to date' : ''}</div>
       ${ctx.update ? `<button class="btn mid blue" data-act="update" style="padding:0 14px">Update to ${ctx.update}</button>` : `<button class="btn sq" data-act="check" aria-label="Check for updates">${ic('refresh')}</button>`}</div>
     ${ui.del ? `<div class="sheet" id="delsheet" role="dialog" aria-label="Delete progress" style="flex-shrink:0">
@@ -70,6 +71,7 @@ export async function exportSave(ctx) {
 export const act = {
   export: exportSave,
   seals: ctx => ctx.go('collection'),
+  tour: ctx => ctx.go('town', { tour: 1 }),
   check: async (ctx, d, el) => { el.disabled = true; if (await ctx.checkUpdate() === null) el.disabled = false; },
   // changed in place, so the page keeps its scroll
   sound: (ctx, d, el) => { const on = !isOn(); setOn(on); el.classList.toggle('on', on); el.classList.toggle('blue', on); el.setAttribute('aria-checked', on); el.textContent = on ? 'On' : 'Off'; play('tap'); },

@@ -1,4 +1,4 @@
-export const APP_VERSION = 44; // bump with node tools/bump-version.js, never by hand
+export const APP_VERSION = 45; // bump with node tools/bump-version.js, never by hand
 export const C = {
   SESSION_LEN: 15,
   MIX: { due: 0.6, fresh: 0.25, check: 0.15 }, // share of a session: due reviews, new words, mastered checks
@@ -13,6 +13,7 @@ export const C = {
   MASTER_STABILITY: 7, // days of FSRS stability, plus a passed Fill-the-gap, = mastered
   RETENTION: 0.9,
   ROLLOVER_HOUR: 4, // a new day starts at 4am local
+  HELP_VISITS: 3, // the village's ? button shows on this many visits, then only Stats has the tour
   LEVELS: 20, // building levels; a new look every 5
   XP: { correct: 5, combo: 2, comboFrom: 3, streakMax: 30 },
   FREEZE_EVERY_XP: 250, FREEZE_MAX: 2,

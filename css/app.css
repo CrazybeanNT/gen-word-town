@@ -89,13 +89,11 @@ span.yay{display:flex}
 .hi{background:var(--g);border-radius:3px;box-shadow:inset 0 -2px 0 var(--ink)}
 nav.main{flex-shrink:0;box-sizing:border-box;padding:8px 20px calc(10px + env(safe-area-inset-bottom));border-top:2px solid var(--ink);background:var(--paper);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 nav.main button{height:52px;border:2px solid var(--paper);border-radius:14px;background:transparent;color:var(--ink);font-size:12px;line-height:14px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
-/* the blue box behind a picked tab, or Area / Island; .go: it slides in from the one picked before */
 .slide{position:relative;z-index:1;isolation:isolate;color:var(--paper)}
 nav.main .slide{color:var(--paper)}
 .slide::before{content:'';position:absolute;inset:-2px;z-index:-1;border:2px solid var(--ink);border-radius:14px;background:var(--blue);--d:calc(var(--n)*(100% + 8px))}
 .slide.go::before{animation:slide .24s cubic-bezier(.2,.8,.3,1)}
 @keyframes slide{from{transform:translateX(var(--d))}}
-[data-v=area]{--n:1}[data-v=island]{--n:-1}
 .go>svg{animation:tabhop .36s ease-out}
 /* each tab's icon has its own second move: the bolt flashes, the house rocks, the book opens, the bars grow */
 .g1[data-to=home]>svg{animation-name:tabzap}.g1[data-to=town]>svg{animation-name:tabrock}.g1[data-to=bank]>svg{animation-name:tabopen}.g1[data-to=stats]>svg{animation-name:tabgrow;transform-origin:50% 90%}
@@ -119,10 +117,25 @@ nav.main .slide{color:var(--paper)}
 .hit span{position:relative;z-index:3;scale:var(--k,1);flex-shrink:0;width:max-content;min-width:22px;padding:0 6px;border:2px solid var(--ink);border-radius:14px;font-weight:800;white-space:nowrap}
 .hit[data-id^=e] span{scale:min(var(--k,1),1)} /* an epic's tag shrinks with the map when zoomed out, so it never spreads over its neighbours' signs */
 .hit[data-act=plot][aria-pressed=true] span{box-shadow:0 0 0 3px var(--g),0 0 0 5px var(--ink)}
+#info{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;max-height:168px;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:3px}
 #info>*{flex-shrink:0}
+/* the map runs up behind the phone's clock */
+.scr.full{flex:1;padding:0}
+.full .map{border:0;border-radius:0;padding-top:env(safe-area-inset-top)}
+#stars{top:env(safe-area-inset-top)}
+.full::before{content:'';position:absolute;z-index:1;left:0;right:0;top:0;height:calc(env(safe-area-inset-top)*1.5);pointer-events:none;background:linear-gradient(rgba(255,249,232,.8),rgba(255,249,232,.66) 60%,rgba(255,249,232,0))} /* keeps the black clock and battery readable at night */
+.mapchip,.mapbtn{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + 12px)}
+.mapchip{right:12px;padding:0 12px 0 6px;border:2px solid var(--ink);border-radius:14px;background:var(--paper)}
+.mapbtn{width:48px;height:44px;font-size:18px}
+.mapbtn.sail{right:12px;top:calc(env(safe-area-inset-top) + 72px);width:76px;font-size:15px}
+/* two fingers here must not zoom the page; #info scrolls, so it needs its own */
+.full,#info,nav.main,.coach{touch-action:pan-y}
 .see{margin:-12px -10px;padding:12px 10px;border:0;background:none;color:var(--blue);font-size:14px;line-height:19px;font-weight:800;text-decoration:underline}
 /* a tapped building, all of it (b-*) or the part that does its job (m-*, marked in the drawing by mv()): each starts and ends as drawn */
 .b-hop{animation:bhop .6s ease-out}.b-wobble{animation:bwobble .7s ease-in-out}.b-squash{animation:bsquash .6s ease-out}.b-peek{animation:bpeek .6s ease-out}.b-spring{animation:bspring .7s ease-out}.b-nudge{animation:bnudge .4s ease-out}
+/* a tapped fog only ever grows, as the map image still shows it behind */
+.puff{animation:puff .45s ease-out}
+@keyframes puff{30%{transform:scale(1.05,1.08)}60%{transform:none}78%{transform:scaleY(1.02)}}
 .b-creak{animation:creak 1.1s ease-in-out}.b-sag{animation:sag 1.1s ease-in-out}.b-dust{animation:shudder .5s linear}
 @keyframes bhop{25%{transform:translateY(-15px)}45%{transform:none}55%{transform:scale(1.05,.94)}72%{transform:translateY(-4px)}86%{transform:none}}
 @keyframes bwobble{20%{transform:rotate(-5deg)}45%{transform:rotate(4deg)}68%{transform:rotate(-2.4deg)}86%{transform:rotate(1.2deg)}}

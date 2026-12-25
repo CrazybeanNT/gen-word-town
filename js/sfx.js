@@ -1,6 +1,6 @@
 // Button sounds, made in code: one small mallet voice for all of them, so they sound like one family.
-import { buildingInfo, isOpen } from './village.js?v=44';
-import { Grade } from './scheduler.js?v=44';
+import { buildingInfo, isOpen } from './village.js?v=45';
+import { Grade } from './scheduler.js?v=45';
 // each note: [Hz, start, length, loudness], in seconds; an overtone gives it the wooden knock
 export const SOUNDS = {
   tap: { over: 3, notes: [[520, 0, 0.06, 0.15]] },
@@ -49,7 +49,7 @@ export function play(kind) { // call from a tap: iOS starts sound only inside on
 // iOS can hand back a context that says it runs but is silent once the app has been away or the phone locked: start afresh on the next tap
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden) drop(); });
 
-const TABS = ['tab', 'view', 'sail', 'btab', 'rtab'], ANSWERS = ['yn', 'opt', 'check'];
+const TABS = ['tab', 'sail', 'btab', 'rtab'], ANSWERS = ['yn', 'opt', 'check'];
 const whole = (ctx, gid) => { const b = isOpen(ctx.state, ctx.data, gid) && buildingInfo(ctx.state, ctx.data, gid, ctx.today); return b && !b.worn ? b : null; };
 // the sound of a press, known before it acts; '' for none, null when only its outcome tells (then ask outcome())
 export function sound(ctx, act) {
@@ -61,7 +61,7 @@ export function sound(ctx, act) {
   if (act === 'sound') return ''; // the switch speaks for itself
   if (act === 'cont' && ctx.screen === 'epicEnd' && r.epic.more && r.epic.more.length) return 'build';
   if (act === 'cont' && ctx.screen === 'titles' && !r.round && r.mastered.some(w => { const b = whole(ctx, ctx.data.byW[w].group); return b && b.mastered === b.size; })) return 'build'; // the next screen shows it finished
-  return TABS.includes(act) ? 'tab' : act === 'plot' || act === 'area' ? 'tok' : 'tap';
+  return TABS.includes(act) ? 'tab' : act === 'plot' || act === 'fog' ? 'tok' : 'tap';
 }
 export function outcome(ctx, act) {
   if (!ANSWERS.includes(act)) return ctx.screen === 'epicEnd' && ctx.reward.epic.won ? 'build' : 'tap';

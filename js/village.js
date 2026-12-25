@@ -1,6 +1,6 @@
-import { C } from './constants.js?v=44';
-import { status } from './scheduler.js?v=44';
-import { CELLS, AREAS } from './art.js?v=44';
+import { C } from './constants.js?v=45';
+import { status } from './scheduler.js?v=45';
+import { CELLS, AREAS } from './art.js?v=45';
 export const total = (state, data) => state.open.length > ISLE ? data.areas.length : ISLE;
 export const ISLE = 20, PORT = AREAS.findIndex(A => A.port); // areas to an island; where the second island is landed on
 export function levelOf(mastered, size) { return size ? Math.round(C.LEVELS * mastered / size) : 0; }
@@ -55,5 +55,10 @@ export function areaLevel(data, a) {
   const l = data.areas[a].flatMap(g => data.byGroup[g] || []).map(w => w.lvl), avg = l.reduce((n, x) => n + x, 0) / l.length;
   const dots = avg < 2.3 ? 1 : avg < 2.7 ? 2 : 3;
   return { dots, name: ['Gentle', 'Medium', 'Hard'][dots - 1], hard: l.filter(x => x > 2).length, of: l.length };
+}
+// what has to happen before an area's fog can lift: 'pick' (now), 'next' (once the area being built is complete) or 'later' (a fog beside it goes first)
+export function fogRule(state, data, a) {
+  const now = choices(state, data);
+  return now.length ? (now.includes(a) ? 'pick' : 'later') : state.open.some(b => beside(a, b)) ? 'next' : 'later';
 }
 export function chooseArea(state, a, data) { if (choices(state, data).includes(a)) state.open.push(a); }

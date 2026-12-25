@@ -1,7 +1,7 @@
-import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS } from './art.js?v=44';
-import { villageState, ISLE } from './village.js?v=44';
-import { alive } from './streak.js?v=44';
-import { BITS, bits } from './fx.js?v=44';
+import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS } from './art.js?v=45';
+import { villageState, ISLE } from './village.js?v=45';
+import { alive } from './streak.js?v=45';
+import { BITS, bits } from './fx.js?v=45';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 // reduced motion: the map's CSS animations (sheep, flowing water) are left out, as an image's own media queries may not see the setting
@@ -131,6 +131,15 @@ export function live(v, sel, fx) {
   }
   const line = ops => ops.map(shape).join(''), pair = ops => `<g stroke="${INK}" stroke-width="10">${line(ops)}</g><g stroke="${YELLOW}" stroke-width="7">${line(ops)}</g>`, moves = fx === 'own' ? own.filter(o => o.m) : [];
   return { art, hole, ring: `${cut('ringcut', line(own) + inFront(v, sel))}<g class="ring1${whole ? ' b-' + whole : ''}" style="${foot}" fill="none"><g mask="url(#ringcut)">${moves.length ? `<g class="late">${pair(moves)}</g>` : ''}${pair(own.filter(o => !moves.includes(o)))}</g></g>` };
+}
+// v.clouds has the puffs of every fog, area after area
+const puffs = (v, a) => { const f = v.areas.filter(x => x.state === 'fog'), n = v.clouds.length / f.length, i = f.findIndex(x => x.i === a); return v.clouds.slice(i * n, i * n + n); };
+export const cloudPath = (v, a, by = 0) => puffs(v, a).map(([x, y, r]) => ring(x, y, r + by)).join('');
+export function fogRing(v, a, hop) {
+  const wide = n => `stroke-width:calc(${n}px*max(1,var(--k,1)))`; // zoomed out it stays as wide on screen
+  const A = v.areas[a], d = cloudPath(v, a), foot = `transform-origin:${A.x}px ${A.y + 45}px`;
+  return { art: hop ? `<g class="puff" style="${foot}" stroke="none"><path d="${d}" fill="${INK}"/><path d="${cloudPath(v, a, -2.5)}" fill="${PAPER}"/></g>` : '',
+    ring: `${cut('ringcut', `<path d="${d}"/>`)}<g class="ring1${hop ? ' puff' : ''}" style="${foot}" fill="none"><g mask="url(#ringcut)"><path d="${d}" stroke="${INK}" style="${wide(12)}"/><path class="fogline" d="${d}" stroke="${YELLOW}" style="${wide(9)}"/></g></g>` };
 }
 // Melbourne's sunrise and sunset for a date, in minutes on its own clock (daylight saving from the first Sunday of
 // October to the first Sunday of April): the NOAA approximation, close to a minute or two
