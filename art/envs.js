@@ -13,7 +13,7 @@ var ENVS = (function () {
   function sharp_(p) { return 'M' + p.map(function (q) { return n1(q[0]) + ' ' + n1(q[1]); }).join('L'); }
   function diamond(c) { var h = STEP / 2; return 'M' + [sp(c, -h, -h), sp(c, h, -h), sp(c, h, h), sp(c, -h, h)].map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z'; }
   var E = STEP / 2 + 0.2; // lines start past the edge; the diamond clips them
-  var WALK = STEP / 2 - 0.42;
+  var WALK = STEP / 2 - 0.42, BUTT = ' stroke-linecap="butt"';
   var LINES = {
     I: [[[0.02, -E], [0, -0.6], [0, 0], [0, 0.6], [-0.02, E]]],
     '-': [[[-E, 0.02], [-0.6, 0], [0, 0], [0.6, 0], [E, -0.02]]],
@@ -234,6 +234,8 @@ var ENVS = (function () {
     return a;
   }
   function closed(nb, s) { return !nb || nb[s] === 'sea' || nb[s] === 'fog'; }
+  // shortcut: the ship is switched on by a global for the mock-up, wire it to the area's growth (or its shipyard) when this is built
+  function shipIn() { return typeof globalThis !== 'undefined' && !!globalThis.WT_MOCK_SHIP; }
 
   // o.arms: sides drawn always (default every arm of the band); o.only: sides drawn only toward an open neighbour, in the band's own style;
   // toward fog a dry arm ends at the road (o.fogCut: short of it), toward the sea it needs o.coast (a jetty) or o.mouth (a liquid running out);
@@ -270,6 +272,92 @@ var ENVS = (function () {
       });
       return { lines: lines.concat(FIX), ends: ends, spurs: spurs };
     }
+    // a footpath from each standing building's door to the area's lane, in the area's own material: found on a grid of the ground, round whatever stands on it
+    function footpaths(c, a, P, blocked, builds) {
+      var G = 25, M = 2 * G + 1, ok = [], lane = [], xy = [], segs = [], wet = [], hub = o.hub && !o.hub[4] && o.hub, i, out = '', inks = '', fills = '';
+      var F = o.foot || { col: o.layers[1][0] }, style = (typeof globalThis !== 'undefined' && globalThis.WT_MOCK_PATH) || 1, mouth = F.col === o.layers[1][0] && !liquid;
+      function pts(l, sharp) { // the line as drawn, in short straight pieces
+        var p = l.map(function (q) { return sp(c, q[0], q[1]); }), r = [], k, t;
+        if (sharp) return p;
+        for (k = 0; k < p.length - 1; k++) { var A = p[k - 1] || p[k], B = p[k], Q = p[k + 1], E2 = p[k + 2] || Q, c1 = [B[0] + (Q[0] - A[0]) / 6, B[1] + (Q[1] - A[1]) / 6], c2 = [Q[0] - (E2[0] - B[0]) / 6, Q[1] - (E2[1] - B[1]) / 6];
+          for (t = 0; t < 1; t += 0.2) { var m = 1 - t; r.push([m * m * m * B[0] + 3 * m * m * t * c1[0] + 3 * m * t * t * c2[0] + t * t * t * Q[0], m * m * m * B[1] + 3 * m * m * t * c1[1] + 3 * m * t * t * c2[1] + t * t * t * Q[1]]); } }
+        r.push(p[p.length - 1]); return r;
+      }
+      function add(list, p, hw) { for (var k = 0; k < p.length - 1; k++) list.push([p[k], p[k + 1], hw]); }
+      P.lines.forEach(function (l) { add(liquid ? wet : segs, pts(l, o.sharp), o.layers[0][1] / 2); });
+      P.spurs.forEach(function (q) { if (q.stones) return; add(q.water ? wet : segs, pts(q.p, q.sharp), q.layers[0][1] / 2); });
+      function near(list, x, y) { // how far outside the nearest of these lines' edges (under 0: on it)
+        var best = 1e9;
+        list.forEach(function (s) { var ax = s[0][0], ay = s[0][1], dx = s[1][0] - ax, dy = s[1][1] - ay, L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / L)) : 0; best = Math.min(best, Math.hypot(x - ax - dx * t, y - ay - dy * t) - s[2]); });
+        return best;
+      }
+      function laneD(x, y) {
+        var d = near(segs, x, y);
+        if (hub && !liquid) { var h = sp(c, hub[0], hub[1]), w = o.layers[0][1] / 2; d = Math.min(d, (Math.hypot((x - h[0]) / (hub[2] + w), (y - h[1]) / (hub[3] + w)) - 1) * (hub[3] + w)); }
+        return d;
+      }
+      if (!segs.length) return '';
+      for (i = 0; i < M * M; i++) {
+        var u = (Math.floor(i / M) - G) / 20, v = (i % M - G) / 20, q = xy[i] = sp(c, u, v);
+        lane[i] = laneD(q[0], q[1]) < -2;
+        ok[i] = Math.max(Math.abs(u), Math.abs(v)) < STEP / 2 - 0.13 && !blocked(q[0], q[1]) && near(wet, q[0], q[1]) > 5 &&
+          !(o.props || []).some(function (p) { return /^fence/.test(p[2]) ? Math.abs(u - p[0]) < 0.45 && Math.abs(v - p[1]) < 0.16 : Math.abs(u - p[0]) * DX + Math.abs(v - p[1]) * DY < 13; });
+      }
+      function cell(x, y) { var px = (x - c[0]) / DX, py = (y - c[1]) / DY; return Math.round((px + py) * 10 + G) * M + Math.round((py - px) * 10 + G); }
+      function free(p, q) { for (var L = Math.hypot(q[0] - p[0], q[1] - p[1]), t = 1.5; t < L; t += 1.5) if (!ok[cell(p[0] + (q[0] - p[0]) * t / L, p[1] + (q[1] - p[1]) * t / L)]) return false; return true; }
+      builds.forEach(function (b) {
+        var best = null;
+        function from_(d) {
+          var nx = d[3] != null ? d[3] : d[2] > 0 ? -DX : DX, ny = d[3] != null ? d[4] : DY, nl = Math.hypot(nx, ny), s, start = -1, dist = [], from = [], heap = [], end = -1, k, e, f;
+          for (s = 3; s < (d[3] != null ? 50 : 30) && start < 0; s += 2) { k = cell(d[0] + nx / nl * s, d[1] + ny / nl * s); if (ok[k] || lane[k]) start = k; } // out from the door until it is clear of its own walls
+          if (start < 0) return;
+          dist[start] = 0; heap.push(start);
+          while (heap.length) { // the shortest way over the ground to the lane
+            var hi2 = 0, h2; for (h2 = 1; h2 < heap.length; h2++) if (dist[heap[h2]] < dist[heap[hi2]]) hi2 = h2;
+            var cur = heap[hi2]; heap[hi2] = heap[heap.length - 1]; heap.pop();
+            if (lane[cur]) { end = cur; break; }
+            for (e = -1; e <= 1; e++) for (f = -1; f <= 1; f++) {
+              var y = cur % M + f, t = cur + e * M + f; if (!(e || f) || y < 0 || y >= M || t < 0 || t >= M * M || !(ok[t] || lane[t])) continue;
+              var nd = dist[cur] + Math.hypot(xy[t][0] - xy[cur][0], xy[t][1] - xy[cur][1]);
+              if (dist[t] == null || nd < dist[t] - 0.01) { if (dist[t] == null) heap.push(t); dist[t] = nd; from[t] = cur; }
+            }
+          }
+          if (end < 0 || best && best.len <= dist[end]) return;
+          var way = [end]; while (way[way.length - 1] !== start) way.push(from[way[way.length - 1]]);
+          way = way.reverse().map(function (t) { return xy[t]; });
+          var pull = [way[0]]; for (k = 0; k < way.length - 1; k = e) { for (e = way.length - 1; e > k + 1 && !free(way[k], way[e]); e--); pull.push(way[e]); }
+          var a0 = pull[pull.length - 2] || [d[0], d[1]], b0 = pull[pull.length - 1], lo = 0, hi = 1; // where its last stretch meets the lane's edge
+          for (k = 0; k < 12; k++) { var md = (lo + hi) / 2; if (laneD(a0[0] + (b0[0] - a0[0]) * md, a0[1] + (b0[1] - a0[1]) * md) > 0) lo = md; else hi = md; }
+          var L = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]) || 1, ex = a0[0] + (b0[0] - a0[0]) * hi, ey = a0[1] + (b0[1] - a0[1]) * hi, ux = (b0[0] - a0[0]) / L, uy = (b0[1] - a0[1]) / L;
+          best = { len: dist[end], p: [[d[0] - nx / nl * 2, d[1] - ny / nl * 2]].concat(pull.slice(0, -1)), e: [ex, ey], u: [ux, uy] };
+        }
+        b.doors.forEach(from_);
+        if (!best) [[-DX, DY], [DX, DY], [-DX, -DY], [DX, -DY]].forEach(function (q) { from_([b.x, b.y, 0, q[0], q[1]]); }); // no way from a door: out from under it on whichever side is open
+        if (!best || best.len < 5) return;
+        var w = 5, ink = best.p.concat([[best.e[0] + best.u[0], best.e[1] + best.u[1]]]), fill = best.p.concat([[best.e[0] + best.u[0] * (mouth ? 6 : 1), best.e[1] + best.u[1] * (mouth ? 6 : 1)]]);
+        if (F.stone && style === 1) { // stepping stones, the last one short of the lane
+          var run = 4, k2, st = '';
+          for (k2 = 0; k2 < ink.length - 1; k2++) { var A2 = ink[k2], B2 = ink[k2 + 1], L2 = Math.hypot(B2[0] - A2[0], B2[1] - A2[1]);
+            for (; run < L2 - (k2 === ink.length - 2 ? 4 : 0); run += 8.5) { var x = A2[0] + (B2[0] - A2[0]) * run / L2, y2 = A2[1] + (B2[1] - A2[1]) * run / L2; st += 'M' + n1(x - 3.6) + ' ' + n1(y2) + 'a3.6 2.1 0 1 0 7.2 0a3.6 2.1 0 1 0 -7.2 0z'; }
+            run -= L2; }
+          fills += '<path d="' + st + '" fill="' + F.col + '" stroke-width="1.2"/>';
+        } else {
+          if (style === 2) inks += '<path d="' + smooth(ink) + '" stroke="' + INK + '" stroke-width="' + (w + 3.2) + '" stroke-linecap="butt"/>';
+          fills += '<path d="' + smooth(fill) + '" stroke="' + F.col + '" stroke-width="' + w + '" stroke-linecap="butt"/>' +
+            (F.stone ? '<path d="' + smooth(ink) + '" stroke="' + INK + '" stroke-width="' + w + '" stroke-dasharray="1 5" stroke-linecap="butt"/>' : '');
+        }
+      });
+      if (typeof globalThis !== 'undefined' && globalThis.WT_MOCK_DBG) { for (i = 0; i < M * M; i++) fills += '<circle cx="' + n1(xy[i][0]) + '" cy="' + n1(xy[i][1]) + '" r="0.7" stroke="none" fill="' + (lane[i] ? '#00f' : ok[i] ? '#0c0' : '#f00') + '"/>'; builds.forEach(function (b) { b.doors.forEach(function (d) { fills += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="2" fill="#f0f" stroke="none"/>'; }); }); }
+      return inks || fills ? '<g clip-path="url(#ev' + a + ')" fill="none">' + inks + fills + '</g>' : '';
+    }
+    function dock(nb) { // where the line its walkers follow runs out on a pier: the side, the line turned to end there, how many walk it and their timing
+      var P = plan(nb), r = null;
+      if (o.bead && nb) Object.keys(P.ends).forEach(function (s) { if (nb[s] !== 'sea' || !P.ends[s].some(function (e) { return e.pier; })) return; P.lines.forEach(function (l, j) {
+        var S = SIDES[s], out = function (p) { return (S[2] ? p[1] : p[0]) * S[3] > 1; }, k = Math.ceil(o.bead.n / P.lines.length);
+        if (out(l[0]) || out(l[l.length - 1])) r = { s: s, l: out(l[0]) ? l.slice().reverse() : l, j: j, k: k, ship: shipIn(), T: shipIn() ? 48 : o.bead.dur, lead: shipIn() ? 2.6 : o.bead.dur / k };
+      }); });
+      return r;
+    }
     function path(c, l, sharp) { var p = l.map(function (q) { return sp(c, q[0], q[1]); }); return sharp ? sharp_(p) : smooth(p); }
     function stroke(d, col, w, extra) { return '<path d="' + d + '" stroke="' + col + '" stroke-width="' + w + '"' + (extra || '') + '/>'; }
     function oval(c, h) { var q = sp(c, h[0], h[1]); return 'M' + n1(q[0] - h[2]) + ' ' + n1(q[1]) + 'a' + h[2] + ' ' + h[3] + ' 0 1 0 ' + 2 * h[2] + ' 0a' + h[2] + ' ' + h[3] + ' 0 1 0 ' + -2 * h[2] + ' 0z'; }
@@ -277,9 +365,36 @@ var ENVS = (function () {
     return {
       css: CSS, col: o.ground, speck: o.speck, kind: o.kind || 'path', fringe: o.fringe,
       edges: function (nb) { return plan(nb).ends; },
+      paths: function (c, a, nb, blocked, builds) { return footpaths(c, a, plan(nb), blocked, builds); },
+      dock: dock,
       links: function (c, a, nb) {
-        var E = plan(nb).ends, s = '';
+        var E = plan(nb).ends, s = '', D = dock(nb);
         Object.keys(E).forEach(function (k) { E[k].forEach(function (e, i) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm') + i, k, e, nb ? nb[k] : 'land', path(c, e.l, e.sharp)); }); });
+        if (D) { // the crates run on along the pier, above it and the road: off its end into the sea, or onto the ship moored there
+          var T = D.T, kept = keep(D.l, WALK), end = kept[kept.length - 1], S = SIDES[D.s], tt = S[2] ? end[0] : end[1], len = 0, i;
+          var at = function (d) { var q = edgeUV(D.s, tt, STEP / 2 + d); return sp(c, q[0], q[1]); }, xy = function (p, dx, dy) { return n1(p[0] + (dx || 0)) + ' ' + n1(p[1] + (dy || 0)); };
+          for (i = 1; i < kept.length; i++) len += Math.hypot((kept[i][0] - kept[i - 1][0] - kept[i][1] + kept[i - 1][1]) * DX, (kept[i][0] - kept[i - 1][0] + kept[i][1] - kept[i - 1][1]) * DY);
+          var p0 = sp(c, end[0], end[1]), p1 = at(PIER - 0.1), M = at(PIER + 0.62), dx = -14, dy = 44; /* out to sea, down the screen */
+          var tA = D.ship ? o.bead.dur / T : 0, tB = tA + Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / (len / o.bead.dur) / T, tC = tB + 0.6 / T, lead = tA ? [[0, 0], [tA - 0.0005, 0]] : [];
+          var anim = function (attr, fr, begin) { if (fr[fr.length - 1][0] < 1) fr.push([1, fr[fr.length - 1][1]]); return '<animate' + attr + ' dur="' + T + 's" begin="' + begin + 's" repeatCount="indefinite" values="' + fr.map(function (f) { return f[1]; }).join(';') + '" keyTimes="' + fr.map(function (f) { return +Math.min(1, f[0]).toFixed(4); }).join(';') + '"/>'; };
+          var move = function (fr, begin) { return anim('Transform attributeName="transform" type="translate"', fr, begin); }, fade = function (fr, begin) { return anim(' attributeName="opacity"', fr, begin); };
+          if (D.ship) { // moored while the crates come aboard, then away with them and back empty
+            var ops = []; boat(pen(0, 0, 2.4, ops), o.coast[D.s]);
+            s += '<g opacity="0">' + opsSvg(ops) + move([[0, xy(M, dx, dy)], [8 / T, xy(M, dx, dy)], [14 / T, xy(M)], [32.5 / T, xy(M)], [37 / T, xy(M, dx, dy)]], 0) + fade([[0, 0], [8 / T, 0], [10 / T, 1], [35.5 / T, 1], [37 / T, 0]], 0) + '</g>';
+          }
+          for (i = 0; i < D.k; i++) {
+            var b = -n1(D.lead * i + (D.ship ? 0 : D.lead / 2) + T), slot = [[-21, -12], [-10, -12], [1, -12], [-15.5, -22], [-4.5, -22]][(D.k - 1 - i) % 5], go = (tA ? [[0, xy(p0)]] : []).concat([[tA, xy(p0)], [tB, xy(p1)]]);
+            if (D.ship) {
+              go.push([tC, xy(M, slot[0], slot[1])], [(32.5 + D.lead * i) / T, xy(M, slot[0], slot[1])], [(37 + D.lead * i) / T, xy(M, slot[0] + dx, slot[1] + dy)]);
+              s += '<g stroke-width="2" opacity="0">' + B[o.bead.kind](i) + move(go, b) + fade(lead.concat([[tA, 1], [(35.5 + D.lead * i) / T, 1], [(37 + D.lead * i) / T, 0]]), b) + '</g>';
+            } else {
+              var sea = at(PIER + 0.1); sea[1] += 9; go.push([tC, xy(sea)]);
+              s += '<g stroke-width="2" opacity="0">' + B[o.bead.kind](i) + move(go, b) + fade(lead.concat([[tA, 1], [tC - 0.2 / T, 1], [tC, 0]]), b) + '</g>' +
+                '<g transform="translate(' + xy(sea, 0, 3) + ')"><g opacity="0" fill="none" stroke="' + PAPER + '" stroke-width="2"><path d="M-7 0a7 3.2 0 1 0 14 0a7 3.2 0 1 0 -14 0zM-4 -4l-3 -6M0 -5v-7M4 -4l3 -6"/>' +
+                anim('Transform attributeName="transform" type="scale"', [[0, 0.3], [tC - 0.1 / T, 0.3], [tC + 0.9 / T, 1.5]], b) + fade([[0, 0], [tC - 0.1 / T, 0], [tC, 1], [tC + 0.5 / T, 1], [tC + 0.9 / T, 0]], b) + '</g></g>';
+            }
+          }
+        }
         return s;
       },
       ground: function (c, a, nb) {
@@ -302,8 +417,14 @@ var ENVS = (function () {
           s += '<mask id="ft' + a + '">' + stroke(m, '#fff', o.layers[0][1] + 2) + '</mask>'; // a little wider than the band, so no hairline of its edge is left
           s += '<path d="M' + n1(c[0] - 44) + ' ' + n1(c[1]) + 'a44 24 0 1 0 88 0a44 24 0 1 0 -88 0z" fill="' + o.ground + '" mask="url(#ft' + a + ')"/>';
         }
-        if (o.bead) P.lines.forEach(function (l) { // split along the lines, so a junction adds no walkers; each comes into view and fades inside the area, never under the road
+        var D = dock(nb);
+        if (o.bead) P.lines.forEach(function (l, j) { // split along the lines, so a junction adds no walkers; each comes into view and fades inside the area, never under the road
           var k = Math.ceil(o.bead.n / ms.length), d = path(c, keep(l, WALK), o.sharp), t;
+          if (D && D.j === j) { // on to the pier: no fade at that end, the crate is handed on to the one drawn above the pier
+            var fe = +(o.bead.dur / D.T).toFixed(4); d = path(c, keep(D.l, WALK), o.sharp);
+            for (i = 0; i < k; i++) { t = '" begin="' + -n1(D.lead * i + (D.ship ? 0 : D.lead / 2) + D.T) + 's" repeatCount="indefinite" '; s += '<g stroke-width="2">' + B[o.bead.kind](i) + '<animateMotion dur="' + D.T + t + (fe < 1 ? 'calcMode="linear" keyPoints="0;1;1" keyTimes="0;' + fe + ';1" ' : '') + 'path="' + d + '"/><animate attributeName="opacity" dur="' + D.T + t + (fe < 1 ? 'values="0;1;1;0;0" keyTimes="0;' + +(0.07 * fe).toFixed(4) + ';' + fe + ';' + (fe + 0.0005) + ';1"' : 'values="0;1;1" keyTimes="0;0.07;1"') + '/></g>'; }
+            return;
+          }
           for (i = 0; i < k; i++) { t = '" begin="-' + n1((i + 0.5) * o.bead.dur / k) + 's" repeatCount="indefinite" '; s += '<g stroke-width="2">' + B[o.bead.kind](i) + '<animateMotion dur="' + o.bead.dur + t + 'path="' + d + '"/><animate attributeName="opacity" dur="' + o.bead.dur + t + 'values="0;1;1;0" keyTimes="0;0.07;0.93;1"/></g>'; }
         });
         return s + '</g>';
@@ -322,6 +443,7 @@ var ENVS = (function () {
           var st = nb ? nb[s] : 'land', e = pl.ends[s] && pl.ends[s][0], arm = NAT[s];
           if (o.gates && s in o.gates && st !== 'sea') at(edgeUV(s, 0, o.gates[s]), function (g) { gate(g, s, st !== 'fog'); });
           if (st === 'fog' && o.fogEnd && arm && (o.arms || Object.keys(NAT)).indexOf(s) >= 0 && (o.fogEnd[1] || (o.fogCut && o.fogCut[s]))) { /* only where it has a place to stand */ var f = o.fogEnd, q = (o.fogCut && o.fogCut[s]) ? edgeUV(s, 0, o.fogCut[s] - 0.06) : edgeUV(s, f[2] || 0, f[1]); at(q, function (g) { P[f[0]](g, s); }); }
+          if (st === 'sea' && e && e.pier && shipIn()) return; // the ship takes the mooring
           if (st === 'sea' && e && e.pier) at(edgeUV(s, e.t - (SIDES[s][2] ? 1 : -1) * (halfT(o.layers[0][1]) + 0.2), STEP / 2 + PIER - 0.1), function (g) { boat(g, o.coast[s]); }); // moored beside the pier
           else if (st === 'sea' && e && e.coast) at(edgeUV(s, e.t, E - 0.1), function (g) { jetty(g, s, o.coast[s]); });
           if (st === 'sea' && e && e.mouth) at(edgeUV(s, e.t, STEP / 2), function (g) { P[o.mouth[s]](g, s); });
@@ -354,7 +476,8 @@ var ENVS = (function () {
       flock: 2,
       props: [[0.22, 0.62, 'hay'], [-0.26, 0.95, 'tree'], [1.12, -0.6, 'tree'], [0, 1.1, 'fence', 'v+'], [0, 1.1, 'fenceo', '+v+']] }),
     wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']], coast: { 'v+': PAPER }, pier: { 'v+': 1 },
-      spur: { 'u+': { p: [[E, 0], [0.6, 0], [0.3, 0]], layers: LANE_GREEN } },
+      spur: { 'u+': { p: [[E, 0], [0.6, 0], [0.345, 0]], layers: [[INK, 30, BUTT], ['#CFA36A', 26, BUTT], ['#DDB884', 12, BUTT]] } }, // the farm's own path, carried on to the boardwalk and ending square under its edge
+      foot: { col: '#D9DEE2', stone: 1 }, // pale flagstones on the quay
       bead: { kind: 'crate', n: 5, dur: 20 }, props: [[0.8, 0.3, 'crate'], [-0.8, 0, 'barrel'], [-0.52, 0.04, 'bollard'], [-1.06, 0.02, 'crate']] }),
     gorge: make({ isle: true, ground: '#D2693F', speck: '#B9552F', layers: [[INK, 44], ['#7A2E2A', 40], ['#A63F2E', 24], ['#D9A066', 6]], fogCut: { 'v-': 1.0 }, fogEnd: ['scree'],
       spur: { 'u-': { p: [[-E, 0], [-1.0, 0.13], [-0.7, 0.11], [-0.45, 0]], layers: STONE_PATH }, 'u+': { p: [[E, 0], [0.7, 0], [0.42, 0]], layers: STONE_PATH, pads: [[0.9, 0, 22, 12]] } },
