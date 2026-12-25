@@ -1,4 +1,4 @@
-import { vary } from './fx.js?v=48';
+import { vary } from './fx.js?v=49';
 export const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const P = {
   x: 'M6 6l12 12M18 6L6 18', back: 'M14.5 6l-6 6 6 6', bolt: 'M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z',
@@ -21,7 +21,7 @@ export function edge(color = '') {
   D.documentElement.style.background = D.body.style.background = color; D.documentElement.style.setProperty('--edge', color);
   if (m) m.content = color || '#FFC72C';
 }
-const TABS = [['home', 'bolt', 'Practice'], ['town', 'town', 'Village'], ['bank', 'book', 'Words'], ['stats', 'bars', 'Stats']];
+const TABS = [['town', 'town', 'Village'], ['bank', 'book', 'Words'], ['stats', 'bars', 'Stats']];
 let tabWas = -1; // the tab the blue box slides from
 export function nav(cur) {
   const n = TABS.findIndex(t => t[0] === cur), from = tabWas < 0 ? n : tabWas; tabWas = n;

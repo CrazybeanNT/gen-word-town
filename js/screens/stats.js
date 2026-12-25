@@ -1,11 +1,12 @@
-import { esc, ic, nav } from '../ui.js?v=48';
-import { status, isMastered } from '../scheduler.js?v=48';
-import { streak } from '../streak.js?v=48';
-import { weekStart, isoDay } from '../days.js?v=48';
-import { fmt } from '../xp.js?v=48';
-import { migrate, blank, parseSave } from '../store.js?v=48';
-import { isOn, setOn, play } from '../sfx.js?v=48';
-import { APP_VERSION } from '../constants.js?v=48';
+import { esc, ic, nav, fit } from '../ui.js?v=49';
+import { status, isMastered } from '../scheduler.js?v=49';
+import { streak } from '../streak.js?v=49';
+import { weekStart, isoDay } from '../days.js?v=49';
+import { fmt, titleAt, titleName, titleSoft } from '../xp.js?v=49';
+import { migrate, blank, parseSave } from '../store.js?v=49';
+import { isOn, setOn, play } from '../sfx.js?v=49';
+import { openTab } from './bank.js?v=49';
+import { APP_VERSION } from '../constants.js?v=49';
 const ui = { del: false };
 // a save from before md counts from the start
 export function masteredHistory(state, data, today, n = 8) {
@@ -27,11 +28,11 @@ function graph(hist) {
 export function render(ctx) {
   const { state, data, today } = ctx, days = Object.values(state.days);
   const answers = days.reduce((n, d) => n + (d.answers || 0), 0), correct = days.reduce((n, d) => n + (d.correct || 0), 0);
-  const hist = masteredHistory(state, data, today), due = dueTomorrow(state, today), mastered = data.words.filter(w => status(state.words[w.w]) === 'mastered').length;
-  const tile = (n, l) => `<div class="card" style="padding:10px 14px;display:flex;flex-direction:column"><div style="font-size:30px;line-height:34px;font-weight:800">${n}</div><div style="font-size:14px;line-height:18px;font-weight:700" class="muted">${l}</div></div>`;
+  const hist = masteredHistory(state, data, today), due = dueTomorrow(state, today), n = s => data.words.filter(w => status(state.words[w.w]) === s).length, title = titleSoft(titleName(titleAt(state.xp)));
+  const tile = (n, l, tab = '') => `<${tab ? `button data-act="bank" data-t="${tab}"` : 'div'} class="card" style="padding:10px 14px;display:flex;flex-direction:column;text-align:left"><div style="font-size:30px;line-height:34px;font-weight:800">${n}</div><div style="font-size:14px;line-height:18px;font-weight:700" class="muted">${l}</div></${tab ? 'button' : 'div'}>`;
   return `<div class="scr tabbed g14" style="overflow-y:auto">
-    <h1 style="font-size:26px;line-height:32px;font-weight:800">Stats</h1>
-    <div class="grid2" style="gap:10px">${tile(streak(state, today), 'day streak')}${tile(answers ? Math.round(correct / answers * 100) + '%' : '–', 'accuracy')}${tile(fmt(state.xp), 'total XP')}${tile(mastered, 'mastered')}</div>
+    <h1 lang="en" style="font-size:${fit(title.split(/[ \u00AD-]/).sort((a, b) => b.length - a.length)[0], 26, 300)}px;line-height:1.2;font-weight:800;overflow-wrap:anywhere">${esc(title)}</h1>${data.stub ? '<span class="chip" style="align-self:flex-start;background:var(--wrong);color:var(--paper)">Stub word data</span>' : ''}
+    <div class="grid2" style="gap:10px">${tile(streak(state, today), 'day streak')}${tile(answers ? Math.round(correct / answers * 100) + '%' : '–', 'accuracy')}${tile(fmt(state.xp), 'total XP')}${tile(state.freezes, 'streak freeze' + (state.freezes === 1 ? '' : 's'))}${tile(n('mastered'), 'mastered', 'mastered')}${tile(n('learning'), 'learning', 'learning')}</div>
     <button class="card pad row" data-act="seals" style="flex-shrink:0;text-align:left"><span class="grow" style="font-size:17px;line-height:22px;font-weight:800">Quills and root seals</span><span class="chip">${data.groups.filter(g => state.seals[g.id]).length} of ${data.groups.length}</span></button>
     <div class="card pad" style="display:flex;flex-direction:column;gap:10px;flex-shrink:0">
       <div style="font-size:17px;line-height:22px;font-weight:800">Words mastered</div>
@@ -71,6 +72,7 @@ export async function exportSave(ctx) {
 export const act = {
   export: exportSave,
   seals: ctx => ctx.go('collection'),
+  bank: (ctx, d) => { openTab(d.t); ctx.go('bank'); },
   tour: ctx => ctx.go('town', { tour: 1 }),
   check: async (ctx, d, el) => { el.disabled = true; if (await ctx.checkUpdate() === null) el.disabled = false; },
   // changed in place, so the page keeps its scroll

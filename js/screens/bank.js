@@ -1,11 +1,11 @@
-import { esc, ic, nav, hear } from '../ui.js?v=48';
-import { status, isMastered } from '../scheduler.js?v=48';
-import { streak } from '../streak.js?v=48';
-import { C } from '../constants.js?v=48';
-import { troubleWords, startTrouble } from '../session.js?v=48';
+import { esc, ic, nav, hear } from '../ui.js?v=49';
+import { status, isMastered } from '../scheduler.js?v=49';
+import { streak } from '../streak.js?v=49';
+import { C } from '../constants.js?v=49';
+import { troubleWords, startTrouble } from '../session.js?v=49';
 const ui = { tab: 'mastered', open: null, q: '' };
 const TABS = [['mastered', 'Mastered'], ['learning', 'Learning'], ['new', 'New']];
-export function openTab(t) { ui.tab = t; ui.open = null; ui.q = ''; } // from Home's counts: the whole tab, unfiltered
+export function openTab(t) { ui.tab = t; ui.open = null; ui.q = ''; } // from the counts on Stats: the whole tab, unfiltered
 const pips = r => !r || !r.seen ? 0 : isMastered(r) ? 5 : 1 + Math.min(3, r.s || 0);
 function rows(ctx) {
   const { state, data } = ctx, q = ui.q.trim().toLowerCase();

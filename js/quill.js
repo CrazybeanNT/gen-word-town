@@ -1,6 +1,8 @@
-import { C } from './constants.js?v=48';
-import { esc } from './ui.js?v=48';
-import { streak } from './streak.js?v=48';
+import { C } from './constants.js?v=49';
+import { esc, ic, fit } from './ui.js?v=49';
+import { weekday } from './days.js?v=49';
+import { titleAt, titleName, titleSoft, titleLines } from './xp.js?v=49';
+import { streak } from './streak.js?v=49';
 export const DAY=[0];for(let L=1;L<=100;L++)DAY[L]=Math.max(DAY[L-1]+1,Math.round(1000*Math.pow((L-1)/99,1.8)));DAY[100]=1000;
 const MS=new Set([7,11,15,20,25,29,36,42,47,52,58,63,69,76,79,86,92,95,98,100]);
 export const isMilestone=L=>MS.has(L);
@@ -429,18 +431,25 @@ let io;
 export function pauseOffscreen(root){if(io)io.disconnect();if(!globalThis.IntersectionObserver)return;io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'100px'});root.querySelectorAll('.qb').forEach(el=>{el.classList.add('off');io.observe(el)})}
 // its tap is handled by quillActs
 export function streakChip(state, today) {
-  const n = streak(state, today), q = shownLevel(state, n);
-  return `<button class="qchip" data-act="quill" aria-label="Streak quill${n ? ', ' + n + '-day streak' : ', no streak'}">${quillHtml(n ? q : 0, true)}<b>${n ? n + (n === 1 ? ' day' : ' days') : 'No streak'}</b></button>`;
+  const n = streak(state, today), q = shownLevel(state, n), title = titleName(titleAt(state.xp));
+  return `<button class="qchip" data-act="quill" aria-label="Streak quill${n ? ', ' + n + '-day streak' : ', no streak'}. ${esc(title)}">${quillHtml(n ? q : 0, true)}<span><b>${n ? n + (n === 1 ? ' day' : ' days') : 'No streak'}</b><span class="qtitle">${titleLines(title).map(esc).join('<br>')}</span></span></button>`;
 }
-const quillSheet = (state, q, n) => `<div class="qwrap" data-act="qclose"><div class="sheet" role="dialog" aria-modal="true" aria-label="Streak quill">
-    <div class="qbox" style="width:min(240px,64vw);align-self:center">${quillHtml(q)}</div>
+const week = (state, today) => `<div style="display:flex;justify-content:space-between">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => {
+  const d = today - weekday(today) + i, done = !!(state.days[d] && state.days[d].sessions), now = d === today;
+  return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="font-size:12px;line-height:14px;font-weight:700" class="muted">${l}</div>
+    <div role="img" aria-label="${done ? 'Done' : now ? 'Today, not done yet' : d < today ? 'Missed' : 'Coming up'}" style="width:36px;height:36px;border:2px ${now && !done ? 'dashed' : 'solid'} var(--ink);border-radius:14px;background:${done ? 'var(--blue)' : 'transparent'};color:var(--paper);display:flex;align-items:center;justify-content:center">${done ? ic('check', 18) : ''}</div></div>`;
+}).join('')}</div>`;
+const quillSheet = (state, today, q, n, title = titleSoft(titleName(titleAt(state.xp)))) => `<div class="qwrap" data-act="qclose"><div class="sheet" role="dialog" aria-modal="true" aria-label="Your title and streak">
+    <h1 style="font-size:${fit(title.split(/[ \u00AD-]/).sort((a, b) => b.length - a.length)[0], 26, 280)}px;line-height:1.2;font-weight:800;text-align:center;overflow-wrap:anywhere">${esc(title)}</h1>
+    <div class="qbox" style="width:min(200px,54vw);align-self:center">${quillHtml(q)}</div>
     <div style="display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center">
       <div style="font-size:24px;line-height:30px;font-weight:800">${q ? esc(quillName(q)) : 'No streak yet'}</div>
       <div class="lbl s">Level ${q} of 100</div>
       <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${esc(nextText(q, n))}</div>
       ${state.quillBest > q ? `<div class="muted" style="font-size:13px;line-height:18px;font-weight:600">Best: Level ${state.quillBest}</div>` : ''}</div>
+    ${week(state, today)}
     <div class="pb4"><button class="btn big">Close</button></div></div></div>`;
 export const quillActs = {
-  quill: ctx => { const n = streak(ctx.state, ctx.today); document.getElementById('app').insertAdjacentHTML('beforeend', quillSheet(ctx.state, shownLevel(ctx.state, n), n)); document.querySelector('.qwrap .btn').focus(); },
+  quill: ctx => { const n = streak(ctx.state, ctx.today); document.getElementById('app').insertAdjacentHTML('beforeend', quillSheet(ctx.state, ctx.today, shownLevel(ctx.state, n), n)); document.querySelector('.qwrap .btn').focus(); },
   qclose: () => document.querySelectorAll('.qwrap').forEach(e => e.remove())
 };

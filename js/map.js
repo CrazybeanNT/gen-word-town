@@ -1,7 +1,7 @@
-import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, ACTS, staged } from './art.js?v=48';
-import { villageState, ISLE } from './village.js?v=48';
-import { alive } from './streak.js?v=48';
-import { SAD, dust } from './fx.js?v=48';
+import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, ACTS, staged } from './art.js?v=49';
+import { villageState, ISLE } from './village.js?v=49';
+import { alive } from './streak.js?v=49';
+import { SAD, dust } from './fx.js?v=49';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 // reduced motion: the map's CSS animations (sheep, flowing water) are left out, as an image's own media queries may not see the setting
@@ -73,18 +73,17 @@ export function scene(state, data, today, opts = {}) {
   st.sign = {}; vs.b.forEach((a, i) => a.forEach((b, k) => { const bd = badge(b); st.sign[i + '-' + k] = [String(b.mastered), bd.bg, bd.color]; }));
   const key = JSON.stringify(st) + still();
   if (cache.has(key)) return cache.get(key);
-  const v = hamlet(st), A = v.areas[v.cur] || v.areas[state.open.findLast(a => v.areas[a])] || v.areas.find(Boolean), lp = v.posts, B = v.vb; // a lamp post at each edge of an open area, unless a fog cloud in front would cover it; the signs keep off the same list
+  const v = hamlet(st), lp = v.posts, B = v.vb; // a lamp post at each edge of an open area, unless a fog cloud in front would cover it; the signs keep off the same list
   const map = ops => blobUrl(svg(ground(v) + paths(ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air + (v.isle ? '' : farFog), B, { water: true }));
   const s = {
     v, vs, alive: st.alive, base: map(v.ops),
     floor: blobUrl(svg(ground(v), B, { water: true })), // the ground alone, under the town map: what a tapped building's patch stands on
     night: blobUrl(svg(glowLayer(v, lp), B)),
     rise: v.rise.length ? blobUrl(svg(paths(v.rise), B)) : '',
-    lift: v.lift.length ? blobUrl(svg(`<path d="${v.lift[0].d}" fill="${INK}" stroke="none"/><path d="${v.lift[1].d}" fill="${PAPER}" stroke="none"/>`, B)) : '',
-    thumb: blobUrl(svg(ground(v) + paths(v.ops), [A.x - 190, A.y - 175, 380, 314], { w: 92, h: 76, sw: 5, water: true }))
+    lift: v.lift.length ? blobUrl(svg(`<path d="${v.lift[0].d}" fill="${INK}" stroke="none"/><path d="${v.lift[1].d}" fill="${PAPER}" stroke="none"/>`, B)) : ''
   };
   cache.set(key, s);
-  if (cache.size > 4) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'floor', 'night', 'rise', 'lift', 'thumb'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
+  if (cache.size > 4) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'floor', 'night', 'rise', 'lift'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
   return s;
 }
 export const epicBuilt = (state, a) => !!(EPICS[a] && state.epics[a] && state.epics[a].won);

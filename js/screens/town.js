@@ -1,14 +1,18 @@
-import { esc, nav, edge } from '../ui.js?v=48';
-import { scene, place, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=48';
-import { ISLE, choices, fogRule } from '../village.js?v=48';
-import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=48';
-import { PEEK } from '../peek.js?v=48';
-import { status } from '../scheduler.js?v=48';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=48';
-import { C } from '../constants.js?v=48';
-import { pick } from '../fx.js?v=48';
-import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=48';
-const ui = { area: -1, sel: '', hop: '', words: '', phase: '', tour: -1, at: null, isle: -1, visit: null, fresh: false, help: false }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; isle: the island sailed to, or -1 for the one being built on
+import { esc, ic, nav, edge } from '../ui.js?v=49';
+import { plan } from '../session.js?v=49';
+import { bossWords, bossOpen } from '../boss.js?v=49';
+import { backupDue } from '../store.js?v=49';
+import { exportSave, dueTomorrow } from './stats.js?v=49';
+import { scene, place, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=49';
+import { ISLE, choices, fogRule, total, villageState, curArea } from '../village.js?v=49';
+import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=49';
+import { PEEK } from '../peek.js?v=49';
+import { status } from '../scheduler.js?v=49';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=49';
+import { C } from '../constants.js?v=49';
+import { pick } from '../fx.js?v=49';
+import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=49';
+const ui = { area: -1, sel: '', hop: '', words: '', phase: '', tour: -1, at: null, isle: -1, visit: null, help: false }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; isle: the island sailed to, or -1 for the one being built on
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const far = state => state.open.some(a => a >= ISLE);
 const view = ctx => scene(ctx.state, ctx.data, ctx.today, far(ctx.state) && ui.isle >= 0 ? { isle: ui.isle } : {});
@@ -18,7 +22,7 @@ for (let y = 16; y < 1400; y += 44) for (let x = 20 + (y % 88 ? 26 : 0); x < 600
 const layer = (id, inner = '') => `<svg id="${id}" width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${inner}</svg>`;
 export function render(ctx) {
   ui.isle = -1;
-  if (ui.visit !== ctx.p) Object.assign(ui, { visit: ctx.p, sel: '', fresh: true, help: (ctx.state.villageVisits || 0) < C.HELP_VISITS }); // ctx.p is new on each visit, and kept when the screen only draws again
+  if (ui.visit !== ctx.p) Object.assign(ui, { visit: ctx.p, sel: '', help: ctx.state.villageDay === ctx.today || (ctx.state.villageVisits || 0) < C.HELP_VISITS }); // ctx.p is new on each visit, and kept when the screen only draws again
   const s = view(ctx);
   return `<div class="scr tabbed full">
     <div class="map" id="map">
@@ -30,7 +34,7 @@ export function render(ctx) {
     <div class="mapchip">${streakChip(ctx.state, ctx.today)}</div>
     ${ui.help ? '<button class="btn mapbtn" data-act="tour" aria-label="How the village works" style="left:12px">?</button>' : ''}
     ${far(ctx.state) ? '<button class="btn mapbtn sail" data-act="sail" aria-label="Sail to the other island">Sail</button>' : ''}
-    <div class="card" id="info" aria-live="polite" hidden></div>
+    <div id="dock"><div id="go"></div><div class="card" id="info" aria-live="polite" hidden></div></div>
   </div>${nav('town')}`;
 }
 export function mount(ctx, app) {
@@ -83,10 +87,9 @@ export function mount(ctx, app) {
     aim(map, panZoom(here.areas, [here.ax, here.ay], here.z, zoomLimit(here.z * Math.exp(-e.deltaY / 100), here.VW, here.VH, here.vb), c, c));
     clearTimeout(rest); rest = setTimeout(settle, 250);
   }, { passive: false });
-  if (!ctx.state.toured || ctx.p.tour) ui.tour = 0;
+  if ((!ctx.state.toured && Object.values(ctx.state.days).some(d => d.sessions)) || ctx.p.tour) ui.tour = 0; // a new player's first session comes before the tour
   ctx.p.tour = 0; // asked for once, on Stats
-  if (ui.fresh && ui.help) { ctx.state.villageVisits = (ctx.state.villageVisits || 0) + 1; ctx.save(); }
-  ui.fresh = false;
+  if (ui.help && ctx.state.villageDay !== ctx.today) { ctx.state.villageVisits = (ctx.state.villageVisits || 0) + 1; ctx.state.villageDay = ctx.today; ctx.save(); } // counts days; a save from when it counted visits keeps its count
   ui.at = null; ui.words = '';
   update(ctx);
   clearInterval(tick); // a minute timer, not animation frames: the light moves slowly and the battery lasts
@@ -146,15 +149,15 @@ function update(ctx) {
     `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:4" fill="#000" fill-opacity="0" stroke="none">` +
     near.map(p => p.sign && p.sign.d ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.sign.d}"/>` : '').join('') + '</svg>' +
     layer('ring'), ring = cloud ? cloud.ring : lit.ring || (!sel || sel.n ? '' : `<path d="M${sel.x} ${sel.y - 24}l45 24l-45 24l-45 -24z" stroke-width="7"/><path d="M${sel.x} ${sel.y - 24}l45 24l-45 24l-45 -24z" stroke="${YELLOW}" stroke-width="4"/>`);
-  let info;
+  let info = null;
   if (fog) info = fogInfo(state, data, vs, fog.i);
   else if (epic) info = epicInfo(state, data, epic.a, today, epic.dark);
   else if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[secret.a].name, words: 'Something stands here once the area is complete', note: '' };
   else if (sel && !sel.n) info = { title: 'Empty plot', chip: 'Surprise', chipBg: PAPER, chipColor: INK, words: 'Building starts when you master a word that belongs here' };
   else if (sel) info = plotInfo(state, data, sel, vs.b[sel.a][sel.k], today, ui.words === sel.id);
-  else info = idleInfo(state, data);
   const box = document.getElementById('info');
   box.hidden = !info; box.innerHTML = info ? card(info) : '';
+  const go = document.getElementById('go'); go.className = info ? 'small' : ''; go.innerHTML = goHtml(ctx, info);
   // a built epic towers over its area: the view starts a little higher
   const VW = map.clientWidth, VH = map.clientHeight, [ax, ay, z = 1] = ui.at || [A.x, A.y - (v.epics.some(e => e.a === A.i && e.built) ? VH * 0.06 : 0)];
   here = { areas: v.areas, VW, VH, vb: B };
@@ -177,7 +180,7 @@ const TOUR = [
 function tour() {
   const app = document.getElementById('app'); if (!app) return;
   app.querySelectorAll('.coach').forEach(e => e.remove());
-  const M = document.getElementById('map').getBoundingClientRect(), seen = e => { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return x > M.left && x < M.right && y > M.top && y < M.bottom; };
+  const M = document.getElementById('map').getBoundingClientRect(), floor = document.getElementById('dock').getBoundingClientRect().top, seen = e => { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return x > M.left && x < M.right && y > M.top && y < floor; };
   const steps = TOUR.map(([q, t]) => [[...document.querySelectorAll(q)].find(seen), t]).filter(x => x[0]); // a map thing counts only once it is on screen
   if (ui.tour < 0 || ui.tour >= steps.length) return;
   const [el, text] = steps[ui.tour], A = app.getBoundingClientRect(), r = el.getBoundingClientRect(), x = r.left - A.left - 6, y = r.top - A.top - 6, last = ui.tour === steps.length - 1;
@@ -190,8 +193,41 @@ function tour() {
   app.querySelector('.coach .btn').focus();
 }
 const CHOOSE = '<button class="btn mid blue" data-act="choose" style="padding:0 14px;align-self:flex-start">Choose</button>';
-const PROMPT = { title: 'Pick the next area', chip: 'Ready', chipBg: BLUE, chipColor: PAPER, words: 'The next fog is yours to lift', act: CHOOSE };
-export const idleInfo = (state, data) => choices(state, data).length ? PROMPT : null;
+export function next({ state, data, today }) {
+  if (choices(state, data).length) return { act: 'choose', icon: 'town', label: 'Pick the next area', sub: 'The next fog is yours to lift' };
+  const { counts, capped } = plan(state, data, today, () => 0.5), n = counts.due + counts.fresh;
+  if (n) return { act: 'start', icon: 'bolt', n, label: `Start · ${n} word${n === 1 ? '' : 's'}`, sub: `${counts.due} to review · ${capped ? 'new words done' : counts.fresh + ' new'}` };
+  const boss = bossOpen(state, today) ? bossWords(state, data, today).length : 0;
+  if (boss) return { act: 'boss', icon: 'rank', label: 'Weekly boss', sub: `${boss} tough words · +${C.BOSS.xp} XP` };
+  const a = data.areas.findIndex((g, i) => isRound(i) && epicState(state, data, i, today) === 'ready');
+  if (a >= 0) return { act: 'epic', a, icon: 'bolt', label: 'Mystery plot', sub: AREAS[a].name };
+  const t = dueTomorrow(state, today);
+  return { act: 'more', icon: 'check', done: true, label: 'Done for today', sub: `${t} review${t === 1 ? '' : 's'} tomorrow` };
+}
+export function goHtml(ctx, info) {
+  const N = next(ctx), { state, data, today } = ctx, at = `data-act="${N.act}"${N.a == null ? '' : ` data-a="${N.a}"`}`, tone = N.act === 'boss' ? ' red' : N.done ? '' : ' blue';
+  if (info) return N.done || (info.act || '').includes(at) ? '' : `<button class="btn mid${tone}" ${at} aria-label="${esc(N.label)}">${ic(N.icon, 18)}${N.n || esc(N.label)}</button>`;
+  const dot = ctx.update || backupDue(state, today) || (N.n && bossOpen(state, today) && bossWords(state, data, today).length) ? '<i class="newdot"></i>' : '';
+  return `<button class="btn main${tone}" ${at}>${ic(N.icon, 26)}<span><b>${esc(N.label)}</b><span>${esc(N.sub)}</span></span>${N.done ? dot : ''}</button>` +
+    (N.done ? '' : `<button class="btn more" data-act="more" aria-label="More${dot ? ', something new' : ''}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>${dot}</button>`);
+}
+export function where(state, data) {
+  const done = state.areasDone, of = total(state, data), left = villageState(state, data, 0).area(curArea(state)).left;
+  return done >= data.areas.length ? `All ${done} areas complete` : choices(state, data).length ? `Area ${done} of ${of} complete · choose the next` : `Area ${done + 1} of ${of} · ${left} word${left === 1 ? '' : 's'} to lift the fog`;
+}
+export function moreHtml(ctx) {
+  const { state, data, today } = ctx, N = next(ctx), a = data.areas.findIndex((g, i) => epicState(state, data, i, today) === 'ready'), n = bossOpen(state, today) ? bossWords(state, data, today).length : 0;
+  const row = (title, sub, btn = '') => `<div class="card pad row"><div class="grow" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(title)}</div>${sub ? `<div class="muted" style="font-size:13px;line-height:17px;font-weight:600">${esc(sub)}</div>` : ''}</div>${btn}</div>`;
+  const btn = (act, label, cls = ' blue') => `<button class="btn mid${cls}" data-act="${act}" style="flex-shrink:0;padding:0 14px">${label}</button>`;
+  return `<div class="qwrap" data-act="qclose"><div class="sheet" role="dialog" aria-modal="true" aria-label="More">
+    <div style="font-size:15px;line-height:20px;font-weight:700">${esc(where(state, data))}</div>
+    ${!N.n && N.act !== 'choose' ? row('Practise more', '', btn('start', ic('bolt', 18) + 'Start')) : ''}
+    ${!bossOpen(state, today) ? '' : n ? row('Weekly boss', `${n} tough words · win +${C.BOSS.xp} XP`, btn('boss', 'Fight', ' red')) : row('Weekly boss · resting', `Wakes at ${C.BOSS.min} missed or learning words`)}
+    ${a < 0 ? '' : row('Mystery plot · ' + AREAS[a].name, '“' + riddle(state, a, today) + '”', isRound(a) ? btn('epic" data-a="' + a, 'Try') : '')}
+    ${ctx.update ? row('New version ready', '', btn('update', 'Update')) : ''}
+    ${backupDue(state, today) ? row('Back up your progress', '', btn('export', ic('down') + 'Export', '')) : ''}
+    <div class="pb4"><button class="btn big" data-act="qclose">Close</button></div></div></div>`;
+}
 // never a name: that would spoil the surprise of lifting it
 export function fogInfo(state, data, vs, a) {
   const rule = fogRule(state, data, a), left = vs.area(vs.cur).left;
@@ -243,9 +279,14 @@ export const act = {
   sail: ctx => { ui.isle = 1 - view(ctx).v.isle; ui.area = -1; ui.sel = ''; ui.at = null; update(ctx); },
   fog: (ctx, d) => { ui.words = ''; ui.sel = ui.hop = d.id; update(ctx); },
   choose: ctx => { const a = +ui.sel.slice(1); ctx.go('unlock', { n: ctx.state.areasDone, sel: ui.sel[0] === 'f' && choices(ctx.state, ctx.data).includes(a) ? a : -1 }); },
+  start: ctx => { ctx.startSession(); },
+  boss: ctx => { ctx.startSession(true); },
+  more: ctx => { document.getElementById('app').insertAdjacentHTML('beforeend', moreHtml(ctx)); document.querySelector('.qwrap .btn.big').focus(); },
+  export: async ctx => { await exportSave(ctx); quillActs.qclose(); update(ctx); },
   repair: (ctx, d) => { ctx.startSession(false, d.g); },
   words: (ctx, d) => { ui.words = ui.words === d.id ? '' : d.id; update(ctx); document.querySelector('.see').focus(); },
   plot: (ctx, d) => { if (ui.sel !== d.id) ui.words = ''; ui.sel = ui.hop = d.id; update(ctx); },
   epic: (ctx, d) => { ctx.startSession(false, null, +d.a); }
 };
 export const resize = update;
+export const news = ctx => { if (!ui.sel) update(ctx); }; // a move in play is left alone: closing the card draws the button again

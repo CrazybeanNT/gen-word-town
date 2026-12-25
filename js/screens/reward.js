@@ -1,13 +1,13 @@
-import { esc, fit, ICON_PATH } from '../ui.js?v=48';
-import { TIERS, TITLES, need, titleName, fmt } from '../xp.js?v=48';
-import { C } from '../constants.js?v=48';
-import { scene, place, bname, epicName, AREAS } from '../map.js?v=48';
-import { EPICS } from '../art.js?v=48';
-import { status } from '../scheduler.js?v=48';
-import { isOpen, choices, chooseArea, areaLevel, total, ISLE } from '../village.js?v=48';
-import { INK, PAPER, YELLOW, BLUE } from '../art.js?v=48';
-import { sealHtml, sealText } from './collection.js?v=48';
-import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js?v=48';
+import { esc, fit, ICON_PATH } from '../ui.js?v=49';
+import { TIERS, TITLES, need, titleName, fmt } from '../xp.js?v=49';
+import { C } from '../constants.js?v=49';
+import { scene, place, bname, epicName, AREAS } from '../map.js?v=49';
+import { EPICS } from '../art.js?v=49';
+import { status } from '../scheduler.js?v=49';
+import { isOpen, choices, chooseArea, areaLevel, total, ISLE } from '../village.js?v=49';
+import { INK, PAPER, YELLOW, BLUE } from '../art.js?v=49';
+import { sealHtml, sealText } from './collection.js?v=49';
+import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js?v=49';
 const tabsUi = { tab: 'next', open: -1 };
 const icon = k => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="${ICON_PATH[k]}"></path></svg>`;
 const head = (label, title, size = 34) => `<div class="head"><div class="lbl">${esc(label)}</div><h1 class="stamp" style="font-size:${size}px;line-height:${size + 10}px">${esc(title)}</h1></div>`;
@@ -145,21 +145,17 @@ export const city = {
         <div class="between"><div style="font-size:17px;line-height:22px;font-weight:800">${!left ? 'Area complete' : left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog'}</div><div style="font-size:14px;line-height:20px;font-weight:700" class="muted">${got} / ${ar.need}</div></div>
         <div class="bar" role="img" aria-label="${got} of ${ar.need} words in ${esc(AREAS[a].name)}"><i style="width:${before / ar.need * 100}%"></i><i class="y growx${gained ? '' : ' z'}" style="width:${gained / ar.need * 100}%;${gained ? 'min-width:8px' : ''}"></i></div>
       </div>
-      <div class="grid2 pb4" style="margin-top:auto"><button class="btn big" data-act="see">See village</button><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
+      <div class="pb4" style="margin-top:auto"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
-  act: {
-    see: ctx => leave(ctx, 'town'), // a seal won this session still shows on the way to the village
-    cont: ctx => leave(ctx)
-  }
+  act: { cont: ctx => leave(ctx) }
 };
 export function byBuilding(mastered, data) {
   const m = {};
   mastered.forEach(w => { const g = data.byW[w].group; (m[g] = m[g] || []).push(w); });
   return Object.keys(m).map(gid => ({ gid, words: m[gid] })).sort((x, y) => y.words.length - x.words.length);
 }
-// to 'town': the area choice is not queued; Home still asks for it
-function leave(ctx, to = 'home') { const st = ctx.state; ctx.unlockTo = to; ctx.unlockQueue = [...ctx.reward.seals.map(seal => ({ seal })), ...(to === 'home' && (ctx.reward.opened.length || choices(st, ctx.data).length) ? [{ n: st.areasDone }] : [])]; nextUnlock(ctx); }
-function nextUnlock(ctx) { const p = ctx.unlockQueue && ctx.unlockQueue.shift(); if (p) return ctx.go(p.seal ? 'seal' : 'unlock', p); const to = ctx.unlockTo || 'home'; ctx.unlockTo = null; ctx.go(to); }
+function leave(ctx) { const st = ctx.state; ctx.unlockQueue = [...ctx.reward.seals.map(seal => ({ seal })), ...(ctx.reward.opened.length || choices(st, ctx.data).length ? [{ n: st.areasDone }] : [])]; nextUnlock(ctx); }
+function nextUnlock(ctx) { const p = ctx.unlockQueue && ctx.unlockQueue.shift(); if (p) return ctx.go(p.seal ? 'seal' : 'unlock', p); ctx.go('town'); }
 export const seal = {
   render(ctx, p) {
     const { state, data } = ctx, g = data.groupById[p.seal], got = data.groups.filter(x => state.seals[x.id]).length - (ctx.unlockQueue || []).filter(x => x.seal).length; // seals still to show are not counted yet
@@ -217,7 +213,7 @@ export const unlock = {
       ${all ? '' : `<div class="card pad" style="display:flex;flex-direction:column;gap:5px"><div class="lbl s">Now open to build</div>
         <div style="font-size:15px;line-height:20px;font-weight:800">5 plots · each a surprise until you start it</div>
         ${(n + 1) % ISLE === 0 ? pair('The last area', 'on the island') : n === ISLE ? pair('A new island', 'across the water') : ''}</div>`}
-      <div class="grid2 pb4" style="margin-top:auto"><button class="btn big" data-act="see">See village</button><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
+      <div class="pb4" style="margin-top:auto"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
   act: { see: ctx => ctx.go('town'), cont: nextUnlock, 
     // changed in place, so the map glides and the list keeps its scroll

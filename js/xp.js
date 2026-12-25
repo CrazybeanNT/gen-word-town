@@ -1,4 +1,4 @@
-import { C } from './constants.js?v=48';
+import { C } from './constants.js?v=49';
 export const TIERS = [
   { name: 'The Mumblers', titles: ['Mumbler', 'Grunter', 'Pointer-at-Things', 'Um-er', 'Small Talker', 'Plain Speaker', 'Sentence Finisher', 'Spell Checker', 'Word Noticer', 'Dictionary Owner'] },
   { name: 'The Dabblers', titles: ['Bookworm', 'Crossword Dabbler', 'Pun Apologist', 'Word Nerd', 'Synonym Seeker', 'Thesaurus Thumber', 'Comma Defender', 'Pocket Pedant', 'Etymology Tourist', 'Quiz Night Ringer'] },
@@ -17,6 +17,17 @@ export const TITLES = TIERS.length * 10;
 // XP needed for title n: about one perfect session for the first, rising until title 100 lands around 1,500 mastered words and the last past 2,000.
 export function need(n) { const m = n - 1; return Math.round((100 * m + 9 * m * m) / 10) * 10; }
 export const titleName = n => TIERS[Math.floor((n - 1) / 10)].titles[(n - 1) % 10];
+// where a word too long for one short line breaks
+const BREAK = { Hyperpolysyllabic: 9, Hippopotomonstrosesquipedalian: 16, Floccinaucinihilipilificator: 15 };
+export const titleSoft = t => BREAK[t] ? t.slice(0, BREAK[t]) + '\u00AD' + t.slice(BREAK[t]) : t;
+// at most two lines, never cut
+export function titleLines(t) {
+  if (BREAK[t]) return [t.slice(0, BREAK[t]) + '-', t.slice(BREAK[t])];
+  const gaps = [...t.matchAll(/ /g)].map(m => m.index);
+  if (t.length <= 16 || !gaps.length) return [t];
+  const at = gaps.reduce((a, b) => Math.abs(b - t.length / 2) < Math.abs(a - t.length / 2) ? b : a);
+  return [t.slice(0, at), t.slice(at + 1)];
+}
 export function titleAt(xp) { let n = 1; while (n < TITLES && need(n + 1) <= xp) n++; return n; }
 export function sessionXp(answers, streakDays, firstToday) {
   let combo = 0, correct = 0, comboXp = 0;

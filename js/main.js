@@ -1,38 +1,37 @@
-import { edge } from './ui.js?v=48';
-import { index, grow } from './data.js?v=48';
-import * as Art from './art.js?v=48';
-import { ISLE } from './village.js?v=48';
-import { creditFar } from './placement.js?v=48';
-import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=48';
-import { latest, isNewer, applyUpdate } from './update.js?v=48';
-import { dayNum } from './days.js?v=48';
-import { applyFreezes } from './streak.js?v=48';
-import { startRun, startRepair } from './session.js?v=48';
-import { startBoss } from './boss.js?v=48';
-import { startEpic, epicState, readyAreas } from './epic.js?v=48';
-import { play as playAudio, stop as stopAudio } from './audio.js?v=48';
-import { vary } from './fx.js?v=48';
-import { sound, outcome, play as playSound } from './sfx.js?v=48';
-import * as home from './screens/home.js?v=48';
-import * as town from './screens/town.js?v=48';
-import * as bank from './screens/bank.js?v=48';
-import * as stats from './screens/stats.js?v=48';
-import * as play from './screens/play.js?v=48';
-import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=48';
-import * as collection from './screens/collection.js?v=48';
-import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=48';
+import { edge } from './ui.js?v=49';
+import { index, grow } from './data.js?v=49';
+import * as Art from './art.js?v=49';
+import { ISLE } from './village.js?v=49';
+import { creditFar } from './placement.js?v=49';
+import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=49';
+import { latest, isNewer, applyUpdate } from './update.js?v=49';
+import { dayNum } from './days.js?v=49';
+import { applyFreezes } from './streak.js?v=49';
+import { startRun, startRepair } from './session.js?v=49';
+import { startBoss } from './boss.js?v=49';
+import { startEpic, epicState, readyAreas } from './epic.js?v=49';
+import { play as playAudio, stop as stopAudio } from './audio.js?v=49';
+import { vary } from './fx.js?v=49';
+import { sound, outcome, play as playSound } from './sfx.js?v=49';
+import * as town from './screens/town.js?v=49';
+import * as bank from './screens/bank.js?v=49';
+import * as stats from './screens/stats.js?v=49';
+import * as play from './screens/play.js?v=49';
+import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=49';
+import * as collection from './screens/collection.js?v=49';
+import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=49';
 
-const SCREENS = { home, quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, placeIntro, place, placeDone };
+const SCREENS = { quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, placeIntro, place, placeDone };
 const app = document.getElementById('app');
 const getJson = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 let far; // the second island's words, families and art: asked for once, shortly before they are needed
-const fetchFar = () => far = far || Promise.all([getJson('data/words-b.json'), getJson('data/groups-b.json'), import('./art2.js?v=48').catch(() => null)]).catch(() => { far = null; });
+const fetchFar = () => far = far || Promise.all([getJson('data/words-b.json'), getJson('data/groups-b.json'), import('./art2.js?v=49').catch(() => null)]).catch(() => { far = null; });
 const ctx = {
-  state: null, data: null, today: dayNum(), screen: 'home', p: {},
+  state: null, data: null, today: dayNum(), screen: 'town', p: {},
   go(name, p = {}) {
-    ctx.screen = name; ctx.p = p; ctx.render();
+    ctx.screen = SCREENS[name] ? name : 'town'; ctx.p = p; ctx.render();
     const n = ctx.data.areas.length;
-    if (name !== 'play') ctx.fit().then(() => { if (ctx.data.areas.length > n && ['home', 'town', 'unlock'].includes(ctx.screen)) ctx.render(); }); // the second island has just loaded: these screens show it
+    if (name !== 'play') ctx.fit().then(() => { if (ctx.data.areas.length > n && ['town', 'unlock'].includes(ctx.screen)) ctx.render(); }); // the second island has just loaded: these screens show it
   },
   // false: the save is already on the second island and it could not be loaded
   async fit() {
@@ -52,14 +51,14 @@ const ctx = {
     const S = SCREENS[ctx.screen];
     app.innerHTML = S.render(ctx, ctx.p);
     if (ctx.screen !== 'town') edge(); // the village sets its own, by the hour
-    if (ctx.undo && (ctx.screen === 'placeIntro' || ctx.screen === 'home'))
+    if (ctx.undo && (ctx.screen === 'placeIntro' || ctx.screen === 'town'))
       app.insertAdjacentHTML('beforeend', '<div class="toast" role="status" style="bottom:110px;display:flex;align-items:center;justify-content:space-between;gap:12px">Progress deleted<button class="btn mid" data-act="undo" style="padding:0 14px">Undo</button></div>');
     if (S.mount) S.mount(ctx, app);
   },
   save() { save(ctx.state); saveRun(ctx.run); },
   toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; app.appendChild(t); setTimeout(() => t.remove(), 2500); },
   deleteSave() { deleteSave(); ctx.state = load(); ctx.run = null; ctx.undo = true; ctx.go('placeIntro'); },
-  async checkUpdate() { const v = await latest(); if (v !== null) { ctx.update = isNewer(v) ? v : 0; if (ctx.screen === 'home' || ctx.screen === 'stats') ctx.render(); } return v; },
+  async checkUpdate() { const v = await latest(); if (v !== null) { ctx.update = isNewer(v) ? v : 0; if (ctx.screen === 'stats') ctx.render(); else if (ctx.screen === 'town') town.news(ctx); } return v; },
   startSession(boss, gid, epic) { // gid: repair that building's broken words; epic: an area's challenge round
     if (epic != null && epicState(ctx.state, ctx.data, epic, dayNum()) !== 'ready') return ctx.render(); // a screen left open past the day's attempt
     ctx.run = epic != null ? startEpic(ctx.state, ctx.data, epic, ctx.today) : gid ? startRepair(ctx.state, ctx.data, gid, ctx.today) : (boss ? startBoss : startRun)(ctx.state, ctx.data, ctx.today);
@@ -76,7 +75,7 @@ app.addEventListener('click', e => {
   if (a === 'tab') return ctx.go(el.dataset.to);
   if (a === 'auto') { ctx.state.auto = !ctx.state.auto; ctx.save(); if (!ctx.state.auto) stopAudio(); return ctx.render(); }
   if (a === 'update') { const label = el.textContent; el.disabled = true; el.textContent = 'Updating…'; return applyUpdate().then(ok => { if (!ok) { el.disabled = false; el.textContent = label; ctx.toast('Could not update. Check your connection and try again'); } }); }
-  if (a === 'undo') { ctx.undo = false; ctx.state = undoDelete(); return ctx.go(ctx.state.placement ? 'home' : 'placeIntro'); }
+  if (a === 'undo') { ctx.undo = false; ctx.state = undoDelete(); return ctx.go(ctx.state.placement ? 'town' : 'placeIntro'); }
   if (a === 'hear') { const w = ctx.data.byW[el.dataset.w]; return playAudio(el.dataset.w, !!el.dataset.ex, el.dataset.ex && w ? w.ex : el.dataset.w); }
   const S = SCREENS[ctx.screen];
   if (S.act && S.act[a]) S.act[a](ctx, el.dataset, el);
@@ -92,7 +91,7 @@ app.addEventListener('change', e => { const S = SCREENS[ctx.screen]; if (S.chang
 document.addEventListener('visibilitychange', () => {
   if (document.hidden || !ctx.state || dayNum() === ctx.today) return;
   if (applyFreezes(ctx.state, dayNum())) ctx.save();
-  if (['home', 'town', 'bank', 'stats'].includes(ctx.screen)) ctx.render();
+  if (['town', 'bank', 'stats'].includes(ctx.screen)) ctx.render();
 });
 let resizeT;
 addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { const S = SCREENS[ctx.screen]; if (S.resize) S.resize(ctx); }, 150); });
@@ -106,7 +105,7 @@ addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout((
   if (applyFreezes(ctx.state, ctx.today)) ctx.save();
   const run = ctx.state.placement && loadRun();
   ctx.run = runFits(run, ctx.data) ? run : null;
-  ctx.go(ctx.run ? 'play' : ctx.state.placement ? 'home' : 'placeIntro');
+  ctx.go(ctx.run ? 'play' : ctx.state.placement ? 'town' : 'placeIntro');
   // asked once; the browser remembers the grant, so iOS/Chrome won't evict the save under storage pressure
   if (ctx.state.persist == null && navigator.storage && navigator.storage.persist) navigator.storage.persist().then(ok => { ctx.state.persist = ok; ctx.save(); }).catch(() => {});
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
