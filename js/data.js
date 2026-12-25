@@ -1,4 +1,4 @@
-import { AREA_GROUPS } from './art.js?v=56';
+import { AREA_GROUPS } from './art.js?v=57';
 export function index(wordsJson, groupsJson) {
   const groups = groupsJson.groups, byW = {}, byGroup = {}, groupById = {};
   groups.forEach(g => { groupById[g.id] = g; byGroup[g.id] = []; });

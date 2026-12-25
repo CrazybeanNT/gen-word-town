@@ -1,8 +1,8 @@
-import { esc, ic, nav, hear } from '../ui.js?v=56';
-import { status, isMastered } from '../scheduler.js?v=56';
-import { streak } from '../streak.js?v=56';
-import { C } from '../constants.js?v=56';
-import { troubleWords, startTrouble } from '../session.js?v=56';
+import { esc, ic, nav, hear } from '../ui.js?v=57';
+import { status, isMastered } from '../scheduler.js?v=57';
+import { streak } from '../streak.js?v=57';
+import { C } from '../constants.js?v=57';
+import { troubleWords, startTrouble } from '../session.js?v=57';
 const ui = { tab: 'mastered', open: null, q: '' };
 const TABS = [['mastered', 'Mastered'], ['learning', 'Learning'], ['new', 'New']];
 export function openTab(t) { ui.tab = t; ui.open = null; ui.q = ''; } // from the counts on Stats: the whole tab, unfiltered
@@ -29,10 +29,10 @@ function rows(ctx) {
 export function render(ctx) {
   const { state, data, today } = ctx, mastered = data.words.filter(w => status(state.words[w.w]) === 'mastered').length;
   const trouble = troubleWords(state, data);
-  const tile = (n, l, on) => `<div class="card" style="padding:10px 8px;display:flex;flex-direction:column;gap:2px;align-items:center;${on ? 'background:var(--blue);color:var(--paper);transform:rotate(-2deg)' : ''}"><div style="font-size:30px;line-height:34px;font-weight:800">${n}</div><div style="font-size:12px;line-height:16px;font-weight:700;text-align:center"${on ? '' : ' class="muted"'}>${l}</div></div>`;
+  const tile = (n, l) => `<div class="card" style="padding:10px 8px;display:flex;flex-direction:column;gap:2px;align-items:center"><div style="font-size:30px;line-height:34px;font-weight:800">${n}</div><div style="font-size:12px;line-height:16px;font-weight:700;text-align:center" class="muted">${l}</div></div>`;
   return `<div class="scr tabbed g14">
     <h1 style="font-size:26px;line-height:32px;font-weight:800">Word bank</h1>
-    <div class="grid3">${tile(mastered, 'mastered', true)}${tile(streak(state, today), 'day streak')}${tile(Math.round(mastered / data.words.length * 100) + '%', 'of ' + data.words.length + ' learned')}</div>
+    <div class="grid3">${tile(mastered, 'mastered')}${tile(streak(state, today), 'day streak')}${tile(Math.round(mastered / data.words.length * 100) + '%', 'of ' + data.words.length + ' learned')}</div>
     ${trouble.length ? `<div class="card pad" style="flex-shrink:0;display:flex;flex-direction:column;gap:8px">
       <div class="row"><div class="grow" style="font-size:17px;line-height:22px;font-weight:800">Trouble words</div><button class="btn mid blue" data-act="trouble" style="padding:0 14px">Practise these</button></div>
       <div style="display:flex;flex-wrap:wrap;gap:6px">${trouble.map(w => `<span class="chip" style="background:var(--paper);color:var(--ink)">${esc(w.w)} · ${state.words[w.w].wr}×</span>`).join('')}</div>

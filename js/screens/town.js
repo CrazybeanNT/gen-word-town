@@ -1,18 +1,18 @@
-import { esc, ic, nav, edge } from '../ui.js?v=56';
-import { plan } from '../session.js?v=56';
-import { bossWords, bossOpen } from '../boss.js?v=56';
-import { backupDue } from '../store.js?v=56';
-import { exportSave, dueTomorrow } from './stats.js?v=56';
-import { scene, place, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=56';
-import { ISLE, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=56';
-import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=56';
-import { PEEK } from '../peek.js?v=56';
-import { status } from '../scheduler.js?v=56';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=56';
-import { C } from '../constants.js?v=56';
-import { pick } from '../fx.js?v=56';
-import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=56';
-const ui = { area: -1, sel: '', hop: '', words: '', phase: '', tour: -1, at: null, isle: -1, visit: null, help: false }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; isle: the island sailed to, or -1 for the one being built on
+import { esc, ic, nav, edge } from '../ui.js?v=57';
+import { plan } from '../session.js?v=57';
+import { bossWords, bossOpen } from '../boss.js?v=57';
+import { backupDue } from '../store.js?v=57';
+import { exportSave, dueTomorrow } from './stats.js?v=57';
+import { scene, place, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=57';
+import { ISLE, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=57';
+import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=57';
+import { PEEK } from '../peek.js?v=57';
+import { status } from '../scheduler.js?v=57';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=57';
+import { C } from '../constants.js?v=57';
+import { pick } from '../fx.js?v=57';
+import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=57';
+const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, isle: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; isle: the island sailed to, or -1 for the one being built on
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const far = state => state.open.some(a => a >= ISLE);
 const view = ctx => scene(ctx.state, ctx.data, ctx.today, far(ctx.state) && ui.isle >= 0 ? { isle: ui.isle } : {});
@@ -22,7 +22,7 @@ for (let y = 16; y < 1400; y += 44) for (let x = 20 + (y % 88 ? 26 : 0); x < 600
 const layer = (id, inner = '') => `<svg id="${id}" width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${inner}</svg>`;
 export function render(ctx) {
   ui.isle = -1;
-  if (ui.visit !== ctx.p) Object.assign(ui, { visit: ctx.p, sel: '', help: ctx.state.villageDay === ctx.today || (ctx.state.villageVisits || 0) < C.HELP_VISITS }); // ctx.p is new on each visit, and kept when the screen only draws again
+  if (ui.visit !== ctx.p) Object.assign(ui, { visit: ctx.p, sel: '' }); // ctx.p is new on each visit, and kept when the screen only draws again
   const s = view(ctx);
   return `<div class="scr tabbed full">
     <div class="map" id="map">
@@ -32,7 +32,6 @@ export function render(ctx) {
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
     </div>
     <div class="mapchip">${streakChip(ctx.state, ctx.today)}</div>
-    ${ui.help ? '<button class="btn mapbtn" data-act="tour" aria-label="How the village works" style="left:12px">?</button>' : ''}
     ${far(ctx.state) ? '<button class="btn mapbtn sail" data-act="sail" aria-label="Sail to the other island">Sail</button>' : ''}
     <div id="dock"><div id="go"></div><div class="card" id="info" aria-live="polite" hidden></div></div>
   </div>${nav('town')}`;
@@ -50,7 +49,6 @@ export function mount(ctx, app) {
   const settle = () => {
     map.classList.remove('pan');
     ui.area = nearestArea(here.areas, here.ax, here.ay); // where the next visit starts
-    tour();
   };
   map.addEventListener('pointerdown', e => {
     if (e.isPrimary) { pts.clear(); dragged = false; } // a first finger starts afresh, even if a lift was never reported
@@ -87,9 +85,6 @@ export function mount(ctx, app) {
     aim(map, panZoom(here.areas, [here.ax, here.ay], here.z, zoomLimit(here.z * Math.exp(-e.deltaY / 100), here.VW, here.VH, here.vb), c, c));
     clearTimeout(rest); rest = setTimeout(settle, 250);
   }, { passive: false });
-  if ((!ctx.state.toured && Object.values(ctx.state.days).some(d => d.sessions)) || ctx.p.tour) ui.tour = 0; // a new player's first session comes before the tour
-  ctx.p.tour = 0; // asked for once, on Stats
-  if (ui.help && ctx.state.villageDay !== ctx.today) { ctx.state.villageVisits = (ctx.state.villageVisits || 0) + 1; ctx.state.villageDay = ctx.today; ctx.save(); } // counts days; a save from when it counted visits keeps its count
   ui.at = null; ui.words = '';
   update(ctx);
   clearInterval(tick); // a minute timer, not animation frames: the light moves slowly and the battery lasts
@@ -167,30 +162,6 @@ function update(ctx) {
   if (tags.drawn !== hits) { tags.innerHTML = hits; tags.drawn = hits; } // most taps change only what is picked, and the rest is slow to build
   document.getElementById('ring').innerHTML = ring;
   tags.querySelectorAll('.hit').forEach(b => { const on = String(b.dataset.id === ui.sel); if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on); });
-  tour(); if (document.fonts) document.fonts.ready.then(tour);
-  map.querySelector('.world').addEventListener('transitionend', tour, { once: true }); // ring the map only where it has zoomed to
-}
-const TOUR = [
-  ['.hit[data-act=plot]:not([data-id^=s]):not([data-id^=e])', 'Each building is a word family · tap it to see its words'],
-  ['.tsign', 'Master its words and it grows'],
-  ['.hit[data-act=plot][aria-label$=Damaged]', 'Miss a word and it cracks · a right answer mends it'],
-  ['path[data-act=fog]', 'Learn enough words and a fog lifts · tap one for a hint'],
-  ['#map', 'Drag to look around · pinch out to see the whole island'],
-];
-function tour() {
-  const app = document.getElementById('app'); if (!app) return;
-  app.querySelectorAll('.coach').forEach(e => e.remove());
-  const M = document.getElementById('map').getBoundingClientRect(), floor = document.getElementById('dock').getBoundingClientRect().top, seen = e => { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return x > M.left && x < M.right && y > M.top && y < floor; };
-  const steps = TOUR.map(([q, t]) => [[...document.querySelectorAll(q)].find(seen), t]).filter(x => x[0]); // a map thing counts only once it is on screen
-  if (ui.tour < 0 || ui.tour >= steps.length) return;
-  const [el, text] = steps[ui.tour], A = app.getBoundingClientRect(), r = el.getBoundingClientRect(), x = r.left - A.left - 6, y = r.top - A.top - 6, last = ui.tour === steps.length - 1;
-  const below = r.top - A.top < A.height / 2;
-  app.insertAdjacentHTML('beforeend', `<div class="coach" data-act="tnext" style="position:absolute;inset:0;z-index:20"></div>
-    <div class="coach" style="position:absolute;left:${x}px;top:${y}px;width:${r.width + 12}px;height:${r.height + 12}px;z-index:21;border:3px solid var(--g);border-radius:16px;box-shadow:0 0 0 9999px rgba(23,21,59,.6);pointer-events:none"></div>
-    <div class="coach card" role="dialog" aria-label="Village tour" style="position:absolute;left:16px;right:16px;${below ? 'top:' + Math.round(Math.min(r.bottom - A.top + 18, A.height - 190)) : 'bottom:' + Math.round(A.bottom - r.top + 18)}px;z-index:22;padding:16px;display:flex;flex-direction:column;gap:12px">
-      <div style="font-size:20px;line-height:26px;font-weight:800">${text}</div>
-      <div class="row"><span class="grow muted" style="font-size:14px;font-weight:700">${ui.tour + 1} of ${steps.length}</span><button class="btn mid blue" data-act="tnext" style="padding:0 22px">${last ? 'Got it' : 'Next'}</button></div></div>`);
-  app.querySelector('.coach .btn').focus();
 }
 const CHOOSE = '<button class="btn mid blue" data-act="choose" style="padding:0 14px;align-self:flex-start">Choose</button>';
 export function next({ state, data, today }) {
@@ -277,8 +248,6 @@ export function roots(name) {
 }
 export const act = {
   ...quillActs,
-  tour: ctx => { ui.sel = ''; ui.tour = 0; ui.at = null; update(ctx); },
-  tnext: ctx => { const b = document.querySelector('.coach .btn'); if (b && b.textContent !== 'Got it') ui.tour++; else { ui.tour = -1; ctx.state.toured = 1; ctx.save(); } tour(); },
   sail: ctx => { ui.isle = 1 - view(ctx).v.isle; ui.area = -1; ui.sel = ''; ui.at = null; update(ctx); },
   fog: (ctx, d) => { ui.words = ''; ui.sel = ui.hop = d.id; update(ctx); },
   choose: ctx => { const a = +ui.sel.slice(1); ctx.go('unlock', { n: ctx.state.areasDone, sel: ui.sel[0] === 'f' && choices(ctx.state, ctx.data).includes(a) ? a : -1 }); },

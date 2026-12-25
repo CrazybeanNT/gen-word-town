@@ -2097,16 +2097,12 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       }
     }
   });
-  test('village: the map alone, a ? on the first 3 days, and the tour on Stats after that', () => {
-    const st = store.migrate(JSON.parse(JSON.stringify(Object.assign(store.blank(), { xp: 7, toured: 1 })))), ctx = { state: st, data, today: T };
-    const visit = n => { ctx.p = {}; if (n) st.villageVisits = n; return Tn.render(ctx); }, help = h => h.includes('aria-label="How the village works"');
-    const first = visit(); assert.ok(help(first)); st.villageVisits = 3; assert.ok(help(Tn.render(ctx))); // drawn again on the same visit
-    st.villageDay = T; assert.ok(help(visit(3)), 'all of the third day'); ctx.today = T + 1; assert.ok(!help(visit(3))); ctx.today = T; delete st.villageDay; // old saves counted visits: that count goes on
+  test('village: the map alone, with no tour or help button, and an old save that counted visits still opens', () => {
+    const st = store.migrate(JSON.parse(JSON.stringify(Object.assign(store.blank(), { xp: 7, toured: 1, villageVisits: 1, villageDay: T })))), ctx = { state: st, data, today: T, p: {} };
+    const first = Tn.render(ctx);
     assert.ok(/id="info"[^>]* hidden/.test(first) && !/areas complete|data-act="view"|until area|lit windows|<h1/.test(first) && first.includes('data-act="quill"'));
-    assert.deepStrictEqual([visit(1), visit(2), visit(3), visit(9)].map(help), [true, true, false, false]);
+    assert.ok(![first, St.render(ctx)].some(h => /data-act="tour"|How the village works/.test(h)));
     assert.strictEqual(st.xp, 7);
-    assert.ok(St.render(ctx).includes('data-act="tour"'));
-    let went; St.act.tour({ go: (n, p) => { went = [n, p.tour]; } }); assert.deepStrictEqual(went, ['town', 1]);
   });
   test('data: the second island adds 1,000 words in 100 families of 10 and 20 areas, with no headword twice across both', () => {
     assert.deepStrictEqual([data40.words.length, data40.groups.length, data40.areas.length, data.areas.length], [2000, 200, 40, 20]);
