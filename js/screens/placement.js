@@ -1,7 +1,7 @@
-import { esc, ic, bar, fit, hear, autoBtn, WAVE } from '../ui.js?v=45';
-import { play, stop, unlock } from '../audio.js?v=45';
-import { createPlacement, nextItem, answer, result, applyResult } from '../placement.js?v=45';
-import { C } from '../constants.js?v=45';
+import { esc, ic, bar, fit, hear, autoBtn, WAVE } from '../ui.js?v=46';
+import { play, stop } from '../audio.js?v=46';
+import { createPlacement, nextItem, answer, result, applyResult } from '../placement.js?v=46';
+import { C } from '../constants.js?v=46';
 export const intro = {
   render: () => `<div class="scr">
     <div class="head" style="margin-top:auto"><div class="lbl">Word Town</div><h1 class="stamp" style="font-size:38px;line-height:46px">Find your level</h1></div>
@@ -10,7 +10,7 @@ export const intro = {
       <div style="font-size:15px;line-height:21px;font-weight:600" class="muted">Yes or no · it gets harder as you get them right</div></div>
     <div class="grid2 pb4" style="margin-top:auto"><button class="btn huge" data-act="skip">Skip</button><button class="btn huge blue" data-act="go">Start</button></div></div>`,
   act: {
-    go: ctx => { unlock(); ctx.place = { p: createPlacement() }; ctx.place.item = nextItem(ctx.place.p, ctx.data); ctx.go('place'); },
+    go: ctx => { ctx.place = { p: createPlacement() }; ctx.place.item = nextItem(ctx.place.p, ctx.data); ctx.go('place'); },
     skip: ctx => { ctx.state.placement = { level: 0, known: 0, skipped: true, day: ctx.today }; ctx.save(); ctx.go('home'); }
   }
 };

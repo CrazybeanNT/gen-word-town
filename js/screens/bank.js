@@ -1,9 +1,8 @@
-import { esc, ic, nav, hear } from '../ui.js?v=45';
-import { status, isMastered } from '../scheduler.js?v=45';
-import { streak } from '../streak.js?v=45';
-import { C } from '../constants.js?v=45';
-import { troubleWords, startTrouble } from '../session.js?v=45';
-import { unlock } from '../audio.js?v=45';
+import { esc, ic, nav, hear } from '../ui.js?v=46';
+import { status, isMastered } from '../scheduler.js?v=46';
+import { streak } from '../streak.js?v=46';
+import { C } from '../constants.js?v=46';
+import { troubleWords, startTrouble } from '../session.js?v=46';
 const ui = { tab: 'mastered', open: null, q: '' };
 const TABS = [['mastered', 'Mastered'], ['learning', 'Learning'], ['new', 'New']];
 export function openTab(t) { ui.tab = t; ui.open = null; ui.q = ''; } // from Home's counts: the whole tab, unfiltered
@@ -44,7 +43,7 @@ export function render(ctx) {
   </div>${nav('bank')}`;
 }
 export const act = {
-  trouble: ctx => { unlock(); ctx.run = startTrouble(ctx.state, ctx.data, ctx.today); ctx.go('play'); },
+  trouble: ctx => { ctx.run = startTrouble(ctx.state, ctx.data, ctx.today); ctx.go('play'); },
   btab: (ctx, d) => { ui.tab = d.t; ui.open = null; ctx.render(); },
   row: (ctx, d) => { ui.open = ui.open === d.w ? null : d.w; document.getElementById('rows').innerHTML = rows(ctx); }
 };

@@ -1,14 +1,13 @@
-import { esc, nav } from '../ui.js?v=45';
-import { scene, place, bname, light, clockMin, sunTimes, badge, epicName, live, hasOwn, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=45';
-import { ISLE, choices, fogRule } from '../village.js?v=45';
-import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=45';
-import { PEEK } from '../peek.js?v=45';
-import { status } from '../scheduler.js?v=45';
-import { unlock } from '../audio.js?v=45';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=45';
-import { C } from '../constants.js?v=45';
-import { pick } from '../fx.js?v=45';
-import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=45';
+import { esc, nav } from '../ui.js?v=46';
+import { scene, place, bname, light, clockMin, sunTimes, badge, epicName, live, hasOwn, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=46';
+import { ISLE, choices, fogRule } from '../village.js?v=46';
+import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=46';
+import { PEEK } from '../peek.js?v=46';
+import { status } from '../scheduler.js?v=46';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=46';
+import { C } from '../constants.js?v=46';
+import { pick } from '../fx.js?v=46';
+import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=46';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', tour: -1, at: null, isle: -1, visit: null, fresh: false, help: false }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; isle: the island sailed to, or -1 for the one being built on
 const far = state => state.open.some(a => a >= ISLE);
 const view = ctx => scene(ctx.state, ctx.data, ctx.today, far(ctx.state) && ui.isle >= 0 ? { isle: ui.isle } : {});
@@ -251,9 +250,9 @@ export const act = {
   sail: ctx => { ui.isle = 1 - view(ctx).v.isle; ui.area = -1; ui.sel = ''; ui.at = null; update(ctx); },
   fog: (ctx, d) => { ui.words = ''; ui.sel = ui.hop = d.id; update(ctx); },
   choose: ctx => { const a = +ui.sel.slice(1); ctx.go('unlock', { n: ctx.state.areasDone, sel: ui.sel[0] === 'f' && choices(ctx.state, ctx.data).includes(a) ? a : -1 }); },
-  repair: (ctx, d) => { unlock(); ctx.startSession(false, d.g); },
+  repair: (ctx, d) => { ctx.startSession(false, d.g); },
   words: (ctx, d) => { ui.words = ui.words === d.id ? '' : d.id; update(ctx); document.querySelector('.see').focus(); },
   plot: (ctx, d) => { if (ui.sel !== d.id) ui.words = ''; ui.sel = ui.hop = d.id; update(ctx); },
-  epic: (ctx, d) => { unlock(); ctx.startSession(false, null, +d.a); }
+  epic: (ctx, d) => { ctx.startSession(false, null, +d.a); }
 };
 export const resize = update;

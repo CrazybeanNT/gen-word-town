@@ -1167,6 +1167,37 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       assert.deepStrictEqual([made.length, made[0].closed, made[0].starts, made[1].starts], [2, 1, 6, 2]);
     } finally { Date.now = real; was.forEach(([k, p]) => p ? Object.defineProperty(G, k, p) : delete G[k]); }
   });
+  await test('sounds: taps and words mix with music; the session is set before any sound, and goes back to ambient after a word', async () => {
+    const G = globalThis, keys = ['AudioContext', 'localStorage', 'navigator', 'Audio', 'speechSynthesis', 'SpeechSynthesisUtterance', 'fetch'], was = keys.map(k => [k, Object.getOwnPropertyDescriptor(G, k)]);
+    const log = [], set = (k, value) => Object.defineProperty(G, k, { value, configurable: true, writable: true }), took = () => log.splice(0), tick = () => new Promise(r => setTimeout(r));
+    const param = () => ({ setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {} });
+    let type = 'auto', off = false, player, refuse = false, land;
+    const audioSession = { get type() { return type; }, set type(t) { if (t !== type) log.push(t); type = t; } }, iPhone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X)';
+    const fresh = f => import(pathToFileURL(path.join(__dirname, '..', 'js', f)).href + '?mix'); // its own copy of the module, loaded with the fakes in place
+    try {
+      set('navigator', { audioSession, userAgent: iPhone }); set('localStorage', { getItem: () => off ? 'off' : null, setItem() {} });
+      set('AudioContext', class { constructor() { log.push('context'); this.state = 'suspended'; this.currentTime = 0; } createGain() { return { gain: param(), connect() {} }; }
+        createOscillator() { return { frequency: param(), connect() {}, start() {}, stop() {} }; } resume() { log.push('resume'); this.state = 'running'; return Promise.resolve(); } close() { return Promise.resolve(); } });
+      set('Audio', class { constructor() { player = this; } play() { log.push(this.src.startsWith('data:') ? 'silent' : 'word'); return refuse ? Promise.reject(new Error('no')) : Promise.resolve(); } pause() { log.push('pause'); } });
+      set('SpeechSynthesisUtterance', class { constructor(t) { this.text = t; } }); set('speechSynthesis', { getVoices: () => [], addEventListener() {}, cancel() {}, speak(u) { log.push('say ' + u.text); } });
+      set('fetch', () => new Promise(r => { land = () => r({ ok: true, blob: async () => new Blob(['x'], { type: 'audio/mpeg' }) }); }));
+      const Sf = await fresh('sfx.js'); type = 'auto'; took();
+      off = true; Sf.play('tap'); assert.deepStrictEqual(took(), [], 'switched off');
+      off = false; set('navigator', { userAgent: iPhone }); Sf.play('tap'); assert.deepStrictEqual(took(), [], 'an old iPhone stays quiet');
+      set('navigator', { userAgent: 'Mozilla/5.0 (Macintosh) Safari', maxTouchPoints: 5 }); Sf.play('tap'); assert.deepStrictEqual(took(), [], 'an old iPad too');
+      set('navigator', { audioSession, userAgent: iPhone }); Sf.play('tap'); await tick(); assert.deepStrictEqual(took(), ['ambient', 'context', 'resume']);
+      Sf.play('tab'); assert.deepStrictEqual(took(), [], 'no silent clip, no speech, no new session');
+      type = 'auto'; const Au = await fresh('audio.js'); assert.deepStrictEqual(took(), ['ambient'], 'set as the app loads');
+      let then = 0; Au.play('w', false, 'w', () => { then++; }); assert.deepStrictEqual(took(), ['silent', 'say '], 'unlocked inside the tap, still ambient');
+      land(); await tick(); await tick(); assert.deepStrictEqual(took(), ['transient', 'word']);
+      Sf.play('tap'); assert.strictEqual(type, 'transient', 'a tap leaves the word alone');
+      player.onended(); assert.deepStrictEqual([took(), then], [['ambient'], 1]);
+      Au.play('w', false, 'w'); assert.deepStrictEqual(took(), ['transient', 'word']); Au.stop(); assert.deepStrictEqual(took(), ['pause', 'ambient']);
+      refuse = true; Au.play('w', false, 'w'); await tick(); assert.deepStrictEqual(took(), ['transient', 'word', 'ambient', 'say w']); refuse = false;
+      Au.play('v', false, 'v'); assert.deepStrictEqual(took(), [], 'unlocked once only'); Au.stop();
+      set('navigator', { userAgent: iPhone }); took(); Au.play('w', false, 'w'); assert.deepStrictEqual(took(), ['word'], 'words still play without sessions');
+    } finally { was.forEach(([k, p]) => p ? Object.defineProperty(G, k, p) : delete G[k]); }
+  });
   test('a right answer pops, a wrong one does not', () => {
     const w = data.words[0]; assert.ok(sheet({ ok: true, title: 'x', word: w }).includes('class="yay y')); assert.ok(!sheet({ ok: false, title: 'x', word: w }).includes('yay'));
   });

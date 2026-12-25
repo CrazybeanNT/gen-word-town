@@ -1,6 +1,7 @@
 // Button sounds, made in code: one small mallet voice for all of them, so they sound like one family.
-import { buildingInfo, isOpen } from './village.js?v=45';
-import { Grade } from './scheduler.js?v=45';
+import { buildingInfo, isOpen } from './village.js?v=46';
+import { Grade } from './scheduler.js?v=46';
+import { session } from './audio.js?v=46';
 // each note: [Hz, start, length, loudness], in seconds; an overtone gives it the wooden knock
 export const SOUNDS = {
   tap: { over: 3, notes: [[520, 0, 0.06, 0.15]] },
@@ -31,12 +32,16 @@ const KEY = 'wordtown.sound'; // on this phone, not in the save: a backup or a f
 export const isOn = () => { try { return localStorage.getItem(KEY) !== 'off'; } catch (e) { return true; } };
 export const setOn = on => { try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {} };
 
+// an iPhone or iPad too old for audio sessions would stop the music for a tap: no button sounds there
+const wouldInterrupt = () => !navigator.audioSession && (/iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
+
 let ac = null, last = null, asked = 0; // asked: when a sleeping context was first told to wake
 function drop() { const old = ac; ac = last = null; if (old) old.close().catch(() => {}); }
 export function play(kind) { // call from a tap: iOS starts sound only inside one
   const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
-  if (!kind || !AC || !isOn()) return;
+  if (!kind || !AC || !isOn() || wouldInterrupt()) return;
   try {
+    if (navigator.audioSession && navigator.audioSession.type !== 'transient') session('ambient'); // a word may still be playing
     const now = Date.now();
     if (ac && ac.state !== 'running' && asked && now - asked > 1000) drop(); // a call or another app took it and it will not wake
     if (!ac) { ac = new AC({ latencyHint: 'interactive' }); asked = 0; }
