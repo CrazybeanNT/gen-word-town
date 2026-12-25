@@ -97,6 +97,7 @@ ENV.P.valepoppy = function (g) { ln(g, [-4, 1, -5, -9]); ln(g, [3, 1, 4, -12]); 
 ENV.P.valebone = function (g) { add(g, '#FBF7EC', P(g, ['M', -10, 1, 'Q', -11, -8, -2, -9, 'Q', 4, -13, 8, -7, 'Q', 13, -1, 9, 2, 'z'])); add(g, 'sh', P(g, ['M', 3, -11, 'Q', 13, -6, 9, 2, 'L', 3, 2, 'z'])); };
 env('vale', { moves: true, isle: true, kind: 'water', ground: '#E9A79B', speck: '#D98D80',
   lines: ENV.LINES.I.concat([[[0, -0.36], [0.2, -0.16], [0.44, -0.1]], [[0, 0.36], [-0.2, 0.16], [-0.44, 0.1]]]), // side branches, like veins
+  spur: { 'u-': { p: [[-ENV.E, 0], [-0.86, 0.02], [-0.62, 0]], layers: [[INK, 26], ['#F6DCC6', 22]] }, 'u+': { p: [[ENV.E, 0], [0.86, -0.02], [0.62, 0]], layers: [[INK, 26], ['#F6DCC6', 22]] } }, // footpaths to the dry neighbours
   layers: [[INK, 30], ['#B03A2B', 26], ['#7FC4DD', 10]], flow: [[PAPER, 4.5, '4 26', 1.1]], // the stream beats
   props: [[0.86, -0.32, 'valepoppy'], [-0.34, -0.34, 'valepoppy'], [1.12, 0.34, 'valepoppy'], [-1.14, -0.3, 'valepoppy'], [-1.1, 0.3, 'valebone'], [0.32, 0.44, 'valebone'], [0.3, 1.1, 'valebone'], [-0.3, -1.08, 'bush']] });
 

@@ -122,7 +122,7 @@ ENV.P.plateaucypress = function (g) { ln(g, [0, 1, 0, -4]); add(g, '#3F6B45', P(
 ENV.P.plateauwall = function (g) { box(g, 0, 0, 13, 1.6, 3.6, '#E4D3A2'); top(g, 0, 0, 13, 1.6, 3.6, '#E4D3A2'); add(g, 'ln', pl(g, [-9, -2, -9, 1.5]) + pl(g, [-2, 1.8, -2, 5.3]) + pl(g, [5, 5.6, 5, 9.1])); };
 ENV.P.plateaugrass = function (g) { add(g, '#F0D77A', pg(g, [-6, 1, -5, -6, -2.5, -1, 0, -8, 2.5, -1, 5, -6, 6, 1])); };
 ENV.B.plateaudust = function () { return '<path d="M-6 -15h12M-4 -10h9M-3 -5h5M-1 0h2" fill="none" stroke="#F6E9BE" stroke-width="2.6" stroke-linecap="round"/>'; };
-env('plateau', { ground: '#CDAE4C', speck: '#B39538', shape: '-', hub: [0, 0, 30, 14],
+env('plateau', { ground: '#CDAE4C', speck: '#B39538', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], hub: [0, 0, 30, 14],
   layers: [[INK, 36], ['#EBD49C', 32], ['#C29F5C', 32, ' stroke-dasharray="1.5 11" stroke-linecap="butt"']], // ochre flags and their joints
   foot: { col: '#EBD49C', edge: 1, joints: '#C29F5C' }, bead: { kind: 'plateaudust', n: 3, dur: 30 },
   props: [[0.3, -1.05, 'plateaucypress'], [-0.3, 1.05, 'plateaucypress'], [-1.14, -0.36, 'plateaucypress'], [1.12, 0.4, 'plateauwall'], [-0.34, -0.42, 'plateauwall'], [0.34, 0.44, 'plateaugrass'], [1.14, -0.34, 'plateaugrass'], [-1.1, 0.36, 'plateaugrass']] });

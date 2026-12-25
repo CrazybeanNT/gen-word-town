@@ -71,9 +71,9 @@ def('trah', 'drawbridge', grow([1, 1, 1, 1], function (g, T, R, lit) {
   if (T > 1) { box(g, cx, cy, au, av, h, PAPER); archL(g, c, d0, d1, h * 0.42); teeth(g, cx, cy, au, av, h, PAPER); }
   else { [d0 - 2, d1 + 2].forEach(function (d) { box(g, px(d) + 2, py(d) - 2 * K, 2.4, 2.4, h, PAPER); top(g, px(d) + 2, py(d) - 2 * K, 2.4, 2.4, h, PAPER); }); add(g, DIRT, lq(g, c, d0 - 3, d1 + 3, h - 4, h - 1)); }
   if (T > 2) tower(au - 2);
-  var ox = -14, oy = -4, i, s = '';
-  add(g, '#B98A55', pg(g, [px(d0), py(d0), px(d1), py(d1), px(d1) + ox, py(d1) + oy + 2.5, px(d0) + ox, py(d0) + oy + 2.5])); add(g, DIRT, pg(g, [px(d0), py(d0), px(d1), py(d1), px(d1) + ox, py(d1) + oy, px(d0) + ox, py(d0) + oy])); // the deck, hauled half up over the ditch
-  for (i = 1; i < 4; i++) s += pl(g, [px(d0) + ox * i / 4, py(d0) + oy * i / 4, px(d1) + ox * i / 4, py(d1) + oy * i / 4]);
+  var ox = -4, oy = -12, i, s = '';
+  add(g, '#8A5A32', pg(g, [px(d0), py(d0), px(d1), py(d1), px(d1) + ox, py(d1) + oy + 2.5, px(d0) + ox, py(d0) + oy + 2.5])); add(g, '#B98A55', pg(g, [px(d0), py(d0), px(d1), py(d1), px(d1) + ox, py(d1) + oy, px(d0) + ox, py(d0) + oy])); // the deck, hauled half up over the ditch
+  i = (d0 + d1) / 2; s = pl(g, [px(i), py(i), px(i) + ox, py(i) + oy]); // one seam, lengthwise: more planks filled the deck with ink
   add(g, 'ln', s);
   var wy = py(au) - h - (T > 3 ? 12 : T > 2 ? 8 : 0), top0 = T > 2 ? wy : py(d0) - h + 3;
   g.q = 2;
@@ -86,23 +86,23 @@ def('pell', 'paddle steamer', function (g, T, R, lit) {
   at(g, 0, 0, [0.84, 0.92, 1, 1.06][T - 1], function (g) {
     var L = [14, 17, 19, 20][T - 1], av = 5, cx = -3, cy = 0, hh = 5, c = cor(cx, cy, L, av), tx = (c.Fx + c.Rx) / 2 + 8, ty = (c.Fy + c.Ry) / 2 + 8 * K, i;
     function on(t, z) { return [cx + t, cy + t * K - hh - (z || 0)]; }
-    function funnel(t) { var p = on(t, 5); cyl(g, p[0], p[1], 2.6, 2.6, 12, RED); add(g, 'k', el(g, p[0], p[1] - 12, 2.6, 2.6 * K) + pg(g, [p[0] - 2.6, p[1] - 9, p[0] + 2.6, p[1] - 9, p[0] + 2.6, p[1] - 12, p[0] - 2.6, p[1] - 12])); smoke(g, p[0] - 3, p[1] - 19); }
+    function funnel(t) { var p = on(t, 5); add(g, RED, pg(g, [p[0] - 2.6, p[1] + 0.7, p[0] + 2.6, p[1] + 0.7, p[0] + 2.6, p[1] - 9, p[0] - 2.6, p[1] - 9])); kind(g, 'w'); add(g, 'k', el(g, p[0], p[1] - 12, 2.6, 2.6 * K) + pg(g, [p[0] - 2.6, p[1] - 9, p[0] + 2.6, p[1] - 9, p[0] + 2.6, p[1] - 12, p[0] - 2.6, p[1] - 12])); smoke(g, p[0] - 3, p[1] - 19); }
     g.q = 1; add(g, WATER, P(g, ['M', -42, 5, 'Q', 0, -14, 44, 7, 'Q', 2, 27, -42, 5, 'z'])); add(g, 'p', pl(g, [-34, 10, -24, 10]) + pl(g, [20, 15, 32, 15])); g.q = 0;
-    box(g, cx, cy, L, av, hh, PAPER); add(g, RED, lq(g, c, 0, 2 * L, 0, 1.8));
-    add(g, PAPER, pg(g, [c.Fx, c.Fy, c.Fx, c.Fy - hh, c.Rx, c.Ry - hh, tx, ty - hh - 1, tx - 1.5, ty - 1])); kind(g, 'w'); add(g, 'sh', pg(g, [c.Rx, c.Ry - hh, tx, ty - hh - 1, tx - 1.5, ty - 1, (c.Fx + c.Rx) / 2, (c.Fy + c.Ry) / 2]));
-    top(g, cx, cy, L, av, hh, DIRT); add(g, DIRT, pg(g, [c.Fx, c.Fy - hh, c.Rx, c.Ry - hh, tx, ty - hh - 1]));
+    add(g, PAPER, lq(g, c, 0, 2 * L, 0, hh) + pg(g, [c.Fx, c.Fy, c.Fx, c.Fy - hh, c.Rx, c.Ry - hh, tx, ty - hh - 1, tx - 1.5, ty - 1])); kind(g, 'w'); add(g, RED, lq(g, c, 0, 2 * L, 0, 1.8)); add(g, 'sh', pg(g, [c.Rx, c.Ry - hh, tx, ty - hh - 1, tx - 1.5, ty - 1, (c.Fx + c.Rx) / 2, (c.Fy + c.Ry) / 2]));
+    add(g, DIRT, pg(g, [c.Lx, c.Ly - hh, c.Fx, c.Fy - hh, tx, ty - hh - 1, c.Rx, c.Ry - hh, c.Bx, c.By - hh])); kind(g, 't');
     var p = on(-2), b = [p[0], p[1], L - 6, av - 1.5];
     box(g, b[0], b[1], b[2], b[3], 5, PAPER); for (i = T > 1 ? 1 : 2; i < (T > 1 ? 4 : 3); i++) wl(g, b, i / 4, 1.5, 3, 2.5, lit); top(g, b[0], b[1], b[2], b[3], 5, T > 1 ? PAPER : R);
     if (T > 1) { p = on(-3, 5); b = [p[0], p[1], L - 10, av - 2.2]; box(g, b[0], b[1], b[2], b[3], 5, PAPER); wl(g, b, 0.3, 1.5, 3, 2.5, lit); wl(g, b, 0.7, 1.5, 3, 2.5, lit); top(g, b[0], b[1], b[2], b[3], 5, R); } // a second deck
     funnel(T > 1 ? -5 : -3); if (T > 2) funnel(1);
     if (T > 2) { p = on(L - 9, 5); box(g, p[0], p[1], 2.6, 2.6, 5, PAPER); wl(g, [p[0], p[1], 2.6, 2.6], 0.5, 1.5, 3, 2.5, lit); top(g, p[0], p[1], 2.6, 2.6, 5, BLUE); } // the wheelhouse
     var wx = c.Lx + L + 2, wy = c.Ly + (L + 2) * K - 2, r = [9, 10, 11, 11][T - 1]; // the wheel that pushes it, on the near side
-    add(g, DIRT, el(g, wx, wy, r * 0.9, r)); add(g, PAPER, el(g, wx, wy, r * 0.62, r * 0.7)); spokes(g, wx, wy, r * 0.9, r, 4, 0.5); add(g, 'k', el(g, wx, wy, 1.6, 1.8));
+    add(g, DIRT, el(g, wx, wy, r * 0.9, r)); add(g, PAPER, el(g, wx, wy, r * 0.62, r * 0.7)); spokes(g, wx, wy, r * 0.9, r, 4, 0.5);
     add(g, R, half(g, wx, wy - 2, r * 0.9 + 2.5, r + 2.5, 1)); kind(g, 'r');
     if (T > 3) { // bunting from stern to funnel to bow
-      g.q = 2; var a = on(-L + 1, 0), m = on(-5, 21), e = [tx - 2, ty - hh - 1], s = '';
+      g.q = 2; var a = on(-L + 1, 0), m = on(-5, 21), e = [tx - 2, ty - hh - 1], fl = ['', '', ''];
       ln(g, [a[0], a[1], a[0], a[1] - 12]); ln(g, [a[0], a[1] - 12, m[0], m[1], e[0], e[1]]);
-      [[a[0], a[1] - 12, m[0], m[1]], [m[0], m[1], e[0], e[1]]].forEach(function (q, j) { for (i = 1; i < 5; i++) { var x = q[0] + (q[2] - q[0]) * i / 5, y = q[1] + (q[3] - q[1]) * i / 5; add(g, [RED, YELLOW, BLUE][(i + j) % 3], pg(g, [x - 2, y, x + 2, y, x, y + 4.5])); } });
+      [[a[0], a[1] - 12, m[0], m[1]], [m[0], m[1], e[0], e[1]]].forEach(function (q, j) { for (i = 1; i < 5; i++) { var x = q[0] + (q[2] - q[0]) * i / 5, y = q[1] + (q[3] - q[1]) * i / 5; fl[(i + j) % 3] += pg(g, [x - 2, y, x + 2, y, x, y + 4.5]); } });
+      [RED, YELLOW, BLUE].forEach(function (col, k) { add(g, col, fl[k]); });
       g.q = 0;
     }
   });
@@ -284,6 +284,172 @@ epic(22, 'The Keystone Arch', 'Stones set, joined and shut fast: it has stood he
 
 })();
 
+// ---- art/island2/area-23.js
+(function () {
+// Area 23: the mind at work: feeling, believing, reckoning, remembering, warning.
+function uv(u, v) { return [u + v, (u - v) * K]; }
+function slab(g, x, y, a, b, h, col, tc) { box(g, x, y, a, b, h, col); top(g, x, y, a, b, h, tc || col); }
+function bowRoof(g, cx, cy, au, av, h, rh, col, cap) {
+  var c = cor(cx, cy - h, au, av), mx = (c.Fx + c.Rx) / 2, my = (c.Fy + c.Ry) / 2, tt = Math.min(0.9, (1 + av * K / rh) / 2), a = [c.Lx, c.Ly, c.Fx, c.Fy], b = [], t, p;
+  function q(t) { var u = 1 - t; return [u * u * c.Fx + 2 * u * t * mx + t * t * c.Rx, u * u * c.Fy + 2 * u * t * (my - 2 * rh) + t * t * c.Ry]; }
+  for (t = 1; t <= 4; t++) { p = q(tt * t / 4); a.push(p[0], p[1]); b.unshift(p[0] - 2 * au, p[1] - 2 * au * K); }
+  add(g, col, pg(g, a.concat(b))); kind(g, 'r');
+  add(g, cap, P(g, ['M', c.Fx, c.Fy, 'Q', mx, my - 2 * rh, c.Rx, c.Ry, 'z'])); kind(g, 'w');
+}
+function cog(g, x, y, r, n, ph, col) { var a = [], i; for (i = 0; i < 4 * n; i++) { var rr = i % 4 < 2 ? r : r * 0.72, t = (i / (4 * n) + ph / n) * 2 * Math.PI; a.push(x + rr * Math.cos(t), y + rr * Math.sin(t)); } add(g, col, pg(g, a)); add(g, 'k', el(g, x, y, r * 0.25, r * 0.25)); }
+
+def('sent', 'sentry box', grow([1.15, 1.08, 1, 0.96], function (g, T, R, lit) {
+  function sentry(x, y, h, col) {
+    var a = 5.5, c = cor(x, y, a, a), s = rq(g, c, 1.2, 4, 0, h) + rq(g, c, 7, 9.8, 0, h);
+    box(g, x, y, a, a, h, PAPER); add(g, R, s); add(g, R, lq(g, c, 0, 1.7, 0, h) + lq(g, c, 9.3, 11, 0, h));
+    archL(g, c, 2.6, 8.4, h - 10);
+    g.q = 1; at(g, c.Lx + 5.5, c.Ly + 5.5 * K + 0.5, 0.82, function (g) { person(g, col); }); g.q = 0;
+    hip(g, x, y, a, a, h, 10, R, 1.8); g.q = 2; disc(g, YELLOW, x, y - h - 10.5, 1.7);
+    ln(g, [c.Lx + 1, c.Ly + 4, c.Lx - 4, c.Ly - h - 3]); add(g, MUTED, pg(g, [c.Lx - 6, c.Ly - h - 2, c.Lx - 2.4, c.Ly - h - 2.6, c.Lx - 4.8, c.Ly - h - 9])); g.q = 0;
+  }
+  var x0 = T > 1 ? -14 : 0, y0 = T > 1 ? 3 : 3, bx = x0 + 9, by = y0 + 6, L = 26, i;
+  if (T > 3) { // the watch platform stands behind, above both boxes
+    var c = cor(8, -14, 6, 6);
+    add(g, 'ln', pl(g, [c.Bx, c.By, c.Bx, c.By - 26]) + pl(g, [c.Lx - 2, c.Ly, c.Lx, c.Ly - 26]) + pl(g, [c.Rx + 2, c.Ry, c.Rx, c.Ry - 26]) + pl(g, [c.Fx, c.Fy + 1, c.Fx, c.Fy - 26]));
+    slab(g, 8, -40, 8, 8, 2.5, DIRT); lift(g, -28.5);
+    shelter(g, 8, -14, 7.5, 7.5, 11, R);
+    lantern(g, 8 - 13, -14 - 11, lit); lift(g, 28.5);
+  }
+  if (T > 2) sentry(x0 + L + 4, y0 - L * K - 3, 21, RED);
+  sentry(x0, y0, T > 1 ? 23 : 24, BLUE);
+  if (T > 1) { // the barrier across the way
+    g.q = 2; slab(g, bx, by, 1.8, 1.8, 9, MUTED);
+    for (i = 0; i < 4; i++) add(g, i % 2 ? PAPER : R, pg(g, [bx + L * i / 4, by - 9 - L * K * i / 4, bx + L * (i + 1) / 4, by - 9 - L * K * (i + 1) / 4, bx + L * (i + 1) / 4, by - 12.6 - L * K * (i + 1) / 4, bx + L * i / 4, by - 12.6 - L * K * i / 4]));
+    ln(g, [bx + L - 1, by - L * K + 1, bx + L - 1, by - L * K - 8]); g.q = 0;
+  }
+}));
+
+def('cred', 'fortune-teller\'s wagon', grow([1.05, 1.1, 1.1, 1.1], function (g, T, R, lit) {
+  var au = 12, av = 6.5, z = 5, h = 11, rh = 8, y = 2 - z, b = [0, y, au, av], c = cor(0, y, au, av), mx = c.Lx + au, my = c.Ly + au * K, ex = (c.Fx + c.Rx) / 2, ey = (c.Fy + c.Ry) / 2, d, p;
+  function wheel(d0, r) { var x = c.Lx + d0 - 1.5, yy = c.Ly + d0 * K + z - r + 2; add(g, YELLOW, el(g, x, yy, r * 0.82, r)); add(g, R, el(g, x, yy, r * 0.42, r * 0.52)); add(g, 'k', el(g, x, yy, 1.1, 1.3)); }
+  g.q = 2; ln(g, [c.Lx + 1, c.Ly + z - 3, c.Lx - 10, c.Ly + z + 2]); g.q = 0;
+  box(g, 0, y, au, av, h, TREE);
+  add(g, YELLOW, lq(g, c, 0, 2 * au, 0, 1.8)); if (T > 1) add(g, YELLOW, lq(g, c, 0, 2 * au, h - 1.8, h) + rq(g, c, 0, 2 * av, h - 1.8, h));
+  wl(g, b, 0.5, 3.6, 8, 6, lit);
+  d = el(g, mx, my - 6.2, 2.4, 2.4); add(g, '#BFE0FF', d); add(g, 'k', pg(g, [mx - 2.2, my - 3.4, mx + 2.2, my - 3.4 + 0.5, mx + 2.6, my - 2.4, mx - 2.6, my - 2.9])); if (lit) g.lit += d;
+  if (T > 2) { g.q = 2; star(g, YELLOW, c.Lx + 4, c.Ly + 4 * K - 6, 2.8, 1.2, 5); star(g, YELLOW, c.Fx - 4, c.Fy - 4 * K - 6, 2.8, 1.2, 5); g.q = 0; }
+  wr(g, b, 0.5, 0, 5, 9);
+  bowRoof(g, 0, y, au, av, h, rh, R, T > 1 ? YELLOW : PAPER);
+  if (T > 1) { g.q = 2; ln(g, [-5, y - h - rh - 1, -5, y - h - rh - 8]); smoke(g, -7, y - h - rh - 12); g.q = 0; }
+  if (T > 1) { p = [ex + 3, ey + z + 3 * K]; slab(g, p[0], p[1] - 1, 2.4, 3.2, 3.4, DIRT); slab(g, p[0] + 4, p[1] - 1 + 4 * K, 2.4, 3.2, 1.6, DIRT); }
+  wheel(5.5, T > 2 ? 6 : 5.4); wheel(2 * au - 4.5, T > 2 ? 6 : 5.4);
+  if (T > 2) { // star banners strung from the roof to a pole
+    g.q = 2; var px = c.Rx + 9, py = c.Ry + z + 2, tx = au - 2, ty = y + (au - 2) * K - h - rh + 1;
+    ln(g, [px, py, px, py - 30]); ln(g, [tx, ty, px, py - 30]);
+    [0.25, 0.5, 0.75].forEach(function (f, i) { var x = tx + (px - tx) * f, yy = ty + (py - 30 - ty) * f; add(g, [BLUE, YELLOW, BLUE][i], pg(g, [x - 2.6, yy - 0.6, x + 2.6, yy + 0.6, x, yy + 6.5])); });
+    add(g, YELLOW, P(g, ['M', px, py - 39, 'Q', px + 8, py - 34.5, px, py - 30, 'Q', px + 3.4, py - 34.5, px, py - 39, 'z'])); g.q = 0;
+  }
+  if (T > 3) { g.q = 2; p = [0, y - h - rh + 1]; add(g, MUTED, pg(g, [p[0] - 2.4, p[1], p[0] + 2.4, p[1], p[0] + 1.6, p[1] - 3, p[0] - 1.6, p[1] - 3])); d = el(g, p[0], p[1] - 6.4, 3.6, 3.6); add(g, YELLOW, d); g.lit += d; g.on = (g.on || '') + d; g.q = 0; }
+}));
+
+def('put', 'abacus hall', grow([1, 1, 1, 1], function (g, T, R, lit) {
+  var au = [12, 13, 15, 15][T - 1], av = 3, n = T + 2, gap = 7.5, h = n * gap + 5, W = '#8A5A3C', COL = [RED, BLUE, YELLOW, TREE], i, j, p;
+  function on(d, z) { return [d - au, (d - au) * K - z]; }
+  function post(d) { var q = on(d, 3); add(g, W, pg(g, [q[0] - 1.8, q[1], q[0] + 1.8, q[1], q[0] + 1.8, q[1] - h, q[0] - 1.8, q[1] - h])); kind(g, 'w'); }
+  slab(g, 0, 0, au + 2, av + 2.5, 3, DIRT);
+  post(1.5);
+  if (T > 2) { p = on(au, 0); g.q = 2; ln(g, [p[0], p[1] - 3, p[0], p[1] - h - 3]); g.q = 0; }
+  g.q = 2;
+  for (i = n - 1; i >= 0; i--) { // each rod's beads are pushed to its two ends, a different sum on every rod
+    var z = 3 + 5.5 + i * gap, a = on(2, z), e = on(2 * au - 2, z), k = 1 + (i * 2 + 1) % 4, s = '', m = T > 2 ? 5 : 4;
+    ln(g, [a[0], a[1], e[0], e[1]]);
+    for (j = 0; j < m; j++) { p = on(j < k ? 5 + j * 3.8 : 2 * au - 5 - (m - 1 - j) * 3.8, z); s += el(g, p[0], p[1], 2, 3.1); }
+    add(g, COL[i % 4], s);
+  }
+  g.q = 0;
+  post(2 * au - 1.5);
+  slab(g, 0, -3 - h, au, av, 3, W);
+  if (T > 1) { g.q = 2; disc(g, YELLOW, on(1.5, 0)[0], on(1.5, 0)[1] - h - 8.5, 2.2); disc(g, YELLOW, on(2 * au - 1.5, 0)[0], on(2 * au - 1.5, 0)[1] - h - 8.5, 2.2); g.q = 0; }
+  if (T > 3) gable(g, 0, -3, au, av + 2, h + 3, 7, R, W, 2);
+  if (T > 1) { g.q = 1; at(g, -au - 9, 4, 0.9, function (g) { person(g, BLUE); }); g.q = 2; ln(g, [-au - 6.5, -3, -au + 1, -9]); g.q = 0; }
+}));
+
+def('memor', 'elephant house', grow([1.1, 1.1, 1.08, 1.02], function (g, T, R, lit) {
+  var E = '#B9B4AE', D = '#8F8AA3', au = 11, av = 8, h = 22, cx = -6, cy = -2, c = cor(cx, cy, au, av), hu = au + 4.5, hx = cx + hu, hy = cy + hu * K, hz = 7, hh = 15, hc = cor(hx, hy - hz, 6, 5.5), mx = (hc.Fx + hc.Rx) / 2, my = (hc.Fy + hc.Ry) / 2 - 5, d;
+  g.q = 2; ln(g, [c.Lx, c.Ly - h + 4, c.Lx - 4, c.Ly - h + 13]); g.q = 0;
+  box(g, cx, cy, au, av, h, E);
+  d = archL(g, c, 5, 2 * au - 6, 7); if (lit) g.lit += d; // the door is the gap between its legs
+  add(g, 'k', rq(g, c, 4.5, 2 * av - 4.5, 0, 7));
+  top(g, cx, cy, au, av, h, E);
+  if (T > 1) { add(g, R, lq(g, c, 6, 2 * au - 6, h - 7, h)); add(g, R, pg(g, [c.Lx + 6, c.Ly + 6 * K - h, c.Lx + 2 * au - 6, c.Ly + (2 * au - 6) * K - h, c.Lx + 2 * au - 6 + 2 * av, c.Ly + (2 * au - 6 - 2 * av) * K - h, c.Lx + 6 + 2 * av, c.Ly + (6 - 2 * av) * K - h])); kind(g, 't'); add(g, YELLOW, lq(g, c, 6, 2 * au - 6, h - 8.6, h - 7)); }
+  if (T > 2) { // the howdah on its back
+    slab(g, cx, cy - h, 6.5, 5.5, 3.5, YELLOW); lift(g, -h - 3.5); shelter(g, cx, cy, 6.5, 5.5, 9, R); lift(g, h + 3.5);
+  }
+  box(g, hx, hy - hz, 6, 5.5, hh, E); top(g, hx, hy - hz, 6, 5.5, hh, E);
+  add(g, D, el(g, hc.Lx + 2, hc.Ly + 2 * K - hh * 0.5, 5.6, 8.5)); add(g, 'k', el(g, hc.Lx + 10, hc.Ly + 10 * K - hh * 0.62, 1.3, 1.5));
+  if (T > 3) { // the trunk is raised and plays a fountain
+    add(g, E, P(g, ['M', mx - 3.5, my + 3, 'L', mx + 4, my + 1, 'Q', mx + 12, my - 1, mx + 12, my - 19, 'L', mx + 7.5, my - 19, 'Q', mx + 7.5, my - 6, mx - 3.5, my - 4, 'z'])); kind(g, 'w');
+    g.q = 1; add(g, WATER, el(g, mx + 17, my + 18, 9, 4.5)); g.q = 2;
+    add(g, 'ln', P(g, ['M', mx + 9.7, my - 21, 'Q', mx + 12, my - 34, mx + 17, my + 14]) + P(g, ['M', mx + 9.7, my - 21, 'Q', mx + 20, my - 30, mx + 22, my + 15]));
+    add(g, WATER, el(g, mx + 9.7, my - 23, 2.4, 3) + el(g, mx + 15, my - 26, 1.8, 2.2)); g.q = 0;
+  } else { add(g, E, P(g, ['M', mx - 3.5, my - 5, 'L', mx + 3.5, my - 7, 'Q', mx + 5, my + 8, mx + 10, my + 11, 'L', mx + 7, my + 14.5, 'Q', mx - 2, my + 11, mx - 3.5, my - 5, 'z'])); kind(g, 'w'); }
+  add(g, PAPER, P(g, ['M', mx - 6.5, my + 1, 'L', mx - 3.4, my, 'Q', mx - 4, my + 8, mx - 10.5, my + 11.5, 'Q', mx - 7, my + 6, mx - 6.5, my + 1, 'z']) + P(g, ['M', mx + 4, my - 2.6, 'L', mx + 7, my - 3.8, 'Q', mx + 9, my + 3, mx + 15, my + 4.5, 'Q', mx + 6, my + 5, mx + 4, my - 2.6, 'z']));
+}));
+
+def('mon', 'storm-flag mast', grow([1, 1, 1, 1], function (g, T, R, lit) {
+  var m = [42, 54, 64, 72][T - 1], yd = [12, 14, 16, 18][T - 1], t = -5 - m, yz = -5 - m * 0.68, d;
+  function cone(x, y, up) { ln(g, [x, y, x, y + 2]); add(g, 'k', up ? pg(g, [x - 4, y + 10, x + 4, y + 10, x, y + 2]) : pg(g, [x - 4, y + 2, x + 4, y + 2, x, y + 10])); return y + 10; }
+  function sq(x, y) { add(g, RED, pg(g, [x, y, x + 11, y + 1.2, x + 11, y + 10.2, x, y + 9])); add(g, 'k', pg(g, [x + 3.5, y + 3.4, x + 7.5, y + 3.9, x + 7.5, y + 7.3, x + 3.5, y + 6.8])); }
+  if (T > 3) cab(g, 17, 6, 7, 6, 11, R, lit, 'g'); // the keeper's hut
+  cyl(g, 0, 2, 8, 6.5, 6, '#B9B4AE'); add(g, '#B9B4AE', el(g, 0, -4, 6.5, 6.5 * K)); kind(g, 't');
+  g.q = 2;
+  add(g, 'ln', pl(g, [-yd - 6, 7, 0, t + 8]) + pl(g, [yd + 6, 7, 0, t + 8]));
+  add(g, PAPER, pg(g, [-1.9, -4, 1.9, -4, 1.1, t, -1.1, t]));
+  add(g, MUTED, pg(g, [-yd, yz - 1.3, yd, yz - 1.3, yd, yz + 1.3, -yd, yz + 1.3]));
+  sq(1.4, t + 1.5);
+  d = cone(-yd + 3, yz + 1.3, 1); if (T > 1) cone(-yd + 3, d, 0);
+  ln(g, [yd - 3, yz + 1.3, yd - 3, yz + 4]); add(g, 'k', el(g, yd - 3, yz + 8, 4, 4));
+  if (T > 1) { sq(-12.4, t + 1.5); cone(yd - 3, yz + 12, 1); }
+  if (T > 2) { // a second yard, and the night lamp at the masthead
+    var y2 = yz + 20; add(g, MUTED, pg(g, [-yd + 5, y2 - 1.2, yd - 5, y2 - 1.2, yd - 5, y2 + 1.2, -yd + 5, y2 + 1.2]));
+    add(g, YELLOW, pg(g, [2, y2 + 1.2, 9, y2 + 1.2, 5.5, y2 + 13])); add(g, BLUE, pg(g, [-9, y2 + 1.2, -2, y2 + 1.2, -5.5, y2 + 13]));
+    d = el(g, 0, t - 3, 3.2, 3.2); add(g, YELLOW, d); g.lit += d; g.on = (g.on || '') + d;
+  }
+  if (T > 3) { cone(-yd + 9, yz + 1.3, 0); cone(yd - 9, yz + 1.3, 0); }
+  g.q = 0;
+}));
+
+ENV.P.spinneybirch = function (g) { add(g, PAPER, pg(g, [-2, 1, 2, 1, 1.3, -20, -1.3, -20])); add(g, 'ln', pl(g, [-1.8, -5, 0.4, -5]) + pl(g, [-0.3, -12, 1.5, -12])); add(g, '#BFD96A', el(g, -5, -22, 6, 6) + el(g, 5, -23, 6, 6) + el(g, 0, -29, 8, 8)); };
+ENV.P.spinneylamp = function (g) { ENV.P.spinneybirch(g); ln(g, [7, -20, 7, -15]); var d = el(g, 7, -12.4, 2.5, 2.9); add(g, YELLOW, d); g.lit += d; };
+ENV.P.spinneystone = function (g) { add(g, '#D8D2C8', el(g, 0, -4.5, 6.5, 5)); add(g, '#D8D2C8', el(g, 8, -2.5, 3.6, 2.8)); };
+env('spinney', { ground: '#7FB08F', speck: '#EDE6B0', hub: [0, 0, 26, 12], glow: true,
+  lines: [[[0.04, -ENV.E], [-0.07, -0.72], [0.07, -0.36], [0, 0], [-0.07, 0.36], [0.07, 0.72], [-0.02, ENV.E]]].concat(ENV.LINES['-']), arms: ['v-', 'v+'], only: ['u-', 'u+'],
+  layers: [[INK, 28], ['#EFE3B4', 24], ['#CDB96F', 24, ' stroke-dasharray="2 11" stroke-linecap="round"']], // a leaf-strewn path
+  foot: { col: '#EFE3B4', edge: 1 }, bead: { kind: 'firefly', n: 6, dur: 26 },
+  props: [[0.3, -1.04, 'spinneybirch'], [-0.3, 1.04, 'spinneylamp'], [0.32, 0.42, 'spinneystone'], [-1.1, -0.32, 'spinneylamp'], [1.1, 0.36, 'spinneybirch'], [-0.32, -0.4, 'spinneybirch'], [-0.36, 0.38, 'spinneystone'], [1.14, -0.3, 'spinneylamp'], [0.34, -0.36, 'spinneystone']] });
+
+epic(23, 'The Thinking Cap', 'Set on the spinney, it feels, believes, reckons, remembers and warns', EK.AT_R, function (g, c, dark, id) {
+  var R0 = 32, H = 112, i, s = '', beads = [RED, YELLOW, PAPER, TREE];
+  function rad(z) { return R0 - (R0 - 3) * z / H; }
+  function porthole(z, r, x, name, sec) {
+    var d = el(g, x, -4 - z, r, r); add(g, 'k', d);
+    EK.frames(g, dark, id + name, 3, sec, function (h, p) { cog(h, x - r * 0.2, -4 - z + r * 0.12, r * 0.66, 5, p, c(YELLOW)); });
+    add(g, 'ln', d); EK.light(g, dark, d);
+  }
+  [0, -4].forEach(function (y) { var a = [], k; for (k = 0; k < 16; k++) a.push(42 * Math.cos(k * Math.PI / 8), y + 42 * K * Math.sin(k * Math.PI / 8)); add(g, c(MUTED), pg(g, a)); });
+  cyl(g, 0, -4, R0, 3, H, c(BLUE)); band(g, 0, -4, R0, rad(9), 9, c(RED));
+  for (i = 0; i < 7; i++) { var t = Math.PI * (0.12 + 0.76 * i / 6), x = (R0 - 1) * Math.cos(t), y = -8.5 + (R0 - 1) * K * Math.sin(t); add(g, c(beads[i % 4]), el(g, x, y, 2.6, 3.4)); } // beads strung round the band
+  add(g, 'k', pg(g, [-19, 8.5, -11, 12.5, -11, 1.5, -15, -3.5, -19, -2.5]));
+  porthole(30, 9.5, 2, 'a', 2.4); porthole(60, 6.5, -1, 'b', 1.6);
+  add(g, c(PAPER), P(g, ['M', -5.5, -90, 'Q', 0, -95.5, 5.5, -90, 'Q', 0, -84.5, -5.5, -90, 'z'])); add(g, 'k', el(g, 0, -90, 2, 2.4)); // an eye that feels what is coming
+  EK.star(g, c(YELLOW), -15, -38, 4.5, 1.9, 5); EK.star(g, c(YELLOW), 13, -52, 3.6, 1.5, 5); EK.star(g, c(YELLOW), 16, -20, 3.6, 1.5, 5);
+  add(g, c(BLUE), el(g, 0, -4 - H, 3, 3 * K + 1));
+  ln(g, [0, -4 - H, 0, -4 - H - 14]); add(g, c(RED), pg(g, [0, -4 - H - 14, 12, -4 - H - 10.5, 0, -4 - H - 7]));
+  var bulb = el(g, 22, -4 - H + 33, 3.4, 4);
+  EK.sway(g, dark, id + 't', 3.4, 6, function (h) {
+    add(h, 'ln', P(h, ['M', 0, -4 - H, 'Q', 20, -4 - H - 6, 22, -4 - H + 14])); add(h, c(PAPER), el(h, 22, -4 - H + 15.5, 2.6, 2.2)); // a knot, so as not to forget
+    add(h, c(YELLOW), pg(h, [19.6, -4 - H + 17.5, 24.4, -4 - H + 17.5, 26.5, -4 - H + 30, 17.5, -4 - H + 30])); add(h, c(YELLOW), el(h, 22, -4 - H + 33, 3.4, 4));
+  });
+  EK.light(g, dark, bulb);
+});
+
+})();
+
 // ---- art/island2/area-24.js
 (function () {
 function feather(g, x0, y0, x1, y1, w, col) { // a quill: nib at (x0, y0), tip of the plume at (x1, y1)
@@ -382,6 +548,7 @@ ENV.P.estuarybottle = function (g) { add(g, '#BFE3D8', pg(g, [-7, -1, 3, -5, 5, 
 ENV.B.paperboat = function (i) { return '<path d="M-8 -3h16l-4 5h-8z" fill="' + PAPER + '"/><path d="M0 -3v-9l6 9z" fill="' + [PAPER, '#FBE9A8', '#F6C9C0'][i % 3] + '"/>'; };
 env('estuary', { moves: true, isle: true, kind: 'water', ground: '#E9DDB4', speck: '#D8C994',
   lines: [[[0.04, -ENV.E], [0.2, -1.0], [-0.2, -0.7], [0.2, -0.36], [0, 0], [-0.2, 0.36], [0.2, 0.7], [-0.2, 1.0], [-0.04, ENV.E]]], // a channel that curls like a line of handwriting
+  spur: { 'u+': { p: [[ENV.E, 0], [0.8, 0.02], [0.52, 0]], layers: [[INK, 26], ['#C9A46E', 22]] } }, // a footpath from the dry side
   layers: [[INK, 28], ['#2B3F7A', 24], ['#4563A8', 9]], flow: [[PAPER, 2.5, '9 21', 4]], bead: { kind: 'paperboat', n: 4, dur: 30 },
   props: [[0.86, -0.3, 'estuaryquills'], [-0.44, 0.06, 'estuaryquills'], [-1.1, 0.3, 'estuaryquills'], [0.44, 0.06, 'reeds'], [1.14, 0.36, 'estuarybank'], [-0.42, -0.2, 'estuarybank'], [-1.14, -0.3, 'estuarybottle'], [0.36, 1.12, 'reeds']] });
 
@@ -511,6 +678,7 @@ ENV.P.valepoppy = function (g) { ln(g, [-4, 1, -5, -9]); ln(g, [3, 1, 4, -12]); 
 ENV.P.valebone = function (g) { add(g, '#FBF7EC', P(g, ['M', -10, 1, 'Q', -11, -8, -2, -9, 'Q', 4, -13, 8, -7, 'Q', 13, -1, 9, 2, 'z'])); add(g, 'sh', P(g, ['M', 3, -11, 'Q', 13, -6, 9, 2, 'L', 3, 2, 'z'])); };
 env('vale', { moves: true, isle: true, kind: 'water', ground: '#E9A79B', speck: '#D98D80',
   lines: ENV.LINES.I.concat([[[0, -0.36], [0.2, -0.16], [0.44, -0.1]], [[0, 0.36], [-0.2, 0.16], [-0.44, 0.1]]]), // side branches, like veins
+  spur: { 'u-': { p: [[-ENV.E, 0], [-0.86, 0.02], [-0.62, 0]], layers: [[INK, 26], ['#F6DCC6', 22]] }, 'u+': { p: [[ENV.E, 0], [0.86, -0.02], [0.62, 0]], layers: [[INK, 26], ['#F6DCC6', 22]] } }, // footpaths to the dry neighbours
   layers: [[INK, 30], ['#B03A2B', 26], ['#7FC4DD', 10]], flow: [[PAPER, 4.5, '4 26', 1.1]], // the stream beats
   props: [[0.86, -0.32, 'valepoppy'], [-0.34, -0.34, 'valepoppy'], [1.12, 0.34, 'valepoppy'], [-1.14, -0.3, 'valepoppy'], [-1.1, 0.3, 'valebone'], [0.32, 0.44, 'valebone'], [0.3, 1.1, 'valebone'], [-0.3, -1.08, 'bush']] });
 
@@ -773,9 +941,9 @@ def('prim', 'winner\'s podium', grow([1, 1, 1, 1], function (g, T, R, lit) {
 ENV.P.dunespost = function (g) { add(g, '#7A5A46', pg(g, [-2, 1, 2, 1, 1, -12, -3, -11]) + pg(g, [6, 2, 10, 2, 11, -6, 7, -7])); add(g, '#F8D4AC', P(g, ['M', -9, 2, 'Q', 2, -5, 14, 2, 'z'])); };
 ENV.P.dunesshoot = function (g) { add(g, '#5CC46A', P(g, ['M', -1, 1, 'Q', -6, -6, -7, -11, 'Q', -2, -8, 0, -2, 'Q', 2, -9, 7, -12, 'Q', 6, -5, 1, 1, 'z'])); };
 ENV.P.dunescrest = function (g) { add(g, '#F8D4AC', P(g, ['M', -16, 3, 'Q', -6, -12, 4, -6, 'Q', 10, -3, 16, 3, 'z'])); add(g, 'ln', P(g, ['M', -8, 0, 'Q', -2, -5, 4, -6])); };
-env('dunes', { moves: true, isle: true, ground: '#F3B98D', speck: '#E2A275', lines: [[[-ENV.E, 0.1], [-0.75, -0.12], [-0.35, 0.1], [0, 0], [0.35, -0.1], [0.75, 0.12], [ENV.E, -0.05]]],
+env('dunes', { moves: true, isle: true, ground: '#F3B98D', speck: '#E2A275', lines: [[[-ENV.E, 0.02], [-0.75, -0.12], [-0.35, 0.1], [0, 0], [0.35, -0.1], [0.75, 0.12], [ENV.E, -0.05]]].concat(ENV.LINES.I), arms: ['u-', 'u+'], only: ['v-', 'v+'],
   layers: [[INK, 30], ['#FBDDB8', 26], ['#EFA869', 26, ' stroke-dasharray="2 9" stroke-linecap="butt"']], flow: [[PAPER, 3, '9 24', 7]], // a pale wind-rippled crest, sand trickling along it
-  props: [[0.3, 1.08, 'dunescrest'], [-0.3, -1.08, 'dunescrest'], [1.12, -0.36, 'dunescrest'], [-0.34, 0.4, 'reeds'], [0.36, -0.38, 'reeds'], [-1.1, 0.4, 'reeds'], [0.34, 0.4, 'dunespost'], [-1.12, -0.36, 'dunespost'], [-0.36, -0.4, 'dunesshoot'], [1.1, 0.4, 'dunesshoot'], [0.02, 1.1, 'dunesshoot']] });
+  props: [[0.3, 1.08, 'dunescrest'], [-0.3, -1.08, 'dunescrest'], [1.12, -0.36, 'dunescrest'], [-0.34, 0.4, 'reeds'], [0.36, -0.38, 'reeds'], [-1.1, 0.4, 'reeds'], [0.34, 0.4, 'dunespost'], [-1.12, -0.36, 'dunespost'], [-0.36, -0.4, 'dunesshoot'], [1.1, 0.4, 'dunesshoot'], [-0.34, 1.1, 'dunesshoot']] });
 
 epic(27, 'The Phoenix Roost', 'Old at dusk, new at dawn: it burns down and rises first thing every day', EK.AT_R, function (g, c, dark, id) {
   var i, y = -10, FIRE = '#FF6A1A', d;
@@ -967,6 +1135,134 @@ epic(28, 'The Domino Stair', 'One pip, two pips, doubles for equals, from the le
 
 })();
 
+// ---- art/island2/area-29.js
+(function () {
+// Area 29: who rules: king, law, lord, power, citizen.
+var STONE = '#B9B4AE', PALE = '#E4DFD6', PURPLE = '#6B3FA0', BRICK = '#C8704E';
+function zapPath(g, x, y, s) { return pg(g, [x + 2 * s, y - 10 * s, x - 4 * s, y - 1 * s, x - 0.5 * s, y - 1 * s, x - 2.5 * s, y + 7 * s, x + 4.5 * s, y - 3.5 * s, x + 1 * s, y - 3.5 * s, x + 4.5 * s, y - 10 * s]); }
+function slit(g, x, y, lit) { var d = pg(g, [x - 1.3, y, x + 1.3, y, x + 1.3, y - 5.5, x - 1.3, y - 5.5]); add(g, 'k', d); if (lit) g.lit += d; }
+
+def('reg', 'sceptre spire', grow([1, 1, 1, 1], function (g, T, R, lit) {
+  var h = [44, 52, 58, 60][T - 1], z0 = T > 3 ? 15 : 4, gilt = T > 2, y, i;
+  if (T > 3) { // the guard room it stands on
+    cyl(g, 0, 0, 12, 11, z0, PAPER); cwin(g, 0, 0, 11.4, 6, 3, 3.5, 5, lit); var d = pg(g, [-2.8, 12 * K, 2.8, 12 * K, 2.8, 12 * K - 9, -2.8, 12 * K - 9]); add(g, 'k', d);
+    cyl(g, 0, -z0, 12.5, 12.5, 3, R); add(g, R, el(g, 0, -z0 - 3, 12.5, 12.5 * K)); z0 += 3;
+  } else { cyl(g, 0, 0, 9, 7, z0, STONE); add(g, STONE, el(g, 0, -z0, 7, 7 * K)); }
+  y = -z0;
+  cyl(g, 0, y, 4, 2.8, h, gilt ? YELLOW : PAPER);
+  if (gilt) add(g, 'ln', ring(g, 0, y - h * 0.2, 3.8) + ring(g, 0, y - h * 0.4, 3.5) + ring(g, 0, y - h * 0.6, 3.3) + ring(g, 0, y - h * 0.8, 3));
+  else slit(g, 0, y - h * 0.5, lit);
+  band(g, 0, y - 3, 5.2, 5, 3, PURPLE); band(g, 0, y - h + 3, 4, 4, 3, PURPLE);
+  y -= h;
+  if (T > 1) { // the jewelled head under the orb
+    add(g, PURPLE, pg(g, [-2.8, y, 2.8, y, 8, y - 10, -8, y - 10])); kind(g, 'w'); add(g, YELLOW, pg(g, [-8, y - 10, 8, y - 10, 8.6, y - 13, -8.6, y - 13]));
+    add(g, RED, el(g, 0, y - 5.5, 2, 2.4)); if (T > 2) add(g, BLUE, el(g, -4.6, y - 7.5, 1.4, 1.6) + el(g, 4.6, y - 7.5, 1.4, 1.6));
+    y -= 13;
+  }
+  var orb = el(g, 0, y - 6, 6.5, 6.5); add(g, YELLOW, orb); kind(g, 'r'); if (lit) g.lit += el(g, 0, y - 6, 2.5, 2.5);
+  add(g, 'ln', P(g, ['M', -6.5, y - 6, 'Q', 0, y - 2.5, 6.5, y - 6]) + pl(g, [0, y - 12.5, 0, y - 19]) + pl(g, [-3, y - 16, 3, y - 16]));
+}));
+
+def('lex', 'law tablets', grow([1, 1, 1, 1], function (g, T, R, lit) {
+  var w = [15, 16, 17, 17][T - 1], h = [22, 24, 26, 26][T - 1], steps = T > 2 ? 2 : T > 1 ? 1 : 0, z = steps * 3.5, au = w + 4, av = 6, H = h + w / 2 + 6, c = cor(1.5, 1, au, av), i;
+  function post(x, y) { add(g, PALE, pg(g, [x - 1.5, y - z, x + 1.5, y - z, x + 1.5, y - z - H, x - 1.5, y - z - H])); }
+  function tablet(x0, y0, col, cut) {
+    var a = [0, 0, w, 0, w, h], k, s = '';
+    for (k = 1; k <= 6; k++) { var t = Math.PI * k / 6; a.push(w / 2 + w / 2 * Math.cos(t), h + w / 2 * Math.sin(t)); }
+    add(g, col, pg(g, a.map(function (v, k) { return k % 2 ? y0 + a[k - 1] * K - v : x0 + v; }))); kind(g, 'w');
+    if (!cut) return;
+    for (k = 0; k < (T > 1 ? 5 : 4); k++) { var zz = 5 + k * (h - 4) / 4, th = T > 2 ? 0.9 : 0.35; s += pg(g, [x0 + 3, y0 + 3 * K - zz + th, x0 + w - 3, y0 + (w - 3) * K - zz + th, x0 + w - 3, y0 + (w - 3) * K - zz - th, x0 + 3, y0 + 3 * K - zz - th]); }
+    add(g, T > 2 ? YELLOW : 'k', s); if (lit && T > 2) g.lit += s;
+  }
+  for (i = 0; i < steps; i++) { var e = (steps - i - 1) * 3; box(g, 1.5, 1 - i * 3.5, au + e, av + e, 3.5, STONE); top(g, 1.5, 1 - i * 3.5, au + e, av + e, 3.5, STONE); }
+  if (T > 3) post(c.Bx, c.By);
+  [-w - 1, 1].forEach(function (d) { var x = d, y = d * K + 2 - z; tablet(x + 3.5, y - 3.5 * K, STONE, 0); tablet(x, y, PALE, 1); });
+  if (T > 3) { post(c.Lx + 1, c.Ly); post(c.Rx - 1, c.Ry); post(c.Fx, c.Fy); hip(g, 1.5, 1 - z, au, av, H, 8, R, 2); } // the canopy
+}));
+
+def('dom', 'great dome', grow([1, 1, 1, 1], function (g, T, R, lit) {
+  var r = [16, 17, 17, 16][T - 1], h = [9, 11, 13, 14][T - 1], y = 0, i, wing = function (d) { var x = d * (r + 9), yy = d * (r + 9) * K - 2, b = cab(g, x, yy, 8, 6.5, 10, R, lit, 'h', 6); };
+  if (T > 3) wing(-1);
+  if (T > 2) { cyl(g, 0, 0, r + 7, r + 7, 2.5, STONE); add(g, STONE, el(g, 0, -2.5, r + 7, (r + 7) * K)); y = -2.5; }
+  cyl(g, 0, y, r, r, h, PAPER);
+  var d = P(g, ['M', -3.5, y + r * K, 'L', -3.5, y + r * K - 6, 'Q', 0, y + r * K - 11, 3.5, y + r * K - 6, 'L', 3.5, y + r * K, 'z']); add(g, 'k', d); if (lit) g.lit += d;
+  if (T > 1 && T < 3) cwin(g, 0, y, r, h - 7, 4, 3, 4, lit);
+  if (T > 2) { // the colonnade round it
+    for (i = 0; i < 7; i++) { var t = Math.PI * (0.06 + 0.88 * i / 6), x = (r + 5) * Math.cos(t), yy = y + (r + 5) * K * Math.sin(t); if (i !== 3) add(g, PALE, pg(g, [x - 1.4, yy, x + 1.4, yy, x + 1.4, yy - h, x - 1.4, yy - h])); }
+    cyl(g, 0, y - h, r + 6, r + 6, 3, PALE); add(g, PALE, el(g, 0, y - h - 3, r + 6, (r + 6) * K)); y -= 3;
+  }
+  dome(g, 0, y, r - 1, h, R);
+  add(g, 'ln', P(g, ['M', -r * 0.45, y - h - 2, 'Q', -r * 0.4, y - h - r * 0.75, 0, y - h - r + 1]) + P(g, ['M', r * 0.45, y - h - 2, 'Q', r * 0.4, y - h - r * 0.75, 0, y - h - r + 1]));
+  if (T > 1) { var ty = y - h - r + 2; cyl(g, 0, ty, 3.6, 3.6, 6, PAPER); slit(g, 0, ty + 2.5, lit); dome(g, 0, ty, 4.2, 6, R); ln(g, [0, ty - 10, 0, ty - 15]); add(g, YELLOW, el(g, 0, ty - 16, 1.8, 1.8)); } // the lantern on top
+  if (T > 3) wing(1);
+}));
+
+def('pot', 'power station', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
+  function tower(x, y, r, h) { // waisted, as a cooling tower is
+    add(g, PALE, P(g, ['M', x - r, y, 'Q', x - r * 0.35, y - h * 0.7, x - r * 0.68, y - h, 'L', x + r * 0.68, y - h, 'Q', x + r * 0.35, y - h * 0.7, x + r, y, 'Q', x, y + r * 1.1, x - r, y, 'z'])); kind(g, 'w');
+    add(g, 'sh', P(g, ['M', x + 1, y - h, 'L', x + r * 0.68, y - h, 'Q', x + r * 0.35, y - h * 0.7, x + r, y, 'Q', x + r * 0.6, y + r * 0.5, x + 1, y + r * 0.55, 'z']));
+    add(g, RED, P(g, ['M', x - r * 0.6, y - h + 5, 'Q', x, y - h + 8, x + r * 0.6, y - h + 5, 'L', x + r * 0.66, y - h + 2, 'Q', x, y - h + 5, x - r * 0.66, y - h + 2, 'z']));
+    add(g, MUTED, el(g, x, y - h, r * 0.68, r * 0.68 * K)); g.q = 2; smoke(g, x - 2, y - h - 5); g.q = 0;
+  }
+  function pylon(x, y, h) { add(g, 'ln', pl(g, [x - 5, y, x - 1, y - h, x + 1, y - h, x + 5, y]) + pl(g, [x - 4, y - h * 0.2, x + 3, y - h * 0.45, x - 2, y - h * 0.7]) + pl(g, [x + 4, y - h * 0.2, x - 3, y - h * 0.45, x + 2, y - h * 0.7]) + pl(g, [x - 8, y - h * 0.72, x + 8, y - h * 0.72]) + pl(g, [x - 6, y - h * 0.92, x + 6, y - h * 0.92])); }
+  function wire(x0, y0, x1, y1) { var d = P(g, ['M', x0, y0, 'Q', (x0 + x1) / 2, (y0 + y1) / 2 + 7, x1, y1, 'Q', (x0 + x1) / 2, (y0 + y1) / 2 + 9, x0, y0, 'z']); add(g, T > 3 ? YELLOW : 'k', d); if (T > 3) g.lit += d; }
+  var bx = 9, by = 6, b = [bx, by, 12, 8], c = cor(bx, by, 12, 8), hb = 13;
+  if (T > 3) tower(18, -19, 9, 30);
+  if (T > 1) tower(4, -15, 10, 34);
+  tower(-13, -6, 12, [38, 40, 42, 44][T - 1]);
+  box(g, bx, by, 12, 8, hb, BRICK); wl(g, b, 0.17, 3, 3.5, 7, lit); wl(g, b, 0.83, 3, 3.5, 7, lit); wr(g, b, 0.5, 0, 5, 8); top(g, bx, by, 12, 8, hb, MUTED);
+  var zp = zapPath(g, c.Lx + 12, c.Ly + 12 * K - 6.5, 0.62); add(g, YELLOW, zp); if (lit) g.lit += zp;
+  if (T > 2) { g.q = 2; pylon(-20, 16, 30); wire(-28, 16 - 21.6, c.Lx + 2, c.Ly - hb); if (T > 3) { pylon(27, 13, 26); wire(35, 13 - 18.7, c.Rx - 2, c.Ry - hb); wire(-12, 16 - 21.6, 19, 13 - 18.7); } g.q = 0; }
+}));
+
+def('civ', 'city gate', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
+  var au = 12, av = 5, h = [19, 21, 23, 24][T - 1], th = h + (T > 2 ? 12 : 4), c = cor(0, 0, au, av), tu = au + 5;
+  function wall(d) { var u = d * (au + 15), x = u - 2, y = (u + 2) * K; box(g, x, y, 5, 3, 12, PAPER); if (T > 2) teeth(g, x, y, 5, 3, 12, PAPER); else top(g, x, y, 5, 3, 12, PAPER); }
+  function tower(d) {
+    var x = d * tu - 3, y = (d * tu + 3) * K; cyl(g, x, y, 7, 7, th, PAPER); slit(g, x, y + 7 * K - th * 0.45, lit); if (T > 2) slit(g, x, y + 7 * K - th * 0.75, lit);
+    if (T > 1) cyl(g, x, y - th, 8, 8, 4, PAPER); if (T < 3) { add(g, DIRT, el(g, x, y - th - (T > 1 ? 4 : 0), T > 1 ? 8 : 7, (T > 1 ? 8 : 7) * K)); kind(g, 't'); }
+    if (T > 2) cone(g, x, y, 8.5, th + 4, 13, R);
+    if (T > 3) { g.q = 2; pflag(g, x, y - th - 17, 12, d < 0 ? RED : BLUE); g.q = 0; }
+  }
+  wall(-1); if (T > 1) wall(1);
+  box(g, 0, 0, au, av, h, PAPER); var a = archL(g, c, au - 5.5, au + 5.5, 8); if (lit) g.lit += lq(g, c, au - 2, au + 2, 0, 3); teeth(g, 0, 0, au, av, h, PAPER);
+  if (T > 1) { var kx = c.Lx + au, ky = c.Ly + au * K - h + 4.5; g.q = 2; add(g, YELLOW, el(g, kx, ky, 3.8, 4.2)); add(g, PAPER, el(g, kx, ky, 2.6, 3)); ln(g, [kx, ky - 2.4, kx, ky, kx + 1.8, ky + 1]); g.q = 0; } // the clock over the arch
+  tower(-1); tower(1);
+  if (T > 3) { g.q = 2; add(g, RED, lq(g, c, au - 2.2, au + 2.2, h - 19, h - 9.5)); g.q = 0; }
+}));
+
+ENV.P.ridgeyew = function (g) { ln(g, [0, 1, 0, -4]); add(g, '#2F7A4A', pg(g, [-5.5, -3, 5.5, -3, 0, -19]) + el(g, 0, -20.5, 2.6, 2.6)); };
+ENV.P.ridgeterrace = function (g) { add(g, STONE, pg(g, [-14, 0, 0, -7, 14, 0, 14, 3, 0, 10, -14, 3])); add(g, PALE, pg(g, [-14, 0, 0, -7, 14, 0, 0, 7])); };
+env('ridge', { ground: '#A6D99B', speck: '#C3E8B6', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'],
+  layers: [[INK, 36], ['#CFCAC3', 32], [YELLOW, 15], [PURPLE, 11]], // grey flags with a royal runner down the middle
+  foot: { col: '#CFCAC3', edge: 1, joints: 1 }, bead: { kind: 'person', n: 3, dur: 34 },
+  props: [[-1.0, 0.3, 'pennant'], [1.0, -0.3, 'pennant'], [0.3, -1.05, 'flagb'], [-0.3, 1.05, 'flagb'], [0.36, 0.34, 'ridgeyew'], [-0.36, -0.34, 'ridgeyew'], [1.14, 0.34, 'ridgeyew'], [-1.14, -0.34, 'ridgeyew'], [-0.34, 0.36, 'ridgeterrace'], [0.34, -0.36, 'ridgeterrace'], [0.32, 1.12, 'urn'], [-0.3, -1.12, 'urn']] });
+
+epic(29, 'The Sword in the Stone', 'Whoever is able to draw it is lord of the house, the law and the city', EK.AT_R, function (g, c, dark, id) {
+  var STEEL = '#DDE3EA', ROCK = '#9A948C', i, d = '';
+  add(g, c(ROCK), pg(g, [-46, 6, -38, -14, -20, -27, 4, -31, 26, -23, 42, -9, 47, 7, 20, 17, -18, 17]));
+  add(g, 'sh', pg(g, [4, -31, 26, -23, 42, -9, 47, 7, 20, 17, 9, -6])); ln(g, [-38, -14, -22, -8, -18, 17]); ln(g, [-22, -8, 9, -6]);
+  [-37, -28].forEach(function (x, k) { add(g, c(PALE), P(g, ['M', x - 4, 9 + k * 2, 'L', x - 4, -2 + k * 2, 'Q', x, -8 + k * 2, x + 4, -2 + k * 2, 'L', x + 4, 9 + k * 2, 'z'])); ln(g, [x - 2, 1 + k * 2, x + 2, 1 + k * 2]); ln(g, [x - 2, 4.5 + k * 2, x + 2, 4.5 + k * 2]); });
+  add(g, c(PAPER), pg(g, [27, -3, 41, -3, 41, -11, 27, -11])); EK.dome(g, c(RED), 8, 9, -11, 34); slit(g, 34, -3.5);
+  box(g, 1, 12, 15, 2, 6, c(PAPER)); teeth(g, 1, 12, 15, 2, 6, c(PAPER)); var gate = archL(g, cor(1, 12, 15, 2), 12, 18, 3); EK.light(g, dark, gate);
+  add(g, 'k', el(g, 0, -25, 12, 3.5));
+  add(g, c(STEEL), pg(g, [-8.5, -24, 8.5, -24, 9.5, -93, -9.5, -93])); add(g, 'sh', pg(g, [0, -24, 8.5, -24, 9.5, -93, 0, -93]));
+  for (i = 0; i < 3; i++) d += pg(g, [-6, -40 - i * 17, -3, -40 - i * 17, -3, -48 - i * 17, -6, -48 - i * 17]);
+  add(g, 'k', d); EK.light(g, dark, d);
+  [-1, 1].forEach(function (s) { // banners fly from the two ends of the guard
+    EK.sway(g, dark, id + 'b' + (s + 1), 2.6 + s * 0.3, 6, function (h) { add(h, c(s < 0 ? RED : BLUE), pg(h, [s * 30 - 4.5, -93, s * 30 + 4.5, -93, s * 30 + 4.5, -73, s * 30, -78, s * 30 - 4.5, -73])); });
+  });
+  add(g, c(YELLOW), pg(g, [-31, -93, 31, -93, 35, -97, 31, -101, -31, -101, -35, -97]));
+  add(g, c(PURPLE), pg(g, [-4.5, -101, 4.5, -101, 4, -121, -4, -121])); add(g, 'ln', pl(g, [-4.4, -106, 4.3, -109]) + pl(g, [-4.3, -111, 4.2, -114]) + pl(g, [-4.2, -116, 4.1, -119]));
+  EK.folk(g, c, RED, -19, -101, 0.45); EK.folk(g, c, BLUE, 18, -101, 0.45);
+  add(g, 'ln', pl(g, [-29, -106, -8, -106]) + pl(g, [8, -106, 29, -106]) + pl(g, [-29, -101, -29, -106]) + pl(g, [-10, -101, -10, -106]) + pl(g, [10, -101, 10, -106]) + pl(g, [29, -101, 29, -106]));
+  add(g, c(YELLOW), pg(g, [-9, -121, 9, -121, 11.5, -134, 5.5, -128, 0, -138, -5.5, -128, -11.5, -134]));
+  EK.flicker(g, dark, id + 'f', 2.4, 1, function (h) { var o = el(h, 0, -125.5, 4, 3.2); add(h, c(PAPER), o); EK.light(h, dark, o); });
+  EK.flicker(g, dark, id + 'z', 1.6, 2, function (h, k) { add(h, c(YELLOW), zapPath(h, k ? 17 : -18, k ? -46 : -66, 0.8)); });
+});
+
+})();
+
 // ---- art/island2/area-30.js
 (function () {
 var STONE = '#B9B4AE', ROCK = '#8E8A98', ICE = '#7FE0F0';
@@ -1078,10 +1374,10 @@ def('stru', 'beaver lodge', grow([1.25, 1.3, 1.3, 1.3], function (g, T, R, lit) 
 ENV.P.cragheather = function (g) { add(g, '#5E7A4A', pg(g, [-7, 1, -4, -5, 0, 0, 4, -6, 7, 1])); add(g, '#C27AD0', el(g, -4, -6, 2.2, 2.6) + el(g, 4, -7, 2.2, 2.6) + el(g, 0, -3, 2, 2.2)); };
 ENV.P.cragblocks = function (g) { box(g, 0, 0, 7, 4.5, 4, STONE); top(g, 0, 0, 7, 4.5, 4, STONE); box(g, 1, -4, 4, 3.5, 4, '#CFCAC2'); top(g, 1, -4, 4, 3.5, 4, '#CFCAC2'); };
 ENV.P.cragring = function (g) { add(g, ROCK, pg(g, [-9, 2, -6, -8, 4, -10, 10, -3, 8, 2])); add(g, 'sh', pg(g, [4, -10, 10, -3, 8, 2, 2, 2])); add(g, 'ln', el(g, -1, -1, 2.8, 3.4)); };
-env('crag', { ground: '#6F6B7C', speck: '#5D596A', shape: 'I',
+env('crag', { ground: '#6F6B7C', speck: '#5D596A', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'],
   layers: [[INK, 32], [STONE, 28], ['#8E8A98', 28, ' stroke-dasharray="1.5 12" stroke-linecap="butt"'], ['#CFCAC2', 10]],
   foot: { col: STONE, edge: 1, joints: '#8E8A98' },
-  props: [[0.3, 0.42, 'cragheather'], [-0.3, -0.36, 'cragblocks'], [-1.12, -0.3, 'bigrock'], [1.1, 0.34, 'cragring'], [-0.8, 0.05, 'cragheather'], [0.3, -1.0, 'bird'], [-0.3, 1.0, 'cragring'], [1.14, -0.3, 'cragblocks'], [-0.34, 0.4, 'bird']] });
+  props: [[0.3, 0.42, 'cragheather'], [-0.3, -0.36, 'cragblocks'], [-1.12, -0.3, 'bigrock'], [1.1, 0.34, 'cragring'], [-0.8, 0.36, 'cragheather'], [0.3, -1.0, 'bird'], [-0.3, 1.0, 'cragring'], [1.14, -0.3, 'cragblocks'], [-0.34, 0.4, 'bird']] });
 
 epic(30, 'The Great Buttress', 'Strong, hard and worth its weight, it holds up the crag it conquered', EK.AT_R, function (g, c, dark, id) {
   var n = 8, i, st = [-52, -46], w;
@@ -1201,8 +1497,9 @@ ENV.P.coveglass = function (g) { add(g, '#6FCF97', el(g, -5, 0, 3.4, 2.2)); add(
 ENV.P.covepebbles = function (g) { add(g, '#8C97A6', el(g, -5, 0, 4.5, 2.8) + el(g, 4, 2, 3.4, 2.2)); add(g, '#3A4350', el(g, 2, -3, 3.8, 2.4)); };
 env('cove', { ground: '#566170', speck: '#7A8696', shape: '-', moves: true, isle: true, kind: 'water',
   layers: [[INK, 40], ['#E7DCC6', 36], [HOT, 26]], flow: [[PAPER, 3, '5 17', 3.5]], // a warm run from the springs, between pale shingle banks
+  spur: { 'v-': { p: [[0, -ENV.E], [0.02, -0.86], [0, -0.5]], layers: [[INK, 26], ['#B9B4AE', 22]] }, 'v+': { p: [[0, ENV.E], [-0.02, 0.86], [0, 0.5]], layers: [[INK, 26], ['#B9B4AE', 22]] } }, // shingle footpaths to the dry neighbours
   foot: { col: '#E7DCC6', edge: 1 },
-  props: [[0.42, 0.32, 'covepool'], [-0.36, -0.32, 'covepebbles'], [-0.3, -1.12, 'covepool'], [0.34, 1.1, 'coveglass'], [-1.0, 0.3, 'coveglass'], [1.12, -0.3, 'covepebbles'], [0.02, 0.8, 'covepebbles'], [0, -0.78, 'coveglass'], [-1.1, -0.3, 'rock']] });
+  props: [[0.42, 0.32, 'covepool'], [-0.36, -0.32, 'covepebbles'], [-0.3, -1.12, 'covepool'], [0.34, 1.1, 'coveglass'], [-1.0, 0.3, 'coveglass'], [1.12, -0.3, 'covepebbles'], [-0.34, 0.8, 'covepebbles'], [0.34, -0.78, 'coveglass'], [-1.1, -0.3, 'rock']] });
 
 epic(31, 'The Steam Calliope', 'Hot steam plays its bright pipes: hear it, but do not touch', EK.AT_R, function (g, c, dark, id) {
   var hs = [56, 74, 92, 108, 92, 74, 56], i, x, y0 = -24, f;
@@ -1219,6 +1516,656 @@ epic(31, 'The Steam Calliope', 'Hot steam plays its bright pipes: hear it, but d
   ln(g, [30, 26, 30, 12]); mitt(g, 30, 13, 0.75, c(RED));
   [[-30, 14], [-14, 22]].forEach(function (p, k) { add(g, c(WAX), pg(g, [p[0] - 2.5, p[1], p[0] + 2.5, p[1], p[0] + 2.5, p[1] - 10, p[0] - 2.5, p[1] - 10])); EK.flicker(g, dark, id + 'c' + k, 1.4 + k * 0.5, 1, function (h) { EK.light(h, dark, EK.flame(h, c(YELLOW), p[0], p[1] - 10, 0.4)); }); });
   lift(g, 20);
+});
+
+})();
+
+// ---- art/island2/area-32.js
+(function () {
+function drop(g, x, y, r, col) { add(g, col, P(g, ['M', x, y - 2.5 * r, 'Q', x - r, y - 1.1 * r, x - r, y, 'Q', x - r, y + r, x, y + r, 'Q', x + r, y + r, x + r, y, 'Q', x + r, y - 1.1 * r, x, y - 2.5 * r, 'z'])); }
+function ghost(g, x, y, r) {
+  add(g, PAPER, P(g, ['M', x - r, y + r * 1.3, 'L', x - r, y, 'Q', x - r, y - r * 1.3, x, y - r * 1.3, 'Q', x + r, y - r * 1.3, x + r, y, 'L', x + r, y + r * 1.3, 'L', x + r * 0.35, y + r * 0.8, 'L', x - r * 0.3, y + r * 1.3, 'L', x - r * 0.6, y + r * 0.8, 'z']));
+  add(g, 'k', el(g, x - r * 0.4, y - r * 0.3, r * 0.2, r * 0.3) + el(g, x + r * 0.4, y - r * 0.3, r * 0.2, r * 0.3));
+}
+function arch(g, x, y, w, h, t, col) { var q = w - t; add(g, col, P(g, ['M', x - w, y, 'L', x - w, y - h, 'Q', x - w, y - h - w, x, y - h - w, 'Q', x + w, y - h - w, x + w, y - h, 'L', x + w, y, 'L', x + q, y, 'L', x + q, y - h, 'Q', x + q, y - h - q, x, y - h - q, 'Q', x - q, y - h - q, x - q, y - h, 'L', x - q, y, 'z'])); kind(g, 'w'); }
+
+def('am', 'rose arbour', grow([1.1, 1.1, 1.15, 1.15], function (g, T, R, lit) {
+  var n = T > 2 ? 3 : T, w = [14, 14, 15, 16][T - 1], h = [13, 16, 18, 20][T - 1], k, i;
+  for (k = n - 1; k >= 0; k--) {
+    var x = (k - (n - 1) / 2) * 9, y = 8 - (k - (n - 1) / 2) * 5, d = '', m = w - 2.5;
+    if (!k) { // the seat for two sits under the nearest arch, so it is drawn before it
+      add(g, PAPER, pg(g, [x - 9, y - 12, x + 9, y - 12, x + 9, y - 8, x - 9, y - 8])); add(g, DIRT, pg(g, [x - 10, y - 6, x + 10, y - 6, x + 10, y - 3, x - 10, y - 3])); ln(g, [x - 8, y - 3, x - 8, y + 1]); ln(g, [x + 8, y - 3, x + 8, y + 1]);
+      if (T > 1) { crowd(g, [x - 4, y - 5], BLUE); crowd(g, [x + 4, y - 5], YELLOW); }
+    }
+    arch(g, x, y, w, h, 5, TREE);
+    for (i = 0; i < 5; i++) { var a = Math.PI * (i + 0.5) / 5; d += el(g, x + m * Math.cos(a), y - h - m * 0.86 * Math.sin(a), 3, 3); }
+    d += el(g, x - m, y - h * 0.4, 3, 3) + el(g, x + m, y - h * 0.4, 3, 3);
+    g.q = 2; add(g, k % 2 ? '#F29BB4' : RED, d); g.q = 0;
+  }
+  if (T > 2) {
+    g.q = 2; ln(g, [-22, 22, -22, 10]); ln(g, [-8, 27, -8, 15]); ln(g, [-22, 18, -8, 23]); heart(g, -15, 20, 0.8, RED); heart(g, -15, 17, 0.4, PAPER); g.q = 0;
+  }
+  if (T > 3) {
+    var z = h + w - 6, b = '';
+    dome(g, 0, 8, 12, z, TREE);
+    [[-7, 3], [0, 2], [7, 3], [-4, 8], [4, 8], [0, 11.5]].forEach(function (q) { b += el(g, q[0], 8 - z - q[1], 2.4, 2.4); });
+    g.q = 2; add(g, RED, b); heart(g, 0, 8 - z - 12, 0.5, RED); g.q = 0;
+  }
+}));
+
+function lean(g, cx, cy, au, av, h, dx, col) { // box() cannot lean: this one's top has slid dx sideways
+  var c = cor(cx, cy, au, av);
+  function p(x, y, z) { return [x + dx * z / h, y - z]; }
+  function q(x0, y0, x1, y1, z0, z1) { return pg(g, p(x0, y0, z0).concat(p(x1, y1, z0), p(x1, y1, z1), p(x0, y0, z1))); }
+  var o = { l: function (d0, d1, z0, z1) { return q(c.Lx + d0, c.Ly + d0 * K, c.Lx + d1, c.Ly + d1 * K, z0, z1); }, r: function (d0, d1, z0, z1) { return q(c.Fx + d0, c.Fy - d0 * K, c.Fx + d1, c.Fy - d1 * K, z0, z1); }, at: function (d, z) { return p(c.Lx + d, c.Ly + d * K, z); } };
+  var r = o.r(0, 2 * av, 0, h); add(g, col, o.l(0, 2 * au, 0, h) + r); kind(g, 'w'); add(g, 'sh', r);
+  return o;
+}
+function bat(g, x, y) { add(g, 'k', pg(g, [x - 6, y - 1, x - 2.5, y - 3.5, x, y - 1, x + 2.5, y - 3.5, x + 6, y - 1, x + 2.5, y + 0.5, x, y + 2.5, x - 2.5, y + 0.5])); }
+def('tim', 'haunted house', grow([1.1, 1.1, 1.15, 1.15], function (g, T, R, lit) {
+  var au = [9, 10, 11, 11][T - 1], av = [8, 9, 9, 10][T - 1], h = [19, 21, 24, 27][T - 1], dx = -5 - T, WALL = '#6A6385', DARK = '#3B3552', w, e;
+  if (T > 1) {
+    var th = h + 11, t = lean(g, 15, -6, 4.5, 4.5, th, 5, WALL); w = t.l(2.5, 6.5, th * 0.62, th * 0.62 + 6); add(g, YELLOW, w); if (lit) g.lit += w;
+    hip(g, 20, -6, 4.5, 4.5, th, 15, DARK, 2.5);
+    if (T > 2) { g.q = 2; ghost(g, 31, -th + 2, 4.5); g.q = 0; }
+  }
+  var m = lean(g, -3, 5, au, av, h, dx, WALL);
+    w = m.l(3, 14, h * 0.3, h * 0.3 + 11); add(g, YELLOW, w); if (lit) g.lit += w;
+  e = m.at(8.5, h * 0.3 + 5); g.q = 2; ghost(g, e[0], e[1] + 0.5, 3.7);
+  e = m.at(14, h * 0.3 + 11); add(g, DIRT, pg(g, [e[0], e[1] + 1, e[0] + 4, e[1] + 4.5, e[0] + 1.5, e[1] + 12, e[0] - 2.5, e[1] + 8.5])); g.q = 0;
+  add(g, 'k', m.r(av - 3, av + 3, 0, 11)); add(g, DIRT, m.r(av - 4.5, av + 4.5, 5, 7.5));
+  hip(g, -3 + dx, 5, au, av, h, 12 + T, DARK, 2.5);
+  g.q = 2; bat(g, -3 + dx + 13, -h - 14);
+  if (T > 2) { ghost(g, -27, -h + 2, 4); bat(g, -16, -h - 22); }
+  if (T > 3) {
+    [[6, 23], [25, 13]].forEach(function (q) { add(g, MUTED, pg(g, [q[0] - 1.8, q[1], q[0] + 1.8, q[1], q[0] + 1.8, q[1] - 12, q[0], q[1] - 15.5, q[0] - 1.8, q[1] - 12])); });
+    add(g, 'ln', pl(g, [8, 11.5, 17, 7.5, 17, 16.5, 8, 21.5]) + pl(g, [11, 10.2, 11, 20]) + pl(g, [14, 8.9, 14, 18.4]));
+    ghost(g, 33, 4, 3.6);
+  }
+  g.q = 1;
+  if (T > 2) { add(g, 'k', pg(g, [-31, 16, -27.5, 16, -28, 2, -30, 2])); add(g, 'ln', pl(g, [-29, 2, -34, -7]) + pl(g, [-29, 3, -24, -5]) + pl(g, [-32, -3, -36, -3])); }
+  g.q = 0;
+}));
+
+def('dol', 'teardrop fountain', grow([1.1, 1.15, 1.15, 1.2], function (g, T, R, lit) {
+  var S = '#B9B4AE', r = [14, 14, 15, 16][T - 1], dr = [6, 7, 8, 9][T - 1], H = [38, 42, 46, 50][T - 1], by = T > 1 ? -4 : 4, top = by - H, a = r - 2;
+  function willow(x, y) { add(g, DIRT, pg(g, [x - 1.8, y, x + 1.8, y, x + 1.4, y - 14, x - 1.4, y - 14])); add(g, '#7FB069', P(g, ['M', x - 10, y - 6, 'Q', x - 13, y - 31, x, y - 31, 'Q', x + 13, y - 31, x + 10, y - 6, 'L', x + 7, y - 15, 'L', x + 4, y - 5, 'L', x + 1.5, y - 15, 'L', x - 1.5, y - 5, 'L', x - 4.5, y - 15, 'L', x - 7.5, y - 5, 'z'])); }
+  if (T > 3) { g.q = 1; willow(-23, 0); willow(24, -3); g.q = 0; }
+  if (T > 1) { cyl(g, 0, 3, r + 5, r + 5, 3.5, S); g.q = 1; add(g, WATER, el(g, 0, -0.5, r + 3, (r + 3) * K)); g.q = 0; }
+  cyl(g, 0, by + 1, r * 0.5, r, 8, S); g.q = 1; add(g, WATER, el(g, 0, by - 7, r - 2, (r - 2) * K)); add(g, 'p', pl(g, [-4, by - 6, 4, by - 6])); g.q = 0;
+  add(g, S, P(g, ['M', a, by - 7, 'L', a, top + 10, 'Q', a, top, a - 10, top, 'L', -3, top, 'L', -3, top + 4, 'L', a - 10, top + 4, 'Q', a - 4, top + 4, a - 4, top + 10, 'L', a - 4, by - 7, 'z'])); kind(g, 'w');
+  g.q = 2; ln(g, [0, top + 4, 0, top + 6]); drop(g, 0, top + 5.5 + 2.5 * dr, dr, WATER); add(g, 'p', pl(g, [-dr * 0.45, top + 5.5 + 2.2 * dr, -dr * 0.45, top + 5.5 + 2.9 * dr]));
+  if (T > 1) { drop(g, r + 1, -1, 1.8, WATER); drop(g, -r - 1, 0, 1.8, WATER); }
+  g.q = 0;
+  if (T > 2) {
+    var x = -r + 1, y = by - 6; add(g, S, pg(g, [x - 4.5, y, x + 4.5, y, x + 3, y - 11, x - 3, y - 11])); kind(g, 'w'); add(g, S, el(g, x + 1.5, y - 13.5, 3.4, 3.4)); ln(g, [x - 2, y - 9, x + 3, y - 12]);
+    g.q = 2; drop(g, x + 5.5, y - 8, 1.5, WATER); g.q = 0;
+  }
+}));
+
+def('rid', 'jack-in-the-box', grow([1, 1.05, 1.05, 1.05], function (g, T, R, lit) {
+  var a = [10, 11, 12, 13][T - 1], h = [13, 15, 16, 18][T - 1], L = [11, 15, 19, 23][T - 1], f = [6.5, 7.5, 8.5, 9.5][T - 1], cy = T > 2 ? 4 : 7, c, i, s = [], x = 0;
+  if (T > 2) { box(g, 0, 9, a + 5, a + 5, 3, DIRT); top(g, 0, 9, a + 5, a + 5, 3, DIRT); }
+  c = cor(0, cy, a, a); box(g, 0, cy, a, a, h, RED);
+  if (T > 1) { for (i = 0; i < 3; i++) { add(g, YELLOW, lq(g, c, (2 * i + 1) * 2 * a / 7, (2 * i + 2) * 2 * a / 7, 0, h)); add(g, YELLOW, rq(g, c, (2 * i + 1) * 2 * a / 7, (2 * i + 2) * 2 * a / 7, 0, h)); } add(g, 'sh', rq(g, c, 0, 2 * a, 0, h)); }
+  else star(g, YELLOW, c.Lx + a, c.Ly + a * K - h / 2, 4.5, 2, 5);
+  top(g, 0, cy, a, a, h, MUTED);
+  add(g, YELLOW, pg(g, [c.Bx, c.By - h, c.Rx, c.Ry - h, c.Rx + 5, c.Ry - h - a * 1.5, c.Bx + 5, c.By - h - a * 1.5]));
+  g.q = 2; ln(g, [c.Fx + a, c.Fy - a * K - h / 2, c.Fx + a + 5, c.Fy - a * K - h / 2 - 1, c.Fx + a + 5, c.Fy - a * K - h / 2 - 6]); disc(g, PAPER, c.Fx + a + 5, c.Fy - a * K - h / 2 - 7, 2);
+  var y0 = cy - h, n = Math.round(L / 3.2), y = y0 - L - f; s.push(0, y0 + 1);
+  for (i = 1; i <= n; i++) s.push(i % 2 ? -4 : 4, y0 - (i - 0.5) * L / n);
+  s.push(0, y0 - L); ln(g, s);
+  if (T > 1) { ln(g, [x - 3, y + f + 3, x - f - 7, y + f - 3]); ln(g, [x + 3, y + f + 3, x + f + 7, y + f - 3]); disc(g, PAPER, x - f - 8, y + f - 4, 2.2); disc(g, PAPER, x + f + 8, y + f - 4, 2.2); }
+  add(g, YELLOW, pg(g, [x - f - 3, y + f + 4, x - f * 0.6, y + f - 2, x - f * 0.3, y + f + 4, x, y + f - 1, x + f * 0.3, y + f + 4, x + f * 0.6, y + f - 2, x + f + 3, y + f + 4]));
+  add(g, BLUE, pg(g, [x - f * 0.95, y - f * 0.3, x, y - f, x - f * 1.9, y - f * 1.9])); add(g, RED, pg(g, [x + f * 0.95, y - f * 0.3, x, y - f, x + f * 1.9, y - f * 1.9]));
+  if (T > 3) add(g, YELLOW, pg(g, [x - f * 0.55, y - f * 0.8, x + f * 0.55, y - f * 0.8, x, y - f * 2.4]));
+  face(g, x, y, f, PAPER, true); add(g, RED, el(g, x, y + f * 0.05, f * 0.18, f * 0.18));
+  add(g, YELLOW, el(g, x - f * 1.9, y - f * 1.9, 2, 2) + el(g, x + f * 1.9, y - f * 1.9, 2, 2) + (T > 3 ? el(g, x, y - f * 2.4, 2, 2) : ''));
+  if (T > 2) { pflag(g, c.Lx - 2, c.Ly + 4, h + 10, BLUE); pflag(g, c.Rx + 3, c.Ry + 4, h + 10, YELLOW); }
+  if (T > 3) { star(g, YELLOW, -22, y + 6, 4, 1.7, 4); star(g, PAPER, 24, y + 12, 3.5, 1.5, 4); star(g, RED, -17, y - 12, 3, 1.3, 4); }
+  g.q = 0;
+}));
+
+def('pax', 'hammock house', grow([1.05, 1.1, 1.1, 1.1], function (g, T, R, lit) {
+  var w = [15, 17, 18, 19][T - 1], h = [23, 25, 25, 26][T - 1], up = T > 2 ? 19 : 0, TH = '#D8B56A', y0 = 9, yr = y0 - h - up, i;
+  function post(x) { add(g, DIRT, pg(g, [x - 1.8, y0, x + 1.8, y0, x + 1.8, yr, x - 1.8, yr])); kind(g, 'w'); }
+  function ham(y, col, who) {
+    g.q = 2; add(g, col, P(g, ['M', -w, y, 'Q', 0, y + 17, w, y, 'Q', 0, y + 5, -w, y, 'z']));
+    if (who) { add(g, who, P(g, ['M', -w * 0.5, y + 3.4, 'Q', 0, y - 3, w * 0.55, y + 3.2, 'Q', 0, y + 7, -w * 0.5, y + 3.4, 'z'])); add(g, PAPER, el(g, -w * 0.5, y + 1, 3, 3)); }
+    g.q = 0;
+  }
+  g.q = 1; add(g, '#CDBE8A', el(g, 0, y0 + 1, w + 5, 7)); g.q = 0;
+  post(-w); post(w);
+  ham(y0 - h * 0.62, PAPER, T > 1 ? BLUE : 0);
+  if (T > 2) {
+    add(g, DIRT, pg(g, [-w - 4, y0 - h, w + 4, y0 - h, w + 4, y0 - h + 3, -w - 4, y0 - h + 3])); kind(g, 't');
+    ham(y0 - h - up * 0.72, '#BFE3D0', T > 3 ? RED : 0);
+    var s = pl(g, [w + 5, y0, w + 5, y0 - h]) + pl(g, [w + 10, y0, w + 10, y0 - h]); for (i = 1; i < 5; i++) s += pl(g, [w + 5, y0 - i * h / 5, w + 10, y0 - i * h / 5]); g.q = 2; add(g, 'ln', s); g.q = 0;
+  }
+  add(g, TH, pg(g, [-w - 6, yr + 1, w + 6, yr + 1, w - 5, yr - 11, -w + 5, yr - 11])); kind(g, 'r');
+  add(g, 'ln', pl(g, [-w - 1, yr - 3, w + 1, yr - 3]) + pl(g, [-w + 2, yr - 7, w - 2, yr - 7]));
+  if (T > 1) lantern(g, w - 5, yr + 1, lit);
+  if (T > 3) {
+    g.q = 2; pflag(g, 0, yr - 11, 13, PAPER);
+    ln(g, [-w - 3, yr + 1, -w - 3, yr + 4]); ln(g, [-w - 6, yr + 4, -w, yr + 4]);
+    add(g, MUTED, pg(g, [-w - 6.5, yr + 4, -w - 4.5, yr + 4, -w - 4.5, yr + 11, -w - 6.5, yr + 11]) + pg(g, [-w - 4, yr + 4, -w - 2, yr + 4, -w - 2, yr + 14, -w - 4, yr + 14]) + pg(g, [-w - 1.5, yr + 4, -w + 0.5, yr + 4, -w + 0.5, yr + 9, -w - 1.5, yr + 9]));
+    g.q = 0;
+  }
+}));
+
+ENV.P.moorheather = function (g) { add(g, '#6F8F4A', pg(g, [-8, 1, -5, -6, -1, 0, 4, -7, 8, 1])); add(g, '#B26BC2', el(g, -5, -7, 2.4, 2.8) + el(g, 4, -8, 2.4, 2.8) + el(g, 0, -3, 2, 2.4)); };
+ENV.P.moorrain = function (g) { cloud(g, 0, -30, 0.85, '#A9A8BE'); add(g, 'ln', pl(g, [-8, -22, -11, -14]) + pl(g, [-1, -22, -4, -12]) + pl(g, [6, -22, 3, -14])); };
+ENV.P.moormist = function (g) { add(g, '#ECE7DA', el(g, -5, -4, 13, 3.2)); add(g, '#ECE7DA', el(g, 6, -9, 10, 2.8)); };
+ENV.P.moorsun = function (g) { add(g, '#EBD77C', el(g, 0, 0, 15, 6.5)); add(g, '#B26BC2', el(g, -5, -1, 2, 2.2) + el(g, 5, 1, 2, 2.2)); };
+ENV.P.moorbow = function (g) { add(g, RED, half(g, 0, 0, 17, 17, 1)); add(g, YELLOW, half(g, 0, 0, 13, 13, 1)); add(g, BLUE, half(g, 0, 0, 9, 9, 1)); add(g, '#C2A25C', half(g, 0, 0, 5, 5, 1)); };
+env('moor', { ground: '#C2A25C', speck: '#9A62A8', lines: [[[0.06, -ENV.E], [-0.1, -0.7], [0.1, -0.35], [0, 0], [-0.1, 0.35], [0.1, 0.7], [-0.06, ENV.E]]].concat(ENV.LINES['-']), arms: ['v-', 'v+'], only: ['u-', 'u+'],
+  layers: [[INK, 22], ['#7A5C44', 18], ['#DDD2BC', 9, ' stroke-dasharray="7 7" stroke-linecap="round"']],
+  props: [[1.12, -0.32, 'moorsun'], [-1.1, 0.3, 'moorrain'], [-1.12, -0.3, 'moormist'], [1.1, 0.36, 'moorbow'], [0.34, 0.36, 'moorheather'], [-0.34, -0.38, 'moorheather'], [0.3, -1.05, 'moorheather'], [-0.3, 1.05, 'moorheather'], [-0.36, 0.3, 'sheep'], [0.38, -0.3, 'gorse']] });
+
+epic(32, 'The Heart\'s Barometer', 'Its needle swings from fear to laughter, from grief to love, and rests at fair', EK.AT_R, function (g, c, dark, id) {
+  var cy = -84, r = 37, S = '#B9B4AE', m = r - 13;
+  function spot(k) { var a = (-160 + 35 * k) * Math.PI / 180; return [m * Math.cos(a), cy + m * Math.sin(a)]; }
+  EK.slab(g, c(S), 22, 15, 0, 6);
+  add(g, c(DIRT), pg(g, [-20, -6, -13, -6, -3, -34, -6, -36]) + pg(g, [20, -6, 13, -6, 3, -34, 6, -36]));
+  add(g, c(DIRT), pg(g, [-8, -6, 8, -6, 5, cy + r - 3, -5, cy + r - 3]));
+  add(g, c(MUTED), el(g, 3, cy + 2.5, r, r)); add(g, c(YELLOW), el(g, 0, cy, r, r)); add(g, c(PAPER), el(g, 0, cy, r - 5, r - 5));
+  var p = spot(0); add(g, c(MUTED), el(g, p[0], p[1], 7, 7)); ghost(g, p[0], p[1], 3.8);
+  p = spot(1); drop(g, p[0], p[1] + 3, 4.2, c(WATER));
+  p = spot(2); var sun = el(g, p[0], p[1], 5, 5); star(g, c(YELLOW), p[0], p[1], 9, 5.5, 8); add(g, c(PAPER), sun); EK.light(g, dark, sun);
+  p = spot(3); heart(g, p[0], p[1] + 7, 0.72, c(RED));
+  p = spot(4); face(g, p[0], p[1], 6.5, c(YELLOW), true);
+  add(g, 'ln', pl(g, [-r + 6, cy + 10, -r + 12, cy + 8]) + pl(g, [r - 6, cy + 10, r - 12, cy + 8]) + pl(g, [-14, cy + 30, 14, cy + 30]));
+  EK.frames(g, dark, id + 'n', 8, 9, function (h, q) { // pose 0 is the one a dark area shows: straight up, at fair
+    var a = Math.sin(q * 2 * Math.PI) * 1.2, s = Math.sin(a), k = Math.cos(a);
+    add(h, c(RED), pg(h, [-3 * k, cy - 3 * s, 17 * s, cy - 17 * k, 3 * k, cy + 3 * s, -7 * s, cy + 7 * k]));
+  });
+  add(g, 'k', el(g, 0, cy, 3, 3));
+  EK.sway(g, dark, id + 's', 3.2, 9, function (h) { ln(h, [0, cy + r, 0, cy + r + 16]); heart(h, 0, cy + r + 27, 0.6, c(RED)); });
+  ln(g, [0, cy - r, 0, cy - r - 14]); add(g, c(PAPER), pg(g, [0, cy - r - 14, 12, cy - r - 10.5, 0, cy - r - 7]));
+});
+
+})();
+
+// ---- art/island2/area-33.js
+(function () {
+var GLASS = '#CDEBE6', STRAW = '#DDB65A', LEAF = '#7BC043', SOIL = '#7A5C44', BRASS = '#C9A24E', CURE = '#3FA35B';
+function jar(g, x, y, r, h) { add(g, GLASS, P(g, ['M', x - r, y, 'L', x - r, y - h, 'Q', x - r, y - h - r * 1.3, x, y - h - r * 1.3, 'Q', x + r, y - h - r * 1.3, x + r, y - h, 'L', x + r, y, 'Q', x + r, y + r * K, x, y + r * K, 'Q', x - r, y + r * K, x - r, y, 'z'])); kind(g, 'w'); }
+function fern(g, x, y, s, col) { add(g, col || TREE, pg(g, [x, y, x - 5 * s, y - 9 * s, x - 1.5 * s, y - 7 * s, x, y - 14 * s, x + 1.5 * s, y - 7 * s, x + 5 * s, y - 9 * s])); }
+function frog(g, x, y, s, col, eye) { add(g, col || LEAF, el(g, x, y, 4.2 * s, 3 * s)); add(g, eye || PAPER, el(g, x - 2.2 * s, y - 3 * s, 1.7 * s, 1.7 * s) + el(g, x + 2.2 * s, y - 3 * s, 1.7 * s, 1.7 * s)); }
+function bee(g, x, y, col, wing) { add(g, wing || PAPER, el(g, x - 0.5, y - 2.8, 2.2, 1.6)); add(g, col || YELLOW, el(g, x, y, 3, 2.2)); ln(g, [x, y - 2.2, x, y + 2.2]); }
+function cross12(g, x, y, a, b) { return pg(g, [x - a, y - b, x + a, y - b, x + a, y - a, x + b, y - a, x + b, y + a, x + a, y + a, x + a, y + b, x - a, y + b, x - a, y + a, x - b, y + a, x - b, y - a, x - a, y - a]); }
+
+def('viv', 'terrarium', grow([1.1, 1.15, 1.2, 1.25], function (g, T, R, lit) {
+  var r = [13, 14, 15, 16][T - 1], h = [12, 18, 23, 28][T - 1], i;
+  function one(x, y, r, h, big) {
+    cyl(g, x, y + 3, r + 2, r + 2, 3, DIRT);
+    jar(g, x, y, r, h);
+    g.q = 1; add(g, SOIL, P(g, ['M', x - r + 1.5, y, 'Q', x, y - r * 0.5, x + r - 1.5, y, 'Q', x + r - 1.5, y + (r - 1.5) * K, x, y + (r - 1.5) * K, 'Q', x - r + 1.5, y + (r - 1.5) * K, x - r + 1.5, y, 'z']));
+    g.q = 2; fern(g, x - r * 0.4, y - 2, (h + r) / 27); fern(g, x + r * 0.45, y, r / 16, LEAF);
+    if (big) { g.q = 1; frog(g, x + 1.5, y + 3.5, r / 13); g.q = 2; }
+    add(g, 'p', pl(g, [x - r + 3.5, y - h * 0.3, x - r + 3.5, y - h]));
+    g.q = 0; add(g, GLASS, el(g, x, y - h - r * 1.3 - 2.2, 2.6, 2.6));
+  }
+  one(-3, 1, r, h, 1);
+  if (T > 1) { var d = el(g, 2, 1 - h * 0.75, 1.9, 1.9); g.q = 2; add(g, YELLOW, d); g.q = 0; if (lit) g.lit += d; }
+  if (T > 3) { cyl(g, -3, 1 - h - r * 1.3 + 3, 6, 4.5, 4.5, BRASS); dome(g, -3, 1, 4.5, h + r * 1.3 + 1.5, BRASS); }
+  if (T > 2) { // vines have got out and up the glass
+    var s = '', lf = '', x = -3 + r; for (i = 0; i < 4; i++) { var y = 1 - h * (i + 0.6) / 4; lf += el(g, x + (i % 2 ? -3 : 3), y, 3.2, 2); s += pl(g, [x, y + h / 4, x + (i % 2 ? -1 : 1), y]); }
+    g.q = 2; add(g, 'ln', s); add(g, TREE, lf); g.q = 0;
+  }
+  if (T > 1) one(15, 8, 7, 5);
+  if (T > 2) one(-21, 9, 6, 4);
+}));
+
+function skep(g, x, y, r) { cyl(g, x, y, r, r * 0.96, r * 0.42, STRAW); cyl(g, x, y - r * 0.42, r * 0.96, r * 0.76, r * 0.42, STRAW); dome(g, x, y, r * 0.76, r * 0.84, STRAW); add(g, 'k', half(g, x, y + r * K - 0.5, r * 0.24, r * 0.34, 1)); }
+function hex(g, x, y, r) { return pg(g, [x - r, y, x - r / 2, y - r * 0.87, x + r / 2, y - r * 0.87, x + r, y, x + r / 2, y + r * 0.87, x - r / 2, y + r * 0.87]); }
+def('bio', 'beehive', grow([1.15, 1.15, 1.2, 1.2], function (g, T, R, lit) {
+  var c, d = '', top0;
+  if (T > 3) { c = cor(0, 6, 12, 12); ln(g, [c.Bx, c.By, c.Bx, c.By - 42]); ln(g, [c.Lx, c.Ly, c.Lx, c.Ly - 42]); ln(g, [c.Rx, c.Ry, c.Rx, c.Ry - 42]); }
+  if (T < 3) {
+    box(g, 0, 6, T > 1 ? 15 : 12, 8, 4, DIRT); top(g, 0, 6, T > 1 ? 15 : 12, 8, 4, DIRT);
+    skep(g, T > 1 ? -5 : 0, 1, T > 1 ? 12 : 11); if (T > 1) skep(g, 13, 5, 6.5);
+    top0 = T > 1 ? -22 : -19;
+  } else { // the old skep now crowns a stack of box hives
+    c = cor(0, 6, 11, 10); box(g, 0, 6, 11, 10, 9, PAPER);
+    [8, 13.5, 11].slice(0, T > 3 ? 3 : 1).forEach(function (q, i) { d += hex(g, c.Lx + q + (T > 3 ? -2 : 3), c.Ly + (q + (T > 3 ? -2 : 3)) * K - (i > 1 ? 7.4 : 3.6), 2.6); });
+    add(g, YELLOW, d); if (lit) g.lit += d;
+    top(g, 0, 6, 11, 10, 9, DIRT);
+    box(g, 0, -3, 10, 9, 8, R); add(g, 'k', lq(g, cor(0, -3, 10, 9), 6, 14, 1.5, 3.5)); top(g, 0, -3, 10, 9, 8, DIRT);
+    skep(g, 0, -12, 9.5); skep(g, 20, 9, 5.5);
+    top0 = -30;
+  }
+  g.q = 2; bee(g, -17, top0 + 8); bee(g, 14, top0 + 2);
+  if (T > 1) bee(g, -9, top0 - 5);
+  if (T > 2) bee(g, 22, top0 + 16);
+  if (T > 3) bee(g, -22, top0 + 24);
+  g.q = 0;
+  if (T > 3) hip(g, 0, 6, 12, 12, 42, 9, R, 2);
+}));
+
+def('san', 'apothecary', grow([1.15, 1.2, 1.25, 1.25], function (g, T, R, lit) {
+  var r = [14, 15, 16, 17][T - 1], h = [22, 25, 28, 31][T - 1], yt = 4 - h, b = 5.5 + T * 0.5, tx = r * 0.9 + T, ty = yt - 12 - 3 * T, d = '';
+  function rz(z) { return r * (0.6 + 0.4 * z / h); }
+  function bed(x, y) { box(g, x, y, 5, 3, 2, DIRT); top(g, x, y, 5, 3, 2, SOIL); fern(g, x - 2, y - 2.5, 0.45); fern(g, x + 3, y - 1.5, 0.4, LEAF); }
+  if (T > 1) { g.q = 1; bed(-19, 9); bed(19, 7); g.q = 0; }
+  cyl(g, 0, 7, r * 0.78, r * 0.62, 3.5, '#B9B4AE');
+  cyl(g, 0, 4, r * 0.6, r, h, PAPER);
+  if (T > 3) band(g, 0, 4 - (h - 7), rz(h - 7), rz(h - 3), 4, R);
+  add(g, 'k', P(g, ['M', -3.6, 4 + r * 0.6 * K - 0.5, 'L', -3.6, -2, 'Q', 0, -9, 3.6, -2, 'L', 3.6, 4 + r * 0.6 * K - 0.5, 'z']));
+  g.q = 2; add(g, CURE, cross12(g, 0, 4 - h * 0.7 + (T > 3 ? -1 : 0), 2.2, b - (T > 3 ? 1 : 0))); g.q = 0;
+  if (T > 2) { // windows cut like medicine bottles
+    [-1, 1].forEach(function (s) { var x = s * r * 0.6, y = 4 - h * 0.56; d += pg(g, [x - 2.3, y + 4, x + 2.3, y + 4, x + 2.3, y - 1, x + 1, y - 2.5, x + 1, y - 5, x - 1, y - 5, x - 1, y - 2.5, x - 2.3, y - 1]); });
+    add(g, YELLOW, d); if (lit) g.lit += d;
+  }
+  add(g, PAPER, el(g, 0, yt, r, r * K)); kind(g, 't'); add(g, MUTED, el(g, 0, yt + 0.5, r - 2.5, (r - 2.5) * K));
+  g.q = 2; add(g, DIRT, pg(g, [-4, yt, 2.5, yt + 1.5, tx + 2.4, ty + 1.5, tx - 1.6, ty - 1.5])); add(g, DIRT, el(g, tx + 0.6, ty - 0.5, 3.6, 3.6));
+  if (T > 3) smoke(g, -8, yt - 7);
+  g.q = 0;
+}));
+
+def('spir', 'bellows house', grow([1.15, 1.2, 1.25, 1.3], function (g, T, R, lit) {
+  var L = [19, 21, 23, 25][T - 1], d = [6, 7, 8, 8.5][T - 1], op = [9, 11, 13, 15][T - 1], y0 = [-7, -9, -11, -12][T - 1], x0 = -L / 2 - 3.5, x1 = x0 + L, yT = y0 - op, px = x0 + 9, i;
+  function pear(yL, col, k) { add(g, col, P(g, ['M', x1, y0, 'Q', x0 + L * 0.45, yL - d - 4, x0, yL - d * 0.6, 'Q', x0 - 5, yL + d * 0.2, x0 + 3, yL + d, 'Q', x0 + L * 0.55, yL + d + 3, x1, y0, 'z'])); kind(g, k); }
+  function grip(y) { add(g, DIRT, pg(g, [x0 - 9, y - 1.4, x0 + 1, y - 2.2, x0 + 1, y + 2.2, x0 - 9, y + 1.4])); }
+  if (T > 2) { // the lever that works it, on its post
+    add(g, DIRT, pg(g, [px - 1.6, 8, px + 1.6, 8, px + 1.6, yT - 17, px - 1.6, yT - 17])); kind(g, 'w');
+    g.q = 2; add(g, MUTED, pg(g, [x0 - 8, yT - 9, x0 - 7, yT - 12, x1 - 1, yT - 21, x1 - 2, yT - 18])); ln(g, [x0 - 7, yT - 10, x0 - 7, yT - 1]); ln(g, [x1 - 2, yT - 19, x1 - 2, yT - 9]); disc(g, PAPER, x1 - 2, yT - 8, 2); g.q = 0;
+  }
+  if (T > 3) { // and a vane to show which way the wind is breathing
+    g.q = 2; ln(g, [px, yT - 17, px, yT - 31]); ln(g, [px - 9, yT - 27, px + 7, yT - 27]); add(g, RED, pg(g, [px + 6, yT - 30.5, px + 12, yT - 27, px + 6, yT - 23.5])); add(g, RED, pg(g, [px - 9, yT - 30, px - 5, yT - 27, px - 9, yT - 24, px - 11, yT - 27])); disc(g, YELLOW, px, yT - 32, 2); g.q = 0;
+  }
+  ln(g, [x0 + 4, y0 + 4, x0 + 1, 10]); ln(g, [x1 - 5, y0 + 4, x1 - 2, 10]); ln(g, [x0 + 9, y0 + 4, x0 + 12, 13]); ln(g, [x1 - 10, y0 + 4, x1 - 13, 13]); ln(g, [x0 + 2.5, 5, x1 - 3.5, 5]);
+  grip(y0 + 2); pear(y0 + 2, DIRT, 'w');
+  add(g, RED, pg(g, [x0 - 2.5, yT + d * 0.2, x0 - 2.5, y0 + 2 + d * 0.2, x0 + 3, y0 + 2 + d, x1 - 2, y0 + 2, x1 - 2, y0 - 1, x0 + 3, yT + d])); kind(g, 'w');
+  for (i = 1; i < 3; i++) ln(g, [x1 - 3, y0 + 0.5, x0 + 1, yT + d + (y0 + 2 - yT) * i / 3]);
+  grip(yT); pear(yT, DIRT, 'r');
+  add(g, 'k', el(g, x0 + L * 0.36, yT + 1, 2.6, 1.6));
+  add(g, MUTED, pg(g, [x1 - 3, y0 - 3, x1 + 10, y0 - 0.5, x1 + 10, y0 + 2.5, x1 - 3, y0 + 4.5])); add(g, BRASS, pg(g, [x1 - 4, y0 - 3.6, x1 - 0.5, y0 - 3, x1 - 0.5, y0 + 4.4, x1 - 4, y0 + 5]));
+  g.q = 2; add(g, PAPER, el(g, x1 + 14, y0 + 1, 2.6, 2.6) + el(g, x1 + 19.5, y0 - 2, 3.8, 3.8)); if (T > 1) { add(g, PAPER, el(g, x1 + 17, y0 - 9, 3, 3)); brazier(g, x1 + 15, 11, 1, lit); } g.q = 0;
+}));
+
+function egg(g, x, y, rx, ry, col) { add(g, col, P(g, ['M', x - rx, y, 'Q', x - rx, y - ry * 1.9, x, y - ry * 1.9, 'Q', x + rx, y - ry * 1.9, x + rx, y, 'Q', x + rx, y + ry * 0.7, x, y + ry * 0.7, 'Q', x - rx, y + ry * 0.7, x - rx, y, 'z'])); kind(g, 'w'); }
+def('genus', 'hatchery', grow([1.1, 1.12, 1.15, 1.2], function (g, T, R, lit) {
+  var rx = [11, 12, 13, 13][T - 1], N = rx + 7, NEST = '#B98A55', y = -3, yc = y - rx * 0.8, c;
+  if (T > 3) { c = cor(0, y + 3, 13, 12); ln(g, [c.Bx, c.By, c.Bx, c.By - 40]); ln(g, [c.Lx, c.Ly, c.Lx, c.Ly - 40]); ln(g, [c.Rx, c.Ry, c.Rx, c.Ry - 40]); }
+  g.q = 1; add(g, NEST, el(g, 0, y + 3, N, N * K)); add(g, SOIL, el(g, 0, y + 3, N - 4, (N - 4) * K)); g.q = 0;
+  if (T > 2) { egg(g, -rx - 1, y - 2, 5.5, 5.5, '#F2B6A0'); add(g, 'k', el(g, -rx - 2.5, y - 6, 1, 1) + el(g, -rx + 0.5, y - 9, 1, 1) + el(g, -rx - 3, y - 2, 1, 1)); }
+  egg(g, 0, y + 2, rx, rx, PAPER);
+  add(g, 'k', pg(g, [-rx * 0.8, yc + 1, -rx * 0.5, yc - 3, -rx * 0.2, yc + 0.5, rx * 0.15, yc - 3.5, rx * 0.5, yc, rx * 0.8, yc - 2.5, rx * 0.84, yc + 3, rx * 0.5, yc + 5.5, rx * 0.15, yc + 2.5, -rx * 0.2, yc + 6, -rx * 0.5, yc + 3, -rx * 0.84, yc + 5]));
+  g.q = 2; add(g, YELLOW, pg(g, [-1, yc - 0.5, 8.5, yc + 2.5, -1, yc + 4.5])); add(g, PAPER, el(g, -4.5, yc + 1.8, 1.5, 1.5)); g.q = 0; // the beak, and an eye in the dark
+  if (T > 1) { egg(g, -N + 7.5, y + 6, 5.5, 5.5, '#9CC9E8'); add(g, 'k', el(g, -N + 6, y + 3, 1, 1) + el(g, -N + 9, y, 1, 1) + el(g, -N + 9.5, y + 5, 1, 1)); egg(g, N - 8, y + 5, 6.5, 6, '#F0DDA8'); }
+  g.q = 1; add(g, NEST, P(g, ['M', -N, y + 3, 'Q', 0, y + 3 + 2.2 * N * K, N, y + 3, 'Q', 0, y + 3 + 0.95 * N * K, -N, y + 3, 'z']));
+  add(g, 'ln', pl(g, [-N * 0.55, y + 3 + N * K * 0.55, -N * 0.3, y + 3 + N * K * 0.85]) + pl(g, [0, y + 3 + N * K * 0.7, N * 0.25, y + 3 + N * K * 0.95]) + pl(g, [N * 0.5, y + 3 + N * K * 0.5, N * 0.68, y + 3 + N * K * 0.62]));
+  if (T > 2) { add(g, YELLOW, el(g, N - 1, y + 1, 4.6, 4)); add(g, YELLOW, el(g, N + 1, y - 4.5, 3.2, 3.2)); add(g, RED, pg(g, [N + 3.8, y - 5.5, N + 7.5, y - 4.2, N + 3.8, y - 3])); add(g, 'k', el(g, N + 1.6, y - 5.2, 0.8, 0.8)); } // one is out already
+  g.q = 0;
+  if (T > 3) { hip(g, 0, y + 3, 13, 12, 40, 9, R, 2); lantern(g, c.Lx + 6, c.Ly + 6 * K - 40, lit); lantern(g, c.Rx - 6, c.Ry + 6 * K - 40, lit); } // a roof and lamps to keep them warm
+}));
+
+ENV.P.marshpool = function (g) { add(g, '#35524A', el(g, 0, 0, 14, 6)); add(g, LEAF, el(g, -5, -1, 3.6, 1.8) + el(g, 5, 1.5, 3, 1.5)); add(g, '#F4A9C8', el(g, -5, -2.2, 1.6, 1.3)); };
+ENV.P.marshrush = function (g) { add(g, 'ln', pl(g, [-4, 1, -5, -15]) + pl(g, [0, 1, 0, -19]) + pl(g, [4, 1, 6, -13])); add(g, '#7A4B2A', pg(g, [-6.3, -9, -3.9, -9, -4.2, -16, -6, -16]) + pg(g, [-1.3, -12, 1.3, -12, 1.3, -20, -1.3, -20]) + pg(g, [4.4, -8, 6.8, -8, 7.2, -14.5, 5, -14.5])); };
+ENV.P.marshmound = function (g) { add(g, TREE, half(g, 0, 1, 10, 7, 1)); add(g, YELLOW, el(g, -4, -2, 1.8, 1.8) + el(g, 3, -4, 1.8, 1.8)); add(g, PAPER, el(g, 0, -1, 1.6, 1.6) + el(g, 6, -1, 1.6, 1.6)); };
+ENV.B.marshfly = function (i) { return '<path d="M-6 -15h10"/><ellipse cx="-1" cy="-18" rx="4.5" ry="1.8" fill="' + PAPER + '"/><ellipse cx="-1" cy="-12.5" rx="4" ry="1.6" fill="' + PAPER + '"/><circle cx="5" cy="-15" r="2" fill="' + [BLUE, RED, CURE][i % 3] + '"/>'; };
+env('marsh', { ground: '#5DB98C', speck: '#3F9A70', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], bead: { kind: 'marshfly', n: 4, dur: 24 },
+  layers: [[INK, 24], ['#C89B62', 20], ['#8A6238', 20, ' stroke-dasharray="1.5 6" stroke-linecap="butt"']],
+  props: [[1.1, 0.34, 'marshpool'], [-1.1, -0.34, 'marshpool'], [0.32, 0.4, 'marshpool'], [-0.32, -0.38, 'marshrush'], [1.14, -0.3, 'marshrush'], [-1.14, 0.3, 'marshmound'], [0.3, -0.36, 'marshmound'], [-0.34, 0.36, 'toad'], [0.28, -1.05, 'marshrush'], [-0.28, 1.05, 'reeds']] });
+
+epic(33, 'The Breathing Lotus', 'It opens and breathes each morning, and everything alive in the marsh was born in it', EK.AT_R, function (g, c, dark, id) {
+  var PINK = '#F4A9C8', DEEP = '#DB6FA0', by = -56;
+  function petal(h, a, len, wid, col) { var s = Math.sin(a), k = Math.cos(a), tx = len * s, ty = by - len * k, mx = tx * 0.45, my = by - len * k * 0.45; add(h, c(col), P(h, ['M', 0, by, 'Q', mx + wid * k, my + wid * s, tx, ty, 'Q', mx - wid * k, my - wid * s, 0, by, 'z'])); }
+  add(g, c('#3E6F7A'), el(g, 0, 0, 40, 19));
+  add(g, c(LEAF), el(g, -26, 3, 9, 4)); add(g, c(LEAF), el(g, 25, -2, 8.5, 3.8)); add(g, c(LEAF), el(g, 9, 11, 8, 3.4));
+  frog(g, -26, 0.5, 1, c(TREE), c(PAPER)); add(g, c(PAPER), el(g, 22.5, -4.5, 2.4, 2.9) + el(g, 27.5, -4, 2.4, 2.9));
+  cyl(g, 0, 0, 4.5, 3.5, 46, c(TREE));
+  add(g, c(TREE), P(g, ['M', 0, -14, 'Q', -20, -32, -30, -15, 'Q', -14, -7, 0, -14, 'z'])); add(g, c(TREE), P(g, ['M', 0, -22, 'Q', 18, -40, 29, -25, 'Q', 14, -15, 0, -22, 'z']));
+  petal(g, -0.38, 54, 12, DEEP); petal(g, 0.38, 54, 12, DEEP); petal(g, 0, 60, 13, DEEP);
+  EK.frames(g, dark, id + 'p', 6, 7, function (h, p) { // pose 0 is the one a dark area shows: wide open
+    var o = 0.7 + 0.3 * Math.cos(p * 2 * Math.PI);
+    [1.35, 0.9].forEach(function (a, i) { petal(h, -a * o, 40 + 8 * i, 12, PINK); petal(h, a * o, 40 + 8 * i, 12, PINK); });
+  });
+  cyl(g, 0, by - 6, 7, 11, 13, c('#E3CF63')); var d = el(g, 0, by - 19, 11, 11 * K); add(g, c(YELLOW), d); EK.light(g, dark, d);
+  add(g, 'k', el(g, -5, by - 19, 1.3, 0.9) + el(g, 5, by - 19, 1.3, 0.9) + el(g, 0, by - 21.8, 1.3, 0.9) + el(g, 0, by - 16.4, 1.3, 0.9));
+  petal(g, -1.0, 18, 8, PINK); petal(g, 1.0, 18, 8, PINK);
+  add(g, c(TREE), half(g, 0, by - 2, 13, 9, 0)); add(g, c(PAPER), cross12(g, 0, by + 2, 1.2, 3.6));
+  EK.drift(g, dark, id + 'd', 5, -26, 3, function (h, i) { add(h, c(PAPER), el(h, -9 + 9 * i, by - 36 - 4 * (i % 2), 3.5 + i, 3.5 + i)); });
+  EK.bob(g, dark, id + 'b', 2.4, -5, 2, function (h, i) { bee(h, i ? 31 : -32, by - 22 + 14 * i, c(YELLOW), c(PAPER)); });
+});
+
+})();
+
+// ---- art/island2/area-34.js
+(function () {
+var SAND = '#EBCB85', EARTH = '#B8834F', WOOD = '#D9A766', IRON = '#6E6A78';
+function ant(g, x, y, s, leaf) {
+  if (leaf) add(g, GRASS, pg(g, [x - s, y - 2 * s, x + 3 * s, y - 8 * s, x + 6 * s, y - 3 * s]));
+  add(g, 'k', el(g, x - 2.6 * s, y, 1.8 * s, 1.5 * s) + el(g, x, y, 1.3 * s, 1.2 * s) + el(g, x + 2.4 * s, y - 0.3 * s, 1.5 * s, 1.4 * s));
+  add(g, 'ln', pl(g, [x - 2 * s, y + 2.5 * s, x - 0.8 * s, y]) + pl(g, [x + s, y, x + 2 * s, y + 2.5 * s]));
+}
+ant = tagged(1, ant);
+
+def('labor', 'anthill', grow([1.1, 1.15, 1.15, 1.1], function (g, T, R, lit) {
+  var h = [36, 44, 52, 60][T - 1], w = [18, 20, 22, 23][T - 1];
+  function mound(x, y, w, h) {
+    add(g, EARTH, P(g, ['M', x - w, y, 'Q', x - w * 0.45, y - h * 0.5, x - 2.5, y - h, 'Q', x, y - h - 3, x + 2.5, y - h, 'Q', x + w * 0.45, y - h * 0.5, x + w, y, 'Q', x, y + w * 0.5, x - w, y, 'z'])); kind(g, 'w');
+    add(g, 'sh', P(g, ['M', x + 2.5, y - h, 'Q', x + w * 0.45, y - h * 0.5, x + w, y, 'Q', x + w * 0.7, y + w * 0.16, x + w * 0.3, y + w * 0.2, 'Q', x + w * 0.3, y - h * 0.5, x + 2.5, y - h, 'z']));
+  }
+  function hole(x, y, r) { var d = el(g, x, y, r, r * 1.25); add(g, 'k', d); if (lit) g.lit += d; }
+  function ramp(z, up) { add(g, WOOD, P(g, ['M', -w * 0.6 * up, 4 - h * z, 'Q', 0, 6 - h * (z - 0.1), w * 0.46 * up, 4 - h * (z + 0.16), 'L', w * 0.42 * up, 4 - h * (z + 0.22), 'Q', 0, 4 - h * (z - 0.02), -w * 0.56 * up, 4 - h * (z + 0.07), 'z'])); }
+  if (T > 1) { mound(-15, 0, 10, h * 0.55); hole(-16, -h * 0.25, 2); }
+  if (T > 2) { mound(16, -1, 11, h * 0.7); hole(17, -h * 0.34, 2); }
+  mound(0, 4, w, h);
+  if (T > 2) ramp(0.2, 1);
+  if (T > 3) ramp(0.5, -0.7);
+  hole(-3, 5, 3.4); hole(5, 4 - h * 0.42, 2.4); if (T > 1) hole(-4, 4 - h * 0.66, 2);
+  ant(g, -w - 6, 9, 1.3, 1); ant(g, w + 3, 11, 1.3, 1); ant(g, -9, 13, 1.2, 0);
+  if (T > 1) ant(g, w - 6, 15, 1.2, 1);
+  if (T > 2) ant(g, 1, 3 - h * 0.2, 1.1, 1);
+  if (T > 3) { // a tiny crane at the peak, lifting a leaf
+    g.q = 2; var y = -h + 2; ln(g, [0, y, 0, y - 14]); ln(g, [-5, y - 13, 14, y - 13]); ln(g, [0, y - 5, 9, y - 13]); ln(g, [12, y - 13, 12, y - 6]);
+    add(g, GRASS, pg(g, [9, y - 5, 12.5, y - 9, 16, y - 4, 12.5, y - 1])); g.q = 0; ant(g, -4, y - 15.5, 1.1, 0);
+  }
+}));
+
+def('tex', 'weaver\'s loom', grow([1, 1, 1, 1], function (g, T, R, lit) {
+  var au = [13, 16, 18, 20][T - 1], h = [40, 46, 52, 58][T - 1], av = 1.8, cy = 2, c = cor(0, cy, au, av), cz = h * [0.42, 0.48, 0.52, 0.56][T - 1], n = T > 1 ? 7 : 4, i, s = '', cols = [RED, YELLOW, BLUE, PAPER];
+  function wp(d, z) { return [c.Lx + d, c.Ly + d * K - z]; }
+  function post(u) { var x = u, y = cy + u * K; if (T > 1) box(g, x, y, 2, 6.5, 2.2, DIRT); box(g, x, y, 1.8, 1.8, h, WOOD); }
+  post(-au);
+  g.q = 2;
+  for (i = 0; i <= n; i++) { var d = 3 + (2 * au - 6) * i / n; s += pl(g, wp(d, cz).concat(wp(d, h - 3))); }
+  add(g, 'ln', s);
+  var k = T > 2 ? 6 : T > 1 ? 4 : 3, z0 = 5, dz = (cz - z0) / k;
+  for (i = 0; i < k; i++) add(g, cols[i % (T > 1 ? 4 : 3)], lq(g, c, 3, 2 * au - 3, z0 + i * dz, z0 + (i + 1) * dz));
+  if (T > 1) { s = ''; for (i = 0; i < 4; i++) { var m = 3 + (2 * au - 6) * (i + 0.5) / 4, z = z0 + dz * 1.5; s += pg(g, wp(m - 2.6, z).concat(wp(m, z + dz * 0.42), wp(m + 2.6, z), wp(m, z - dz * 0.42))); } add(g, 'k', s); }
+  add(g, 'ln', pl(g, wp(1, cz + 7).concat(wp(2 * au - 1, cz + 7))));
+  g.q = 0;
+  box(g, 0, cy - h + 4, au, av, 4, WOOD); top(g, 0, cy - h + 4, au, av, 4, WOOD);
+  box(g, 0, cy - 2.5, au, av, 3, WOOD);
+  post(au);
+  if (T > 3) { // the finished length runs out over the ground
+    g.q = 2; var o = [[0, 0], [-5, 6], [-10, 9], [-15, 11]], a = wp(5, 0), b = wp(2 * au - 5, 0);
+    for (i = 0; i < 3; i++) add(g, cols[i], pg(g, [a[0] + o[i][0], a[1] + o[i][1], b[0] + o[i][0], b[1] + o[i][1], b[0] + o[i + 1][0], b[1] + o[i + 1][1], a[0] + o[i + 1][0], a[1] + o[i + 1][1]]));
+    g.q = 0;
+  }
+  if (T > 2) { // the shuttle flies across, trailing its thread
+    g.q = 2; var p = wp(-7, cz + 3), e = wp(4, cz + 1); add(g, 'ln', pl(g, [p[0] + 5, p[1] + 3, e[0], e[1]]) + pl(g, [p[0] - 9, p[1] - 6, p[0] - 13, p[1] - 8]) + pl(g, [p[0] - 8, p[1] - 2, p[0] - 13, p[1] - 4.5]));
+    add(g, YELLOW, pg(g, [p[0] - 7, p[1] - 4, p[0] - 1, p[1] - 3, p[0] + 7, p[1] + 4, p[0] + 1, p[1] + 3]));
+    g.q = 1; add(g, RED, el(g, au + 6, cy + au * K + 4, 3.6, 3.6)); add(g, BLUE, el(g, au + 12, cy + au * K + 1, 3, 3)); g.q = 0;
+  }
+}));
+
+def('fing', 'sandcastle', grow([1.1, 1.3, 1.3, 1.2], function (g, T, R, lit) {
+  function tower(x, y, r, h, fc, shell) {
+    var r2 = r * 0.74, d = '', j;
+    cyl(g, x, y, r, r2, h, SAND); add(g, SAND, el(g, x, y - h, r2, r2 * K)); kind(g, 't');
+    if (r > 6) { for (j = -1; j <= 1; j++) { var bx = x + j * r2 * 0.7, by = y - h + r2 * K * (1 - Math.abs(j) * 0.3); d += pg(g, [bx - r2 * 0.2, by, bx + r2 * 0.2, by, bx + r2 * 0.2, by - r2 * 0.42, bx - r2 * 0.2, by - r2 * 0.42]); }
+    add(g, SAND, d); add(g, 'ln', ring(g, x, y - h * 0.78, r * 0.8)); }
+    if (shell) { d = half(g, x - r * 0.1, y + r * K - h * 0.42, 2.6, 3.4, 1); add(g, PAPER, d); if (lit) g.lit += d; } // a shell pressed in for a window
+    if (fc) { g.q = 2; ln(g, [x, y - h, x, y - h - 11]); add(g, fc, pg(g, [x, y - h - 11, x + 7.5, y - h - 8.5, x, y - h - 5.5])); g.q = 0; }
+  }
+  function gate(x, y, w, hh) { add(g, 'k', P(g, ['M', x - w, y, 'L', x - w, y - hh, 'Q', x, y - hh - w * 1.6, x + w, y - hh, 'L', x + w, y, 'z'])); }
+  g.q = 1; // the bucket and spade that made it
+  add(g, RED, pg(g, [-27, 6, -17, 6, -19, 15, -25, 15])); add(g, 'ln', P(g, ['M', -27, 6, 'Q', -22, -2, -17, 6]));
+  ln(g, [22, 4, 28, 15]); add(g, BLUE, pg(g, [26, 13, 31, 11.5, 33, 18, 29.5, 19.5]));
+  g.q = 0;
+  if (T === 1) { tower(0, 2, 13, 26, PAPER); gate(0, 2 + 13 * K, 3, 5); return; }
+  var a = T > 2 ? 11 : 10, cy = 2, c = cor(0, cy, a, a), wh = T > 2 ? 10 : 8, kh = [0, 22, 20, 22][T - 1];
+  if (T > 3) { top(g, 0, cy, a + 6, a + 6, 0, WATER); top(g, 0, cy, a + 3, a + 3, 0, SAND); }
+  if (T > 3) tower(c.Bx, c.By, 4.5, wh + 6);
+  box(g, 0, cy, a, a, wh, SAND); teeth(g, 0, cy, a, a, wh, SAND); gate(c.Lx + a, c.Ly + a * K, 2.6, 3.5);
+  tower(0, cy - wh + 2, 8, kh, T > 2 ? 0 : PAPER, T > 2);
+  if (T > 2) tower(0, cy - wh + 2 - kh, 5, 12, PAPER, T > 3);
+  tower(c.Lx, c.Ly, 4.5, wh + 6, T > 3 ? RED : 0); tower(c.Rx, c.Ry, 4.5, wh + 6, T > 3 ? BLUE : 0);
+  if (T > 2) tower(c.Fx, c.Fy, 4.5, wh + 4, 0, 1);
+  if (T > 3) { g.q = 2; add(g, DIRT, pg(g, [c.Lx + a - 3, c.Ly + a * K, c.Lx + a + 3, c.Ly + a * K + 3, c.Lx + a - 4, c.Ly + a * K + 10, c.Lx + a - 10, c.Ly + a * K + 7])); g.q = 0; } // a driftwood bridge over the moat
+}));
+
+def('tend', 'big top', grow([1.05, 1.1, 1.1, 1.05], function (g, T, R, lit) {
+  var r = [15, 17, 18, 19][T - 1], h = [9, 10, 11, 12][T - 1], rh = [22, 25, 28, 31][T - 1];
+  function rim(x, y, rr, z, i, n) { var t = Math.PI * (1 - i / n); return [x + rr * Math.cos(t), y - z + rr * K * Math.sin(t)]; }
+  function pitch(x, y, r, h, rh, col, fc) {
+    var n = 7, i, w = '', f = '', a, b;
+    cyl(g, x, y, r, r, h, PAPER);
+    for (i = 0; i < n; i += 2) { a = rim(x, y, r, 0, i, n); b = rim(x, y, r, 0, i + 1, n); w += pg(g, [a[0], a[1], b[0], b[1], b[0], b[1] - h, a[0], a[1] - h]); }
+    add(g, col, w);
+    a = rim(x, y, r, 0, 3, n); b = rim(x, y, r, 0, 4, n); w = pg(g, [a[0] + 0.5, a[1], b[0] - 0.5, b[1], (a[0] + b[0]) / 2, a[1] - h + 1.5]); add(g, 'k', w); if (lit) g.lit += w;
+    cone(g, x, y, r + 2, h, rh, PAPER);
+    for (i = 1; i < n; i += 2) { a = rim(x, y, r + 2, h, i, n); b = rim(x, y, r + 2, h, i + 1, n); f += pg(g, [a[0], a[1], b[0], b[1], x, y - h - rh]); }
+    add(g, col, f);
+    g.q = 2; ln(g, [x, y - h - rh, x, y - h - rh - 8]); add(g, fc, pg(g, [x, y - h - rh - 8, x + 8, y - h - rh - 5.5, x, y - h - rh - 3]));
+    if (r > 10) add(g, 'ln', pl(g, [x - r - 2, y - h, x - r - 9, y + 4]) + pl(g, [x + r + 2, y - h, x + r + 9, y + 4]) + pl(g, [x - r * 0.5, y - h + r * K * 0.9, x - r * 0.5 - 4, y + r * K + 6]) + pl(g, [x + r * 0.5, y - h + r * K * 0.9, x + r * 0.5 + 4, y + r * K + 6])); g.q = 0; // guy ropes pull it taut
+  }
+  var py = -h - rh * 0.72, i;
+  if (T > 2) { // king poles behind, strung with pennants
+    g.q = 2; [-1, 1].forEach(function (d) {
+      var x = d * (r + 8); add(g, WOOD, pg(g, [x - 1.3, 0, x + 1.3, 0, x + 1.3, py, x - 1.3, py])); ln(g, [x, py, 0, -h - rh - 2]);
+      for (i = 1; i < 4; i++) { var fx = x - d * (r + 8) * i / 4, fy = py + (-h - rh - 2 - py) * i / 4; add(g, [YELLOW, BLUE, RED][i - 1], pg(g, [fx - 2.4, fy, fx + 2.4, fy, fx, fy + 5.5])); }
+    }); g.q = 0;
+  }
+  pitch(0, -2, r, h, rh, RED, YELLOW);
+  if (T > 1) pitch(-r - 3, 12, 7, 6, 11, BLUE, RED);
+  if (T > 3) { // the high wire, and one who walks it
+    g.q = 2; var x0 = -r - 14, x1 = r + 14, y0 = 14, wy = y0 - 36;
+    [x0, x1].forEach(function (x) { add(g, WOOD, pg(g, [x - 1.5, y0, x + 1.5, y0, x + 1.5, wy - 3, x - 1.5, wy - 3])); add(g, RED, pg(g, [x - 4, wy, x + 4, wy, x + 4, wy + 2.5, x - 4, wy + 2.5])); });
+    ln(g, [x0, wy, x1, wy]); ln(g, [x0 - 7, y0, x0, wy]); ln(g, [x1 + 7, y0, x1, wy]);
+    at(g, 9, wy, 0.8, function (g) { person(g, BLUE); ln(g, [-11, -7, 11, -9]); }); g.q = 0;
+  }
+}));
+
+def('lig', 'cooperage', grow([1.2, 1.15, 1.15, 1.1], function (g, T, R, lit) {
+  var rx = [10, 11, 12, 13][T - 1], ry = [13, 14.5, 16, 17][T - 1], L = [20, 22, 24, 26][T - 1], fx = -L / 2 - 1, fy = 6 - ry + L * K / 2, bx = fx + L, by = fy - L * K, mx = (fx + bx) / 2, my = (fy + by) / 2;
+  function hoop(t) { var x = fx + L * t, y = fy - L * K * t, q = ry + 1.6 * (1 - Math.abs(2 * t - 1)); add(g, IRON, P(g, ['M', x - 1.3, y - q, 'Q', x - 1.3 + 2 * rx, y, x - 1.3, y + q, 'L', x + 1.3, y + q, 'Q', x + 1.3 + 2 * rx, y, x + 1.3, y - q, 'z'])); }
+  g.q = 1; [0.25, 0.8].forEach(function (t) { var x = fx + L * t + 2, y = fy - L * K * t + ry; add(g, DIRT, pg(g, [x - 6, y + 2.5, x + 9, y + 2.5, x + 6, y - 4, x - 3, y - 4])); }); g.q = 0; // chocks keep it from rolling
+  add(g, WOOD, P(g, ['M', fx, fy - ry, 'Q', mx, my - ry - 3.2, bx, by - ry, 'Q', bx + 2 * rx, by, bx, by + ry, 'Q', mx, my + ry + 3.2, fx, fy + ry, 'z'])); kind(g, 'w');
+  add(g, 'ln', P(g, ['M', fx + 4, fy - ry * 0.55, 'Q', mx + 5, my - ry * 0.55 - 2.5, bx + 6, by - ry * 0.55, 'M', fx + 6, fy + ry * 0.4, 'Q', mx + 8, my + ry * 0.4 + 1, bx + 7.5, by + ry * 0.4]));
+  hoop(0.16); if (T > 1) hoop(0.5); hoop(0.84);
+  if (T > 3) { chimney(g, mx + 4, my - ry + 1, 0, 13); smoke(g, mx + 2, my - ry - 18); }
+  add(g, '#EFCB92', el(g, fx, fy, rx, ry)); kind(g, 'w');
+  add(g, 'ln', pl(g, [fx - rx * 0.5, fy - ry * 0.86, fx - rx * 0.5, fy + ry * 0.86]) + pl(g, [fx + rx * 0.5, fy - ry * 0.86, fx + rx * 0.5, fy + ry * 0.86]));
+  var d = P(g, ['M', fx - 3.6, fy + ry - 1.2, 'L', fx - 3.6, fy + 3, 'Q', fx, fy - 2.5, fx + 3.6, fy + 3, 'L', fx + 3.6, fy + ry - 1.2, 'z']); add(g, 'k', d);
+  d = el(g, fx, fy - ry * 0.5, 2.4, 2.8); add(g, 'k', d); if (lit) g.lit += d;
+  if (T > 1) { barrel(g, bx + rx + 8, 13, 0.85); barrel(g, bx + rx + 2, 20, 0.85); if (T > 2) barrel(g, bx + rx + 6, 6.5, 0.85); }
+  if (T > 2) { // the rack of spare hoops
+    g.q = 2; var hx = fx - rx - 9, hy = fy + ry + 3; ln(g, [hx, hy, hx, hy - 24]); ln(g, [hx - 7, hy - 22, hx + 7, hy - 22]);
+    add(g, 'ln', el(g, hx - 4.5, hy - 16, 3.2, 5.5) + el(g, hx + 4.5, hy - 16, 3.2, 5.5) + el(g, hx, hy - 12, 3.2, 5.5)); g.q = 0;
+  }
+}));
+
+ENV.P.terraceswall = function (g) { box(g, 0, 0, 20, 1.6, 4, '#CFC8B8'); top(g, 0, 0, 20, 1.6, 4, '#E4DED0'); var c = cor(0, 0, 20, 1.6), s = '', i; for (i = 1; i < 5; i++) s += pl(g, [c.Lx + i * 8, c.Ly + i * 8 * K, c.Lx + i * 8, c.Ly + i * 8 * K - 4]); add(g, 'ln', s); };
+ENV.P.terracesrack = function (g) { ln(g, [-11, 0, -11, -16]); ln(g, [11, 6, 11, -10]); ln(g, [-11, -15, 11, -9]); [[-8, RED], [-1, YELLOW], [6, BLUE]].forEach(function (q) { var x = q[0], y = -15 + (x + 11) * 0.27; add(g, q[1], pg(g, [x - 2.6, y - 0.7, x + 2.6, y + 0.7, x + 2.6, y + 12.7, x - 2.6, y + 11.3])); }); };
+ENV.P.terracestea = function (g) { var i; for (i = 0; i < 3; i++) { add(g, TREE, el(g, -10 + i * 10, -3 + i * 5.5, 5.5, 4.5)); add(g, GRASS, el(g, -11 + i * 10, -5.5 + i * 5.5, 2.2, 1.6)); } };
+env('terraces', { ground: '#B9CC7E', speck: '#A4B96A', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], hub: [0, 0, 30, 14],
+  layers: [[INK, 36], ['#CFC8B8', 32], ['#A9A294', 32, ' stroke-dasharray="1.5 9" stroke-linecap="butt"'], ['#C99A63', 20], ['#B98A55', 20, ' stroke-dasharray="7 9" stroke-linecap="butt"']],
+  bead: { kind: 'person', n: 3, dur: 32 },
+  props: [[-0.3, -1.05, 'terraceswall'], [0.32, 1.08, 'terraceswall'], [1.12, -0.36, 'terraceswall'], [-1.1, 0.34, 'terraceswall'], [0.3, -0.42, 'terracesrack'], [-0.32, 0.4, 'terracesrack'], [1.15, 0.42, 'terracestea'], [-1.15, -0.42, 'terracestea'], [0.34, 0.36, 'terracestea'], [-0.36, -0.34, 'bush']] });
+
+epic(34, 'The Gossamer Web', 'Woven, stretched and bound in one night of work, and shaped to fool a fly', EK.AT_R, function (g, c, dark, id) {
+  var H = 134, PX = 46, cx = 0, cy = -76, n = 12, k, s = '', nodes = [];
+  function at2(k, f) { var a = (k + 0.5) * 2 * Math.PI / n; return [cx + 40 * f * Math.cos(a), cy + 50 * f * Math.sin(a)]; }
+  function pole(x) {
+    var d = x < 0 ? -1 : 1;
+    ln(g, [x, -H, x + d * 19, 0]); add(g, 'k', pg(g, [x + d * 17, 0, x + d * 21, 0, x + d * 19, -5])); // guyed and pegged like a tent
+    add(g, c(WOOD), pg(g, [x - 3.5, 0, x + 3.5, 0, x + 2.2, -H, x - 2.2, -H]));
+    [0.18, 0.5, 0.82].forEach(function (t) { add(g, c(IRON), pg(g, [x - 3.6, -H * t, x + 3.6, -H * t, x + 3.4, -H * t - 3.5, x - 3.4, -H * t - 3.5])); });
+    add(g, c(d < 0 ? RED : BLUE), pg(g, [x, -H, x, -H - 10, x + d * 11, -H - 6.5]));
+  }
+  pole(-PX); pole(PX);
+  for (k = 0; k < n; k++) { var e = at2(k, 1); s += pl(g, [cx, cy, e[0], e[1]]); }
+  [0.3, 0.55, 0.8, 1].forEach(function (f, j) { var a = []; for (k = 0; k < n; k++) { var p = at2(k, f); a.push(p[0], p[1]); if (j && (k + j) % 2) nodes.push(p); } s += pg(g, a); });
+  [[-1, -H + 4, 7], [1, -H + 4, 10], [-1, -22, 4], [1, -22, 1], [-1, -76, 5], [-1, -76, 6], [1, -76, 0], [1, -76, 11]].forEach(function (q) { var p = at2(q[2], 1); s += pl(g, [q[0] * PX, q[1], p[0], p[1]]); });
+  add(g, 'ln', s);
+  EK.flicker(g, dark, id + 'd', 2.6, 3, function (h, j) { // dew, catching the light
+    var d = ''; nodes.forEach(function (p, q) { if (q % 3 === j) d += el(h, p[0], p[1], 2.3, 2.3); });
+    add(h, c('#BFE9FF'), d); if (!j) EK.light(g, dark, d);
+  });
+  var f = at2(9, 0.68); add(g, c(PAPER), el(g, f[0] - 3, f[1] - 2, 3, 2) + el(g, f[0] + 3, f[1] - 2, 3, 2)); add(g, 'k', el(g, f[0], f[1], 2.2, 2.8));
+  EK.bob(g, dark, id + 's', 3.2, 3, 1, function (h) {
+    var d = '', j; for (j = 0; j < 4; j++) { var yy = cy - 5 + j * 3.5, kx = 10 + (j % 2) * 2, ky = j < 2 ? -7 : 6; d += pl(h, [cx - 3, yy, cx - kx, yy + ky * 0.4, cx - kx - 4, yy + ky * 1.5]) + pl(h, [cx + 3, yy, cx + kx, yy + ky * 0.4, cx + kx + 4, yy + ky * 1.5]); }
+    add(h, 'ln', d); add(h, 'k', el(h, cx, cy + 3, 6.5, 7.5) + el(h, cx, cy - 6, 3.8, 3.8)); add(h, c(RED), pg(h, [cx, cy - 1, cx + 2.6, cy + 3, cx, cy + 7, cx - 2.6, cy + 3]));
+  });
+  ln(g, [-PX, -22, -4, -26, at2(4, 1)[0], at2(4, 1)[1]]);
+  EK.sway(g, dark, id + 'c', 3.4, 4, function (h) { // a woven length hung out on the lowest thread
+    var x = -34, y = -24; [RED, YELLOW, BLUE].forEach(function (col, j) { add(h, c(col), pg(h, [x, y + j * 5, x + 14, y + j * 5, x + 14, y + j * 5 + 5, x, y + j * 5 + 5])); });
+  });
+  ant(g, -PX, -44, 1.5, 1); ant(g, -PX - 1, -64, 1.5, 0); ant(g, -PX - 12, 4, 1.5, 1);
+  cyl(g, PX - 14, 6, 8, 6, 13, c(SAND)); add(g, c(SAND), el(g, PX - 14, -7, 6, 6 * K)); ln(g, [PX - 14, -7, PX - 14, -17]); add(g, c(PAPER), pg(g, [PX - 14, -17, PX - 7, -14.5, PX - 14, -12])); // a sand tower at its foot
+});
+
+})();
+
+// ---- art/island2/area-35.js
+(function () {
+var LOG = '#C58B4E', PINK = '#F4A6B8', STRAW = '#E2B45C', STRAW2 = '#C9913F';
+function seg(g, x0, y0, x1, y1, w, col) { var L = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / L * w, ny = (x1 - x0) / L * w; add(g, col, pg(g, [x0 - nx, y0 - ny, x1 - nx, y1 - ny, x1 + nx, y1 + ny, x0 + nx, y0 + ny])); }
+function bow(g, x, y, s, col) { add(g, col, el(g, x - 5.5 * s, y - 4 * s, 5.5 * s, 3.6 * s) + el(g, x + 5.5 * s, y - 4 * s, 5.5 * s, 3.6 * s) + pg(g, [x - 1.5 * s, y - 2 * s, x - 6 * s, y + 4 * s, x - 2 * s, y + 3.5 * s, x, y, x + 2 * s, y + 3.5 * s, x + 6 * s, y + 4 * s, x + 1.5 * s, y - 2 * s])); add(g, col, el(g, x, y - 3 * s, 2.4 * s, 2.4 * s)); }
+function parcel(g, x, y, a, h, col, rib) { // a box tied both ways with ribbon
+  var c = cor(x, y, a, a), w = a * 0.2, q = g.q;
+  box(g, x, y, a, a, h, col); top(g, x, y, a, a, h, col);
+  g.q = q || 2; add(g, rib, lq(g, c, a - w, a + w, 0, h) + rq(g, c, a - w, a + w, 0, h)); top(g, x, y, a, w, h, rib); top(g, x, y, w, a, h, rib); g.q = q;
+}
+function coins(g, x, y, n) { var i; for (i = 0; i < n; i++) add(g, YELLOW, el(g, x, y - i * 2.2, 4.2, 2.4)); }
+
+def('don', 'present house', grow([1.05, 1.05, 1, 1], function (g, T, R, lit) {
+  var a = [12, 14, 14, 15][T - 1], h = [16, 19, 17, 18][T - 1], b = [0, 0, a, a], z = h + 4;
+  parcel(g, 0, 0, a, h, RED, YELLOW);
+  wl(g, b, 0.8, 0, 6, 10); wl(g, b, 0.2, h * 0.45, 5, 6, lit); wr(g, b, 0.22, h * 0.45, 5, 6, lit); if (T > 1) wr(g, b, 0.78, h * 0.45, 5, 6, lit);
+  parcel(g, 0, -h, a + 1.5, 4, RED, YELLOW); // the lid
+  if (T > 2) { parcel(g, 0, -z, 9, 11, BLUE, PAPER); wl(g, [0, -z, 9, 9], 0.22, 4, 4, 5, lit); z += 11; } // a second parcel stacked on the first
+  g.q = 2; bow(g, 0, -z, [1, 1.35, 1.2, 1.4][T - 1], T > 2 ? PAPER : YELLOW);
+  if (T > 3) { ln(g, [-3, -z - 3, -19, -z + 8]); add(g, PAPER, pg(g, [-24, -z + 6, -17, -z + 6, -15, -z + 10, -17, -z + 16, -24, -z + 16])); add(g, 'k', el(g, -18.5, -z + 10, 1.2, 1.2)); ln(g, [-22, -z + 12, -19, -z + 12]); } // the gift tag
+  g.q = 0;
+  if (T > 1) parcel(g, 22, 13, 6, 7, BLUE, PAPER);
+  if (T > 3) { parcel(g, -24, 12, 5, 9, PAPER, RED); }
+}));
+
+def('merc', 'trading post', grow([1.05, 1, 1, 1], function (g, T, R, lit) {
+  var au = [12, 12, 13, 13][T - 1], av = [8, 9, 9, 9][T - 1], h = [16, 27, 28, 30][T - 1], p = 5, cx = 6, cy = -6, b = [cx, cy, au, av], c = cor(cx, cy, au, av), i, s = '', oy = 2 * p * K;
+  box(g, cx, cy, au, av, h, LOG);
+  for (i = 1; i < h / 4.5; i++) s += pl(g, [c.Lx, c.Ly - i * 4.5, c.Fx, c.Fy - i * 4.5, c.Rx, c.Ry - i * 4.5]);
+  add(g, 'ln', s); // laid log on log
+  wl(g, b, 0.5, 0, 7, 9); wr(g, b, 0.5, 5, 6, 6, lit);
+  if (T > 1) { wl(g, b, 0.28, 18, 5, 6, lit); wl(g, b, 0.72, 18, 5, 6, lit); wr(g, b, 0.5, 18, 5, 6, lit); }
+  gable(g, cx, cy, au, av, h, 9, R, LOG, 2);
+  add(g, DIRT, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, c.Fx - 2 * p, c.Fy + oy, c.Lx - 2 * p, c.Ly + oy])); // the deep porch: its boards, posts and roof
+  ln(g, [c.Lx - 2 * p + 1, c.Ly + oy, c.Lx - 2 * p + 1, c.Ly + oy - 13]); ln(g, [c.Fx - 2 * p - 1, c.Fy + oy, c.Fx - 2 * p - 1, c.Fy + oy - 13]);
+  add(g, R, pg(g, [c.Lx - 1, c.Ly - 15, c.Fx + 1, c.Fy - 15, c.Fx - 2 * p - 2, c.Fy + oy - 12.5, c.Lx - 2 * p - 2, c.Ly + oy - 13.5])); kind(g, 'r');
+  g.q = 2;
+  function hang(d) { return [c.Lx - 2 * p + d, c.Ly + oy + d * K - 13]; }
+  var e = hang(au * 0.5); add(g, '#8A5A3C', pg(g, [e[0] - 3.5, e[1], e[0] + 3.5, e[1] + 1, e[0] + 2.2, e[1] + 4.5, e[0] + 3.6, e[1] + 9, e[0], e[1] + 7.5, e[0] - 3.6, e[1] + 8, e[0] - 2.2, e[1] + 4])); // a pelt
+  e = hang(au * 1.15); ln(g, [e[0], e[1], e[0], e[1] + 3]); add(g, MUTED, el(g, e[0], e[1] + 6, 3, 3.2)); // a pot
+  e = hang(au * 1.6); ln(g, [e[0], e[1], e[0], e[1] + 2]); add(g, RED, pg(g, [e[0] - 2.5, e[1] + 2, e[0] + 2.5, e[1] + 2, e[0] + 3.2, e[1] + 9, e[0] - 3.2, e[1] + 9]));
+  var sx = c.Rx + 1, sy = c.Ry + 13; // the swap sign: one arrow each way
+  at(g, sx, sy, 1, sign); seg(g, sx - 5, sy - 19, sx + 2, sy - 19, 0.9, RED); add(g, RED, pg(g, [sx + 2, sy - 21.5, sx + 6.5, sy - 19, sx + 2, sy - 16.5]));
+  seg(g, sx - 2, sy - 14.6, sx + 5, sy - 14.6, 0.9, BLUE); add(g, BLUE, pg(g, [sx - 2, sy - 17, sx - 6.5, sy - 14.6, sx - 2, sy - 12.2]));
+  if (T > 2) { // the hoist swings a crate up to the loft
+    var hx = c.Rx - 3, hy = c.Ry - h - 3; seg(g, hx - 6, hy + 1, hx + 9, hy - 5, 1.2, DIRT); ln(g, [hx + 8, hy - 4.5, hx + 8, hy + 8]);
+    box(g, hx + 8, hy + 16, 3.5, 3.5, 6, DIRT); top(g, hx + 8, hy + 16, 3.5, 3.5, 6, DIRT);
+  }
+  g.q = 0;
+  if (T > 3) { // the wharf, flagged, where the boats tie up
+    g.q = 1; add(g, WATER, el(g, 27, 21, 15, 5.5)); g.q = 0;
+    box(g, 25, 14, 5, 9, 4, DIRT); top(g, 25, 14, 5, 9, 4, DIRT); barrel(g, 20, 13, 0.6);
+    pflag(g, 34, 3, 16, BLUE);
+  }
+}));
+
+def('deb', 'piggy bank', grow([0.9, 1, 1, 1.05], function (g, T, R, lit) {
+  var rx = [20, 21, 22, 23][T - 1], ry = [15, 16, 17, 18][T - 1], y = -ry - 3, d;
+  function leg(x, yy) { add(g, PINK, pg(g, [x - 3.2, yy - 8, x + 3.2, yy - 8, x + 3.2, yy, x - 3.2, yy])); if (T > 1) add(g, YELLOW, pg(g, [x - 3.2, yy - 2.5, x + 3.2, yy - 2.5, x + 3.2, yy, x - 3.2, yy])); }
+  if (T > 2) { g.q = 1; cyl(g, 0, 3, rx + 5, rx + 5, 3, '#B9B4AE'); add(g, '#B9B4AE', el(g, 0, 0, rx + 5, (rx + 5) * K)); g.q = 0; lift(g, -3); }
+  leg(-rx * 0.38, 1.5); leg(rx * 0.62, 1.5);
+  g.q = 2; add(g, 'ln', P(g, ['M', rx - 1, y - 4, 'Q', rx + 8, y - 10, rx + 6, y - 3, 'Q', rx + 3, y + 1, rx + 9, y])); g.q = 0; // its curl of a tail
+  add(g, PINK, pg(g, [-rx * 0.72, y - ry * 0.6, -rx * 0.7, y - ry - 6, -rx * 0.36, y - ry * 0.85]));
+  add(g, PINK, el(g, 0, y, rx, ry)); kind(g, 'w');
+  add(g, 'sh', P(g, ['M', -rx * 0.8, y + ry * 0.6, 'Q', 0, y + ry * 1.25, rx * 0.9, y + ry * 0.42, 'Q', rx * 0.4, y + ry * 1.38, -rx * 0.8, y + ry * 0.6, 'z']));
+  leg(-rx * 0.62, 4); leg(rx * 0.36, 4);
+  add(g, PINK, pg(g, [-rx * 0.5, y - ry * 0.72, -rx * 0.42, y - ry - 7, -rx * 0.1, y - ry * 0.95]));
+  add(g, '#E88BA2', el(g, -rx - 0.5, y + 2, 4.6, 6.2)); add(g, 'k', el(g, -rx - 1.6, y, 1, 1.5) + el(g, -rx - 0.2, y + 4, 1, 1.5) + el(g, -rx * 0.62, y - 4, 1.7, 1.7));
+  if (T > 1) add(g, YELLOW, pg(g, [-3.5, y - ry - 0.5, 8.5, y - ry - 0.5, 8.5, y - ry + 4.5, -3.5, y - ry + 4.5]));
+  add(g, 'k', pg(g, [-1.5, y - ry + 1, 6.5, y - ry + 1, 6.5, y - ry + 3, -1.5, y - ry + 3])); // the slot in its back
+  g.q = 2; add(g, YELLOW, el(g, 2.5, y - ry - 6, 4, 4.4)); add(g, 'ln', pl(g, [2.5, y - ry - 8, 2.5, y - ry - 4])); g.q = 0;
+  add(g, 'k', P(g, ['M', 0, y + ry - 0.6, 'L', 0, y + 7, 'Q', 3.5, y + 2, 7, y + 7, 'L', 7, y + ry - 1.6, 'z']));
+  d = el(g, rx * 0.5, y - 2, 3, 3); add(g, 'k', d); if (lit) g.lit += d;
+  if (T > 2) { g.q = 2; coins(g, rx + 9, 8, 1); coins(g, rx + 14, 2, 3); coins(g, rx + 17, -5, 5); g.q = 0; } // a stair of coins up to the slot
+  if (T > 3) { var sx = -rx - 9; g.q = 2; at(g, sx, 14, 1, sign); add(g, 'ln', pl(g, [sx, -7, sx, 1]) + pl(g, [sx - 7, -4.5, sx - 2.5, -4.5]) + pl(g, [sx - 7, -1.5, sx - 3.5, -1.5]) + pl(g, [sx + 2.5, -4.5, sx + 7, -4.5])); g.q = 0; } // the ledger: owed on one side, owned on the other
+}));
+
+def('solv', 'toll booth', grow([1.25, 1.15, 1.15, 1.1], function (g, T, R, lit) {
+  var hx = T > 1 ? 0 : -15, hy = T > 1 ? 0 : 7, hh = [15, 17, 19, 25][T - 1], b = [hx, hy, 6, 6], L = T > 1 ? 22 : 26, i;
+  function lane(x, y) { g.q = 1; add(g, '#A9A6B4', pg(g, [x - 22, y - 6 * K, x + 6, y + 22 * K, x + 22, y + 6 * K, x - 6, y - 22 * K])); g.q = 0; }
+  function arm(x, y, dir, up) { // a striped pole on a pivot post, down across the lane or lifted clear
+    var ex = up ? x + dir * 8 : x + dir * L, ey = up ? y - 8 - L * 0.94 : y - dir * L * K - 8;
+    if (!up) box(g, ex, ey + 8, 1.5, 1.5, 7, PAPER);
+    box(g, x, y, 2, 2, 9, PAPER);
+    g.q = 2; seg(g, x - (ex - x) * 0.2, y - 8 - (ey - y + 8) * 0.2, x, y - 8, 2.3, 'k');
+    for (i = 0; i < 5; i++) seg(g, x + (ex - x) * i / 5, y - 8 + (ey - y + 8) * i / 5, x + (ex - x) * (i + 1) / 5, y - 8 + (ey - y + 8) * (i + 1) / 5, 2.2, i % 2 ? PAPER : RED);
+    g.q = 0;
+  }
+  lane(hx + 9 + L / 2, hy - 4 - L * K / 2); if (T > 1) lane(hx - 8 - L / 2, hy + 5 + L * K / 2);
+  if (T > 2) { g.q = 1; at(g, hx - 17, hy + 17, 1, function (g) { person(g, BLUE); }); g.q = 0; } // paid, and waved through
+  arm(hx + 9, hy - 4, 1, 0);
+  box(g, hx, hy, 6, 6, hh, PAPER); wl(g, b, 0.5, 0, 5, 9); wr(g, b, 0.5, 6, 7, 6, lit);
+  add(g, DIRT, rq(g, cor(hx, hy, 6, 6), 1.5, 10.5, 4.5, 6)); // the sill the coins are slid across
+  if (T > 3) { wr(g, b, 0.5, 16, 5, 5, lit); wl(g, b, 0.5, 16, 5, 5, lit); }
+  hip(g, hx, hy, 6, 6, hh, 8, R, 2.5);
+  if (T > 1) arm(hx - 8, hy + 5, -1, T > 2);
+  if (T > 3) { // the chute drops each coin into the strongbox
+    seg(g, hx + 5, hy - 2, hx + 14, hy + 9, 1.4, MUTED); box(g, hx + 16, hy + 13, 4.5, 3.5, 5, DIRT); top(g, hx + 16, hy + 13, 4.5, 3.5, 5, 'k');
+    g.q = 2; coins(g, hx + 26, hy + 14, 3); add(g, YELLOW, el(g, hx + 10, hy + 2, 2.2, 2.2)); g.q = 0;
+  }
+}));
+
+def('mut', 'chameleon house', grow([1, 1.05, 1.1, 1.1], function (g, T, R, lit) {
+  var col = ['#62C050', '#2BB5A6', '#F0823C', '#D556A8'][T - 1], c2 = [0, YELLOW, RED, YELLOW][T - 1], o = [], n = [], i, d;
+  seg(g, -22, 14, -22, 2, 1.6, DIRT); seg(g, 19, 13, 19, -1, 1.6, DIRT);
+  for (i = 0; i <= 14; i++) { var t = i / 14, a = -2 + t * 8.8, r = 10 * (1 - 0.78 * t), w = 2.6 * (1 - 0.6 * t); o.push(26 + (r + w) * Math.cos(a), 3 + (r + w) * Math.sin(a)); n.unshift(26 + (r - w) * Math.cos(a), 3 + (r - w) * Math.sin(a)); }
+  add(g, col, pg(g, o.concat(n))); // the tail, curled under the branch
+  seg(g, -36, 4, 34, -3, 2.4, DIRT);
+  if (T > 2) { g.q = 1; add(g, GRASS, pg(g, [-36, 4, -42, -3, -33, -1]) + pg(g, [-30, 6, -34, 13, -26, 9])); g.q = 0; }
+  if (T > 3) add(g, BLUE, pg(g, [-8, -27, -5, -37, 0, -29, 4, -39, 8, -30, 12, -38, 16, -27, 20, -32, 22, -20])); // a crest along its back
+  add(g, col, P(g, ['M', -14, -5, 'Q', -20, -26, -2, -31, 'Q', 22, -34, 24, -8, 'Q', 12, -3, -14, -5, 'z'])); kind(g, 'w');
+  if (c2) add(g, c2, pg(g, [-6, -27.5, -2, -29, -3, -6.5, -8, -6.5]) + pg(g, [5, -29.5, 9, -29, 8, -6, 3.5, -6]) + pg(g, [15, -26.5, 19, -24, 18.5, -7.5, 14, -6.5]));
+  add(g, col, pg(g, [-10, -5, -30, -9, -31, -15, -22, -22, -17, -35, -6, -26])); ln(g, [-30, -11.5, -19, -10]);
+  add(g, col, pg(g, [-9, -8, -4, -8, -4, 0, -10, 1]) + pg(g, [10, -7, 15, -7, 16, -2, 10, -1]));
+  if (T > 3) { add(g, YELLOW, el(g, -19, -17, 6.6, 6.6)); d = el(g, -19.5, -17, 4, 4); add(g, PAPER, d); g.lit += d; } // the eye is a turret that turns to watch
+  else add(g, PAPER, el(g, -19, -16.5, 4.6, 4.6));
+  add(g, 'k', el(g, -20.5, -16.5, 1.8, 1.8) + P(g, ['M', 1, -4.6, 'L', 1, -11, 'Q', 4.5, -16, 8, -11, 'L', 8, -4.4, 'z']));
+  d = el(g, T > 1 ? 12 : 14, -17, 3, 3); add(g, 'k', d); if (lit) g.lit += d;
+  if (T > 2) { g.q = 2; seg(g, -30, -11, -39, -16, 0.9, RED); add(g, RED, el(g, -40, -16.5, 2.2, 2.2)); add(g, PAPER, el(g, -44.5, -21.5, 2.2, 1.6)); add(g, 'k', el(g, -43, -20, 1.6, 1.6)); g.q = 0; } // its tongue, out after a fly
+}));
+
+ENV.P.landingparcel = function (g) { parcel(g, 0, 0, 5, 6, RED, YELLOW); parcel(g, 11, 3, 4, 4.5, BLUE, PAPER); };
+ENV.P.landingsack = function (g) { [[0, 0], [8, 3]].forEach(function (s) { var x = s[0], y = s[1]; add(g, '#D9B98A', P(g, ['M', x - 4, y, 'Q', x - 5.5, y - 6, x - 2, y - 8, 'L', x - 2.4, y - 11, x + 2.4, y - 11, x + 2, y - 8, 'Q', x + 5.5, y - 6, x + 4, y, 'z'])); ln(g, [x - 2.2, y - 8.2, x + 2.2, y - 8.2]); }); };
+ENV.P.landingshallows = function (g) { add(g, '#8FD3E8', el(g, 0, 0, 14, 6)); add(g, 'p', pl(g, [-7, 1, 0, 1])); add(g, YELLOW, half(g, 5, -1, 3.6, 3.6, 1)); add(g, PAPER, half(g, -8, -2, 2.8, 2.8, 1)); };
+env('landing', { ground: '#F2DFA0', speck: '#E0C87E', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'], hub: [0, 0, 34, 16],
+  layers: [[INK, 40], ['#C89A5E', 36], ['#8E6638', 36, ' stroke-dasharray="1.5 8" stroke-linecap="butt"']],
+  bead: { kind: 'crate', n: 3, dur: 30 },
+  props: [[0.28, -1.0, 'bollard'], [-0.28, 1.0, 'bollard'], [0.32, 0.4, 'landingparcel'], [-1.12, -0.32, 'landingparcel'], [-0.32, -0.38, 'landingsack'], [1.12, 0.36, 'landingsack'], [1.15, -0.34, 'landingshallows'], [-0.36, 0.36, 'landingshallows'], [-1.15, 0.34, 'barrel'], [0.34, -0.36, 'crate']] });
+
+epic(35, 'The Horn of Plenty', 'Give, trade, owe and pay: it never empties, it only changes hands', EK.AT_R, function (g, c, dark, id) {
+  var i, N = 13;
+  for (i = 0; i <= N; i++) { // woven round by round, from the tip to the mouth
+    var t = Math.pow(i / N, 1.5), u = 1 - t, r = 3 + 27 * t;
+    add(g, c(i % 2 ? STRAW : STRAW2), el(g, -26 * u * u - 124 * u * t + 14 * t * t, -128 * u * u - 116 * u * t - 30 * t * t, r * 0.82, r));
+  }
+  add(g, c('#7A4A2A'), el(g, 16, -30, 19.5, 24.5));
+  EK.frames(g, dark, id + 'm', 3, 6, function (h, p) { // a lizard on the tip, never the same colour twice
+    var col = c(['#62C050', '#F0823C', '#D556A8'][Math.round(p * 3) % 3]);
+    add(h, 'ln', P(h, ['M', -22, -114, 'Q', -12, -116, -14, -108, 'Q', -17, -105, -19, -109])); add(h, col, el(h, -30, -116, 9, 5) + el(h, -40, -119, 4.5, 4)); add(h, c(PAPER), el(h, -41, -120, 1.8, 1.8));
+  });
+  seg(g, 2, 2, 2, -8, 1.4, c(PAPER)); seg(g, -34, 20, -34, 10, 1.4, c(PAPER)); // a striped pole: pay, and pass
+  for (i = 0; i < 5; i++) seg(g, -34 + 7.2 * i, 11 - 3.8 * i, -26.8 + 7.2 * i, 7.2 - 3.8 * i, 1.6, c(i % 2 ? PAPER : RED));
+  EK.folk(g, c, BLUE, -46, 24, 0.6);
+  parcel(g, 42, -12, 7, 8, c(RED), c(YELLOW)); g.q = 0;
+  add(g, c(RED), el(g, 26, -14, 5.5, 5.5)); add(g, c('#F0823C'), el(g, 32, -24, 5, 5)); add(g, c(GRASS), el(g, 17, -8, 4.5, 5.5));
+  box(g, 16, 10, 5.5, 5.5, 7, c(DIRT)); top(g, 16, 10, 5.5, 5.5, 7, c(DIRT));
+  add(g, c('#7B4FB0'), el(g, 30, -2, 3.2, 3.2) + el(g, 35.5, -3, 3.2, 3.2) + el(g, 33, 2, 3.2, 3.2) + el(g, 38, 1.5, 3.2, 3.2) + el(g, 35.5, 6.5, 3.2, 3.2));
+  parcel(g, 55, 6, 5.5, 6, c(BLUE), c(PAPER)); g.q = 0;
+  add(g, c(RED), el(g, 44, 10, 5, 5));
+  EK.flicker(g, dark, id + 'c', 2.2, 2, function (h, j) { // coins, changing hands
+    var d = ''; [[30, 16], [52, 20], [4, 18], [42, 22], [-8, 14], [62, 14]].forEach(function (q, k) { if (k % 2 === j) d += el(h, q[0], q[1], 4.5, 2.7) + el(h, q[0], q[1] - 2.4, 4.5, 2.7); });
+    add(h, c(YELLOW), d); if (!j) EK.light(g, dark, d);
+  });
+  EK.bob(g, dark, id + 'b', 2.8, 4, 1, function (h) { add(h, c(RED), el(h, 22, -34, 6, 6)); ln(h, [22, -40, 24, -44]); add(h, c(YELLOW), el(h, 10, -24, 4.5, 2.7)); }); // more, tumbling out
 });
 
 })();
@@ -1257,26 +2204,32 @@ def('thesis', 'shelf tower', grow([1, 1, 1, 1], function (g, T, R, lit) {
   g.q = 0;
 }));
 
-def('agog', 'schoolhouse', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
-  var au = [13, 14, 14, 15][T - 1], av = 8, h = [11, 12, 13, 14][T - 1], rh = 9, cx = -3, cy = -5, b = [cx, cy, au, av], c = cor(cx, cy, au, av), i;
+def('agog', 'schoolhouse', grow([1, 1, 1, 1], function (g, T, R, lit) {
+  var au = 14, av = 8, h = [20, 20, 21, 22][T - 1], rh = 7, cx = -1, cy = -4, b = [cx, cy, au, av], c = cor(cx, cy, au, av), ph = h + [5, 8, 10, 12][T - 1], i, s = '';
   function bell(x, y) { g.q = 2; add(g, YELLOW, P(g, ['M', x - 3, y, 'Q', x - 2.6, y - 6, x, y - 6.5, 'Q', x + 2.6, y - 6, x + 3, y, 'z'])); add(g, 'k', el(g, x, y + 0.8, 1.1, 1.1)); g.q = 0; }
-  if (T > 1) { // the belfry stands behind the hall and over it
-    var tx = cx - au + 4, ty = cy - (au - 4) * K - 3, th = h + rh + (T > 2 ? 15 : 9), tb = cor(tx, ty, 5, 5);
-    box(g, tx, ty, 5, 5, th, PAPER); add(g, 'k', lq(g, tb, 2, 8, th - 10, th - 2)); bell(tb.Lx + 5, tb.Ly + 5 * K - th + 9.5); hip(g, tx, ty, 5, 5, th, T > 2 ? 12 : 8, R, 1.5);
+  function pencil(x, y, col) { // the end posts are giant pencils, points up
+    add(g, col, pg(g, [x - 4.2, y - 1, x, y + 1.2, x + 4.2, y - 1, x + 4.2, y - ph, x - 4.2, y - ph])); kind(g, 'w'); ln(g, [x, y, x, y - ph + 1]);
+    add(g, '#F3D9A8', pg(g, [x - 4.2, y - ph, x - 2.1, y - ph + 1.5, x, y - ph, x + 2.1, y - ph + 1.5, x + 4.2, y - ph, x, y - ph - 13])); add(g, 'k', pg(g, [x - 1.8, y - ph - 7.5, x + 1.8, y - ph - 7.5, x, y - ph - 13]));
   }
-  box(g, cx, cy, au, av, h, PAPER);
-  for (i = 0; i < 3; i++) wl(g, b, 0.2 + i * 0.3, 3, 3.6, h - 5.5, lit);
-  wr(g, b, 0.5, 0, 5.5, 9);
+  if (T > 1) { // the belfry stands behind the hall and over it
+    var tx = cx - 1, ty = cy - 11, th = h + rh + (T > 2 ? 16 : 10), tb = cor(tx, ty, 5, 5);
+    box(g, tx, ty, 5, 5, th, PAPER); add(g, 'k', lq(g, tb, 2, 8, th - 10, th - 2)); bell(tb.Lx + 5, tb.Ly + 5 * K - th + 9.5); hip(g, tx, ty, 5, 5, th, 8, R, 1.5);
+  }
+  box(g, cx, cy, au, av, h, PAPER); wr(g, b, 0.5, 0, 6, 10);
   gable(g, cx, cy, au, av, h, rh, R, PAPER, 1.5);
+  add(g, DIRT, lq(g, c, 5.5, 26, 1, h - 2)); add(g, '#2F5D4A', lq(g, c, 7, 24.5, 3, h - 4)); // the long wall is the blackboard
+  function bd(d, z) { return [c.Lx + d, c.Ly + d * K - z]; }
+  add(g, 'p', pg(g, bd(9, 5).concat(bd(9, 9.5), bd(11.5, 13), bd(14, 9.5), bd(14, 5))) + pg(g, bd(16.5, 12).concat(bd(22.5, 12), bd(22.5, 10.4), bd(16.5, 10.4))) + pg(g, bd(16.5, 7.5).concat(bd(21, 7.5), bd(21, 5.9), bd(16.5, 5.9)))); // a chalk house and two chalk lines
   if (T < 2) { // a bell cot on the ridge
-    var x = cx + au - 5, y = cy + (au - 5) * K - h - rh;
+    var x = cx, y = cy - h - rh;
     ln(g, [x - 4.5, y - 2, x - 4.5, y - 11]); ln(g, [x + 4.5, y + 2.5, x + 4.5, y - 11]); bell(x, y - 2.5); add(g, R, pg(g, [x - 7.5, y - 10.5, x + 7.5, y - 10.5, x, y - 17])); kind(g, 'r');
   }
-  if (T > 2) cab(g, cx - 6 - av - 3, cy + (av + 3 - 6) * K, 5, 4, h - 3, R, lit, 'h', 6); // a wing for the little ones
-  var dx = c.Fx + av, dy = c.Fy - av * K, s = '';
-  for (i = 1; i < 5; i++) s += el(g, dx + i * 4.4, dy + i * 4.4 * K + (i % 2 ? 2 : -1.6), 2, 1.2); // small feet, all led the same way
-  g.q = 1; add(g, 'k', s); g.q = 0;
-  if (T > 3) { pflag(g, c.Fx - 4, c.Fy + 5, 30, RED); person(lift2(g, c.Fx - 9, c.Fy + 9), BLUE); lift2(g, 9 - c.Fx, -c.Fy - 9); crowd(g, [c.Fx - 15, c.Fy + 5, c.Fx - 20, c.Fy + 2], YELLOW); }
+  pencil(c.Lx, c.Ly, RED); pencil(c.Rx, c.Ry, BLUE);
+  for (i = 1; i < 4; i++) s += el(g, c.Fx + av + 3 + i * 4, c.Fy - av * K + (3 + i * 4) * K + (i % 2 ? 2 : -1.6), 2, 1.2); // small feet, all led the same way
+  g.q = 1; add(g, 'k', s);
+  if (T > 2) { [[-14, 9], [-6, 13]].slice(0, T - 1).forEach(function (q) { box(g, q[0], q[1], 3.5, 2, 3.5, DIRT); top(g, q[0], q[1], 3.5, 2, 3.5, DIRT); }); } // desks set out for a lesson
+  g.q = 0;
+  if (T > 3) { pflag(g, 14, 15, 26, RED); person(lift2(g, 8, 17), BLUE); lift2(g, -8, -17); }
 }));
 
 def('pher', 'ferris wheel', grow([1, 1, 1, 1], function (g, T, R, lit) {
@@ -1340,10 +2293,10 @@ ENV.P.isthmuspinwheel = function (g) { ln(g, [0, 1, 0, -15]); [[RED, 1, 0], [BLU
 ENV.P.isthmusolive = function (g) { add(g, DIRT, pg(g, [-2.5, 1, 2.5, 1, 5, -8, 9, -13, 6, -14, 1, -9])); add(g, '#9DB08A', el(g, 9, -17, 8, 5.5) + el(g, 15, -13, 6, 4.5) + el(g, 3, -18, 5, 4)); }; // bent by the sea wind
 ENV.P.isthmusthyme = function (g) { add(g, '#7FA36B', P(g, ['M', -7, 1, 'Q', -6, -6, 0, -6, 'Q', 6, -6, 7, 1, 'z'])); add(g, '#E79AC3', el(g, -3, -4, 1.4, 1.4) + el(g, 2, -5, 1.4, 1.4) + el(g, 4, -1.5, 1.4, 1.4)); };
 ENV.B.pinwheelchild = function (i) { var col = [RED, BLUE, YELLOW][i % 3]; return '<ellipse cy="-4" rx="3.4" ry="4.6" fill="' + col + '"/><circle cy="-11.5" r="3" fill="' + PAPER + '"/><path d="M3 -6L7 -18"/><path d="M7 -18h5l-2.5 -2.5zM7 -18v5l-2.5 -2.5zM7 -18h-5l2.5 2.5zM7 -18v-5l2.5 2.5z" fill="' + [YELLOW, RED, PAPER][i % 3] + '"/>'; };
-env('isthmus', { ground: '#E4E7D3', speck: '#CDD2B8', shape: 'I', foot: { col: '#FBF8EC', edge: 1, joints: '#CFC9B4' }, moves: true,
+env('isthmus', { ground: '#E4E7D3', speck: '#CDD2B8', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'], foot: { col: '#FBF8EC', edge: 1, joints: '#CFC9B4' }, moves: true,
   layers: [[INK, 40], ['#3FA7D6', 36], [INK, 26], ['#FBF8EC', 22], ['#CFC9B4', 22, ' stroke-dasharray="1.5 11" stroke-linecap="butt"']], // a white road with the sea lapping at both kerbs
   flow: [[PAPER, 2, '5 21', 5]], bead: { kind: 'pinwheelchild', n: 4, dur: 32 },
-  props: [[-0.42, 0, 'isthmuspinwheel'], [0.42, 0.04, 'isthmuspinwheel'], [-1.1, 0.04, 'isthmuspinwheel'], [1.2, 0.3, 'isthmuspinwheel'], [-0.8, 0, 'isthmusolive'], [0.56, -0.04, 'isthmusolive'], [-0.28, 1.02, 'isthmusthyme'], [0.3, -1.0, 'isthmusthyme'], [1.14, -0.3, 'isthmusthyme'], [-1.2, -0.3, 'column']] });
+  props: [[-0.42, -0.36, 'isthmuspinwheel'], [0.42, 0.38, 'isthmuspinwheel'], [-1.1, 0.36, 'isthmuspinwheel'], [1.2, 0.3, 'isthmuspinwheel'], [-0.36, 0.4, 'isthmusolive'], [0.4, -0.38, 'isthmusolive'], [-0.28, 1.02, 'isthmusthyme'], [0.3, -1.0, 'isthmusthyme'], [1.14, -0.3, 'isthmusthyme'], [-1.2, -0.3, 'column']] });
 
 epic(36, 'The Great Gyroscope', 'Set it down and it leads itself round, carried by its own turning, and stands', EK.AT_R, function (g, c, dark, id) {
   var BR = '#C9962B', cy = -93;
@@ -1362,6 +2315,449 @@ epic(36, 'The Great Gyroscope', 'Set it down and it leads itself round, carried 
     EK.sway(g, dark, id + 'c' + k, 2.4 + k * 0.6, 6, function (h) { ln(h, [x, y, x, y + 7]); add(h, c(k ? YELLOW : RED), pg(h, [x - 5, y + 7, x + 5, y + 7, x + 5, y + 10, x + 4, y + 10, x + 4, y + 17, x - 4, y + 17, x - 4, y + 10, x - 5, y + 10])); var w = pg(h, [x - 2, y + 11, x + 2, y + 11, x + 2, y + 14, x - 2, y + 14]); add(h, 'p', w); EK.light(h, dark, w); });
   });
   ln(g, [34, 22, 34, -8]); add(g, c(RED), pg(g, [34, -8, 46, -4.5, 34, -1])); EK.folk(g, c, BLUE, 38, 24, 0.7); EK.folk(g, c, YELLOW, 48, 20, 0.5); EK.folk(g, c, RED, 56, 17, 0.5); // one leads with a flag, two follow
+});
+
+})();
+
+// ---- art/island2/area-37.js
+(function () {
+// a true ring: the inner ellipse runs the other way round, so it stays see-through
+function hoop(g, x, y, rx, ry, w, col) { var a = n1((rx - w) * g.s), b = n1((ry - w) * g.s); add(g, col, el(g, x, y, rx, ry) + 'M' + X(g, x - rx + w) + ' ' + Y(g, y) + 'a' + a + ' ' + b + ' 0 1 1 ' + n1(2 * a) + ' 0a' + a + ' ' + b + ' 0 1 1 ' + n1(-2 * a) + ' 0z'); }
+function beam(g, x0, y0, x1, y1, w, col) { add(g, col, pg(g, [x0 - w, y0, x0 + w, y0, x1 + w, y1, x1 - w, y1])); }
+function ladder(g, x0, y0, x1, y1, n) { var s = pl(g, [x0 - 1.8, y0, x1 - 1.8, y1]) + pl(g, [x0 + 1.8, y0, x1 + 1.8, y1]), i; for (i = 1; i < n; i++) { var x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; s += pl(g, [x - 1.8, y, x + 1.8, y]); } add(g, 'ln', s); }
+function flutter(g, x, y, s, col) { add(g, col, pg(g, [x, y, x - 5 * s, y - 5 * s, x - 6 * s, y + 2 * s]) + pg(g, [x, y, x + 5 * s, y - 5 * s, x + 6 * s, y + 2 * s])); add(g, 'k', el(g, x, y - s, 0.9 * s, 2.6 * s)); }
+
+def('psyche', 'butterfly pavilion', grow([0.8, 0.9, 1, 1.05], function (g, T, R, lit) {
+  var ph = [15, 17, 19, 21][T - 1], y = -ph;
+  function wing(d) {
+    add(g, R, P(g, ['M', 0, y - 2, 'Q', d * 6, y - 27, d * 27, y - 23, 'Q', d * 35, y - 12, d * 22, y - 2, 'Q', d * 10, y + 3, 0, y + 1, 'z'])); kind(g, 'r');
+    if (T > 1) { var w = el(g, d * 21, y - 14, 4.5, 4.5) + el(g, d * 11, y - 9, 2.6, 2.6); add(g, PAPER, w); if (lit) g.lit += w; add(g, 'ln', P(g, ['M', d * 2, y - 3, 'Q', d * 12, y - 16, d * 27, y - 22])); } // glass eyes in each wing
+  }
+  function hind(d) { add(g, BLUE, P(g, ['M', 0, y, 'Q', d * 21, y - 1, d * 25, y + 10, 'Q', d * 13, y + 15, 0, y + 3, 'z'])); kind(g, 'r'); add(g, YELLOW, el(g, d * 17, y + 7, 2.6, 2.6)); }
+  cyl(g, 0, 5, 16, 16, 3, '#B9B4AE'); add(g, '#B9B4AE', el(g, 0, 2, 16, 16 * K)); kind(g, 't');
+  beam(g, -7, -3, -7, y, 1.2, PAPER); beam(g, 7, -3, 7, y, 1.2, PAPER);
+  if (T > 3) lantern(g, 0, y + 2, lit);
+  beam(g, -12, 4, -12, y, 1.3, PAPER); kind(g, 'w'); beam(g, 12, 4, 12, y, 1.3, PAPER); kind(g, 'w');
+  hind(-1); hind(1);
+  wing(-1); wing(1);
+  add(g, 'k', el(g, 0, y - 3, 2.4, 8));
+  g.q = 2; add(g, 'ln', P(g, ['M', -1, y - 10, 'Q', -3, y - 20, -9, y - 23, 'M', 1, y - 10, 'Q', 3, y - 20, 9, y - 23]));
+  if (T > 2) add(g, YELLOW, el(g, -9, y - 23, 2, 2) + el(g, 9, y - 23, 2, 2) + el(g, -29, y - 17, 1.6, 1.6) + el(g, 29, y - 17, 1.6, 1.6) + el(g, -25, y - 7, 1.6, 1.6) + el(g, 25, y - 7, 1.6, 1.6));
+  g.q = 0;
+  if (T > 3) { g.q = 2; flutter(g, -30, y + 12, 0.8, RED); flutter(g, 31, y - 30, 0.8, YELLOW); flutter(g, -24, y - 34, 0.7, PAPER); g.q = 0; }
+}));
+
+def('mania', 'crooked house', grow([1, 1, 1, 1], function (g, T, R, lit) {
+  var n = Math.min(T, 3), x = -2, z = 0, AU = [11, 9.5, 8], AV = [9, 8, 7], HH = [14, 12, 11], DX = [5, -7, 6], k, c, d;
+  function skew(cx, cy, au, av, h, dx, col) { // a box whose top has slid sideways
+    var c = cor(cx, cy, au, av), r = pg(g, [c.Fx, c.Fy, c.Rx, c.Ry, c.Rx + dx, c.Ry - h, c.Fx + dx, c.Fy - h]);
+    (g.boxes || (g.boxes = [])).push([cx + dx / 2, cy, au, av, h, g.ox, g.oy, g.s, col]);
+    add(g, col, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, c.Fx + dx, c.Fy - h, c.Lx + dx, c.Ly - h]) + r); kind(g, 'w'); add(g, 'sh', r); return c;
+  }
+  function win(wx, wy, t) { var w = pg(g, [wx - 2.5, wy - t, wx + 2.5, wy + 2.7 + t, wx + 2.5 + t, wy - 3.8 + t, wx - 2.5 + t * 2, wy - 6.5 - t]); add(g, 'k', w); if (lit) g.lit += w; }
+  function roof(cx, cy, au, av, dx, rh, col) { var c = cor(cx, cy, au, av), r = pg(g, [c.Fx, c.Fy, c.Rx, c.Ry, cx + dx, cy - rh]); add(g, col, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, cx + dx, cy - rh]) + r); kind(g, 'r'); add(g, 'sh', r); }
+  if (T > 3) { c = skew(-17, 9, 5, 4, 9, -3, PAPER); win(c.Lx + 3, c.Ly - 1, -1); roof(-20, 0, 6.5, 5.5, 4, 8, R); } // a lean-to that leans
+  for (k = 0; k < n; k++) {
+    var au = AU[k], av = AV[k], h = HH[k], dx = DX[k];
+    c = skew(x, -z, au, av, h, dx, PAPER);
+    win(c.Lx + au * 0.6 + dx * 0.4, c.Ly + au * 0.6 * K - h * 0.3, k % 2 ? -1.5 : 1.5); win(c.Lx + au * 1.45 + dx * 0.5, c.Ly + au * 1.45 * K - h * 0.38, k % 2 ? 1.5 : -1.5);
+    if (!k) add(g, 'k', pg(g, [c.Fx + av - 3, c.Fy - (av - 3) * K, c.Fx + av + 3, c.Fy - (av + 3) * K, c.Fx + av + 5, c.Fy - (av + 3) * K - 9, c.Fx + av - 1.5, c.Fy - (av - 3) * K - 10.5]));
+    else { d = pg(g, [c.Fx + av - 2 + dx * 0.5, c.Fy - (av - 2) * K - h * 0.3, c.Fx + av + 3 + dx * 0.5, c.Fy - (av + 3) * K - h * 0.3 + 1, c.Fx + av + 3 + dx * 0.8, c.Fy - (av + 3) * K - h * 0.82, c.Fx + av - 2 + dx * 0.8, c.Fy - (av - 2) * K - h * 0.82 + 1.5]); add(g, k > 1 ? RED : 'k', d); if (k > 1) add(g, 'k', el(g, c.Fx + av + 1.5 + dx * 0.75, c.Fy - av * K - h * 0.68, 0.9, 0.9)); } // the top door hangs upside down, its knob up high
+    x += dx; z += h;
+    if (k < n - 1) { c = cor(x, -z, au + 1.5, av + 1.5); add(g, R, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, c.Rx, c.Ry, c.Bx, c.By])); kind(g, 't'); }
+  }
+  roof(x, -z, AU[n - 1] + 2, AV[n - 1] + 2, -DX[n - 1] * 1.2, 14, R);
+  var qx = x - DX[n - 1] * 0.5 - 4, qy = -z - 5, bends = T > 3 ? 4 : 2, a = [qx - 2, qy, qx + 2, qy + 1.5], i;
+  for (i = 1; i <= bends; i++) a.push(qx + 2 + (i % 2 ? 3 : -2), qy - i * 5); // the chimney goes up in bends
+  for (i = bends; i >= 1; i--) a.push(qx - 2 + (i % 2 ? 3 : -2), qy - i * 5);
+  add(g, PAPER, pg(g, a)); kind(g, 'w'); if (T > 2) smoke(g, qx + (bends % 2 ? 3 : -2), qy - bends * 5 - 7);
+}));
+
+def('hypnos', 'four-poster inn', grow([0.85, 0.95, 1, 1], function (g, T, R, lit) {
+  var au = 15, av = 10, h = [8, 9, 9, 10][T - 1], H = [23, 27, 28, 30][T - 1], c = cor(0, 0, au, av), b = [0, 0, au, av], WOOD = '#8A5A3C', i;
+  function post(x, y) { beam(g, x, y, x, y - H, 1.4, WOOD); }
+  function drape(x, y) { g.q = 2; add(g, RED, pg(g, [x - 4, y - H, x + 4, y - H, x + 1.5, y - H * 0.5, x + 3.5, y - 2, x - 3.5, y - 2, x - 1.5, y - H * 0.5])); add(g, YELLOW, pg(g, [x - 2.2, y - H * 0.5 - 1.2, x + 2.2, y - H * 0.5 - 1.2, x + 2.2, y - H * 0.5 + 1.2, x - 2.2, y - H * 0.5 + 1.2])); g.q = 0; }
+  if (T > 3) { // a tower in a nightcap, behind the bed head
+    var tx = c.Bx - 4, ty = c.By + 1, th = H + 12;
+    cyl(g, tx, ty, 6, 6, th, PAPER); cwin(g, tx, ty, 6, th - 9, 2, 3, 5, lit);
+    add(g, RED, P(g, ['M', tx - 7, ty - th, 'Q', tx - 3, ty - th - 19, tx + 12, ty - th - 15, 'Q', tx + 4, ty - th - 9, tx + 7, ty - th, 'z'])); kind(g, 'r');
+    add(g, PAPER, pg(g, [tx - 7.5, ty - th + 1.5, tx + 7.5, ty - th + 1.5, tx + 7.5, ty - th - 2, tx - 7.5, ty - th - 2]) + el(g, tx + 13, ty - th - 14, 2.8, 2.8));
+  }
+  post(c.Bx, c.By);
+  box(g, -au - 0.5, (-au - 0.5) * K, 1.2, av, h + 10, WOOD); top(g, -au - 0.5, (-au - 0.5) * K, 1.2, av, h + 10, WOOD);
+  box(g, 0, 0, au, av, h, PAPER); wl(g, b, 0.72, 0, 5, h - 1.5); wl(g, b, 0.3, 2.5, 4, 4, lit); if (T > 1) { wr(g, b, 0.3, 2.5, 3.5, 4, lit); wr(g, b, 0.7, 2.5, 3.5, 4, lit); }
+  top(g, 0, 0, au, av, h, PAPER); top(g, 4, 4 * K, au - 4, av, h, BLUE);
+  box(g, -au + 4, (-au + 4) * K - h, 2.6, av - 2.5, 2.5, PAPER); top(g, -au + 4, (-au + 4) * K - h, 2.6, av - 2.5, 2.5, PAPER); // the pillow
+  post(c.Lx, c.Ly); post(c.Rx, c.Ry); post(c.Fx, c.Fy);
+  if (T > 1) { drape(c.Lx, c.Ly); drape(c.Rx, c.Ry); drape(c.Fx, c.Fy); }
+  box(g, 0, -H, au + 1.5, av + 1.5, 3, R); top(g, 0, -H, au + 1.5, av + 1.5, 3, R);
+  if (T > 2) { // a quilt for a roof
+    mansard(g, 0, -H - 3, au + 1.5, av + 1.5, 0.01, 7, R, 0);
+    [[-4, BLUE], [0, PAPER], [4, RED]].forEach(function (q) { top(g, q[0], -H - 9 + q[0] * K, 2.2, 4, 1, q[1]); });
+  }
+  if (T > 3) { g.q = 2; add(g, YELLOW, P(g, ['M', 20, -H - 26, 'Q', 38, -H - 17, 20, -H - 6, 'Q', 27, -H - 16, 20, -H - 26, 'z']));  g.q = 0; }
+}));
+
+def('physis', 'treehouse', grow([0.85, 0.92, 1, 1], function (g, T, R, lit) {
+  var WOOD = '#C99A5B', b = [1, -22, 8, 6], p = cor(1, -20, 10.5, 8.5), i, s = '';
+  function nest(x, y) { g.q = 2; add(g, DIRT, half(g, x, y, 5, 3.5, 0)); add(g, PAPER, el(g, x - 1.8, y - 1, 1.5, 1.9) + el(g, x + 1.8, y - 1, 1.5, 1.9)); g.q = 0; }
+  add(g, TREE, el(g, -14, -38, 13, 12) + el(g, 13, -40, 14, 13) + el(g, 0, -50, 16, 14));
+  add(g, DIRT, pg(g, [-6, 7, 6, 7, 4, -12, 12, -27, 7, -29, 0, -19, -8, -29, -13, -27, -4, -12])); kind(g, 'w');
+  if (T > 2) { // a second floor out on a branch, over a rope bridge
+    add(g, DIRT, pg(g, [8, -22, 22, -34, 22, -30, 10, -19])); box(g, 21, -34, 6, 5, 1.5, WOOD); top(g, 21, -34, 6, 5, 1.5, WOOD);
+    cab(g, 21, -36, 4.5, 4, 7, R, lit, 'h', 6);
+  }
+  if (T > 3) { cyl(g, -19, -40, 5, 5.5, 6, WOOD); add(g, DIRT, el(g, -19, -46, 5.5, 5.5 * K)); ln(g, [-19, -46, -19, -60]); add(g, RED, pg(g, [-19, -60, -10, -57.5, -19, -55])); } // a lookout tub
+  box(g, 1, -20, 10.5, 8.5, 1.5, WOOD); top(g, 1, -20, 10.5, 8.5, 1.5, WOOD);
+  box(g, b[0], b[1], b[2], b[3], 9, WOOD); wl(g, b, 0.62, 0, 4, 6.5); wr(g, b, 0.5, 3, 3.5, 3.5, lit);
+  add(g, 'ln', pl(g, [-13, -22.5, -4, -17.5]) + pl(g, [-13, -19.5, -9, -17.3]));
+  gable(g, b[0], b[1], b[2], b[3], 9, 7, R, WOOD, 2);
+  g.q = 2;
+  if (T > 1) { for (i = 0; i <= 2; i++) s += pl(g, [p.Fx + i * 8.5, p.Fy - i * 8.5 * K - 1.5, p.Fx + i * 8.5, p.Fy - i * 8.5 * K - 6.5]); add(g, 'ln', s + pl(g, [p.Fx, p.Fy - 6.5, p.Rx, p.Ry - 6.5])); lantern(g, p.Fx + 1, p.Fy - 1.5, lit); }
+  if (T > 2) add(g, 'ln', P(g, ['M', p.Rx - 1, p.Ry - 1.5, 'Q', 15, -29, 18, -35.5, 'M', p.Rx - 1, p.Ry - 6.5, 'Q', 15, -34, 18, -40.5]));
+  ladder(g, -12, 6, p.Lx + 6, p.Ly + 6 * K - 1.5, 6);
+  g.q = 0;
+  add(g, TREE, el(g, -17, -27, 6, 5) + el(g, 19, T > 2 ? -22 : -27, 6, 5));
+  if (T > 1) nest(2, -62); if (T > 3) nest(-27, -31);
+}));
+
+def('kosmos', 'armillary sphere', grow([1, 1, 1, 1], function (g, T, R, lit) {
+  var r = [13, 16, 18, 20][T - 1], y = -17 - r, BR = '#C9962B', a = [], b = [], k;
+  if (T > 2) { cyl(g, 0, 5, 14, 14, 3, '#B9B4AE'); add(g, '#B9B4AE', el(g, 0, 2, 14, 14 * K)); kind(g, 't'); }
+  cyl(g, 0, 2, 9, 7, 4, PAPER); cyl(g, 0, -2, 6, 4.5, 13, PAPER); band(g, 0, -11, 5, 4.7, 2.5, R);
+  hoop(g, 0, y, r, r * 0.4, 3.2, BLUE);
+  beam(g, -r * 0.34, y + r + 3, r * 0.34, y - r - 3, 1.1, T > 3 ? YELLOW : MUTED); // the axis the world turns on
+  if (T > 1) hoop(g, 0, y, r * 0.45, r, 3, RED);
+  if (T > 2) { // the sun's slanted road
+    for (k = 0; k < 14; k++) { var t = k * Math.PI / 7, cs = Math.cos(t), sn = Math.sin(t); a.push(r * 0.87 * cs + r * 0.17 * sn, y - r * 0.4 * cs + r * 0.36 * sn); b.unshift(r * 0.63 * cs + r * 0.07 * sn, y - r * 0.29 * cs + r * 0.15 * sn); }
+    add(g, YELLOW, pg(g, a) + pg(g, b));
+  }
+  var ball = el(g, 0, y, r * 0.2, r * 0.2); add(g, T > 2 ? BLUE : YELLOW, ball); if (lit && T > 2) g.lit += ball;
+  hoop(g, 0, y, r + 1.5, r + 1.5, 3.4, BR);
+  add(g, BR, el(g, r * 0.34, y - r - 4, 2, 2));
+  if (T > 3) { g.q = 2; add(g, RED, el(g, r * 0.8, y - r * 0.33, 2.6, 2.6)); add(g, PAPER, el(g, -r * 0.75, y + r * 0.2, 2, 2)); star(g, YELLOW, r * 0.34, y - r - 9, 4.5, 1.9, 5); g.q = 0; } // small worlds going round
+}));
+
+ENV.P.cavernsshroom = function (g) { add(g, PAPER, pg(g, [-1.6, 1, 1.6, 1, 1.2, -6, -1.2, -6])); add(g, '#EDE3FA', P(g, ['M', -7, -5, 'Q', -6, -13, 0, -13, 'Q', 6, -13, 7, -5, 'z'])); add(g, '#C9A6FF', el(g, -2.5, -8.5, 1.3, 1.3) + el(g, 2.5, -9.5, 1.3, 1.3)); };
+ENV.P.cavernscrystal = function (g) { add(g, '#7FE7F2', pg(g, [-6, 1, -7, -9, -3.5, -14, -1, -8, -1, 1])); add(g, '#C9A6FF', pg(g, [-1, 1, -1, -12, 2.5, -19, 5, -11, 5, 1])); add(g, '#7FE7F2', pg(g, [4, 1, 6, -6, 9, -8, 10, 1])); };
+ENV.P.cavernspool = function (g) { add(g, '#5CE1E6', el(g, 0, 0, 12, 5)); add(g, 'p', pl(g, [-5, -0.5, 2, -0.5])); };
+env('caverns', { ground: '#5A4A86', speck: '#4B3D74', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], foot: { col: '#B7A6D9', stones: 1 }, moves: true, glow: true,
+  layers: [[INK, 34], ['#372C5E', 30], ['#5CE1E6', 10]], flow: [['#E6FFFF', 4, '2 16', 3]], bead: { kind: 'wisp', n: 5, dur: 26 }, // a dark walk with a lit stream down its middle
+  props: [[-0.36, -0.36, 'cavernsshroom'], [0.36, 0.38, 'cavernscrystal'], [-0.34, 0.9, 'cavernspool'], [0.34, -0.9, 'cavernspool'], [-0.36, -1.1, 'cavernscrystal'], [0.36, 1.12, 'cavernsshroom'], [1.2, 0.34, 'cavernsshroom'], [-1.2, -0.32, 'cavernscrystal']] });
+
+epic(37, 'The Dreamcatcher', 'It catches the mind wandering, mad, afraid or asleep, and lets the stars through', EK.AT_R, function (g, c, dark, id) {
+  var cy = -78, r = 40, ROCK = '#8E7CC0', web = '', k, j;
+  [-1, 1].forEach(function (d) { // two posts that cannot stand straight, on rocks
+    add(g, c(ROCK), pg(g, [d * 44, 5, d * 38, -9, d * 27, -12, d * 19, 4])); add(g, 'sh', pg(g, [d * 27, -12, d * 19, 4, d * 30, 5]));
+    add(g, c(DIRT), pg(g, [d * 33, -9, d * 28.5, -9, d * 35, -25, d * 30, -42, d * 33.5, -61, d * 38, -61, d * 34.5, -42, d * 39.5, -25]));
+  });
+  hoop(g, 0, cy, r, r, 5, c(DIRT));
+  for (k = 0; k < 8; k++) { var t = k * Math.PI / 4; web += pl(g, [0, cy, (r - 5) * Math.cos(t), cy + (r - 5) * Math.sin(t)]); for (j = 1; j < 3; j++) web += pl(g, [j * 12 * Math.cos(t), cy + j * 12 * Math.sin(t), j * 12 * Math.cos(t + Math.PI / 4), cy + j * 12 * Math.sin(t + Math.PI / 4)]); }
+  add(g, 'ln', web);
+  [[-0.9, 1], [-0.45, -1], [0.2, 1], [0.7, -1]].forEach(function (q) { var t = -Math.PI / 2 + q[0], x = (r - 1) * Math.cos(t), y = cy + (r - 1) * Math.sin(t); add(g, c(TREE), P(g, ['M', x, y, 'Q', x + q[1] * 2, y - 9, x + q[1] * 9, y - 9, 'Q', x + q[1] * 8, y - 1, x, y, 'z'])); }); // the hoop is a living branch
+  var moon = P(g, ['M', -3, cy - 10, 'Q', 11, cy, -3, cy + 10, 'Q', 4, cy, -3, cy - 10, 'z']); add(g, c(YELLOW), moon); EK.light(g, dark, moon);
+  add(g, c(BLUE), el(g, 21, cy + 8, 4.5, 4.5)); add(g, 'ln', el(g, 21, cy + 8, 8, 2.6)); // a ringed world caught in the threads
+  EK.flicker(g, dark, id + 's', 2.6, 3, function (h, i) { [[-20, cy - 13], [15, cy - 22], [-12, cy + 20], [-2, cy - 28], [8, cy + 25], [-27, cy + 4]].forEach(function (q, n) { if (n % 3 === i) EK.star(h, c(YELLOW), q[0], q[1], 5, 2, 4); }); });
+  EK.bob(g, dark, id + 'b', 1.8, -3, 1, function (h) { flutter(h, 24, cy - 12, 1.3, c(RED)); });
+  [-18, 0, 18].forEach(function (x, n) { // feathers and beads swing below
+    var y = cy + Math.sqrt(r * r - x * x) - 1, L = n === 1 ? 8 : 5;
+    EK.sway(g, dark, id + 'f' + n, 2.8 + n * 0.5, 8, function (h) {
+      ln(h, [x, y, x, y + L + 4]); add(h, c([RED, YELLOW, BLUE][n]), el(h, x, y + L, 2.4, 2.4));
+      add(h, c(n === 1 ? BLUE : PAPER), P(h, ['M', x, y + L + 4, 'Q', x - 5, y + L + 11, x, y + L + 19, 'Q', x + 5, y + L + 11, x, y + L + 4, 'z'])); ln(h, [x, y + L + 4, x, y + L + 17]);
+    });
+  });
+});
+
+})();
+
+// ---- art/island2/area-38.js
+(function () {
+// Area 38: custom, work, the way, the self, the same.
+function bar(g, x, y, x1, y1, w, col) { var L = Math.sqrt((x1 - x) * (x1 - x) + (y1 - y) * (y1 - y)), nx = -(y1 - y) / L * w, ny = (x1 - x) / L * w; add(g, col, pg(g, [x - nx, y - ny, x1 - nx, y1 - ny, x1 + nx, y1 + ny, x + nx, y + ny])); }
+function wheel(g, x, y, r) { var d = '', k; add(g, DIRT, el(g, x, y, r * 0.9, r)); add(g, PAPER, el(g, x, y, r * 0.68, r * 0.76)); for (k = 0; k < 4; k++) { var a = (k + 0.5) * Math.PI / 4; d += pl(g, [x - r * 0.9 * Math.cos(a), y - r * Math.sin(a), x + r * 0.9 * Math.cos(a), y + r * Math.sin(a)]); } add(g, 'ln', d); add(g, 'k', el(g, x, y, 1.6, 1.8)); }
+
+def('nomos', 'metronome tower', grow([1, 1.05, 1.1, 1.08], function (g, T, R, lit) {
+  var h = [36, 42, 42, 48][T - 1], a = 11, b = 3.4, z = T > 2 ? 11 : 3, f = cor(0, -z, a, a), t = cor(0, -z - h, b, b), WOOD = '#B9773F', i, s = '';
+  function lf(u, q) { var x0 = f.Lx + (f.Fx - f.Lx) * u, y0 = f.Ly + (f.Fy - f.Ly) * u, x1 = t.Lx + (t.Fx - t.Lx) * u, y1 = t.Ly + (t.Fy - t.Ly) * u; return [x0 + (x1 - x0) * q, y0 + (y1 - y0) * q]; }
+  if (T > 2) { // the clock it stands on
+    var cb = cor(0, 0, 13, 13), cx = cb.Lx + 13, cy = cb.Ly + 13 * K - 5.5, face = el(g, cx, cy, 3.8, 4.2);
+    box(g, 0, 0, 13, 13, z, PAPER); add(g, PAPER, face); if (lit) g.lit += face; ln(g, [cx, cy, cx, cy - 3]); ln(g, [cx, cy, cx + 2.2, cy + 1.2]); add(g, 'k', el(g, cx, cy - 3.4, 0.5, 0.5) + el(g, cx + 3, cy, 0.5, 0.5) + el(g, cx, cy + 3.4, 0.5, 0.5) + el(g, cx - 3, cy, 0.5, 0.5)); top(g, 0, 0, 13, 13, z, DIRT);
+  } else { box(g, 0, 0, 12.5, 12.5, z, DIRT); top(g, 0, 0, 12.5, 12.5, z, DIRT); }
+  add(g, WOOD, pg(g, [f.Lx, f.Ly, f.Fx, f.Fy, t.Fx, t.Fy, t.Lx, t.Ly])); kind(g, 'w');
+  var r = pg(g, [f.Fx, f.Fy, f.Rx, f.Ry, t.Rx, t.Ry, t.Fx, t.Fy]); add(g, WOOD, r); kind(g, 'w'); add(g, 'sh', r);
+  hip(g, 0, -z, b, b, h, 6, R, 1);
+  add(g, PAPER, pg(g, lf(0.3, 0.1).concat(lf(0.7, 0.1), lf(0.7, 0.9), lf(0.3, 0.9)))); // the scale the weight is set against
+  for (i = 0; i < (T > 1 ? 5 : 3); i++) { var q = 0.3 + i * (T > 1 ? 0.13 : 0.22); s += pl(g, lf(0.4, q).concat(lf(0.6, q))); }
+  add(g, 'ln', s);
+  var p = lf(0.5, 0.14), e = lf(0.5, 1), tx = e[0] - 13, ty = e[1] - (T > 1 ? 9 : 5), wx = p[0] + (tx - p[0]) * 0.66, wy = p[1] + (ty - p[1]) * 0.66;
+  g.q = 2;
+  bar(g, p[0], p[1], tx, ty, 0.8, 'k'); // the arm, caught mid-swing
+  if (T > 1) add(g, YELLOW, pg(g, [wx - 4.5, wy - 2.5, wx + 2.5, wy - 4.5, wx + 4, wy + 2.5, wx - 3, wy + 4.5])); else add(g, MUTED, el(g, wx, wy, 2.6, 2.6));
+  add(g, 'k', el(g, p[0], p[1], 1.5, 1.5));
+  if (T > 3) { // the key that winds it, and the beat it gives out
+    var k0 = [(f.Fx + f.Rx) / 2 + 1, (f.Fy + f.Ry) / 2 - 12];
+    ln(g, [k0[0] - 3, k0[1] + 1.6, k0[0] + 5, k0[1] - 2.8]); add(g, YELLOW, el(g, k0[0] + 7.5, k0[1] - 6, 2.6, 3.2) + el(g, k0[0] + 8.5, k0[1] - 0.5, 2.6, 3.2));
+    add(g, 'ln', P(g, ['M', tx - 5, ty - 3, 'Q', tx - 8, ty + 3, tx - 6, ty + 9]) + P(g, ['M', tx - 10, ty - 5, 'Q', tx - 14, ty + 3, tx - 11, ty + 12]));
+  }
+  g.q = 0;
+}));
+
+def('ergon', 'treadwheel', grow([1, 1.04, 1.08, 1.05], function (g, T, R, lit) {
+  var r = 14, wx = -7, wy = -r - 2, jh = [32, 44, 46, 52][T - 1], mx = 16, my = 5, WOOD = '#B98A55';
+  function frame(x, y) { add(g, WOOD, pg(g, [x - 9, y, x - 5.5, y, x, y - r - 1, x + 5.5, y, x + 9, y, x + 1, y - r - 5, x - 1, y - r - 5])); kind(g, 'w'); }
+  if (T > 3) cab(g, -25, -9, 6, 5, 9, R, lit, 'g', 6); // the workshop
+  box(g, -4, 2, 17, 8, 2, PAPER); top(g, -4, 2, 17, 8, 2, PAPER); lift(g, -2);
+  frame(wx + 5, -2);
+  if (T > 2) wheel(g, wx + 7, wy - 4, r); // a second wheel on the same axle
+  wheel(g, wx, wy, r);
+  g.q = 1; at(g, wx - 1, wy + r * 0.7, 0.85, function (g) { ln(g, [-1.5, -1, -3.5, 3]); ln(g, [1.5, -1, 3.5, 3]); person(g, BLUE); }); g.q = 0; // whoever walks it round
+  frame(wx - 3, 4);
+  box(g, mx, my, 1.8, 1.8, jh, WOOD); // the hoist it turns
+  g.q = 2;
+  bar(g, mx - 5, my - jh + 5, mx + 13, my - jh - 5, 1.4, WOOD);
+  if (T > 1) ln(g, [mx, my - jh * 0.6, mx + 9, my - jh - 2.5]);
+  ln(g, [wx, wy, mx - 5, my - jh + 5]); ln(g, [mx + 12, my - jh - 4, mx + 12, my - jh + 12]);
+  add(g, PAPER, pg(g, [mx + 7.5, my - jh + 12, mx + 16.5, my - jh + 12, mx + 16.5, my - jh + 20, mx + 7.5, my - jh + 20]));
+  g.q = 0;
+  lift(g, 2);
+  if (T > 1) { g.q = 1; box(g, mx + 11, my + 7, 4, 4, 4, PAPER); top(g, mx + 11, my + 7, 4, 4, 4, PAPER); if (T > 2) { box(g, mx + 10, my + 3, 3, 3, 4, PAPER); top(g, mx + 10, my + 3, 3, 3, 4, PAPER); } g.q = 0; } // blocks already lifted
+}));
+
+def('hodos', 'helter-skelter', grow([1, 1.05, 1.08, 1.08], function (g, T, R, lit) {
+  var h = [36, 44, 50, 50][T - 1], r0 = 14, r1 = 6.5, n = [2, 3, 4, 4][T - 1], st = (h - 8) / n, ROAD = '#CFA36A', i;
+  function rr(y) { return r0 + (r1 - r0) * -y / h; }
+  cyl(g, 0, 0, r0, r1, h, PAPER);
+  add(g, 'k', P(g, ['M', -7, 9, 'L', -7, 2, 'Q', -4.5, -2, -2, 3, 'L', -2, 10, 'z']));
+  for (i = 0; i < n; i++) { // the road winds down: each turn crosses the front, high on the left and low on the right
+    var ya = -h + 5 + i * st, yb = ya + st * 0.55, ra = rr(ya) + 4.5, rb = rr(yb) + 4.5, m = (ya + yb) / 2 + ra * K + 1.5, last = i === n - 1;
+    add(g, ROAD, P(g, ['M', -ra, ya, 'Q', 0, m, rb, yb, 'L'].concat(last ? [r0 + 12, 5, 'L', r0 + 7, 9, 'L'] : [], [rb, yb + 5, 'Q', 0, m + 5, -ra, ya + 5, 'z']))); kind(g, 'r');
+    add(g, 'p', P(g, ['M', -ra * 0.5, ya + 2 + (m - ya) * 0.75, 'L', 0, (ya + yb) / 2 + (m - (ya + yb) / 2) * 0.5 + 2.4]));
+  }
+  cone(g, 0, 0, r1 + 3, h, 9, R);
+  if (T > 2) { g.q = 1; [[r0 + 13, 11], [-r0 - 7, 7], [r0 + 3, 15]].slice(0, T > 3 ? 3 : 2).forEach(function (q) { add(g, PAPER, P(g, ['M', q[0] - 2.5, q[1], 'L', q[0] - 2.5, q[1] - 5, 'Q', q[0], q[1] - 8.5, q[0] + 2.5, q[1] - 5, 'L', q[0] + 2.5, q[1], 'z'])); ln(g, [q[0] - 1, q[1] - 3.5, q[0] + 1, q[1] - 3.5]); }); g.q = 0; } // milestones
+  g.q = 2; ln(g, [0, -h - 9, 0, -h - (T > 3 ? 24 : 13)]);
+  if (T > 3) { var y = -h - 24; add(g, RED, pg(g, [0, y, 9, y, 12, y + 2.5, 9, y + 5, 0, y + 5])); add(g, BLUE, pg(g, [0, y + 6, -9, y + 6, -12, y + 8.5, -9, y + 11, 0, y + 11])); add(g, YELLOW, pg(g, [0, y + 12, 7, y + 12, 10, y + 14.5, 7, y + 17, 0, y + 17])); } // which way next
+  else add(g, YELLOW, el(g, 0, -h - 13, 2, 2));
+  g.q = 0;
+}));
+
+def('autos', 'robot house', grow([1, 1.04, 1.08, 1.05], function (g, T, R, lit) {
+  var au = 11, av = 9, h = [17, 18, 19, 19][T - 1], hz = T > 3 ? 5 : 0, b = [0, -hz, au, av], c = cor(0, -hz, au, av), hh = 12, hb = [0, -hz - h, 8, 7], hc = cor(0, -hz - h, 8, 7), GREY = '#B9B4AE', ty = -hz - h - hh;
+  function arm(sg, up) {
+    var x = sg * (au + 2.8), y = -hz + sg * (au + 2.8) * K, z = up ? h - 5 : h - 13, len = up ? 13 : 9;
+    box(g, x, y - z, 2.8, 3, len, BLUE); if (up) top(g, x, y - z, 2.8, 3, len, BLUE);
+    if (up) { g.q = 2; add(g, RED, pg(g, [x - 5, y - z - len - 8, x - 2.5, y - z - len - 8, x - 2.5, y - z - len - 3.5, x + 2.5, y - z - len - 3.5, x + 2.5, y - z - len - 8, x + 5, y - z - len - 8, x + 5, y - z - len - 1, x - 5, y - z - len - 1])); g.q = 0; }
+    else add(g, RED, el(g, x - 0.5, y - z + 1.5, 3, 2.4));
+  }
+  arm(-1, false);
+  if (hz) [-6, 6].forEach(function (u) { box(g, u, u * K, 3.4, av - 2, hz + 1, MUTED); }); // it stands on two feet
+  box(g, 0, -hz, au, av, h, GREY); wl(g, b, 0.5, 0, 6.5, 10); // the door in its chest
+  if (T > 2) { add(g, PAPER, rq(g, c, 4, 14, h * 0.42, h * 0.42 + 6.5)); [RED, YELLOW, BLUE].forEach(function (col, i) { add(g, col, el(g, c.Fx + 6.2 + i * 2.8, c.Fy - (6.2 + i * 2.8) * K - h * 0.42 - 3.2, 1.2, 1.3)); }); }
+  top(g, 0, -hz, au, av, h, GREY);
+  box(g, hb[0], hb[1], hb[2], hb[3], hh, GREY); // its head is the attic: two round eyes and a grille
+  var e = el(g, hc.Lx + 4.6, hc.Ly + 4.6 * K - 7.6, 2.7, 3) + el(g, hc.Lx + 11.4, hc.Ly + 11.4 * K - 7.6, 2.7, 3);
+  add(g, T > 3 ? YELLOW : PAPER, e); if (lit || T > 3) g.lit += e; if (T > 3) g.on = (g.on || '') + e;
+  add(g, 'k', el(g, hc.Lx + 5, hc.Ly + 5 * K - 7.4, 1, 1.1) + el(g, hc.Lx + 11.8, hc.Ly + 11.8 * K - 7.4, 1, 1.1));
+  add(g, PAPER, lq(g, hc, 4, 12, 1.2, 3.6)); add(g, 'ln', pl(g, [hc.Lx + 6.7, hc.Ly + 6.7 * K - 1.2, hc.Lx + 6.7, hc.Ly + 6.7 * K - 3.6]) + pl(g, [hc.Lx + 9.3, hc.Ly + 9.3 * K - 1.2, hc.Lx + 9.3, hc.Ly + 9.3 * K - 3.6]));
+  top(g, hb[0], hb[1], hb[2], hb[3], hh, R);
+  if (T > 2) { box(g, hc.Lx - 0.5, hc.Ly - 5, 1.5, 1.5, 3.4, RED); box(g, hc.Rx - 1, hc.Ry - 5, 1.5, 1.5, 3.4, RED); } // ear bolts
+  g.q = 2; ln(g, [0, ty, 0, ty - 8]); add(g, RED, el(g, 0, ty - 9.5, 2.2, 2.2));
+  if (T > 3) { ln(g, [-4, ty + 1, -7, ty - 6]); ln(g, [4, ty + 1, 7, ty - 6]); add(g, YELLOW, el(g, -7.4, ty - 7, 1.7, 1.7) + el(g, 7.4, ty - 7, 1.7, 1.7)); }
+  g.q = 0;
+  arm(1, T > 1);
+}));
+
+def('homos', 'odd-one-out row', grow([1.05, 1.05, 1.05, 1.05], function (g, T, R, lit) {
+  var n = [4, 5, 5, 5][T - 1], odd = [2, 1, 3, 2][T - 1], L = 22, st = 2 * L / n, a = st / 2 - 1.1, av = 6, h = T > 2 ? 16 : 10, i, drs = '';
+  for (i = 0; i < n; i++) {
+    var u0 = -L + st * (i + 0.5), x = u0 + 2, y = u0 * K - 3;
+    function p(u, v, z) { return [x + u - v, y + (u + v) * K - z]; }
+    if (i === odd) { // the one that will not match: round, blue and twice the height
+      var r = 5.6, th = h + 13;
+      cyl(g, x, y, r, r, th, BLUE); drs += pg(g, [x - 2, y + r * K, x + 2, y + r * K, x + 2, y - 5, x - 2, y - 5]);
+      var w = el(g, x, y - 13, 2.4, 2.6) + (T > 2 ? el(g, x, y - 21, 2.4, 2.6) : ''); add(g, YELLOW, w); if (lit) g.lit += w;
+      dome(g, x, y, r + 1.4, th, R === RED ? PAPER : RED); g.q = 2; ln(g, [x, y - th - 6, x, y - th - 13]);
+      if (T > 1) add(g, BLUE, pg(g, [x, y - th - 14, x + 7, y - th - 11.5, x, y - th - 9])); else add(g, YELLOW, el(g, x, y - th - 13, 1.8, 1.8));
+      g.q = 0;
+    } else { // the same front, door and gable every time
+      add(g, PAPER, pg(g, p(a, av, 0).concat(p(a, -av, 0), p(a, -av, h), p(a, av, h)))); kind(g, 'w');
+      add(g, 'sh', pg(g, p(a, av, 0).concat(p(a, -av, 0), p(a, -av, h), p(a, av, h))));
+      add(g, R, pg(g, p(a + 1, av + 1, h - 1.5).concat(p(a + 1, -av - 1, h - 1.5), p(0, -av - 1, h + 8), p(0, av + 1, h + 8)))); kind(g, 'r');
+      add(g, PAPER, pg(g, p(-a, av, 0).concat(p(a, av, 0), p(a, av, h), p(0, av, h + 7), p(-a, av, h)))); kind(g, 'w');
+      drs += pg(g, p(-1.6, av, 0).concat(p(1.6, av, 0), p(1.6, av, 6.5), p(-1.6, av, 6.5)));
+      if (T > 2) { var q = pg(g, p(-1.6, av, 10).concat(p(1.6, av, 10), p(1.6, av, 14), p(-1.6, av, 14))); drs += q; if (lit) g.lit += q; } // a second floor, on all of them
+    }
+  }
+  add(g, 'k', drs); // every door alike
+  if (T > 3) { g.q = 1; add(g, 'ln', pl(g, [-L - 9, -L * K + 5, L - 9, L * K + 5]) + pl(g, [-L - 9, -L * K + 8, L - 9, L * K + 8]) + pl(g, [-L - 9, -L * K + 10, -L - 9, -L * K + 4]) + pl(g, [-9, 10, -9, 4]) + pl(g, [L - 9, L * K + 10, L - 9, L * K + 4])); g.q = 0; } // one fence for all of them
+}));
+
+ENV.P.plateaucypress = function (g) { ln(g, [0, 1, 0, -4]); add(g, '#3F6B45', P(g, ['M', -4, -3, 'Q', -5.5, -19, 0, -31, 'Q', 5.5, -19, 4, -3, 'z'])); add(g, 'sh', P(g, ['M', 0, -31, 'Q', 5.5, -19, 4, -3, 'L', 1, -3, 'z'])); };
+ENV.P.plateauwall = function (g) { box(g, 0, 0, 13, 1.6, 3.6, '#E4D3A2'); top(g, 0, 0, 13, 1.6, 3.6, '#E4D3A2'); add(g, 'ln', pl(g, [-9, -2, -9, 1.5]) + pl(g, [-2, 1.8, -2, 5.3]) + pl(g, [5, 5.6, 5, 9.1])); };
+ENV.P.plateaugrass = function (g) { add(g, '#F0D77A', pg(g, [-6, 1, -5, -6, -2.5, -1, 0, -8, 2.5, -1, 5, -6, 6, 1])); };
+ENV.B.plateaudust = function () { return '<path d="M-6 -15h12M-4 -10h9M-3 -5h5M-1 0h2" fill="none" stroke="#F6E9BE" stroke-width="2.6" stroke-linecap="round"/>'; };
+env('plateau', { ground: '#CDAE4C', speck: '#B39538', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], hub: [0, 0, 30, 14],
+  layers: [[INK, 36], ['#EBD49C', 32], ['#C29F5C', 32, ' stroke-dasharray="1.5 11" stroke-linecap="butt"']], // ochre flags and their joints
+  foot: { col: '#EBD49C', edge: 1, joints: '#C29F5C' }, bead: { kind: 'plateaudust', n: 3, dur: 30 },
+  props: [[0.3, -1.05, 'plateaucypress'], [-0.3, 1.05, 'plateaucypress'], [-1.14, -0.36, 'plateaucypress'], [1.12, 0.4, 'plateauwall'], [-0.34, -0.42, 'plateauwall'], [0.34, 0.44, 'plateaugrass'], [1.14, -0.34, 'plateaugrass'], [-1.1, 0.36, 'plateaugrass']] });
+
+function oval(g, r, y, n) { var a = [], i; for (i = 0; i < n; i++) a.push(r * Math.cos(i * 2 * Math.PI / n), y + r * K * Math.sin(i * 2 * Math.PI / n)); return pg(g, a); }
+epic(38, 'The Plateau Labyrinth', 'Every way looks the same as the other; the rule is, you work it out yourself', EK.AT_R, function (g, c, dark, id) {
+  var rs = [39, 28, 17], y = 0, top0 = -15, H = 86, ty = top0 - H;
+  rs.forEach(function (r, k) { // ring inside ring, each a step higher, every gate like every other
+    var a = [], i, n = k ? 12 : 16, d = '';
+    for (i = 0; i <= n / 2; i++) a.push(r * Math.cos(i * 2 * Math.PI / n), y + r * K * Math.sin(i * 2 * Math.PI / n));
+    for (i = n / 2; i >= 0; i--) a.push(r * Math.cos(i * 2 * Math.PI / n), y - 8 + r * K * Math.sin(i * 2 * Math.PI / n));
+    add(g, c(PAPER), pg(g, a)); add(g, c(PAPER), oval(g, r, y - 8, n)); add(g, c('#B98A3C'), oval(g, r - 3.5, y - 5.5, n));
+    [[-0.55, 0.1, 0.62], [-0.3, 0.45], [0.1]][k].forEach(function (t) { var x = t * r, yy = y + Math.sqrt(1 - t * t) * r * K - 0.5; add(g, 'k', P(g, ['M', x - 2.6, yy, 'L', x - 2.6, yy - 3.6, 'Q', x, yy - 7.4, x + 2.6, yy - 3.6, 'L', x + 2.6, yy, 'z'])); });
+    [0.9, 2.4, 3.7, 5.3].forEach(function (t) { t += k; d += pl(g, [(r - 3.5) * Math.cos(t), y - 5.5 + (r - 3.5) * K * Math.sin(t), (r - 11) * Math.cos(t), y - 5.5 + (r - 11) * K * Math.sin(t)]); }); add(g, 'ln', d); // dead ends
+    y -= 5;
+  });
+  EK.frames(g, dark, id + 'w', 4, 6, function (h, p) { var a = Math.PI * (0.2 + 0.6 * p); EK.folk(h, c, BLUE, 31.5 * Math.cos(a), -4.5 + 31.5 * K * Math.sin(a), 0.42); }); // still working it out
+  EK.drum(g, c(PAPER), 7.5, 6, top0, H);
+  [0, 1, 2].forEach(function (i) { var ya = ty + 14 + i * 20, yb = ya + 10, m = (ya + yb) / 2 + 5; add(g, c('#CFA36A'), P(g, ['M', -9.5, ya, 'Q', 0, m, 10, yb, 'L', 10, yb + 4, 'Q', 0, m + 4, -9.5, ya + 4, 'z'])); }); // the way up winds round it
+  EK.slab(g, c(RED), 8, 8, ty, 3);
+  ln(g, [6, ty + 8, 24, ty + 8]); ln(g, [6, ty + 16, 18, ty + 8]);
+  EK.sway(g, dark, id + 'm', 2, 12, function (h) { ln(h, [22, ty + 8, 22, ty + 36]); add(h, c(YELLOW), el(h, 22, ty + 39, 4.5, 4.5)); }); // a beat to keep to
+  EK.folk(g, c, RED, 0, ty - 3, 0.75); ln(g, [3, ty - 12, 9, ty - 22]); ln(g, [9, ty - 22, 9, ty - 34]);
+  var lamp = el(g, 9, ty - 36, 3, 3); add(g, c(YELLOW), lamp); EK.light(g, dark, lamp);
+});
+
+})();
+
+// ---- art/island2/area-39.js
+(function () {
+// Area 39: the talk of five trades: sea, building, books, music, games.
+function helm(g, x, y, r) { // a ship's wheel: rim, hub, and spokes that run on past the rim as handles
+  var d = '', k, a;
+  add(g, DIRT, el(g, x, y, r * 0.9, r)); add(g, PAPER, el(g, x, y, r * 0.66, r * 0.74));
+  for (k = 0; k < 4; k++) { a = k * Math.PI / 4 + 0.39; d += pl(g, [x - r * 1.12 * Math.cos(a), y - r * 1.25 * Math.sin(a), x + r * 1.12 * Math.cos(a), y + r * 1.25 * Math.sin(a)]); }
+  add(g, 'ln', d); add(g, DIRT, el(g, x, y, r * 0.24, r * 0.27));
+}
+
+def('nautical', 'wheelhouse', grow([1.05, 1.1, 1.12, 1.1], function (g, T, R, lit) {
+  var au = 11, av = 8, h = 14, b = [4, -5, au, av], c = cor(4, -5, au, av), r = [12.5, 13, 13, 13][T - 1], ub = [4, -5 - h - 2, 6.5, 5], i;
+  box(g, b[0], b[1], au, av, h, PAPER); add(g, BLUE, lq(g, c, 0, 2 * au, 0, 3) + rq(g, c, 0, 2 * av, 0, 3));
+  wr(g, b, 0.3, 6.5, 4, 5, lit); wr(g, b, 0.72, 6.5, 4, 5, lit);
+  box(g, b[0], b[1] - h, au + 1.5, av + 1.5, 2, R); top(g, b[0], b[1] - h, au + 1.5, av + 1.5, 2, R);
+  if (T > 1) { // the bridge deck
+    box(g, ub[0], ub[1], ub[2], ub[3], 8, PAPER); wl(g, ub, 0.5, 3, 7, 3.5, lit); wr(g, ub, 0.5, 3, 5, 3.5, lit); top(g, ub[0], ub[1], ub[2], ub[3], 8, BLUE);
+    var e = cor(b[0], b[1] - h - 2, au + 1, av + 1); g.q = 2; add(g, 'ln', pl(g, [e.Lx, e.Ly - 4, e.Fx, e.Fy - 4, e.Rx, e.Ry - 4]) + pl(g, [e.Lx, e.Ly, e.Lx, e.Ly - 4]) + pl(g, [e.Fx, e.Fy, e.Fx, e.Fy - 4]) + pl(g, [e.Rx, e.Ry, e.Rx, e.Ry - 4])); g.q = 0;
+  }
+  g.q = 2; helm(g, c.Lx + au - 1, c.Ly + au * K - r * 0.92, r); g.q = 0;
+  if (T > 2) { var bx = c.Fx + 7, by = c.Fy + 1; cyl(g, bx, by, 2.6, 2.2, 7, PAPER); dome(g, bx, by, 3, 7, YELLOW); add(g, 'k', el(g, bx, by - 8, 1, 1)); } // the compass on its stand
+  if (T > 3) { // signal flags
+    var ty = ub[1] - 8; g.q = 2; ln(g, [4, ty, 4, ty - 22]); ln(g, [-3, ty - 15, 11, ty - 15]); ln(g, [4, ty - 22, 20, ty + 2]);
+    [[0.25, RED], [0.48, YELLOW], [0.7, BLUE]].forEach(function (q) { var x = 4 + 16 * q[0], y = ty - 22 + 24 * q[0]; add(g, q[1], pg(g, [x, y, x + 6, y + 0.5, x + 2.5, y + 6])); });
+    add(g, RED, pg(g, [4, ty - 22, -5, ty - 19.5, 4, ty - 17])); g.q = 0;
+  }
+}));
+
+def('building', 'folly', grow([1.05, 1.05, 1.05, 1], function (g, T, R, lit) {
+  var au = 11, av = 8, h = [13, 14, 16, 17][T - 1], ph = [11, 13, 14, 16][T - 1], c = cor(0, 0, au, av), STONE = '#B9B4AE', z = h + 2;
+  function col(u, v) { cyl(g, u - v, (u + v) * K - z, 1.9, 1.7, ph, PAPER); }
+  if (T > 3) { cyl(g, -21, -4, 5, 5, 27, STONE); cwin(g, -21, -4, 5, 15, 2.5, 3, 5, lit); cone(g, -21, -4, 6.5, 27, 11, YELLOW); } // a castle turret, for no reason
+  box(g, 0, 0, au, av, h, '#C8553D'); archL(g, c, au - 5, au + 5, h * 0.45); // a brick arch
+  if (T > 2) { var rx = c.Fx + av, ry = c.Fy - av * K - h * 0.5, w = el(g, rx, ry, 3.8, 4.4); add(g, YELLOW, w); if (lit) g.lit += w; add(g, 'ln', pl(g, [rx - 3.4, ry + 1.8, rx + 3.4, ry - 1.8]) + pl(g, [rx, ry - 4, rx, ry + 4])); } // a rose window
+  box(g, 0, -h, au + 1.5, av + 1.5, 2, STONE); top(g, 0, -h, au + 1.5, av + 1.5, 2, STONE);
+  col(-9, -6); col(-9, 6); if (T > 1) col(0, 6); col(9, -6); col(9, 6); // a temple stood on the arch
+  z += ph; box(g, 0, -z, au, av, 2, PAPER); gable(g, 0, -z, au, av, 2, 8, R, PAPER, 1.2);
+  z += 6; cyl(g, 0, -z, 5.5, 5.5, 7, YELLOW); if (T > 1) cwin(g, 0, -z, 5.5, 1.5, 2, 2.4, 4, lit); // a drum and dome stood on the temple
+  dome(g, 0, -z, 6.5, 7, TREE); cone(g, 0, -z - 12, 2.6, 0, T > 2 ? 15 : 10, RED); // and a spire on the dome
+  if (T > 1) { g.q = 1; [[4, 2.8], [7, 1.4]].forEach(function (q) { box(g, -av - q[0] + 1, (av + q[0] - 1) * K, 6.5, 1.6, q[1], STONE); top(g, -av - q[0] + 1, (av + q[0] - 1) * K, 6.5, 1.6, q[1], STONE); }); g.q = 0; } // steps up to it
+  if (T > 2) { var fx = c.Rx - 3, fy = c.Ry + 2.5; box(g, fx + 8, fy + 1, 2.2, 2.2, h * 0.5, STONE); top(g, fx + 8, fy + 1, 2.2, 2.2, h * 0.5, STONE); add(g, STONE, pg(g, [fx + 6, fy + 1 - h * 0.5, fx + 9, fy - h * 0.5, fx + 0.5, fy - h + 3, fx - 1, fy - h + 6])); kind(g, 'w'); } // a flying buttress it does not need
+}));
+
+def('bookmaking', 'book press', grow([1.05, 1.05, 1.08, 1.05], function (g, T, R, lit) {
+  var L = 13, av = 7, H = [28, 33, 37, 40][T - 1], nb = [2, 3, 4, 4][T - 1], WOOD = '#B98A55', IRON = '#B9B4AE', z = 3, i, s = '', pp = '', cols = [RED, YELLOW, BLUE, RED];
+  function up(sg) { var x = sg * L, y = sg * L * K; add(g, WOOD, pg(g, [x - 4.4, y, x + 4.4, y, x + 4.4, y - H, x - 4.4, y - H])); kind(g, 'w'); }
+  if (T > 1) { box(g, 0, 0, L + 3.5, av, 3, DIRT); top(g, 0, 0, L + 3.5, av, 3, DIRT); } else z = 0;
+  up(-1);
+  for (i = 0; i < nb; i++) { // the books it squeezes: covers outside, pages showing at the fore-edge
+    var a = 8.5 - (i % 2), q = cor(0, -z, a, 5.4);
+    box(g, 0, -z, a, 5.4, 4.2, cols[i]); pp += rq(g, q, 0.8, 10, 1, 3.2);
+    if (T > 2) pp += lq(g, q, 2.5, 4.5, 0, 4.2); // bands on the spines
+    z += 4.2;
+  }
+  add(g, PAPER, pp);
+  box(g, 0, -z, 10.5, 6.2, 2.4, IRON); top(g, 0, -z, 10.5, 6.2, 2.4, IRON); z += 2.4;
+  add(g, IRON, pg(g, [-2, -z, 2, -z, 2, -H - (T > 1 ? 13 : 9), -2, -H - (T > 1 ? 13 : 9)])); kind(g, 'w'); // the screw
+  for (i = 2; i < H - z - 1; i += 3.5) s += pl(g, [-2, -z - i, 2, -z - i - 1.8]); add(g, 'ln', s);
+  up(1);
+  box(g, 0, -H, L + 2.6, 3, 4, WOOD); top(g, 0, -H, L + 2.6, 3, 4, WOOD);
+  var hy = -H - (T > 1 ? 11 : 7); g.q = 2; ln(g, [-11, hy - 6, 11, hy + 6]); add(g, R, el(g, -11, hy - 6, 2.4, 2.4) + el(g, 11, hy + 6, 2.4, 2.4)); g.q = 0; // the bar that turns it
+  if (T > 3) { g.q = 1; box(g, -15, 17, 6, 4.5, 6, PAPER); top(g, -15, 17, 6, 4.5, 6, PAPER); var c = cor(-15, 17, 6, 4.5); add(g, 'ln', pl(g, [c.Lx, c.Ly - 2, c.Fx, c.Fy - 2, c.Rx, c.Ry - 2]) + pl(g, [c.Lx, c.Ly - 4, c.Fx, c.Fy - 4, c.Rx, c.Ry - 4])); g.q = 0; } // paper waiting its turn
+}));
+
+def('music', 'piano house', grow([1.05, 1.05, 1.08, 1.05], function (g, T, R, lit) {
+  var au = 13, av = 8, h = [10, 11, 12, 12][T - 1], lg = 5, BODY = '#4A4458', b = [-3, -3 - lg, au, av], c = cor(b[0], b[1], au, av), kz = h - 6, i, s = '';
+  function pt(u, v, z) { return [b[0] + u - v, b[1] + (u + v) * K - z]; }
+  function keys(u0, z, w) { var d = '', v; add(g, PAPER, pg(g, pt(u0, av, z).concat(pt(u0 + w, av, z), pt(u0 + w, -av, z), pt(u0, -av, z)))); for (v = -av + 2; v < av; v += 2.3) d += pl(g, pt(u0, v, z).concat(pt(u0 + w * 0.6, v, z))); add(g, 'ln', d); }
+  function leg(u, v) { var p = pt(u, v, 0); return pg(g, [p[0] - 1.3, p[1], p[0] + 1.3, p[1], p[0] + 1.3, p[1] + lg + 0.5, p[0] - 1.3, p[1] + lg + 0.5]); }
+  add(g, 'k', leg(-au + 2, -av + 2) + leg(-au + 2, av - 1) + leg(au - 1, av - 1) + leg(au - 1, -av + 2)); // it stands on a piano's legs
+  box(g, b[0], b[1], au, av, h, BODY);
+  var w = lq(g, c, 15, 19, 3.5, 8) + lq(g, c, 21, 24.5, 3.5, 8); add(g, PAPER, w); if (lit) g.lit += w; add(g, PAPER, lq(g, c, 5, 10.5, 0, 8)); add(g, 'k', lq(g, c, 6.2, 9.3, 0, 6.8));
+  top(g, b[0], b[1], au, av, h, '#CFA36A');
+  for (i = -1; i < 2; i++) s += pl(g, pt(-au + 2, i * 3.4, h).concat(pt(au - 2, i * 3.4, h))); add(g, 'ln', s); // strings under the lid
+  var kb = pt(au + 2.5, 0, 0); box(g, kb[0], kb[1] - kz, 2.5, av, 2.5, BODY); keys(au, kz + 2.5, 5); // the keyboard
+  if (T > 1) [1, 2].forEach(function (k) { var z = (kz + lg + 2) * (3 - k) / 3, p = pt(au + 2.5 + 5 * k, 0, -lg); box(g, p[0], p[1], 2.5, av, z, PAPER); keys(au + 5 * k, z - lg, 5); }); // more keys, as steps up to it
+  add(g, R, pg(g, pt(-au, -av, h).concat(pt(au, -av, h), pt(au, -av + 4, h + 17), pt(-au, -av + 4, h + 17)))); kind(g, 'r'); // the lid, propped open, is the roof
+  ln(g, pt(au - 4, av - 3, h).concat(pt(au - 4, -av + 4, h + 15)));
+  g.q = 2;
+  if (T > 2) { var x = c.Lx + 1, y = c.Ly - h + 2; add(g, YELLOW, P(g, ['M', x, y, 'L', x, y - 19, 'Q', x + 6, y - 24, x + 11, y - 16, 'L', x + 3.5, y, 'z'])); add(g, BODY, P(g, ['M', x + 1.8, y - 3, 'L', x + 1.8, y - 17, 'Q', x + 5.5, y - 19.5, x + 8.2, y - 15, 'z'])); add(g, 'ln', pl(g, [x + 3.6, y - 17.8, x + 3.2, y - 6]) + pl(g, [x + 5.6, y - 17.4, x + 4.4, y - 9])); } // a harp at the tail
+  if (T > 3) [[14, -h - 30, 0], [23, -h - 23, 1], [-14, -h - 34, 1]].forEach(function (q) { add(g, 'k', el(g, q[0], q[1], 2.4, 1.9)); ln(g, [q[0] + 2.2, q[1], q[0] + 2.2, q[1] - 8]); if (q[2]) ln(g, [q[0] + 2.2, q[1] - 8, q[0] + 5.5, q[1] - 5.5]); }); // notes float out
+  g.q = 0;
+}));
+
+def('games', 'house of cards', grow([1.1, 1.1, 1.1, 1.05], function (g, T, R, lit) {
+  var w = 6.5, H = [25, 18, 14.5, 14.5][T - 1], s = H * 0.36, rows = [1, 2, 3, 3][T - 1], r, i, n = 0;
+  function A(u, z) { // two cards leaning together, their feet at u - s and u + s
+    var ax = u, ay = u * K - z - H, lx = u - s, ly = (u - s) * K - z, rx = u + s, ry = (u + s) * K - z, d = w * K, bk = pg(g, [lx + w, ly - d, ax + w, ay - d, ax - w, ay + d, lx - w, ly + d]), mx = (rx + ax) / 2, my = (ry + ay) / 2, red = n++ % 2;
+    add(g, R, bk); kind(g, 'w'); add(g, 'sh', bk);
+    add(g, PAPER, pg(g, [rx + w, ry - d, ax + w, ay - d, ax - w, ay + d, rx - w, ry + d])); kind(g, 'w');
+    if (red) add(g, RED, pg(g, [mx, my - 3.4, mx + 2.6, my - 0.6, mx, my + 3.4, mx - 2.6, my + 0.6])); else add(g, 'k', el(g, mx, my + 0.4, 2.3, 2.3) + pg(g, [mx - 2.2, my, mx, my - 4, mx + 2.2, my]));
+  }
+  for (r = 0; r < rows; r++) {
+    var m = rows - r, z = r * (H + 0.8);
+    if (r) { add(g, PAPER, pg(g, (function () { var u0 = -m * s - s * 0.6, u1 = m * s + s * 0.6; return [u0 - w, u0 * K + w * K - z, u1 - w, u1 * K + w * K - z, u1 + w, u1 * K - w * K - z, u0 + w, u0 * K - w * K - z]; })())); kind(g, 't'); } // a card laid flat carries the next floor
+    for (i = 0; i < m; i++) A((2 * i - m + 1) * s, z);
+  }
+  if (T > 3) { // a pawn on top, and crossed foils
+    var y = -rows * (H + 0.8) + 0.8; g.q = 2;
+    ln(g, [-13, y + 4, 12, y - 22]); ln(g, [13, y + 4, -12, y - 22]); add(g, YELLOW, el(g, -8.5, y - 0.5, 2.3, 2.3) + el(g, 8.5, y - 0.5, 2.3, 2.3));
+    add(g, RED, pg(g, [-4, y, 4, y, 1.6, y - 7.5, -1.6, y - 7.5]) + el(g, 0, y - 10.5, 3.3, 3.3)); g.q = 0;
+  }
+}));
+
+ENV.P.quayrope = function (g) { add(g, '#E3C98F', el(g, 0, -1, 7.5, 4)); add(g, '#E3C98F', el(g, 0, -3.2, 6.2, 3.3)); add(g, 'k', el(g, 0, -3.4, 2.2, 1.1)); ln(g, [6, -2, 12, 2]); };
+ENV.P.quaytimber = function (g) { box(g, 0, 0, 12, 4, 3, DIRT); top(g, 0, 0, 12, 4, 3, DIRT); box(g, 1, -3, 12, 2.2, 3, '#CFA36A'); top(g, 1, -3, 12, 2.2, 3, '#CFA36A'); };
+ENV.P.quaybale = function (g) { var c = cor(0, 0, 5.5, 4.5); box(g, 0, 0, 5.5, 4.5, 7, PAPER); top(g, 0, 0, 5.5, 4.5, 7, PAPER); add(g, 'ln', pl(g, [c.Lx + 3.6, c.Ly + 2, c.Lx + 3.6, c.Ly - 5]) + pl(g, [c.Lx + 7.4, c.Ly + 4, c.Lx + 7.4, c.Ly - 3])); };
+ENV.P.quaygull = function (g) { ln(g, [-1, 0, -1, -4]); ln(g, [1.5, 0, 1.5, -4]); add(g, PAPER, pg(g, [-8, -7, -2, -9.5, 4, -8, 3, -4, -3, -3.5])); add(g, PAPER, el(g, 4, -10.5, 2.4, 2.4)); add(g, YELLOW, pg(g, [6, -11.2, 10, -10, 6, -9.4])); };
+ENV.B.quayporter = function (i) { var col = [BLUE, RED, TREE][i % 3]; return '<ellipse cy="-4" rx="3.4" ry="4.6" fill="' + col + '"/><circle cy="-11.5" r="3" fill="' + PAPER + '"/><path d="M-5 -21h10v6h-10z" fill="' + [PAPER, DIRT, YELLOW][i % 3] + '"/>'; };
+env('quay', { ground: '#6F7E8C', speck: '#5C6A77', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], hub: [0, 0, 32, 15],
+  layers: [[INK, 40], ['#DAD4C6', 36], ['#B5AD9C', 36, ' stroke-dasharray="1.5 12" stroke-linecap="butt"'], [PAPER, 2.5, ' stroke-dasharray="3 4 9 24" stroke-linecap="butt"']], // pale flags, their joints, and the chalk tally down the middle
+  foot: { col: '#DAD4C6', edge: 1, joints: '#B5AD9C' }, bead: { kind: 'quayporter', n: 4, dur: 26 },
+  props: [[0.3, -1.05, 'bollard'], [-0.3, 1.05, 'bollard'], [1.12, 0.4, 'quaytimber'], [-0.34, -0.42, 'quaybale'], [0.34, 0.44, 'quayrope'], [-1.14, -0.36, 'quayrope'], [1.14, -0.34, 'pennant'], [-1.1, 0.38, 'quaygull'], [0.36, -0.4, 'quaygull']] });
+
+epic(39, 'The Guild Mast', 'Every trade hangs its sign and speaks its own tongue from one mast', EK.AT_R, function (g, c, dark, id) {
+  var H = 128, WOOD = '#B98A55', i, s = '';
+  function yard(y, w) { add(g, c(DIRT), pg(g, [-w, y - 1.6, w, y - 1.6, w, y + 1.6, -w, y + 1.6])); }
+  var signs = [
+    function (h, x, y) { add(h, c(PAPER), el(h, x, y + 3, 2.6, 2.6)); add(h, c(MUTED), pg(h, [x - 1.3, y + 5, x + 1.3, y + 5, x + 1.3, y + 19, x - 1.3, y + 19]) + pg(h, [x - 5.5, y + 7, x + 5.5, y + 7, x + 5.5, y + 9.4, x - 5.5, y + 9.4]) + P(h, ['M', x - 10, y + 12, 'Q', x - 9, y + 22, x, y + 22, 'Q', x + 9, y + 22, x + 10, y + 12, 'L', x + 6.5, y + 14, 'Q', x + 5.5, y + 18.5, x, y + 18.5, 'Q', x - 5.5, y + 18.5, x - 6.5, y + 14, 'z'])); }, // the sea
+    function (h, x, y) { add(h, c(BLUE), pg(h, [x - 1.5, y + 3, x + 1.5, y + 3, x - 5.5, y + 22, x - 8, y + 22]) + pg(h, [x - 1.5, y + 3, x + 1.5, y + 3, x + 8, y + 22, x + 5.5, y + 22])); add(h, c(YELLOW), el(h, x, y + 3.5, 3, 3)); ln(h, [x - 4.6, y + 14, x + 4.6, y + 14]); }, // building
+    function (h, x, y) { add(h, c(RED), pg(h, [x - 11, y + 4, x, y + 7.5, x + 11, y + 4, x + 11, y + 17, x, y + 20.5, x - 11, y + 17])); add(h, c(PAPER), pg(h, [x - 9.5, y + 3, x, y + 6, x + 9.5, y + 3, x + 9.5, y + 15, x, y + 18, x - 9.5, y + 15])); add(h, 'ln', pl(h, [x, y + 6, x, y + 18]) + pl(h, [x - 7, y + 7.5, x - 2.5, y + 9]) + pl(h, [x - 7, y + 11, x - 2.5, y + 12.5]) + pl(h, [x + 7, y + 7.5, x + 2.5, y + 9]) + pl(h, [x + 7, y + 11, x + 2.5, y + 12.5])); }, // books
+    function (h, x, y) { add(h, c(DIRT), pg(h, [x - 1.6, y + 1, x + 1.6, y + 1, x + 1.6, y + 11, x - 1.6, y + 11]) + pg(h, [x - 3.5, y - 0.5, x + 1.6, y + 1, x + 1.6, y + 3.5, x - 3.5, y + 2])); add(h, c('#E3C98F'), P(h, ['M', x, y + 8, 'Q', x - 9, y + 13, x - 6.5, y + 19, 'Q', x, y + 26, x + 6.5, y + 19, 'Q', x + 9, y + 13, x, y + 8, 'z'])); add(h, 'k', el(h, x, y + 17, 2.2, 2.2)); add(h, 'ln', pl(h, [x - 0.8, y + 2, x - 0.8, y + 14]) + pl(h, [x + 0.8, y + 2, x + 0.8, y + 14])); }, // music
+    function (h, x, y) { add(h, c(PAPER), pg(h, [x - 6.5, y + 22, x + 6.5, y + 22, x + 6.5, y + 19, x + 4, y + 18, x + 5.5, y + 10, x + 2.5, y + 4, x - 1, y + 3, x - 2, y + 0.5, x - 3.5, y + 3.5, x - 8.5, y + 9, x - 7.5, y + 12.5, x - 2, y + 10.5, x - 4, y + 18, x - 6.5, y + 19])); add(h, 'k', el(h, x - 2.4, y + 6, 0.9, 0.9)); } // games
+  ];
+  EK.drum(g, c('#B9B4AE'), 17, 17, 0, 5);
+  for (i = 1; i < 5; i++) s += pl(g, [-30 + i * 6, -i * 19.4 + 2, -i * 0.5, -i * 19.4 + 2]) + pl(g, [30 - i * 6, -i * 19.4 + 6, i * 0.5, -i * 19.4 + 6]);
+  add(g, 'ln', pl(g, [-30, 2, 0, -97]) + pl(g, [30, 6, 0, -97]) + s); // shrouds to climb by
+  cyl(g, 0, -5, 3.6, 2.2, H - 5, c(WOOD));
+  yard(-50, 39); yard(-80, 31); yard(-106, 20);
+  cyl(g, 0, -98, 5, 7.5, 7, c(PAPER)); add(g, c(DIRT), el(g, 0, -105, 7.5, 7.5 * K));
+  [[-30, -50], [30, -50], [-23, -80], [23, -80], [13, -106]].forEach(function (q, k) { EK.sway(g, dark, id + 's' + k, 2.6 + k * 0.4, 5, function (h) { ln(h, [q[0], q[1], q[0], q[1] + 4]); at(h, q[0], q[1] + 2, 1.25, function (h) { signs[k](h, 0, 0); }); }); });
+  EK.sway(g, dark, id + 'l', 3, 8, function (h) { ln(h, [-13, -106, -13, -98]); var lamp = pg(h, [-15.5, -98, -10.5, -98, -9.5, -91, -16.5, -91]); add(h, c(YELLOW), lamp); EK.light(h, dark, lamp); });
+  ln(g, [0, -H, 0, -H - 12]); add(g, c(RED), pg(g, [0, -H - 12, 15, -H - 8.5, 0, -H - 5]));
 });
 
 })();
@@ -1493,6 +2889,7 @@ epic(40, 'The Flotsam Tower', 'Built from whatever every far tide washed up: no 
   lift(g, 0, -5); EK.drum(g, c(PAPER), 10, 9, -20, 31); add(g, 'ln', pl(g, [-4.5, -14, -4, -46]) + pl(g, [0, -13, 0, -45]) + pl(g, [4.5, -14, 4, -46])); band(g, 0, -38, 9.3, 9.2, 4.5, c(TREE)); EK.slab(g, c(PAPER), 12, 12, -51, 4); lift(g, 0, 5);
   spar(g, 13, -21, 21, -53, 2.4, c(YELLOW)); spar(g, 37, -44, 15, -20, 1.8, c(YELLOW)); for (i = 1; i < 5; i++) s += pl(g, [21 + i * 3.2, -52 + i * 1.7, 14.5 + i * 0.6, -24 - i * 5.2]); add(g, 'ln', s); spar(g, 19, -54, 38, -44, 2, c(YELLOW));
   add(g, c(COPPER), P(g, ['M', -8, -55, 'Q', -15, -68, -1, -75, 'L', 0, -84, 'L', 6, -84, 'L', 7, -75, 'Q', 21, -68, 14, -55, 'z'])); add(g, 'ln', pl(g, [-9.5, -63, 15.5, -63]));
+  ln(g, [-22.5, -90, -22.5, -83]); ln(g, [24.5, -81, 24.5, -74]);
   add(g, c(RED), pg(g, [-25, -84, -20, -83, -20, -72, -25, -73]) + pg(g, [22, -75, 27, -74, 27, -64, 22, -65])); add(g, c(RED), pg(g, [-36, -92, 38, -78, 38, -84, -36, -98])); add(g, 'k', pg(g, [-39, -98.5, 41, -83.5, 41, -86.5, -39, -101.5]));
   lift(g, 0, -3); add(g, c(DIRT), el(g, 0, -91, 8, 8 * K)); EK.drum(g, c(PAPER), 6.5, 6.5, -92, 17); add(g, 'ln', pl(g, [-3.5, -95, 3, -95]) + pl(g, [-3.5, -99, 1.5, -99]) + pl(g, [-3.5, -103, 3, -103])); add(g, c(DIRT), el(g, 0, -109, 8, 8 * K)); lift(g, 0, 3);
   spar(g, -6, -111, 30, -121, 1.7, c(DIRT)); spar(g, -8, -104, -14, -119, 5, c(WOOD)); add(g, c(YELLOW), pg(g, [-12.4, -100.8, -13.6, -103.8, -4.2, -107.4, -3, -104.4]));

@@ -105,7 +105,7 @@ ENV.P.quaytimber = function (g) { box(g, 0, 0, 12, 4, 3, DIRT); top(g, 0, 0, 12,
 ENV.P.quaybale = function (g) { var c = cor(0, 0, 5.5, 4.5); box(g, 0, 0, 5.5, 4.5, 7, PAPER); top(g, 0, 0, 5.5, 4.5, 7, PAPER); add(g, 'ln', pl(g, [c.Lx + 3.6, c.Ly + 2, c.Lx + 3.6, c.Ly - 5]) + pl(g, [c.Lx + 7.4, c.Ly + 4, c.Lx + 7.4, c.Ly - 3])); };
 ENV.P.quaygull = function (g) { ln(g, [-1, 0, -1, -4]); ln(g, [1.5, 0, 1.5, -4]); add(g, PAPER, pg(g, [-8, -7, -2, -9.5, 4, -8, 3, -4, -3, -3.5])); add(g, PAPER, el(g, 4, -10.5, 2.4, 2.4)); add(g, YELLOW, pg(g, [6, -11.2, 10, -10, 6, -9.4])); };
 ENV.B.quayporter = function (i) { var col = [BLUE, RED, TREE][i % 3]; return '<ellipse cy="-4" rx="3.4" ry="4.6" fill="' + col + '"/><circle cy="-11.5" r="3" fill="' + PAPER + '"/><path d="M-5 -21h10v6h-10z" fill="' + [PAPER, DIRT, YELLOW][i % 3] + '"/>'; };
-env('quay', { ground: '#6F7E8C', speck: '#5C6A77', shape: '-', hub: [0, 0, 32, 15],
+env('quay', { ground: '#6F7E8C', speck: '#5C6A77', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], hub: [0, 0, 32, 15],
   layers: [[INK, 40], ['#DAD4C6', 36], ['#B5AD9C', 36, ' stroke-dasharray="1.5 12" stroke-linecap="butt"'], [PAPER, 2.5, ' stroke-dasharray="3 4 9 24" stroke-linecap="butt"']], // pale flags, their joints, and the chalk tally down the middle
   foot: { col: '#DAD4C6', edge: 1, joints: '#B5AD9C' }, bead: { kind: 'quayporter', n: 4, dur: 26 },
   props: [[0.3, -1.05, 'bollard'], [-0.3, 1.05, 'bollard'], [1.12, 0.4, 'quaytimber'], [-0.34, -0.42, 'quaybale'], [0.34, 0.44, 'quayrope'], [-1.14, -0.36, 'quayrope'], [1.14, -0.34, 'pennant'], [-1.1, 0.38, 'quaygull'], [0.36, -0.4, 'quaygull']] });

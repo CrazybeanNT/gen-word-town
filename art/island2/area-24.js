@@ -94,6 +94,7 @@ ENV.P.estuarybottle = function (g) { add(g, '#BFE3D8', pg(g, [-7, -1, 3, -5, 5, 
 ENV.B.paperboat = function (i) { return '<path d="M-8 -3h16l-4 5h-8z" fill="' + PAPER + '"/><path d="M0 -3v-9l6 9z" fill="' + [PAPER, '#FBE9A8', '#F6C9C0'][i % 3] + '"/>'; };
 env('estuary', { moves: true, isle: true, kind: 'water', ground: '#E9DDB4', speck: '#D8C994',
   lines: [[[0.04, -ENV.E], [0.2, -1.0], [-0.2, -0.7], [0.2, -0.36], [0, 0], [-0.2, 0.36], [0.2, 0.7], [-0.2, 1.0], [-0.04, ENV.E]]], // a channel that curls like a line of handwriting
+  spur: { 'u+': { p: [[ENV.E, 0], [0.8, 0.02], [0.52, 0]], layers: [[INK, 26], ['#C9A46E', 22]] } }, // a footpath from the dry side
   layers: [[INK, 28], ['#2B3F7A', 24], ['#4563A8', 9]], flow: [[PAPER, 2.5, '9 21', 4]], bead: { kind: 'paperboat', n: 4, dur: 30 },
   props: [[0.86, -0.3, 'estuaryquills'], [-0.44, 0.06, 'estuaryquills'], [-1.1, 0.3, 'estuaryquills'], [0.44, 0.06, 'reeds'], [1.14, 0.36, 'estuarybank'], [-0.42, -0.2, 'estuarybank'], [-1.14, -0.3, 'estuarybottle'], [0.36, 1.12, 'reeds']] });
 

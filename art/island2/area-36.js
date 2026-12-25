@@ -119,10 +119,10 @@ ENV.P.isthmuspinwheel = function (g) { ln(g, [0, 1, 0, -15]); [[RED, 1, 0], [BLU
 ENV.P.isthmusolive = function (g) { add(g, DIRT, pg(g, [-2.5, 1, 2.5, 1, 5, -8, 9, -13, 6, -14, 1, -9])); add(g, '#9DB08A', el(g, 9, -17, 8, 5.5) + el(g, 15, -13, 6, 4.5) + el(g, 3, -18, 5, 4)); }; // bent by the sea wind
 ENV.P.isthmusthyme = function (g) { add(g, '#7FA36B', P(g, ['M', -7, 1, 'Q', -6, -6, 0, -6, 'Q', 6, -6, 7, 1, 'z'])); add(g, '#E79AC3', el(g, -3, -4, 1.4, 1.4) + el(g, 2, -5, 1.4, 1.4) + el(g, 4, -1.5, 1.4, 1.4)); };
 ENV.B.pinwheelchild = function (i) { var col = [RED, BLUE, YELLOW][i % 3]; return '<ellipse cy="-4" rx="3.4" ry="4.6" fill="' + col + '"/><circle cy="-11.5" r="3" fill="' + PAPER + '"/><path d="M3 -6L7 -18"/><path d="M7 -18h5l-2.5 -2.5zM7 -18v5l-2.5 -2.5zM7 -18h-5l2.5 2.5zM7 -18v-5l2.5 2.5z" fill="' + [YELLOW, RED, PAPER][i % 3] + '"/>'; };
-env('isthmus', { ground: '#E4E7D3', speck: '#CDD2B8', shape: 'I', foot: { col: '#FBF8EC', edge: 1, joints: '#CFC9B4' }, moves: true,
+env('isthmus', { ground: '#E4E7D3', speck: '#CDD2B8', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'], foot: { col: '#FBF8EC', edge: 1, joints: '#CFC9B4' }, moves: true,
   layers: [[INK, 40], ['#3FA7D6', 36], [INK, 26], ['#FBF8EC', 22], ['#CFC9B4', 22, ' stroke-dasharray="1.5 11" stroke-linecap="butt"']], // a white road with the sea lapping at both kerbs
   flow: [[PAPER, 2, '5 21', 5]], bead: { kind: 'pinwheelchild', n: 4, dur: 32 },
-  props: [[-0.42, 0, 'isthmuspinwheel'], [0.42, 0.04, 'isthmuspinwheel'], [-1.1, 0.04, 'isthmuspinwheel'], [1.2, 0.3, 'isthmuspinwheel'], [-0.8, 0, 'isthmusolive'], [0.56, -0.04, 'isthmusolive'], [-0.28, 1.02, 'isthmusthyme'], [0.3, -1.0, 'isthmusthyme'], [1.14, -0.3, 'isthmusthyme'], [-1.2, -0.3, 'column']] });
+  props: [[-0.42, -0.36, 'isthmuspinwheel'], [0.42, 0.38, 'isthmuspinwheel'], [-1.1, 0.36, 'isthmuspinwheel'], [1.2, 0.3, 'isthmuspinwheel'], [-0.36, 0.4, 'isthmusolive'], [0.4, -0.38, 'isthmusolive'], [-0.28, 1.02, 'isthmusthyme'], [0.3, -1.0, 'isthmusthyme'], [1.14, -0.3, 'isthmusthyme'], [-1.2, -0.3, 'column']] });
 
 epic(36, 'The Great Gyroscope', 'Set it down and it leads itself round, carried by its own turning, and stands', EK.AT_R, function (g, c, dark, id) {
   var BR = '#C9962B', cy = -93;

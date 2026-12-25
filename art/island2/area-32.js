@@ -134,7 +134,7 @@ ENV.P.moorrain = function (g) { cloud(g, 0, -30, 0.85, '#A9A8BE'); add(g, 'ln', 
 ENV.P.moormist = function (g) { add(g, '#ECE7DA', el(g, -5, -4, 13, 3.2)); add(g, '#ECE7DA', el(g, 6, -9, 10, 2.8)); };
 ENV.P.moorsun = function (g) { add(g, '#EBD77C', el(g, 0, 0, 15, 6.5)); add(g, '#B26BC2', el(g, -5, -1, 2, 2.2) + el(g, 5, 1, 2, 2.2)); };
 ENV.P.moorbow = function (g) { add(g, RED, half(g, 0, 0, 17, 17, 1)); add(g, YELLOW, half(g, 0, 0, 13, 13, 1)); add(g, BLUE, half(g, 0, 0, 9, 9, 1)); add(g, '#C2A25C', half(g, 0, 0, 5, 5, 1)); };
-env('moor', { ground: '#C2A25C', speck: '#9A62A8', lines: [[[0.06, -ENV.E], [-0.1, -0.7], [0.1, -0.35], [0, 0], [-0.1, 0.35], [0.1, 0.7], [-0.06, ENV.E]]],
+env('moor', { ground: '#C2A25C', speck: '#9A62A8', lines: [[[0.06, -ENV.E], [-0.1, -0.7], [0.1, -0.35], [0, 0], [-0.1, 0.35], [0.1, 0.7], [-0.06, ENV.E]]].concat(ENV.LINES['-']), arms: ['v-', 'v+'], only: ['u-', 'u+'],
   layers: [[INK, 22], ['#7A5C44', 18], ['#DDD2BC', 9, ' stroke-dasharray="7 7" stroke-linecap="round"']],
   props: [[1.12, -0.32, 'moorsun'], [-1.1, 0.3, 'moorrain'], [-1.12, -0.3, 'moormist'], [1.1, 0.36, 'moorbow'], [0.34, 0.36, 'moorheather'], [-0.34, -0.38, 'moorheather'], [0.3, -1.05, 'moorheather'], [-0.3, 1.05, 'moorheather'], [-0.36, 0.3, 'sheep'], [0.38, -0.3, 'gorse']] });
 

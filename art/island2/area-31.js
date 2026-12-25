@@ -91,8 +91,9 @@ ENV.P.coveglass = function (g) { add(g, '#6FCF97', el(g, -5, 0, 3.4, 2.2)); add(
 ENV.P.covepebbles = function (g) { add(g, '#8C97A6', el(g, -5, 0, 4.5, 2.8) + el(g, 4, 2, 3.4, 2.2)); add(g, '#3A4350', el(g, 2, -3, 3.8, 2.4)); };
 env('cove', { ground: '#566170', speck: '#7A8696', shape: '-', moves: true, isle: true, kind: 'water',
   layers: [[INK, 40], ['#E7DCC6', 36], [HOT, 26]], flow: [[PAPER, 3, '5 17', 3.5]], // a warm run from the springs, between pale shingle banks
+  spur: { 'v-': { p: [[0, -ENV.E], [0.02, -0.86], [0, -0.5]], layers: [[INK, 26], ['#B9B4AE', 22]] }, 'v+': { p: [[0, ENV.E], [-0.02, 0.86], [0, 0.5]], layers: [[INK, 26], ['#B9B4AE', 22]] } }, // shingle footpaths to the dry neighbours
   foot: { col: '#E7DCC6', edge: 1 },
-  props: [[0.42, 0.32, 'covepool'], [-0.36, -0.32, 'covepebbles'], [-0.3, -1.12, 'covepool'], [0.34, 1.1, 'coveglass'], [-1.0, 0.3, 'coveglass'], [1.12, -0.3, 'covepebbles'], [0.02, 0.8, 'covepebbles'], [0, -0.78, 'coveglass'], [-1.1, -0.3, 'rock']] });
+  props: [[0.42, 0.32, 'covepool'], [-0.36, -0.32, 'covepebbles'], [-0.3, -1.12, 'covepool'], [0.34, 1.1, 'coveglass'], [-1.0, 0.3, 'coveglass'], [1.12, -0.3, 'covepebbles'], [-0.34, 0.8, 'covepebbles'], [0.34, -0.78, 'coveglass'], [-1.1, -0.3, 'rock']] });
 
 epic(31, 'The Steam Calliope', 'Hot steam plays its bright pipes: hear it, but do not touch', EK.AT_R, function (g, c, dark, id) {
   var hs = [56, 74, 92, 108, 92, 74, 56], i, x, y0 = -24, f;

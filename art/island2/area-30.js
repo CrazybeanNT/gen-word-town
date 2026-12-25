@@ -107,10 +107,10 @@ def('stru', 'beaver lodge', grow([1.25, 1.3, 1.3, 1.3], function (g, T, R, lit) 
 ENV.P.cragheather = function (g) { add(g, '#5E7A4A', pg(g, [-7, 1, -4, -5, 0, 0, 4, -6, 7, 1])); add(g, '#C27AD0', el(g, -4, -6, 2.2, 2.6) + el(g, 4, -7, 2.2, 2.6) + el(g, 0, -3, 2, 2.2)); };
 ENV.P.cragblocks = function (g) { box(g, 0, 0, 7, 4.5, 4, STONE); top(g, 0, 0, 7, 4.5, 4, STONE); box(g, 1, -4, 4, 3.5, 4, '#CFCAC2'); top(g, 1, -4, 4, 3.5, 4, '#CFCAC2'); };
 ENV.P.cragring = function (g) { add(g, ROCK, pg(g, [-9, 2, -6, -8, 4, -10, 10, -3, 8, 2])); add(g, 'sh', pg(g, [4, -10, 10, -3, 8, 2, 2, 2])); add(g, 'ln', el(g, -1, -1, 2.8, 3.4)); };
-env('crag', { ground: '#6F6B7C', speck: '#5D596A', shape: 'I',
+env('crag', { ground: '#6F6B7C', speck: '#5D596A', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'],
   layers: [[INK, 32], [STONE, 28], ['#8E8A98', 28, ' stroke-dasharray="1.5 12" stroke-linecap="butt"'], ['#CFCAC2', 10]],
   foot: { col: STONE, edge: 1, joints: '#8E8A98' },
-  props: [[0.3, 0.42, 'cragheather'], [-0.3, -0.36, 'cragblocks'], [-1.12, -0.3, 'bigrock'], [1.1, 0.34, 'cragring'], [-0.8, 0.05, 'cragheather'], [0.3, -1.0, 'bird'], [-0.3, 1.0, 'cragring'], [1.14, -0.3, 'cragblocks'], [-0.34, 0.4, 'bird']] });
+  props: [[0.3, 0.42, 'cragheather'], [-0.3, -0.36, 'cragblocks'], [-1.12, -0.3, 'bigrock'], [1.1, 0.34, 'cragring'], [-0.8, 0.36, 'cragheather'], [0.3, -1.0, 'bird'], [-0.3, 1.0, 'cragring'], [1.14, -0.3, 'cragblocks'], [-0.34, 0.4, 'bird']] });
 
 epic(30, 'The Great Buttress', 'Strong, hard and worth its weight, it holds up the crag it conquered', EK.AT_R, function (g, c, dark, id) {
   var n = 8, i, st = [-52, -46], w;

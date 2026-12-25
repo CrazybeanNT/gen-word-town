@@ -137,7 +137,7 @@ def('lig', 'cooperage', grow([1.2, 1.15, 1.15, 1.1], function (g, T, R, lit) {
 ENV.P.terraceswall = function (g) { box(g, 0, 0, 20, 1.6, 4, '#CFC8B8'); top(g, 0, 0, 20, 1.6, 4, '#E4DED0'); var c = cor(0, 0, 20, 1.6), s = '', i; for (i = 1; i < 5; i++) s += pl(g, [c.Lx + i * 8, c.Ly + i * 8 * K, c.Lx + i * 8, c.Ly + i * 8 * K - 4]); add(g, 'ln', s); };
 ENV.P.terracesrack = function (g) { ln(g, [-11, 0, -11, -16]); ln(g, [11, 6, 11, -10]); ln(g, [-11, -15, 11, -9]); [[-8, RED], [-1, YELLOW], [6, BLUE]].forEach(function (q) { var x = q[0], y = -15 + (x + 11) * 0.27; add(g, q[1], pg(g, [x - 2.6, y - 0.7, x + 2.6, y + 0.7, x + 2.6, y + 12.7, x - 2.6, y + 11.3])); }); };
 ENV.P.terracestea = function (g) { var i; for (i = 0; i < 3; i++) { add(g, TREE, el(g, -10 + i * 10, -3 + i * 5.5, 5.5, 4.5)); add(g, GRASS, el(g, -11 + i * 10, -5.5 + i * 5.5, 2.2, 1.6)); } };
-env('terraces', { ground: '#B9CC7E', speck: '#A4B96A', shape: '-', hub: [0, 0, 30, 14],
+env('terraces', { ground: '#B9CC7E', speck: '#A4B96A', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], hub: [0, 0, 30, 14],
   layers: [[INK, 36], ['#CFC8B8', 32], ['#A9A294', 32, ' stroke-dasharray="1.5 9" stroke-linecap="butt"'], ['#C99A63', 20], ['#B98A55', 20, ' stroke-dasharray="7 9" stroke-linecap="butt"']],
   bead: { kind: 'person', n: 3, dur: 32 },
   props: [[-0.3, -1.05, 'terraceswall'], [0.32, 1.08, 'terraceswall'], [1.12, -0.36, 'terraceswall'], [-1.1, 0.34, 'terraceswall'], [0.3, -0.42, 'terracesrack'], [-0.32, 0.4, 'terracesrack'], [1.15, 0.42, 'terracestea'], [-1.15, -0.42, 'terracestea'], [0.34, 0.36, 'terracestea'], [-0.36, -0.34, 'bush']] });
