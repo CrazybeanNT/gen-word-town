@@ -1,5 +1,5 @@
 import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS } from './art.js?v=39';
-import { villageState } from './village.js?v=39';
+import { villageState, ISLE } from './village.js?v=39';
 import { alive } from './streak.js?v=39';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
@@ -11,9 +11,14 @@ const ground = v => `<path d="${v.ripple}" stroke="${PAPER}"/><path d="${v.land}
   `<path d="${v.marks}" stroke-dasharray="4 4"/>`;
 const paths = opsSvg;
 // --clock: the sheep's walk keeps to the time of day, so a redraw finds them where they were
-const svg = (inner, { vb = `0 0 ${W} ${H}`, w = W, h = H, sw = 2, water = false } = {}) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" style="--clock:-${(Date.now() / 1000 % 86400).toFixed(2)}s" width="${w}" height="${h}" viewBox="${vb}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">` +
-  (water ? `<rect x="-50" y="-50" width="${W + 100}" height="${H + 100}" fill="${WATER}" stroke="none"/>` : '') + inner + '</svg>';
+const svg = (inner, box, { w = box[2], h = box[3], sw = 2, water = false } = {}) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" style="--clock:-${(Date.now() / 1000 % 86400).toFixed(2)}s" width="${w}" height="${h}" viewBox="${box.join(' ')}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">` +
+  (water ? `<rect x="${box[0] - 50}" y="${box[1] - 50}" width="${box[2] + 100}" height="${box[3] + 100}" fill="${WATER}" stroke="none"/>` : '') + inner + '</svg>';
+// [x, y, radius]
+const FAR = [[52, 1048, 30], [88, 1034, 34], [128, 1050, 30], [74, 1066, 28], [112, 1070, 26]];
+const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
+const farFog = `<path d="${FAR.map(([x, y, r]) => ring(x, y, r + 2.5)).join('')}" fill="${INK}" stroke="none"/><path d="${FAR.map(([x, y, r]) => ring(x, y, r)).join('')}" fill="${PAPER}" stroke="none"/>`;
+export const place = v => v.isle ? `left:${v.vb[0]}px;top:${v.vb[1]}px;width:${v.vb[2]}px;height:${v.vb[3]}px` : '';
 const blobUrl = s => URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' }));
 const POST = p => p.map(([x, y]) => `M${x} ${y + 4}v-14`).join('');
 const HEAD = (p, r) => p.map(([x, y]) => `M${x - r} ${y - 12}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`).join('');
@@ -54,24 +59,24 @@ function glowLayer(v, p) {
 }
 
 const cache = new Map();
-// opts: { fresh: {id: 1}, jump: id, lift: true } for the reward screens
+// opts: { fresh: {id: 1}, jump: id, lift: true } for the reward screens; isle: which island (default: the one being built on)
 export function scene(state, data, today, opts = {}) {
   const vs = villageState(state, data, today);
-  const st = { done: state.areasDone, open: state.open, lv: vs.b.map(a => a.map(b => b.level)), groups: data.areas, alive: alive(state, today),
+  const st = { isle: opts.isle ?? (vs.cur < ISLE ? 0 : 1), done: state.areasDone, open: state.open, lv: vs.b.map(a => a.map(b => b.level)), groups: data.areas, alive: alive(state, today),
     worn: {}, gold: {}, lit: {}, fresh: opts.fresh || {}, jump: opts.jump, lift: !!opts.lift, epics: {}, epicRise: opts.epicRise };
   vs.b.forEach((a, i) => a.forEach((b, k) => { const id = i + '-' + k; if (b.worn) st.worn[id] = b.worn; if (b.gold) st.gold[id] = b.gold; if (b.lit) st.lit[id] = 1; }));
   vs.b.forEach((a, i) => { if (epicBuilt(state, i)) st.epics[i] = a.some(b => b.worn) ? 'dark' : 'lit'; }); // dark until every building there is mended
   st.sign = {}; vs.b.forEach((a, i) => a.forEach((b, k) => { const bd = badge(b); st.sign[i + '-' + k] = [String(b.mastered), bd.bg, bd.color]; }));
   const key = JSON.stringify(st) + still();
   if (cache.has(key)) return cache.get(key);
-  const v = hamlet(st), A = v.areas[v.cur], lp = v.posts; // a lamp post at each edge of an open area, unless a fog cloud in front would cover it; the signs keep off the same list
+  const v = hamlet(st), A = v.areas[v.cur] || v.areas[state.open.findLast(a => v.areas[a])] || v.areas.find(Boolean), lp = v.posts, B = v.vb; // a lamp post at each edge of an open area, unless a fog cloud in front would cover it; the signs keep off the same list
   const s = {
     v, vs, alive: st.alive,
-    base: blobUrl(svg(ground(v) + paths(v.ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air, { water: true })),
-    night: blobUrl(svg(glowLayer(v, lp))),
-    rise: v.rise.length ? blobUrl(svg(paths(v.rise))) : '',
-    lift: v.lift.length ? blobUrl(svg(`<path d="${v.lift[0].d}" fill="${INK}" stroke="none"/><path d="${v.lift[1].d}" fill="${PAPER}" stroke="none"/>`)) : '',
-    thumb: blobUrl(svg(ground(v) + paths(v.ops), { vb: `${A.x - 190} ${A.y - 175} 380 314`, w: 92, h: 76, sw: 5, water: true }))
+    base: blobUrl(svg(ground(v) + paths(v.ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air + (v.isle ? '' : farFog), B, { water: true })),
+    night: blobUrl(svg(glowLayer(v, lp), B)),
+    rise: v.rise.length ? blobUrl(svg(paths(v.rise), B)) : '',
+    lift: v.lift.length ? blobUrl(svg(`<path d="${v.lift[0].d}" fill="${INK}" stroke="none"/><path d="${v.lift[1].d}" fill="${PAPER}" stroke="none"/>`, B)) : '',
+    thumb: blobUrl(svg(ground(v) + paths(v.ops), [A.x - 190, A.y - 175, 380, 314], { w: 92, h: 76, sw: 5, water: true }))
   };
   cache.set(key, s);
   if (cache.size > 4) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'night', 'rise', 'lift', 'thumb'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
@@ -85,8 +90,8 @@ export function groupLabel(data, gid) {
   return !g ? gid : /^Themed/.test(g.note) ? g.name : g.name.split(' · ')[0];
 }
 const within = (as, k, n) => Math.min(Math.max(n, Math.min(...as.map(a => a[k]))), Math.max(...as.map(a => a[k])));
-export const clampPan = (areas, x, y) => [within(areas, 'x', x), within(areas, 'y', y)];
-export const zoomLimit = (z, VW, VH) => Math.min(2, Math.max(Math.min(VW / W, VH / H), z));
+export const clampPan = (areas, x, y) => { const as = areas.filter(Boolean); return [within(as, 'x', x), within(as, 'y', y)]; }; // an island's areas keep their own numbers, so the list has gaps
+export const zoomLimit = (z, VW, VH, vb = [0, 0, W, H]) => Math.min(2, Math.max(Math.min(VW / vb[2], VH / vb[3]), z));
 // p and q: the gesture's centre at its start and now, in screen px from the view's anchor; the map point under p ends up under q
 export const panZoom = (areas, [ax, ay], z0, z1, [px, py], [qx, qy]) => [...clampPan(areas, ax + px / z0 - qx / z1, ay + py / z0 - qy / z1), z1];
 export const nearestArea = (areas, x, y) => areas.filter(a => a.state !== 'fog').reduce((b, a) => Math.hypot(a.x - x, a.y - y) < Math.hypot(b.x - x, b.y - y) ? a : b).i;

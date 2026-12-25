@@ -9,12 +9,15 @@ export const TIERS = [
   { name: 'The Obscurists', titles: ['Archaist', 'Neologist', 'Word Hoarder', 'Logodaedalus', 'Verbivore', 'Wordmonger', 'Lexiphane', 'Logomach', 'Polysyllabist', 'Sesquipedalian'] },
   { name: 'The Magniloquent', titles: ['Magniloquent', 'Altiloquent', 'Perspicacious', 'Omnilegent', 'Pansophist', 'Polymath', 'Logolept', 'Verbal Virtuoso', 'Hyperpolysyllabic', 'Hippopotomonstrosesquipedalian'] },
   { name: 'The Nobility', titles: ['Living Thesaurus', 'Walking Dictionary', 'Human Lexicon', 'Word Whisperer', 'Syllable Sovereign', 'Duke of Diction', 'Baron of Verbosity', 'Archduke of Adjectives', 'Grand Vizier of Vocabulary', 'Lord of the Lexicon'] },
-  { name: 'The Ineffable', titles: ['Oracle of Etymology', 'Keeper of Lost Words', 'Unabridged', 'Omniloquent', 'Panlexical', 'Floccinaucinihilipilificator', 'The Last Word', 'The Ineffable', 'Speechless', 'Beyond Words'] }
+  { name: 'The Ineffable', titles: ['Oracle of Etymology', 'Keeper of Lost Words', 'Unabridged', 'Omniloquent', 'Panlexical', 'Floccinaucinihilipilificator', 'The Last Word', 'The Ineffable', 'Speechless', 'Beyond Words'] },
+  { name: 'The Wordless', titles: ['Knowing Nod', 'Raised Eyebrow', 'Meaningful Pause', 'Eloquent Silence', 'Mind Reader', 'Telepath', 'Thought Itself', 'Pure Meaning', 'Unsayable', 'The Wordless'] },
+  { name: 'The Legends', titles: ['Household Word', 'Byword', 'Figure of Speech', 'Dictionary Entry', 'Chapter and Verse', 'Living Legend', 'Stuff of Myth', 'Twice-Told Tale', 'The Whole Story', 'Full Stop'] }
 ];
-// XP needed for title n (1..100): about one perfect session for the first, rising until title 100 lands around 1,500 mastered words.
+export const TITLES = TIERS.length * 10;
+// XP needed for title n: about one perfect session for the first, rising until title 100 lands around 1,500 mastered words and the last past 2,000.
 export function need(n) { const m = n - 1; return Math.round((100 * m + 9 * m * m) / 10) * 10; }
 export const titleName = n => TIERS[Math.floor((n - 1) / 10)].titles[(n - 1) % 10];
-export function titleAt(xp) { let n = 1; while (n < 100 && need(n + 1) <= xp) n++; return n; }
+export function titleAt(xp) { let n = 1; while (n < TITLES && need(n + 1) <= xp) n++; return n; }
 export function sessionXp(answers, streakDays, firstToday) {
   let combo = 0, correct = 0, comboXp = 0;
   for (const a of answers) {

@@ -1,35 +1,40 @@
 import { esc, nav } from '../ui.js?v=39';
-import { scene, bname, groupLabel, light, clockMin, sunTimes, badge, epicName, tagSpot, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=39';
+import { scene, place, bname, groupLabel, light, clockMin, sunTimes, badge, epicName, tagSpot, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=39';
+import { ISLE, total } from '../village.js?v=39';
 import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=39';
 import { status } from '../scheduler.js?v=39';
 import { unlock } from '../audio.js?v=39';
 import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=39';
 import { C } from '../constants.js?v=39';
 import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=39';
-const ui = { view: 'area', area: -1, sel: '', phase: '', tour: -1, at: null };
+const ui = { view: 'area', area: -1, sel: '', phase: '', tour: -1, at: null, isle: -1 }; // isle: the island sailed to, or -1 for the one being built on
+const far = state => state.open.some(a => a >= ISLE);
+const view = ctx => scene(ctx.state, ctx.data, ctx.today, far(ctx.state) && ui.isle >= 0 ? { isle: ui.isle } : {});
 let RAIN = '', tick, here = {};
 const STARS = [[18, 52, 1.6], [31, 96, 1.2], [44, 44, 1.2], [57, 80, 1.8], [69, 40, 1.2], [80, 112, 1.4], [92, 62, 1.6], [8, 128, 1.2], [63, 132, 1.2]].map(([x, y, r]) => `<circle cx="${x}%" cy="${y}" r="${r}"/>`).join('');
 for (let y = 16; y < 1400; y += 44) for (let x = 20 + (y % 88 ? 26 : 0); x < 600; x += 52) RAIN += 'M' + x + ' ' + y + 'l-5 12';
 
 export function render(ctx) {
-  const s = scene(ctx.state, ctx.data, ctx.today), mastered = ctx.data.words.filter(w => status(ctx.state.words[w.w]) === 'mastered').length;
+  ui.isle = -1;
+  const s = view(ctx), mastered = ctx.data.words.filter(w => status(ctx.state.words[w.w]) === 'mastered').length;
   return `<div class="scr tabbed g12">
     <div class="row" style="height:48px;flex-shrink:0">
       <div class="grow" style="display:flex;flex-direction:column"><h1 style="font-size:22px;line-height:26px;font-weight:800;white-space:nowrap">Word Town</h1>
-        <div style="font-size:13px;line-height:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" class="muted">${mastered} words · ${s.vs.done} of 20 areas complete</div></div>
+        <div style="font-size:13px;line-height:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" class="muted">${mastered} words · ${s.vs.done} of ${total(ctx.state, ctx.data)} areas complete</div></div>
       ${streakChip(ctx.state, ctx.today)}
     </div>
     <div class="map" id="map">
-      <div class="world"><img src="${s.base}" alt=""></div>
+      <div class="world"><img src="${s.base}" alt="" style="${place(s.v)}"></div>
       <div class="wash"></div><div class="wash glow"></div>
       <svg id="stars" width="100%" height="150" fill="${PAPER}" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none">${STARS}</svg>
-      <div class="world" id="world"><img class="nightimg" src="${s.night}" alt=""><div id="hits"></div></div>
+      <div class="world" id="world"><img class="nightimg" src="${s.night}" alt="" style="${place(s.v)}"><div id="hits"></div></div>
       <svg id="sky" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;pointer-events:none;overflow:visible"></svg>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
       <div id="pin" style="position:absolute;transform:translate(-50%,-100%);padding:0 10px;border:2px solid var(--paper);border-radius:14px;background:var(--ink);color:var(--g);font-size:13px;line-height:22px;font-weight:800;white-space:nowrap;pointer-events:none"></div>
       <div id="banner" style="position:absolute;left:8px;top:8px;max-width:calc(100% - 64px);padding:0 10px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);font-size:12px;line-height:20px;font-weight:800;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
       <button class="btn" data-act="tour" aria-label="How the village works" style="position:absolute;right:8px;top:8px;width:40px;height:40px;font-size:18px">?</button>
       <div style="position:absolute;right:8px;bottom:12px;display:flex;gap:8px">
+        ${far(ctx.state) ? '<button class="btn" data-act="sail" aria-label="Sail to the other island" style="width:76px;height:44px;font-size:15px">Sail</button>' : ''}
         <button class="btn" data-act="view" data-v="area" style="width:76px;height:44px;font-size:15px">Area</button>
         <button class="btn" data-act="view" data-v="island" style="width:76px;height:44px;font-size:15px">Island</button>
       </div>
@@ -65,7 +70,7 @@ export function mount(ctx, app) {
     const f = fingers(), z = g.at[2];
     if (!dragged && Math.hypot(f.c[0] - g.c[0], f.c[1] - g.c[1]) < 8) return;
     dragged = true; map.setPointerCapture(e.pointerId); map.classList.add('pan');
-    aim(map, panZoom(here.areas, g.at, z, g.d ? zoomLimit(z * f.d / g.d, here.VW, here.VH) : z, g.c, f.c));
+    aim(map, panZoom(here.areas, g.at, z, g.d ? zoomLimit(z * f.d / g.d, here.VW, here.VH, here.vb) : z, g.c, f.c));
   });
   const drop = e => {
     if (!pts.delete(e.pointerId)) return;
@@ -85,7 +90,7 @@ export function mount(ctx, app) {
     if (!e.ctrlKey || ui.view !== 'area') return;
     e.preventDefault(); map.classList.add('pan');
     const c = local(e.clientX, e.clientY);
-    aim(map, panZoom(here.areas, [here.ax, here.ay], here.z, zoomLimit(here.z * Math.exp(-e.deltaY / 100), here.VW, here.VH), c, c));
+    aim(map, panZoom(here.areas, [here.ax, here.ay], here.z, zoomLimit(here.z * Math.exp(-e.deltaY / 100), here.VW, here.VH, here.vb), c, c));
     clearTimeout(rest); rest = setTimeout(settle, 250);
   }, { passive: false });
   if (!ctx.state.toured) ui.tour = 0;
@@ -122,11 +127,13 @@ function sky(VW = 0, VH = 0) {
 }
 
 function update(ctx) {
-  const { state, data, today } = ctx, s = scene(state, data, today), v = s.v, vs = s.vs, map = document.getElementById('map');
+  const { state, data, today } = ctx, s = view(ctx), v = s.v, vs = s.vs, map = document.getElementById('map'), B = v.vb;
   if (!map) return;
+  map.querySelectorAll('.world > img').forEach((img, i) => { const u = i ? s.night : s.base; if (img.getAttribute('src') !== u) { img.src = u; img.style.cssText = place(v); } }); // after a sail
   const island = ui.view === 'island', L = look(), night = L.phase === 'night';
   ui.phase = L.phase;
-  const picked = v.areas[ui.area] ? ui.area : v.cur, shown = v.areas[picked].state === 'fog' ? v.cur : picked, A = v.areas[shown];
+  const home = v.areas[v.cur] ? v.cur : state.open.findLast(a => v.areas[a]); // on the other island: its last area opened
+  const picked = v.areas[ui.area] ? ui.area : home, shown = v.areas[picked].state === 'fog' ? home : picked, A = v.areas[shown];
   const mine = v.plots.filter(p => p.a === shown);
   const secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found && x.a === shown), epic = v.epics.find(e => 'e' + e.a === ui.sel && e.a === shown);
   const sel = mine.find(p => p.id === ui.sel) || mine.find(p => p.n < C.LEVELS) || mine[0];
@@ -145,7 +152,7 @@ function update(ctx) {
       chipBg: st === 'done' ? BLUE : st === 'cur' ? INK : PAPER, chipColor: st === 'done' ? PAPER : st === 'cur' ? YELLOW : INK,
       sub: AREAS[picked].meaning || '',
       words: esc(data.areas[picked].map(short).join(' · ')),
-      note: r === data.areas.length - 1 ? 'The last area on the island' : st === 'done' ? (next ? 'Lifted the fog on ' + next.name : 'The next fog is yours to choose') : left + ' more word' + (left === 1 ? '' : 's') + ' lift the next fog' };
+      note: (r + 1) % ISLE === 0 ? 'The last area on the island' : st === 'done' ? (next ? 'Lifted the fog on ' + next.name : 'The next fog is yours to choose') : left + ' more word' + (left === 1 ? '' : 's') + ' lift the next fog' };
   } else {
     const near = v.plots.slice().sort((p, q) => p.y - q.y);
     hits = v.plots.map(p => {
@@ -180,9 +187,9 @@ function update(ctx) {
     ${info.note ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.note)}</div>` : ''}${info.act || ''}`;
   // measure after #info is filled: a tall card shrinks the map
   // a built epic towers over its area: the view starts a little higher
-  const VW = map.clientWidth, VH = map.clientHeight, [ax, ay, z = 1] = ui.at || [A.x, A.y - (v.epics.some(e => e.a === shown && e.built) ? VH * 0.06 : 0)], sc = island ? Math.min(VW / W, VH / H) : zoomLimit(z, VW, VH);
-  here = { areas: v.areas, shown, ax, ay, z: sc, VW, VH };
-  const [tx, ty] = island ? [Math.round((VW - W * sc) / 2), Math.round((VH - H * sc) / 2)] : origin(here, [ax, ay, sc]);
+  const VW = map.clientWidth, VH = map.clientHeight, [ax, ay, z = 1] = ui.at || [A.x, A.y - (v.epics.some(e => e.a === shown && e.built) ? VH * 0.06 : 0)], sc = island ? Math.min(VW / B[2], VH / B[3]) : zoomLimit(z, VW, VH, B);
+  here = { areas: v.areas, shown, ax, ay, z: sc, VW, VH, vb: B };
+  const [tx, ty] = island ? [Math.round((VW - B[2] * sc) / 2 - B[0] * sc), Math.round((VH - B[3] * sc) / 2 - B[1] * sc)] : origin(here, [ax, ay, sc]);
   map.querySelectorAll('.world').forEach(w => { w.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`; });
   map.style.setProperty('--k', island ? 1 : 1 / sc);
   sky(VW, VH);
@@ -219,7 +226,7 @@ function update(ctx) {
   }
   const ar = vs.area(vs.cur), left = ar.left;
   document.getElementById('banner').textContent = !s.alive ? 'Rain · play today to bring them back out' : night ? 'Night · lit windows were reviewed today' :
-    vs.done >= data.areas.length ? 'All 20 areas complete' : vs.done === state.open.length ? 'Pick the next area on the Practice tab' : 'Area ' + (vs.done + 1) + ' of 20 · ' + left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog';
+    vs.done >= data.areas.length ? 'All ' + vs.done + ' areas complete' : vs.done === state.open.length ? 'Pick the next area on the Practice tab' : 'Area ' + (vs.done + 1) + ' of ' + total(state, data) + ' · ' + left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog';
   map.querySelectorAll('[data-act=view]').forEach(b => { const on = b.dataset.v === ui.view; b.classList.toggle('on', on); b.classList.toggle('blue', on); b.setAttribute('aria-pressed', on); });
   tour(); if (document.fonts) document.fonts.ready.then(tour);
   map.querySelector('.world').addEventListener('transitionend', tour, { once: true }); // ring the map only where it has zoomed to
@@ -281,6 +288,7 @@ export const act = {
   tour: ctx => { ui.view = 'area'; ui.tour = 0; ui.at = null; update(ctx); },
   tnext: ctx => { const b = document.querySelector('.coach .btn'); if (b && b.textContent !== 'Got it') ui.tour++; else { ui.tour = -1; ctx.state.toured = 1; ctx.save(); } tour(); },
   view: (ctx, d) => { ui.view = d.v; ui.at = null; update(ctx); },
+  sail: ctx => { ui.isle = 1 - view(ctx).v.isle; ui.area = -1; ui.sel = ''; ui.at = null; update(ctx); },
   area: (ctx, d) => { ui.area = +d.a; ui.sel = ''; ui.at = null; update(ctx); },
   repair: (ctx, d) => { unlock(); ctx.startSession(false, d.g); },
   plot: (ctx, d) => { ui.sel = d.id; ui.area = +d.id.replace(/^[se]/, '').split('-')[0]; update(ctx); },

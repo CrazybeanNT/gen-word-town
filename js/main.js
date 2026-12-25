@@ -1,4 +1,7 @@
-import { index } from './data.js?v=39';
+import { index, grow } from './data.js?v=39';
+import * as Art from './art.js?v=39';
+import { ISLE } from './village.js?v=39';
+import { creditFar } from './placement.js?v=39';
 import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=39';
 import { latest, isNewer, applyUpdate } from './update.js?v=39';
 import { dayNum } from './days.js?v=39';
@@ -18,9 +21,29 @@ import { intro as placeIntro, test as place, done as placeDone } from './screens
 
 const SCREENS = { home, quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, placeIntro, place, placeDone };
 const app = document.getElementById('app');
+const getJson = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
+let far; // the second island's words, families and art: asked for once, shortly before they are needed
+const fetchFar = () => far = far || Promise.all([getJson('data/words-b.json'), getJson('data/groups-b.json'), import('./art2.js?v=39').catch(() => null)]).catch(() => { far = null; });
 const ctx = {
   state: null, data: null, today: dayNum(), screen: 'home', p: {},
-  go(name, p = {}) { ctx.screen = name; ctx.p = p; ctx.render(); },
+  go(name, p = {}) {
+    ctx.screen = name; ctx.p = p; ctx.render();
+    const n = ctx.data.areas.length;
+    if (name !== 'play') ctx.fit().then(() => { if (ctx.data.areas.length > n && ['home', 'town', 'unlock'].includes(ctx.screen)) ctx.render(); }); // the second island has just loaded: these screens show it
+  },
+  // false: the save is already on the second island and it could not be loaded
+  async fit() {
+    const s = ctx.state, there = s.open.some(a => a >= ISLE);
+    if (ctx.data.areas.length > ISLE) return true;
+    if (!there && s.areasDone < ISLE) { if (s.areasDone >= ISLE - 2) fetchFar(); return true; }
+    const got = await fetchFar();
+    if (!got) return !there;
+    if (ctx.data.areas.length > ISLE) return true;
+    if (got[2]) try { got[2].install(Art); } catch (e) { console.error(e); } // without its art the island still plays, on plain buildings
+    ctx.data = grow(ctx.data, got[0], got[1]);
+    creditFar(ctx.state, ctx.data, ctx.today); save(ctx.state);
+    return true;
+  },
   render() {
     ctx.today = dayNum();
     const S = SCREENS[ctx.screen];
@@ -66,9 +89,10 @@ addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout((
 
 (async function boot() {
   // a failed or unfinished load is left to guard.js
-  const [words, groups] = await Promise.all(['data/words.json', 'data/groups.json'].map(u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); })));
+  const [words, groups] = await Promise.all(['data/words.json', 'data/groups.json'].map(getJson));
   ctx.data = index(words, groups);
   ctx.state = load();
+  if (!await ctx.fit()) throw new Error('the second island did not load');
   if (applyFreezes(ctx.state, ctx.today)) ctx.save();
   const run = ctx.state.placement && loadRun();
   ctx.run = runFits(run, ctx.data) ? run : null;

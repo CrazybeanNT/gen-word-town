@@ -1,8 +1,10 @@
-// Checks data/words.json and audio/ before a release: node tools/check-words.js (exits 1 on any problem)
-const fs = require('fs'), path = require('path');
-const root = path.join(__dirname, '..'), data = JSON.parse(fs.readFileSync(path.join(root, 'data', 'words.json'), 'utf8'));
-const groups = JSON.parse(fs.readFileSync(path.join(root, 'data', 'groups.json'), 'utf8')).groups;
-const errs = [], seen = new Set(), per = {};
+// Checks data/words.json, data/words-b.json and audio/ before a release: node tools/check-words.js (exits 1 on any problem)
+const fs = require('fs'), path = require('path'), errs0 = [];
+const root = path.join(__dirname, '..'), read = f => JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8')), far = fs.existsSync(path.join(root, 'data', 'words-b.json'));
+const halves = [['words.json', 'groups.json']].concat(far ? [['words-b.json', 'groups-b.json']] : []).map(([w, g]) => [read(w), read(g).groups]);
+const data = { words: halves.flatMap(h => h[0].words), fakes: halves.flatMap(h => h[0].fakes) }, groups = halves.flatMap(h => h[1]);
+halves.forEach(([w, g], i) => { const ids = new Set(g.map(x => x.id)); w.words.forEach(x => { if (!ids.has(x.group)) errs0.push(x.w + ': family ' + x.group + ' is not in island ' + (i + 1) + "'s groups file"); }); if (w.stub) errs0.push('island ' + (i + 1) + ' holds stub words'); });
+const errs = errs0, seen = new Set(), per = {};
 const str = ['w', 'group', 'pos', 'say', 'm', 'ex', 'gap'], list = ['syn', 'ant', 'near'];
 for (const w of data.words) {
   for (const k of str) if (typeof w[k] !== 'string' || !w[k].trim()) errs.push(w.w + ': missing ' + k);

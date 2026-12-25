@@ -1,6 +1,8 @@
 import { C } from './constants.js?v=39';
 import { status } from './scheduler.js?v=39';
-import { CELLS } from './art.js?v=39';
+import { CELLS, AREAS } from './art.js?v=39';
+export const total = (state, data) => state.open.length > ISLE ? data.areas.length : ISLE;
+export const ISLE = 20, PORT = AREAS.findIndex(A => A.port); // areas to an island; where the second island is landed on
 export function levelOf(mastered, size) { return size ? Math.round(C.LEVELS * mastered / size) : 0; }
 export function buildingInfo(state, data, gid, today) {
   const ws = data.byGroup[gid] || [];
@@ -42,11 +44,17 @@ export function levelMap(state, data, today) {
   return m;
 }
 const beside = (a, b) => Math.abs(CELLS[a][0] - CELLS[b][0]) === 1 && Math.abs(CELLS[a][1] - CELLS[b][1]) === 1; // diamonds sharing an edge
-export const choices = state => state.areasDone < state.open.length ? [] : CELLS.map((c, a) => a).filter(a => !state.open.includes(a) && state.open.some(b => beside(a, b)));
+// data: without it, or before the second island's words are loaded, only the first island's areas
+export function choices(state, data) {
+  const n = data ? data.areas.length : ISLE;
+  if (state.areasDone < state.open.length || state.open.length >= n) return [];
+  const near = CELLS.map((c, a) => a).filter(a => a < n && !state.open.includes(a) && state.open.some(b => beside(a, b)));
+  return near.length ? near : [PORT]; // nothing left beside an open area: the first island is complete
+}
 // how hard an area's words are, for the choice of the next one: hard = words of level 3 and up
 export function areaLevel(data, a) {
   const l = data.areas[a].flatMap(g => data.byGroup[g] || []).map(w => w.lvl), avg = l.reduce((n, x) => n + x, 0) / l.length;
   const dots = avg < 2.3 ? 1 : avg < 2.7 ? 2 : 3;
   return { dots, name: ['Gentle', 'Medium', 'Hard'][dots - 1], hard: l.filter(x => x > 2).length, of: l.length };
 }
-export function chooseArea(state, a) { if (choices(state).includes(a)) state.open.push(a); }
+export function chooseArea(state, a, data) { if (choices(state, data).includes(a)) state.open.push(a); }

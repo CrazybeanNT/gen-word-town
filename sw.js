@@ -7,12 +7,15 @@ const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'fonts
   'js/guard.js', 'js/main.js', 'js/art.js', 'js/audio.js', 'js/constants.js', 'js/data.js', 'js/days.js', 'js/map.js', 'js/placement.js', 'js/scheduler.js',
   'js/session.js', 'js/update.js', 'js/store.js', 'js/streak.js', 'js/ui.js', 'js/village.js', 'js/xp.js', 'js/quill.js', 'js/seals.js', 'js/boss.js', 'js/epic.js', 'js/vendor/femto-fsrs.js',
   'js/screens/bank.js', 'js/screens/collection.js', 'js/screens/home.js', 'js/screens/placement.js', 'js/screens/play.js', 'js/screens/reward.js', 'js/screens/stats.js', 'js/screens/town.js'];
+// the second island's files: cached the first time they are fetched, and kept by an update once a cache holds them
+const FAR = ['data/words-b.json', 'data/groups-b.json', 'js/art2.js'];
 // Safari kills the old worker's unfinished requests when a new one takes over, which left a loading page blank. So a new
 // worker waits until the app is closed or the Update button asks for it. One missing file fails the install: the old version stays.
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     // ?v= also gets past GitHub's edge cache, which can hold an old file for ten minutes after a release
-    await (await caches.open(CACHE)).addAll(SHELL.map(u => new Request(u + '?v=' + V, { cache: 'reload' })));
+    const had = (await Promise.all((await caches.keys()).map(async k => (await caches.open(k)).match(FAR[0], { ignoreSearch: true })))).some(Boolean);
+    await (await caches.open(CACHE)).addAll(SHELL.concat(had ? FAR : []).map(u => new Request(u + '?v=' + V, { cache: 'reload' })));
     // v33 and older reload without asking a waiting worker. Their cache still holding index.html means Update has not been
     // pressed, so nothing is loading: take over now, and the press then loads everything from this cache.
     for (const k of await caches.keys()) if (k.startsWith('wordtown-v') && await (await caches.open(k)).match('index.html')) return self.skipWaiting();
@@ -31,5 +34,8 @@ self.addEventListener('fetch', e => {
   }
   const v = url.searchParams.get('v'), net = () => fetch(req.url, { cache: 'no-cache' });
   if (v && v !== V) return e.respondWith(net()); // a page of another version never gets this version's files
-  e.respondWith(caches.open(CACHE).then(c => c.match(req, { ignoreSearch: true })).then(hit => hit || net()));
+  e.respondWith(caches.open(CACHE).then(c => c.match(req, { ignoreSearch: true }).then(hit => hit || net().then(res => {
+    if (res.ok && FAR.some(f => url.pathname.endsWith('/' + f))) c.put(req, res.clone());
+    return res;
+  }))));
 });

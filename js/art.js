@@ -574,12 +574,18 @@ function stageOf(lv) { return lv >= 15 ? 4 : lv >= 10 ? 3 : lv >= 5 ? 2 : lv >= 
 var STEP = 2.5, PLOT = [[-0.7, -0.7], [0.7, -0.7], [0, 0], [-0.7, 0.7], [0.7, 0.7]], DECO = [[0, -0.9], [-0.9, 0], [0.9, 0], [0, 0.9]];
 // which plot each building stands on, where the plot order would hide an area's landmark behind a tall neighbour: the theatre's stage comes to the front (its tall garret to the side, where it hides nothing in the area behind), the stockade's tower out from behind the split house
 var PLOT_AT = { 9: [4, 1, 2, 0, 3], 12: [0, 1, 2, 4, 3] };
+// the second island, by area number: 5 by 4, its first row the shore that faces the first island. It lies far to the south-west, so no cell is beside one of the first island's
+var ISLE2 = [[24, 21, 26, 28, 27], [23, 22, 25, 33, 31], [32, 29, 30, 34, 35], [37, 38, 36, 39, 40]];
 // block positions as [column, row], Hall Green first, then outward (edge neighbours before corner ones): the order the fog lifts
 var CELLS = (function () {
   var a = [], r;
   for (r = -5; r <= 4; r++) (r % 2 ? [-1, 1] : [0, 2]).forEach(function (c) { a.push([c, r]); });
-  return a.sort(function (p, q) { return (Math.hypot(p[0] * 150, p[1] * 92) - Math.hypot(q[0] * 150, q[1] * 92)) || (Math.atan2(p[1], p[0]) - Math.atan2(q[1], q[0])); });
+  a.sort(function (p, q) { return (Math.hypot(p[0] * 150, p[1] * 92) - Math.hypot(q[0] * 150, q[1] * 92)) || (Math.atan2(p[1], p[0]) - Math.atan2(q[1], q[0])); });
+  ISLE2.forEach(function (row, v) { row.forEach(function (n, u) { a[n - 1] = [u - v - 12, u + v + 8]; }); });
+  return a;
 })();
+// [x, y, width, height]
+var VIEW = [[0, 0, W, H], [-2170, 1105, 1485, 930]], VB = VIEW[0];
 function puffs(cu, cv) {
   var out = [], t = [-0.62, 0, 0.62];
   t.forEach(function (du, i) { t.forEach(function (dv, j) {
@@ -599,11 +605,13 @@ var LAMP = {
   lav: [[-34, 2], null, null, null], logos: [[-36, 2], [-38, 2], [-44, 0], [4, 21]], manus: [[-28, 4], null, null, null]
 };
 function lampAt(gid, T) { var p = LAMP[gid]; return p ? (p[0] && p[0].length ? p[T - 1] : p) : T > 3 ? [-22, 11] : [-28, 4]; }
+function plain(g, T, R, lit) { var a = 11 + 2 * T, h = 12 + 4 * T, b = [0, 0, a, a]; box(g, 0, 0, a, a, h, PAPER); wl(g, b, 0.5, 0, 6, 10); wr(g, b, 0.5, 5, 6, 7, lit); gable(g, 0, 0, a, a, h, 9, R, PAPER, 3); }
 // groupId picks the family's own building (buildings.js), which sizes its own landmark; without one, type picks a kit shape
 function drawPlot(g, type, sec, lv, lit, worn, groupId, gold) {
   var T = lv >= 10 ? 3 : lv >= 5 ? 2 : 1, s0 = g.s, s1 = lv >= 15 ? s0 * 1.14 : s0, ox = g.ox, oy = g.oy, out = g.ops;
   if (worn || gold) { g.ops = []; g.w = worn >= 4 ? 4 : worn > 1 ? 2 : worn; if (worn >= 4) lit = false; }
-  if (BUILD[groupId]) { BUILD[groupId](g, lv >= 15 ? 4 : T, ROOF[sec], true); g.ox = ox; g.oy = oy; s1 = s0; }
+  var own = BUILD[groupId] || (groupId && plain);
+  if (own) { own(g, lv >= 15 ? 4 : T, ROOF[sec], true); g.ox = ox; g.oy = oy; s1 = s0; }
   var lp = LAMP[groupId] && lampAt(groupId, lv >= 15 ? 4 : T);
   if (!g.lit && g.w < 4) g.lit = g.dim || (!lp && wallWin(g)) || (g.lamp && !lp ? (add(g, 'ln', g.lamp[0]), add(g, YELLOW, g.lamp[1]), g.lamp[1]) : post(g, lp || lampAt('', lv >= 15 ? 4 : T)));
   if (!lit) g.lit = g.w < 4 && g.on || ''; // g.on: what shines every night, unless the building has fallen
@@ -637,7 +645,7 @@ function familyLandmarkPicture(gid, d) {
   for (k = 0, draw(); k < 3; k++) { var f = Math.min((vb[2] - 2 * P) / (b.x1 - b.x0), (vb[3] - 2 * P) / (b.y1 - b.y0)); if (f >= 1) break; s *= f * 0.99; draw(); }
   var dx = Math.max(0, vb[0] + P - b.x0) + Math.min(0, vb[0] + vb[2] - P - b.x1), dy = Math.max(0, vb[1] + P - b.y0) + Math.min(0, vb[1] + vb[3] - P - b.y1);
   if (dx || dy) { ox += dx; oy += dy; draw(); }
-  return '<svg class="pic" viewBox="' + vb.join(' ') + '" style="background:' + ENVS[AREAS[a].land].col + '" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + opsSvg(ops) + '</svg>';
+  return '<svg class="pic" viewBox="' + vb.join(' ') + '" style="background:' + (ENVS[AREAS[a].land] || { col: GRASS }).col + '" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + opsSvg(ops) + '</svg>';
 }
 function mound(g) { add(g, TREE, 'M' + X(g, -24) + ' ' + Y(g, 5) + 'Q' + X(g, -8) + ' ' + Y(g, -30) + ' ' + X(g, 6) + ' ' + Y(g, -12) + 'Q' + X(g, 16) + ' ' + Y(g, -22) + ' ' + X(g, 26) + ' ' + Y(g, 5) + 'z'); }
 function pier(g) { add(g, DIRT, pg(g, [-16, -6, 14, 10, 8, 14, -22, -2])); ln(g, [-8, 4, -8, 12]); ln(g, [6, 12, 6, 19]); }
@@ -818,11 +826,11 @@ function lampPosts(areas, moved) {
 }
 // 3px cells, each marked a cell wider all round; tk also holds the "?" spans
 function roomGrid(drawn, clouds, lamps, air, env) {
-  var S = 3, cw = Math.ceil(W / S) + 1, ch = Math.ceil(H / S) + 1, N = cw * ch;
+  var S = 3, x0 = VB[0], y0 = VB[1], cw = Math.ceil(VB[2] / S) + 1, ch = Math.ceil(VB[3] / S) + 1, N = cw * ch;
   var R = { S: S, own: new Int16Array(N).fill(-1), hard: new Uint8Array(N), fog: new Uint8Array(N), tk: new Uint8Array(N), walk: new Uint8Array(N) };
-  R.at = function (x, y) { var cx = Math.round(x / S), cy = Math.round(y / S); return cx < 0 || cy < 0 || cx >= cw || cy >= ch ? -1 : cy * cw + cx; };
+  R.at = function (x, y) { var cx = Math.round((x - x0) / S), cy = Math.round((y - y0) / S); return cx < 0 || cy < 0 || cx >= cw || cy >= ch ? -1 : cy * cw + cx; };
   var D = 1;
-  function cells(x, y, f) { var cx = Math.round(x / S), cy = Math.round(y / S), a, b; for (a = -D; a <= D; a++) for (b = -D; b <= D; b++) if (cx + a >= 0 && cy + b >= 0 && cx + a < cw && cy + b < ch) f((cy + b) * cw + cx + a); }
+  function cells(x, y, f) { var cx = Math.round((x - x0) / S), cy = Math.round((y - y0) / S), a, b; for (a = -D; a <= D; a++) for (b = -D; b <= D; b++) if (cx + a >= 0 && cy + b >= 0 && cx + a < cw && cy + b < ch) f((cy + b) * cw + cx + a); }
   function trace(P, closed, f) { for (var i = 0; i < P.length - (closed ? 0 : 1); i++) { var a = P[i], b = P[(i + 1) % P.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (var t = 0; t <= L; t += 1.5) cells(a[0] + (b[0] - a[0]) * t / (L || 1), a[1] + (b[1] - a[1]) * t / (L || 1), f); } }
   function paint(d, solid, f) {
     shapes(d).forEach(function (sh) {
@@ -931,8 +939,9 @@ function hangOps(b, t) {
 //   sign: {id: [number, board colour, text colour]} }
 function hamlet(st) {
   function gid(a, k) { var t = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : st.groups; return t ? t[a][k] : ''; }
-  var done = st.done || 0, open = st.open || AREAS.map(function (A, i) { return i; }), cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], epics = [], rise = [], lift = [], clouds = [];
+  var isle = st.isle || 0, done = st.done || 0, open = st.open || AREAS.slice(0, 20 * (isle + 1)).map(function (A, i) { return i; }), cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], epics = [], rise = [], lift = [], clouds = [];
   var ways = [], env = '', air = '', links = '', css = {}, lit = '', marks = '', road = '', lamps = '', land = '', tuft = '', flowerY = '', flowerP = '', ripple = '', i;
+  VB = VIEW[isle];
   function thing(x, y, draw, fog) { things.push({ x: x, y: y, draw: draw, fog: fog }); }
   // each side's neighbour: 'sea' (no cell), 'fog' (not open yet) or its land
   var cellAt = {}, ends = {}, mid = {}; CELLS.forEach(function (q, b) { cellAt[q] = b; });
@@ -952,6 +961,7 @@ function hamlet(st) {
   }
   function lvOf(a, k) { var rank = rankOf(a); return st.lv ? st.lv[a][k] : rank < done ? 20 : rank === done ? cur[k] || 0 : 0; }
   AREAS.forEach(function (A, a) {
+    if (A.isle !== isle) return; // one island to a drawing
     var rank = open.indexOf(a) < 0 ? 99 : open.indexOf(a), cell = CELLS[a], cu = (cell[0] + cell[1]) / 2 * STEP, cv = (cell[1] - cell[0]) / 2 * STEP, c = gp(cu, cv), h = STEP / 2, sum = 0;
     var dia = [gp(cu - h, cv - h), gp(cu + h, cv - h), gp(cu + h, cv + h), gp(cu - h, cv + h)], dpath = 'M' + dia.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
     land += dpath;
@@ -961,7 +971,7 @@ function hamlet(st) {
       if (rank === done) lift.push({ st: 'k', d: rim }, { st: 'p', d: body }); else thing(c[0], c[1] + DY, function (g) { add(g, 'k', rim); add(g, 'p', body); }, 1);
     }
     if (rank > done) {
-      areas.push({ i: a, name: A.name, land: A.land, x: Math.round(c[0]), y: Math.round(c[1]), state: 'fog', words: 0 });
+      areas[a] = { i: a, name: A.name, land: A.land, x: Math.round(c[0]), y: Math.round(c[1]), state: 'fog', words: 0 };
       return;
     }
     ['v-', 'u+', 'v+', 'u-'].forEach(function (s, k) { // the road runs along each side but a melded one
@@ -1013,7 +1023,7 @@ function hamlet(st) {
     if (!E && st.alive && (sum > 0 || a === 0)) [[0.32, 0.3, BLUE], [-0.3, -0.36, RED]].forEach(function (f, k) {
       if ((a + k) % 3 !== 2) { var q = gp(cu + f[0], cv + f[1]); thing(q[0], q[1], function (g) { person(g, f[2]); }); }
     });
-    areas.push({ i: a, name: A.name, land: A.land, x: Math.round(c[0]), y: Math.round(c[1]), state: rank < done ? 'done' : 'cur', words: sum });
+    areas[a] = { i: a, name: A.name, land: A.land, x: Math.round(c[0]), y: Math.round(c[1]), state: rank < done ? 'done' : 'cur', words: sum };
   });
   // a lamp post stands at the middle of each side, or steps along it to the nearest spot clear of everything that crosses there
   var moved = {};
@@ -1033,7 +1043,7 @@ function hamlet(st) {
   });
   var lp = lampPosts(areas, moved);
   lp.forEach(function (q) { lamps += CI(q[0], n1(q[1] - 5), 2.5); });
-  for (i = 0; i < 70; i++) ripple += 'M' + Math.round(hash(i, 21) * W) + ' ' + Math.round(hash(i, 23) * H) + 'l9 4';
+  for (i = 0; i < 70; i++) ripple += 'M' + Math.round(VB[0] + hash(i, 21) * VB[2]) + ' ' + Math.round(VB[1] + hash(i, 23) * VB[3]) + 'l9 4';
   // walking sheep pass in front of some things and behind others, so between each two things near them there is a layer to fill once their way is known
   var folds = [];
   AREAS.forEach(function (A, a) {
@@ -1142,10 +1152,10 @@ function hamlet(st) {
     }).join('');
     delete p.paint; delete p.girth; delete p.end; delete p.di; delete p.holes; delete p.boxes; delete p.cyls; delete p.risen; delete p.rops;
   });
-  var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= AREAS.length;
+  var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= 20 * (isle + 1);
   function nz(s) { return s || 'M0 0'; }
   return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, ways: ways, posts: lp, land: land, ripple: ripple, clouds: clouds,
-    tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all };
+    tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all, isle: isle, vb: VB };
 }
 function SOLID(st) { return st !== 'sh' && st !== 'ln' && st !== 'lb' && st !== 'gw' && st !== 'clip' && st !== 'end' && st !== 'raw'; }
 function sty(st) {
@@ -3589,7 +3599,7 @@ var EPICS = (function () {
 })();
 
 // ---- art/towndata.js
-// --- the 20 areas (the first opens first; the player picks each next one from those beside an open area): [name, architecture (0 Latin, 1 French, 2 Old English, 3 Norse, 4 Greek), land, what the name means,
+// --- the areas, 20 to an island (the first opens first; the player picks each next one from those beside an open area): [name, architecture (0 Latin, 1 French, 2 Old English, 3 Norse, 4 Greek), land, what the name means,
 //   a clue to its words shown while it is still in the fog (never its name)]
 // Names may change: key nothing on them. AREA_GROUPS[i] lists the 5 word families (data/groups.json ids) built in area i, plot order.
 // The app can read AREA_GROUPS and GROUP_NAME without the drawing code.
@@ -3613,7 +3623,27 @@ var AREA_ROWS = [
   ["Simoom Sands",0,"sands","a hot, dusty desert wind","Words from far-off shores"],
   ["Flâneur Boulevard",1,"boulevard","an idle stroller","Fine manners, fine company"],
   ["Fey Heath",2,"heath","otherworldly, enchanted","Old hearths and northern skies"],
-  ["Bosky Hollow",2,"hollow","thickly wooded","Beasts and myths by firelight"]
+  ["Bosky Hollow",2,"hollow","thickly wooded","Beasts and myths by firelight"],
+  ["Impetus Causeway",0,"causeway","the force that sets a thing moving","Led, sent, hauled and shoved"],
+  ["Stolid Bluff",0,"bluff","calm and hard to move","Stay put, shut tight, hold on"],
+  ["Sagacious Spinney",0,"spinney","wise, with sound judgement","A mind feels, doubts, recalls"],
+  ["Epistle Estuary",0,"estuary","a letter, especially a long formal one","Pen, page and a raised voice"],
+  ["Visceral Vale",0,"vale","felt deep in the gut","Flesh, blood and a keen eye"],
+  ["Quintessence Lagoon",0,"lagoon","the purest essence; the fifth element","Earth, water, fire and stars"],
+  ["Evanescent Dunes",0,"dunes","quickly fading from sight","Old days go, new years come"],
+  ["Myriad Isles",4,"isles","countless; a vast number","One, two, great and small"],
+  ["Suzerain Ridge",1,"ridge","an overlord whom other rulers obey","Kings, laws and city walls"],
+  ["Stalwart Crag",2,"crag","loyal, sturdy and reliable","Built strong, built to last"],
+  ["Susurrus Cove",0,"cove","a soft whispering or rustling","Hear it ring, feel it burn"],
+  ["Capricious Moor",0,"moor","changing mood without warning","Love, dread, tears, laughter"],
+  ["Fecund Marsh",0,"marsh","fertile, bursting with new growth","All that lives and breathes"],
+  ["Sedulous Terraces",0,"terraces","hard-working and painstaking","Woven, bound, shaped by hand"],
+  ["Largesse Landing",1,"landing","generous giving of money or gifts","Gifts, debts and fair trades"],
+  ["Kinetic Isthmus",4,"isthmus","to do with motion","Greek ways to move and stay"],
+  ["Oneiric Caverns",4,"caverns","like a dream","Dreams, dreads and the cosmos"],
+  ["Praxis Plateau",4,"plateau","practice, as opposed to theory","Custom, work and your own way"],
+  ["Argot Quay",1,"quay","the private slang of a trade or group","Shop talk from deck to desk"],
+  ["Gallimaufry Reef",3,"reef","a jumbled mixture of things","Words washed up from far off"]
 ];
 var AREA_GROUPS = [
   ["vert","ballein","grex","jac","pend"],
@@ -3635,12 +3665,34 @@ var AREA_GROUPS = [
   ["arabic","southasia","farflung","italspan","places"],
   ["frmanner","frpeople","frart","frplace","yiddish"],
   ["oeland","oehall","oeverb","oecharacter","norse"],
-  ["bestiary","mytha","mythb","fiction","deculture"]
+  ["bestiary","mytha","mythb","fiction","deculture"],
+  ["duc","mitt","ferre","trah","pell"],
+  ["stare","sed","pon","claud","jung"],
+  ["sent","cred","put","memor","mon"],
+  ["scrib","leg","clam","orare","littera"],
+  ["corp","cor","carn","sangu","ocul"],
+  ["terra","aqua","ignis","aster","mare"],
+  ["temp","ann","novsen","dies","prim"],
+  ["unus","duo","magn","min","par"],
+  ["reg","lex","dom","pot","civ"],
+  ["fort","val","dur","vinc","stru"],
+  ["aud","tang","son","cand","ard"],
+  ["am","tim","dol","rid","pax"],
+  ["viv","bio","san","spir","genus"],
+  ["labor","tex","fing","tend","lig"],
+  ["don","merc","deb","solv","mut"],
+  ["thesis","agog","pher","trop","stasis"],
+  ["psyche","mania","hypnos","physis","kosmos"],
+  ["nomos","ergon","hodos","autos","homos"],
+  ["nautical","building","bookmaking","music","games"],
+  ["japanese","hebrew","celtic","latinphrase","lawfrench"]
 ];
 // labels from groups.json
-var GROUP_NAME = {"loqui":"loqui · to speak", "benemale":"bene · male · well, badly", "vert":"vertere · to turn", "fid":"fides · faith, trust", "anim":"animus · mind, spirit", "sequi":"sequi · to follow", "dic":"dicere · to say", "ambul":"ambulare · gradi · to walk, to step", "caed":"caedere · to cut, kill", "jac":"jacere · to throw", "pend":"pendere · to hang, weigh", "bestiary":"Latin animal adjectives", "grex":"grex · pecus · flock, cattle", "pugn":"pugna · bellum · polemos · fight, war", "spec":"specere · to look", "ten":"tenere · to hold", "noc":"nocere · nekros · harm, death", "mors":"mors · death", "lux":"lux · lumen · light", "verus":"verus · treowe · true", "fac":"facere · to make, do", "sci":"scire · to know", "voc":"vocare · to call", "rog":"rogare · quaerere · to ask", "jus":"jus · jurare · law, to swear", "flu":"fluere · to flow", "nasc":"nasci · to be born", "sacer":"sacer · sanctus · holy", "cad":"cadere · to fall", "levgrav":"levis · gravis · light, heavy", "ped":"pes · foot", "frang":"frangere · to break", "torq":"torquere · to twist", "pung":"pungere · to prick", "lav":"lavare · to wash", "vid":"videre · to see", "emere":"emere · sumere · to take, buy", "caput":"caput · head", "capere":"capere · to take, seize", "curr":"currere · to run", "acer":"acer · sharp", "errvag":"errare · vagari · to wander", "plac":"placere · gratia · to please", "plen":"plenus · plere · full, to fill", "manus":"manus · hand", "logos":"logos · word, reason", "path":"pathos · feeling, suffering", "phil":"philos · loving", "chron":"chronos · time", "cracy":"kratos · rule, power", "archy":"arkhein · to begin, rule", "graph":"graphein · to write", "morph":"morphe · forma · form", "pan":"pan · all", "eudys":"eu · dys · good, bad", "phone":"phone · sound, voice", "theos":"theos · deus · god", "demos":"demos · the people", "gnosis":"gnosis · knowledge", "anthrop":"anthropos · homo · human", "ballein":"ballein · to throw", "phanein":"phainein · to show", "onym":"onoma · name", "tome":"temnein · to cut", "krypt":"kryptos · hidden", "theatre":"Greek theatre", "rhetoric":"Greek figures of speech", "poly":"polys · many", "polis":"polis · city", "schools":"Greek schools of thought", "frmanner":"French · poise and manner", "frpeople":"French · types of people", "frmood":"French · moods and feelings", "frwit":"French · wit and talk", "frpolitics":"French · power and politics", "frart":"French · art and style", "frfood":"French · the table", "frwar":"French · war and manoeuvre", "frlove":"French · love and intrigue", "frplace":"French · places and rooms", "demind":"German · mind and mood", "deculture":"German · culture and politics", "oeadverb":"Old English · archaic adverbs", "norse":"Old Norse · loanwords", "oeverb":"Old English · be- and for- verbs", "oecharacter":"Old English · character", "oehall":"Old English · kin and hall", "oeland":"Old English · land and sky", "dutch":"Dutch · loanwords", "yiddish":"Yiddish · from German roots", "mytha":"Eponyms · myths", "mythb":"Eponyms · more myths", "people":"Eponyms · real people", "fiction":"Eponyms · fiction", "places":"Eponyms · places", "bible":"Eponyms · Bible and saints", "arabic":"Arabic · loanwords", "southasia":"South Asia and Persia · loanwords", "farflung":"Asia, Russia, Oceania, Americas · loanwords", "italspan":"Italian and Spanish · loanwords"};
-var AREAS = AREA_ROWS.map(function (r, i) {
-  return { name: r[0], sec: r[1], land: r[2], meaning: r[3], hint: r[4], secret: i === 2 || i === 8 || i === 15,
+var GROUP_NAME = {"loqui":"loqui · to speak", "benemale":"bene · male · well, badly", "vert":"vertere · to turn", "fid":"fides · faith, trust", "anim":"animus · mind, spirit", "sequi":"sequi · to follow", "dic":"dicere · to say", "ambul":"ambulare · gradi · to walk, to step", "caed":"caedere · to cut, kill", "jac":"jacere · to throw", "pend":"pendere · to hang, weigh", "bestiary":"Latin animal adjectives", "grex":"grex · pecus · flock, cattle", "pugn":"pugna · bellum · polemos · fight, war", "spec":"specere · to look", "ten":"tenere · to hold", "noc":"nocere · nekros · harm, death", "mors":"mors · death", "lux":"lux · lumen · light", "verus":"verus · treowe · true", "fac":"facere · to make, do", "sci":"scire · to know", "voc":"vocare · to call", "rog":"rogare · quaerere · to ask", "jus":"jus · jurare · law, to swear", "flu":"fluere · to flow", "nasc":"nasci · to be born", "sacer":"sacer · sanctus · holy", "cad":"cadere · to fall", "levgrav":"levis · gravis · light, heavy", "ped":"pes · foot", "frang":"frangere · to break", "torq":"torquere · to twist", "pung":"pungere · to prick", "lav":"lavare · to wash", "vid":"videre · to see", "emere":"emere · sumere · to take, buy", "caput":"caput · head", "capere":"capere · to take, seize", "curr":"currere · to run", "acer":"acer · sharp", "errvag":"errare · vagari · to wander", "plac":"placere · gratia · to please", "plen":"plenus · plere · full, to fill", "manus":"manus · hand", "logos":"logos · word, reason", "path":"pathos · feeling, suffering", "phil":"philos · loving", "chron":"chronos · time", "cracy":"kratos · rule, power", "archy":"arkhein · to begin, rule", "graph":"graphein · to write", "morph":"morphe · forma · form", "pan":"pan · all", "eudys":"eu · dys · good, bad", "phone":"phone · sound, voice", "theos":"theos · deus · god", "demos":"demos · the people", "gnosis":"gnosis · knowledge", "anthrop":"anthropos · homo · human", "ballein":"ballein · to throw", "phanein":"phainein · to show", "onym":"onoma · name", "tome":"temnein · to cut", "krypt":"kryptos · hidden", "theatre":"Greek theatre", "rhetoric":"Greek figures of speech", "poly":"polys · many", "polis":"polis · city", "schools":"Greek schools of thought", "frmanner":"French · poise and manner", "frpeople":"French · types of people", "frmood":"French · moods and feelings", "frwit":"French · wit and talk", "frpolitics":"French · power and politics", "frart":"French · art and style", "frfood":"French · the table", "frwar":"French · war and manoeuvre", "frlove":"French · love and intrigue", "frplace":"French · places and rooms", "demind":"German · mind and mood", "deculture":"German · culture and politics", "oeadverb":"Old English · archaic adverbs", "norse":"Old Norse · loanwords", "oeverb":"Old English · be- and for- verbs", "oecharacter":"Old English · character", "oehall":"Old English · kin and hall", "oeland":"Old English · land and sky", "dutch":"Dutch · loanwords", "yiddish":"Yiddish · from German roots", "mytha":"Eponyms · myths", "mythb":"Eponyms · more myths", "people":"Eponyms · real people", "fiction":"Eponyms · fiction", "places":"Eponyms · places", "bible":"Eponyms · Bible and saints", "arabic":"Arabic · loanwords", "southasia":"South Asia and Persia · loanwords", "farflung":"Asia, Russia, Oceania, Americas · loanwords", "italspan":"Italian and Spanish · loanwords",
+  "duc":"ducere · to lead", "mitt":"mittere · to send", "ferre":"ferre · to carry, bear", "trah":"trahere · to pull, draw", "pell":"pellere · to drive, push", "stare":"stare · sistere · to stand", "sed":"sedere · to sit", "pon":"ponere · to put, place", "claud":"claudere · to shut", "jung":"jungere · to join", "sent":"sentire · to feel", "cred":"credere · to believe", "put":"putare · to think, reckon", "memor":"memor · mens · mindful, mind", "mon":"monere · to warn, remind", "scrib":"scribere · to write", "leg":"legere · to read, gather, choose", "clam":"clamare · to cry out", "orare":"orare · to speak, pray", "littera":"littera · letter", "corp":"corpus · body", "cor":"cor · heart", "carn":"caro · flesh", "sangu":"sanguis · haima · blood", "ocul":"oculus · ops · eye", "terra":"terra · earth, land", "aqua":"aqua · hydor · water", "ignis":"ignis · pyr · fire", "aster":"astron · stella · star", "mare":"mare · navis · sea, ship", "temp":"tempus · time", "ann":"annus · year", "novsen":"novus · senex · new, old", "dies":"dies · day", "prim":"primus · first", "unus":"unus · monos · one", "duo":"duo · bi- · two", "magn":"magnus · megas · great", "min":"minor · minuere · less, to lessen", "par":"par · aequus · equal", "reg":"regere · rex · to rule, king", "lex":"lex · law", "dom":"dominus · domus · lord, house", "pot":"posse · potens · to be able, powerful", "civ":"civis · urbs · citizen, city", "fort":"fortis · strong", "val":"valere · to be strong, be worth", "dur":"durus · hard", "vinc":"vincere · to conquer", "stru":"struere · to build", "aud":"audire · to hear", "tang":"tangere · to touch", "son":"sonus · sound", "cand":"candere · clarus · to shine, clear", "ard":"ardere · fervere · to burn, boil", "am":"amare · amicus · to love, friend", "tim":"timere · terrere · to fear, frighten", "dol":"dolere · to grieve, hurt", "rid":"ridere · jocus · to laugh, jest", "pax":"pax · quies · peace, rest", "viv":"vivere · to live", "bio":"bios · life", "san":"sanus · salus · healthy, health", "spir":"spirare · to breathe", "genus":"genus · gignere · kind, to beget", "labor":"labor · opus · work", "tex":"texere · to weave", "fing":"fingere · to shape, feign", "tend":"tendere · to stretch", "lig":"ligare · to bind", "don":"dare · donare · to give", "merc":"merx · goods, trade", "deb":"debere · habere · to owe, to have", "solv":"solvere · to loosen, pay", "mut":"mutare · to change", "thesis":"tithenai · to put, place", "agog":"agein · to lead", "pher":"pherein · to carry", "trop":"tropos · a turn", "stasis":"histanai · stasis · to stand", "psyche":"psyche · soul, mind", "mania":"mania · phobos · madness, fear", "hypnos":"hypnos · somnus · sleep", "physis":"physis · nature", "kosmos":"kosmos · order, world", "nomos":"nomos · law, custom", "ergon":"ergon · work", "hodos":"hodos · way, road", "autos":"autos · self", "homos":"homos · heteros · same, other", "nautical":"Trades · ships and sailing", "building":"Trades · architecture", "bookmaking":"Trades · books and printing", "music":"Italian · music", "games":"Trades · chess, fencing and cards", "japanese":"Japanese · loanwords", "hebrew":"Hebrew · loanwords", "celtic":"Celtic and Scots · loanwords", "latinphrase":"Latin · phrases", "lawfrench":"Law French · the courts"};
+// PORT: where the second island is landed on, once the first is complete
+var PORT = 25, AREAS = AREA_ROWS.map(function (r, i) {
+  return { name: r[0], sec: r[1], land: r[2], meaning: r[3], hint: r[4], secret: i === 2 || i === 8 || i === 15, isle: i < 20 ? 0 : 1, port: i === PORT,
     plots: AREA_GROUPS[i].map(function (id) {
       var n = GROUP_NAME[id], p = n.split(' · '), sp = n.indexOf(' ');
       // "loqui · to speak" -> roots "loqui", meaning "to speak"; "Greek theatre" -> "Greek", "theatre"

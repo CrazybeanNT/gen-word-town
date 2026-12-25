@@ -463,7 +463,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       ['cracy', 'archy', 'caput', 'people', 'frpolitics'], ['arabic', 'southasia', 'farflung', 'italspan', 'places'],
       ['frmanner', 'frpeople', 'frart', 'frplace', 'yiddish'], ['oeland', 'oehall', 'oeverb', 'oecharacter', 'norse'],
       ['bestiary', 'mytha', 'mythb', 'fiction', 'deculture']]);
-    assert.strictEqual(new Set(Art.AREAS.map(A => A.land)).size, 20); // every area has its own environment
+    assert.strictEqual(new Set(Art.AREAS.slice(0, 20).map(A => A.land)).size, 20); // every area has its own environment
   });
   test('areas: the first area lifts its fog at half its words (25 of 50), the second needs all 50', () => {
     const a0 = areaWords(0);
@@ -481,7 +481,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       assert.ok((Art.familyLandmarkPicture(g.id).match(/<path /g) || []).length > 5, g.id + ' draws too little');
     }
     const all = Art.hamlet({ done: 20, groups: data.areas });
-    Art.AREAS.forEach((A, a) => assert.ok(new RegExp('id="(ev|rv)' + a + '"').test(all.env), 'area ' + a + ' has no ground'));
+    Art.AREAS.slice(0, 20).forEach((A, a) => assert.ok(new RegExp('id="(ev|rv)' + a + '"').test(all.env), 'area ' + a + ' has no ground'));
   });
   test('village: building level = round(20 x mastered / size)', () => {
     assert.deepStrictEqual([V.levelOf(10, 10), V.levelOf(5, 10), V.levelOf(1, 10), V.levelOf(10, 20), V.levelOf(19, 20)], [20, 10, 2, 10, 19]);
@@ -536,7 +536,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.throws(() => store.migrate(store.parseSave('{"words":null}')));
     assert.throws(() => store.migrate(store.parseSave('{"words":{"a":1}}')));
   });
-  test('xp: 100 titles on a rising curve', () => {
+  test('xp: titles on a rising curve', () => {
     assert.strictEqual(X.need(1), 0);
     for (let n = 2; n <= 100; n++) assert.ok(X.need(n) > X.need(n - 1));
     assert.deepStrictEqual([2, 10, 20, 50, 100].map(X.need), [110, 1630, 5150, 26510, 98110]);
@@ -738,9 +738,9 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual(page(false), ['reload']);
     assert.deepStrictEqual(page(false, null, { getItem() { throw new Error('blocked'); } }), ['on']);
   });
-  test('load: index.html preloads every module the worker caches', () => {
+  test('load: index.html preloads every module the worker caches at install, and not the second island\'s art', () => {
     const mods = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8').match(/js\/[\w\/-]+\.js/g).sort();
-    assert.deepStrictEqual(mods('index.html'), mods('sw.js'));
+    assert.deepStrictEqual(mods('index.html'), mods('sw.js').filter(m => m !== 'js/art2.js'));
   });
   test('home: the mastered and learning counts open the word bank on that tab', () => {
     const st = store.blank(), html = B.render({ state: st, data, today: T });
@@ -1009,7 +1009,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const none = wharf([0, 0, 0, 0, 0]), others = wharf([0, 1, 2, 3, 4].map(i => i === k ? 0 : 20)), yard = wharf([0, 1, 2, 3, 4].map(i => i === k ? 1 : 0));
     for (const l of [none, others]) assert.ok(!l.includes('class="ship"') && l.includes('type="scale"'), 'no ship, a splash');
     assert.ok(yard.includes('class="ship"') && !yard.includes('type="scale"'), 'a ship, no splash');
-    assert.ok(!Art.AREAS.some((A, a) => a !== 1 && Art.ENVS[A.land].ship), 'only the wharf has one');
+    assert.ok(!Art.AREAS.some((A, a) => a !== 1 && (Art.ENVS[A.land] || {}).ship), 'only the wharf has one');
   });
   test('first area: the sheep roam it on legs, graze, and at every stage of the village keep to open ground, off the signs, apart, and in front of or behind things rightly', () => {
     const bad = new Set(), reach = {}, inside = Art.inside, sign = allSigns('12');
@@ -1448,9 +1448,9 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.ok(Rw.seal.render(ctx, { seal: gb }).includes('Root seal · 2 of 100'));
   });
   test('titles: at the top title the XP line has no "out of" figure', () => {
-    const xp = { total: 10, n: 2, correct: 10, combo: 0, streak: 0 }, top = X.need(100) + 5000;
+    const xp = { total: 10, n: 2, correct: 10, combo: 0, streak: 0 }, top = X.need(X.TITLES) + 5000;
     const html = (before, after) => Rw.titles.render({ state: store.blank(), reward: { xp, xpBefore: before, xpAfter: after, titleBefore: X.titleAt(before), titleAfter: X.titleAt(after), freezes: 0 } });
-    assert.ok(html(top - 10, top).includes('<span>' + X.fmt(top) + ' XP</span>') && !html(top - 10, top).includes(X.fmt(X.need(100) + 1)));
+    assert.ok(html(top - 10, top).includes('<span>' + X.fmt(top) + ' XP</span>') && !html(top - 10, top).includes(' / '));
     assert.ok(html(100, 110).includes('110 / 240 XP'));
   });
   test('seals: "See village" on the end screen still shows a seal won this session, then the village', () => {
@@ -1461,7 +1461,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual(went.slice(2), ['town', 'home']);
   });
   await (async () => {
-    const did = [], ctx = { state: store.blank(), save: () => did.push('save'), render: () => did.push('render'), toast: m => did.push(m) };
+    const did = [], ctx = { state: store.blank(), save: () => did.push('save'), render: () => did.push('render'), toast: m => did.push(m), fit: async () => true };
     const had = globalThis.confirm, ls = Object.getOwnPropertyDescriptor(globalThis, 'localStorage'); globalThis.confirm = () => true; Object.defineProperty(globalThis, 'localStorage', { value: { setItem() {} }, configurable: true });
     await St.change(ctx, { target: { dataset: { in: 'import' }, files: [{ text: async () => JSON.stringify(Object.assign(store.blank(), { xp: 77 })) }] } });
     globalThis.confirm = had; if (ls) Object.defineProperty(globalThis, 'localStorage', ls); else delete globalThis.localStorage;
@@ -1515,7 +1515,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   const Ep = await R('epic.js'), Hm = await R('screens/home.js');
   // plays a challenge round as the UI does: decide(run, i) says whether answer i is right. cut: close the app after that many answers and resume from the saved copies
   const reload = st => store.migrate(store.parseSave(JSON.stringify(st)));
-  const round = (st, a, day, decide = () => true, cut = -1, seed = 5) => {
+  const round = (st, a, day, decide = () => true, cut = -1, seed = 5, data = data0) => {
     let run = Ep.startEpic(st, data, a, day, seeded(seed));
     while (run.i < run.items.length) {
       if (run.answers.length === cut) { const saved = JSON.stringify(run); st = reload(st); run = JSON.parse(saved); }
@@ -1525,7 +1525,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     S.finish(run, st, data, day);
     return { st, run, e: Ep.settle(run, st, data, day) };
   };
-  const normal = (st, day, ok = true, cut = -1) => { // a normal day's session, every answer right (or wrong)
+  const normal = (st, day, ok = true, cut = -1, data = data0) => { // a normal day's session, every answer right (or wrong)
     let run = S.startRun(st, data, day, seeded(day)); run.ready = Ep.readyAreas(st, data, day);
     while (run.i < run.items.length) {
       if (run.answers.length === cut) { const saved = JSON.stringify(run); st = reload(st); run = JSON.parse(saved); }
@@ -1534,18 +1534,22 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     S.finish(run, st, data, day);
     return { st, run, e: Ep.settle(run, st, data, day) };
   };
-  const readyAt = a => { const st = store.blank(); st.placement = { level: 2 }; st.open = [...Array(Math.min(a + 2, 20)).keys()]; for (let i = 0; i <= a; i++) masterAll(st, areaWords(i)); V.updateAreas(st, data, T); for (let i = 0; i < a; i++) st.epics[i] = { won: true }; return st; }; // the ones before it already built
+  const readyAt = (a, D = data) => { // the ones before it already built; on the second island, the whole first island and that one area
+    const st = store.blank(), first = Math.min(a, 20); st.placement = { level: 2 }; st.open = [...Array(Math.min(a + 2, 20)).keys()].concat(a < 20 ? [] : [a]);
+    for (const i of a < 20 ? [...Array(a + 1).keys()] : st.open) masterAll(st, D.areas[i].flatMap(g => D.byGroup[g]));
+    V.updateAreas(st, D, T); for (let i = 0; i < first; i++) st.epics[i] = { won: true }; return st;
+  };
   const a0 = areaWords(0), epicReady = () => readyAt(0);
   // how each challenge is won, by number from 1: the wins below are the only way the tests know the rules
   const WIN = {
-    6: (st, a, day, cut) => normal(st, day, true, cut),
-    7: (st, a, day, cut) => { let r; for (let d = 0; d < 3; d++) { r = round(st, a, day + d, undefined, d === 1 ? cut : -1); st = r.st; } return r; },
-    10: (st, a, day, cut) => round(st, a, day, (run, i) => i % 2 === 0, cut),
-    12: (st, a, day, cut) => { let r; for (let d = 0; d < 4; d++) { r = normal(st, day + d, d % 2 === 0, d === 2 ? cut : -1); st = r.st; } return r; },
-    15: (st, a, day, cut) => { let r; for (let d = 0; d < 3; d++) { r = normal(st, day, d !== 1, d === 1 ? cut : -1); st = r.st; } return r; },
-    19: (st, a, day, cut) => round(st, a, day, () => false, cut)
+    6: (st, a, day, cut, D) => normal(st, day, true, cut, D),
+    7: (st, a, day, cut, D) => { let r; for (let d = 0; d < 3; d++) { r = round(st, a, day + d, undefined, d === 1 ? cut : -1, 5, D); st = r.st; } return r; },
+    10: (st, a, day, cut, D) => round(st, a, day, (run, i) => i % 2 === 0, cut, 5, D),
+    12: (st, a, day, cut, D) => { let r; for (let d = 0; d < 4; d++) { r = normal(st, day + d, d % 2 === 0, d === 2 ? cut : -1, D); st = r.st; } return r; },
+    15: (st, a, day, cut, D) => { let r; for (let d = 0; d < 3; d++) { r = normal(st, day, d !== 1, d === 1 ? cut : -1, D); st = r.st; } return r; },
+    19: (st, a, day, cut, D) => round(st, a, day, () => false, cut, 5, D)
   };
-  const win = (st, a, day = T, cut = -1) => (WIN[a + 1] || ((s, x, d, c) => round(s, x, d, undefined, c)))(st, a, day, cut);
+  const win = (st, a, day = T, cut = -1, D = data) => (WIN[Ep.ruleOf(a) + 1] || ((s, x, d, c) => round(s, x, d, undefined, c, 5, D)))(st, a, day, cut, D);
   test('where next: a tap only looks, the button lifts the fog, and every choice shows how hard it is', () => {
     const st = store.blank(); masterAll(st, a0); V.updateAreas(st, data, T);
     let saved = 0; const pick = V.choices(st), ctx = { state: st, data, today: T, p: { n: 1 }, save() { saved++; }, render() {} };
@@ -1794,8 +1798,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   });
   await test('epics: every epic stands clear: no fog cloud is drawn over it, even with every other area still in fog', () => {
     const cell = b => [(Art.CELLS[b][0] + Art.CELLS[b][1]) / 2 * Art.STEP, (Art.CELLS[b][1] - Art.CELLS[b][0]) / 2 * Art.STEP];
-    assert.strictEqual(Art.EPICS.length, 20);
-    Art.EPICS.forEach((E, a) => {
+    Art.EPICS.slice(0, 20).forEach((E, a) => {
       const v = Art.hamlet({ done: 1, open: [a], groups: data.areas, cur: [20, 20, 20, 20, 20], epics: { [a]: 'lit' }, epicRise: a }), ep = v.epics.find(e => e.a === a);
       const pts = [...Art.opsSvg(v.rise).matchAll(/[ML](-?[\d.]+)[ ,](-?[\d.]+)/g)].map(m => [+m[1], +m[2]]);
       assert.ok(pts.length > 20 && pts.some(p => p[1] < ep.y - 100), 'area ' + (a + 1) + ' draws a tall epic');
@@ -1806,6 +1809,249 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
         Art.puffs(cu, cv).forEach(p => pts.forEach(q => assert.ok(Math.hypot(q[0] - p[0], q[1] - p[1]) > p[2] + 2.5, 'area ' + (b + 1) + "'s fog covers epic " + (a + 1))));
       }
     });
+  });
+
+  // the second island's words and art are loaded only once the first island is complete
+  const { grow } = await R('data.js'), crypto = require('crypto'), fx = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'v39.json'), 'utf8'));
+  const hasFar = fs.existsSync(path.join(__dirname, '..', 'data', 'words-b.json'));
+  const farJson = hasFar ? { words: read('words-b.json'), groups: read('groups-b.json') } : require('../tools/stub-far.js')(); // made-up words stand in until the real file is merged
+  const data40 = grow(data, farJson.words, farJson.groups), PORT = V.PORT, ISLE = V.ISLE;
+  const sha = x => crypto.createHash('sha1').update(JSON.stringify(x)).digest('hex');
+  const mem = raw => ({ d: { [store.KEY]: raw }, getItem(k) { return this.d[k] ?? null; }, setItem(k, v) { this.d[k] = v; }, removeItem(k) { delete this.d[k]; } });
+  const drawn = v => { const o = Object.assign({}, v); delete o.isle; delete o.vb; return sha(o); }; // v39 drew one island and said nothing of which
+  const beside = (a, b) => Math.abs(Art.CELLS[a][0] - Art.CELLS[b][0]) === 1 && Math.abs(Art.CELLS[a][1] - Art.CELLS[b][1]) === 1;
+  const playOn = (st, D, day, rnd, acc = 0.95) => { // one session as the app runs it, then the next area picked if one waits
+    const run = S.startRun(st, D, day, rnd); run.ready = Ep.readyAreas(st, D, day);
+    while (run.i < run.items.length) { const it = run.items[run.i]; if (it.type !== 'realfake') S.buildQuestion(it, D, rnd); S.answerItem(run, st, rnd() < acc); run.i++; }
+    const r = S.finish(run, st, D, day); Ep.settle(run, st, D, day);
+    const c = V.choices(st, D);
+    if (c.length) { const a = c[Math.floor(rnd() * c.length)]; assert.ok(a === PORT ? st.open.length === ISLE : st.open.some(b => beside(a, b)), 'area ' + (a + 1) + ' is not beside an open one'); V.chooseArea(st, a, D); }
+    return r;
+  };
+
+  test('data: the second island adds 1,000 words in 100 families of 10 and 20 areas, with no headword twice across both', () => {
+    assert.deepStrictEqual([data40.words.length, data40.groups.length, data40.areas.length, data.areas.length], [2000, 200, 40, 20]);
+    assert.strictEqual(new Set(data40.words.map(w => w.w)).size, 2000);
+    assert.strictEqual(new Set(data40.areas.flat()).size, 200);
+    const farIds = new Set(farJson.groups.groups.map(g => g.id)), errs = [];
+    assert.deepStrictEqual([...farIds].sort(), Art.AREA_GROUPS.slice(ISLE).flat().sort(), 'the families are the ones the areas are built from');
+    for (const g of farJson.groups.groups) { if (data40.byGroup[g.id].length !== 10) errs.push(g.id + ' has ' + data40.byGroup[g.id].length + ' words'); for (const k of ['name', 'origin', 'note', 'pic']) if (!g[k]) errs.push(g.id + ': no ' + k); }
+    for (const w of farJson.words.words) { // the rules of tools/check-words.js
+      if (!farIds.has(w.group)) errs.push(w.w + ': family ' + w.group);
+      for (const k of ['w', 'group', 'pos', 'say', 'm', 'ex', 'gap']) if (typeof w[k] !== 'string' || !w[k].trim()) errs.push(w.w + ': missing ' + k);
+      for (const k of ['syn', 'ant', 'near']) if (!Array.isArray(w[k]) || w[k].some(x => !x || !x.w || !x.m)) errs.push(w.w + ': bad ' + k);
+      if (!(w.lvl >= 1 && w.lvl <= 4)) errs.push(w.w + ': lvl ' + w.lvl);
+      if (typeof w.gap === 'string' && w.gap.split('___').length !== 2) errs.push(w.w + ': gap needs one ___');
+      if (w.gaps !== undefined && (!Array.isArray(w.gaps) || w.gaps.some(g => typeof g !== 'string' || g.split('___').length !== 2))) errs.push(w.w + ': each of gaps needs one ___');
+      const rq = ['root', 'clue', 'parts'].filter(k => w[k] !== undefined);
+      if (rq.length && (rq.length < 3 || rq.some(k => typeof w[k] !== 'string' || !w[k].trim()))) errs.push(w.w + ': root, clue and parts go together');
+      else if (rq.length && (w.root.split(' · ').length !== 2 || ![...w.w].map(c => c.normalize('NFD')[0]).join('').toLowerCase().includes(w.root.split(' · ')[0]))) errs.push(w.w + ': root form not in the word');
+      if (hasFar && !(w.hook && w.hook.trim().split(/\s+/).length <= 10)) errs.push(w.w + ': hook');
+    }
+    for (const f of data40.fakes) if (data40.byW[f]) errs.push('fake is a word: ' + f);
+    if (hasFar) { assert.strictEqual(farJson.words.fakes.length, 300); assert.strictEqual(new Set(farJson.words.words.map(w => w.hook)).size, 1000); }
+    assert.deepStrictEqual(errs.slice(0, 10), []);
+    assert.ok(!read('words.json').stub && !(hasFar && farJson.words.stub), 'stub words are never committed');
+    if (!hasFar) console.log('     data/words-b.json is not here yet: the second island was tested on made-up words');
+  });
+  test('merge-words: builds both app files, and fails on a headword twice across the islands, a family not of 10 or a word of an unknown family', () => {
+    const os = require('os'), { spawnSync } = require('child_process'), root = path.join(__dirname, '..'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wt-merge-'));
+    ['tools', 'data'].forEach(d => fs.mkdirSync(path.join(tmp, d)));
+    ['merge-words.js', 'stub-far.js'].forEach(f => fs.copyFileSync(path.join(root, 'tools', f), path.join(tmp, 'tools', f)));
+    ['words-1.json', 'words-2.json', 'words-3.json', 'words-4.json', 'words-5.json', 'groups.json'].forEach(f => fs.copyFileSync(path.join(root, 'data', f), path.join(tmp, 'data', f)));
+    const merge = () => spawnSync(process.execPath, [path.join(tmp, 'tools', 'merge-words.js')], { encoding: 'utf8' }), put = (f, o) => fs.writeFileSync(path.join(tmp, 'data', f), JSON.stringify(o)), get = f => JSON.parse(fs.readFileSync(path.join(tmp, 'data', f), 'utf8'));
+    assert.strictEqual(merge().status, 0); // no second island yet
+    assert.deepStrictEqual(get('words.json'), read('words.json')); assert.ok(!fs.existsSync(path.join(tmp, 'data', 'words-b.json')));
+    const stub = require('../tools/stub-far.js')(), parts = (ws = stub.words.words) => [0, 1, 2, 3, 4].forEach(i => put('words-' + (i + 6) + '.json', { words: ws.slice(i * 200, i * 200 + 200).map(w => Object.assign({}, w, { stub: undefined })), fakes: stub.words.fakes.slice(i * 60, i * 60 + 60) }));
+    put('groups-b.json', { groups: stub.groups.groups.map(g => Object.assign({}, g, { words: [] })) }); parts();
+    assert.strictEqual(merge().status, 0);
+    assert.deepStrictEqual([get('words-b.json').words.length, get('words-b.json').fakes.length, get('groups-b.json').groups.every(g => g.words.length === 10), get('words.json').words.length], [1000, 300, true, 1000]);
+    const twice = stub.words.words.slice(); twice[5] = Object.assign({}, twice[5], { w: data.words[0].w }); parts(twice);
+    assert.ok(merge().status === 1 && /headword twice/.test(merge().stderr));
+    parts(stub.words.words.slice(1)); assert.ok(/has 9 words, needs 10/.test(merge().stderr));
+    const lost = stub.words.words.slice(); lost[0] = Object.assign({}, lost[0], { group: data.groups[0].id }); parts(lost);
+    assert.ok(/no group with id/.test(merge().stderr));
+    fs.rmSync(tmp, { recursive: true });
+  });
+
+  test('old saves: a v39 save loads exactly as it was saved, and the player is where they were, with the same session waiting', () => {
+    for (const k of ['mid', 'all']) {
+      const { save, meta } = fx.saves[k], ls = mem(save), st = store.load(ls), was = JSON.parse(save);
+      assert.deepStrictEqual(st, was, k); // every word record, xp, open areas, areasDone, epics, seals, days, freezes
+      for (const f of ['words', 'xp', 'open', 'areasDone', 'epics', 'seals', 'days', 'freezes', 'frozen', 'quillBest', 'boss', 'placement']) assert.ok(f in st && JSON.stringify(st[f]) === JSON.stringify(was[f]), k + ': ' + f);
+      store.save(st, ls); assert.strictEqual(ls.d[store.KEY], save, k + ': saved again byte for byte');
+      assert.strictEqual(Object.keys(ls.d).length, 1, 'nothing set aside as unreadable');
+      assert.deepStrictEqual([V.curArea(st), V.choices(st), V.choices(st, data), Hm.counts(st, data)], [meta.cur, meta.choices, meta.choices, meta.counts], k);
+      assert.deepStrictEqual(S.plan(st, data, meta.day, seeded(7)).items, meta.plan, k + ': the same session');
+      const home = Hm.render({ state: st, data, today: meta.day });
+      assert.strictEqual(/Word Town<\/span>\s*<span[^>]*>([^<]*)</.exec(home)[1], meta.where, k);
+      const s = Mp.scene(st, data, meta.day);
+      assert.strictEqual(s.v.isle, 0); assert.strictEqual(drawn(s.v), meta.scene, k + ': the town is drawn as v39 drew it');
+      assert.ok(!/Sail/.test(Tn.render({ state: st, data, today: meta.day })), 'no way across yet');
+    }
+  });
+  test('old saves: a hand-written save of the v39 shape loads with every field kept, and plays on', () => {
+    const raw = '{"v":2,"created":19990,"words":{"' + a0[0].w + '":{"seen":1,"s":3,"gp":1,"f":{"D":5.1,"S":31.2,"I":30},"last":19998,"due":20028,"n":6,"ok":5,"md":19998,"wr":1,"bw":1,"gold":1},' +
+      '"' + a0[1].w + '":{"seen":1,"s":3,"gp":0,"f":{"D":6,"S":2.5,"I":1},"last":19999,"due":20000,"n":4,"ok":3,"md":19996,"rl":1,"wr":2},"' + a0[2].w + '":{"k":1,"due":19990},"' + a0[3].w + '":{"seen":1,"s":1,"f":{"D":5,"S":1.2,"I":1},"last":19999,"due":20000,"n":1,"ok":1}},' +
+      '"xp":1234,"days":{"19998":{"sessions":2,"answers":30,"correct":27,"xp":210,"fresh":8},"19999":{"sessions":1,"answers":15,"correct":15,"xp":120}},"placement":{"level":2,"known":175,"day":19990},"areasDone":1,"open":[0,3],' +
+      '"lastAcc":0.9,"freezes":1,"frozen":[19995],"exported":19997,"persist":true,"auto":false,"quillBest":2,"seals":{"vert":19998},"boss":{"wk":19992,"won":true},"epics":{"0":{"won":false,"o":19998,"t":19999,"p":{"d":19999,"n":1}}},"toured":1}';
+    const ls = mem(raw), st = store.load(ls);
+    assert.deepStrictEqual(st, JSON.parse(raw));
+    assert.deepStrictEqual([V.curArea(st), st.open, st.areasDone, st.xp, K.streak(st, 20000) >= 2], [3, [0, 3], 1, 1234, true]);
+    const before = JSON.parse(raw), r = playOn(st, data, 20000, seeded(3), 1);
+    assert.ok(r.xp.total > 0 && st.xp > 1234 && st.days[19998].xp === 210 && st.seals.vert === 19998 && st.epics[0].p.n === 1);
+    for (const w of Object.keys(before.words)) assert.ok(st.words[w], w + ' is still there');
+    store.save(st, ls); assert.deepStrictEqual(store.load(ls), st);
+  });
+  test('first island: every area keeps its place, name, families and drawing from v39, whatever is loaded', () => {
+    assert.deepStrictEqual(Art.CELLS.slice(0, ISLE), fx.cells);
+    assert.deepStrictEqual(Art.AREAS.slice(0, ISLE).map(A => [A.name, A.sec, A.land, A.meaning, A.hint, A.secret]), fx.areas);
+    assert.deepStrictEqual([Art.AREA_GROUPS.slice(0, ISLE), data.areas, data40.areas.slice(0, ISLE)], [fx.groups, fx.groups, fx.groups]);
+    const open = [0, 3, 1, 4, 2, 7, 13, 6, 5, 9, 8, 12, 10, 11, 14, 15, 16, 17, 18, 19], groups = fx.groups;
+    const sts = { fresh: {}, cur: { done: 0, cur: [20, 12, 7, 3, 1], groups }, done5: { done: 5, open, cur: [20, 15, 10, 5, 0], groups, alive: true }, done20: { done: 20, groups },
+      worn: { done: 12, open, groups, worn: { '0-0': 1, '3-2': 3, '4-4': 5 }, gold: { '1-1': 2 }, epics: { 0: 'lit', 3: 'dark' }, alive: true } };
+    for (const k in sts) assert.strictEqual(drawn(Art.hamlet(sts[k])), fx.draw[k], k);
+    for (const k of ['mid', 'all']) assert.strictEqual(drawn(Mp.scene(store.load(mem(fx.saves[k].save)), data40, fx.saves[k].meta.day).v), fx.saves[k].meta.scene, k + ' with the second island loaded');
+  });
+  test('first island: with the second island loaded, sessions, choices and unlock rules are the same until the first is complete', () => {
+    const { save, meta } = fx.saves.mid, st = store.load(mem(save)), rnd = seeded(9), mix = (D, day) => S.plan(st, D, day, seeded(day)).items.map(i => i.type === 'realfake' && !i.real ? 'fake' : i.type + ' ' + i.w); // which made-up word is shown may differ
+    for (let d = meta.day; d < meta.day + 40; d++) {
+      assert.deepStrictEqual(mix(data40, d), mix(data, d), 'day ' + d);
+      assert.deepStrictEqual([V.choices(st, data40), V.villageState(st, data40, d).cur, V.villageState(st, data40, d).done], [V.choices(st), V.villageState(st, data, d).cur, V.villageState(st, data, d).done]);
+      playOn(st, data, d, rnd);
+    }
+    assert.ok(st.areasDone > 7 && st.areasDone < ISLE, 'areas done: ' + st.areasDone);
+    assert.strictEqual(V.needOf(0, 50), 25); assert.strictEqual(V.needOf(PORT, 50), 50);
+  });
+  test('map speed: drawing the first island lays out and draws nothing of the second, loaded or not', () => {
+    const st = store.load(mem(fx.saves.mid.save)), day = fx.saves.mid.meta.day;
+    const t0 = Date.now(), a = Mp.scene(st, data, day, { fresh: { '0-0': 1 } }).v, t1 = Date.now(), b = Mp.scene(st, data40, day, { fresh: { '0-1': 1 } }).v, t2 = Date.now(); // fresh: so neither comes from the scene cache
+    assert.deepStrictEqual([b.ops.length, b.plots.length, b.areas.length, b.clouds.length, b.depth.length], [a.ops.length, a.plots.length, 20, a.clouds.length, a.depth.length]);
+    assert.ok(b.plots.every(p => p.a < ISLE) && b.areas.every(A => A.i < ISLE) && b.epics.every(e => e.a < ISLE));
+    assert.ok(t2 - t1 < (t1 - t0) * 1.5 + 150, 'with the second island loaded: ' + (t2 - t1) + ' ms, without: ' + (t1 - t0) + ' ms');
+    const far = Art.hamlet({ isle: 1, done: 20, open: st.open.concat([...Array(40).keys()].filter(i => !st.open.includes(i)).slice(0, 20 - st.open.length)), groups: data40.areas });
+    assert.ok(far.plots.length === 0 && !far.env && far.ops.length <= 40 && far.areas.filter(Boolean).every(A => A.state === 'fog'), 'the second island in fog is only its clouds');
+    console.log('     first island drawn in ' + (t1 - t0) + ' ms, ' + (t2 - t1) + ' ms with the second island loaded');
+  });
+  await test('loading: the second island\'s words and art are fetched only when needed, kept by the worker once fetched, and no audio is ever precached', async () => {
+    const root = path.join(__dirname, '..'), src = f => fs.readFileSync(path.join(root, f), 'utf8'), sw = src('sw.js'), shell = /const SHELL = \[([\s\S]*?)\];/.exec(sw)[1], far = ['data/words-b.json', 'data/groups-b.json', 'js/art2.js'];
+    for (const f of far) assert.ok(!shell.includes(f) && !src('index.html').includes(f.split('/')[1]), f + ' is not part of the first download');
+    assert.ok(!shell.includes('audio/') && !src('index.html').includes('audio/'));
+    assert.ok(/\['data\/words\.json', 'data\/groups\.json'\]\.map\(getJson\)/.test(src('js/main.js')) && !/^import[^\n]*art2/m.test(src('js/main.js')) && /import\('\.\/art2\.js\?v=\d+'\)/.test(src('js/main.js')));
+    const boot = async (old, hit) => {
+      const on = {}, added = [], put = [];
+      const caches = { keys: async () => Object.keys(old), open: async k => ({ addAll: async rs => { added.push(...rs.map(r => r.url)); }, match: async u => typeof u === 'string' ? old[k] && old[k].includes(u) : hit, put: async r => { put.push(r.url); } }) };
+      new Function('self', 'caches', 'Request', 'location', 'fetch', sw)({ addEventListener: (t, f) => { on[t] = f; }, skipWaiting() {} }, caches, class { constructor(u) { this.url = u; } }, { origin: 'https://x.test' }, async u => ({ ok: true, url: u, clone() { return this; } }));
+      let done; on.install({ waitUntil: p => { done = p; } }); await done;
+      const get = async u => { let res; on.fetch({ request: { method: 'GET', url: 'https://x.test/app/' + u }, respondWith: p => { res = p; } }); await res; };
+      for (const u of ['data/words-b.json', 'data/groups-b.json', 'js/art2.js?v=' + APP_VERSION, 'js/main.js?v=' + APP_VERSION, 'data/words.json']) await get(u);
+      return { added, put: put.map(u => u.replace('https://x.test/app/', '')) };
+    };
+    const first = await boot({}, undefined);
+    assert.ok(!first.added.some(u => /words-b|groups-b|art2/.test(u)));
+    assert.deepStrictEqual(first.put, ['data/words-b.json', 'data/groups-b.json', 'js/art2.js?v=' + APP_VERSION], 'kept on first fetch, and only these');
+    const later = await boot({ wordtown_v39: ['data/words-b.json'] }, { ok: true });
+    assert.deepStrictEqual(later.added.filter(u => /words-b|groups-b|art2/.test(u)), far.map(f => f + '?v=' + APP_VERSION), 'an update carries them over for a player already there');
+    assert.deepStrictEqual(later.put, []);
+  });
+
+  test('second island: 20 areas in a block of 5 by 4, none beside the first island, reached only when the first is complete, through one landing area', () => {
+    const far = Art.CELLS.slice(ISLE), near = Art.CELLS.slice(0, ISLE);
+    assert.deepStrictEqual([Art.CELLS.length, Art.AREAS.length, new Set(Art.CELLS.map(String)).size, new Set(Art.AREAS.map(A => A.land)).size, new Set(Art.AREAS.map(A => A.name)).size], [40, 40, 40, 40, 40]);
+    assert.ok(Art.AREAS.every((A, a) => A.isle === (a < ISLE ? 0 : 1) && A.hint && A.meaning && A.plots.length === 5));
+    for (let a = ISLE; a < 40; a++) { assert.ok(!near.some((c, b) => beside(a, b)), 'area ' + (a + 1)); const n = far.filter((c, i) => beside(a, ISLE + i)).length; assert.ok(n >= 2 && n <= 4, 'area ' + (a + 1) + ' has ' + n + ' neighbours'); }
+    const v = Art.hamlet({ isle: 1, done: 40, open: [...Array(40).keys()], groups: data40.areas }), B = v.vb;
+    for (const A of v.areas.filter(Boolean)) assert.ok(A.x - 155 >= B[0] + 40 && A.x + 155 <= B[0] + B[2] - 40 && A.y - 85 >= B[1] + 100 && A.y + 85 <= B[1] + B[3] - 40, A.name + ' lies inside the picture');
+    const st = store.blank(); st.open = [...Array(19).keys()]; st.areasDone = 19;
+    assert.ok(!V.choices(st, data40).some(a => a >= ISLE)); // one area of the first island still to open
+    st.open.push(19); assert.deepStrictEqual(V.choices(st, data40), []); // and it is not finished
+    st.areasDone = 20;
+    assert.deepStrictEqual([V.choices(st, data40), V.choices(st, data), V.choices(st)], [[PORT], [], []]);
+    V.chooseArea(st, 30, data40); assert.strictEqual(st.open.length, 20);
+    V.chooseArea(st, PORT, data40); assert.deepStrictEqual([st.open[20], V.choices(st, data40)], [PORT, []]);
+    st.areasDone = 21; const next = V.choices(st, data40);
+    assert.ok(next.length >= 2 && next.every(a => a >= ISLE && beside(a, PORT)));
+    st.open = [...Array(40).keys()]; st.areasDone = 40; assert.deepStrictEqual(V.choices(st, data40), []);
+  });
+  test('second island: a save with all 20 areas done is offered the landing, looks first, confirms, and lands on the new island with nothing of it given away', () => {
+    const { save, meta } = fx.saves.all, st = store.load(mem(save)), day = meta.day, ctx = { state: st, data, today: day, p: { n: 20 }, save() {}, render() {} };
+    assert.ok(Rw.unlock.render(ctx, ctx.p).includes('Island complete') && Hm.render(ctx).includes('All 20 areas complete')); // before its files have loaded: as v39
+    ctx.data = data40; P.creditFar(st, data40, day);
+    const credited = data40.words.filter(w => data40.areaOf[w.group] >= ISLE && w.lvl < st.placement.level);
+    assert.ok(credited.length > 0 && credited.every(w => sch.status(st.words[w.w]) === 'known') && st.placement.far === 1);
+    const n = Object.keys(st.words).length; P.creditFar(st, data40, day + 1); assert.strictEqual(Object.keys(st.words).length, n, 'credited once');
+    assert.ok(Hm.render(ctx).includes('Area 20 of 20 complete · choose the next'));
+    const names = Art.AREAS.slice(ISLE).map(A => A.name), secrets = names.concat(data40.areas.slice(ISLE).flat().map(g => Art.BNAME[g]).filter(Boolean)), bare = (html, what) => secrets.forEach(x => assert.ok(!html.includes(esc(x)), what + ' shows ' + x));
+    const html = Rw.unlock.render(ctx, ctx.p);
+    assert.ok(html.includes('Across the water') && html.includes(esc(Art.AREAS[PORT].hint)) && /data-act="pick" disabled/.test(html) && (html.match(/data-act="look"/g) || []).length === 2); bare(html, 'the choice');
+    Rw.unlock.act.pick(ctx, {}); assert.strictEqual(st.open.length, 20, 'nothing chosen before a look');
+    ctx.p.sel = PORT; assert.ok(!/data-act="pick" disabled/.test(Rw.unlock.render(ctx, ctx.p)));
+    Rw.unlock.act.pick(ctx, {}); assert.deepStrictEqual([st.open.length, st.open[20], V.curArea(st)], [21, PORT, PORT]);
+    const lifted = Rw.unlock.render(ctx, ctx.p);
+    assert.ok(lifted.includes('Fog lifted') && lifted.includes('A new island') && lifted.includes(esc(Art.AREAS[PORT].name)) && lifted.includes('Area 20 of 40 complete'));
+    const s = Mp.scene(st, data40, day), other = names.filter(x => x !== Art.AREAS[PORT].name);
+    assert.deepStrictEqual([s.v.isle, s.v.areas[PORT].state, s.v.areas.filter(A => A && A.state === 'fog').length, s.v.plots.length], [1, 'cur', 19, 5]);
+    assert.ok(s.v.plots.every(p => !p.built), 'its plots are empty until a word is mastered');
+    const home = Hm.render(ctx), town = Tn.render(ctx);
+    assert.ok(home.includes('Area 21 of 40 · 50 words to lift the fog') && town.includes('20 of 40 areas complete') && /data-act="sail"/.test(town));
+    other.forEach(x => assert.ok(!home.includes(esc(x)) && !town.includes(esc(x)), x));
+    assert.strictEqual(Mp.scene(st, data40, day, { isle: 0 }).v.areas.filter(A => A.state === 'done').length, 20); // the first island is still all there
+    const fresh = S.plan(st, data40, day, seeded(5)).items.filter(i => i.type === 'intro'), mine = new Set(data40.areas[PORT].flatMap(g => data40.byGroup[g]).map(w => w.w));
+    assert.ok(fresh.length > 0 && fresh.every(i => mine.has(i.w)), 'new words come from the landing area');
+    const rnd = seeded(41); let d = day, opened = [];
+    for (; d < day + 400 && st.areasDone < 23; d++) for (let k = 0; k < 3; k++) opened.push(...playOn(st, data40, d, rnd).opened);
+    assert.deepStrictEqual(opened, [21, 22, 23]); assert.ok(st.open.slice(20).every(a => a >= ISLE));
+    const was = JSON.parse(save); for (const w of Object.keys(was.words)) assert.ok(st.words[w] && st.words[w].n >= was.words[w].n, w); // nothing of the old save lost on the way
+    assert.ok(st.xp > was.xp && Object.keys(was.seals).every(g => st.seals[g] === was.seals[g]) && Object.keys(was.epics).every(a => st.epics[a].won >= was.epics[a].won));
+    const back = store.migrate(store.parseSave(JSON.stringify(st))); assert.deepStrictEqual(back, st);
+    assert.ok(Rw.city.render({ state: st, data: data40, today: d, reward: playOn(st, data40, d, rnd) }).includes('of 40'));
+    console.log('     three areas of the second island done ' + (d - day) + ' days after landing');
+  });
+  test('playthrough: a new player goes through all 40 areas, the second island loading when the first is complete; every pick is beside an open area', () => {
+    const st = store.blank(), rnd = seeded(23), opened = [];
+    let day = T, D = data, sessions = 0;
+    for (; day < T + 3000 && st.areasDone < 40; day++) for (let k = 0; k < 3; k++) {
+      opened.push(...playOn(st, D, day, rnd).opened); sessions++;
+      if (D === data && st.areasDone >= ISLE) { D = data40; P.creditFar(st, D, day); const c = V.choices(st, D); assert.deepStrictEqual(c, [PORT]); V.chooseArea(st, PORT, D); } // what main.js does once the first island is complete
+    }
+    assert.deepStrictEqual(opened, Array.from({ length: 40 }, (_, i) => i + 1));
+    assert.deepStrictEqual([st.open.slice(0, ISLE).every(a => a < ISLE), st.open[ISLE], new Set(st.open).size], [true, PORT, 40]);
+    const left = D.words.filter(w => sch.status(st.words[w.w]) !== 'mastered').length, t = X.titleAt(st.xp);
+    console.log('     all 40 areas after ' + (day - T) + ' days, ' + sessions + ' sessions (3 a day, 95% right); ' + left + ' words not mastered at the end, title ' + t + ' of ' + X.TITLES);
+    assert.ok(t > 60 && X.need(X.TITLES) > st.xp, 'the titles outlast both islands');
+    assert.ok(Hm.render({ state: st, data: D, today: day }).includes('All 40 areas complete'));
+  });
+  test('second island: its special plots open and are won by the same twenty rules, each once, with their own riddles, on this island\'s areas only', () => {
+    const had = Art.EPICS.slice(), stub = { name: 'Test epic', line: 'A test line', at: [0, -0.9], draw() {} };
+    for (let a = ISLE; a < 40; a++) if (!Art.EPICS[a]) Art.EPICS[a] = stub; // areas whose art is not drawn yet
+    try {
+      assert.deepStrictEqual([...Array(20).keys()].map(i => Ep.ruleOf(ISLE + i)).sort((x, y) => x - y), [...Array(20).keys()]);
+      const first = new Set();
+      for (let a = ISLE; a < 40; a++) {
+        const st = readyAt(a, data40), tiers = [0, 3, 7].map(d => Ep.riddle(Object.assign({}, st, { epics: { [a]: { o: T - d } } }), a, T));
+        assert.ok(new Set(tiers).size === 3 && !tiers.some(t => t.includes(Art.EPICS[a].name)), 'area ' + (a + 1)); first.add(tiers[0]);
+        assert.strictEqual(Ep.isRound(a), Ep.isRound(Ep.ruleOf(a)));
+        assert.strictEqual(Ep.epicState(st, data40, a, T), 'ready', 'area ' + (a + 1));
+        if (Ep.isRound(a)) { const run = Ep.startEpic(st, data40, a, T, seeded(3)); assert.ok(run.items.length >= 1 && run.items.length <= 30 && run.items.every(it => it.type === 'realfake' || data40.areaOf[data40.byW[it.w].group] >= ISLE), 'area ' + (a + 1) + ': ' + run.items.length + ' items'); }
+        const { st: s1, e } = win(st, a, T, -1, data40);
+        assert.ok(e && e.won && Ep.epicState(s1, data40, a, T + 9) === 'built', 'area ' + (a + 1) + ' is winnable');
+      }
+      assert.strictEqual(first.size, 20);
+      Ep.CHALLENGES.forEach(c => assert.ok(!first.has(c.riddle[0])));
+    } finally { Art.EPICS.length = had.length; had.forEach((e, i) => { Art.EPICS[i] = e; }); }
+  });
+  test('second island: with no drawing of its own yet a family gets a plain building, and an area with no ground of its own still draws', () => {
+    const lv = Art.AREAS.map(() => [1, 6, 12, 20, 0]), v = Art.hamlet({ isle: 1, done: 40, open: [...Array(40).keys()], lv, groups: data40.areas, sign: Object.fromEntries(Art.AREAS.flatMap((A, a) => [0, 1, 2, 3, 4].map(k => [a + '-' + k, ['7', '#000', '#fff']]))) });
+    assert.strictEqual(v.plots.length, 100); assert.ok(v.plots.every(p => p.a >= ISLE && p.built === (p.k !== 4)));
+    for (const p of v.plots) if (p.built) assert.ok(p.body && p.box[2] > p.box[0], p.id + ' is drawn');
+    for (const g of data40.groups) assert.ok((Art.familyLandmarkPicture(g.id).match(/<path /g) || []).length >= 3, g.id);
+    assert.ok(Mp.bname(data40, PORT, 0));
+  });
+  test('titles: 120 of them, the first 100 as they were, the last past the XP of 2,000 words', () => {
+    assert.strictEqual(X.TITLES, 120);
+    assert.deepStrictEqual([X.titleName(1), X.titleName(100), X.titleAt(X.need(100)), X.titleAt(X.need(120) + 1e6), X.titleAt(X.need(101) - 1)], ['Mumbler', 'Beyond Words', 100, 120, 100]);
+    assert.strictEqual(new Set(X.TIERS.flatMap(t => t.titles)).size, 120);
+    for (let n = 101; n <= 120; n++) assert.ok(X.need(n) > X.need(n - 1) && X.titleName(n).length <= 30);
   });
 
   console.log('\n' + passed + ' passed' + (process.exitCode ? ', some FAILED' : ''));

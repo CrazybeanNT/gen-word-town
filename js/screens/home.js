@@ -8,7 +8,7 @@ import { weekday } from '../days.js?v=39';
 import { titleAt, titleName } from '../xp.js?v=39';
 import { scene, AREAS } from '../map.js?v=39';
 import { epicState, riddle, isRound } from '../epic.js?v=39';
-import { choices } from '../village.js?v=39';
+import { choices, total } from '../village.js?v=39';
 import { backupDue } from '../store.js?v=39';
 import { exportSave } from './stats.js?v=39';
 import { openTab } from './bank.js?v=39';
@@ -28,8 +28,8 @@ export function render(ctx) {
     return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="font-size:12px;line-height:14px;font-weight:700" class="muted">${l}</div>
       <div role="img" aria-label="${done ? 'Done' : isToday ? 'Today, not done yet' : d < today ? 'Missed' : 'Coming up'}" style="width:36px;height:36px;border:2px ${isToday && !done ? 'dashed' : 'solid'} var(--ink);border-radius:14px;background:${done ? 'var(--blue)' : 'transparent'};color:var(--paper);display:flex;align-items:center;justify-content:center">${done ? ic('check', 18) : ''}</div></div>`;
   }).join('');
-  const t = titleAt(state.xp), left = a.left, pick = choices(state).length;
-  const where = s.vs.done >= data.areas.length ? 'All 20 areas complete' : pick ? `Area ${s.vs.done} of 20 complete · choose the next` : `Area ${s.vs.done + 1} of 20 · ${left} word${left === 1 ? '' : 's'} to lift the fog`;
+  const t = titleAt(state.xp), left = a.left, pick = choices(state, data).length, of = total(state, data);
+  const where = s.vs.done >= data.areas.length ? `All ${s.vs.done} areas complete` : pick ? `Area ${s.vs.done} of ${of} complete · choose the next` : `Area ${s.vs.done + 1} of ${of} · ${left} word${left === 1 ? '' : 's'} to lift the fog`;
   return `<div class="scr tabbed scroll">
     <div class="between" style="align-items:center"><h1 style="font-size:26px;line-height:32px;font-weight:800">Today</h1><div class="row" style="gap:4px 8px;flex-wrap:wrap;justify-content:flex-end">${data.stub ? '<span class="chip" style="background:var(--wrong);color:var(--paper)">Stub word data</span>' : ''}${streakChip(state, today)}</div></div>
     <div class="card" style="flex-grow:1;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:18px">
@@ -72,4 +72,4 @@ const bossCard = n => n ? `<div class="card pad row"><div class="grow" style="di
 export function mount(ctx, app) { pauseOffscreen(app); }
 const choose = ctx => ctx.go('unlock', { n: ctx.state.areasDone });
 // new words come from the chosen area, so a waiting pick comes before the session
-export const act = { choose, ...quillActs, start: ctx => { unlock(); if (choices(ctx.state).length) choose(ctx); else ctx.startSession(); }, boss: ctx => { unlock(); ctx.startSession(true); }, epic: (ctx, d) => { unlock(); ctx.startSession(false, null, +d.a); }, bank: (ctx, d) => { openTab(d.t); ctx.go('bank'); }, export: async ctx => { await exportSave(ctx); ctx.render(); } };
+export const act = { choose, ...quillActs, start: ctx => { unlock(); if (choices(ctx.state, ctx.data).length) choose(ctx); else ctx.startSession(); }, boss: ctx => { unlock(); ctx.startSession(true); }, epic: (ctx, d) => { unlock(); ctx.startSession(false, null, +d.a); }, bank: (ctx, d) => { openTab(d.t); ctx.go('bank'); }, export: async ctx => { await exportSave(ctx); ctx.render(); } };

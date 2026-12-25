@@ -1,6 +1,6 @@
 # Word Town
 
-A personal vocabulary app: 1,000 words in 100 root groups. Every word you master builds a village of 20 areas × 5 buildings, one building per group. When an area's five buildings all reach level 20, you choose which neighbouring area the fog lifts off next. It's a static site, made for an iPhone home screen and served from GitHub Pages.
+A personal vocabulary app: 2,000 words in 200 root groups, on two islands of 20 areas × 5 buildings, one building per group. Every word you master builds a village; the second island opens across the water once the first is complete, and its words and art are downloaded only then. When an area's five buildings all reach level 20, you choose which neighbouring area the fog lifts off next. It's a static site, made for an iPhone home screen and served from GitHub Pages.
 
 ## Run locally
 
@@ -13,11 +13,11 @@ There is no build step. The app is plain ES modules and uses relative URLs only,
 
 ## Data
 
-- `data/groups.json`: 100 groups (id, name, origin, note).
-- `data/words-1.json` … `words-5.json`: the word entries (`w, group, lvl, pos, say, m, ex, gap, syn, ant, near`, and optionally `gaps`, `hook`: the memory hook a miss shows, and `root`, `clue`, `parts`: the Root question, see below), plus 60 `fakes` per file.
+- `data/groups.json`, `data/groups-b.json`: 100 groups each (id, name, origin, note), one file per island.
+- `data/words-1.json` … `words-5.json` (first island), `words-6.json` … `words-10.json` (second): the word entries (`w, group, lvl, pos, say, m, ex, gap, syn, ant, near`, and optionally `gaps`, `hook`: the memory hook a miss shows, and `root`, `clue`, `parts`: the Root question, see below), plus 60 `fakes` per file.
 - Root questions show only the root a word uses (`root`, "form · gloss", the form spelt as in the word, e.g. "greg · flock" for egregious) and a short `clue` that leads from the root to the meaning; the answer card highlights the form inside the word and shows `parts` ("e- (out) + greg (flock) = out of the flock"). A word whose link to its root is too weak to clue fairly has none of the three and never gets a Root question.
-- `node tools/merge-words.js` merges them into `data/words.json`, the only file the app loads. The word files decide which words belong to each group, and the script rewrites the word lists in groups.json to match. It fails unless every group has exactly 10 words, no headword appears twice, and every word names a real group.
-- `node tools/merge-words.js --stub` is for development: it tops groups up with entries marked `[stub]` and leaves groups.json alone. While it's in use, Home shows a red "Stub word data" chip.
+- `node tools/merge-words.js` merges them into `data/words.json` and `data/words-b.json`, the two files the app loads, the second only once the first island is complete. The word files decide which words belong to each group, and the script rewrites the word lists in the groups files to match. It fails unless every group has exactly 10 words, no headword appears twice across both islands, and every word names a real group.
+- `node tools/merge-words.js --stub` is for development: it tops groups up with entries marked `[stub]` and leaves groups.json alone; with no second-island files it writes a made-up island (`tools/stub-far.js`). While it's in use, Home shows a red "Stub word data" chip.
 
 ## Audio
 

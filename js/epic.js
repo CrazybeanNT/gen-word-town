@@ -1,12 +1,12 @@
 import { status, typeFor, canPick, Grade } from './scheduler.js?v=39';
 import { startRun, shuffle, banned } from './session.js?v=39';
 import { epicBuilt } from './map.js?v=39';
-import { EPICS } from './art.js?v=39';
+import { EPICS, AREAS } from './art.js?v=39';
 // Each area's "?" plot asks a riddle; working out what it wants and doing it builds the epic.
 // A round challenge is played from the plot, once per game day. A watch challenge is done in normal play.
 // Challenge play never grades words, so a miss there cracks nothing. state.epics[a] = { won, t: day of the last try, o: first day open, p: progress }
 const areaWords = (data, a) => data.areas[a].flatMap(g => data.byGroup[g] || []);
-const upTo = (state, a) => state.open.slice(0, state.open.indexOf(a) + 1); // the areas opened so far, a the last of them
+const upTo = (state, a) => state.open.slice(0, state.open.indexOf(a) + 1).filter(b => AREAS[b].isle === AREAS[a].isle); // the areas opened so far on a's island, a the last of them
 const openWords = (state, data, a) => upTo(state, a).flatMap(i => areaWords(data, i));
 const pickOne = (xs, rnd) => xs[Math.floor(rnd() * xs.length)];
 const misses = run => run.answers.filter(x => !x.ok).length;
@@ -105,9 +105,34 @@ export const CHALLENGES = [
     items: (state, data, a, today, rnd) => ({ items: cycle(state, data, shuffle(areaWords(data, a).filter(quizzable), rnd).slice(0, 10), rnd, ['quickfire', 'gap', 'means', 'realfake', 'same']) }),
     judge: run => done(run) && run.answers.every(x => !x.ok) ? 'won' : 'lost' },
   { riddle: ['Every tale on the island lives somewhere in its branches', 'Words from every area, in every kind of question', 'A long round from all twenty areas, with two misses at most'],
-    items: (state, data, a, today, rnd) => ({ items: cycle(state, data, state.open.flatMap((b, i) => shuffle(areaWords(data, b).filter(quizzable), rnd).slice(0, i % 2 ? 1 : 2)), rnd, ['gap', 'same', 'pick', 'means', 'family', 'realfake']), lives: 2 }),
+    items: (state, data, a, today, rnd) => ({ items: cycle(state, data, state.open.filter(b => AREAS[b].isle === AREAS[a].isle).flatMap((b, i) => shuffle(areaWords(data, b).filter(quizzable), rnd).slice(0, i % 2 ? 1 : 2)), rnd, ['gap', 'same', 'pick', 'means', 'family', 'realfake']), lives: 2 }),
     judge: run => done(run) && misses(run) <= 2 ? 'won' : 'lost' }
 ];
+// the second island's areas, in order: which of the challenges above each plays by, and its own riddle
+const FAR = [
+  [16, ['A parcel from every stop along the road, and none dropped', 'One word from each area of this island, in the order you opened them', 'Get one word right from each area opened on this island, first to last']],
+  [3, ['Eight stones, each resting on the last: one slip and they all come down', 'Set eight in place without a break', 'Get eight right in a row']],
+  [13, ['Weigh each thought: is it what it claims to be?', 'Is that the meaning? Judge well, nearly every time', 'Say whether each meaning is right, with one miss at most']],
+  [2, ['Some of what the tide carries was never written at all', 'Tell the true words from the forged ones', 'Pick out every real word and every made-up one']],
+  [5, ['It never blinks, and opens only to a day without a flaw', 'Play a whole session and let nothing slip', 'Finish a normal session without one wrong answer']],
+  [0, ['Take one thing alone, and take it whole', 'A single family, start to finish, without a fault', 'Get every word right in a round from one family']],
+  [11, ['It is new every dawn: so must you be, four dawns running', 'Return each day, four days without a gap', 'Play a session four days in a row']],
+  [10, ['From the least to the greatest, and one stumble topples the lot', 'Easiest first, hardest last, no falls', 'Get every word right as they get harder; a miss ends it']],
+  [12, ['Only a sure hand draws it out: one slip is forgiven, not two', 'The hardest words of this island, with one miss allowed', 'Get through the hardest words here with one miss at most']],
+  [15, ['What falls on it, it bears and hands back: but only so many times', 'Missed words return; clear them before your misses run out', 'Clear every word, with three misses at most along the way']],
+  [17, ['Every pipe has its own note: sound them all, again and again', 'Each kind of question, several times round, none missed', 'Answer every kind of question right, round after round']],
+  [9, ['Fair, then foul, then fair again: so the needle swings', 'A right answer, then a wrong one, turn about', 'Alternate right and wrong answers to the end']],
+  [6, ['It opens a little each morning, and it takes three', 'Three short rounds on three separate days, all clean', 'Clear a short round on three different days']],
+  [14, ['One day, three sittings, and the thread never dropped', 'Come to play three times before the day is out', 'Play three sessions in one game day']],
+  [1, ['Pay each debt in full, and not a coin too many', 'Every true match chosen, and nothing else', 'Find every match in every pick, with no wrong tap']],
+  [4, ['As it turns, each word shows its twin or its mirror', 'Friend or opposite? Know which, every time', 'Same or opposite? Get every one right']],
+  [8, ['It hangs where your worst slips gather', 'Meet the words you have missed most, and miss none now', 'Get your most-missed words all right']],
+  [18, ['In here the right way is the one that looks wrong', 'To get through, choose wrongly every time', 'Answer every question wrong']],
+  [7, ['Every sign hangs under its own guild', 'Say which family each word belongs to', 'Match every word to its root']],
+  [19, ['A piece from every shore of this island, and two at most lost to the tide', 'Words from every area here, in every kind of question', 'A long round from every area of this island, with two misses at most']]
+];
+export const ruleOf = a => a < CHALLENGES.length ? a : FAR[a - CHALLENGES.length][0];
+const ALL = CHALLENGES.concat(FAR.map(([rule, riddle]) => ({ ...CHALLENGES[rule], riddle })));
 
 // '' (no epic here, or the area is still in the fog), 'locked', 'ready', 'wait' (tried today: again the next game day) or 'built'
 export function epicState(state, data, a, today) {
@@ -116,16 +141,16 @@ export function epicState(state, data, a, today) {
   // a broken word is not mastered, so this also means no building in the area is damaged
   if (!areaWords(data, a).every(w => status(state.words[w.w]) === 'mastered')) return 'locked';
   const e = state.epics[a];
-  return CHALLENGES[a].items && e && e.t >= today ? 'wait' : 'ready';
+  return ALL[a].items && e && e.t >= today ? 'wait' : 'ready';
 }
 export const epicProgress = (state, data, a) => { const ws = areaWords(data, a); return { n: ws.length, mastered: ws.filter(w => status(state.words[w.w]) === 'mastered').length }; };
 const ago = (state, a, today) => today - ((state.epics[a] || {}).o ?? today);
-export const riddle = (state, a, today) => { const d = ago(state, a, today); return CHALLENGES[a].riddle[d >= 7 ? 2 : d >= 3 ? 1 : 0]; };
-export const isRound = a => !!CHALLENGES[a].items;
-export const steps = (state, a) => { const C = CHALLENGES[a], p = (state.epics[a] || {}).p; return C.of ? tally(Math.min(C.of, p ? p.n : 0), C.of) : ''; };
+export const riddle = (state, a, today) => { const d = ago(state, a, today); return ALL[a].riddle[d >= 7 ? 2 : d >= 3 ? 1 : 0]; };
+export const isRound = a => !!ALL[a].items;
+export const steps = (state, a) => { const C = ALL[a], p = (state.epics[a] || {}).p; return C.of ? tally(Math.min(C.of, p ? p.n : 0), C.of) : ''; };
 export const readyAreas = (state, data, today) => data.areas.map((x, a) => a).filter(a => epicState(state, data, a, today) === 'ready');
 export function startEpic(state, data, a, today, rnd = Math.random) {
-  const { items, ...rules } = CHALLENGES[a].items(state, data, a, today, rnd);
+  const { items, ...rules } = ALL[a].items(state, data, a, today, rnd);
   return Object.assign(startRun(state, data, today, rnd, items), rules, { epic: a });
 }
 // after finish(): a round's result, or what a normal session did for the watch challenges open when it started. Gives { a, won, steps } or null.
@@ -135,13 +160,13 @@ export function settle(run, state, data, today) {
   if (run.epic != null) {
     const a = run.epic;
     if (epicState(state, data, a, today) === 'ready') { // only an open plot's round counts
-      const e = rec(a), r = CHALLENGES[a].judge(run, e);
+      const e = rec(a), r = ALL[a].judge(run, e);
       e.t = today; e.won = r === 'won';
       if (r === 'step') e.p = { d: today, n: (e.p ? e.p.n : 0) + 1 };
       out = { a, won: e.won, steps: r === 'step' ? steps(state, a) : '' };
     }
   } else if (!run.boss && !run.repair) for (const a of run.ready || []) {
-    const C = CHALLENGES[a];
+    const C = ALL[a];
     if (!C.watch || epicState(state, data, a, today) !== 'ready') continue;
     rec(a);
     if (C.watch(run, state, a, today)) { state.epics[a].won = true; const w = { a, won: true, steps: '' }; if (out) (out.more = out.more || []).push(w); else out = w; } // a second epic built by the same session shows after the first

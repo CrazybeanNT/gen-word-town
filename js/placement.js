@@ -1,4 +1,5 @@
 import { C } from './constants.js?v=39';
+import { ISLE } from './village.js?v=39';
 const P = C.PLACEMENT, TOP = 4; // the word list has no level-5 words
 const pickOne = (a, rnd) => a[Math.floor(rnd() * a.length)];
 // Real-or-fake items every few questions catch yes-guessing.
@@ -39,6 +40,13 @@ export function result(p, data, today) {
   const known = new Set(data.words.filter(w => w.lvl < level).map(w => w.w));
   if (!guessing) p.log.forEach(x => { if (x.kind === 'pair' && x.ok) known.add(x.w); });
   return { level, guessing, known: [...known] };
+}
+// the level found on the first island credits the second island's easier words too, once, when they load
+export function creditFar(state, data, today) {
+  const p = state.placement;
+  if (!p || p.far || data.areas.length <= ISLE) return;
+  data.words.forEach(w => { if (w.lvl < p.level && data.areaOf[w.group] >= ISLE && !state.words[w.w]) state.words[w.w] = { k: 1, due: today }; });
+  p.far = 1;
 }
 // All checks are due at once; the session plan takes them open area first, then outward in fog order.
 export function applyResult(state, data, res, today) {

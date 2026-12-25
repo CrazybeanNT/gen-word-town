@@ -1,10 +1,10 @@
 import { esc, fit, ICON_PATH } from '../ui.js?v=39';
-import { TIERS, need, titleName, fmt } from '../xp.js?v=39';
+import { TIERS, TITLES, need, titleName, fmt } from '../xp.js?v=39';
 import { C } from '../constants.js?v=39';
-import { scene, bname, epicName, AREAS } from '../map.js?v=39';
+import { scene, place, bname, epicName, AREAS } from '../map.js?v=39';
 import { EPICS } from '../art.js?v=39';
 import { status } from '../scheduler.js?v=39';
-import { isOpen, choices, chooseArea, areaLevel } from '../village.js?v=39';
+import { isOpen, choices, chooseArea, areaLevel, total, ISLE } from '../village.js?v=39';
 import { INK, PAPER, YELLOW, BLUE } from '../art.js?v=39';
 import { sealHtml, sealText } from './collection.js?v=39';
 import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js?v=39';
@@ -35,7 +35,7 @@ export const epicEnd = {
         <div class="stamp y" style="font-size:${e.steps ? 40 : 64}px;line-height:76px">${e.steps || '?'}</div>
         <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${e.steps ? 'Come back tomorrow' : 'Nothing was damaged · try again tomorrow'}</div></div>
       <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
-    const s = scene(state, data, today, { epicRise: a });
+    const s = scene(state, data, today, { epicRise: a, isle: AREAS[a].isle });
     return `<div class="scr g14 scroll">${head(label, epicName(state, a), 34)}
       <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
         <div class="between" style="align-items:center"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div><div class="chip">Epic · area ${state.open.indexOf(a) + 1}</div></div>
@@ -63,12 +63,12 @@ export const quillUp = {
 
 export const titles = {
   render(ctx) {
-    const r = ctx.reward, n = r.titleAfter, lo = need(n), hi = n < 100 ? need(n + 1) : lo + 1, x = r.xp;
+    const r = ctx.reward, n = r.titleAfter, lo = need(n), hi = n < TITLES ? need(n + 1) : lo + 1, x = r.xp;
     const blue = Math.max(0, r.xpBefore - lo) / (hi - lo) * 100, gain = Math.min(100 - blue, (r.xpAfter - Math.max(r.xpBefore, lo)) / (hi - lo) * 100);
     const rows = [];
-    for (let t = r.titleBefore + 1; t <= r.titleAfter; t++) rows.push({ xp: need(t), kind: 'rank', title: titleName(t), sub: 'Title ' + t + ' of 100', isNew: true });
+    for (let t = r.titleBefore + 1; t <= r.titleAfter; t++) rows.push({ xp: need(t), kind: 'rank', title: titleName(t), sub: 'Title ' + t + ' of ' + TITLES, isNew: true });
     if (r.freezes) rows.push({ xp: Math.floor(r.xpAfter / C.FREEZE_EVERY_XP) * C.FREEZE_EVERY_XP, kind: 'freeze', title: 'Streak freeze token' + (r.freezes > 1 ? ' × ' + r.freezes : ''), sub: 'Covers a missed day so the streak and village stay out', isNew: true });
-    for (let t = n + 1; t <= Math.min(100, n + 4); t++) rows.push({ xp: need(t), kind: 'rank', title: titleName(t), sub: 'Title ' + t + ' of 100' });
+    for (let t = n + 1; t <= Math.min(TITLES, n + 4); t++) rows.push({ xp: need(t), kind: 'rank', title: titleName(t), sub: 'Title ' + t + ' of ' + TITLES });
     if (ctx.state.freezes < C.FREEZE_MAX) rows.push({ xp: (Math.floor(r.xpAfter / C.FREEZE_EVERY_XP) + 1) * C.FREEZE_EVERY_XP, kind: 'freeze', title: 'Streak freeze token', sub: 'One every ' + C.FREEZE_EVERY_XP + ' XP · hold up to ' + C.FREEZE_MAX });
     rows.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || a.xp - b.xp);
     let seenNext = false;
@@ -89,14 +89,14 @@ export const titles = {
         ${open ? t.titles.map((name, j) => { const no = first + j, cur = no === n; return `<div style="min-height:36px;padding:6px 14px;border-top:2px solid ${INK};background:${cur ? BLUE : 'transparent'};color:${cur ? PAPER : no < n ? INK : 'var(--muted)'};display:flex;align-items:center;gap:12px;font-size:15px;line-height:20px"><span style="flex-shrink:0;width:52px;font-weight:700">${no}</span><span class="grow" style="font-weight:800;overflow-wrap:anywhere">${esc(name)}</span><span style="flex-shrink:0;font-size:13px;font-weight:700">${no < n ? 'Earned' : cur ? 'You' : fmt(need(no)) + ' XP'}</span></div>`; }).join('') : ''}</div>`;
     }).join('');
     const tab = (id, label) => `<button class="btn mid${tabsUi.tab === id ? ' on blue' : ''}" data-act="rtab" data-t="${id}" aria-pressed="${tabsUi.tab === id}">${label}</button>`;
-    return `<div class="scr g14">${head('Session done · title ' + n + ' of 100', titleName(n), fit(titleName(n).split(/[ -]/).sort((a, b) => b.length - a.length)[0], 38, 300))}
+    return `<div class="scr g14">${head('Session done · title ' + n + ' of ' + TITLES, titleName(n), fit(titleName(n).split(/[ -]/).sort((a, b) => b.length - a.length)[0], 38, 300))}
       <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">
         <div class="between"><div style="flex-shrink:0;font-size:30px;line-height:34px;font-weight:800">+${fmt(x.total)} XP</div>
           <div style="font-size:13px;line-height:17px;font-weight:700;text-align:right" class="muted">${x.n} correct +${x.correct}<br>combo +${x.combo} · streak +${x.streak}${x.seal ? ' · seal +' + x.seal : ''}${x.boss ? ' · boss +' + x.boss : ''}</div></div>
-        <div class="bar" role="img" aria-label="${fmt(r.xpAfter)}${n < 100 ? ' of ' + fmt(hi) : ''} XP, ${x.total} gained today" style="height:24px"><i style="width:${blue}%"></i><i class="y growx${gain > 0 ? '' : ' z'}" style="width:${Math.max(0, gain)}%"></i></div>
-        <div class="between" style="font-size:14px;line-height:20px;font-weight:700"><span>${fmt(r.xpAfter)}${n < 100 ? ' / ' + fmt(hi) : ''} XP</span><span class="muted">${n < 100 ? fmt(hi - r.xpAfter) + ' XP to ' + esc(titleName(n + 1)) : 'Top title'}</span></div>
+        <div class="bar" role="img" aria-label="${fmt(r.xpAfter)}${n < TITLES ? ' of ' + fmt(hi) : ''} XP, ${x.total} gained today" style="height:24px"><i style="width:${blue}%"></i><i class="y growx${gain > 0 ? '' : ' z'}" style="width:${Math.max(0, gain)}%"></i></div>
+        <div class="between" style="font-size:14px;line-height:20px;font-weight:700"><span>${fmt(r.xpAfter)}${n < TITLES ? ' / ' + fmt(hi) : ''} XP</span><span class="muted">${n < TITLES ? fmt(hi - r.xpAfter) + ' XP to ' + esc(titleName(n + 1)) : 'Top title'}</span></div>
       </div>
-      <div class="grid2 pb4" style="gap:10px">${tab('next', 'Next up')}${tab('all', 'All 100 titles')}</div>
+      <div class="grid2 pb4" style="gap:10px">${tab('next', 'Next up')}${tab('all', 'All ' + TITLES + ' titles')}</div>
       <div class="card list scrollbar-none" style="flex:1 1 auto">${tabsUi.tab === 'next' ? track : tiers}</div>
       <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
@@ -114,8 +114,8 @@ function mapBox(s, a, h, cy, jump, added = {}) {
   const badges = mine.filter(p => added[p.id] && p.sign).map(p => `<div class="badge drop" style="left:${p.sign.x}px;top:${p.sign.y - 9}px;background:${BLUE};color:${PAPER}">+${added[p.id]}</div>`).join(''); // the session's gain, over the sign board
   const hot = (!s.lift && (mine.find(p => p.id === jump) || v.epics.find(e => 'e' + e.a === jump))) || A, origin = hot.x + 'px ' + (hot.y + 6) + 'px';
   return `<div style="position:relative;height:${h}px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#5DB8EA">
-    <div class="world" style="left:50%;top:${cy}px;transform:translate(${-A.x}px, ${-A.y}px);transition:none"><img src="${s.base}" alt="">
-      ${s.rise ? `<img class="rise${/^e/.test(jump) ? ' epic' : ''}" src="${s.rise}" alt="" style="transform-origin:${origin}">` : ''}${s.lift ? `<img class="lift" src="${s.lift}" alt="" style="transform-origin:${origin}">` : ''}${badges}</div></div>`;
+    <div class="world" style="left:50%;top:${cy}px;transform:translate(${-A.x}px, ${-A.y}px);transition:none"><img src="${s.base}" alt="" style="${place(v)}">
+      ${s.rise ? `<img class="rise${/^e/.test(jump) ? ' epic' : ''}" src="${s.rise}" alt="" style="${place(v)};transform-origin:${origin}">` : ''}${s.lift ? `<img class="lift" src="${s.lift}" alt="" style="${place(v)};transform-origin:${origin}">` : ''}${badges}</div></div>`;
 }
 export const city = {
   render(ctx) {
@@ -125,7 +125,7 @@ export const city = {
     const shown = w => isOpen(state, data, data.byW[w].group), mended = r.mended.filter(shown), cracked = r.cracked.filter(shown), hidden = r.mastered.filter(w => !shown(w));
     const built = byBuilding(r.mastered.filter(shown), data), added = {};
     built.forEach(x => { added[ids[x.gid]] = x.words.length; });
-    const inArea = built.find(x => data.areaOf[x.gid] === a), jump = rp ? ids[rp.gid] : inArea ? ids[inArea.gid] : undefined, s = scene(state, data, today, { fresh, jump });
+    const inArea = built.find(x => data.areaOf[x.gid] === a), jump = rp ? ids[rp.gid] : inArea ? ids[inArea.gid] : undefined, s = scene(state, data, today, { fresh, jump, isle: AREAS[a].isle });
     const n = r.mastered.length, ar = s.vs.area(a), left = ar.left;
     const got = Math.min(ar.mastered, ar.need), gained = Math.min(got, r.mastered.filter(w => data.areas[a].includes(data.byW[w].group)).length), before = got - gained;
     const row = (name, count, words) => `<div style="display:flex;align-items:baseline;gap:8px;font-size:15px;line-height:20px;min-width:0"><span style="flex-shrink:0;font-weight:800">${esc(name)}</span>
@@ -136,7 +136,7 @@ export const city = {
     const learning = data.words.filter(w => status(state.words[w.w]) === 'learning').length;
     return `<div class="scr g14 scroll">${rp ? head('Repair done · Word Town', rp.left.length ? (r.mended.length ? r.mended.length + ' mended' : 'Not mended yet') : 'Mended with gold') : head('Session done · Word Town', '+' + n + ' word' + (n === 1 ? '' : 's'))}
       <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
-        <div class="between" style="align-items:center"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div><div class="chip">Area ${state.open.indexOf(a) + 1} of 20</div></div>
+        <div class="between" style="align-items:center"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div><div class="chip">Area ${state.open.indexOf(a) + 1} of ${total(state, data)}</div></div>
         ${mapBox(s, a, 268, 150, jump, added)}
       </div>
       <div class="card pad" style="display:flex;flex-direction:column;gap:5px"><div class="lbl s">Today</div>
@@ -158,7 +158,7 @@ export function byBuilding(mastered, data) {
   return Object.keys(m).map(gid => ({ gid, words: m[gid] })).sort((x, y) => y.words.length - x.words.length);
 }
 // to 'town': the area choice is not queued; Home still asks for it
-function leave(ctx, to = 'home') { const st = ctx.state; ctx.unlockTo = to; ctx.unlockQueue = [...ctx.reward.seals.map(seal => ({ seal })), ...(to === 'home' && (ctx.reward.opened.length || choices(st).length) ? [{ n: st.areasDone }] : [])]; nextUnlock(ctx); }
+function leave(ctx, to = 'home') { const st = ctx.state; ctx.unlockTo = to; ctx.unlockQueue = [...ctx.reward.seals.map(seal => ({ seal })), ...(to === 'home' && (ctx.reward.opened.length || choices(st, ctx.data).length) ? [{ n: st.areasDone }] : [])]; nextUnlock(ctx); }
 function nextUnlock(ctx) { const p = ctx.unlockQueue && ctx.unlockQueue.shift(); if (p) return ctx.go(p.seal ? 'seal' : 'unlock', p); const to = ctx.unlockTo || 'home'; ctx.unlockTo = null; ctx.go(to); }
 export const seal = {
   render(ctx, p) {
@@ -180,11 +180,16 @@ export function choiceView(areas, pick, home, sel) {
   const cx = on ? areas[sel].x : (x0 + x1) / 2, cy = on ? areas[sel].y : (y0 + y1) / 2, r = v => +v.toFixed(1);
   return { world: `scale(${+z.toFixed(3)}) translate(${r(-cx)}px, ${r(-cy)}px)`, pins: pick.map(i => `translate(${r((areas[i].x - cx) * z)}px, ${r((areas[i].y - cy) * z)}px)`) };
 }
+// home: the area the view starts from, the one just finished, or across the water the landing itself
+function choiceMap(ctx, pick) {
+  const s = scene(ctx.state, ctx.data, ctx.today, { isle: AREAS[pick[0]].isle }), last = ctx.state.open[ctx.p.n - 1];
+  return { s, home: s.v.areas[last] ? last : pick[0] };
+}
 function choiceScreen(ctx, p, pick) {
-  const { state, data, today } = ctx, s = scene(state, data, today), sel = pick.includes(p.sel) ? p.sel : -1, view = choiceView(s.v.areas, pick, state.open[p.n - 1], sel);
+  const { state, data } = ctx, { s, home } = choiceMap(ctx, pick), sel = pick.includes(p.sel) ? p.sel : -1, view = choiceView(s.v.areas, pick, home, sel);
   const mastered = data.words.filter(w => status(state.words[w.w]) === 'mastered').length;
-  return `<div class="scr g14 scroll">${head('Area ' + p.n + ' of 20 complete · ' + mastered + ' words', 'Where next?')}
-      <div class="choicemap"><div class="world" style="transform:${view.world}"><img src="${s.base}" alt="">
+  return `<div class="scr g14 scroll">${head('Area ' + p.n + ' of ' + total(state, data) + ' complete · ' + mastered + ' words', home === pick[0] ? 'Across the water' : 'Where next?')}
+      <div class="choicemap"><div class="world" style="transform:${view.world}"><img src="${s.base}" alt="" style="${place(s.v)}">
         ${pick.map(i => `<svg class="ring${i === sel ? ' on' : ''}" data-a="${i}" style="left:${s.v.areas[i].x}px;top:${s.v.areas[i].y}px" viewBox="0 0 310 170" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M155 6L304 85L155 164L6 85z" stroke="${INK}" stroke-width="12"/><path d="M155 6L304 85L155 164L6 85z" stroke="${YELLOW}" stroke-width="7"/></svg>`).join('')}</div>
         ${pick.map((i, k) => `<button class="cpin${i === sel ? ' on' : ''}" data-act="look" data-a="${i}" aria-label="Choice ${k + 1}" style="transform:${view.pins[k]}"><span>${k + 1}</span></button>`).join('')}</div>
       <div style="display:flex;flex-direction:column;gap:12px">${pick.map((i, k) => { const l = areaLevel(data, i);
@@ -196,33 +201,33 @@ function choiceScreen(ctx, p, pick) {
 }
 export const unlock = {
   render(ctx, p) {
-    const { state, data, today } = ctx, n = p.n, all = n >= 20, a = state.open[all ? 19 : n], pick = choices(state);
+    const { state, data, today } = ctx, n = p.n, all = n >= data.areas.length, a = state.open[all ? n - 1 : n], pick = choices(state, data);
     const mastered = data.words.filter(w => status(state.words[w.w]) === 'mastered').length;
     if (pick.length) {
       return choiceScreen(ctx, p, pick);
     }
     // the chosen area's fog is drawn still lifting, then animated away
-    const s = scene(Object.assign({}, state, { areasDone: all ? 19 : n }), data, today, { lift: !all });
-    return `<div class="scr g14 scroll">${head('Area ' + n + ' of 20 complete · ' + mastered + ' words', all ? 'Island complete' : 'Fog lifted')}
+    const s = scene(Object.assign({}, state, { areasDone: all ? n - 1 : n }), data, today, { lift: !all });
+    return `<div class="scr g14 scroll">${head('Area ' + n + ' of ' + total(state, data) + ' complete · ' + mastered + ' words', all ? 'Island complete' : 'Fog lifted')}
       <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
         <div class="between" style="align-items:center"><div style="min-width:0"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div>
-          ${AREAS[a].meaning ? `<div class="muted" style="font-size:13px;line-height:17px;font-weight:700">${esc(AREAS[a].meaning)}</div>` : ''}</div><div class="chip">${all ? 'All 20 areas' : 'Area ' + (n + 1) + ' · 5 new plots'}</div></div>
+          ${AREAS[a].meaning ? `<div class="muted" style="font-size:13px;line-height:17px;font-weight:700">${esc(AREAS[a].meaning)}</div>` : ''}</div><div class="chip">${all ? 'All ' + n + ' areas' : 'Area ' + (n + 1) + ' · 5 new plots'}</div></div>
         ${mapBox(s, a, 330, 185)}
       </div>
       ${all ? '' : `<div class="card pad" style="display:flex;flex-direction:column;gap:5px"><div class="lbl s">Now open to build</div>
         <div style="font-size:15px;line-height:20px;font-weight:800">5 plots · each a surprise until you start it</div>
-        ${n === 19 ? pair('The last area', 'on the island') : ''}</div>`}
+        ${(n + 1) % ISLE === 0 ? pair('The last area', 'on the island') : n === ISLE ? pair('A new island', 'across the water') : ''}</div>`}
       <div class="grid2 pb4" style="margin-top:auto"><button class="btn big" data-act="see">See village</button><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
   act: { see: ctx => ctx.go('town'), cont: nextUnlock, 
     // changed in place, so the map glides and the list keeps its scroll
     look: (ctx, d, el) => {
-      const pick = choices(ctx.state), scr = el.closest('.scr'), view = choiceView(scene(ctx.state, ctx.data, ctx.today).v.areas, pick, ctx.state.open[ctx.p.n - 1], ctx.p.sel = +d.a);
+      const pick = choices(ctx.state, ctx.data), scr = el.closest('.scr'), { s, home } = choiceMap(ctx, pick), view = choiceView(s.v.areas, pick, home, ctx.p.sel = +d.a);
       scr.querySelector('.world').style.transform = view.world;
       scr.querySelectorAll('.cpin').forEach((e, k) => { e.style.transform = view.pins[k]; });
       scr.querySelectorAll('[data-a]').forEach(e => { const on = +e.dataset.a === ctx.p.sel; e.classList.toggle('on', on); if (e.matches('.choice')) { e.classList.toggle('blue', on); e.setAttribute('aria-pressed', on); } });
       const go = scr.querySelector('[data-act=pick]'); go.disabled = false; go.classList.add('blue');
       scr.querySelector('[data-note]').textContent = PICK_NOTE;
     },
-    pick: ctx => { if (!choices(ctx.state).includes(ctx.p.sel)) return; chooseArea(ctx.state, ctx.p.sel); ctx.save(); ctx.render(); } }
+    pick: ctx => { if (!choices(ctx.state, ctx.data).includes(ctx.p.sel)) return; chooseArea(ctx.state, ctx.p.sel, ctx.data); ctx.save(); ctx.render(); } }
 };
