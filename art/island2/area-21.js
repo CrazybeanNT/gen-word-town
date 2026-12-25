@@ -45,8 +45,8 @@ def('ferre', 'cable-car station', grow([0.95, 1, 1, 1], function (g, T, R, lit) 
   function on(t) { var u = 1 - t, y0 = ay - hA - 4, y1 = by - hB - 4; return [u * u * ax + 2 * u * t * (ax + bx) / 2 + t * t * bx, u * u * y0 + 2 * u * t * ((y0 + y1) / 2 + sag) + t * t * y1]; }
   function car(t, col) { var p = on(t), x = p[0], y = p[1]; ln(g, [x, y, x, y + 4]); add(g, col, pg(g, [x - 6, y + 4, x + 6, y + 4, x + 6.5, y + 14, x - 6.5, y + 14])); var w = pg(g, [x - 4.4, y + 6.5, x + 4.4, y + 6.5, x + 4.4, y + 10, x - 4.4, y + 10]); add(g, PAPER, w); if (lit) g.lit += w; }
   pylon(bx, by, hB);
-  g.q = 2; add(g, 'ln', P(g, ['M', ax - 8, ay + 3, 'L', ax, ay - hA - 4, 'Q', (ax + bx) / 2, (ay - hA + by - hB) / 2 - 4 + sag, bx, by - hB - 4, 'L', bx + 7, by - 4]));
-  [[0.5], [0.3, 0.72], [0.34, 0.74], [0.24, 0.52, 0.8]][T - 1].forEach(function (t, i) { car(t, [RED, YELLOW, BLUE][i]); }); g.q = 0;
+  g.q = 2; if (!(g.w > 3)) add(g, 'ln', P(g, ['M', ax - 8, ay + 3, 'L', ax, ay - hA - 4, 'Q', (ax + bx) / 2, (ay - hA + by - hB) / 2 - 4 + sag, bx, by - hB - 4, 'L', bx + 7, by - 4]));
+  [[0.5], [0.3, 0.72], [0.34, 0.74], [0.24, 0.52, 0.8]][T - 1].forEach(function (t, i) { if (!(g.w > 3)) car(t, [RED, YELLOW, BLUE][i]); }); g.q = 0; // no cable, no cars
   pylon(ax, ay, hA);
   if (T > 2) { // the platform the cars come down to, under its own roof
     box(g, -6, 14, 11, 6, 3, DIRT); top(g, -6, 14, 11, 6, 3, DIRT); lift(g, -3);
@@ -54,24 +54,28 @@ def('ferre', 'cable-car station', grow([0.95, 1, 1, 1], function (g, T, R, lit) 
   }
 }));
 
-def('trah', 'drawbridge', grow([1, 1, 1, 1], function (g, T, R, lit) {
-  var au = [11, 13, 14, 15][T - 1], av = 4, h = [20, 19, 20, 22][T - 1], cx = 6, cy = -7, c = cor(cx, cy, au, av), d0 = au - 6.5, d1 = au + 6.5, th = h + 9;
-  function px(d) { return c.Lx + d; } function py(d) { return c.Ly + d * K; }
-  function tower(t) { var x = cx + t, y = cy + t * K; box(g, x, y, 5, 5, th, PAPER); wl(g, [x, y, 5, 5], 0.5, th * 0.55, 3, 6, lit); if (T > 3) hip(g, x, y, 5, 5, th, 9, R, 1.5); else teeth(g, x, y, 5, 5, th, PAPER); }
-  g.q = 1; add(g, WATER, pg(g, [px(-3) - 5, py(-3) + 5 * K, px(2 * au + 1) - 5, py(2 * au + 1) + 5 * K, px(2 * au + 1) - 17, py(2 * au + 1) + 17 * K, px(-3) - 17, py(-3) + 17 * K])); g.q = 0; // the ditch it is pulled up from
+def('trah', 'drawbridge', grow([1.1, 1.05, 1, 1], function (g, T, R, lit) {
+  var au = [10, 14, 14, 15][T - 1], V = 13, h = [24, 21, 23, 24][T - 1], c = cor(V, -V * K, au, 4), w = 6.5, th = h + 9, FAR = -10, i;
+  function q(u, v, z) { return [u + v, (u - v) * K - z]; }
+  function quad(a) { return pg(g, [].concat.apply([], a)); }
+  function tower(t) { var p = q(t, V, 0); box(g, p[0], p[1], 5, 5, th, PAPER); wl(g, [p[0], p[1], 5, 5], 0.5, th * 0.55, 3, 6, lit); if (T > 3) hip(g, p[0], p[1], 5, 5, th, 9, R, 1.5); else teeth(g, p[0], p[1], 5, 5, th, PAPER); }
+  g.q = 1; add(g, WATER, quad([q(-au - 4, 8, 0), q(au + 4, 8, 0), q(au + 4, FAR, 0), q(-au - 4, FAR, 0)])); // the ditch, bank to bank
+  add(g, 'p', pl(g, q(-au, 1, 0).concat(q(-au + 4, 1, 0))) + pl(g, q(au - 2, -3, 0).concat(q(au + 1, -3, 0))));
+  i = q(0, FAR - 4, 0); box(g, i[0], i[1], w + 2, 3, 2, '#B9B4AE'); top(g, i[0], i[1], w + 2, 3, 2, '#B9B4AE'); g.q = 0; // the landing on the far side
   if (T > 2) tower(-au + 2);
-  if (T > 1) { box(g, cx, cy, au, av, h, PAPER); archL(g, c, d0, d1, h * 0.42); teeth(g, cx, cy, au, av, h, PAPER); }
-  else { [d0 - 2, d1 + 2].forEach(function (d) { box(g, px(d) + 2, py(d) - 2 * K, 2.4, 2.4, h, PAPER); top(g, px(d) + 2, py(d) - 2 * K, 2.4, 2.4, h, PAPER); }); add(g, DIRT, lq(g, c, d0 - 3, d1 + 3, h - 4, h - 1)); }
+  if (T > 1) { i = q(0, V, 0); box(g, i[0], i[1], au, 4, h, PAPER); archL(g, c, au - w, au + w, h * 0.42); teeth(g, i[0], i[1], au, 4, h, PAPER); }
+  else {
+    [-w - 2.5, w + 2.5].forEach(function (u) { var p = q(u, V - 1.5, 0); box(g, p[0], p[1], 2.8, 2.8, h, PAPER); top(g, p[0], p[1], 2.8, 2.8, h, PAPER); });
+    i = q(0, V - 1.5, h - 5); box(g, i[0], i[1], w + 6, 1.8, 4, DIRT); top(g, i[0], i[1], w + 6, 1.8, 4, DIRT); // the beam the chains run over
+  }
   if (T > 2) tower(au - 2);
-  var ox = -4, oy = -12, i, s = '';
-  add(g, '#8A5A32', pg(g, [px(d0), py(d0), px(d1), py(d1), px(d1) + ox, py(d1) + oy + 2.5, px(d0) + ox, py(d0) + oy + 2.5])); add(g, '#B98A55', pg(g, [px(d0), py(d0), px(d1), py(d1), px(d1) + ox, py(d1) + oy, px(d0) + ox, py(d0) + oy])); // the deck, hauled half up over the ditch
-  i = (d0 + d1) / 2; s = pl(g, [px(i), py(i), px(i) + ox, py(i) + oy]); // one seam, lengthwise: more planks filled the deck with ink
-  add(g, 'ln', s);
-  var wy = py(au) - h - (T > 3 ? 12 : T > 2 ? 8 : 0), top0 = T > 2 ? wy : py(d0) - h + 3;
-  g.q = 2;
-  if (T > 2) { var r = T > 3 ? 11 : 7; add(g, DIRT, el(g, px(au), wy, r * 0.85, r)); add(g, PAPER, el(g, px(au), wy, r * 0.6, r * 0.72)); spokes(g, px(au), wy, r * 0.85, r, 4, 0.5); add(g, 'k', el(g, px(au), wy, 1.6, 1.8)); } // the winding wheel over the gate
-  add(g, 'ln', pl(g, [px(d0) + (T > 2 ? 4 : 0), top0, px(d0) + ox, py(d0) + oy]) + pl(g, [px(d1) - (T > 2 ? 4 : 0), T > 2 ? wy : py(d1) - h + 3, px(d1) + ox, py(d1) + oy]));
-  g.q = 0;
+  if (T > 3) { var wy = V * -K - h - 9; g.q = 2; add(g, DIRT, el(g, V - 4, wy, 10, 11)); add(g, PAPER, el(g, V - 4, wy, 7, 8)); spokes(g, V - 4, wy, 10, 11, 3, 0.5); add(g, 'k', el(g, V - 4, wy, 1.8, 2)); g.q = 0; } // the winding wheel over the gate
+  var A = q(-w, 9, 1), B = q(w, 9, 1), C = q(w, FAR, 5), D = q(-w, FAR, 5), seam = '';
+  g.q = 1; add(g, 'sh', quad([q(-w, 7, 0), q(w, 7, 0), q(w, FAR, 0), q(-w, FAR, 0)])); g.q = 0; // its shadow on the water shows it is off the far bank
+  add(g, '#8A5A32', quad([D, C, [C[0], C[1] + 2.5], [D[0], D[1] + 2.5]]) + quad([C, B, [B[0], B[1] + 2.5], [C[0], C[1] + 2.5]]));
+  add(g, '#D9A866', quad([A, B, C, D])); kind(g, 't');
+  [0.5].forEach(function (t) { seam += pl(g, [A[0] + (D[0] - A[0]) * t, A[1] + (D[1] - A[1]) * t, B[0] + (C[0] - B[0]) * t, B[1] + (C[1] - B[1]) * t]); }); add(g, 'ln', seam);
+  g.q = 2; add(g, 'ln', pl(g, q(-w, 9, h - 3).concat(D)) + pl(g, q(w, 9, h - 3).concat(C))); g.q = 0; // the chains
 }));
 
 def('pell', 'paddle steamer', function (g, T, R, lit) {
