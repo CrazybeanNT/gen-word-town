@@ -410,5 +410,6 @@ var EPICS = (function () {
     ['The Moon Gate', 'An old stone door to somewhere otherworldly', moongate, AT_R],
     ['The Elder Tree', 'Every beast, myth and story lives somewhere in its branches', worldtree, AT_R]
   ];
+  KIT.epic = { dimHex: dimHex, colour: colour, part: part, anim: anim, frames: frames, flicker: flicker, bob: bob, drift: drift, sway: sway, raw: raw, light: light, disc: disc, drum: drum, slab: slab, dome: dome, star: star, flame: flame, folk: folk, onLeft: onLeft, onRight: onRight, rot: rot, spin: spin, AT_R: AT_R, AT_L: AT_L };
   return E.map(function (e, a) { return { name: e[0], line: e[1], at: e[3], draw: function (g, dark) { e[2](g, colour(dark), dark, 'ep' + a); } }; });
 })();

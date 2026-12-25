@@ -402,6 +402,7 @@ var ENVS = (function () {
   var BROOK = [[INK, 16], ['#2E4F4A', 12], ['#3C6A60', 6]];
   // props sit where the feature leaves room ('I' frees v = 0, '-' frees u = 0), never on a link;
   // (0.9, 0) stays clear for the secret lots
+  KIT.env = { make: make, P: P, B: B, LINES: LINES, E: E, BUTT: BUTT, square: square, sp: sp, smooth: smooth, fire: fire, gate: gate, FOOT: FOOT, BROOK: BROOK, STONE_PATH: STONE_PATH, LANE_GREEN: LANE_GREEN, WAR: WAR };
   return {
     river: RIVER,
     green: make({ ground: GRASS, speck: '#7DBB52', fringe: [TREE, 1], shape: '-', layers: [[INK, 30], ['#CFA36A', 26], ['#DDB884', 12]], hub: [0, 0, 34, 15],
