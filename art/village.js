@@ -1,7 +1,7 @@
 // Each mastered word is a building level (20 levels); only a complete area lifts the next fog.
 var W = 865, H = 1100, CX = 355, CY = 630, DX = 62, DY = 34, K = DY / DX, Z = 0.92;
 var INK = '#17153B', PAPER = '#FFF9E8', YELLOW = '#FFC72C', BLUE = '#2A3FDB', RED = '#C2361B', MUTED = '#4A4770';
-var GOLD = 'gd', GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084', WATER = '#5DB8EA';
+var GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084', WATER = '#5DB8EA';
 function n1(v) { return Math.round(v * 10) / 10; }
 function gp(u, v) { return [CX + (u - v) * DX, CY + (u + v) * DY]; }
 function hash(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
@@ -10,7 +10,7 @@ function CI(cx, cy, r) { return 'M' + n1(cx - r) + ' ' + n1(cy) + 'a' + r + ' ' 
 // fills from separate calls stay separate paths: in one path a part's outline shows through whatever stands in front of it
 var THIN = { sh: 1, ln: 1, lb: 1, k: 1, p: 1 };
 // pen: local building units -> map pixels
-// a part's q says what damage does to it: 0 the building itself, 1 scenery that stays as it is, 2 trimmings that fall with the building but never crack or turn gold
+// a part's q says what damage does to it: 0 the building itself, 1 scenery that stays as it is, 2 trimmings that fall with the building but never crack
 function pen(ox, oy, s, out) { return { ox: ox, oy: oy, s: s * Z, ops: out || [], lit: '', q: 0, w: 0 }; }
 function add(g, st, d) { var l = g.ops[g.ops.length - 1]; if (l && l.st === st && l.q === g.q && THIN[st]) l.d += d; else g.ops.push({ st: st, d: d, q: g.q }); }
 function tagged(q, fn) { return function (g) { var o = g.q; g.q = o || q; fn.apply(null, arguments); g.q = o; }; }
@@ -279,10 +279,10 @@ function crackSpots(v, R) {
   });
   return out;
 }
-// worn = words broken now: 1 cracks, 2-3 a hole in the roof, 4+ half fallen. gold = words mended.
-function damage(g, body, worn, gold, how) {
+// worn = words broken now: 1 cracks, 2-3 a hole in the roof, 4+ half fallen.
+function damage(g, body, worn, how) {
   how = how || {}; var wear = how.cracks && how;
-  var v = survey(body), s = g.s, b = wear ? spread([].concat.apply([], v.polys)) : v.b, over = [], after = {}, i, cut, sil, inked = '', left = v.own, gone = [], mid = b.x0 + b.w / 2, base = 0;
+  var v = survey(body), s = g.s, b = wear ? spread([].concat.apply([], v.polys)) : v.b, over = [], after = {}, i, cut, sil, left = v.own, gone = [], mid = b.x0 + b.w / 2, base = 0;
   for (i = 0; i < 9; i++) base += Math.max(b.y0 + b.h * 0.7, v.foot(b.x0 + b.w * (i + 0.5) / 9)) / 9; // where it stands, on average: low things out in front do not count
   if (wear) base = b.y1;
   function yc(x) { return worn >= 4 ? b.y0 + (base - b.y0) * (how.cut || 0.5) + (x - mid) * (how.tilt || 0) : -1e9; }
@@ -304,7 +304,7 @@ function damage(g, body, worn, gold, how) {
     var spots = wear ? wear.cracks.map(function (c) { return { x: b.x0 + b.w * c[0], y: b.y0 + b.h * c[1], len: b.h * 0.38 }; }) : crackSpots(v, R), c = '';
     spots.forEach(function (q) {
       var wd = wear ? 4.6 * s : Math.max(2.6, Math.min(4.6 * s, q.len * 0.16)), k;
-      q.len *= more ? 1.15 : 0.75; var d = crack(q, wd, R, more); inked += d;
+      q.len *= more ? 1.15 : 0.75; var d = crack(q, wd, R, more);
       if (wear || q.across) { c += d; return; } // small faces: one crack runs across them all
       for (k = q.f.i; k + 1 < body.length && !body[k + 1].q && v.main.indexOf(k + 1) < 0;) k++; // on its own wall, so whatever stands in front stays in front
       after[k] = (after[k] || []).concat({ st: 'clip', d: [body[q.f.i].d] }, { st: body[q.f.i].st === MUTED ? 'p' : 'k', d: d }, { st: 'end' });
@@ -314,17 +314,10 @@ function damage(g, body, worn, gold, how) {
   if (worn >= 2 && worn < 4 && v.faces[0]) { // a hole through the roof, with broken rafters; through a wall when there is no roof to speak of
     var H0 = holeSpot(v, body, how, wear, b, s), f = H0.f, hx = H0.x, hy = H0.y, rx = H0.rx, ry = H0.ry, holeAt = H0.at, pts = [];
     for (i = 0; i < 9; i++) { var a = i / 9 * Math.PI * 2, k = i % 2 ? 0.6 : 1; pts.push(hx + Math.cos(a) * rx * k, hy + Math.sin(a) * ry * k); }
-    inked += P2(pts) + 'z';
     after[holeAt] = [wear ? sil : { st: 'clip', d: [body[f.i].d] }, { st: body[f.i].st === MUTED && !wear ? 'p' : 'k', d: P2(pts) + 'z' },
       { st: body[f.i].st === MUTED && !wear ? 'k' : 'p', d: P2([hx - rx * 0.9, hy - ry * 0.2, hx - rx * 0.1, hy + ry * 0.3, hx - rx * 0.2, hy + ry * 0.5, hx - rx * 0.95, hy + ry * 0.05]) + 'z' }, { st: 'end' }].concat(after[holeAt] || []);
   }
   var fell = function (j) { return !!cut && (v.main.indexOf(j) >= 0 || !body[j].q && !WET[body[j].st]); };
-  if (gold) mend(g, body, v, b, gold, how, wear, after, base, cut && function (j, x, y) { return gone[j] && body[j].q !== 1 || fell(j) && y < yc(x) + b.h * 0.12; });
-  if (gold) g.gs = g.gs.filter(function (e) { // the night's gold goes where the day's does: under the cracks and hole still open, none on what came down or above the break
-    var j = e.i; delete e.i; e.f += inked;
-    if (fell(j)) e.f += P2(edge.concat([b.x1 + 40, b.y0 - 400, b.x0 - 40, b.y0 - 400])) + 'z';
-    return !(gone[j] && body[j].q !== 1);
-  });
   var open = false; // the building and its trimmings are cut, the scenery round it is not
   body.forEach(function (o, j) {
     if (fell(j) !== open) { g.ops.push(open ? { st: 'end' } : cut); open = !open; }
@@ -342,109 +335,6 @@ function damage(g, body, worn, gold, how) {
     }
   });
   if (open) g.ops.push({ st: 'end' });
-}
-function segDist(x, y, p) { var best = 1e9; for (var i = 0; i + 1 < p.length; i++) { var a = p[i], c = p[i + 1], dx = c[0] - a[0], dy = c[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))); best = Math.min(best, Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy)); } return best; }
-function mendMarks(g, v, body, b, gold, how, wear, base) {
-  var s = g.s, R = rng(n1(g.ox) * 1.37 + n1(g.oy) * 2.71 + Math.round(v.b.w)), more = gold >= 2, m = { cracks: [], hole: null, cut: null };
-  function faceAt(x, y) { // the face under the point, else the nearest wall face across from it
-    return v.faces.filter(function (f) { return inside(f.s, x, y) && v.seen(x, y, f.i); })[0] || v.faces.filter(function (f) { return f.k === 'w' && x > f.b.x0 && x < f.b.x1; }).sort(function (a, c) { return Math.abs((a.b.y0 + a.b.y1) / 2 - y) - Math.abs((c.b.y0 + c.b.y1) / 2 - y); })[0];
-  }
-  var spots = wear ? wear.cracks.map(function (c) { return { x: b.x0 + b.w * c[0], y: b.y0 + b.h * c[1], len: b.h * 0.38 }; }) : crackSpots(v, R);
-  spots.forEach(function (q, j) {
-    var wd = wear ? 4.6 * s : Math.max(2.6, Math.min(4.6 * s, q.len * 0.16)); q.len *= more ? 1.15 : 0.75;
-    var lines = crackLines(q, R, more), f = q.f || faceAt(q.x, q.y - 3);
-    if (j < gold && f) m.cracks.push({ q: q, f: f, wd: wd, lines: lines });
-  });
-  if (gold >= 3 && v.faces[0]) m.hole = holeSpot(v, body, how, wear, b, s);
-  if (gold >= 4) m.cut = function (x) { return b.y0 + (base - b.y0) * (how.cut || 0.5) + (x - b.x0 - b.w / 2) * (how.tilt || 0); }; // where the top broke off
-  return m;
-}
-// each word mended marks the damage it made: 1 the first crack, 2 both cracks, 3 + the hole, 4+ + the break where the top fell
-// g.gs: the same stones for map.js's night layer
-function mend(g, body, v, b, gold, how, wear, after, base, fallen) { // fallen(j, x, y): that point came down with the top
-  var m = mendMarks(g, v, body, b, gold, how, wear, base), s = g.s, shd = [], wide, all, every, bb = [];
-  v.main.forEach(function (k) { if (body[k + 1] && body[k + 1].st === 'sh') shd.push.apply(shd, shapes(body[k + 1].d)); });
-  function foot(f) { return function (x) { return v.foot(Math.max(f.b.x0 + 0.01, Math.min(f.b.x1 - 0.01, x)), [{ p: f.s }]); }; }
-  function ceil(f, x) { for (var y = 1e9, i = 0, j = f.s.length - 1; i < f.s.length; j = i++) { var a = f.s[i], c = f.s[j]; if (a[0] <= x !== c[0] <= x) y = Math.min(y, a[1] + (c[1] - a[1]) * (x - a[0]) / (c[0] - a[0])); } return y; }
-  function near(c, k) { return c.lines.reduce(function (d, l) { return Math.min(d, segDist(k.cx, k.cy, l.p) - c.wd * 0.18 * l.w); }, 1e9); }
-  var lines;
-  function seen(k) { // mostly in sight: nothing drawn later over its middle or its ends, not even a line
-    var w = (k.x1 - k.x) * 0.3;
-    if (!lines) { lines = []; body.forEach(function (o, j) { if (o.st === 'ln') shapes(o.d).forEach(function (q) { lines.push({ j: j, p: q.z ? q.p.concat([q.p[0]]) : q.p }); }); }); }
-    return !(fallen && fallen(k.f.i, k.cx, k.cy)) && v.seen(k.cx, k.cy, k.f.i) && v.seen(k.cx - w, k.cy, k.f.i) && v.seen(k.cx + w, k.cy, k.f.i) && lines.every(function (l) { return l.j < k.f.i || segDist(k.cx, k.cy, l.p) > 2; });
-  }
-  if (m.cut) { // the break's height on each wall, a course along it; none on a wall that stood below it. Above them all: the top course of the tallest
-    var ws = v.faces.filter(function (f) { return f.k === 'w'; }), hw = 3.3 * Math.max(0.8, s), low = 1e9;
-    ws.forEach(function (f) { var ff = foot(f), xm = (f.b.x0 + f.b.x1) / 2; f.tall = ff(xm) - ceil(f, xm); f.zb = ff(xm) - m.cut(xm); low = Math.min(low, f.zb - f.tall); });
-    ws.forEach(function (f) { f.zb = f.zb - f.tall > Math.max(hw, low + hw) ? null : Math.max(hw * 0.5, Math.min(f.tall - hw, f.zb)); });
-  }
-  // loose: a stone whose middle is inside the face, clipped by it
-  function stones(faces, every, loose) { var out = []; faces.forEach(function (f) {
-    var ff = foot(f), hb = (f.k === 'w' ? 3.3 : 3.6) * Math.max(0.8, s), wb = hb * (f.k === 'w' ? 1.9 : 1.5), d = 0.75, top = 0, x, z, r;
-    var H = m.hole && m.hole.f.i === f.i ? m.hole : null, hp = H && shapes(stepped(H, ff, 1, hb * 1.5))[0].p, zb = f.zb;
-    var near = m.cracks.filter(function (c) { return c.f.i === f.i; }).map(function (c) { var e = spread(c.lines); return [e.x0 - hb, e.y0 - hb, e.x1 + hb, e.y1 + hb]; });
-    if (hp) { var e = spread([{ p: hp }]); near.push([e.x0, e.y0, e.x1, e.y1]); }
-    if (!every && !near.length && zb == null) return;
-    for (x = f.b.x0; x <= f.b.x1; x += 2) top = Math.max(top, ff(x) - f.b.y0);
-    for (z = 0, r = 0; z < top + hb; z += hb, r++) for (x = f.b.x0 - wb + (r % 2) * wb / 2; x < f.b.x1; x += wb) {
-      var x1 = x + wb, y0 = ff(x) - z, y1 = ff(x1) - z, k = { f: f, hb: hb, x: x, x1: x1, y0: y0, y1: y1, cx: x + wb / 2, cy: (y0 + y1) / 2 - hb / 2 };
-      var band = zb != null && Math.abs(ff(k.cx) - k.cy - zb + (hash(Math.round(k.cx), 7) - 0.5) * hb) < hb * 0.75;
-      if (!every && !band && !near.some(function (q) { return k.cx > q[0] && k.cx < q[2] && k.cy > q[1] && k.cy < q[3]; })) continue;
-      if (Math.abs(y1 - y0) > wb * 0.65) continue; // none where a round wall turns away out of sight
-      if (loose ? !inside(f.s, k.cx, k.cy) : !inside(f.s, x + d, y0 - d) || !inside(f.s, x1 - d, y1 - d) || !inside(f.s, x1 - d, y1 - hb + d) || !inside(f.s, x + d, y0 - hb + d)) continue;
-      k.hit = band || (hp && inside(hp, k.cx, k.cy)); k.loose = loose; out.push(k);
-    }
-  }); return out; }
-  all = stones(v.faces);
-  m.cracks.forEach(function (c) { // along the crack; when that shows fewer than 5 stones, the stones in sight nearest it
-    var mine = all.filter(function (k) { return k.f.i === c.f.i && near(c, k) < k.hb * 0.38; }), more = 5;
-    mine.forEach(function (k) { k.hit = 1; if (more > 0 && seen(k)) more--; });
-    function take() { all.filter(function (k) { return !k.hit; }).map(function (k) { return [near(c, k) + (k.f.i === c.f.i ? 0 : 6 * s), k]; }).sort(function (p, q) { return p[0] - q[0]; })
-      .some(function (p) { if (seen(p[1])) { p[1].hit = 1; more--; } return !more; }); }
-    if (more > 0 && !every) { every = 1; all = all.filter(function (k) { return k.hit; }).concat(stones(v.faces, 1)); take(); }
-    if (more > 0 && every < 2) { every = 2; all = all.concat(stones(v.faces, 1, 1).filter(function (k) { return !k.hit; })); take(); } // small faces: stones cut by the face's edge
-    if (more > 0 && !wide) { // a building that is mostly its scenery (a tub on a washing line): mend that too
-      wide = survey(body.map(function (o) { return o.q === 1 ? { st: o.st, d: o.d, k: o.k, q: 0 } : o; })).faces.filter(function (f) { return v.main.indexOf(f.i) < 0; });
-      all = all.concat(stones(wide, 1, 1)); take();
-    }
-    if (more > 0) v.faces.concat(wide).filter(function (f) { var x = (f.b.x0 + f.b.x1) / 2, y = (f.b.y0 + f.b.y1) / 2; return !f.whole && v.seen(x, y, f.i) && !(fallen && fallen(f.i, x, y)); }) // pieces too small to hold a stone: the piece itself, laid again in gold
-      .sort(function (a, q) { return segDist((a.b.x0 + a.b.x1) / 2, (a.b.y0 + a.b.y1) / 2, c.lines[0].p) - segDist((q.b.x0 + q.b.x1) / 2, (q.b.y0 + q.b.y1) / 2, c.lines[0].p); })
-      .some(function (f) { f.whole = 1; more -= 2; return more <= 0; });
-  });
-  g.gs = g.gs || [];
-  v.faces.concat(wide || []).forEach(function (f) {
-    var ink = '', t = ['', '', ''], night = ['', ''], e = 0.6, d = 0.75, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, clip = null;
-    all.forEach(function (k) {
-      if (k.f !== f || !k.hit) return;
-      if (k.loose) clip = { st: 'clip', d: [P2([].concat.apply([], f.s)) + 'z'] };
-      var gd = P2([k.x + d, k.y0 - d, k.x1 - d, k.y1 - d, k.x1 - d, k.y1 - k.hb + d, k.x + d, k.y0 - k.hb + d]) + 'z';
-      ink += P2([k.x - e, k.y0 + e, k.x1 + e, k.y1 + e, k.x1 + e, k.y1 - k.hb - e, k.x - e, k.y0 - k.hb - e]) + 'z';
-      var h = hash(Math.round(k.cx * 3), Math.round(k.cy * 3)); t[h < 0.25 ? 1 : h > 0.78 ? 2 : 0] += gd; // three tones, so each stone reads as one
-      night[shd.some(function (q) { return inside(q.p, k.cx, k.cy); }) ? 1 : 0] += gd; // its face's shaded side stays darker at night
-      x0 = Math.min(x0, k.x); x1 = Math.max(x1, k.x1); y0 = Math.min(y0, k.y0 - k.hb, k.y1 - k.hb); y1 = Math.max(y1, k.y0, k.y1);
-    });
-    var w = f.whole && P2([].concat.apply([], f.s)) + 'z', thin = w && Math.min(f.b.w, f.b.h) <= 4; // thin: its outline is all that shows, so the outline turns gold
-    if (w) { if (!thin) { t[0] += w; ink += w; } night[0] += w; x0 = f.b.x0; y0 = f.b.y0; x1 = f.b.x1; y1 = f.b.y1; }
-    if (!ink && !w) return;
-    after[f.i] = (clip ? [clip] : []).concat([{ st: 'k', d: ink, au: 1 }, { st: GOLD, d: t[0], au: 1 }, { st: 'gl', d: t[1], au: 1 }, { st: 'gk', d: t[2], au: 1 }].filter(function (o) { return o.d; }), clip ? [{ st: 'end' }] : [], w ? [{ st: thin ? 'gw' : 'ln', d: w, au: 1 }] : [], after[f.i] || []);
-    for (var j = f.i + 1, front = '', lines = ''; j < body.length; j++) { // at night: whatever is drawn after the face and over its stones stays on top, lines too
-      var ln = body[j].st === 'ln' || body[j].st === 'lb';
-      if (!ln && (!SOLID(body[j].st) || !v.polys[j].length)) continue;
-      var q = bb[j] || (bb[j] = spread(ln ? shapes(body[j].d) : v.polys[j]));
-      if (q.x0 < x1 + 2 && q.x1 > x0 - 2 && q.y0 < y1 + 2 && q.y1 > y0 - 2) if (ln) lines += body[j].d; else front += body[j].d;
-    }
-    g.gs.push({ i: f.i, d: night[0], sh: night[1], f: front, l: lines, c: clip && clip.d[0] });
-  });
-}
-function stepped(H, ff, k, h) {
-  var zc = ff(H.x) - H.y, rz = H.ry * k, rx = H.rx * k, n = Math.max(2, Math.round(2 * rz / h)), L = [], Rt = [], i;
-  for (i = 0; i < n; i++) {
-    var z0 = zc - rz + i * 2 * rz / n, z1 = z0 + 2 * rz / n, t = ((z0 + z1) / 2 - zc) / rz, w = rx * Math.sqrt(Math.max(0.12, 1 - t * t)) * (0.85 + 0.3 * hash(i, H.x));
-    var a = H.x - w * (0.85 + 0.3 * hash(H.y, i)), c = H.x + w;
-    Rt.push(c, ff(c) - z0, c, ff(c) - z1); L.unshift(a, ff(a) - z1, a, ff(a) - z0);
-  }
-  for (i = 0; i < L.length; i += 4) { var tmp = [L[i], L[i + 1]]; L[i] = L[i + 2]; L[i + 1] = L[i + 3]; L[i + 2] = tmp[0]; L[i + 3] = tmp[1]; }
-  return P2(Rt.concat(L)) + 'z';
 }
 function holeSpot(v, body, how, wear, b, s) {
   var big = v.faces[0].area, roof = function (k, m) { return v.faces.filter(function (q) { return q.k === k && q.area > big * m; })[0]; }, f = !how.wall && (roof('r', 0.12) || roof('t', 0.35)) || v.faces.filter(function (q) { return q.k !== 't'; })[0] || v.faces[0], hx, hy, rx, ry, holeAt;
@@ -604,16 +494,16 @@ var LAMP = {
 function lampAt(gid, T) { var p = LAMP[gid]; return p ? (p[0] && p[0].length ? p[T - 1] : p) : T > 3 ? [-22, 11] : [-28, 4]; }
 function plain(g, T, R, lit) { var a = 11 + 2 * T, h = 12 + 4 * T, b = [0, 0, a, a]; box(g, 0, 0, a, a, h, PAPER); wl(g, b, 0.5, 0, 6, 10); wr(g, b, 0.5, 5, 6, 7, lit); gable(g, 0, 0, a, a, h, 9, R, PAPER, 3); }
 // groupId picks the family's own building (buildings.js), which sizes its own landmark; without one, type picks a kit shape
-function drawPlot(g, type, sec, lv, lit, worn, groupId, gold) {
+function drawPlot(g, type, sec, lv, lit, worn, groupId) {
   var T = lv >= 10 ? 3 : lv >= 5 ? 2 : 1, s0 = g.s, s1 = lv >= 15 ? s0 * 1.14 : s0, ox = g.ox, oy = g.oy, out = g.ops;
-  if (worn || gold) { g.ops = []; g.w = worn >= 4 ? 4 : worn > 1 ? 2 : worn; if (worn >= 4) lit = false; }
+  if (worn) { g.ops = []; g.w = worn >= 4 ? 4 : worn > 1 ? 2 : worn; if (worn >= 4) lit = false; }
   var own = BUILD[groupId] || (groupId && plain);
   if (own) { own(g, lv >= 15 ? 4 : T, ROOF[sec], true); g.ox = ox; g.oy = oy; s1 = s0; }
   var lp = LAMP[groupId] && lampAt(groupId, lv >= 15 ? 4 : T);
   if (!g.lit && g.w < 4) g.lit = g.dim || (!lp && wallWin(g)) || (g.lamp && !lp ? (add(g, 'ln', g.lamp[0]), add(g, YELLOW, g.lamp[1]), g.lamp[1]) : post(g, lp || lampAt('', lv >= 15 ? 4 : T)));
   if (!lit) g.lit = g.w < 4 && g.on || ''; // g.on: what shines every night, unless the building has fallen
   g.s = s1; if (lv >= 15) { var fl = FLAGS[groupId] || [-40, 2]; flag(g, fl[0], fl[1]); }
-  if (g.ops !== out) { var body = g.ops; g.ops = out; damage(g, body, worn, gold, (T > 1 || groupId !== 'grex') && WEAR[groupId]); g.w = 0; }
+  if (g.ops !== out) { var body = g.ops; g.ops = out; damage(g, body, worn, (T > 1 || groupId !== 'grex') && WEAR[groupId]); g.w = 0; }
   g.s = s0;
 }
 // bounds of drawn ops, counting curve control points and arc radii, so it errs on the large side
@@ -638,7 +528,7 @@ function opsBox(ops) {
 function familyLandmarkPicture(gid, d) {
   var a = 0; d = d || {}; AREA_GROUPS.forEach(function (gs, i) { if (gs.indexOf(gid) >= 0) a = i; });
   var vb = (d.vb || '0 0 300 128').split(' ').map(Number), P = 3, s = 1.45, ox = 150, oy = 100, ops, b, k;
-  function draw() { ops = []; drawPlot(pen(ox, oy, s, ops), '', AREAS[a].sec, d.lv || 15, false, d.worn || 0, gid, d.gold || 0); b = opsBox(ops); }
+  function draw() { ops = []; drawPlot(pen(ox, oy, s, ops), '', AREAS[a].sec, d.lv || 15, false, d.worn || 0, gid); b = opsBox(ops); }
   for (k = 0, draw(); k < 3; k++) { var f = Math.min((vb[2] - 2 * P) / (b.x1 - b.x0), (vb[3] - 2 * P) / (b.y1 - b.y0)); if (f >= 1) break; s *= f * 0.99; draw(); }
   var dx = Math.max(0, vb[0] + P - b.x0) + Math.min(0, vb[0] + vb[2] - P - b.x1), dy = Math.max(0, vb[1] + P - b.y0) + Math.min(0, vb[1] + vb[3] - P - b.y1);
   if (dx || dy) { ox += dx; oy += dy; draw(); }
@@ -652,10 +542,10 @@ var LAND = {
   harbour: [tree, rock, null, function (g) { pier(g); g.ox += 22; g.oy += 6; boat(g); }],
   cliffs: [function (g) { g.s *= 1.5; rock(g); }, function (g) { g.s *= 1.8; rock(g); }, function (g) { tree(g, true); }, rock]
 };
-// a building's paint as a 3px grid of covered points: 2 where a roof is the topmost part, else 1. Gold stones (au) lie on their own face and add none
+// a building's paint as a 3px grid of covered points: 2 where a roof is the topmost part, else 1
 function paintGrid(ops) {
   var sh = [], b = opsBox(ops), S = 3, r, i, j;
-  ops.forEach(function (o) { if (typeof o.d === 'string' && SOLID(o.st) && !o.au) shapes(o.d).forEach(function (s) { sh.unshift({ p: s.p, b: spread([s]), v: o.k === 'r' || o.k === 't' ? 2 : 1 }); }); });
+  ops.forEach(function (o) { if (typeof o.d === 'string' && SOLID(o.st)) shapes(o.d).forEach(function (s) { sh.unshift({ p: s.p, b: spread([s]), v: o.k === 'r' || o.k === 't' ? 2 : 1 }); }); });
   r = { x0: b.x0, y0: b.y0, w: Math.max(0, Math.ceil((b.x1 - b.x0) / S) + 1), h: Math.max(0, Math.ceil((b.y1 - b.y0) / S) + 1), S: S, top: b.y0 };
   r.bits = new Uint8Array(r.w * r.h);
   for (j = 0; j < r.h; j++) for (i = 0; i < r.w; i++) {
@@ -932,7 +822,7 @@ function hangOps(b, t) {
     { st: 'p', d: para(b.x, b.y, b.w, b.h, b.k) }, { st: 'k', d: digits(t, b.x, b.y + CAP * FS / 2, FS, b.k) }];
 }
 
-// st: { done: areas complete, open: areas in the order their fog lifted (default 0, 1, 2...), cur: [levels of the 5 buildings in the area being built], fresh: {k: 1}, jump: k, worn/gold: {id: n}, alive, lift,
+// st: { done: areas complete, open: areas in the order their fog lifted (default 0, 1, 2...), cur: [levels of the 5 buildings in the area being built], fresh: {k: 1}, jump: k, worn: {id: n}, alive, lift,
 //   sign: {id: [number, board colour, text colour]} }
 function hamlet(st) {
   function gid(a, k) { var t = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : st.groups; return t ? t[a][k] : ''; }
@@ -983,8 +873,7 @@ function hamlet(st) {
     A.plots.forEach(function (P, k) {
       var o = PLOT[(PLOT_AT[a] || [0, 1, 2, 3, 4])[k]], q = gp(cu + o[0], cv + o[1]), id = a + '-' + k, lv = st.lv ? st.lv[a][k] : rank < done ? 20 : cur[k] || 0, fresh = !!(st.fresh && (st.fresh[id] || (rank === done && st.fresh[k])));
       var isLit = lv > 0 && (st.lit ? !!st.lit[id] : fresh || (rank < done && (a + k) % 3 === 0)), worn = (st.worn && st.worn[id]) || 0;
-      var gold = (st.gold && st.gold[id]) || 0;
-      function draw(g) { drawPlot(g, P.type, A.sec, lv, isLit, worn, gid(a, k), gold); }
+      function draw(g) { drawPlot(g, P.type, A.sec, lv, isLit, worn, gid(a, k)); }
       sum += lv;
       var tk = things.length, r0 = rise.length;
       if (lv > 0) {
@@ -1064,13 +953,13 @@ function hamlet(st) {
     if (t.own) { t.own.paint = paintGrid(mine); t.own.girth = girthOf(mine, t.x, t.y); t.own.end = ops.length; t.own.holes = g.holes; t.own.boxes = g.boxes; t.own.cyls = g.cyls; t.own.di = depth.length; }
     if (last && l0 && last.d.length > l0 && SOLID(last.st)) body += last.d.slice(l0);
     for (var j = n0; j < ops.length; j++) if (SOLID(ops[j].st)) body += ops[j].d;
-    depth.push({ x: t.x, y: t.y, lit: g.lit, body: body, gs: g.gs });
+    depth.push({ x: t.x, y: t.y, lit: g.lit, body: body });
     if (t.own) t.own.body = body;
   });
   if (st.sign) {
     // where the signs go depends only on what is drawn and where the fog is, not on the numbers, lit windows or the hour
     var size = drawn.reduce(function (n, t) { return t.ops.reduce(function (m, o) { return m + (typeof o.d === 'string' ? o.d.length : 0); }, n + 1); }, 0); // what the signs keep clear of
-    var pkey = JSON.stringify([done, open, !!st.alive, size, plots.map(function (p) { var s = st.sign[p.id]; return [p.group, p.n, p.worn, (st.gold && st.gold[p.id]) || 0, s ? s[0].length : -1]; })]);
+    var pkey = JSON.stringify([done, open, !!st.alive, size, plots.map(function (p) { var s = st.sign[p.id]; return [p.group, p.n, p.worn, s ? s[0].length : -1]; })]);
     var placed = PLACED.get(pkey);
     if (!placed) {
       plots.forEach(function (p, i) { if (p.rops) drawn.push({ own: i, ops: p.rops }); });
@@ -1097,7 +986,6 @@ function hamlet(st) {
       if (!s || !b) return;
       p.sign = Object.assign({}, b);
       p.body = (p.body || '') + b.d; // the tap outline goes with the building's, so what stands in front still wins
-      if (p.di != null) (depth[p.di].gs || []).forEach(function (e) { e.f += b.d; }); // the night's gold stays under its sign
       var o = hangOps(b, s[0]);
       if (p.risen) rise.push.apply(rise, o); else ops.splice.apply(ops, [p.end, 0].concat(o));
       plots.forEach(function (q) { if (q.end > p.end) q.end += o.length; });
@@ -1154,14 +1042,12 @@ function hamlet(st) {
   return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, ways: ways, posts: lp, land: land, ripple: ripple, clouds: clouds,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all, isle: isle, vb: VB };
 }
-function SOLID(st) { return st !== 'sh' && st !== 'ln' && st !== 'lb' && st !== 'gw' && st !== 'clip' && st !== 'end' && st !== 'raw'; }
+function SOLID(st) { return st !== 'sh' && st !== 'ln' && st !== 'lb' && st !== 'clip' && st !== 'end' && st !== 'raw'; }
 function sty(st) {
   if (st === 'sh') return [INK, 0.16, 'none'];
   if (st === 'ln') return ['none', 1, INK];
   if (st === 'lb') return ['none', 1, BLUE];
   if (st === 'k') return [INK, 1, 'none'];
   if (st === 'p') return [PAPER, 1, 'none'];
-  if (st === GOLD) return ['#F2A100', 1, 'none']; // deeper than the yellow roofs, so it shows on them
-  if (st === 'gl') return ['#FFCF4D', 1, 'none']; if (st === 'gk') return ['#D98A00', 1, 'none']; if (st === 'gw') return ['none', 1, '#F2A100'];
   return [st, 1, INK];
 }

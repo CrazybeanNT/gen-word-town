@@ -769,7 +769,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.strictEqual(clockMin(new Date(2026, 0, 1, 18, 45)), 1125);
   });
   test('day and night: each drawn thing keeps its own lit parts and body, back to front, for the night glow mask', () => {
-    const v = Art.hamlet({ done: 1, groups: data.areas, lv: data.areas.map(a => a.map(() => 20)), lit: { '0-0': 1, '0-1': 1, '0-3': 1, '0-4': 1 }, gold: { '0-3': 2 } });
+    const v = Art.hamlet({ done: 1, groups: data.areas, lv: data.areas.map(a => a.map(() => 20)), lit: { '0-0': 1, '0-1': 1, '0-3': 1, '0-4': 1 } });
     assert.ok(v.depth.every((t, i) => !i || t.y >= v.depth[i - 1].y));
     assert.strictEqual(v.depth.map(t => t.lit).join(''), v.lit);
     assert.ok(v.depth.filter(t => t.lit).length >= 2 && v.depth.every(t => !t.lit || t.body));
@@ -1015,10 +1015,10 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const bad = new Set(), reach = {}, inside = Art.inside, sign = allSigns('12');
     const frames = (css, id) => { const at = css.indexOf('@keyframes ' + id + '{'); return [...css.slice(at + id.length + 12, css.indexOf('}}', at) + 1).matchAll(/([\d.]+)%\{transform:([^}]*)\}/g)].map(m => [+m[1], m[2]]); };
     const first = l => Art.AREAS.map((_, a) => a ? [0, 0, 0, 0, 0] : l), all = n => [n, n, n, n, n];
-    const stages = [['empty', all(0)], ['one', [0, 0, 1, 0, 0]], ['some', [5, 0, 0, 15, 10]], ...[1, 5, 10, 15, 20].map(n => ['level ' + n, all(n)]), ['cracked', all(10), { worn: 2 }], ['fallen', all(5), { worn: 4 }], ['mended', all(15), { gold: 2 }],
+    const stages = [['empty', all(0)], ['one', [0, 0, 1, 0, 0]], ['some', [5, 0, 0, 15, 10]], ...[1, 5, 10, 15, 20].map(n => ['level ' + n, all(n)]), ['cracked', all(10), { worn: 2 }], ['fallen', all(5), { worn: 4 }],
       ['epic', all(10), { epics: { 0: 'lit' } }], ['next, grown', all(20), { done: 1, epics: { 0: 'lit' } }], ['next', all(10), { done: 1, epics: { 0: 'dark' } }], ['grown', all(20), { done: 6, epics: { 0: 'lit' } }], ['open', all(10), { done: 20 }]];
     for (const [name, lv, o = {}] of stages) {
-      const each = n => Object.fromEntries([0, 1, 2, 3, 4].map(k => ['0-' + k, n])), st = { done: o.done || 0, cur: o.done ? all(0) : lv, lv: first(lv), sign, epics: o.epics, worn: o.worn && each(o.worn), gold: o.gold && each(o.gold) };
+      const each = n => Object.fromEntries([0, 1, 2, 3, 4].map(k => ['0-' + k, n])), st = { done: o.done || 0, cur: o.done ? all(0) : lv, lv: first(lv), sign, epics: o.epics, worn: o.worn && each(o.worn) };
       const v = Art.hamlet(st), css = v.env.slice(v.env.lastIndexOf('<style>')), [cx, cy] = centre(0), T = +/fl0_0p ([\d.]+)s linear/.exec(css)[1], ways = [], fail = w => bad.add(name + ': ' + w);
       if (!o.done) assert.ok(!v.env.includes('animateMotion'), 'nothing slides along the lane');
       assert.strictEqual(css, Art.hamlet(st).env.slice(v.env.lastIndexOf('<style>')), 'a redraw keeps their way');
@@ -1052,10 +1052,10 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual([...bad].slice(0, 12), []);
     assert.ok(reach.empty > 180 && reach['level 5'] > 140 && reach['level 10'] > 120, 'they cross the area: ' + JSON.stringify(reach));
   });
-  test('village: damaged and mended buildings draw at every level without error', () => {
-    for (const L of [1, 5, 10, 15, 20]) for (const n of [1, 2, 4]) for (const key of ['worn', 'gold']) {
+  test('village: damaged buildings draw at every level without error', () => {
+    for (const L of [1, 5, 10, 15, 20]) for (const n of [1, 2, 4]) {
       const m = {}; Art.AREAS.forEach((_, a) => [0, 1, 2, 3, 4].forEach(k => { m[a + '-' + k] = n; }));
-      const st = { done: 20, lv: Art.AREAS.map(() => [L, L, L, L, L]), worn: m }; st[key] = m;
+      const st = { done: 20, lv: Art.AREAS.map(() => [L, L, L, L, L]), worn: m };
       assert.strictEqual(Art.hamlet(st).plots.length, 100);
     }
   });
@@ -1303,23 +1303,15 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       const [c1, c2, c3, c4, c9] = [1, 2, 3, 4, 9].map(worn => pic(g, { worn }));
       assert.ok(c1 !== pic(g, {}) && c1 !== c2 && c2 === c3 && c3 !== c4 && c4 === c9, g);
       assert.ok(c4.includes('<clipPath'), g); // the fallen half is cut away, the rest stays
-      for (const lv of [3, 8, 12, 20]) for (const d of [{ worn: 1 }, { worn: 2 }, { worn: 4 }, { gold: 4 }]) assert.ok(!/NaN|undefined|Infinity|\de\d/.test(pic(g, Object.assign({ lv }, d))), g + lv); // sound at every size
-      const GOLD = /"#(F2A100|FFCF4D|D98A00)"/g, gold = (lv, k, worn) => (pic(g, { lv, gold: k, worn }).match(GOLD) || []).length;
-      for (const lv of [1, 2, 3, 5, 7, 12, 20]) {
-        assert.strictEqual(gold(lv, 0), 0, g + lv); // never mended: no gold
-        assert.ok(gold(lv, 1) >= 1 && gold(lv, 5) >= gold(lv, 1), g + lv); // gold from the first mend, more with more
-      }
-      assert.ok(gold(20, 2, 5) >= 1, g); // fallen, its mends show on what still stands
+      for (const lv of [3, 8, 12, 20]) for (const d of [{ worn: 1 }, { worn: 2 }, { worn: 4 }]) assert.ok(!/NaN|undefined|Infinity|\de\d/.test(pic(g, Object.assign({ lv }, d))), g + lv); // sound at every size
     }
     const st = store.blank(); masterAll(st, areaWords(0)); V.updateAreas(st, data, T);
     areaWords(0).forEach(w => one(st, w, false, T + 30));
     assert.strictEqual(V.updateAreas(st, data, T + 30).length, 0);
     assert.strictEqual(st.areasDone, 1);
     assert.ok(V.villageState(st, data, T + 30).b[0].every(b => b.level === 20 && b.worn === b.size));
-    const all = Art.hamlet({ done: 1, groups: data.areas, lv: data.areas.map(a => a.map(() => 20)), worn: { '0-0': 1, '0-1': 3, '0-2': 5 }, gold: { '0-3': 2 } });
+    const all = Art.hamlet({ done: 1, groups: data.areas, lv: data.areas.map(a => a.map(() => 20)), worn: { '0-0': 1, '0-1': 3, '0-2': 5 } });
     assert.strictEqual(all.plots.filter(p => p.a === 0 && p.built).length, 5);
-    const gs = all.depth.filter(t => t.gs && t.gs.length); // at night only the mended one keeps a gold sheen
-    assert.ok(gs.length === 1 && gs[0].gs.every(e => e.d || e.sh));
     assert.ok(!Art.opsSvg(all.ops).includes('undefined'));
   });
   test('cracks: every building cracks its own way, and more broken words crack it further', () => {
@@ -1345,7 +1337,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.strictEqual(run.repair, g0);
     assert.strictEqual(Tn.fixHtml(store.blank(), data, g0, T), '');
   });
-  test('cracks: a right answer mends a broken word at once with gold, even the day it broke; it comes back the next day as a check, and a miss there cracks it again', () => {
+  test('cracks: a right answer mends a broken word at once, even the day it broke; it comes back the next day as a check, and a miss there cracks it again', () => {
     const st = store.blank(); masterAll(st, bw); const d = T + 30; one(st, bw[0], false, d);
     const r = st.words[bw[0].w], f0 = JSON.stringify(r.f), run = S.startRepair(st, data, g0, d, seeded(3));
     assert.deepStrictEqual(run.items.map(i => i.w), [bw[0].w]);
@@ -1371,13 +1363,13 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     S.answerItem(run, st, true);
     assert.deepStrictEqual([st.words[bw[0].w].rl, run.items[run.i].bld], [1, undefined]);
   });
-  test('cracks: mended cracks stay gold for good and the building lists words lost and won back', () => {
+  test('cracks: the building lists words lost and won back', () => {
     const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30); one(st, bw[0], true, T + 31); one(st, bw[0], true, T + 32);
-    assert.deepStrictEqual([V.buildingInfo(st, data, g0, T + 40).gold, V.buildingInfo(st, data, g0, T + 40).worn], [1, 0]);
+    assert.strictEqual(V.buildingInfo(st, data, g0, T + 40).worn, 0);
     assert.ok(Tn.fixHtml(st, data, g0, T + 40).includes('Won back</b> ' + bw[0].w));
     one(st, bw[0], false, T + 50);
-    const b = V.buildingInfo(st, data, g0, T + 50);
-    assert.deepStrictEqual([b.gold, b.worn], [1, 1]);
+    assert.strictEqual(V.buildingInfo(st, data, g0, T + 50).worn, 1);
+    assert.ok(Tn.fixHtml(st, data, g0, T + 50).includes('Won back</b> ' + bw[0].w));
   });
   test('cracks: a mended word with low stability keeps the level and counts for its area; a broken one still counts', () => {
     const st = store.blank(), a0 = areaWords(0), need = V.needOf(0, a0.length);
@@ -1425,7 +1417,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const none = repair(() => false);
     assert.ok(none.html.includes('Not mended yet') && none.html.includes('Still broken'));
     const all = repair(() => true);
-    assert.ok(all.html.includes('Mended with gold') && !all.html.includes('Still broken') && all.html.includes(half.order[1]));
+    assert.ok(all.html.includes('>Mended<') && !all.html.includes('Still broken') && all.html.includes(half.order[1]));
     // a normal session still ends on the area being built
     const run = S.startRun(st, data, T + 32, seeded(1)); S.answerItem(run, st, true);
     assert.deepStrictEqual([S.finish(run, st, data, T + 32).area, S.finish(run, st, data, T + 32).repair], [1, null]);
@@ -1477,8 +1469,8 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       const run = S.startRun(st, data, T + 31, seeded(3), [{ w: bw[0].w, type: 'gap' }, { w: bw[2].w, type: 'gap' }]), ctx = { run, data, state: st };
       const card = () => { Pl.render(ctx); S.answerItem(run, st, true); Object.assign(run.items[run.i], { phase: 'done', ok: true, pick: run.items[run.i].w }); return Pl.render(ctx); };
       const first = card(); run.i++; const second = card();
-      assert.ok(first.includes('is mended · 1 left') && !first.includes('mended with gold'));
-      assert.ok(second.includes('is mended with gold'));
+      assert.ok(first.includes('is mended · 1 left'));
+      assert.ok(/Your [^<]* is mended</.test(second));
     } finally { globalThis.fetch = f0; }
   });
   test('cracks: old saves load; a broken word, even one half way through the old two-day repair (rp), is damaged and one repair round mends it', () => {
@@ -1886,8 +1878,27 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       const home = Hm.render({ state: st, data, today: meta.day });
       assert.strictEqual(/Word Town<\/span>\s*<span[^>]*>([^<]*)</.exec(home)[1], meta.where, k);
       const s = Mp.scene(st, data, meta.day);
-      assert.strictEqual(s.v.isle, 0); assert.strictEqual(drawn(s.v), meta.scene, k + ': the town is drawn as v39 drew it');
+      assert.strictEqual(s.v.isle, 0); assert.strictEqual(drawn(s.v), meta.scene, k + ': the town is drawn as v39 drew it, its mended buildings as whole ones');
       assert.ok(!/Sail/.test(Tn.render({ state: st, data, today: meta.day })), 'no way across yet');
+    }
+  });
+  test('old saves: a building an older version mended in gold draws as one never damaged, on both islands', () => {
+    const { save, meta } = fx.saves.all, st = store.load(mem(save)), never = JSON.parse(save), rec = (s, w) => s.words[w.w] || {};
+    const gilt = data.groups.map(g => g.id).filter(g => data.byGroup[g].some(w => rec(st, w).gold) && !data.byGroup[g].some(w => rec(st, w).rl));
+    assert.ok(gilt.length > 5, 'the save holds mended buildings');
+    for (const w in never.words) delete never.words[w].gold;
+    for (const g of gilt) {
+      const b = V.buildingInfo(st, data, g, meta.day);
+      assert.deepStrictEqual(b, V.buildingInfo(never, data, g, meta.day), g);
+      assert.strictEqual(Art.familyLandmarkPicture(g, { lv: b.level, worn: b.worn, gold: 3 }), Art.familyLandmarkPicture(g, { lv: b.level }), g);
+      const ids = d => Art.familyLandmarkPicture(g, d).replace(/wtc\d+/g, 'id'); // each drawing numbers its own clip paths
+      assert.strictEqual(ids({ lv: b.level, worn: 2, gold: 3 }), ids({ lv: b.level, worn: 2 }), g + ', broken again');
+    }
+    assert.strictEqual(drawn(Mp.scene(st, data, meta.day).v), drawn(Mp.scene(never, data, meta.day).v));
+    const every = Object.fromEntries(data40.areas.flatMap((a, i) => a.map((g, k) => [i + '-' + k, 3])));
+    for (const isle of [0, 1]) {
+      const town = { isle, done: 40, open: [...Array(40).keys()], groups: data40.areas };
+      assert.strictEqual(sha(Art.hamlet(Object.assign({ gold: every }, town))), sha(Art.hamlet(town)), 'island ' + (isle + 1));
     }
   });
   test('old saves: a hand-written save of the v39 shape loads with every field kept, and plays on', () => {
@@ -1909,7 +1920,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual([Art.AREA_GROUPS.slice(0, ISLE), data.areas, data40.areas.slice(0, ISLE)], [fx.groups, fx.groups, fx.groups]);
     const open = [0, 3, 1, 4, 2, 7, 13, 6, 5, 9, 8, 12, 10, 11, 14, 15, 16, 17, 18, 19], groups = fx.groups;
     const sts = { fresh: {}, cur: { done: 0, cur: [20, 12, 7, 3, 1], groups }, done5: { done: 5, open, cur: [20, 15, 10, 5, 0], groups, alive: true }, done20: { done: 20, groups },
-      worn: { done: 12, open, groups, worn: { '0-0': 1, '3-2': 3, '4-4': 5 }, gold: { '1-1': 2 }, epics: { 0: 'lit', 3: 'dark' }, alive: true } };
+      worn: { done: 12, open, groups, worn: { '0-0': 1, '3-2': 3, '4-4': 5 }, epics: { 0: 'lit', 3: 'dark' }, alive: true } };
     for (const k in sts) assert.strictEqual(drawn(Art.hamlet(sts[k])), fx.draw[k], k);
     for (const k of ['mid', 'all']) assert.strictEqual(drawn(Mp.scene(store.load(mem(fx.saves[k].save)), data40, fx.saves[k].meta.day).v), fx.saves[k].meta.scene, k + ' with the second island loaded');
   });

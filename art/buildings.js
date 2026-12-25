@@ -63,7 +63,7 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
   function pflag(g, x, y, h, col) { ln(g, [x, y, x, y - h]); add(g, col, pg(g, [x, y - h, x + 11, y - h + 3.5, x, y - h + 7])); }
   function sp(name, sc, cap, extra) { return function (g, T, R, lit) { if (T > 3) plinth(g, 22, 5); g.s *= sc[T - 1]; SPECIAL[name](g, Math.min(T, cap), R, lit); if (T > 3) extra(g, R, lit); }; }
 
-  // see pen(): what damage leaves alone (1), and what falls but never cracks or turns gold (2)
+  // see pen(): what damage leaves alone (1), and what falls but never cracks (2)
   plinth = tagged(1, plinth); crowd = tagged(1, crowd); sheep = tagged(1, sheep); lion = tagged(1, lion); books = tagged(1, books); washline = tagged(1, washline); tub = tagged(1, tub); stones = tagged(1, stones); logs = tagged(1, logs); axe = tagged(1, axe); swan = tagged(1, swan); easel = tagged(1, easel); camel = tagged(1, camel); cactus = tagged(1, cactus); tr = tagged(1, tr); parasol = tagged(1, parasol);
   smoke = tagged(2, smoke); flame = tagged(2, flame); pflag = tagged(2, pflag); doves = tagged(2, doves); cloud = tagged(2, cloud); fish = tagged(2, fish); stork = tagged(2, stork); bubble = tagged(2, bubble); cannon = tagged(2, cannon); lantern = tagged(2, lantern); brazier = tagged(2, brazier); cross = tagged(2, cross); bagel = tagged(2, bagel); scales = tagged(2, scales); orrery = tagged(2, orrery); globe = tagged(2, globe); star = tagged(2, star); qmark = tagged(2, qmark); gear = tagged(2, gear); badge = tagged(2, badge); palette = tagged(2, palette); heart = tagged(2, heart); crown = tagged(2, crown); onion = tagged(2, onion); knife = tagged(2, knife); sword = tagged(2, sword); anvil = tagged(2, anvil); bolt = tagged(2, bolt); horn = tagged(2, horn); face = tagged(2, face); flask = tagged(2, flask); mirror = tagged(2, mirror); scroll = tagged(2, scroll); owl = tagged(2, owl);
   def('loqui', 'radio mast', sp('radio', [0.82, 0.92, 1, 1.02], 4, function (g) {
@@ -1287,7 +1287,7 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
   }));
   def('caed', 'hewn stockade', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     axe(g, 18, 18); at(g, -24, 18, T > 1 ? 1 : 1.5, function (g) { logs(g, 0, 0, T > 1 ? 6 : 3); });
-    if (T < 3) { add(g, DIRT, pg(g, [-4, 24, -2, 24, -2, 5, -4, 4])); ln(g, [-3, 4.5, 1, 4]); lantern(g, 1, 4, lit); } // a crooked post a crack or gold can sit on
+    if (T < 3) { add(g, DIRT, pg(g, [-4, 24, -2, 24, -2, 5, -4, 4])); ln(g, [-3, 4.5, 1, 4]); lantern(g, 1, 4, lit); } // a crooked post a crack can sit on
     if (T === 1) return;
     if (T > 2) cab(g, 2, -6, 9, 8, 14, R, lit, 'g');
     var d = '', i, n = T > 2 ? 8 : 6;

@@ -16,8 +16,9 @@ const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
     while (run.i < run.items.length) { S.answerItem(run, st, rnd() < acc); run.i++; }
     const r = S.finish(run, st, data, day); E.settle(run, st, data, day); return r;
   };
+  const plain = () => { const c = JSON.parse(JSON.stringify(st)); for (const w in c.words) delete c.words[w].gold; return c; }; // v39 drew mended buildings with gold; the scene is kept as it draws without
   const meta = day => ({ day, cur: Vl.curArea(st), choices: Vl.choices(st), plan: S.plan(st, data, day, seeded(7)).items, counts: Hm.counts(st, data),
-    where: /Word Town<\/span>\s*<span[^>]*>([^<]*)</.exec(Hm.render({ state: st, data, today: day }))[1], scene: sha(Mp.scene(st, data, day).v) });
+    where: /Word Town<\/span>\s*<span[^>]*>([^<]*)</.exec(Hm.render({ state: st, data, today: day }))[1], scene: sha(Mp.scene(plain(), data, day).v) });
   const snap = day => ({ save: JSON.stringify(st), meta: meta(day) });
   const saves = {};
   let day = T, after = 0;
@@ -41,7 +42,7 @@ const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
   const draw = {};
   const open = [0, 3, 1, 4, 2, 7, 13, 6, 5, 9, 8, 12, 10, 11, 14, 15, 16, 17, 18, 19];
   [['fresh', {}], ['cur', { done: 0, cur: [20, 12, 7, 3, 1], groups: data.areas }], ['done5', { done: 5, open, cur: [20, 15, 10, 5, 0], groups: data.areas, alive: true }],
-    ['done20', { done: 20, groups: data.areas }], ['worn', { done: 12, open, groups: data.areas, worn: { '0-0': 1, '3-2': 3, '4-4': 5 }, gold: { '1-1': 2 }, epics: { 0: 'lit', 3: 'dark' }, alive: true }]]
+    ['done20', { done: 20, groups: data.areas }], ['worn', { done: 12, open, groups: data.areas, worn: { '0-0': 1, '3-2': 3, '4-4': 5 }, epics: { 0: 'lit', 3: 'dark' }, alive: true }]]
     .forEach(([k, s]) => { draw[k] = sha(Art.hamlet(s)); });
   const out = { made: 'v39 (2ef1bc7)', T, cells: Art.CELLS, areas: Art.AREAS.map(A => [A.name, A.sec, A.land, A.meaning, A.hint, A.secret]), groups: Art.AREA_GROUPS, draw, saves };
   fs.writeFileSync(path.join(__dirname, 'v39.json'), JSON.stringify(out));

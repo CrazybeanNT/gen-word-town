@@ -134,7 +134,7 @@ export const city = {
     const rows = rp ? row(...plot(rp.gid), r.mended) + (rp.left.length ? row('Still broken', '', rp.left) : '') : built.slice(0, 4).map(x => row(...plot(x.gid), x.words)).join('') + (built.length > 4 ? `<div style="font-size:15px;line-height:20px;font-weight:800">+${built.length - 4} more</div>` : '')
       + (hidden.length ? row('In the fog', '', hidden) : '') + (mended.length ? row('Mended', '', mended) : '') + (cracked.length ? row('Cracked', '', cracked) : ''); // a session that only mended or cracked is not "no new buildings"
     const learning = data.words.filter(w => status(state.words[w.w]) === 'learning').length;
-    return `<div class="scr g14 scroll">${rp ? head('Repair done · Word Town', rp.left.length ? (r.mended.length ? r.mended.length + ' mended' : 'Not mended yet') : 'Mended with gold') : head('Session done · Word Town', '+' + n + ' word' + (n === 1 ? '' : 's'))}
+    return `<div class="scr g14 scroll">${rp ? head('Repair done · Word Town', rp.left.length ? (r.mended.length ? r.mended.length + ' mended' : 'Not mended yet') : 'Mended') : head('Session done · Word Town', '+' + n + ' word' + (n === 1 ? '' : 's'))}
       <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
         <div class="between" style="align-items:center"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div><div class="chip">Area ${state.open.indexOf(a) + 1} of ${total(state, data)}</div></div>
         ${mapBox(s, a, 268, 150, jump, added)}

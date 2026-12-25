@@ -16,7 +16,7 @@ export function grade(r, ok, type, today, g = ok ? Grade.GOOD : Grade.AGAIN) {
   if (r.k && !r.seen) { // placement check: pass = mastered straight away, fail = learn it from the start
     r.f = deck.newCard(ok ? Grade.EASY : Grade.AGAIN);
     r.s = ok ? 3 : 0; r.gp = ok ? 1 : 0; r.k = 0;
-  } else if (mend) { r.rl = 0; r.gold = (r.gold || 0) + 1; } // mended with gold at once; its schedule stays as the miss left it
+  } else if (mend) { r.rl = 0; r.gold = (r.gold || 0) + 1; } // mended at once; its schedule stays as the miss left it
   else {
     r.f = r.f ? deck.gradeCard(r.f, Math.max(0, today - r.last), g) : deck.newCard(g);
     r.s = ok ? Math.min(3, (r.s || 0) + 1) : Math.max(0, (r.s || 0) - 1);

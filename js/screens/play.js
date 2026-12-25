@@ -30,8 +30,8 @@ function bldNote(ctx, it) {
   const { data } = ctx, g = data.byW[it.w].group;
   if (!it.bld || !isOpen(ctx.state, data, g)) return ''; // a building still in the fog stays a secret
   const b = buildingInfo(ctx.state, data, g, ctx.run.today), a = data.areaOf[g], bn = bname(data, a, data.areas[a].indexOf(g));
-  const t = { crack: `Your ${bn} cracked`, mend: b.worn ? `A crack in your ${bn} is mended · ${b.worn} left` : `Your ${bn} is mended with gold` }[it.bld]; // other broken words keep it damaged
-  return `<div class="bld ${it.bld}">${familyLandmarkPicture(g, { lv: b.level, worn: b.worn, gold: b.gold, vb: '70 4 160 124' })}<div>${esc(t)}</div></div>`;
+  const t = { crack: `Your ${bn} cracked`, mend: b.worn ? `A crack in your ${bn} is mended · ${b.worn} left` : `Your ${bn} is mended` }[it.bld]; // other broken words keep it damaged
+  return `<div class="bld ${it.bld}">${familyLandmarkPicture(g, { lv: b.level, worn: b.worn, vb: '70 4 160 124' })}<div>${esc(t)}</div></div>`;
 }
 
 export function render(ctx) {
