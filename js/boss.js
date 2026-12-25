@@ -1,11 +1,12 @@
-import { C } from './constants.js?v=54';
-import { status } from './scheduler.js?v=54';
-import { weekStart } from './days.js?v=54';
-import { startRun, shuffle } from './session.js?v=54';
+import { C } from './constants.js?v=55';
+import { status } from './scheduler.js?v=55';
+import { isOpen } from './village.js?v=55';
+import { weekStart } from './days.js?v=55';
+import { startRun, shuffle } from './session.js?v=55';
 // [] = no boss this week
 export function bossWords(state, data, today) {
   const rec = w => state.words[w.w], S = w => rec(w).f.S, owed = w => (rec(w).wr || 0) - (rec(w).bw || 0); // misses since the boss was last beaten on it
-  const seen = data.words.filter(w => ['learning', 'mastered'].includes(status(rec(w))));
+  const seen = data.words.filter(w => isOpen(state, data, w.group) && ['learning', 'mastered'].includes(status(rec(w))));
   const out = seen.filter(w => owed(w) > 0).sort((a, b) => owed(b) - owed(a) || S(a) - S(b)).slice(0, C.BOSS.size);
   const shaky = w => status(rec(w)) === 'learning' || rec(w).due <= today;
   // beaten words fill in last, so beating the boss never leaves it too few words

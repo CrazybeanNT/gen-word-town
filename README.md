@@ -1,6 +1,6 @@
 # Word Town
 
-A personal vocabulary app: 2,000 words in 200 root groups, on two islands of 20 areas × 5 buildings, one building per group. Every word you master builds a village; the second island opens across the water once the first is complete, and its words and art are downloaded only then. When an area's five buildings all reach level 20, you choose which neighbouring area the fog lifts off next. It's a static site, made for an iPhone home screen and served from GitHub Pages.
+A personal vocabulary app: 2,000 words in 200 root groups, on two islands of 20 areas × 5 buildings, one building per group. Every word you master builds a village; the second island opens across the water once the first is complete, and its words and art are downloaded only then. Sessions only use words from areas whose fog has lifted. Once every word in the newest area has been started (in the first area, half its words mastered), you choose which neighbouring area the fog lifts off next; buildings in earlier areas keep growing as their words are mastered. An island is complete once all its words are mastered (half are enough in the first area). It's a static site, made for an iPhone home screen and served from GitHub Pages.
 
 ## Run locally
 

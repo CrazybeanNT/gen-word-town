@@ -1,17 +1,17 @@
-import { esc, ic, nav, edge } from '../ui.js?v=54';
-import { plan } from '../session.js?v=54';
-import { bossWords, bossOpen } from '../boss.js?v=54';
-import { backupDue } from '../store.js?v=54';
-import { exportSave, dueTomorrow } from './stats.js?v=54';
-import { scene, place, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=54';
-import { ISLE, choices, fogRule, total, villageState, curArea } from '../village.js?v=54';
-import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=54';
-import { PEEK } from '../peek.js?v=54';
-import { status } from '../scheduler.js?v=54';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=54';
-import { C } from '../constants.js?v=54';
-import { pick } from '../fx.js?v=54';
-import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=54';
+import { esc, ic, nav, edge } from '../ui.js?v=55';
+import { plan } from '../session.js?v=55';
+import { bossWords, bossOpen } from '../boss.js?v=55';
+import { backupDue } from '../store.js?v=55';
+import { exportSave, dueTomorrow } from './stats.js?v=55';
+import { scene, place, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=55';
+import { ISLE, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=55';
+import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=55';
+import { PEEK } from '../peek.js?v=55';
+import { status } from '../scheduler.js?v=55';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=55';
+import { C } from '../constants.js?v=55';
+import { pick } from '../fx.js?v=55';
+import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=55';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', tour: -1, at: null, isle: -1, visit: null, help: false }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; isle: the island sailed to, or -1 for the one being built on
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const far = state => state.open.some(a => a >= ISLE);
@@ -152,7 +152,7 @@ function update(ctx) {
   let info = null;
   if (fog) info = fogInfo(state, data, vs, fog.i);
   else if (epic) info = epicInfo(state, data, epic.a, today, epic.dark);
-  else if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[secret.a].name, words: 'Something stands here once the area is complete', note: '' };
+  else if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[secret.a].name, words: 'Something stands here once every word in the area is mastered', note: '' };
   else if (sel && !sel.n) info = { title: 'Empty plot', chip: 'Surprise', chipBg: PAPER, chipColor: INK, words: 'Building starts when you master a word that belongs here' };
   else if (sel) info = plotInfo(state, data, sel, vs.b[sel.a][sel.k], ui.words === sel.id);
   const box = document.getElementById('info');
@@ -174,7 +174,7 @@ const TOUR = [
   ['.hit[data-act=plot]:not([data-id^=s]):not([data-id^=e])', 'Each building is a word family · tap it to see its words'],
   ['.tsign', 'Master its words and it grows'],
   ['.hit[data-act=plot][aria-label$=Damaged]', 'Miss a word and it cracks · a right answer mends it'],
-  ['path[data-act=fog]', 'Master enough and a fog lifts · tap one for a hint'],
+  ['path[data-act=fog]', 'Learn enough words and a fog lifts · tap one for a hint'],
   ['#map', 'Drag to look around · pinch out to see the whole island'],
 ];
 function tour() {
@@ -201,7 +201,7 @@ export function next({ state, data, today }) {
   if (boss) return { act: 'boss', icon: 'rank', label: 'Weekly boss', sub: `${boss} tough words · +${C.BOSS.xp} XP` };
   const a = data.areas.findIndex((g, i) => isRound(i) && epicState(state, data, i, today) === 'ready');
   if (a >= 0) return { act: 'epic', a, icon: 'bolt', label: 'Mystery plot', sub: AREAS[a].name };
-  const t = dueTomorrow(state, today);
+  const t = dueTomorrow(state, data, today);
   return { act: 'more', icon: 'check', done: true, label: 'Done for today', sub: `${t} review${t === 1 ? '' : 's'} tomorrow` };
 }
 export function goHtml(ctx) {
@@ -211,8 +211,8 @@ export function goHtml(ctx) {
     (N.done ? '' : `<button class="btn more" data-act="more" aria-label="More${dot ? ', something new' : ''}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>${dot}</button>`);
 }
 export function where(state, data) {
-  const done = state.areasDone, of = total(state, data), left = villageState(state, data, 0).area(curArea(state)).left;
-  return done >= data.areas.length ? `All ${done} areas complete` : choices(state, data).length ? `Area ${done} of ${of} complete · choose the next` : `Area ${done + 1} of ${of} · ${left} word${left === 1 ? '' : 's'} to lift the fog`;
+  const done = state.areasDone, of = total(state, data);
+  return done >= data.areas.length ? `All ${done} areas complete` : choices(state, data).length ? `Area ${done} of ${of} · choose the next` : `Area ${done + 1} of ${of} · ${fogText(villageState(state, data, 0).area(curArea(state)))}`;
 }
 export function moreHtml(ctx) {
   const { state, data, today } = ctx, N = next(ctx), a = data.areas.findIndex((g, i) => epicState(state, data, i, today) === 'ready'), n = bossOpen(state, today) ? bossWords(state, data, today).length : 0;
@@ -229,9 +229,9 @@ export function moreHtml(ctx) {
 }
 // never a name: that would spoil the surprise of lifting it
 export function fogInfo(state, data, vs, a) {
-  const rule = fogRule(state, data, a), left = vs.area(vs.cur).left;
+  const rule = fogRule(state, data, a);
   return { title: 'In the fog', chip: rule === 'pick' ? 'Ready' : '?', chipBg: rule === 'pick' ? BLUE : INK, chipColor: rule === 'pick' ? PAPER : YELLOW, words: esc(PEEK[a]),
-    note: rule === 'pick' ? 'Ready to lift' : rule === 'next' ? left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog' : 'Lift a fog next to it first', act: rule === 'pick' ? CHOOSE : '' };
+    note: rule === 'pick' ? 'Ready to lift' : rule === 'next' ? fogText(vs.area(vs.cur)) : 'Lift a fog next to it first', act: rule === 'pick' ? CHOOSE : '' };
 }
 // a building's card; its word list stays closed until See words is tapped
 export function plotInfo(state, data, p, b, open) {

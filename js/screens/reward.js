@@ -1,13 +1,13 @@
-import { esc, fit, ICON_PATH } from '../ui.js?v=54';
-import { TIERS, TITLES, need, titleName, fmt } from '../xp.js?v=54';
-import { C } from '../constants.js?v=54';
-import { scene, place, bname, epicName, AREAS } from '../map.js?v=54';
-import { EPICS } from '../art.js?v=54';
-import { status } from '../scheduler.js?v=54';
-import { isOpen, choices, chooseArea, areaLevel, total, ISLE } from '../village.js?v=54';
-import { INK, PAPER, YELLOW, BLUE } from '../art.js?v=54';
-import { sealHtml, sealText } from './collection.js?v=54';
-import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js?v=54';
+import { esc, fit, ICON_PATH } from '../ui.js?v=55';
+import { TIERS, TITLES, need, titleName, fmt } from '../xp.js?v=55';
+import { C } from '../constants.js?v=55';
+import { scene, place, bname, epicName, AREAS } from '../map.js?v=55';
+import { EPICS } from '../art.js?v=55';
+import { status } from '../scheduler.js?v=55';
+import { isOpen, choices, chooseArea, areaLevel, fogText, total, ISLE } from '../village.js?v=55';
+import { INK, PAPER, YELLOW, BLUE } from '../art.js?v=55';
+import { sealHtml, sealText } from './collection.js?v=55';
+import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js?v=55';
 const tabsUi = { tab: 'next', open: -1 };
 const icon = k => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="${ICON_PATH[k]}"></path></svg>`;
 const head = (label, title, size = 34) => `<div class="head"><div class="lbl">${esc(label)}</div><h1 class="stamp" style="font-size:${size}px;line-height:${size + 10}px">${esc(title)}</h1></div>`;
@@ -126,8 +126,11 @@ export const city = {
     const built = byBuilding(r.mastered.filter(shown), data), added = {};
     built.forEach(x => { added[ids[x.gid]] = x.words.length; });
     const inArea = built.find(x => data.areaOf[x.gid] === a), jump = rp ? ids[rp.gid] : inArea ? ids[inArea.gid] : undefined, s = scene(state, data, today, { fresh, jump, isle: AREAS[a].isle });
-    const n = r.mastered.length, ar = s.vs.area(a), left = ar.left;
-    const got = Math.min(ar.mastered, ar.need), gained = Math.min(got, r.mastered.filter(w => data.areas[a].includes(data.byW[w].group)).length), before = got - gained;
+    const n = r.mastered.length, ar = s.vs.area(a), ready = a === s.vs.cur && choices(state, data).length > 0;
+    // the way to the next fog, then the way to every word mastered
+    const fog = ready || state.open.indexOf(a) >= state.areasDone, need = fog ? ar.need : ar.words, got = fog ? ar.got : ar.mastered, of = fog ? ar.of : [a];
+    const gained = Math.min(got, (fog && ar.by === 'started' ? r.started : r.mastered).filter(w => of.includes(data.areaOf[data.byW[w].group])).length), before = got - gained;
+    const way = ready ? 'Fog ready to lift' : fog ? fogText(ar) : got < need ? need - got + ' word' + (need - got === 1 ? '' : 's') + ' to master' : 'Area complete';
     const row = (name, count, words) => `<div style="display:flex;align-items:baseline;gap:8px;font-size:15px;line-height:20px;min-width:0"><span style="flex-shrink:0;font-weight:800">${esc(name)}</span>
         ${count ? `<span style="flex-shrink:0;font-size:13px;font-weight:800" class="muted">${count}</span>` : ''}<span class="grow" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(words.join(' · '))}</span></div>`;
     const plot = gid => { const [ai, k] = ids[gid].split('-').map(Number), b = s.vs.b[ai][k], bn = bname(data, ai, k); return [bn[0].toUpperCase() + bn.slice(1), b.mastered + '/' + b.size]; };
@@ -142,8 +145,8 @@ export const city = {
       <div class="card pad" style="display:flex;flex-direction:column;gap:5px"><div class="lbl s">Today</div>
         ${rows || `<div style="font-size:15px;line-height:20px;font-weight:600">No new buildings yet · ${learning} word${learning === 1 ? '' : 's'} on the way</div>`}</div>
       <div class="card pad" style="display:flex;flex-direction:column;gap:6px">
-        <div class="between"><div style="font-size:17px;line-height:22px;font-weight:800">${!left ? 'Area complete' : left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog'}</div><div style="font-size:14px;line-height:20px;font-weight:700" class="muted">${got} / ${ar.need}</div></div>
-        <div class="bar" role="img" aria-label="${got} of ${ar.need} words in ${esc(AREAS[a].name)}"><i style="width:${before / ar.need * 100}%"></i><i class="y growx${gained ? '' : ' z'}" style="width:${gained / ar.need * 100}%;${gained ? 'min-width:8px' : ''}"></i></div>
+        <div class="between"><div style="font-size:17px;line-height:22px;font-weight:800">${way}</div><div style="font-size:14px;line-height:20px;font-weight:700" class="muted">${got} / ${need}</div></div>
+        <div class="bar" role="img" aria-label="${got} of ${need} words"><i style="width:${before / need * 100}%"></i><i class="y growx${gained ? '' : ' z'}" style="width:${gained / need * 100}%;${gained ? 'min-width:8px' : ''}"></i></div>
       </div>
       <div class="pb4" style="margin-top:auto"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
@@ -169,14 +172,14 @@ export const seal = {
   act: { cont: nextUnlock }
 };
 // the map's place on the choice screen: all the choices in view, or closer in on the one picked. Pins keep their size, so they sit outside the scaled map
-const PICK_NOTE = 'You’ll finish this area before choosing another';
+const PICK_NOTE = 'You’ll start every word here before choosing another';
 export function choiceView(areas, pick, home, sel) {
   const xs = [home, ...pick].map(i => areas[i].x), ys = [home, ...pick].map(i => areas[i].y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const on = pick.includes(sel), z = on ? 0.72 : Math.min(0.56, 270 / Math.max(1, x1 - x0), 180 / Math.max(1, y1 - y0));
   const cx = on ? areas[sel].x : (x0 + x1) / 2, cy = on ? areas[sel].y : (y0 + y1) / 2, r = v => +v.toFixed(1);
   return { world: `scale(${+z.toFixed(3)}) translate(${r(-cx)}px, ${r(-cy)}px)`, pins: pick.map(i => `translate(${r((areas[i].x - cx) * z)}px, ${r((areas[i].y - cy) * z)}px)`) };
 }
-// home: the area the view starts from, the one just finished, or across the water the landing itself
+// home: the area the view starts from, the last one opened, or across the water the landing itself
 function choiceMap(ctx, pick) {
   const s = scene(ctx.state, ctx.data, ctx.today, { isle: AREAS[pick[0]].isle }), last = ctx.state.open[ctx.p.n - 1];
   return { s, home: s.v.areas[last] ? last : pick[0] };
@@ -184,7 +187,7 @@ function choiceMap(ctx, pick) {
 function choiceScreen(ctx, p, pick) {
   const { state, data } = ctx, { s, home } = choiceMap(ctx, pick), sel = pick.includes(p.sel) ? p.sel : -1, view = choiceView(s.v.areas, pick, home, sel);
   const mastered = data.words.filter(w => status(state.words[w.w]) === 'mastered').length;
-  return `<div class="scr g14 scroll">${head('Area ' + p.n + ' of ' + total(state, data) + ' complete · ' + mastered + ' words', home === pick[0] ? 'Across the water' : 'Where next?')}
+  return `<div class="scr g14 scroll">${head('Area ' + p.n + ' of ' + total(state, data) + ' · ' + mastered + ' words mastered', home === pick[0] ? 'Across the water' : 'Where next?')}
       <div class="choicemap"><div class="world" style="transform:${view.world}"><img src="${s.base}" alt="" style="${place(s.v)}">
         ${pick.map(i => `<svg class="ring${i === sel ? ' on' : ''}" data-a="${i}" style="left:${s.v.areas[i].x}px;top:${s.v.areas[i].y}px" viewBox="0 0 310 170" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M155 6L304 85L155 164L6 85z" stroke="${INK}" stroke-width="12"/><path d="M155 6L304 85L155 164L6 85z" stroke="${YELLOW}" stroke-width="7"/></svg>`).join('')}</div>
         ${pick.map((i, k) => `<button class="cpin${i === sel ? ' on' : ''}" data-act="look" data-a="${i}" aria-label="Choice ${k + 1}" style="transform:${view.pins[k]}"><span>${k + 1}</span></button>`).join('')}</div>
@@ -204,7 +207,7 @@ export const unlock = {
     }
     // the chosen area's fog is drawn still lifting, then animated away
     const s = scene(Object.assign({}, state, { areasDone: all ? n - 1 : n }), data, today, { lift: !all });
-    return `<div class="scr g14 scroll">${head('Area ' + n + ' of ' + total(state, data) + ' complete · ' + mastered + ' words', all ? 'Island complete' : 'Fog lifted')}
+    return `<div class="scr g14 scroll">${head('Area ' + n + ' of ' + total(state, data) + ' · ' + mastered + ' words mastered', all ? 'Island complete' : 'Fog lifted')}
       <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
         <div class="between" style="align-items:center"><div style="min-width:0"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div>
           ${AREAS[a].meaning ? `<div class="muted" style="font-size:13px;line-height:17px;font-weight:700">${esc(AREAS[a].meaning)}</div>` : ''}</div><div class="chip">${all ? 'All ' + n + ' areas' : 'Area ' + (n + 1) + ' · 5 new plots'}</div></div>

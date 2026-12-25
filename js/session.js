@@ -1,11 +1,11 @@
-import { C } from './constants.js?v=54';
-import { status, grade, typeFor, isMastered } from './scheduler.js?v=54';
-import { levelMap, updateAreas, curArea, rankOf, isOpen } from './village.js?v=54';
-import { streak, earnFreezes } from './streak.js?v=54';
-import { quillLevel, shownLevel } from './quill.js?v=54';
-import { sessionXp, titleAt } from './xp.js?v=54';
-import { newSeals, rootParts } from './seals.js?v=54';
-import { weekStart } from './days.js?v=54';
+import { C } from './constants.js?v=55';
+import { status, grade, typeFor, isMastered } from './scheduler.js?v=55';
+import { levelMap, updateAreas, curArea, rankOf, isOpen } from './village.js?v=55';
+import { streak, earnFreezes } from './streak.js?v=55';
+import { quillLevel, shownLevel } from './quill.js?v=55';
+import { sessionXp, titleAt } from './xp.js?v=55';
+import { newSeals, rootParts } from './seals.js?v=55';
+import { weekStart } from './days.js?v=55';
 
 export function shuffle(a, rnd = Math.random) {
   a = a.slice();
@@ -16,23 +16,21 @@ const pickOne = (a, rnd) => a[Math.floor(rnd() * a.length)];
 // one Root question per word family a round: every word in a family gets the same Root prompt
 const typed = (state, ws, rnd, fam = new Set()) => ws.map(w => { const type = typeFor(state.words[w.w], w, rnd, !fam.has(w.group)); if (type === 'root') fam.add(w.group); return { w: w.w, type }; });
 
-// New words come from the area being built first, easiest first, so areas can be finished; then from the fog.
-// A finished area's unseen words (the first area finishes at half) take up to half the slots, or its epic could never open.
+// New words come from the area being built, easiest first, so areas can be finished; never from the fog.
+// The first area lifts its fog at half its words: the rest take a few of the slots, or its epic could never open.
 export function newWords(state, data, n) {
   const fresh = a => data.areas[a].flatMap(g => data.byGroup[g] || []).filter(w => status(state.words[w.w]) === 'new').sort((x, y) => x.lvl - y.lvl);
-  const from = done => data.areas.map((gs, a) => a).filter(a => rankOf(state, a) < state.areasDone === done).sort((a, b) => rankOf(state, a) - rankOf(state, b)).flatMap(fresh);
-  const old = from(true), cur = from(false).slice(0, n - Math.min(old.length, Math.floor(n / 2)));
+  const from = done => state.open.filter((a, i) => data.areas[a] && i < state.areasDone === done).flatMap(fresh);
+  const old = from(true), share = n > 1 ? Math.max(1, Math.floor(n * C.OLD_SHARE)) : 0, cur = from(false).slice(0, n - Math.min(old.length, share)); // at least one, or short sessions would leave them out for good
   return [...cur, ...old.slice(0, n - cur.length)];
 }
 
 export function plan(state, data, today, rnd = Math.random) {
-  const L = C.SESSION_LEN, due = [], checks = [], ahead = [], held = [];
+  const L = C.SESSION_LEN, due = [], checks = [], ahead = [];
   for (const w of data.words) {
     const r = state.words[w.w], st = status(r);
-    if (st === 'new') continue;
-    // placement-known words outside the open areas only fill spare slots, so the village still builds outward from the open area
-    if (st === 'known' && !isOpen(state, data, w.group)) held.push(w);
-    else if (r.due <= today) due.push(w);
+    if (st === 'new' || !isOpen(state, data, w.group)) continue; // a word in the fog waits for its area, however well it is known
+    if (r.due <= today) due.push(w);
     else if (st === 'mastered') checks.push(w);
     else if (st === 'learning') ahead.push(w);
   }
@@ -42,7 +40,6 @@ export function plan(state, data, today, rnd = Math.random) {
   // within an area, placement checks first: a pass masters the word at once
   due.sort((a, b) => area(a) - area(b) || (rec(b).k || 0) - (rec(a).k || 0) || rec(a).due - rec(b).due);
   checks.sort(by(w => rec(w).last));
-  held.sort(by(area));
   ahead.sort((a, b) => area(a) - area(b) || rec(a).due - rec(b).due);
   const left = Math.max(0, C.NEW_PER_DAY - ((state.days[today] || {}).fresh || 0));
   const low = state.lastAcc !== null && state.lastAcc < C.LOW_ACC, reviews = due.filter(w => rec(w).seen).length, behind = reviews > L; // more reviews due than one session holds: few new words and no early mastered checks until caught up
@@ -54,15 +51,14 @@ export function plan(state, data, today, rnd = Math.random) {
   }
   const d = due.slice(0, nDue);
   const fresh = newWords(state, data, Math.min(left, low || behind ? nNew : C.NEW_MAX, nNew + nDue - d.length)); // a struggling learner gets no top-up
-  const early = held.slice(0, Math.max(0, L - d.length - fresh.length - nCheck));
-  d.push(...early, ...due.slice(d.length, L - fresh.length - early.length - nCheck));
+  d.push(...due.slice(d.length, L - fresh.length - nCheck));
   const c = checks.slice(0, L - d.length - fresh.length);
   const extra = ahead.slice(0, L - d.length - fresh.length - c.length);
   const asked = typed(state, shuffle([...d, ...c, ...extra], rnd), rnd);
   const items = asked.slice(), step = (asked.length + fresh.length) / Math.max(1, fresh.length);
   fresh.forEach((w, i) => items.splice(Math.min(items.length, Math.floor(i * step) + 1), 0, { w: w.w, type: 'intro' }));
   if (items.length >= C.REALFAKE_MIN_LEN && data.fakes.length) {
-    const seen = data.words.filter(w => status(rec(w)) !== 'new' && status(rec(w)) !== 'known');
+    const seen = data.words.filter(w => status(rec(w)) !== 'new' && status(rec(w)) !== 'known' && isOpen(state, data, w.group));
     const real = seen.length && rnd() < 0.5;
     items.splice(3 + Math.floor(rnd() * (items.length - 3)), 0, { w: real ? pickOne(seen, rnd).w : pickOne(data.fakes, rnd), type: 'realfake', real: !!real });
   }
@@ -123,7 +119,7 @@ const startWords = (state, data, today, ws, rnd) => startRun(state, data, today,
 export const startRepair = (state, data, gid, today, rnd = Math.random) => { const ws = repairWords(state, data, gid); return Object.assign(startWords(state, data, today, ws, rnd), { repair: gid, unpaid: ws.filter(w => state.words[w.w].last >= today).map(w => w.w) }); };
 export function troubleWords(state, data, n = 5) {
   const rec = w => state.words[w.w];
-  return data.words.filter(w => rec(w) && rec(w).seen && rec(w).wr > 0).sort((a, b) => rec(b).wr - rec(a).wr || rec(a).f.S - rec(b).f.S).slice(0, n);
+  return data.words.filter(w => rec(w) && rec(w).seen && rec(w).wr > 0 && isOpen(state, data, w.group)).sort((a, b) => rec(b).wr - rec(a).wr || rec(a).f.S - rec(b).f.S).slice(0, n);
 }
 export const startTrouble = (state, data, today, rnd = Math.random) => startWords(state, data, today, troubleWords(state, data), rnd);
 export function startRun(state, data, today, rnd = Math.random, items = plan(state, data, today, rnd).items) {
@@ -172,9 +168,10 @@ export function finish(run, state, data, today) {
   const after = levelMap(state, data, today);
   const levelUps = Object.keys(after).filter(g => after[g] > run.before[g]).map(g => ({ gid: g, from: run.before[g], to: after[g] }));
   const mastered = Object.keys(run.graded).filter(w => run.st0[w] !== 'mastered' && isMastered(state.words[w]) && state.words[w].md === today); // a mended word is not new
+  const started = Object.keys(run.graded).filter(w => ['new', 'known'].includes(run.st0[w]));
   // a repair's end screen is about its building: what was mended, what is still broken, in the building's own area
   const did = k => run.items.filter(it => it.bld === k).map(it => it.w), mended = did('mend'), cracked = did('crack');
   const repair = run.repair ? { gid: run.repair, left: repairWords(state, data, run.repair).map(w => w.w) } : null;
   const area = repair ? data.areaOf[run.repair] : curArea(state), opened = updateAreas(state, data, today);
-  return { area, repair, mended, cracked, round: run.epic != null, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, opened, seals, boss, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
+  return { area, repair, mended, cracked, round: run.epic != null, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, started, opened, seals, boss, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
 }

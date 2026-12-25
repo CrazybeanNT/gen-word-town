@@ -1,5 +1,5 @@
-import { C } from './constants.js?v=54';
-import { ISLE } from './village.js?v=54';
+import { C } from './constants.js?v=55';
+import { ISLE } from './village.js?v=55';
 const P = C.PLACEMENT, TOP = 4; // the word list has no level-5 words
 const pickOne = (a, rnd) => a[Math.floor(rnd() * a.length)];
 // Real-or-fake items every few questions catch yes-guessing.
@@ -48,7 +48,7 @@ export function creditFar(state, data, today) {
   data.words.forEach(w => { if (w.lvl < p.level && data.areaOf[w.group] >= ISLE && !state.words[w.w]) state.words[w.w] = { k: 1, due: today }; });
   p.far = 1;
 }
-// All checks are due at once; the session plan takes them open area first, then outward in fog order.
+// All checks are due at once; each waits for its area to open, and the session plan takes the first opened first.
 export function applyResult(state, data, res, today) {
   const ws = res.known.map(w => data.byW[w]).filter(Boolean).sort((a, b) => data.areaOf[a.group] - data.areaOf[b.group] || a.lvl - b.lvl);
   ws.forEach(w => { state.words[w.w] = Object.assign(state.words[w.w] || {}, { k: 1, due: today }); });

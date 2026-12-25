@@ -1,19 +1,20 @@
-import { esc, ic, nav, fit } from '../ui.js?v=54';
-import { status, isMastered } from '../scheduler.js?v=54';
-import { streak } from '../streak.js?v=54';
-import { weekStart, isoDay } from '../days.js?v=54';
-import { fmt, titleAt, titleName, titleSoft } from '../xp.js?v=54';
-import { migrate, blank, parseSave } from '../store.js?v=54';
-import { isOn, setOn, play } from '../sfx.js?v=54';
-import { openTab } from './bank.js?v=54';
-import { APP_VERSION } from '../constants.js?v=54';
+import { isOpen } from '../village.js?v=55';
+import { esc, ic, nav, fit } from '../ui.js?v=55';
+import { status, isMastered } from '../scheduler.js?v=55';
+import { streak } from '../streak.js?v=55';
+import { weekStart, isoDay } from '../days.js?v=55';
+import { fmt, titleAt, titleName, titleSoft } from '../xp.js?v=55';
+import { migrate, blank, parseSave } from '../store.js?v=55';
+import { isOn, setOn, play } from '../sfx.js?v=55';
+import { openTab } from './bank.js?v=55';
+import { APP_VERSION } from '../constants.js?v=55';
 const ui = { del: false };
 // a save from before md counts from the start
 export function masteredHistory(state, data, today, n = 8) {
   const mds = data.words.map(w => state.words[w.w]).filter(isMastered).map(r => r.md || 0);
   return Array.from({ length: n }, (_, i) => weekStart(today) - (n - 1 - i) * 7).map(s => ({ s, n: mds.filter(d => d < s + 7).length }));
 }
-export const dueTomorrow = (state, today) => Object.values(state.words).filter(r => r.seen && r.due <= today + 1).length;
+export const dueTomorrow = (state, data, today) => data.words.filter(w => { const r = state.words[w.w]; return r && r.seen && r.due <= today + 1 && isOpen(state, data, w.group); }).length;
 function graph(hist) {
   const max = Math.max(1, ...hist.map(h => h.n)), x = i => 16 + i * 268 / (hist.length - 1), y = n => 104 - n / max * 80;
   const pts = hist.map((h, i) => x(i) + ',' + y(h.n)).join(' ');
@@ -28,7 +29,7 @@ function graph(hist) {
 export function render(ctx) {
   const { state, data, today } = ctx, days = Object.values(state.days);
   const answers = days.reduce((n, d) => n + (d.answers || 0), 0), correct = days.reduce((n, d) => n + (d.correct || 0), 0);
-  const hist = masteredHistory(state, data, today), due = dueTomorrow(state, today), n = s => data.words.filter(w => status(state.words[w.w]) === s).length, title = titleSoft(titleName(titleAt(state.xp)));
+  const hist = masteredHistory(state, data, today), due = dueTomorrow(state, data, today), n = s => data.words.filter(w => status(state.words[w.w]) === s).length, title = titleSoft(titleName(titleAt(state.xp)));
   const tile = (n, l, tab = '') => `<${tab ? `button data-act="bank" data-t="${tab}"` : 'div'} class="card" style="padding:10px 14px;display:flex;flex-direction:column;text-align:left"><div style="font-size:30px;line-height:34px;font-weight:800">${n}</div><div style="font-size:14px;line-height:18px;font-weight:700" class="muted">${l}</div></${tab ? 'button' : 'div'}>`;
   return `<div class="scr tabbed g14" style="overflow-y:auto">
     <h1 lang="en" style="font-size:${fit(title.split(/[ \u00AD-]/).sort((a, b) => b.length - a.length)[0], 26, 300)}px;line-height:1.2;font-weight:800;overflow-wrap:anywhere">${esc(title)}</h1>${data.stub ? '<span class="chip" style="align-self:flex-start;background:var(--wrong);color:var(--paper)">Stub word data</span>' : ''}
