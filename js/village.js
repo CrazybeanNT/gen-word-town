@@ -1,6 +1,6 @@
-import { C } from './constants.js?v=59';
-import { status } from './scheduler.js?v=59';
-import { CELLS, AREAS } from './art.js?v=59';
+import { C } from './constants.js?v=60';
+import { status } from './scheduler.js?v=60';
+import { CELLS, AREAS } from './art.js?v=60';
 export const ISLE = 20, PORT = AREAS.findIndex(A => A.port); // areas to each side of the bridge; the far one the bridge lands at, the first to open over there
 // the bridge's record sits with the epics'. A save from before the bridge that already has far areas counts as having built it
 export const bridged = state => !!(state.epics.bridge && state.epics.bridge.won) || state.open.some(a => a >= ISLE);
