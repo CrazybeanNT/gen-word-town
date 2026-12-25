@@ -487,7 +487,7 @@ function uvPx(c, q) { return [c[0] + (q[0] - q[1]) * DX, c[1] + (q[0] + q[1]) * 
 // whatever its curve, width or dashes. e: how far inside the border, in plots (negative: beyond it)
 var RIM = 0.067, ROADH = 0.1, SHORE = 0.335; // out from the border: where the road's dirt ends, where its ink ends, where the beach ends
 function halfT(w) { return w / 2 / 0.843 / 70.7; } // how far half a stroke reaches along the border it crosses
-function crossing(c, id, s, e, st, d) {
+function crossing(c, id, s, e, st, d, ml) { // ml: the neighbour's path that this one runs straight into, with no road between (its widths), if any
   var L = e.layers, w = L[0][1], hw = halfT(w) + 0.08, all = L.concat(e.flow || []), out = '', n = 0;
   var IN = ROADH + 0.025; // a window reaches in only as far as the road does, so nothing is drawn twice where it shows
   function pt(t, d) { var p = uvPx(c, edgeUV(s, t, 1.25 - d)); return n1(p[0]) + ' ' + n1(p[1]); }
@@ -509,7 +509,18 @@ function crossing(c, id, s, e, st, d) {
     part(m, IN, all); part(-SHORE + 0.025, m, [[INK, w]]); part(e.water === 'lava' ? -SHORE + 0.04 : -SHORE - 0.02, m, [[e.water === 'lava' ? L[1][0] : WATER, w - 4]]); // the crust stops at the shoreline; water opens it
     if (e.water === 'lava') { across(m); var q = uvPx(c, edgeUV(s, e.t, 1.25 + SHORE + 0.035)); out += '<path d="' + CI(n1(q[0] - 6), n1(q[1] - 8), 5) + CI(n1(q[0] + 4), n1(q[1] - 13), 6) + CI(n1(q[0] - 1), n1(q[1] - 21), 4) + '" fill="' + PAPER + '" stroke-width="1.5"/>'; } // and steams
   } else if (e.water) part(0, IN, all); // a liquid runs to the border, where its neighbour's takes over
-  else if (MELD_IDS[id.replace(/\d+$/, '')]) part(-0.03, IN, all, 1); // no road here: the whole path is laid a little over the border, so the two halves leave no seam
+  else if (ml && w >= ml.W) part(-0.02, IN, all, 1); // no road here: the wider path is laid a little over the border, so the two leave no seam
+  else if (ml) { // the narrower one widens to meet it
+    var S = SIDES[s], len = Math.min(0.32, Math.max(0.16, (ml.W - w) / 2 / 59.6 * 1.3)), tc = e.t, k, P = e.l || [];
+    for (k = 0; k < P.length - 1; k++) { // where its own line is, that far in
+      var d0 = STEP / 2 - (S[2] ? P[k][1] : P[k][0]) * S[3], d1 = STEP / 2 - (S[2] ? P[k + 1][1] : P[k + 1][0]) * S[3], t0 = S[2] ? P[k][0] : P[k][1], t1 = S[2] ? P[k + 1][0] : P[k + 1][1];
+      if ((d0 - len) * (d1 - len) <= 0 && d0 !== d1) tc = t0 + (t1 - t0) * (len - d0) / (d1 - d0);
+    }
+    [[INK, ml.W, w], [L[1][0], ml.W1, L[1][1]]].forEach(function (q, j) {
+      out += '<path' + (j ? '' : ' id="' + id + '_f"') + ' d="M' + [pt(e.t - halfT(q[1]), 0), pt(e.t + halfT(q[1]), 0), pt(tc + halfT(q[2]), len), pt(tc - halfT(q[2]), len)].join('L') + 'z" fill="' + q[0] + '" stroke="none"/>';
+    });
+    part(0, len + 0.02, all.slice(2));
+  }
   else part(RIM, IN, all.slice(1)); // dry ground opens onto the road: only the road's inner rim is covered
   return out;
 }
@@ -586,8 +597,7 @@ function lampAt(gid, T) { var p = LAMP[gid]; return p ? (p[0] && p[0].length ? p
 function drawPlot(g, type, sec, lv, lit, worn, groupId, gold) {
   var T = lv >= 10 ? 3 : lv >= 5 ? 2 : 1, s0 = g.s, s1 = lv >= 15 ? s0 * 1.14 : s0, ox = g.ox, oy = g.oy, out = g.ops;
   if (worn || gold) { g.ops = []; g.w = worn >= 4 ? 4 : worn > 1 ? 2 : worn; if (worn >= 4) lit = false; }
-  if (typeof globalThis !== 'undefined' && globalThis.WT_MOCK_BLANK && AREA_GROUPS[1].indexOf(groupId) >= 0) { box(g, 0, 0, 13, 11, 17, PAPER); top(g, 0, 0, 13, 11, 17, '#D8D2C4'); wl(g, [0, 0, 13, 11], 0.5, 0, 6, 10); } // mock-up only: a blank block stands in for a building that is still a surprise
-  else if (BUILD[groupId]) { BUILD[groupId](g, lv >= 15 ? 4 : T, ROOF[sec], true); g.ox = ox; g.oy = oy; s1 = s0; }
+  if (BUILD[groupId]) { BUILD[groupId](g, lv >= 15 ? 4 : T, ROOF[sec], true); g.ox = ox; g.oy = oy; s1 = s0; }
   var lp = LAMP[groupId] && lampAt(groupId, lv >= 15 ? 4 : T);
   if (!g.lit && g.w < 4) g.lit = g.dim || (!lp && wallWin(g)) || (g.lamp && !lp ? (add(g, 'ln', g.lamp[0]), add(g, YELLOW, g.lamp[1]), g.lamp[1]) : post(g, lp || lampAt('', lv >= 15 ? 4 : T)));
   if (!lit) g.lit = g.w < 4 && g.on || ''; // g.on: what shines every night, unless the building has fallen
@@ -663,7 +673,6 @@ function digits(t, x, y, fs, k) { // centred on x with its baseline at y there, 
 var FS = 9.5, CAP = 0.7; // the number on a sign: its size, and a digit's height in ems
 // none where a fog cloud in front would cover it; moved: {key: [dx, dy]}
 // neighbours with no road between them: their paths meet and their ground runs together (pairs of area numbers, lower first)
-var MELD = { '0,1': 1 }, MELD_IDS = {}, PATHS = new Map();
 // the ground of two melded areas along their shared side: a wavy edge with no ink, flat to nothing at the path and at the corners
 function meldEdge(c, s, own, other, gap) {
   var out = '', sg, t, k, a, b, w, d0 = STEP / 2;
@@ -678,6 +687,122 @@ function meldEdge(c, s, own, other, gap) {
       '<path d="M' + px(sg * 1.1, d0 + 0.13) + b + 'L' + px(sg * gap, d0 + 0.13) + 'z" fill="' + other + '" stroke="none"/>';
   }
   return out;
+}
+// --- footpaths: from each standing building's door to the nearest of its area's lanes (or stepping stones, or the road round a wet area), in the area's own material.
+// The way is found over a grid of the ground, 20 cells to a plot, each cell looked at only when the search reaches it.
+var PATHS = new Map();
+function curvePts(p, sharp) { // a line as it is drawn (Catmull-Rom through its points), in short straight pieces
+  var r = [], k, t; if (sharp) return p;
+  for (k = 0; k < p.length - 1; k++) {
+    var A = p[k - 1] || p[k], B = p[k], Q = p[k + 1], E = p[k + 2] || Q, c1 = [B[0] + (Q[0] - A[0]) / 6, B[1] + (Q[1] - A[1]) / 6], c2 = [Q[0] - (E[0] - B[0]) / 6, Q[1] - (E[1] - B[1]) / 6];
+    for (t = 0; t < 1; t += 0.25) { var m = 1 - t; r.push([m * m * m * B[0] + 3 * m * m * t * c1[0] + 3 * m * t * t * c2[0] + t * t * t * Q[0], m * m * m * B[1] + 3 * m * m * t * c1[1] + 3 * m * t * t * c2[1] + t * t * t * Q[1]]); }
+  }
+  r.push(p[p.length - 1]); return r;
+}
+function curveD(p) {
+  var d = 'M' + n1(p[0][0]) + ' ' + n1(p[0][1]), i;
+  for (i = 0; i < p.length - 1; i++) { var a = p[i - 1] || p[i], b = p[i], q = p[i + 1], e = p[i + 2] || q; d += 'C' + n1(b[0] + (q[0] - a[0]) / 6) + ' ' + n1(b[1] + (q[1] - a[1]) / 6) + ' ' + n1(q[0] - (e[0] - b[0]) / 6) + ' ' + n1(q[1] - (e[1] - b[1]) / 6) + ' ' + n1(q[0]) + ' ' + n1(q[1]); }
+  return d;
+}
+// G: the area's ground (ENVS[land].geo): dry lines and yards a path may join, wet ones it keeps off, stepping stones, props, and its path material `foot`
+// roads: which sides have a road; hard / soft: what stands on the ground; builds: [{ id, x, y, doors: [[x, y, dx, dy]] }]
+// -> { svg, ways: [{ id, p: [[x, y]...] }] }
+function footpaths(c, a, G, roads, hard, soft, builds) {
+  var N = 25, M = 2 * N + 1, F = G.foot, dry = [], wet = [], W = 5, inks = '', fills = '', ways = [], cells = [null, null], dist = new Float32Array(M * M), from = new Int16Array(M * M), seen = new Int32Array(M * M), runs = 0;
+  function sp(u, v) { return [c[0] + (u - v) * DX, c[1] + (u + v) * DY]; }
+  function segs(list, into) { list.forEach(function (L) { var p = curvePts(L.p.map(function (q) { return sp(q[0], q[1]); }), L.sharp), k; for (k = 0; k < p.length - 1; k++) into.push([p[k][0], p[k][1], p[k + 1][0] - p[k][0], p[k + 1][1] - p[k][1], L.w / 2, L]); }); }
+  segs(G.dry, dry); segs(G.wet, wet);
+  function near(list, x, y, got) { // how far outside the nearest of these lines' edges (under 0: on it)
+    var best = 1e9, i, s, L, t, d;
+    for (i = 0; i < list.length; i++) { s = list[i]; L = s[2] * s[2] + s[3] * s[3]; t = L ? Math.max(0, Math.min(1, ((x - s[0]) * s[2] + (y - s[1]) * s[3]) / L)) : 0; d = Math.hypot(x - s[0] - s[2] * t, y - s[1] - s[3] * t) - s[4]; if (d < best) { best = d; if (got) got.L = s[5]; } }
+    return best;
+  }
+  function yard(h, x, y) { // a round or square yard on a line
+    var q = sp(h.h[0], h.h[1]), w = h.w / 2;
+    if (h.sq) { var px = (x - c[0]) / DX, py = (y - c[1]) / DY; return (Math.max(Math.abs((px + py) / 2), Math.abs((py - px) / 2)) - h.sq) * 59.6 - w; }
+    return (Math.hypot((x - q[0]) / (h.h[2] + w), (y - q[1]) / (h.h[3] + w)) - 1) * (h.h[3] + w);
+  }
+  function goal(x, y, rim, got) { // how far from somewhere a path may end: a dry line or yard, a stepping stone, or (rim) the road round the area
+    var d = near(dry, x, y, got), i, e, px = (x - c[0]) / DX, py = (y - c[1]) / DY, u = (px + py) / 2, v = (py - px) / 2;
+    for (i = 0; i < G.yards.length; i++) if (!G.yards[i].wet) { e = yard(G.yards[i], x, y); if (e < d) { d = e; if (got) got.L = G.yards[i]; } }
+    for (i = 0; i < G.stones.length; i++) { var q = sp(G.stones[i][0], G.stones[i][1]); e = Math.hypot(x - q[0], (y - q[1]) * 1.6) - 5; if (e < d) { d = e; if (got) got.L = null; } }
+    if (rim) Object.keys(SIDES).forEach(function (s) { var S = SIDES[s]; e = (STEP / 2 - ROADH - (S[2] ? v : u) * S[3]) * 59.6; if (roads[s] && e < d) { d = e; if (got) got.L = null; } });
+    return d;
+  }
+  function look(i, rim) { // 1 open ground, 2 somewhere to end, 3 shut, 4 open but behind a sign
+    var u = (Math.floor(i / M) - N) / 20, v = (i % M - N) / 20, q = sp(u, v), x = q[0], y = q[1], k;
+    if (hard(x, y)) return 3;
+    var hid = soft(x, y);
+    if (!hid && goal(x, y, rim) < -1.5) return 2; // it ends where it can be seen
+    for (k in SIDES) { var S = SIDES[k]; if ((S[2] ? v : u) * S[3] > STEP / 2 - 0.135 && !(rim && roads[k])) return 3; }
+    if (near(wet, x, y) < 5 || G.yards.some(function (h) { return h.wet && yard(h, x, y) < 5; })) return 3;
+    if (G.props.some(function (p) { return /^fence/.test(p[2]) ? Math.abs(u - p[0]) < 0.45 && Math.abs(v - p[1]) < 0.16 : Math.abs(u - p[0]) * DX + Math.abs(v - p[1]) * DY < 13; })) return 3;
+    return hid ? 4 : 1;
+  }
+  function cellOf(x, y) { var px = (x - c[0]) / DX, py = (y - c[1]) / DY, i = Math.round((px + py) * 10 + N), j = Math.round((py - px) * 10 + N); return i < 0 || j < 0 || i >= M || j >= M ? -1 : i * M + j; }
+  function xyOf(i) { return sp((Math.floor(i / M) - N) / 20, (i % M - N) / 20); }
+  function route(d, rim, far) { // from a door (or out from under the building, far) by the shortest way to somewhere a path may end
+    var st = cells[rim] || (cells[rim] = new Int8Array(M * M)), at = function (i) { return i < 0 ? 3 : st[i] || (st[i] = look(i, rim)); };
+    var nl = Math.hypot(d[2], d[3]), nx = d[2] / nl, ny = d[3] / nl, s, k, e, f, start = -1, heap = [], end = -1, run = ++runs;
+    function push(i, v) { var n = heap.length, p; heap.push([v, i]); while (n && heap[p = (n - 1) >> 1][0] > v) { heap[n] = heap[p]; n = p; } heap[n] = [v, i]; } // a small binary heap, nearest first
+    function pop() { var top = heap[0], last = heap.pop(), n = 0, m = heap.length, a, b; if (m) { for (;;) { a = 2 * n + 1; b = a + 1; if (a >= m) break; if (b < m && heap[b][0] < heap[a][0]) a = b; if (heap[a][0] >= last[0]) break; heap[n] = heap[a]; n = a; } heap[n] = last; } return top; }
+    for (s = 3; s < (far ? 50 : 30) && start < 0; s += 2) { k = cellOf(d[0] + nx * s, d[1] + ny * s); if (at(k) !== 3) start = k; } // out until it is clear of its own walls
+    if (start < 0) return null;
+    dist[start] = 0; seen[start] = run; push(start, 0);
+    while (heap.length) {
+      var top = pop(), cur = top[1], p; if (top[0] > dist[cur] + 0.001) continue; // an older, longer way to it
+      p = xyOf(cur);
+      if (at(cur) === 2) { end = cur; break; }
+      for (e = -1; e <= 1; e++) for (f = -1; f <= 1; f++) {
+        var y = cur % M + f, t = cur + e * M + f, kind; if (!(e || f) || y < 0 || y >= M || t < 0 || t >= M * M || (kind = at(t)) === 3) continue;
+        var q = xyOf(t), nd = dist[cur] + Math.hypot(q[0] - p[0], q[1] - p[1]) * (kind === 4 ? 25 : 1);
+        if (seen[t] !== run || nd < dist[t] - 0.01) { seen[t] = run; dist[t] = nd; from[t] = cur; push(t, nd); }
+      }
+    }
+    if (end < 0) return null;
+    var way = [end]; while (way[way.length - 1] !== start) way.push(from[way[way.length - 1]]);
+    way.reverse();
+    function free(i, j) { // straight from one cell to another over open ground (behind a sign only where the way already is)
+      var p = xyOf(way[i]), q = xyOf(way[j]), L = Math.hypot(q[0] - p[0], q[1] - p[1]), t, k, sign = false;
+      for (k = i; k <= j; k++) if (at(way[k]) === 4) sign = true;
+      for (t = 1.5; t < L; t += 1.5) { k = at(cellOf(p[0] + (q[0] - p[0]) * t / L, p[1] + (q[1] - p[1]) * t / L)); if (k === 3 || (k === 4 && !sign)) return false; }
+      return true;
+    }
+    var pull = [xyOf(way[0])]; for (k = 0; k < way.length - 1; k = e) { for (e = way.length - 1; e > k + 1 && !free(k, e); e--); pull.push(xyOf(way[e])); }
+    var a0 = pull[pull.length - 2] || [d[0], d[1]], b0 = pull[pull.length - 1], lo = 0, hi2 = 1, got = {}; // where its last stretch meets the edge of what it ends at
+    for (k = 0; k < 12; k++) { var md = (lo + hi2) / 2; if (goal(a0[0] + (b0[0] - a0[0]) * md, a0[1] + (b0[1] - a0[1]) * md, rim) > 0) lo = md; else hi2 = md; }
+    goal(b0[0], b0[1], rim, got);
+    var L = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]) || 1;
+    return { len: dist[end], p: [[d[0] - nx * 2, d[1] - ny * 2]].concat(pull.slice(0, -1)), e: [a0[0] + (b0[0] - a0[0]) * hi2, a0[1] + (b0[1] - a0[1]) * hi2], u: [(b0[0] - a0[0]) / L, (b0[1] - a0[1]) / L], L: got.L };
+  }
+  builds.forEach(function (b) {
+    var best = null, side = null, rim, i;
+    if (goal(b.x, b.y, 0) < 3 || near(wet, b.x, b.y) < 3 || G.yards.some(function (h) { return h.wet && yard(h, b.x, b.y) < 3; })) { ways.push({ id: b.id, p: [[b.x, b.y]] }); return; } // it stands on the lane itself, or out on the water's own crossing
+    for (rim = G.rim ? 1 : 0; rim < 2 && !best; rim++) { // the road round the area is a last resort on dry ground, and as good as a lane beside water or lava
+      b.doors.forEach(function (d) { var r = route(d, rim); if (r && (!best || r.len < best.len)) best = r; });
+      if (!best || best.len > 60) [[-DX, DY], [DX, DY], [-1, 0], [1, 0]].forEach(function (q) { var r = route([b.x, b.y, q[0], q[1]], rim, 1); if (r && (!side || r.len < side.len)) side = r; });
+      if (side && (!best || best.len > 1.6 * side.len + 15)) best = side; // no way from a door, or only a long way round: out from its front or its side, whichever is nearest the lane
+    }
+    if (!best) return;
+    ways.push({ id: b.id, p: best.p.concat([best.e]) });
+    if (best.len < 5) return; // it opens straight onto the lane
+    var open = best.L && best.L.col === F.col && !F.stones ? best.L.ext : 0, end = function (n) { return best.p.concat([[best.e[0] + best.u[0] * n, best.e[1] + best.u[1] * n]]); }, ink = end(1), k;
+    if (F.stones) { // stepping stones, the last one short of what they lead to
+      var run = 4, d = '';
+      for (k = 0; k < ink.length - 1; k++) {
+        var A = ink[k], B = ink[k + 1], L = Math.hypot(B[0] - A[0], B[1] - A[1]);
+        for (; run < L - (k === ink.length - 2 ? 4 : 0); run += 8.5) d += 'M' + n1(A[0] + (B[0] - A[0]) * run / L - 3.6) + ' ' + n1(A[1] + (B[1] - A[1]) * run / L) + 'a3.6 2.1 0 1 0 7.2 0a3.6 2.1 0 1 0 -7.2 0z';
+        run -= L;
+      }
+      fills += '<path d="' + d + '" fill="' + F.col + '" stroke-width="1.2"/>';
+    } else {
+      if (F.edge) inks += '<path d="' + curveD(ink) + '" stroke="' + INK + '" stroke-width="' + (W + 3.2) + '" stroke-linecap="butt"/>';
+      fills += '<path d="' + curveD(end(open || 1)) + '" stroke="' + F.col + '" stroke-width="' + W + '" stroke-linecap="butt"/>' +
+        (F.joints ? '<path d="' + curveD(ink) + '" stroke="' + (F.joints === 1 ? INK : F.joints) + '" stroke-width="' + W + '" stroke-dasharray="1 5" stroke-linecap="butt"/>' : '');
+    }
+  });
+  var h = STEP / 2, dia = 'M' + [sp(-h, -h), sp(h, -h), sp(h, h), sp(-h, h)].map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
+  return { svg: inks || fills ? '<clipPath id="fp' + a + '"><path d="' + dia + '"/></clipPath><g clip-path="url(#fp' + a + ')" fill="none">' + inks + fills + '</g>' : '', ways: ways };
 }
 function lampPosts(areas, moved) {
   var at = {};
@@ -801,14 +926,25 @@ function hangOps(b, t) {
 function hamlet(st) {
   function gid(a, k) { var t = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : st.groups; return t ? t[a][k] : ''; }
   var done = st.done || 0, open = st.open || AREAS.map(function (A, i) { return i; }), cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], epics = [], rise = [], lift = [], clouds = [];
-  var env = '', air = '', links = '', css = {}, lit = '', marks = '', road = '', lamps = '', land = '', tuft = '', flowerY = '', flowerP = '', ripple = '', i;
+  var ways = [], env = '', air = '', links = '', css = {}, lit = '', marks = '', road = '', lamps = '', land = '', tuft = '', flowerY = '', flowerP = '', ripple = '', i;
   function thing(x, y, draw, fog) { things.push({ x: x, y: y, draw: draw, fog: fog }); }
   // each side's neighbour: 'sea' (no cell), 'fog' (not open yet) or its land
   var cellAt = {}, ends = {}, mid = {}; CELLS.forEach(function (q, b) { cellAt[q] = b; });
   function rankOf(b) { var r = open.indexOf(b); return r < 0 ? 99 : r; }
   function across(a, s) { var b = cellAt[[CELLS[a][0] + SIDES[s][0], CELLS[a][1] + SIDES[s][1]]]; return b == null ? -1 : b; }
-  function melded(a, s) { var b = across(a, s); return b >= 0 && rankOf(a) <= done && rankOf(b) <= done && MELD[Math.min(a, b) + ',' + Math.max(a, b)] ? b : -1; }
   function sides(a) { var nb = {}; Object.keys(SIDES).forEach(function (s) { var b = across(a, s); nb[s] = b < 0 ? 'sea' : rankOf(b) > done ? 'fog' : AREAS[b].land; }); return nb; }
+  function endsOf(a) { var E = ENVS[AREAS[a].land]; return ends[a] || (ends[a] = E && E.edges ? E.edges(sides(a)) : {}); }
+  // two open neighbours whose dry paths meet at the same place have no road between them: the paths run straight on and the grounds run together
+  var meld = {};
+  function melded(a, s) {
+    var k = a + s, b = across(a, s), r = null; if (k in meld) return meld[k];
+    if (b >= 0 && rankOf(a) <= done && rankOf(b) <= done) {
+      var x = endsOf(a)[s] || [], y = endsOf(b)[OPP[s]] || [], dry = function (e) { return !e.water && !e.stones && !e.pier && !e.mouth; };
+      if (x.length === 1 && y.length === 1 && dry(x[0]) && dry(y[0]) && Math.abs(x[0].t - y[0].t) < 0.02) r = { b: b, W: y[0].layers[0][1], W1: y[0].layers[1][1], w: x[0].layers[0][1] };
+    }
+    return meld[k] = r;
+  }
+  function lvOf(a, k) { var rank = rankOf(a); return st.lv ? st.lv[a][k] : rank < done ? 20 : rank === done ? cur[k] || 0 : 0; }
   AREAS.forEach(function (A, a) {
     var rank = open.indexOf(a) < 0 ? 99 : open.indexOf(a), cell = CELLS[a], cu = (cell[0] + cell[1]) / 2 * STEP, cv = (cell[1] - cell[0]) / 2 * STEP, c = gp(cu, cv), h = STEP / 2, sum = 0;
     var dia = [gp(cu - h, cv - h), gp(cu + h, cv - h), gp(cu + h, cv + h), gp(cu - h, cv + h)], dpath = 'M' + dia.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
@@ -823,12 +959,14 @@ function hamlet(st) {
       return;
     }
     ['v-', 'u+', 'v+', 'u-'].forEach(function (s, k) { // the road runs along each side but a melded one
-      if (melded(a, s) < 0) road += 'M' + n1(dia[k][0]) + ' ' + n1(dia[k][1]) + 'L' + n1(dia[(k + 1) % 4][0]) + ' ' + n1(dia[(k + 1) % 4][1]);
-      else if (melded(a, s) > a && ENVS[A.land] && ENVS[AREAS[melded(a, s)].land]) links += meldEdge(c, s, ENVS[A.land].col, ENVS[AREAS[melded(a, s)].land].col, 0.34);
+      var m = melded(a, s);
+      if (!m) road += 'M' + n1(dia[k][0]) + ' ' + n1(dia[k][1]) + 'L' + n1(dia[(k + 1) % 4][0]) + ' ' + n1(dia[(k + 1) % 4][1]);
+      else if (m.b > a) links += meldEdge(c, s, ENVS[A.land].col, ENVS[AREAS[m.b].land].col, halfT(Math.max(m.W, m.w)) + 0.06);
     });
-    var E = ENVS[A.land], nb = sides(a); mid[a] = c;
-    Object.keys(SIDES).forEach(function (s) { MELD_IDS['lk' + a + s.replace('+', 'p').replace('-', 'm')] = melded(a, s) >= 0; });
-    if (E) { env += E.ground(c, a, nb); air += E.air(c, a); E.things(c, thing, nb); css[E.css] = 1; if (E.glow) lamps += E.glow(c, nb); if (E.edges) ends[a] = E.edges(nb); if (E.links) links += E.links(c, a, nb); }
+    var E = ENVS[A.land], nb = sides(a), ml = {}; mid[a] = c;
+    Object.keys(SIDES).forEach(function (s) { if (melded(a, s)) ml[s] = melded(a, s); });
+    var ship = !!(E && E.ship) && A.plots.some(function (P, k) { return gid(a, k) === E.ship && lvOf(a, k) > 0; }); // a ship calls only once the area's shipyard stands
+    if (E) { env += E.ground(c, a, nb, ship); air += E.air(c, a); E.things(c, thing, nb, ship); css[E.css] = 1; if (E.glow) lamps += E.glow(c, nb); endsOf(a); if (E.links) links += E.links(c, a, nb, ml, ship); }
     A.plots.forEach(function (P, k) {
       var o = PLOT[(PLOT_AT[a] || [0, 1, 2, 3, 4])[k]], q = gp(cu + o[0], cv + o[1]), id = a + '-' + k, lv = st.lv ? st.lv[a][k] : rank < done ? 20 : cur[k] || 0, fresh = !!(st.fresh && (st.fresh[id] || (rank === done && st.fresh[k])));
       var isLit = lv > 0 && (st.lit ? !!st.lit[id] : fresh || (rank < done && (a + k) % 3 === 0)), worn = (st.worn && st.worn[id]) || 0;
@@ -878,7 +1016,7 @@ function hamlet(st) {
     Object.keys(SIDES).forEach(function (s) {
       var b = across(a, s), S = SIDES[s], all = (ends[a][s] || []).concat(b >= 0 && ends[b] ? ends[b][OPP[s]] || [] : []), t = 0, i;
       var px = Math.round(c[0]) + (S[2] ? -S[3] : S[3]) * 77.5, py = Math.round(c[1]) + S[3] * 42.5, dx = S[2] ? 62 : -62;
-      if (melded(a, s) >= 0) { moved[Math.round(px) + ' ' + Math.round(py)] = null; return; } // no road, no lamp post
+      if (melded(a, s)) { moved[Math.round(px) + ' ' + Math.round(py)] = null; return; } // no road, no lamp post
       function clear(t) {
         return all.every(function (e) { return Math.abs(t - e.t) > (e.stones ? 0.16 : Math.max(halfT(e.layers[0][1]) + 0.1, e.water ? 0.44 : 0)); }) && // a liquid has a bridge, a slab or a gate over it
           things.every(function (h) { return h.fog || Math.abs(h.x - px - dx * t) > 22 || h.y - py - 34 * t < -11 || h.y - py - 34 * t > 24; }); // nor on or behind a rock, a gate or a tree
@@ -954,24 +1092,23 @@ function hamlet(st) {
   }
   // a footpath from each standing building's door to its area's lane, laid on the ground once the buildings and signs are known
   areas.forEach(function (A) {
-    var a = A.i, E = ENVS[A.land], c = mid[a]; if (!c || !E || !E.paths) return;
-    var all = plots.filter(function (p) { return p.a === a; }), e = epics.filter(function (q) { return q.a === a; })[0];
-    function blocked(x, y) {
-      return all.some(function (p) {
-        var s = p.sign && p.sign.box;
-        if (!p.n) return Math.abs(x - p.x) / DX + Math.abs(y - p.y) / DY < 0.78; // an empty lot keeps its marked ground
-        return Math.abs(y - p.y) < p.girth[Math.round((x - p.x) / 3) + 40] - 3 || s && x + 3 > s[0] && x - 3 < s[2] && y + 3 > s[1] && y - 3 < s[3];
-      }) || clouds.some(function (f) { return Math.hypot(x - f[0], y - f[1]) < f[2] + 4; }) ||
-        lp.some(function (q) { return Math.abs(x - q[0]) < 5 && Math.abs(y - q[1]) < 4; }) ||
-        !!(e && Math.hypot(x - e.x, (y - e.y) / K) < (e.built ? 27 : 9));
+    var a = A.i, E = ENVS[A.land], c = mid[a]; if (!c || !E || !E.geo) return;
+    var all = plots.filter(function (p) { return p.a === a; }), built = all.filter(function (p) { return p.n && p.girth; }), e = epics.filter(function (q) { return q.a === a; })[0], roads = {}; if (!built.length) return;
+    var posts = lp.filter(function (q) { return Math.abs(q[0] - c[0]) < 170 && Math.abs(q[1] - c[1]) < 100; });
+    Object.keys(SIDES).forEach(function (s) { roads[s] = !melded(a, s); });
+    function hard(x, y) { // nothing may be laid here: under a building, on an empty lot, at a lamp post or where the epic stands
+      for (var i = 0; i < all.length; i++) { var p = all[i]; if (p.n ? Math.abs(y - p.y) < p.girth[Math.round((x - p.x) / 3) + 40] - 3 : Math.abs(x - p.x) / DX + Math.abs(y - p.y) / DY < 0.78) return true; }
+      return posts.some(function (q) { return Math.abs(x - q[0]) < 5 && Math.abs(y - q[1]) < 4; }) || !!(e && Math.hypot(x - e.x, (y - e.y) / K) < (e.built ? 27 : 9));
     }
-    var built = all.filter(function (p) { return p.n && p.girth; }); if (!built.length) return;
-    var key = JSON.stringify([a, open.slice(0, done + 1), e, lp, typeof globalThis !== 'undefined' && globalThis.WT_MOCK_PATH, all.map(function (p) { return [p.n && p.girth, p.sign && p.sign.box, p.holes]; })]), got = PATHS.get(key);
-    if (got == null) { PATHS.set(key, got = E.paths(c, a, sides(a), blocked, built.map(function (p) {
-      var d = (p.holes || []).filter(function (h) { return h.door; }).map(function (h) { return [h.x, h.y, h.k]; });
-      return { x: p.x, y: p.y, doors: d.length ? d : [[p.x - 6, p.y + 4, 1], [p.x + 6, p.y + 4, -1]] }; // no door drawn: from the front of its plot
-    }))); if (PATHS.size > 60) PATHS.delete(PATHS.keys().next().value); }
-    env += got;
+    function soft(x, y) { // behind a hanging sign or a building, where it would not be seen: only if there is no other way
+      return built.some(function (p) { var s = p.sign && p.sign.box; return s && x + 3 > s[0] && x - 3 < s[2] && y + 3 > s[1] && y - 3 < s[3] || !!onG(p.paint, x, y); });
+    }
+    var key = JSON.stringify([a, sides(a), roads, e && [e.x, e.y, e.built], posts, all.map(function (p) { return [p.n, p.n && p.girth.reduce(function (t, g, i) { return t + g * (i + 1); }, 0), p.sign && p.sign.box, p.holes && p.holes.map(function (h) { return h.door && [h.x, h.y]; })]; })]), got = PATHS.get(key);
+    if (got == null) { PATHS.set(key, got = footpaths(c, a, E.geo(sides(a)), roads, hard, soft, built.map(function (p) {
+      var d = (p.holes || []).filter(function (h) { return h.door; }).map(function (h) { return [h.x, h.y, h.k > 0 ? -DX : DX, DY]; });
+      return { id: p.id, x: p.x, y: p.y, doors: d.length ? d : [[p.x - 6, p.y + 4, -DX, DY], [p.x + 6, p.y + 4, DX, DY]] }; // no door drawn: from the front of its plot
+    }))); if (PATHS.size > 80) PATHS.delete(PATHS.keys().next().value); }
+    env += got.svg; got.ways.forEach(function (w) { ways.push(w); });
   });
   folds.forEach(function (F) {
     var c = F.c, near = plots.filter(function (p) { return p.n && Math.abs(p.x - c[0]) < 240 && Math.abs(p.y - c[1]) < 240; }), e = epics.filter(function (q) { return q.a === F.a; })[0];
@@ -1001,7 +1138,7 @@ function hamlet(st) {
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= AREAS.length;
   function nz(s) { return s || 'M0 0'; }
-  return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, posts: lp, land: land, ripple: ripple, clouds: clouds,
+  return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, ways: ways, posts: lp, land: land, ripple: ripple, clouds: clouds,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all };
 }
 function SOLID(st) { return st !== 'sh' && st !== 'ln' && st !== 'lb' && st !== 'gw' && st !== 'clip' && st !== 'end' && st !== 'raw'; }
@@ -2499,15 +2636,20 @@ var RIVER = (function () {
   // the river runs under its bridges even toward fog
   function edges(nb) {
     var e = { 'v-': [{ layers: WET_LAYERS, t: 0.02, water: 1 }], 'v+': [{ layers: WET_LAYERS, t: -0.13, water: 1 }] };
-    lanes(nb).forEach(function (k) { e[k] = [{ layers: LANE_INK, t: 0 }]; });
+    lanes(nb).forEach(function (k) { e[k] = [{ layers: LANE_INK, t: 0, l: LANE[k] }]; });
     return e;
   }
-  function links(c, a, nb) {
+  function geo(nb) { // the ground as a footpath sees it (footpaths, village.js)
+    var on = lanes(nb);
+    return { dry: on.map(function (k) { return { p: LANE[k], w: LANE_INK[0][1], col: LANE_INK[1][0], ext: 4 }; }), wet: [{ p: MAIN, w: WET_LAYERS[0][1] }], stones: on.length ? STONES : [], yards: [],
+      props: [[0.45, 0.12, 'willow'], [0.38, -0.66, 'reeds'], [0.24, 0.98, 'jetty'], [0.3, 0.9, 'fisher']], foot: { col: '#CFCAC2', stones: 1 }, rim: true };
+  }
+  function links(c, a, nb, meld) {
     var E = edges(nb), s = '';
-    Object.keys(E).forEach(function (k) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm'), k, E[k][0], nb ? nb[k] : 'land', smooth(pts(c, LANE[k] || MAIN))); });
+    Object.keys(E).forEach(function (k) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm'), k, E[k][0], nb ? nb[k] : 'land', smooth(pts(c, LANE[k] || MAIN)), meld && meld[k]); });
     return s;
   }
-  return { ground: ground, air: air, css: CSS, things: things, edges: edges, links: links, col: STONE, speck: PEBBLE, kind: 'water', wet: WET_LAYERS };
+  return { ground: ground, air: air, css: CSS, things: things, edges: edges, links: links, geo: geo, col: STONE, speck: PEBBLE, kind: 'water', wet: WET_LAYERS };
 })();
 
 // ---- art/envs.js
@@ -2747,8 +2889,6 @@ var ENVS = (function () {
     return a;
   }
   function closed(nb, s) { return !nb || nb[s] === 'sea' || nb[s] === 'fog'; }
-  // shortcut: the ship is switched on by a global for the mock-up, wire it to the area's growth (or its shipyard) when this is built
-  function shipIn() { return typeof globalThis !== 'undefined' && !!globalThis.WT_MOCK_SHIP; }
 
   // o.arms: sides drawn always (default every arm of the band); o.only: sides drawn only toward an open neighbour, in the band's own style;
   // toward fog a dry arm ends at the road (o.fogCut: short of it), toward the sea it needs o.coast (a jetty) or o.mouth (a liquid running out);
@@ -2785,89 +2925,11 @@ var ENVS = (function () {
       });
       return { lines: lines.concat(FIX), ends: ends, spurs: spurs };
     }
-    // a footpath from each standing building's door to the area's lane, in the area's own material: found on a grid of the ground, round whatever stands on it
-    function footpaths(c, a, P, blocked, builds) {
-      var G = 25, M = 2 * G + 1, ok = [], lane = [], xy = [], segs = [], wet = [], hub = o.hub && !o.hub[4] && o.hub, i, out = '', inks = '', fills = '';
-      var F = o.foot || { col: o.layers[1][0] }, style = (typeof globalThis !== 'undefined' && globalThis.WT_MOCK_PATH) || 1, mouth = F.col === o.layers[1][0] && !liquid;
-      function pts(l, sharp) { // the line as drawn, in short straight pieces
-        var p = l.map(function (q) { return sp(c, q[0], q[1]); }), r = [], k, t;
-        if (sharp) return p;
-        for (k = 0; k < p.length - 1; k++) { var A = p[k - 1] || p[k], B = p[k], Q = p[k + 1], E2 = p[k + 2] || Q, c1 = [B[0] + (Q[0] - A[0]) / 6, B[1] + (Q[1] - A[1]) / 6], c2 = [Q[0] - (E2[0] - B[0]) / 6, Q[1] - (E2[1] - B[1]) / 6];
-          for (t = 0; t < 1; t += 0.2) { var m = 1 - t; r.push([m * m * m * B[0] + 3 * m * m * t * c1[0] + 3 * m * t * t * c2[0] + t * t * t * Q[0], m * m * m * B[1] + 3 * m * m * t * c1[1] + 3 * m * t * t * c2[1] + t * t * t * Q[1]]); } }
-        r.push(p[p.length - 1]); return r;
-      }
-      function add(list, p, hw) { for (var k = 0; k < p.length - 1; k++) list.push([p[k], p[k + 1], hw]); }
-      P.lines.forEach(function (l) { add(liquid ? wet : segs, pts(l, o.sharp), o.layers[0][1] / 2); });
-      P.spurs.forEach(function (q) { if (q.stones) return; add(q.water ? wet : segs, pts(q.p, q.sharp), q.layers[0][1] / 2); });
-      function near(list, x, y) { // how far outside the nearest of these lines' edges (under 0: on it)
-        var best = 1e9;
-        list.forEach(function (s) { var ax = s[0][0], ay = s[0][1], dx = s[1][0] - ax, dy = s[1][1] - ay, L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / L)) : 0; best = Math.min(best, Math.hypot(x - ax - dx * t, y - ay - dy * t) - s[2]); });
-        return best;
-      }
-      function laneD(x, y) {
-        var d = near(segs, x, y);
-        if (hub && !liquid) { var h = sp(c, hub[0], hub[1]), w = o.layers[0][1] / 2; d = Math.min(d, (Math.hypot((x - h[0]) / (hub[2] + w), (y - h[1]) / (hub[3] + w)) - 1) * (hub[3] + w)); }
-        return d;
-      }
-      if (!segs.length) return '';
-      for (i = 0; i < M * M; i++) {
-        var u = (Math.floor(i / M) - G) / 20, v = (i % M - G) / 20, q = xy[i] = sp(c, u, v);
-        lane[i] = laneD(q[0], q[1]) < -2;
-        ok[i] = Math.max(Math.abs(u), Math.abs(v)) < STEP / 2 - 0.13 && !blocked(q[0], q[1]) && near(wet, q[0], q[1]) > 5 &&
-          !(o.props || []).some(function (p) { return /^fence/.test(p[2]) ? Math.abs(u - p[0]) < 0.45 && Math.abs(v - p[1]) < 0.16 : Math.abs(u - p[0]) * DX + Math.abs(v - p[1]) * DY < 13; });
-      }
-      function cell(x, y) { var px = (x - c[0]) / DX, py = (y - c[1]) / DY; return Math.round((px + py) * 10 + G) * M + Math.round((py - px) * 10 + G); }
-      function free(p, q) { for (var L = Math.hypot(q[0] - p[0], q[1] - p[1]), t = 1.5; t < L; t += 1.5) if (!ok[cell(p[0] + (q[0] - p[0]) * t / L, p[1] + (q[1] - p[1]) * t / L)]) return false; return true; }
-      builds.forEach(function (b) {
-        var best = null;
-        function from_(d) {
-          var nx = d[3] != null ? d[3] : d[2] > 0 ? -DX : DX, ny = d[3] != null ? d[4] : DY, nl = Math.hypot(nx, ny), s, start = -1, dist = [], from = [], heap = [], end = -1, k, e, f;
-          for (s = 3; s < (d[3] != null ? 50 : 30) && start < 0; s += 2) { k = cell(d[0] + nx / nl * s, d[1] + ny / nl * s); if (ok[k] || lane[k]) start = k; } // out from the door until it is clear of its own walls
-          if (start < 0) return;
-          dist[start] = 0; heap.push(start);
-          while (heap.length) { // the shortest way over the ground to the lane
-            var hi2 = 0, h2; for (h2 = 1; h2 < heap.length; h2++) if (dist[heap[h2]] < dist[heap[hi2]]) hi2 = h2;
-            var cur = heap[hi2]; heap[hi2] = heap[heap.length - 1]; heap.pop();
-            if (lane[cur]) { end = cur; break; }
-            for (e = -1; e <= 1; e++) for (f = -1; f <= 1; f++) {
-              var y = cur % M + f, t = cur + e * M + f; if (!(e || f) || y < 0 || y >= M || t < 0 || t >= M * M || !(ok[t] || lane[t])) continue;
-              var nd = dist[cur] + Math.hypot(xy[t][0] - xy[cur][0], xy[t][1] - xy[cur][1]);
-              if (dist[t] == null || nd < dist[t] - 0.01) { if (dist[t] == null) heap.push(t); dist[t] = nd; from[t] = cur; }
-            }
-          }
-          if (end < 0 || best && best.len <= dist[end]) return;
-          var way = [end]; while (way[way.length - 1] !== start) way.push(from[way[way.length - 1]]);
-          way = way.reverse().map(function (t) { return xy[t]; });
-          var pull = [way[0]]; for (k = 0; k < way.length - 1; k = e) { for (e = way.length - 1; e > k + 1 && !free(way[k], way[e]); e--); pull.push(way[e]); }
-          var a0 = pull[pull.length - 2] || [d[0], d[1]], b0 = pull[pull.length - 1], lo = 0, hi = 1; // where its last stretch meets the lane's edge
-          for (k = 0; k < 12; k++) { var md = (lo + hi) / 2; if (laneD(a0[0] + (b0[0] - a0[0]) * md, a0[1] + (b0[1] - a0[1]) * md) > 0) lo = md; else hi = md; }
-          var L = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]) || 1, ex = a0[0] + (b0[0] - a0[0]) * hi, ey = a0[1] + (b0[1] - a0[1]) * hi, ux = (b0[0] - a0[0]) / L, uy = (b0[1] - a0[1]) / L;
-          best = { len: dist[end], p: [[d[0] - nx / nl * 2, d[1] - ny / nl * 2]].concat(pull.slice(0, -1)), e: [ex, ey], u: [ux, uy] };
-        }
-        b.doors.forEach(from_);
-        if (!best) [[-DX, DY], [DX, DY], [-DX, -DY], [DX, -DY]].forEach(function (q) { from_([b.x, b.y, 0, q[0], q[1]]); }); // no way from a door: out from under it on whichever side is open
-        if (!best || best.len < 5) return;
-        var w = 5, ink = best.p.concat([[best.e[0] + best.u[0], best.e[1] + best.u[1]]]), fill = best.p.concat([[best.e[0] + best.u[0] * (mouth ? 6 : 1), best.e[1] + best.u[1] * (mouth ? 6 : 1)]]);
-        if (F.stone && style === 1) { // stepping stones, the last one short of the lane
-          var run = 4, k2, st = '';
-          for (k2 = 0; k2 < ink.length - 1; k2++) { var A2 = ink[k2], B2 = ink[k2 + 1], L2 = Math.hypot(B2[0] - A2[0], B2[1] - A2[1]);
-            for (; run < L2 - (k2 === ink.length - 2 ? 4 : 0); run += 8.5) { var x = A2[0] + (B2[0] - A2[0]) * run / L2, y2 = A2[1] + (B2[1] - A2[1]) * run / L2; st += 'M' + n1(x - 3.6) + ' ' + n1(y2) + 'a3.6 2.1 0 1 0 7.2 0a3.6 2.1 0 1 0 -7.2 0z'; }
-            run -= L2; }
-          fills += '<path d="' + st + '" fill="' + F.col + '" stroke-width="1.2"/>';
-        } else {
-          if (style === 2) inks += '<path d="' + smooth(ink) + '" stroke="' + INK + '" stroke-width="' + (w + 3.2) + '" stroke-linecap="butt"/>';
-          fills += '<path d="' + smooth(fill) + '" stroke="' + F.col + '" stroke-width="' + w + '" stroke-linecap="butt"/>' +
-            (F.stone ? '<path d="' + smooth(ink) + '" stroke="' + INK + '" stroke-width="' + w + '" stroke-dasharray="1 5" stroke-linecap="butt"/>' : '');
-        }
-      });
-      if (typeof globalThis !== 'undefined' && globalThis.WT_MOCK_DBG) { for (i = 0; i < M * M; i++) fills += '<circle cx="' + n1(xy[i][0]) + '" cy="' + n1(xy[i][1]) + '" r="0.7" stroke="none" fill="' + (lane[i] ? '#00f' : ok[i] ? '#0c0' : '#f00') + '"/>'; builds.forEach(function (b) { b.doors.forEach(function (d) { fills += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="2" fill="#f0f" stroke="none"/>'; }); }); }
-      return inks || fills ? '<g clip-path="url(#ev' + a + ')" fill="none">' + inks + fills + '</g>' : '';
-    }
-    function dock(nb) { // where the line its walkers follow runs out on a pier: the side, the line turned to end there, how many walk it and their timing
+    function dock(nb, ship) { // where the line its walkers follow runs out on a pier: the side, the line turned to end there, how many walk it and their timing
       var P = plan(nb), r = null;
       if (o.bead && nb) Object.keys(P.ends).forEach(function (s) { if (nb[s] !== 'sea' || !P.ends[s].some(function (e) { return e.pier; })) return; P.lines.forEach(function (l, j) {
         var S = SIDES[s], out = function (p) { return (S[2] ? p[1] : p[0]) * S[3] > 1; }, k = Math.ceil(o.bead.n / P.lines.length);
-        if (out(l[0]) || out(l[l.length - 1])) r = { s: s, l: out(l[0]) ? l.slice().reverse() : l, j: j, k: k, ship: shipIn(), T: shipIn() ? 48 : o.bead.dur, lead: shipIn() ? 2.6 : o.bead.dur / k };
+        if (out(l[0]) || out(l[l.length - 1])) r = { s: s, l: out(l[0]) ? l.slice().reverse() : l, j: j, k: k, ship: ship, T: ship ? 48 : o.bead.dur, lead: ship ? 2.6 : o.bead.dur / k };
       }); });
       return r;
     }
@@ -2878,11 +2940,24 @@ var ENVS = (function () {
     return {
       css: CSS, col: o.ground, speck: o.speck, kind: o.kind || 'path', fringe: o.fringe,
       edges: function (nb) { return plan(nb).ends; },
-      paths: function (c, a, nb, blocked, builds) { return footpaths(c, a, plan(nb), blocked, builds); },
-      dock: dock,
-      links: function (c, a, nb) {
-        var E = plan(nb).ends, s = '', D = dock(nb);
-        Object.keys(E).forEach(function (k) { E[k].forEach(function (e, i) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm') + i, k, e, nb ? nb[k] : 'land', path(c, e.l, e.sharp)); }); });
+      ship: o.ship, // the building whose standing brings a ship to the pier
+      geo: function (nb) { // the ground as a footpath sees it (footpaths, village.js)
+        var P = plan(nb), wetMain = !!liquid || !!o.footWet, G = { dry: [], wet: [], stones: [], yards: [], foot: o.foot || { col: o.layers[1][0] }, rim: wetMain };
+        function ln(L) { var w2 = L[2] && !L[2][2] && L[2][1] < L[1][1] ? L[2][1] : L[1][1] - 8; return { w: L[0][1], col: L[1][0], ext: (L[0][1] - L[1][1]) / 2 + Math.max(1, Math.min(4, (L[1][1] - w2) / 2 - 0.5)) }; } // ext: how far in its plain edge reaches
+        function put(into, p, L, sharp) { var q = ln(L); q.p = p; q.sharp = sharp; into.push(q); }
+        P.lines.forEach(function (l) { put(wetMain ? G.wet : G.dry, l, o.layers, o.sharp); });
+        P.spurs.forEach(function (q) {
+          if (q.stones) { G.stones = G.stones.concat(q.p); return; }
+          put(q.water ? G.wet : G.dry, q.p, q.layers, q.sharp);
+          (q.pads || []).forEach(function (h) { var y = ln(q.layers); y.h = h; y.wet = !!q.water; G.yards.push(y); });
+        });
+        if (o.hub && (!o.hub[4] || o.hub[4].r)) { var y = ln(o.layers); y.h = o.hub; y.sq = o.hub[4] && o.hub[4].r; y.wet = wetMain; G.yards.push(y); }
+        G.props = (o.props || []).filter(function (p) { var tag = p[3], s = tag && tag.slice(-2); return !(tag && (tag.length === 3) === closed(nb, s)); });
+        return G;
+      },
+      links: function (c, a, nb, meld, ship) {
+        var E = plan(nb).ends, s = '', D = dock(nb, ship);
+        Object.keys(E).forEach(function (k) { E[k].forEach(function (e, i) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm') + i, k, e, nb ? nb[k] : 'land', path(c, e.l, e.sharp), meld && meld[k]); }); });
         if (D) { // the crates run on along the pier, above it and the road: off its end into the sea, or onto the ship moored there
           var T = D.T, kept = keep(D.l, WALK), end = kept[kept.length - 1], S = SIDES[D.s], tt = S[2] ? end[0] : end[1], len = 0, i;
           var at = function (d) { var q = edgeUV(D.s, tt, STEP / 2 + d); return sp(c, q[0], q[1]); }, xy = function (p, dx, dy) { return n1(p[0] + (dx || 0)) + ' ' + n1(p[1] + (dy || 0)); };
@@ -2893,7 +2968,7 @@ var ENVS = (function () {
           var move = function (fr, begin) { return anim('Transform attributeName="transform" type="translate"', fr, begin); }, fade = function (fr, begin) { return anim(' attributeName="opacity"', fr, begin); };
           if (D.ship) { // moored while the crates come aboard, then away with them and back empty
             var ops = []; boat(pen(0, 0, 2.4, ops), o.coast[D.s]);
-            s += '<g opacity="0">' + opsSvg(ops) + move([[0, xy(M, dx, dy)], [8 / T, xy(M, dx, dy)], [14 / T, xy(M)], [32.5 / T, xy(M)], [37 / T, xy(M, dx, dy)]], 0) + fade([[0, 0], [8 / T, 0], [10 / T, 1], [35.5 / T, 1], [37 / T, 0]], 0) + '</g>';
+            s += '<g class="ship" opacity="0">' + opsSvg(ops) + move([[0, xy(M, dx, dy)], [8 / T, xy(M, dx, dy)], [14 / T, xy(M)], [32.5 / T, xy(M)], [37 / T, xy(M, dx, dy)]], 0) + fade([[0, 0], [8 / T, 0], [10 / T, 1], [35.5 / T, 1], [37 / T, 0]], 0) + '</g>';
           }
           for (i = 0; i < D.k; i++) {
             var b = -n1(D.lead * i + (D.ship ? 0 : D.lead / 2) + T), slot = [[-21, -12], [-10, -12], [1, -12], [-15.5, -22], [-4.5, -22]][(D.k - 1 - i) % 5], go = (tA ? [[0, xy(p0)]] : []).concat([[tA, xy(p0)], [tB, xy(p1)]]);
@@ -2910,7 +2985,7 @@ var ENVS = (function () {
         }
         return s;
       },
-      ground: function (c, a, nb) {
+      ground: function (c, a, nb, ship) {
         var P = plan(nb), dp = diamond(c), s = '<clipPath id="ev' + a + '"><path d="' + dp + '"/></clipPath><g clip-path="url(#ev' + a + ')">', sk = '', i;
         s += '<path d="' + dp + '" fill="' + o.ground + '" stroke="none"/>';
         for (i = 0; i < 46; i++) { var q = sp(c, (hash(i, a + 31) - 0.5) * STEP, (hash(a + 37, i) - 0.5) * STEP), r = 1.5 + hash(i, a + 41) * 2; sk += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }
@@ -2930,7 +3005,7 @@ var ENVS = (function () {
           s += '<mask id="ft' + a + '">' + stroke(m, '#fff', o.layers[0][1] + 2) + '</mask>'; // a little wider than the band, so no hairline of its edge is left
           s += '<path d="M' + n1(c[0] - 44) + ' ' + n1(c[1]) + 'a44 24 0 1 0 88 0a44 24 0 1 0 -88 0z" fill="' + o.ground + '" mask="url(#ft' + a + ')"/>';
         }
-        var D = dock(nb);
+        var D = dock(nb, ship);
         if (o.bead) P.lines.forEach(function (l, j) { // split along the lines, so a junction adds no walkers; each comes into view and fades inside the area, never under the road
           var k = Math.ceil(o.bead.n / ms.length), d = path(c, keep(l, WALK), o.sharp), t;
           if (D && D.j === j) { // on to the pier: no fade at that end, the crate is handed on to the one drawn above the pier
@@ -2944,7 +3019,7 @@ var ENVS = (function () {
       },
       air: function () { return ''; },
       flock: o.flock ? function (c, a, clear, shown, ys) { return flock(c, a, o.flock, o.props, clear, shown, ys); } : null,
-      things: function (c, thing, nb) {
+      things: function (c, thing, nb, ship) {
         function at(q, fn) { var p = sp(c, q[0], q[1]); thing(p[0], p[1], fn); }
         (o.props || []).forEach(function (p) {
           var tag = p[3], s = tag && tag.slice(-2);
@@ -2956,7 +3031,7 @@ var ENVS = (function () {
           var st = nb ? nb[s] : 'land', e = pl.ends[s] && pl.ends[s][0], arm = NAT[s];
           if (o.gates && s in o.gates && st !== 'sea') at(edgeUV(s, 0, o.gates[s]), function (g) { gate(g, s, st !== 'fog'); });
           if (st === 'fog' && o.fogEnd && arm && (o.arms || Object.keys(NAT)).indexOf(s) >= 0 && (o.fogEnd[1] || (o.fogCut && o.fogCut[s]))) { /* only where it has a place to stand */ var f = o.fogEnd, q = (o.fogCut && o.fogCut[s]) ? edgeUV(s, 0, o.fogCut[s] - 0.06) : edgeUV(s, f[2] || 0, f[1]); at(q, function (g) { P[f[0]](g, s); }); }
-          if (st === 'sea' && e && e.pier && shipIn()) return; // the ship takes the mooring
+          if (st === 'sea' && e && e.pier && ship) return; // the ship takes the mooring
           if (st === 'sea' && e && e.pier) at(edgeUV(s, e.t - (SIDES[s][2] ? 1 : -1) * (halfT(o.layers[0][1]) + 0.2), STEP / 2 + PIER - 0.1), function (g) { boat(g, o.coast[s]); }); // moored beside the pier
           else if (st === 'sea' && e && e.coast) at(edgeUV(s, e.t, E - 0.1), function (g) { jetty(g, s, o.coast[s]); });
           if (st === 'sea' && e && e.mouth) at(edgeUV(s, e.t, STEP / 2), function (g) { P[o.mouth[s]](g, s); });
@@ -2977,7 +3052,7 @@ var ENVS = (function () {
   var WAVE_H = [[[-E, 0.08], [-0.75, -0.1], [-0.35, 0.08], [0, 0], [0.35, -0.08], [0.75, 0.1], [E, -0.06]]];
   var FORGE = [[[1.0, 0], [0.6, 0], [0, 0], [-0.6, 0], [-E, 0]]]; // from the furnace tap out to the sea
   var HOLLOW = [[[0, 0], [-0.04, -0.4], [-0.2, -0.8]]];
-  function square(r) { return function (c) { return 'M' + [[-r, -r], [r, -r], [r, r], [-r, r]].map(function (q) { var p = sp(c, q[0], q[1]); return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z'; }; }
+  function square(r) { var f = function (c) { return 'M' + [[-r, -r], [r, -r], [r, r], [-r, r]].map(function (q) { var p = sp(c, q[0], q[1]); return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z'; }; f.r = r; return f; }
   var LANE_GREEN = [[INK, 22], ['#CFA36A', 18], ['#DDB884', 8]], FOOT = [[INK, 14], ['#DDB884', 10]], STONE_PATH = [[INK, 16], ['#B9B4AE', 12]], WAR = [[INK, 18], ['#9A8A7A', 14]];
   var BROOK = [[INK, 16], ['#2E4F4A', 12], ['#3C6A60', 6]];
   // props sit where the feature leaves room ('I' frees v = 0, '-' frees u = 0), never on a link;
@@ -2990,12 +3065,12 @@ var ENVS = (function () {
       props: [[0.22, 0.62, 'hay'], [-0.26, 0.95, 'tree'], [1.12, -0.6, 'tree'], [0, 1.1, 'fence', 'v+'], [0, 1.1, 'fenceo', '+v+']] }),
     wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']], coast: { 'v+': PAPER }, pier: { 'v+': 1 },
       spur: { 'u+': { p: [[E, 0], [0.6, 0], [0.345, 0]], layers: [[INK, 30, BUTT], ['#CFA36A', 26, BUTT], ['#DDB884', 12, BUTT]] } }, // the farm's own path, carried on to the boardwalk and ending square under its edge
-      foot: { col: '#D9DEE2', stone: 1 }, // pale flagstones on the quay
+      foot: { col: '#D9DEE2', edge: 1, joints: 1 }, ship: 'capere', // pale flagstones on the quay; the shipyard brings the ship
       bead: { kind: 'crate', n: 5, dur: 20 }, props: [[0.8, 0.3, 'crate'], [-0.8, 0, 'barrel'], [-0.52, 0.04, 'bollard'], [-1.06, 0.02, 'crate']] }),
-    gorge: make({ isle: true, ground: '#D2693F', speck: '#B9552F', layers: [[INK, 44], ['#7A2E2A', 40], ['#A63F2E', 24], ['#D9A066', 6]], fogCut: { 'v-': 1.0 }, fogEnd: ['scree'],
+    gorge: make({ foot: { col: '#B9B4AE', edge: 1 }, isle: true, ground: '#D2693F', speck: '#B9552F', layers: [[INK, 44], ['#7A2E2A', 40], ['#A63F2E', 24], ['#D9A066', 6]], fogCut: { 'v-': 1.0 }, fogEnd: ['scree'],
       spur: { 'u-': { p: [[-E, 0], [-1.0, 0.13], [-0.7, 0.11], [-0.45, 0]], layers: STONE_PATH }, 'u+': { p: [[E, 0], [0.7, 0], [0.42, 0]], layers: STONE_PATH, pads: [[0.9, 0, 22, 12]] } },
       props: [[-0.55, -0.2, 'cactus'], [0.55, 0.2, 'redrock']] }),
-    forge: make({ moves: true, isle: true, kind: 'lava', ground: '#5E5866', speck: '#4E4856', lines: FORGE, mouth: { 'u-': 'slab' }, layers: [[INK, 40], ['#3A2F33', 36], ['#FF6A1A', 22]], flow: [['#FFD23F', 8, '14 10', 1.6]], glow: true,
+    forge: make({ foot: { col: '#8A8494', stones: 1 }, moves: true, isle: true, kind: 'lava', ground: '#5E5866', speck: '#4E4856', lines: FORGE, mouth: { 'u-': 'slab' }, layers: [[INK, 40], ['#3A2F33', 36], ['#FF6A1A', 22]], flow: [['#FFD23F', 8, '14 10', 1.6]], glow: true,
       spur: { 'v-': { p: [[0, -1.15], [-0.01, -1.0], [-0.02, -0.87]], stones: '#8A8494' }, 'u+': { p: [[1.17, 0.16], [1.06, 0.18]], stones: '#8A8494' } },
       props: [[1.0, 0, 'tap'], [0, 0.76, 'anvil'], [0.22, -0.72, 'brazier'], [0, 1.04, 'crate'], [-0.03, -0.54, 'barrel'], [0.03, 0.5, 'stone']] }),
     cape: make({ moves: true, ground: '#5F7F86', speck: '#53727A', shape: 'star', only: ['u-', 'u+', 'v-', 'v+'], hub: [0, 0, 28, 12], layers: [[INK, 34], ['#FFF1A6', 30]], flow: [[PAPER, 10, '20 20', 2.5]], glow: true,
@@ -3008,7 +3083,7 @@ var ENVS = (function () {
       flow: [[MUTED, 2.5, '9 3 5 3 3 1', 5], [MUTED, 2.5, '5 3 9 3 2 2', 5]],
       spur: { 'v+': { p: [[0.02, 1.5], [0.02, 1.1], [0, 0.95]], layers: RIVER.wet, water: true } },
       props: [[0, 0.9, 'fons'], [0.22, -1.0, 'books'], [0.02, -0.8, 'lamp'], [0, -0.52, 'bench'], [-0.22, -1.02, 'books'], [1.32, 0.2, 'bollard']] }),
-    mere: make({ moves: true, isle: true, kind: 'water', ground: '#7E8A56', speck: '#6C7848', layers: [[INK, 44], ['#2E4F4A', 40], ['#3C6A60', 20]], flow: [['#9FD3B0', 2.5, '6 18', 5]],
+    mere: make({ foot: { col: DIRT, edge: 1, joints: 1 }, moves: true, isle: true, kind: 'water', ground: '#7E8A56', speck: '#6C7848', layers: [[INK, 44], ['#2E4F4A', 40], ['#3C6A60', 20]], flow: [['#9FD3B0', 2.5, '6 18', 5]],
       cut: { 'v-': 0.8 }, mouth: { 'v+': 'bridge' },
       spur: { 'v-': { p: [[0, -E], [0, -1.0], [0, -0.78]], layers: BROOK, water: true }, 'u+': { p: [[E, 0], [0.62, 0], [0.3, 0]], layers: [[INK, 16], [DIRT, 12], [INK, 12, ' stroke-dasharray="1.5 6" stroke-linecap="butt"']] } },
       bead: { kind: 'wisp', n: 5, dur: 24 }, glow: true,
@@ -3016,27 +3091,27 @@ var ENVS = (function () {
     theatre: make({ ground: '#E2D3B6', speck: '#CFBF9F', shape: '+', only: ['u-', 'u+', 'v-', 'v+'], hub: [0, 0, 30, 14], layers: [[INK, 34], [YELLOW, 30], ['#D9302A', 24]], flow: [['#FFF3B0', 4, '1 23', 2]],
       props: [[0, 0.75, 'urn', 'v+'], [0.02, -0.8, 'lamp', 'v-'], [0, -0.52, 'column', 'v-'], [0.03, 1.05, 'bush', 'v+'],
         [-0.32, 1.05, 'column', '+v+'], [0.32, 1.05, 'column', '+v+'], [1.05, -0.32, 'column', '+u+'], [1.05, 0.32, 'column', '+u+'], [-1.05, 0.32, 'column', '+u-'], [0.32, -1.05, 'column', '+v-']] }),
-    agora: make({ ground: '#C2CAD6', speck: '#AEB7C5', shape: '+', hub: [0, 0, 0, 0, square(0.42)], layers: [[INK, 34], ['#F4EEDF', 30], ['#D8CDB6', 30, ' stroke-dasharray="2 12" stroke-linecap="butt"']], // marble paving, its slab joints in a darker stone
+    agora: make({ foot: { col: '#F4EEDF', edge: 1, joints: '#D8CDB6' }, ground: '#C2CAD6', speck: '#AEB7C5', shape: '+', hub: [0, 0, 0, 0, square(0.42)], layers: [[INK, 34], ['#F4EEDF', 30], ['#D8CDB6', 30, ' stroke-dasharray="2 12" stroke-linecap="butt"']], // marble paving, its slab joints in a darker stone
       gates: { 'u-': 1.0, 'u+': 1.0, 'v+': 1.0 },
       bead: { kind: 'person', n: 5, dur: 32 }, props: [[1.13, 0.56, 'column'], [-0.56, 1.13, 'urn'], [0.56, -1.13, 'column'], [-1.13, -0.56, 'bush']] }),
     mount: make({ ground: '#9D88C6', speck: '#8B76B6', layers: [[INK, 32], ['#D9AE34', 28], ['#FFD54A', 28, ' stroke-dasharray="9 2.5" stroke-linecap="butt"']], shape: '+', arms: ['v-', 'v+'], only: ['u+'],
       fogCut: { 'v-': 0.6 }, fogEnd: ['brazier'], coast: { 'v+': '#FFD54A' },
       bead: { kind: 'candle', n: 5, dur: 26 }, props: [[0.8, 0, 'pine', 'u+'], [0.55, 0, 'brazier', 'u+'], [-0.55, 0, 'stone'], [1.08, 0, 'pennant', 'u+'], [1.1, -0.3, 'brazier', '+u+'], [1.1, 0.3, 'brazier', '+u+']] }),
-    fells: make({ moves: true, isle: true, kind: 'lava', ground: '#8A6248', speck: '#76523A', lines: JAG_E, sharp: true, mouth: { 'u+': 'slab' }, layers: [[INK, 26], ['#3A2420', 22], ['#FF4D3D', 10]], flow: [[YELLOW, 4, '6 14', 1.2]], glow: true,
+    fells: make({ foot: { col: '#9A8A7A', edge: 1 }, moves: true, isle: true, kind: 'lava', ground: '#8A6248', speck: '#76523A', lines: JAG_E, sharp: true, mouth: { 'u+': 'slab' }, layers: [[INK, 26], ['#3A2420', 22], ['#FF4D3D', 10]], flow: [[YELLOW, 4, '6 14', 1.2]], glow: true,
       spur: { 'u-': { p: [[-E, 0], [-0.8, 0.02], [-0.42, 0]], layers: WAR }, 'v+': { p: [[0, E], [0.02, 0.8], [0, 0.42]], layers: WAR } },
       props: [[0.25, 0.75, 'pennant'], [0.02, -0.8, 'stake'], [0, -0.52, 'rock'], [-0.24, 0.62, 'campfire'], [-0.3, 1.08, 'pennant', '+v+'], [0.3, 1.08, 'pennant', '+v+'], [-1.08, -0.3, 'pennant', '+u-'], [-1.08, 0.3, 'pennant', '+u-']] }),
-    heights: make({ moves: true, isle: true, ground: '#E3ECF5', speck: '#CBD8E6', fringe: [PAPER], lines: HEIGHTS, layers: [[INK, 30], ['#3DF2A6', 26], ['#B6FFE2', 8]], flow: [[PAPER, 4, '12 28', 3]], hub: [0.03, 0.8, 13, 6],
+    heights: make({ foot: { col: '#C5D3E4' }, footWet: 1, moves: true, isle: true, ground: '#E3ECF5', speck: '#CBD8E6', fringe: [PAPER], lines: HEIGHTS, layers: [[INK, 30], ['#3DF2A6', 26], ['#B6FFE2', 8]], flow: [[PAPER, 4, '12 28', 3]], hub: [0.03, 0.8, 13, 6],
       spur: { 'u-': { p: [[-1.18, 0], [-1.04, 0], [-0.9, 0], [-0.76, 0], [-0.62, 0]], stones: '#CFCAC2' }, 'v+': { p: [[0, 1.17], [0, 1.05]], stones: '#CFCAC2' } },
       props: [[0.8, 0, 'snowpine'], [-0.98, -0.42, 'snowpine'], [0.55, 0, 'snowman'], [-0.46, 0.4, 'flagb'], [1.06, 0, 'rock']] }),
     orchard: make({ isle: true, ground: '#F0CFD9', speck: '#E3B9C6', fringe: ['#FF9CC4'], shape: '-', layers: [[INK, 30], ['#FF5FA2', 26]], flow: [['#FFE1EE', 5, '3 9', 3]], fogEnd: ['gate', 1.0],
       spur: { 'v-': { p: [[0, -E], [0, -0.38]], layers: [[INK, 20], ['#FF5FA2', 17]] }, 'v+': { p: [[0, E], [0, 1.15], [-0.5, 0.93]], layers: BROOK, water: true } },
       props: [[0, 0.76, 'blossom'], [0.26, -0.92, 'blossom'], [-0.24, -0.62, 'pot'], [0.26, 1.0, 'bench']] }),
-    hold: make({ moves: true, isle: true, kind: 'water', ground: '#77738A', speck: '#66627A', lines: [[[0, 0], [0, 0.6], [0, E]]], mouth: { 'v+': 'wgate' }, layers: [[INK, 40], ['#9C98AE', 36], [INK, 26], ['#2E7BFF', 22]], flow: [['#BFE0FF', 3, '8 16', 2.5]],
+    hold: make({ foot: { col: '#B9B4AE', edge: 1, joints: 1 }, moves: true, isle: true, kind: 'water', ground: '#77738A', speck: '#66627A', lines: [[[0, 0], [0, 0.6], [0, E]]], mouth: { 'v+': 'wgate' }, layers: [[INK, 40], ['#9C98AE', 36], [INK, 26], ['#2E7BFF', 22]], flow: [['#BFE0FF', 3, '8 16', 2.5]],
       spur: { 'v-': { p: [[0, -E], [0.01, -0.7], [0.03, -0.36]], layers: [[INK, 20], ['#B9B4AE', 16]] }, 'u-': { p: [[-E, 0], [-0.62, 0], [-0.3, 0]], layers: [[INK, 20], ['#B9B4AE', 16]] } },
       props: [[-0.8, 0.24, 'pennant'], [0.55, 0, 'flagb'], [0.28, 0.9, 'flagb'], [-0.28, 0.9, 'pennant']] }),
     sands: make({ isle: true, ground: '#EDB35E', speck: '#DC9E48', shape: '+', arms: ['u+'], only: ['u-', 'v+'], coast: { 'u+': '#18C2B0' }, layers: [[INK, 32], ['#F4D9A2', 28], ['#18C2B0', 6, ' stroke-dasharray="5 7" stroke-linecap="butt"']], bead: { kind: 'camel', n: 3, dur: 30 },
       props: [[-0.3, 1.08, 'palm'], [0.02, -0.82, 'palm'], [0, -0.52, 'urn'], [0.3, 1.1, 'cactus'], [-0.24, 0.55, 'rug']] }),
-    boulevard: make({ isle: true, ground: '#B5ADA0', speck: '#A29A8C', shape: '-', coast: { 'u+': BLUE }, layers: [[INK, 36], [BLUE, 32], [PAPER, 20], [RED, 10]], bead: { kind: 'person', n: 4, dur: 30 },
+    boulevard: make({ foot: { col: '#E4DDD0', edge: 1, joints: '#B5ADA0' }, isle: true, ground: '#B5ADA0', speck: '#A29A8C', shape: '-', coast: { 'u+': BLUE }, layers: [[INK, 36], [BLUE, 32], [PAPER, 20], [RED, 10]], bead: { kind: 'person', n: 4, dur: 30 },
       props: [[0.02, -0.8, 'lamp'], [0, 0.8, 'lamp'], [0, -0.52, 'bench'], [1.04, 0.42, 'tree'], [1.04, -0.42, 'tree'], [0.04, 1.05, 'pot']] }),
     heath: make({ isle: true, ground: '#9A6EA2', speck: '#87598F', fringe: ['#C79BD0'], lines: WAVE_H, layers: [[INK, 28], ['#FFD23F', 24]], flow: [[PAPER, 3, '14 26', 2]], fogEnd: ['gate', 1.0], coast: { 'u-': RED }, glow: true,
       props: [[0, 0.75, 'stone'], [0.02, -0.8, 'gorse'], [0, -0.52, 'cairn'], [0.04, 1.04, 'gorse'], [0, 0.4, 'bird']] }),

@@ -183,13 +183,18 @@ var RIVER = (function () {
   // the river runs under its bridges even toward fog
   function edges(nb) {
     var e = { 'v-': [{ layers: WET_LAYERS, t: 0.02, water: 1 }], 'v+': [{ layers: WET_LAYERS, t: -0.13, water: 1 }] };
-    lanes(nb).forEach(function (k) { e[k] = [{ layers: LANE_INK, t: 0 }]; });
+    lanes(nb).forEach(function (k) { e[k] = [{ layers: LANE_INK, t: 0, l: LANE[k] }]; });
     return e;
   }
-  function links(c, a, nb) {
+  function geo(nb) { // the ground as a footpath sees it (footpaths, village.js)
+    var on = lanes(nb);
+    return { dry: on.map(function (k) { return { p: LANE[k], w: LANE_INK[0][1], col: LANE_INK[1][0], ext: 4 }; }), wet: [{ p: MAIN, w: WET_LAYERS[0][1] }], stones: on.length ? STONES : [], yards: [],
+      props: [[0.45, 0.12, 'willow'], [0.38, -0.66, 'reeds'], [0.24, 0.98, 'jetty'], [0.3, 0.9, 'fisher']], foot: { col: '#CFCAC2', stones: 1 }, rim: true };
+  }
+  function links(c, a, nb, meld) {
     var E = edges(nb), s = '';
-    Object.keys(E).forEach(function (k) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm'), k, E[k][0], nb ? nb[k] : 'land', smooth(pts(c, LANE[k] || MAIN))); });
+    Object.keys(E).forEach(function (k) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm'), k, E[k][0], nb ? nb[k] : 'land', smooth(pts(c, LANE[k] || MAIN)), meld && meld[k]); });
     return s;
   }
-  return { ground: ground, air: air, css: CSS, things: things, edges: edges, links: links, col: STONE, speck: PEBBLE, kind: 'water', wet: WET_LAYERS };
+  return { ground: ground, air: air, css: CSS, things: things, edges: edges, links: links, geo: geo, col: STONE, speck: PEBBLE, kind: 'water', wet: WET_LAYERS };
 })();
