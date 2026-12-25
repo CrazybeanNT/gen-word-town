@@ -91,7 +91,7 @@ function chimney(g, x, y, z, h) { box(g, x, y - z, 3, 3, h, PAPER); top(g, x, y 
 var ROOF = [RED, BLUE, YELLOW, TREE, YELLOW];
 var SPECIAL = {
   radio: function (g, T, R, lit) { // loqui, to speak
-    var hh = 40 + 11 * T, h = 15, mx = 14, my = -h - 5, b = [2, 2, 15, 13], c = cor(2, 2, 15, 13), i, d = '';
+    var hh = 44 + 9 * T, h = 15, mx = 14, my = -h - 5, b = [2, 2, 15, 13], c = cor(2, 2, 15, 13), i, d = '';
     box(g, 2, 2, 15, 13, h, PAPER); wl(g, b, 0.75, 0, 7, 11); wl(g, b, 0.3, 5, 7, 6, lit); wr(g, b, 0.5, 5, 12, 6, lit); // a flat-roofed studio, a wide window on the desk
     add(g, RED, el(g, c.Lx + 22.5, c.Ly + 22.5 * K - 14, 1.8, 1.8)); // on air
     top(g, 2, 2, 15, 13, h, R); for (i = 1; i < 4; i++) d += pl(g, [c.Fx + i * 6.5, c.Fy - i * 6.5 * K - h + 4, c.Fx + i * 6.5, c.Fy - i * 6.5 * K - h + 10]); add(g, 'ln', d); // vents under the eaves

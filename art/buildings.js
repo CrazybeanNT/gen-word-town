@@ -643,14 +643,11 @@ var BUILD = {}, BNAME = {};
   }
   def('onym', 'name-badge hall', function (g, T, R, lit) {
     if (T === 1) { ln(g, [-6, 10, -6, 2]); ln(g, [6, 10, 6, 2]); badge(g, 0, 2, 18, 12); cab(g, -20, -8, 6, 5, 9, R, lit); return; }
-    var au = [0, 10, 12, 13][T - 1], av = [0, 12, 14, 16][T - 1], h = [0, 18, 23, 27][T - 1], b = [0, 0, au, av], c = cor(0, 0, au, av), w = 2 * av;
+    var au = [0, 12, 15, 17][T - 1], av = [0, 10, 11, 12][T - 1], h = [0, 15, 20, 24][T - 1], w = [0, 22, 30, 38][T - 1], rh = 8 + au * 0.35;
     if (T > 3) plinth(g, 22, 4);
-    box(g, 0, 0, au, av, h, PAPER); door(g, b, 0.5); wl(g, b, 0.5, h * 0.62, 5, 5, lit);
-    add(g, RED, rq(g, c, 0, w, h * 0.64, h)); add(g, 'p', rq(g, c, w * 0.2, w * 0.8, h * 0.78, h * 0.87)); // its whole front is the badge: the red band, the name written under it
-    add(g, 'ln', P(g, ['M', c.Fx + w * 0.14, c.Fy - w * 0.14 * K - h * 0.2, 'Q', c.Fx + w * 0.28, c.Fy - w * 0.28 * K - h * 0.56, c.Fx + w * 0.4, c.Fy - w * 0.4 * K - h * 0.26, 'Q', c.Fx + w * 0.52, c.Fy - w * 0.52 * K - h * 0.02, c.Fx + w * 0.63, c.Fy - w * 0.63 * K - h * 0.32, 'Q', c.Fx + w * 0.74, c.Fy - w * 0.74 * K - h * 0.5, c.Fx + w * 0.86, c.Fy - w * 0.86 * K - h * 0.24]));
-    top(g, 0, 0, au, av, h, R);
-    box(g, au - 2, K * (au - 2) - h, 2, 4, 3, MUTED); top(g, au - 2, K * (au - 2) - h, 2, 4, 3, MUTED); // the clip, and the lanyard it hangs by
-    add(g, 'lb', P(g, ['M', au - 4, K * (au - 2) - h - 4, 'Q', au - 18, -h - 22, au - 2, -h - 26 - T * 2, 'Q', au + 14, -h - 22, au, K * (au - 2) - h - 4]));
+    cab(g, 0, 0, au, av, h, R, lit);
+    ln(g, [-w * 0.3, -h - rh * 0.4, -w * 0.3, -h - rh - 2]); ln(g, [w * 0.3, -h - rh * 0.4, w * 0.3, -h - rh - 2]);
+    badge(g, 0, -h - rh - 2, w, w * 0.64);
   });
   function knife(g, x, y, L) { add(g, '#B9B4AE', pg(g, [x, y, x + L * 0.3, y - L * 0.25, x + L * 0.3, y - L, x - 1, y - L])); add(g, PAPER, pg(g, [x + 0.4, y - 2, x + 1.8, y - 2.6, x + 0.8, y - L + 1, x - 0.4, y - L + 1])); add(g, DIRT, pg(g, [x - 0.5, y - L, x + L * 0.3 - 0.5, y - L, x + L * 0.3 - 0.5, y - L * 1.45, x - 0.5, y - L * 1.45])); add(g, 'k', el(g, x + L * 0.15, y - L * 1.15, 1, 1) + el(g, x + L * 0.15, y - L * 1.3, 1, 1)); }
   def('tome', 'split house', function (g, T, R, lit) {
@@ -783,10 +780,8 @@ var BUILD = {}, BNAME = {};
     var au = [0, 14, 18, 20][T - 1], av = [0, 11, 11, 12][T - 1], h = [0, 22, 24, 26][T - 1], b = [0, -6, au, av];
     if (T > 3) plinth(g, 22, 4);
     box(g, 0, -6, au, av, h, PAPER); archL(g, cor(0, -6, au, av), au - 4, au + 4, 12); wl(g, b, 0.2, h * 0.55, 4, 7, lit); wl(g, b, 0.8, h * 0.55, 4, 7, lit); wr(g, b, 0.3, h * 0.55, 4, 7, lit); wr(g, b, 0.7, h * 0.55, 4, 7, lit);
-    add(g, YELLOW, el(g, -av, -6 + K * av - h + 3.6, 2.6, 2.9)); disc(g, BLUE, -av, -6 + K * av - h + 3.6, 1); // its crest over the door
     mansard(g, 0, -6, au, av, h, 12, R, 2);
     if (T > 3) { cyl(g, 0, -6 - h - 10, 6, 6, 6, PAPER); dome(g, 0, -6 - h - 10, 6, 6, R); }
-    var sx = 5 - av, sy = -4 + K * (av + 15); box(g, sx, sy, 2.6, 2.6, 9, BLUE); add(g, 'k', lq(g, cor(sx, sy, 2.6, 2.6), 1.2, 4, 0, 6.5)); hip(g, sx, sy, 2.6, 2.6, 9, 4, R, 1); // a sentry box at the gate
     var n = [0, 2, 3, 5][T - 1], list = [], i; for (i = 0; i < n; i++) { var u = -18 + i * 36 / Math.max(1, n - 1); if (n === 2) u = i ? 10 : -10; list.push([u - 20, K * (u + 20), 26 + (i % 2) * 2]); }
     poles(list);
   });
@@ -880,8 +875,6 @@ var BUILD = {}, BNAME = {};
     gable(g, x, y, au, av, h, rh, R, DIRT, 2.5);
     var cx = x + au, cy = y + K * au - h - rh * 0.38; add(g, PAPER, el(g, cx, cy, 4 * k, 4.2 * k)); ln(g, [cx, cy - 3 * k, cx, cy, cx + 2.2 * k, cy + 1 * k]);
     add(g, 'k', pg(g, [cx - 1.5 * k, cy + 5 * k, cx + 1.5 * k, cy + 5 * k, cx + 1.5 * k, cy + 9 * k, cx - 1.5 * k, cy + 9 * k]));
-    ln(g, [cx - 3 * k, cy + 4 * k, cx - 3 * k, cy + 13 * k]); ln(g, [cx + 3 * k, cy + 4 * k, cx + 3 * k, cy + 11 * k]); add(g, DIRT, el(g, cx - 3 * k, cy + 14.5 * k, 1.4 * k, 2.2 * k) + el(g, cx + 3 * k, cy + 12.5 * k, 1.4 * k, 2.2 * k)); // its pine-cone weights, and the pendulum
-    ln(g, [cx, cy + 9 * k, cx - 1.2 * k, cy + 16 * k]); add(g, YELLOW, el(g, cx - 1.2 * k, cy + 17 * k, 1.8 * k, 1.8 * k));
     ln(g, [cx + 1.5 * k, cy + 8 * k, cx + 6 * k, cy + 8 * k]); add(g, YELLOW, el(g, cx + 6 * k, cy + 6 * k, 2.4 * k, 1.8 * k)); add(g, RED, pg(g, [cx + 8 * k, cy + 5.5 * k, cx + 10.5 * k, cy + 6 * k, cx + 8 * k, cy + 6.8 * k]));
     var wx = [c.Fx + 2 * av * 0.25, c.Fx + 2 * av * 0.75], ey = function (px) { return c.Fy - (px - c.Fx) * K - h; };
     ln(g, [wx[0], ey(wx[0]), wx[0], ey(wx[0]) + h * 0.55]); ln(g, [wx[1], ey(wx[1]), wx[1], ey(wx[1]) + h * 0.35]);
@@ -980,12 +973,10 @@ var BUILD = {}, BNAME = {};
     var au = [0, 13, 15, 17][T - 1], av = [0, 10, 11, 12][T - 1], h = [0, 16, 26, 30][T - 1], rh = 8 + au * 0.35, r = [0, 7, 10, 14][T - 1];
     if (T > 3) plinth(g, 22, 4);
     var b = cab(g, -4, -4, au, av, h, R, lit), c = cor(-4, -4, au, av); if (T > 2) { wl(g, b, 0.3, h * 0.65, 5, 7, lit); wr(g, b, 0.5, h * 0.75, 5, 5, lit); }
-    wl(g, b, 0.28, 4, au * 0.75, 7, lit); bagel(g, c.Lx + au * 0.4, c.Ly + au * 0.4 * K - 7, 2.2); bagel(g, c.Lx + au * 0.72, c.Ly + au * 0.72 * K - 7, 2.2); // the shop window, bagels on show
     awning(g, c, 3, 2 * au - 3, 15, RED);
     ln(g, [-4 - r * 0.6, -4 - h - rh * 0.3, -4 - r * 0.6, -4 - h - rh - 2]); ln(g, [-4 + r * 0.6, -4 - h - rh * 0.3, -4 + r * 0.6, -4 - h - rh - 2]); bagel(g, -4, -4 - h - rh - 2 - r * 0.75, r);
-    g.q = 1; cyl(g, -24, 20, 4, 4, 5, DIRT); g.q = 0; bagel(g, -26, 13.5, 2.6); bagel(g, -22, 13, 2.6); bagel(g, -24, 11, 2.6); // a basket of them by the door
     if (T > 2) { cyl(g, 22, 14, 4.5, 4.5, 8, DIRT); add(g, TREE, el(g, 22, 6, 4.5, 4.5 * K)); }
-    if (T > 3) cart(g, -30, 8);
+    if (T > 3) cart(g, -26, 16);
   });
 
   function orrery(g, x, y, s, lit) {
