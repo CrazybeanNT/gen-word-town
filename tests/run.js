@@ -1110,6 +1110,43 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const { nav } = await R('ui.js'); nav('home');
     assert.ok(!/ go"/.test(nav('home'))); assert.ok(/class="slide go" style="--n:-2" aria-current/.test(nav('bank'))); assert.ok(!/ go"/.test(nav('bank')));
   });
+  const Sx = await R('sfx.js');
+  test('sounds: each kind of press has its own, a right answer chimes and one that makes a building whole gets the flourish', () => {
+    const st = store.blank(), g = data.areas[0][0], ws = data.byGroup[g]; masterAll(st, ws);
+    const ctx = (screen, x = {}) => Object.assign({ state: st, data, today: T, screen }, x), of = (screen, act, x) => Sx.sound(ctx(screen, x), act);
+    assert.deepStrictEqual(['tab', 'view', 'btab', 'plot', 'area', 'start', 'words', 'check', 'qclose', 'sound'].map(a => of('town', a)), ['tab', 'tab', 'tab', 'tok', 'tok', 'tap', 'tap', 'tap', 'tap', '']);
+    assert.strictEqual(of('place', 'ans'), 'tap'); // the level test never says right or wrong
+    const run = (phase, x = {}, i = 0) => ({ run: { i, items: [Object.assign({ w: ws[0].w, phase }, x), { w: ws[1].w }], answers: [] } });
+    const says = (ok, grade, x) => { const c = ctx('play', run('done', x)); c.run.answers.push({ ok, g: grade }); return Sx.outcome(c, 'opt'); };
+    for (const a of ['yn', 'opt', 'check']) { assert.strictEqual(of('play', a, run('ask')), null); assert.strictEqual(of('play', a, run('done')), ''); }
+    assert.deepStrictEqual([of('play', 'tile', run('ask')), of('play', 'next', run('done')), of('play', 'next', run('done', {}, 1)), of('play', 'hear', run('ask'))], ['tap', 'tap', null, 'tap']);
+    assert.deepStrictEqual([says(true), says(false), says(true, sch.Grade.HARD), says(true, undefined, { bld: 'mend' })], ['right', 'wrong', 'wrong', 'build']);
+    st.words[ws[3].w].rl = 1; assert.strictEqual(says(true, undefined, { bld: 'mend' }), 'right', 'still cracked elsewhere'); st.words[ws[3].w].rl = 0;
+    const reward = { round: false, mastered: [ws[0].w], epic: { won: true, more: [] } };
+    assert.strictEqual(of('titles', 'cont', { reward }), 'build'); assert.strictEqual(of('titles', 'cont', { reward: Object.assign({}, reward, { mastered: [] }) }), 'tap');
+    delete st.words[ws[5].w]; assert.strictEqual(of('titles', 'cont', { reward }), 'tap', 'not finished yet');
+    assert.deepStrictEqual([Sx.outcome(ctx('epicEnd', { reward }), 'next'), Sx.outcome(ctx('titles', { reward }), 'next')], ['build', 'tap']);
+  });
+  await test('sounds: one voice a press, off is silent and remembered, a context that will not wake is replaced, and no audio is no error', async () => {
+    const G = globalThis, was = ['AudioContext', 'localStorage'].map(k => [k, Object.getOwnPropertyDescriptor(G, k)]), made = [], real = Date.now; let now = 1e6, wakes = true;
+    const param = () => ({ setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {} });
+    class Fake { constructor() { this.state = 'suspended'; this.currentTime = 0; this.starts = 0; this.closed = 0; made.push(this); }
+      createGain() { return { gain: param(), connect() {} }; } createOscillator() { return { frequency: param(), connect() {}, start: () => { this.starts++; }, stop() {} }; }
+      resume() { if (wakes) this.state = 'running'; return wakes ? Promise.resolve() : new Promise(() => {}); } close() { this.closed++; return Promise.resolve(); } }
+    const d = {}, set = (k, value) => Object.defineProperty(G, k, { value, configurable: true, writable: true });
+    try {
+      Date.now = () => now; set('localStorage', { getItem: k => d[k] ?? null, setItem: (k, v) => { d[k] = v; } });
+      set('AudioContext', undefined); Sx.play('tap'); // no support
+      set('AudioContext', class { constructor() { throw new Error('no device'); } }); Sx.play('tap');
+      set('AudioContext', Fake); assert.ok(Sx.isOn(), 'on by default');
+      Sx.play('tap'); await null; await null; assert.deepStrictEqual([made.length, made[0].starts], [1, 2]); // a note and its overtone
+      Sx.play(''); Sx.play(null); assert.strictEqual(made[0].starts, 2);
+      Sx.play('right'); assert.strictEqual(made[0].starts, 6);
+      Sx.setOn(false); Sx.play('tap'); assert.deepStrictEqual([made[0].starts, d['wordtown.sound'], Sx.isOn()], [6, 'off', false]); Sx.setOn(true);
+      made[0].state = 'interrupted'; wakes = false; Sx.play('tap'); now += 1500; wakes = true; Sx.play('tap'); await null; await null;
+      assert.deepStrictEqual([made.length, made[0].closed, made[0].starts, made[1].starts], [2, 1, 6, 2]);
+    } finally { Date.now = real; was.forEach(([k, p]) => p ? Object.defineProperty(G, k, p) : delete G[k]); }
+  });
   test('a right answer pops, a wrong one does not', () => {
     const w = data.words[0]; assert.ok(sheet({ ok: true, title: 'x', word: w }).includes('class="yay"')); assert.ok(!sheet({ ok: false, title: 'x', word: w }).includes('yay'));
   });

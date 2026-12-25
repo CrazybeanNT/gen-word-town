@@ -1,10 +1,11 @@
-import { esc, ic, nav } from '../ui.js?v=42';
-import { status, isMastered } from '../scheduler.js?v=42';
-import { streak } from '../streak.js?v=42';
-import { weekStart, isoDay } from '../days.js?v=42';
-import { fmt } from '../xp.js?v=42';
-import { migrate, blank, parseSave } from '../store.js?v=42';
-import { APP_VERSION } from '../constants.js?v=42';
+import { esc, ic, nav } from '../ui.js?v=43';
+import { status, isMastered } from '../scheduler.js?v=43';
+import { streak } from '../streak.js?v=43';
+import { weekStart, isoDay } from '../days.js?v=43';
+import { fmt } from '../xp.js?v=43';
+import { migrate, blank, parseSave } from '../store.js?v=43';
+import { isOn, setOn, play } from '../sfx.js?v=43';
+import { APP_VERSION } from '../constants.js?v=43';
 const ui = { del: false };
 // a save from before md counts from the start
 export function masteredHistory(state, data, today, n = 8) {
@@ -45,6 +46,8 @@ export function render(ctx) {
       <div class="grid2 pb4"><button class="btn big" data-act="export">${ic('down')}Export</button>
         <label class="btn big" style="cursor:pointer">${ic('up')}Import<input type="file" accept="application/json,.json" data-in="import" hidden></label></div>
     </div>
+    <div class="card pad row" style="flex-shrink:0"><div class="grow" style="font-size:17px;line-height:22px;font-weight:800">Sound</div>
+      <button class="btn mid${isOn() ? ' on blue' : ''}" data-act="sound" role="switch" aria-checked="${isOn()}" aria-label="Button sounds" style="width:64px">${isOn() ? 'On' : 'Off'}</button></div>
     <div class="card pad row" style="flex-shrink:0"><div class="grow" style="font-size:15px;line-height:20px;font-weight:700">Version ${APP_VERSION}${ctx.update === 0 ? ' · Up to date' : ''}</div>
       ${ctx.update ? `<button class="btn mid blue" data-act="update" style="padding:0 14px">Update to ${ctx.update}</button>` : `<button class="btn sq" data-act="check" aria-label="Check for updates">${ic('refresh')}</button>`}</div>
     ${ui.del ? `<div class="sheet" id="delsheet" role="dialog" aria-label="Delete progress" style="flex-shrink:0">
@@ -68,6 +71,8 @@ export const act = {
   export: exportSave,
   seals: ctx => ctx.go('collection'),
   check: async (ctx, d, el) => { el.disabled = true; if (await ctx.checkUpdate() === null) el.disabled = false; },
+  // changed in place, so the page keeps its scroll
+  sound: (ctx, d, el) => { const on = !isOn(); setOn(on); el.classList.toggle('on', on); el.classList.toggle('blue', on); el.setAttribute('aria-checked', on); el.textContent = on ? 'On' : 'Off'; play('tap'); },
   del: ctx => { ui.del = true; ctx.render(); document.getElementById('delsheet').scrollIntoView({ block: 'end' }); },
   delno: ctx => { ui.del = false; ctx.render(); },
   delyes: ctx => { ui.del = false; ctx.deleteSave(); }

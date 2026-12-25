@@ -1,8 +1,8 @@
-import { esc, ic } from '../ui.js?v=42';
-import { rootParts } from '../seals.js?v=42';
-import { isOpen } from '../village.js?v=42';
-import { streak } from '../streak.js?v=42';
-import { quillLevel, quillName, quillHtml, pauseOffscreen } from '../quill.js?v=42';
+import { esc, ic } from '../ui.js?v=43';
+import { rootParts } from '../seals.js?v=43';
+import { isOpen } from '../village.js?v=43';
+import { streak } from '../streak.js?v=43';
+import { quillLevel, quillName, quillHtml, pauseOffscreen } from '../quill.js?v=43';
 export const sealHtml = (g, size) => {
   const parts = rootParts(g.name).root.split(' · '), long = Math.max(...parts.join(' ').split(' ').map(x => x.length));
   const px = Math.floor(Math.min(size / 4, size * 0.66 / (long * 0.62))); // one root a line, the longest word fits the circle
