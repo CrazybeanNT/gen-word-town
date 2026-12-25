@@ -1,6 +1,7 @@
-import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS } from './art.js?v=43';
-import { villageState, ISLE } from './village.js?v=43';
-import { alive } from './streak.js?v=43';
+import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS } from './art.js?v=44';
+import { villageState, ISLE } from './village.js?v=44';
+import { alive } from './streak.js?v=44';
+import { BITS, bits } from './fx.js?v=44';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 // reduced motion: the map's CSS animations (sheep, flowing water) are left out, as an image's own media queries may not see the setting
@@ -58,18 +59,17 @@ export function scene(state, data, today, opts = {}) {
   const key = JSON.stringify(st) + still();
   if (cache.has(key)) return cache.get(key);
   const v = hamlet(st), A = v.areas[v.cur] || v.areas[state.open.findLast(a => v.areas[a])] || v.areas.find(Boolean), lp = v.posts, B = v.vb; // a lamp post at each edge of an open area, unless a fog cloud in front would cover it; the signs keep off the same list
-  const turning = Object.values(v.parts).flatMap(p => p.turn ? p.turn.ops : []);
   const map = ops => blobUrl(svg(ground(v) + paths(ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air + (v.isle ? '' : farFog), B, { water: true }));
   const s = {
     v, vs, alive: st.alive, base: map(v.ops),
-    still: turning.length ? map(v.ops.filter(o => !turning.includes(o))) : '', // for the town map, whose live layer draws what can turn
+    floor: blobUrl(svg(ground(v), B, { water: true })), // the ground alone, under the town map: what a tapped building's patch stands on
     night: blobUrl(svg(glowLayer(v, lp), B)),
     rise: v.rise.length ? blobUrl(svg(paths(v.rise), B)) : '',
     lift: v.lift.length ? blobUrl(svg(`<path d="${v.lift[0].d}" fill="${INK}" stroke="none"/><path d="${v.lift[1].d}" fill="${PAPER}" stroke="none"/>`, B)) : '',
     thumb: blobUrl(svg(ground(v) + paths(v.ops), [A.x - 190, A.y - 175, 380, 314], { w: 92, h: 76, sw: 5, water: true }))
   };
   cache.set(key, s);
-  if (cache.size > 4) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'still', 'night', 'rise', 'lift', 'thumb'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
+  if (cache.size > 4) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'floor', 'night', 'rise', 'lift', 'thumb'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
   return s;
 }
 export const epicBuilt = (state, a) => !!(EPICS[a] && state.epics[a] && state.epics[a].won);
@@ -90,31 +90,47 @@ export function badge(b) {
   const [state, bg, color] = b.worn ? ['Damaged', RED, PAPER] : b.mastered >= b.size ? ['Complete', BLUE, PAPER] : b.level ? ['Growing', INK, YELLOW] : ['Not started', PAPER, INK];
   return { text: b.mastered + '/' + b.size, state, bg, color };
 }
-// The town map's live layer. The map is an image, so what moves on a tap is drawn again over it: `art` for under the light, `ring` over it.
+// The town map's live layer. The map is an image, so what moves on a tap is a patch: that corner is drawn again over a hole in the image, in its own order, so what stands in front stays in front.
 const shape = o => `<path d="${o.d}"${o.st === 'ln' || o.st === 'lb' ? ' fill="none"' : ''}/>`;
 const plain = ops => { let n = 0; return ops.filter(o => o.st === 'clip' ? (n++, false) : o.st === 'end' ? (n--, false) : !n && o.st !== 'raw'); }; // without crack marks and moving parts
-function inFront(v, id) { // what stands in front of a building hides it here too
-  const P = v.parts[id], t = v.depth[P.at], b = box(P.ops.filter(o => typeof o.d === 'string').map(o => o.d).join(''));
+const bounds = ops => box(ops.filter(o => typeof o.d === 'string').map(o => o.d).join(''));
+function inFront(v, id) { // what stands in front of a building hides its outline too
+  const P = v.parts[id], t = v.depth[P.at], b = bounds(P.ops);
   return v.depth.slice(P.at + 1).filter(d => d.body && Math.abs(d.x - t.x) < 160 && d.y - t.y < 220 && meets(b, box(d.body))).map(d => d.body)
     .concat(v.plots.filter(p => p.sign && p.id !== id && v.parts[p.id] && v.parts[p.id].at > P.at).map(p => p.sign.d)).map(d => `<path d="${d}"/>`).join('');
 }
 const cut = (id, hide) => `<mask id="${id}" maskUnits="userSpaceOnUse" x="-3000" y="-500" width="5000" height="3500"><rect x="-3000" y="-500" width="5000" height="3500" fill="#fff" stroke="none"/><g fill="#000" stroke="#000">${hide}</g></mask>`;
-// sel: the picked building (a plot id, or 'e' + area); hop: it was just tapped
-export function live(v, sel, hop) {
-  const foot = id => { const t = v.depth[v.parts[id].at]; return `transform-origin:${t.x}px ${t.y + 8}px`; }, P = v.parts[sel];
-  let art = '', ring = '';
-  if (P && hop) art = `${cut('hopcut', inFront(v, sel))}<g mask="url(#hopcut)"><g class="hop" style="${foot(sel)}">${opsSvg(P.turn ? P.ops.filter(o => !P.turn.ops.includes(o)) : P.ops)}</g></g>`;
-  Object.keys(v.parts).forEach(id => {
-    const { turn, ops } = v.parts[id], go = hop && id === sel; if (!turn) return;
-    const over = ops.slice(ops.indexOf(turn.ops[turn.ops.length - 1]) + 2); // drawn after the sails and their hub
-    art += `${cut('cut' + id, inFront(v, id) + over.map(shape).join(''))}<g mask="url(#cut${id})"><g${go ? ` class="hop stay" style="${foot(id)}"` : ''}><g${go ? ' class="turn"' : ''} style="transform-origin:${turn.x}px ${turn.y}px">${opsSvg(turn.ops.concat({ st: 'k', d: turn.hub }))}</g></g></g>`;
-  });
-  if (P) {
-    const own = plain(P.ops), sails = P.turn ? P.turn.ops : [], line = ops => ops.map(shape).join('');
-    const pair = ops => `<g stroke="${INK}" stroke-width="10">${line(ops)}</g><g stroke="${YELLOW}" stroke-width="7">${line(ops)}</g>`;
-    ring = `${cut('ringcut', own.map(shape).join('') + inFront(v, sel))}<g class="ring1${hop ? ' hop stay' : ''}" style="${foot(sel)}" fill="none"><g mask="url(#ringcut)">${sails.length ? `<g${hop ? ' class="late"' : ''}>${pair(sails)}</g>` : ''}${pair(own.filter(o => !sails.includes(o)))}</g></g>`;
+const boxes = new WeakMap(), boxOf = o => { let b = boxes.get(o); if (!b) boxes.set(o, b = box(o.d)); return b; };
+export const hasOwn = (v, id) => !!v.parts[id] && v.parts[id].ops.some(o => o.m);
+const turned = (o, m) => { // a wheel is drawn squashed into its plane: unsquash it, turn it, squash it back
+  const [a, b, c, d] = m.skew, k = a * d - b * c; return `--p:matrix(${m.skew},0,0);--q:matrix(${[d / k, -b / k, -c / k, a / k].map(n => +n.toFixed(4))},0,0);`; };
+function parts(ops) { // the building with each moving part in a group of its own
+  let s = '', i = 0;
+  while (i < ops.length) {
+    const m = ops[i].m; let j = i; while (j < ops.length && ops[j].m === m) j++;
+    const inner = opsSvg(ops.slice(i, j)); i = j;
+    s += m ? `<g class="m m-${m.k}" style="transform-origin:${m.x}px ${m.y}px;${m.a ? `--a:${m.k === 'reel' ? +m.a.toFixed(3) : m.a + 'deg'};` : ''}${m.far ? `--x:${m.far[0]}px;--y:${m.far[1]}px;` : ''}${m.skew ? turned(ops, m) : ''}">${inner}</g>` : inner;
   }
-  return { art, ring };
+  return s;
+}
+const thrown = ({ x, y, dx, dy, up, r }) => `<g class="m-over" style="--x:${dx}px"><g class="m-arc" style="--y:${dy}px;--u:${-up}px"><path class="m-shot" d="${ring(x, y, r)}" fill="${PAPER}"/></g></g>` +
+  [[-8, -5], [7, -6], [0, -10]].map(([bx, by]) => `<path class="bit" style="--x:${bx}px;--y:${by}px;--s:1.4;--t:760ms" d="${ring(x + dx, y + dy, 3)}" fill="${DIRT}"/>`).join('');
+// sel: the picked building (a plot id, or 'e' + area); fx: what it plays, '' at rest. hole: the corner of the image the patch stands in for
+export function live(v, sel, fx) {
+  const P = v.parts[sel];
+  if (!P) return { art: '', ring: '', hole: null };
+  const t = v.depth[P.at], foot = `transform-origin:${t.x}px ${t.y + 8}px`, whole = !fx || fx === 'own' ? '' : BITS[fx] && fx !== 'dust' ? 'nudge' : fx, own = plain(P.ops), b = bounds(P.ops);
+  let art = '', hole = null;
+  if (fx) {
+    hole = [b[0] - 50, b[1] - 55, b[2] - b[0] + 130, b[3] - b[1] + 75].map(Math.round);
+    const [x, y, w, h] = hole, near = [x - 40, y - 40, x + w + 40, y + h + 40], n0 = v.ops.indexOf(P.ops[0]), n1 = v.ops.indexOf(P.ops[P.ops.length - 1]) + 1, lp = v.posts;
+    const by = ops => opsSvg(ops.filter(o => typeof o.d !== 'string' || !o.d || o.st === 'raw' || meets(near, boxOf(o)))), shots = P.ops.filter(o => fx === 'own' && o.m && o.m.shot).map(o => thrown(o.m.shot)).join('');
+    art = `<clipPath id="patch"><rect x="${x - 1}" y="${y - 1}" width="${w + 2}" height="${h + 2}"/></clipPath><g clip-path="url(#patch)" style="--clock:-${(Date.now() / 1000 % 86400).toFixed(2)}s">${(v.env.match(/<style>[\s\S]*?<\/style>/g) || []).join('')}` +
+      `${by(v.ops.slice(0, n0))}<g class="b-${whole || 'none'}" style="${foot}">${fx === 'own' ? parts(P.ops) : opsSvg(P.ops)}</g>${by(v.ops.slice(n1))}` +
+      `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>${v.air}${v.isle ? '' : farFog}</g>${shots}${BITS[fx] ? bits(fx, Math.round((b[0] + b[2]) / 2), Math.round(b[1] + 12)) : ''}`;
+  }
+  const line = ops => ops.map(shape).join(''), pair = ops => `<g stroke="${INK}" stroke-width="10">${line(ops)}</g><g stroke="${YELLOW}" stroke-width="7">${line(ops)}</g>`, moves = fx === 'own' ? own.filter(o => o.m) : [];
+  return { art, hole, ring: `${cut('ringcut', line(own) + inFront(v, sel))}<g class="ring1${whole ? ' b-' + whole : ''}" style="${foot}" fill="none"><g mask="url(#ringcut)">${moves.length ? `<g class="late">${pair(moves)}</g>` : ''}${pair(own.filter(o => !moves.includes(o)))}</g></g>` };
 }
 // Melbourne's sunrise and sunset for a date, in minutes on its own clock (daylight saving from the first Sunday of
 // October to the first Sunday of April): the NOAA approximation, close to a minute or two

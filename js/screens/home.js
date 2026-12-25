@@ -1,19 +1,19 @@
-import { esc, ic, nav } from '../ui.js?v=43';
-import { plan } from '../session.js?v=43';
-import { bossWords, bossOpen } from '../boss.js?v=43';
-import { C } from '../constants.js?v=43';
-import { status } from '../scheduler.js?v=43';
-import { streak } from '../streak.js?v=43';
-import { weekday } from '../days.js?v=43';
-import { titleAt, titleName } from '../xp.js?v=43';
-import { scene, AREAS } from '../map.js?v=43';
-import { epicState, riddle, isRound } from '../epic.js?v=43';
-import { choices, total } from '../village.js?v=43';
-import { backupDue } from '../store.js?v=43';
-import { exportSave } from './stats.js?v=43';
-import { openTab } from './bank.js?v=43';
-import { unlock } from '../audio.js?v=43';
-import { shownLevel, nextText, quillHtml, pauseOffscreen, streakChip, quillActs } from '../quill.js?v=43';
+import { esc, ic, nav, fit } from '../ui.js?v=44';
+import { plan } from '../session.js?v=44';
+import { bossWords, bossOpen } from '../boss.js?v=44';
+import { C } from '../constants.js?v=44';
+import { status } from '../scheduler.js?v=44';
+import { streak } from '../streak.js?v=44';
+import { weekday } from '../days.js?v=44';
+import { titleAt, titleName } from '../xp.js?v=44';
+import { scene, AREAS } from '../map.js?v=44';
+import { epicState, riddle, isRound } from '../epic.js?v=44';
+import { choices, total } from '../village.js?v=44';
+import { backupDue } from '../store.js?v=44';
+import { exportSave } from './stats.js?v=44';
+import { openTab } from './bank.js?v=44';
+import { unlock } from '../audio.js?v=44';
+import { shownLevel, nextText, quillHtml, pauseOffscreen, streakChip, quillActs } from '../quill.js?v=44';
 
 export function counts(state, data) {
   const c = { mastered: 0, learning: 0, known: 0, new: 0 };
@@ -28,10 +28,10 @@ export function render(ctx) {
     return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="font-size:12px;line-height:14px;font-weight:700" class="muted">${l}</div>
       <div role="img" aria-label="${done ? 'Done' : isToday ? 'Today, not done yet' : d < today ? 'Missed' : 'Coming up'}" style="width:36px;height:36px;border:2px ${isToday && !done ? 'dashed' : 'solid'} var(--ink);border-radius:14px;background:${done ? 'var(--blue)' : 'transparent'};color:var(--paper);display:flex;align-items:center;justify-content:center">${done ? ic('check', 18) : ''}</div></div>`;
   }).join('');
-  const t = titleAt(state.xp), left = a.left, pick = choices(state, data).length, of = total(state, data);
+  const title = titleName(titleAt(state.xp)), left = a.left, pick = choices(state, data).length, of = total(state, data);
   const where = s.vs.done >= data.areas.length ? `All ${s.vs.done} areas complete` : pick ? `Area ${s.vs.done} of ${of} complete · choose the next` : `Area ${s.vs.done + 1} of ${of} · ${left} word${left === 1 ? '' : 's'} to lift the fog`;
   return `<div class="scr tabbed scroll">
-    <div class="between" style="align-items:center"><h1 style="font-size:26px;line-height:32px;font-weight:800">Today</h1><div class="row" style="gap:4px 8px;flex-wrap:wrap;justify-content:flex-end">${data.stub ? '<span class="chip" style="background:var(--wrong);color:var(--paper)">Stub word data</span>' : ''}${streakChip(state, today)}</div></div>
+    <div class="between" style="align-items:center"><h1 lang="en" style="flex:1;min-width:0;font-size:${fit(title.split(/[ -]/).sort((a, b) => b.length - a.length)[0], 26, 215)}px;line-height:1.2;font-weight:800;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere">${esc(title)}</h1><div class="row" style="flex-shrink:0;gap:4px 8px;flex-wrap:wrap;justify-content:flex-end">${data.stub ? '<span class="chip" style="background:var(--wrong);color:var(--paper)">Stub word data</span>' : ''}${streakChip(state, today)}</div></div>
     <div class="card" style="flex-grow:1;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:18px">
       <div class="lbl">Today's session</div>
       <div class="row" style="gap:18px">
@@ -59,8 +59,7 @@ export function render(ctx) {
       <span style="flex-shrink:0;width:96px;height:80px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;display:block"><img src="${s.thumb}" alt="" width="92" height="76" style="display:block"></span>
       <span style="flex-grow:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start">
         <span style="font-size:17px;line-height:22px;font-weight:800">Word Town</span>
-        <span style="font-size:13px;line-height:18px;font-weight:700" class="muted">${esc(where)}</span>
-        <span class="chip" style="max-width:100%;overflow:hidden;text-overflow:ellipsis">Title · ${esc(titleName(t))}</span></span></button></div>
+        <span style="font-size:13px;line-height:18px;font-weight:700" class="muted">${esc(where)}</span></span></button></div>
   </div>${nav('home')}`;
 }
 const epicCard = (state, a, today) => a < 0 ? '' : `<div class="card pad row"><div class="grow" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">Mystery plot · ${esc(AREAS[a].name)}</div>

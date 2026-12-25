@@ -16,7 +16,10 @@ button:active{transform:scale(.96);transition-duration:.06s}
 .btn:active,.btn.on{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
 .btn:active,.tile:active,button.card:active{transition-duration:.06s}
 @keyframes sprung{from{translate:0 4px}45%{translate:0 -3px}}
-.sprung{animation:sprung .28s ease-out}
+.sprung{animation:sprung .28s ease-out}.s1{animation-name:sprung1}.s2{animation-name:sprung2}.t1{animation-name:sprung3}
+@keyframes sprung1{from{translate:0 4px}40%{scale:1.025 .95}70%{scale:.99 1.02}}
+@keyframes sprung2{from{translate:0 4px}30%{rotate:-.7deg}60%{translate:0 -1px;rotate:.6deg}}
+@keyframes sprung3{from{translate:0 4px;scale:.985}55%{scale:1.012}}
 .btn.blue{background:var(--blue);color:var(--paper)}
 .btn:disabled{color:var(--muted);box-shadow:0 0 0 var(--ink);cursor:default}
 .btn.sq{flex-shrink:0;width:44px;height:44px}
@@ -62,6 +65,12 @@ span.yay{display:flex}
 @keyframes pop{40%{scale:1.08}}
 .yay::after{content:'';position:absolute;inset:-14px;opacity:0;pointer-events:none;animation:sparks .6s ease-out;background:radial-gradient(circle 3px at 10% 14%,var(--blue) 90%,#0000),radial-gradient(circle 4px at 36% 5px,var(--ink) 90%,#0000),radial-gradient(circle 3px at 64% 4px,var(--blue) 90%,#0000),radial-gradient(circle 4px at 92% 16%,var(--ink) 90%,#0000),radial-gradient(circle 3px at 96% 80%,var(--blue) 90%,#0000),radial-gradient(circle 4px at 50% calc(100% - 5px),var(--ink) 90%,#0000),radial-gradient(circle 3px at 5% 84%,var(--blue) 90%,#0000)}
 @keyframes sparks{from{opacity:0;transform:scale(.7)}35%{opacity:1}to{opacity:0;transform:scale(1.12)}}
+/* or small stars, confetti, or a ring */
+.yay.y1{--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -10 16 18'%3E%3Cpath d='M0-7L2-2.4 7-2.2 3 1 4.4 6 0 3.2-4.4 6-3 1-7-2.2-2-2.4z' fill='%23FFC72C' stroke='%2317153B' stroke-width='1.4'/%3E%3C/svg%3E")}.yay.y1::after{background:var(--star) 4% 6%/14px 16px no-repeat,var(--star) 34% 0/14px 16px no-repeat,var(--star) 68% 0/14px 16px no-repeat,var(--star) 98% 10%/14px 16px no-repeat,var(--star) 100% 88%/14px 16px no-repeat,var(--star) 2% 92%/14px 16px no-repeat}
+.yay.y2::after{animation:confetti .7s ease-in;background:linear-gradient(var(--blue),var(--blue)) 6% 4%/4px 7px no-repeat,linear-gradient(var(--wrong),var(--wrong)) 26% 0/7px 4px no-repeat,linear-gradient(var(--ink),var(--ink)) 48% 2%/4px 7px no-repeat,linear-gradient(var(--blue),var(--blue)) 70% 0/7px 4px no-repeat,linear-gradient(var(--wrong),var(--wrong)) 92% 6%/4px 7px no-repeat,linear-gradient(var(--ink),var(--ink)) 99% 60%/7px 4px no-repeat,linear-gradient(var(--blue),var(--blue)) 1% 62%/4px 7px no-repeat}
+@keyframes confetti{from{opacity:0;transform:translateY(-8px)}25%{opacity:1}to{opacity:0;transform:translateY(16px)}}
+.yay.y3::after{inset:-3px;border:3px solid var(--blue);border-radius:17px;background:none;animation-name:halo}
+@keyframes halo{from{opacity:1;transform:none}to{opacity:0;transform:scale(1.09,1.3)}}
 .tile.miss{border:2px dashed var(--right)}
 .tile.miss .tag{color:var(--right)}
 .sheet{margin-top:auto;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;animation:sheetUp .28s ease-out}
@@ -87,7 +96,15 @@ nav.main .slide{color:var(--paper)}
 .slide.go::before{animation:slide .24s cubic-bezier(.2,.8,.3,1)}
 @keyframes slide{from{transform:translateX(var(--d))}}
 [data-v=area]{--n:1}[data-v=island]{--n:-1}
-.go>svg{animation:tabhop .36s ease-out}.go>span{animation:tabname .2s ease-out}
+.go>svg{animation:tabhop .36s ease-out}
+/* each tab's icon has its own second move: the bolt flashes, the house rocks, the book opens, the bars grow */
+.g1[data-to=home]>svg{animation-name:tabzap}.g1[data-to=town]>svg{animation-name:tabrock}.g1[data-to=bank]>svg{animation-name:tabopen}.g1[data-to=stats]>svg{animation-name:tabgrow;transform-origin:50% 90%}
+.slide.go.g1::before{animation-timing-function:cubic-bezier(.3,1.5,.5,1)}
+@keyframes tabzap{from{opacity:0}25%{opacity:1;transform:scale(1.25)}40%{opacity:.35}55%{opacity:1}}
+@keyframes tabrock{from{opacity:0}30%{opacity:1;transform:rotate(-12deg)}65%{transform:rotate(9deg)}}
+@keyframes tabopen{from{opacity:0;transform:scaleX(.2)}60%{opacity:1;transform:scaleX(1.12)}}
+@keyframes tabgrow{from{opacity:0;transform:scaleY(.2)}60%{opacity:1;transform:scaleY(1.15)}}
+.go>span{animation:tabname .2s ease-out}
 @keyframes tabhop{from{opacity:0}40%{opacity:1;transform:translateY(-6px)}75%{transform:translateY(1px)}}
 @keyframes tabname{from{opacity:0}}
 .list{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}
@@ -104,11 +121,56 @@ nav.main .slide{color:var(--paper)}
 .hit[data-act=plot][aria-pressed=true] span{box-shadow:0 0 0 3px var(--g),0 0 0 5px var(--ink)}
 #info>*{flex-shrink:0}
 .see{margin:-12px -10px;padding:12px 10px;border:0;background:none;color:var(--blue);font-size:14px;line-height:19px;font-weight:800;text-decoration:underline}
-/* a tapped building: it stretches up from its foot. Never below its own height, as the map image still shows it behind; the copy goes once it lands */
-.hop{opacity:0;animation:hop .45s ease-out}.hop.stay{opacity:1}
-@keyframes hop{from{opacity:1}30%{transform:scale(1.03,1.13)}60%{transform:none}78%{transform:scaleY(1.04)}to{opacity:1}}
-.turn{animation:turn 1.2s cubic-bezier(.2,.6,.3,1)}
-@keyframes turn{to{transform:rotate(720deg)}}
+/* a tapped building, all of it (b-*) or the part that does its job (m-*, marked in the drawing by mv()): each starts and ends as drawn */
+.b-hop{animation:bhop .6s ease-out}.b-wobble{animation:bwobble .7s ease-in-out}.b-squash{animation:bsquash .6s ease-out}.b-peek{animation:bpeek .6s ease-out}.b-spring{animation:bspring .7s ease-out}.b-nudge{animation:bnudge .4s ease-out}
+.b-creak{animation:creak 1.1s ease-in-out}.b-sag{animation:sag 1.1s ease-in-out}.b-dust{animation:shudder .5s linear}
+@keyframes bhop{25%{transform:translateY(-15px)}45%{transform:none}55%{transform:scale(1.05,.94)}72%{transform:translateY(-4px)}86%{transform:none}}
+@keyframes bwobble{20%{transform:rotate(-5deg)}45%{transform:rotate(4deg)}68%{transform:rotate(-2.4deg)}86%{transform:rotate(1.2deg)}}
+@keyframes bsquash{25%{transform:scale(1.1,.86)}52%{transform:scale(.95,1.09)}76%{transform:scale(1.02,.98)}}
+@keyframes bpeek{30%{transform:scale(.93,1.17)}62%{transform:scale(1.03,.97)}80%{transform:scale(.99,1.02)}}
+@keyframes bspring{18%{transform:scale(1.06,.9)}40%{transform:translateY(-8px) scale(.97,1.07)}60%{transform:scale(1.04,.95)}80%{transform:translateY(-2px)}}
+@keyframes bnudge{35%{transform:scale(1.02,1.05)}70%{transform:scale(1.01,.985)}}
+@keyframes creak{20%{transform:rotate(1.6deg)}50%{transform:rotate(-1.1deg)}75%{transform:rotate(.8deg)}}
+@keyframes sag{40%{transform:scale(1.02,.95)}60%{transform:scale(1.02,.955)}}
+@keyframes shudder{20%,60%{transform:translateX(-1px)}40%,80%{transform:translateX(1px)}}
+.m{animation:1.1s ease-in-out}
+.m-spin{animation-name:mspin;animation-timing-function:cubic-bezier(.2,.6,.3,1)}.m-wheel{animation-name:mwheel;animation-timing-function:cubic-bezier(.3,.3,.3,1)}.m-swing{animation-name:mswing}.m-pour{animation-name:mpour}.m-beat{animation-name:mbeat}
+.m-flick{animation-name:mflick}.m-gush{animation-name:mgush}.m-puff{animation-name:mpuff}.m-pulse{animation-name:mpulse}.m-ripple{animation-name:mripple}.m-wave{animation-name:mwave}.m-unroll{animation-name:munroll}
+.m-bob{animation-name:mbob}.m-hoist{animation-name:mhoist}.m-reel{animation-name:mreel}.m-drift{animation-name:mdrift}.m-fly{animation-name:mfly}.m-flow{animation:mflow .275s linear 4}.m-sag{animation-name:msag}
+.m-kick{animation-name:mkick}.m-shoot{animation-name:mshoot}.m-fling{animation-name:mfling}.m-flung{animation-name:mfling,mgone}.m-strike{animation-name:mstrike}.m-drive{animation-name:mdrive}.m-spray{animation:mspray .36s ease-out 3}
+@keyframes mspin{to{transform:rotate(var(--a))}}
+@keyframes mwheel{from{transform:var(--p) rotate(0deg) var(--q)}to{transform:var(--p) rotate(var(--a)) var(--q)}}
+@keyframes mswing{18%{transform:rotate(var(--a))}42%{transform:rotate(calc(var(--a)*-.8))}64%{transform:rotate(calc(var(--a)*.45))}84%{transform:rotate(calc(var(--a)*-.2))}}
+@keyframes mpour{30%,65%{transform:rotate(var(--a))}}
+@keyframes mbeat{18%{transform:scale(1.22)}38%{transform:none}58%{transform:scale(1.16)}80%{transform:none}}
+@keyframes mflick{14%{transform:scale(.86,1.28)}30%{transform:scale(1.1,.88)}48%{transform:skewX(-7deg) scale(.92,1.24)}66%{transform:skewX(6deg) scale(1.06,.92)}84%{transform:scale(.95,1.12)}}
+@keyframes mgush{20%{transform:scale(1.35,1.06)}45%{transform:scale(.8,1)}70%{transform:scale(1.25,1.05)}}
+@keyframes mpuff{55%{transform:translate(9px,-24px) scale(1.4);opacity:0}56%{transform:translateY(5px) scale(.5);opacity:0}}
+@keyframes mpulse{0%,50%{transform:scale(.4);opacity:0}30%,80%{opacity:1}49%{transform:scale(1.35);opacity:0}}
+@keyframes mripple{45%{transform:scale(2.1);opacity:0}46%{transform:scale(.3);opacity:0}}
+@keyframes mwave{15%{transform:scaleX(.72) skewY(7deg)}35%{transform:scaleX(1.05) skewY(-7deg)}55%{transform:scaleX(.78) skewY(6deg)}78%{transform:scaleX(1.03) skewY(-3deg)}}
+@keyframes munroll{30%{transform:scaleY(.25)}65%{transform:scaleY(1.07)}82%{transform:scaleY(.97)}}
+@keyframes mbob{16%{transform:translate(var(--x),var(--y))}32%{transform:none}48%{transform:translate(var(--x),var(--y))}64%{transform:none}80%{transform:translate(calc(var(--x)*.5),calc(var(--y)*.5))}}
+@keyframes mhoist{40%,55%{transform:translate(var(--x),var(--y))}}
+@keyframes mreel{40%,55%{transform:scaleY(var(--a))}}
+@keyframes mdrift{45%{transform:translate(var(--x),var(--y))}}
+@keyframes mfly{45%{transform:translate(var(--x),var(--y));opacity:1}58%{transform:translate(calc(var(--x)*1.4),calc(var(--y)*1.4));opacity:0}59%{transform:translate(calc(var(--x)*-.8),calc(var(--y)*.8));opacity:0}72%{opacity:1}}
+@keyframes mflow{to{transform:translate(var(--x),var(--y))}}
+@keyframes msag{20%{transform:scaleY(1.2)}42%{transform:scaleY(.86)}62%{transform:scaleY(1.1)}82%{transform:scaleY(.95)}}
+@keyframes mkick{10%{transform:translate(var(--x),var(--y))}30%{transform:translate(calc(var(--x)*-.25),calc(var(--y)*-.25))}50%{transform:none}}
+@keyframes mshoot{8%{transform:translate(-4px,1px)}38%{transform:translate(var(--x),var(--y));opacity:1}48%{transform:translate(calc(var(--x)*1.2),calc(var(--y)*1.2));opacity:0}49%{transform:translate(-7px,2px);opacity:0}78%{transform:translate(-7px,2px);opacity:0}}
+@keyframes mfling{0%{animation-timing-function:ease-out}10%{transform:rotate(-5deg);animation-timing-function:cubic-bezier(.6,0,1,.8)}28%{transform:rotate(var(--a))}34%{transform:rotate(calc(var(--a)*.93))}48%{transform:rotate(var(--a))}}
+@keyframes mgone{0%,27%{opacity:1}28%,90%{opacity:0}}
+@keyframes mstrike{16%{transform:rotate(14deg);animation-timing-function:ease-in}32%{transform:rotate(var(--a))}52%{transform:rotate(6deg);animation-timing-function:ease-in}68%{transform:rotate(var(--a))}}
+@keyframes mdrive{28%{transform:translate(var(--x),var(--y));animation-timing-function:ease-in}40%{transform:translateY(1px)}62%{transform:translate(var(--x),calc(var(--y)*.6));animation-timing-function:ease-in}74%{transform:translateY(1px)}}
+@keyframes mspray{from{transform:scale(.3);opacity:0}40%{opacity:1}to{transform:scale(1.7);opacity:0}}
+/* a stone in the air, and the small bits that fly over a building */
+.m-over{animation:mover .5s .3s linear backwards}.m-arc{animation:marc .5s .3s backwards}.m-shot{opacity:0;animation:mshot .5s .3s linear}
+@keyframes mover{to{transform:translateX(var(--x))}}
+@keyframes marc{0%{animation-timing-function:ease-out}42%{transform:translateY(var(--u));animation-timing-function:ease-in}to{transform:translateY(var(--y))}}
+@keyframes mshot{0%,99%{opacity:1}}
+.bit{opacity:0;animation:bit .85s var(--t) ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes bit{from{opacity:0;transform:scale(.3)}22%{opacity:1}65%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--s))}}
 .late{animation:tabname .2s 1.1s backwards}
 .badge{position:absolute;transform:translate(-50%,0);padding:0 5px;border:2px solid var(--ink);border-radius:14px;font-size:10px;line-height:14px;font-weight:800;white-space:nowrap}
 .wash{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}.wash.glow{mix-blend-mode:screen}
@@ -133,7 +195,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .qb>svg,.qlay>svg{position:absolute;inset:0;width:100%;height:100%}
 .qlay{position:absolute;inset:0}
 .qb.sm{width:44px;height:44px;flex-shrink:0}
-.qchip{flex-shrink:0;display:flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;padding:0;border-radius:10px;text-align:left;font-size:12px;line-height:15px;font-weight:700;color:var(--muted);white-space:nowrap}.qchip b{display:block;font-weight:800;color:var(--ink)}
+.qchip{flex-shrink:0;display:flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;padding:0;border-radius:10px;text-align:left;font-size:14px;line-height:18px;font-weight:800;color:var(--ink);white-space:nowrap}
 .qb.mute,.qlay.mute{filter:grayscale(1);opacity:.45}
 .qbox{border:2px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden}
 .qb .burst{position:absolute;inset:0;pointer-events:none;opacity:0}

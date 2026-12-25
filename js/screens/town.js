@@ -1,12 +1,13 @@
-import { esc, nav } from '../ui.js?v=43';
-import { scene, place, bname, groupLabel, light, clockMin, sunTimes, badge, epicName, live, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=43';
-import { ISLE, total } from '../village.js?v=43';
-import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=43';
-import { status } from '../scheduler.js?v=43';
-import { unlock } from '../audio.js?v=43';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=43';
-import { C } from '../constants.js?v=43';
-import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=43';
+import { esc, nav } from '../ui.js?v=44';
+import { scene, place, bname, groupLabel, light, clockMin, sunTimes, badge, epicName, live, hasOwn, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=44';
+import { ISLE, total } from '../village.js?v=44';
+import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=44';
+import { status } from '../scheduler.js?v=44';
+import { unlock } from '../audio.js?v=44';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=44';
+import { C } from '../constants.js?v=44';
+import { pick, vary } from '../fx.js?v=44';
+import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=44';
 const ui = { view: 'area', area: -1, sel: '', hop: '', words: '', phase: '', tour: -1, at: null, isle: -1 }; // hop: just tapped; words: the building whose word list is open; isle: the island sailed to, or -1 for the one being built on
 const far = state => state.open.some(a => a >= ISLE);
 const view = ctx => scene(ctx.state, ctx.data, ctx.today, far(ctx.state) && ui.isle >= 0 ? { isle: ui.isle } : {});
@@ -25,7 +26,7 @@ export function render(ctx) {
       ${streakChip(ctx.state, ctx.today)}
     </div>
     <div class="map" id="map">
-      <div class="world"><img src="${s.still || s.base}" alt="" style="${place(s.v)}">${layer('live')}</div>
+      <div class="world"><img src="${s.floor}" alt="" style="${place(s.v)}"><img src="${s.base}" alt="" style="${place(s.v)}">${layer('live')}</div>
       <div class="wash"></div><div class="wash glow"></div>
       <svg id="stars" width="100%" height="150" fill="${PAPER}" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none">${STARS}</svg>
       <div class="world" id="world"><img class="nightimg" src="${s.night}" alt="" style="${place(s.v)}"><div id="hits"></div></div>
@@ -128,7 +129,7 @@ function sky(VW = 0, VH = 0) {
 function update(ctx) {
   const { state, data, today } = ctx, s = view(ctx), v = s.v, vs = s.vs, map = document.getElementById('map'), B = v.vb;
   if (!map) return;
-  map.querySelectorAll('.world > img').forEach((img, i) => { const u = i ? s.night : s.still || s.base; if (img.getAttribute('src') !== u) { img.src = u; img.style.cssText = place(v); } }); // after a sail
+  map.querySelectorAll('.world > img').forEach((img, i) => { const u = [s.floor, s.base, s.night][i]; if (img.getAttribute('src') !== u) { img.src = u; img.style.cssText = place(v); } }); // after a sail
   const island = ui.view === 'island', L = look(), night = L.phase === 'night';
   ui.phase = L.phase;
   const home = v.areas[v.cur] ? v.cur : state.open.findLast(a => v.areas[a]); // on the other island: its last area opened
@@ -136,9 +137,13 @@ function update(ctx) {
   const mine = v.plots.filter(p => p.a === shown);
   const secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found && x.a === shown), epic = v.epics.find(e => 'e' + e.a === ui.sel && e.a === shown);
   const sel = mine.find(p => p.id === ui.sel) || mine.find(p => p.n < C.LEVELS) || mine[0];
-  const at = secret ? '' : epic ? ui.sel : sel.id, hop = ui.hop === at && !island; ui.hop = '';
-  const lit = live(v, island ? '' : at, hop);
+  const at = secret ? '' : epic ? ui.sel : sel.id, P = v.parts[at], tap = ui.hop === at && !island && P && !(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); ui.hop = '';
+  const worn = epic ? epic.dark : !!(sel.worn), lit = live(v, island ? '' : at, tap ? pick(at, epic ? 'epic' : sel.group, hasOwn(v, at), worn) : '');
   document.getElementById('live').innerHTML = lit.art;
+  // while a building moves, the image has a hole where the live layer draws that corner again; a tap in between simply starts over
+  const img = map.querySelectorAll('.world > img')[1], h = lit.hole; clearTimeout(ui.done);
+  img.style.clipPath = h ? `path(evenodd, "M-9 -9H9999V9999H-9zM${h[0] - (v.isle ? B[0] : 0)} ${h[1] - (v.isle ? B[1] : 0)}h${h[2]}v${h[3]}h${-h[2]}z")` : '';
+  if (h) ui.done = setTimeout(() => { const l = document.getElementById('live'); img.style.clipPath = ''; if (l) l.innerHTML = ''; }, 1250);
   const short = g => groupLabel(data, g);
   const hit = (x, y, w, h, on, mark, fs, lh, aria, bg, color, data) =>
     `<button class="hit" ${data} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" aria-label="${esc(aria)}" aria-pressed="${on}">${mark ? `<span style="background:${bg};color:${color};font-size:${fs}px;line-height:${lh}px">${esc(mark)}</span>` : ''}</button>`;
@@ -201,7 +206,7 @@ function update(ctx) {
   document.getElementById('banner').textContent = !s.alive ? 'Rain · play today to bring them back out' : night ? 'Night · lit windows were reviewed today' :
     vs.done >= data.areas.length ? 'All ' + vs.done + ' areas complete' : vs.done === state.open.length ? 'Pick the next area on the Practice tab' : 'Area ' + (vs.done + 1) + ' of ' + total(state, data) + ' · ' + left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog';
   const was = map.querySelector('.slide');
-  map.querySelectorAll('[data-act=view]').forEach(b => { const on = b.dataset.v === ui.view; if (b !== was || !on) b.classList.toggle('go', on && !!was); b.classList.toggle('on', on); b.classList.toggle('slide', on); b.setAttribute('aria-pressed', on); });
+  map.querySelectorAll('[data-act=view]').forEach(b => { const on = b.dataset.v === ui.view; if (b !== was || !on) b.classList.toggle('go', on && !!was); b.classList.toggle('g1', on && !!vary('view', 2)); b.classList.toggle('on', on); b.classList.toggle('slide', on); b.setAttribute('aria-pressed', on); });
   tour(); if (document.fonts) document.fonts.ready.then(tour);
   map.querySelector('.world').addEventListener('transitionend', tour, { once: true }); // ring the map only where it has zoomed to
 }

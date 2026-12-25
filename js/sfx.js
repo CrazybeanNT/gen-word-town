@@ -1,6 +1,6 @@
 // Button sounds, made in code: one small mallet voice for all of them, so they sound like one family.
-import { buildingInfo, isOpen } from './village.js?v=43';
-import { Grade } from './scheduler.js?v=43';
+import { buildingInfo, isOpen } from './village.js?v=44';
+import { Grade } from './scheduler.js?v=44';
 // each note: [Hz, start, length, loudness], in seconds; an overtone gives it the wooden knock
 export const SOUNDS = {
   tap: { over: 3, notes: [[520, 0, 0.06, 0.15]] },
@@ -11,10 +11,10 @@ export const SOUNDS = {
   build: { over: 4, notes: [[523, 0, 0.2, 0.12], [659, 0.055, 0.2, 0.12], [784, 0.11, 0.22, 0.12], [1047, 0.165, 0.28, 0.15]] }
 };
 // draws a sound into an audio context (the phone's, or an offline one) and returns its volume knob
-export function draw(ac, kind, t) {
+export function draw(ac, kind, t, tune = 1) {
   const out = ac.createGain(), { over, notes } = SOUNDS[kind];
   out.connect(ac.destination);
-  for (const [hz, at, len, loud] of notes) for (const [f, l, v] of [[hz, len, loud], [hz * over, len * 0.4, loud * 0.25]]) {
+  for (const [hz, at, len, loud] of notes) for (const [f, l, v] of [[hz * tune, len, loud], [hz * tune * over, len * 0.4, loud * 0.25]]) {
     const o = ac.createOscillator(), g = ac.createGain(), t0 = t + at;
     o.frequency.setValueAtTime(f * 1.04, t0); o.frequency.exponentialRampToValueAtTime(f, t0 + 0.02);
     g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t0 + l);
@@ -23,9 +23,9 @@ export function draw(ac, kind, t) {
   return out;
 }
 // one voice: a new sound fades the last one out, so quick taps never pile up
-export function strike(ac, kind, t, last) {
+export function strike(ac, kind, t, last, tune) {
   if (last) { last.gain.setValueAtTime(1, t); last.gain.linearRampToValueAtTime(0, t + 0.012); }
-  return draw(ac, kind, t);
+  return draw(ac, kind, t, tune);
 }
 const KEY = 'wordtown.sound'; // on this phone, not in the save: a backup or a fresh start leaves it as it is
 export const isOn = () => { try { return localStorage.getItem(KEY) !== 'off'; } catch (e) { return true; } };
@@ -40,7 +40,7 @@ export function play(kind) { // call from a tap: iOS starts sound only inside on
     const now = Date.now();
     if (ac && ac.state !== 'running' && asked && now - asked > 1000) drop(); // a call or another app took it and it will not wake
     if (!ac) { ac = new AC({ latencyHint: 'interactive' }); asked = 0; }
-    const mine = ac, go = () => { if (mine === ac) last = strike(mine, kind, mine.currentTime, last); };
+    const mine = ac, go = () => { if (mine === ac) last = strike(mine, kind, mine.currentTime, last, 0.985 + Math.random() * 0.03); };
     if (mine.state === 'running') { asked = 0; return go(); }
     asked = asked || now;
     mine.resume().then(() => { if (Date.now() - now < 250) go(); }).catch(() => {}); // later than that it would be a sound out of nowhere

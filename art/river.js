@@ -102,7 +102,8 @@ var RIVER = (function () {
   }
 
   // local units, as in buildings.js
-  function wheel(g, cx, cy, r) { // a mill wheel in the plane of the right wall
+  function wheel(g, cx, cy, r) { mv(g, 'wheel', cx, cy, function () { rimOf(g, cx, cy, r); }, { a: 360, skew: [0.62, -K * 0.62, 0, 1] }); }
+  function rimOf(g, cx, cy, r) { // a mill wheel in the plane of the right wall
     var rim = [], sp2 = '', i, ax = 0.62, ay = -K * 0.62;
     for (i = 0; i < 18; i++) { var t = i / 18 * Math.PI * 2; rim.push(cx + Math.cos(t) * r * ax, cy + Math.cos(t) * r * ay + Math.sin(t) * r); }
     add(g, DIRT, pg(g, rim));
@@ -122,7 +123,7 @@ var RIVER = (function () {
     }
     wheel(g, wx, wy, r);
     if (T > 2) { add(g, DIRT, pg(g, [s0[0], s0[1], e0[0], e0[1], e0[0], e0[1] + 4, s0[0], s0[1] + 4])); add(g, TEAL, pg(g, [s0[0] + 1, s0[1] - 1, e0[0], e0[1] - 1, e0[0], e0[1] + 1.2, s0[0] + 1, s0[1] + 1.2])); add(g, FOAM, el(g, s0[0] - 1, s0[1] + 4, 2.2, 3)); }
-    add(g, FOAM, el(g, wx - 2, wy + r + 1, r * 0.7, 2.6) + el(g, wx + 6, wy + r + 4, 3, 1.4));
+    mv(g, 'beat', wx, wy + r + 2, function () { add(g, FOAM, el(g, wx - 2, wy + r + 1, r * 0.7, 2.6) + el(g, wx + 6, wy + r + 4, 3, 1.4)); });
   }
   function cistern(g, T, R, lit) {
     var r = [9, 12, 14, 15][T - 1], h = [8, 10, 12, 13][T - 1], tx = -10, ty = 6, i;
@@ -134,11 +135,11 @@ var RIVER = (function () {
       add(g, 'ln', d + pl(g, [lx - tr * 0.85, ly - lh * 0.45, lx + tr * 0.85, ly - lh * 0.45]));
       cyl(g, lx, ly - lh, tr, tr, 12, PAPER); cone(g, lx, ly - lh, tr + 1.5, 12, tr + 1, R);
       ln(g, [lx - tr, ly - lh + 4, tx + 2, ty - h - 12, tx + 2, ty - h - 5]);
-      add(g, FOAM, pg(g, [tx, ty - h - 5, tx + 4, ty - h - 5, tx + 5, ty - h + 1, tx - 1, ty - h + 1]));
+      mv(g, 'gush', tx + 2, ty - h - 5, function () { add(g, FOAM, pg(g, [tx, ty - h - 5, tx + 4, ty - h - 5, tx + 5, ty - h + 1, tx - 1, ty - h + 1])); });
     }
     cyl(g, tx, ty, r, r, h, PAPER); add(g, 'ln', 'M' + X(g, tx - r) + ' ' + Y(g, ty - h * 0.5) + arcTo(g, r, 0, tx + r, ty - h * 0.5));
     add(g, TEAL, el(g, tx, ty - h, r - 2, (r - 2) * K));
-    add(g, FOAM, el(g, tx + 1, ty - h, 3.5, 1.4));
+    mv(g, 'ripple', tx + 1, ty - h, function () { add(g, FOAM, el(g, tx + 1, ty - h, 3.5, 1.4)); });
     if (T > 2) { for (i = 0; i < 3; i++) add(g, PAPER, el(g, tx - r - 4 + i * 6, ty + r * K + 4 - i * 2, 2.6, 1.6)); }
     var lp = T === 1 ? [8, 6] : [30, 6], ld = el(g, lp[0], lp[1] - 22, 3, 3); g.q = 1; ln(g, [lp[0], lp[1], lp[0], lp[1] - 20]); add(g, YELLOW, ld); g.q = 0; if (lit) g.lit += ld; // its lamp
   }
@@ -154,15 +155,16 @@ var RIVER = (function () {
       var dv = (i - (n - 1) / 2) * 2 * av, cx = -dv, cy = K * dv, z = (n - i) * sh, c = cor(cx, cy, au, av), d = '', f = '', k;
       box(g, cx, cy, au, av, z, SLATE); add(g, FALL, sheet(g, c, z)); top(g, cx, cy, au, av, z, TEAL); // a rock ledge, the river pouring over its lip
       for (k = 1; k < 2 * au / 3.5; k++) { var x = c.Lx + k * 3.5, y = c.Ly + k * 3.5 * K, lo = 1 + (k % 3) * 1.5; d += pg(g, [x - 0.6, y - z + 1.5, x + 0.6, y - z + 1.5, x + 0.6, y - lo, x - 0.6, y - lo]); }
-      add(g, 'p', d);
+      mv(g, 'flow', 0, 0, function () { add(g, 'p', d); }, { far: [0, 5] }); // the water runs
       for (k = 0; k < 6; k++) f += el(g, c.Lx + 1 + k * au * 0.38, c.Ly + (1 + k * au * 0.38) * K + 1, 3.4 - (k % 2), 2);
-      add(g, PAPER, f);
+      mv(g, 'bob', 0, 0, function () { add(g, PAPER, f); }, { far: [0, -2.5] });
     }
     boulder(g, rk.Rx + 2, rk.Ry + 1, 8 * bs); boulder(g, rk.Fx + 10, rk.Fy + 2, 5 * bs);
     add(g, 'p', el(g, rk.Fx - 6, rk.Fy - 4, 2.2, 2.2) + el(g, rk.Fx + 1, rk.Fy - 8, 1.6, 1.6) + el(g, rk.Fx - 12, rk.Fy - 8, 1.5, 1.5));
     var lx = rk.Rx + 4, ly = rk.Ry + 1 - 8 * bs * 1.05, ld = el(g, lx, ly - 18, 3, 3); g.q = 1; ln(g, [lx, ly, lx, ly - 16]); add(g, YELLOW, ld); g.q = 0; if (lit) g.lit += ld; // a lamp on the big boulder
   }
-  function skiff(g, x, y, len, col) {
+  function skiff(g, x, y, len, col) { mv(g, 'drift', 0, 0, function () { skiffAt(g, x, y, len, col); }, { far: [-9, -9 * K] }); }
+  function skiffAt(g, x, y, len, col) {
     add(g, col, pg(g, [x - len, y - len * K, x + len, y + len * K, x + len - 2, y + len * K + 3, x - len + 2, y - len * K + 3]));
     ln(g, [x - len * 0.4, y - len * 0.4 * K + 1, x - len * 0.4 - 8, y - len * 0.4 * K + 8]);
   }
@@ -179,7 +181,7 @@ var RIVER = (function () {
     var dl = c.Lx + au, dy = c.Ly + au * K; add(g, DIRT, pg(g, [dl - 6, dy - 6 * K, dl + 6, dy + 6 * K, dl - 4, dy + 6 * K + 10 * K, dl - 16, dy - 6 * K + 10 * K])); // a slipway from the boat door down to the water
     skiff(g, -30, 6, [7, 8, 9, 9][T - 1], BLUE);
     if (T > 2) skiff(g, -10, 18, 8, YELLOW); g.q = 0;
-    if (T > 1) { ln(g, [c.Rx + 4, c.Ry + 2, c.Rx + 4, c.Ry - h - 16]); add(g, RED, pg(g, [c.Rx + 4, c.Ry - h - 16, c.Rx + 16, c.Ry - h - 12.5, c.Rx + 4, c.Ry - h - 9])); }
+    if (T > 1) { ln(g, [c.Rx + 4, c.Ry + 2, c.Rx + 4, c.Ry - h - 16]); mv(g, 'wave', c.Rx + 4, 0, function () { add(g, RED, pg(g, [c.Rx + 4, c.Ry - h - 16, c.Rx + 16, c.Ry - h - 12.5, c.Rx + 4, c.Ry - h - 9])); }); }
   }
   [['flu', 'watermill', mill], ['plen', 'cistern', cistern], ['cad', 'waterfall', falls], ['curr', 'boathouse', boathouse]].forEach(function (b) { BUILD[b[0]] = b[2]; BNAME[b[0]] = b[1]; });
   // the river runs under its bridges even toward fog

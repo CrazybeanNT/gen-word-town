@@ -11,8 +11,17 @@ function CI(cx, cy, r) { return 'M' + n1(cx - r) + ' ' + n1(cy) + 'a' + r + ' ' 
 var THIN = { sh: 1, ln: 1, lb: 1, k: 1, p: 1 };
 // pen: local building units -> map pixels
 // a part's q says what damage does to it: 0 the building itself, 1 scenery that stays as it is, 2 trimmings that fall with the building but never crack
-function pen(ox, oy, s, out) { return { ox: ox, oy: oy, s: s * Z, ops: out || [], lit: '', q: 0, w: 0 }; }
-function add(g, st, d) { var l = g.ops[g.ops.length - 1]; if (l && l.st === st && l.q === g.q && THIN[st]) l.d += d; else g.ops.push({ st: st, d: d, q: g.q }); }
+function pen(ox, oy, s, out) { return { ox: ox, oy: oy, s: s * Z, ops: out || [], n0: out ? out.length : 0, lit: '', q: 0, w: 0 }; }
+function add(g, st, d) { var l = g.ops[g.ops.length - 1]; if (l && l.st === st && l.q === g.q && l.m === g.m && g.ops.length > g.n0 && THIN[st]) l.d += d; else { l = { st: st, d: d, q: g.q }; if (g.m) l.m = g.m; g.ops.push(l); } }
+// what moves when its building is tapped: the shapes fn draws, and how (k: a .m-* rule in app.css; x, y: its pivot; a, b: degrees, or a distance in local units with far). A damaged building's parts stay put
+function mv(g, k, x, y, fn, o) {
+  if (g.m || g.w) return fn(g);
+  var m = g.m = { k: k, x: X(g, x), y: Y(g, y) }; o = o || {};
+  if (o.a != null) m.a = o.a; if (o.far) m.far = [n1(o.far[0] * g.s), n1(o.far[1] * g.s)]; if (o.skew) m.skew = o.skew; // skew: the plane a turning wheel is drawn in, as a matrix a, b, c, d
+  if (o.shot) { var h = o.shot; m.shot = { x: X(g, h[0]), y: Y(g, h[1]), dx: n1(h[2] * g.s), dy: n1(h[3] * g.s), up: n1(h[4] * g.s), r: n1(h[5] * g.s) }; } // something thrown: from, how far, how high, how big
+  fn(g); g.m = undefined;
+}
+function moving(k, fn, a, far, dy) { return function (g, x, y) { var r = arguments; mv(g, k, +x || 0, (+y || 0) + (dy || 0), function () { fn.apply(null, r); }, { a: a, far: far }); }; }
 function tagged(q, fn) { return function (g) { var o = g.q; g.q = o || q; fn.apply(null, arguments); g.q = o; }; }
 function kind(g, k) { g.ops[g.ops.length - 1].k = k; } // 'w' a wall, 'r' a pitched roof, 't' a flat top: where cracks and holes go
 function X(g, x) { return n1(g.ox + x * g.s); }
@@ -96,8 +105,8 @@ var SPECIAL = {
     add(g, RED, el(g, c.Lx + 22.5, c.Ly + 22.5 * K - 14, 1.8, 1.8)); // on air
     top(g, 2, 2, 15, 13, h, R); for (i = 1; i < 4; i++) d += pl(g, [c.Fx + i * 6.5, c.Fy - i * 6.5 * K - h + 4, c.Fx + i * 6.5, c.Fy - i * 6.5 * K - h + 10]); add(g, 'ln', d); // vents under the eaves
     ln(g, [mx - 9, my + 2, mx, my - hh, mx + 9, my + 8]); ln(g, [mx - 6.5, my - hh * 0.25, mx + 6.5, my - hh * 0.25 + 4, mx - 4, my - hh * 0.5, mx + 4, my - hh * 0.5 + 3, mx - 2, my - hh * 0.75]); // the mast stands on the roof
-    add(g, 'lb', 'M' + X(g, mx - 8) + ' ' + Y(g, my - hh - 3) + arcTo(g, 9, 1, mx + 8, my - hh - 3) + 'M' + X(g, mx - 14) + ' ' + Y(g, my - hh - 5) + arcTo(g, 15, 1, mx + 14, my - hh - 5));
-    add(g, RED, el(g, mx, my - hh, 3.5, 3.5)); if (lit) g.lit += el(g, mx, my - hh, 2.2, 2.2); // the warning light on top
+    mv(g, 'pulse', mx, my - hh, function () { add(g, 'lb', 'M' + X(g, mx - 8) + ' ' + Y(g, my - hh - 3) + arcTo(g, 9, 1, mx + 8, my - hh - 3) + 'M' + X(g, mx - 14) + ' ' + Y(g, my - hh - 5) + arcTo(g, 15, 1, mx + 14, my - hh - 5)); });
+    mv(g, 'beat', mx, my - hh, function () { add(g, RED, el(g, mx, my - hh, 3.5, 3.5)); }); if (lit) g.lit += el(g, mx, my - hh, 2.2, 2.2); // the warning light on top
   },
   clock: function (g, T, R, lit) { // chron, time
     var hh = 34 + 12 * T, b = [0, -9, 13, 13];
@@ -115,15 +124,13 @@ var SPECIAL = {
     });
     cone(g, 0, 0, 12, hh, 14, R);
     if (g.w) g.q = 2;
-    var n0 = g.ops.length;
-    for (var i = 0; i < 4; i++) {
+    mv(g, 'spin', hx, hy, function () { for (var i = 0; i < 4; i++) {
       if (g.w > 3) break;
       if (g.w === 2 && !i) { ln(g, [hx, hy, hx + 13, hy + 7]); continue; } // one sail has snapped off
       var a = 0.5 + Math.PI / 4 + i * Math.PI / 2, dx = Math.cos(a), dy = Math.sin(a), px = -dy * 8, py = dx * 8, L = 26; // sails turned and short enough to keep clear of the barn behind
       add(g, PAPER, pg(g, [hx + dx * 9, hy + dy * 9, hx + dx * L, hy + dy * L, hx + dx * L + px, hy + dy * L + py, hx + dx * 9 + px, hy + dy * 9 + py]));
       ln(g, [hx, hy, hx + dx * L, hy + dy * L]); ln(g, [hx + dx * (L * 0.62) + px, hy + dy * (L * 0.62) + py, hx + dx * (L * 0.62), hy + dy * (L * 0.62)]);
-    }
-    if (!g.w) g.turn = { x: X(g, hx), y: Y(g, hy), ops: g.ops.slice(n0), hub: el(g, hx, hy, 2.5, 2.5) }; // the town map spins these; a damaged mill stands still
+    } }, { a: 720 });
     if (g.w < 4) add(g, 'k', el(g, hx, hy, 2.5, 2.5));
     if (g.w > 1) { g.q = 1; add(g, PAPER, pg(g, [-34, 6, -14, 13, -17, 19, -37, 12])); ln(g, [-27, 8.5, -30, 14.5]); ln(g, [-20.5, 11, -23.5, 17]); } // and lies on the grass
     g.q = 0;
@@ -155,9 +162,9 @@ var SPECIAL = {
     add(g, BLUE, pg(g, tl([-32, 2, 4, 2, -2, 14, -25, 14]))); add(g, PAPER, pg(g, tl([-34, -2, 6, -2, 4, 3, -32, 3]))); g.q = 0;
     box(g, 18, -2, 2.5, 2.5, hh, DIRT); top(g, 18, -2, 2.5, 2.5, hh, DIRT);
     box(g, 18, 0, 7, 7, 11, PAPER); wl(g, [18, 0, 7, 7], 0.5, 3, 5, 5, lit); top(g, 18, 0, 8, 8, 11, R);
-    ln(g, [18, jy + 18, 2, jy + 9]); ln(g, [-14, jy + 13, -14, -23]);
+    ln(g, [18, jy + 18, 2, jy + 9]); var rope = -36 - jy, up = Math.min(14, rope * 0.6); mv(g, 'reel', -14, jy + 13, function () { ln(g, [-14, jy + 13, -14, -23]); }, { a: 1 - up / rope });
     add(g, R, pg(g, [28, jy - 8, 28, jy - 4, -18, jy + 17, -18, jy + 13])); box(g, 27, jy - 1, 3, 3, 7, MUTED); top(g, 27, jy - 1, 3, 3, 7, MUTED);
-    box(g, -14, -14, 4.5, 4.5, 7, DIRT); top(g, -14, -14, 4.5, 4.5, 7, DIRT); // what it has seized
+    mv(g, 'hoist', 0, 0, function () { box(g, -14, -14, 4.5, 4.5, 7, DIRT); top(g, -14, -14, 4.5, 4.5, 7, DIRT); }, { far: [0, -up] }); // what it has seized
   },
   folly: function (g, T, R, lit) { // the secret one
     cyl(g, 0, 0, 11, 9, 40, PAPER); add(g, 'k', pg(g, [-3, 6, 3, 6.5, 3, -5, -3, -5.5]) + pg(g, [-4, -22, 1, -21, 1, -29, -4, -30]));
@@ -455,7 +462,7 @@ function mix(c, a, nb, ends) {
 
 function sign(g) { ln(g, [0, 2, 0, -13]); add(g, PAPER, pg(g, [-9, -22, 9, -22, 9, -12, -9, -12])); }
 
-tree = tagged(1, tree); rock = tagged(1, rock); person = tagged(1, person); boat = tagged(1, boat); mound = tagged(1, mound);
+tree = tagged(1, tree); rock = tagged(1, rock); person = tagged(1, person); boat = tagged(1, boat); mound = tagged(1, mound); person = moving('bob', person, 0, [0, -5]);
 var HOME = ['villa', 'townhouse', 'cottage', 'longhouse', 'temple'];
 // a building has 20 levels, one per word mastered in its roots; its look changes every 5
 function stageOf(lv) { return lv >= 15 ? 4 : lv >= 10 ? 3 : lv >= 5 ? 2 : lv >= 1 ? 1 : 0; }
@@ -945,17 +952,16 @@ function hamlet(st) {
   things.sort(function (a, b) { return a.y - b.y; });
   var ops = [];
   var drawn = [];
-  var parts = {}; // each standing building's own drawing, by plot id ('e' + area for an epic): { ops, at: its place in depth, turn }
+  var parts = {}; // each standing building's own drawing, by plot id ('e' + area for an epic): { ops, at: its place in depth }
   var depth = []; // per thing, back to front: its lit parts and its filled body, so the night layer can hide what stands behind
   things.forEach(function (t) {
     if (t.fold) { ops.push(t.fold); return; }
-    var n0 = ops.length, last = ops[n0 - 1], l0 = last && typeof last.d === 'string' ? last.d.length : 0, g = pen(t.x, t.y, 1, ops), body = '';
+    var n0 = ops.length, g = pen(t.x, t.y, 1, ops), body = '';
     t.draw(g); lit += g.lit;
-    var pre = l0 && last.d.length > l0 ? [{ st: last.st, d: last.d.slice(l0) }] : [], mine = ops.slice(n0).concat(pre), pid = t.own ? t.own.id : t.part;
-    if (pid && mine.length) { parts[pid] = { ops: pre.concat(ops.slice(n0)), at: depth.length, turn: g.turn }; var end = parts[pid].ops; end.push(Object.assign({}, end.pop())); } // a copy: the next thing's lines can be added to the last op
+    var mine = ops.slice(n0), pid = t.own ? t.own.id : t.part;
+    if (pid && mine.length) parts[pid] = { ops: mine, at: depth.length };
     if (!t.fog) drawn.push({ own: t.own ? plots.indexOf(t.own) : -1, ops: mine }); // the fog grid has the clouds
     if (t.own) { t.own.paint = paintGrid(mine); t.own.girth = girthOf(mine, t.x, t.y); t.own.end = ops.length; t.own.holes = g.holes; t.own.boxes = g.boxes; t.own.cyls = g.cyls; t.own.di = depth.length; }
-    if (last && l0 && last.d.length > l0 && SOLID(last.st)) body += last.d.slice(l0);
     for (var j = n0; j < ops.length; j++) if (SOLID(ops[j].st)) body += ops[j].d;
     depth.push({ x: t.x, y: t.y, lit: g.lit, body: body });
     if (t.own) t.own.body = body;

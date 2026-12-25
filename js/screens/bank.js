@@ -1,9 +1,9 @@
-import { esc, ic, nav, hear } from '../ui.js?v=43';
-import { status, isMastered } from '../scheduler.js?v=43';
-import { streak } from '../streak.js?v=43';
-import { C } from '../constants.js?v=43';
-import { troubleWords, startTrouble } from '../session.js?v=43';
-import { unlock } from '../audio.js?v=43';
+import { esc, ic, nav, hear } from '../ui.js?v=44';
+import { status, isMastered } from '../scheduler.js?v=44';
+import { streak } from '../streak.js?v=44';
+import { C } from '../constants.js?v=44';
+import { troubleWords, startTrouble } from '../session.js?v=44';
+import { unlock } from '../audio.js?v=44';
 const ui = { tab: 'mastered', open: null, q: '' };
 const TABS = [['mastered', 'Mastered'], ['learning', 'Learning'], ['new', 'New']];
 export function openTab(t) { ui.tab = t; ui.open = null; ui.q = ''; } // from Home's counts: the whole tab, unfiltered

@@ -66,6 +66,11 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
   // see pen(): what damage leaves alone (1), and what falls but never cracks (2)
   plinth = tagged(1, plinth); crowd = tagged(1, crowd); sheep = tagged(1, sheep); lion = tagged(1, lion); books = tagged(1, books); washline = tagged(1, washline); tub = tagged(1, tub); stones = tagged(1, stones); logs = tagged(1, logs); axe = tagged(1, axe); swan = tagged(1, swan); easel = tagged(1, easel); camel = tagged(1, camel); cactus = tagged(1, cactus); tr = tagged(1, tr); parasol = tagged(1, parasol);
   smoke = tagged(2, smoke); flame = tagged(2, flame); pflag = tagged(2, pflag); doves = tagged(2, doves); cloud = tagged(2, cloud); fish = tagged(2, fish); stork = tagged(2, stork); bubble = tagged(2, bubble); cannon = tagged(2, cannon); lantern = tagged(2, lantern); brazier = tagged(2, brazier); cross = tagged(2, cross); bagel = tagged(2, bagel); scales = tagged(2, scales); orrery = tagged(2, orrery); globe = tagged(2, globe); star = tagged(2, star); qmark = tagged(2, qmark); gear = tagged(2, gear); badge = tagged(2, badge); palette = tagged(2, palette); heart = tagged(2, heart); crown = tagged(2, crown); onion = tagged(2, onion); knife = tagged(2, knife); sword = tagged(2, sword); anvil = tagged(2, anvil); bolt = tagged(2, bolt); horn = tagged(2, horn); face = tagged(2, face); flask = tagged(2, flask); mirror = tagged(2, mirror); scroll = tagged(2, scroll); owl = tagged(2, owl);
+  // what these helpers draw always moves the same way: see mv()
+  smoke = moving('puff', smoke); flame = moving('flick', flame); pflag = moving('wave', pflag); lantern = moving('swing', lantern, 16); fish = moving('swing', fish, 16); horn = moving('beat', horn); heart = moving('beat', heart); qmark = moving('beat', qmark, 0, 0, 14);
+  crowd = moving('bob', crowd, 0, [0, -4]); sheep = moving('bob', sheep, 0, [0, -5]); camel = moving('bob', camel, 0, [0, -3]); owl = moving('bob', owl, 0, [0, -4]); balloon = moving('hoist', balloon, 0, [0, -12]); doves = moving('fly', doves, 0, [26, -34]); crows = moving('fly', crows, 0, [30, -30]);
+  cloud = moving('drift', cloud, 0, [9, 0]); swan = moving('drift', swan, 0, [-9, 4]); cart = moving('drift', cart, 0, [-8, 4.4]); cannon = moving('kick', cannon, 0, [-4, 2]); gear = moving('spin', gear, 360); scope = moving('swing', scope, 12); globe = moving('swing', globe, 20);
+  scroll = moving('unroll', scroll); bubble = moving('beat', bubble); parasol = moving('swing', parasol, 9); dlamp = moving('swing', dlamp, 7); stork = moving('bob', stork, 0, [0, -7]); barrel = moving('swing', barrel, 12); star = (function (fn) { return function (g, col, x, y) { var r = arguments; mv(g, 'beat', x, y, function () { fn.apply(null, r); }); }; })(star);
   def('loqui', 'radio mast', sp('radio', [0.82, 0.92, 1, 1.02], 4, function (g) {
     ln(g, [18, -18, 18, -27]); add(g, PAPER, el(g, 18, -28, 7, 3)); ln(g, [18, -28, 23, -35]); disc(g, RED, 23, -35, 1.5);
   }));
@@ -128,8 +133,8 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     box(g, 0, 0, 13, 6, 4, DIRT); top(g, 0, 0, 13, 6, 4, DIRT);
     var c = cor(0, 0, 13, 6); add(g, PAPER, el(g, c.Lx + 5, c.Ly + 5 * K, 3.5, 3.5) + el(g, c.Lx + 21, c.Ly + 21 * K, 3.5, 3.5));
     ln(g, [-7, -3, -1, -22, 5, 1]); ln(g, [-5, -20, 4, -20]);
-    add(g, DIRT, pg(g, [6, -3, 9, -5, -15, -27, -18, -25]));
-    add(g, MUTED, P(g, ['M', -24, -27, 'Q', -20, -20, -14, -27, 'z'])); disc(g, PAPER, -19, -29, 3);
+    mv(g, 'fling', 7.5, -4, function () { add(g, DIRT, pg(g, [6, -3, 9, -5, -15, -27, -18, -25])); add(g, MUTED, P(g, ['M', -24, -27, 'Q', -20, -20, -14, -27, 'z'])); }, { a: 78 });
+    mv(g, 'flung', 7.5, -4, function () { disc(g, PAPER, -19, -29, 3); }, { a: 78, shot: [26, -35, 20, 32, 28, 3] }); // the stone leaves the cup as the arm comes over
   }
   function stones(g, x, y) { add(g, PAPER, el(g, x, y, 3, 3) + el(g, x + 6, y + 1, 3, 3) + el(g, x + 3, y - 4, 3, 3)); }
   // an open shelter: a roof on four posts, with what it keeps (under) drawn between the back posts and the front one
@@ -176,14 +181,14 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     tower(x0, y0);
     var p0 = [x0 + a, y0 - h + a * K], p1 = [x1 - a, y1 - h - a * K], cc = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 + 16], i;
     function q(t, dz) { var u = 1 - t; return [u * u * p0[0] + 2 * t * u * cc[0] + t * t * p1[0], u * u * p0[1] + 2 * t * u * cc[1] + t * t * p1[1] - (dz || 0)]; }
-    g.q = 2;
+    g.q = 2; mv(g, 'sag', cc[0], (p0[1] + p1[1]) / 2, function () {
     function deck(t0, t1) { var u = [], l = [], n; for (n = 0; n <= 6; n++) { var m = q(t0 + (t1 - t0) * n / 6); u.push(m[0], m[1]); l.unshift(m[0], m[1] + 3); } add(g, DIRT, pg(g, u.concat(l))); }
     if (g.w === 2) { deck(0, 0.3); deck(0.42, 0.5); deck(0.68, 1); } else if (g.w < 2) deck(0, 1); // planks missing
     var d = P(g, ['M', p0[0], p0[1] - 8, 'Q', cc[0], cc[1] - 8, p1[0], p1[1] - 8]);
     for (i = 0; i <= 6; i++) { var m = q(i / 6); d += pl(g, [m[0], m[1], m[0], m[1] - 8]); } if (g.w < 4) add(g, 'ln', d);
     var L = T === 1 ? [0.5] : T === 2 ? [0.5] : T === 3 ? [0.3, 0.7] : [0.2, 0.8];
     if (g.w < 4) L.forEach(function (t) { var m = q(t); lantern(g, m[0], m[1] + 3, lit); });
-    if (T > 3 && g.w < 4) { var m = q(0.5); ln(g, [m[0], m[1] + 3, m[0], m[1] + 15]); cyl(g, m[0], m[1] + 21, 3.2, 4, 6, DIRT); add(g, WATER, el(g, m[0], m[1] + 15, 4, 4 * K)); ln(g, [m[0] - 4, m[1] + 15, m[0], m[1] + 12, m[0] + 4, m[1] + 15]); } // a bucket let down to the stream
+    if (T > 3 && g.w < 4) { var m = q(0.5); ln(g, [m[0], m[1] + 3, m[0], m[1] + 15]); cyl(g, m[0], m[1] + 21, 3.2, 4, 6, DIRT); add(g, WATER, el(g, m[0], m[1] + 15, 4, 4 * K)); ln(g, [m[0] - 4, m[1] + 15, m[0], m[1] + 12, m[0] + 4, m[1] + 15]); } }); // a bucket let down to the stream
     g.q = 1; if (g.w > 3) [[x0 + a, y0 - h * 0.3, 1], [x1 - a, y1 - h * 0.3, -1]].forEach(function (e) { // the deck has parted and hangs from each side
       var x = e[0], y = e[1], k = e[2], z = h * 0.42; add(g, DIRT, P(g, ['M', x, y, 'Q', x + 5 * k, y + z * 0.4, x + 6 * k, y + z, 'L', x + 9.5 * k, y + z, 'Q', x + 9 * k, y + z * 0.3, x, y - 4, 'z'])); ln(g, [x + 4 * k, y + z * 0.3, x + 7 * k, y + z * 0.2]); ln(g, [x + 5.5 * k, y + z * 0.65, x + 9 * k, y + z * 0.6]);
     });
@@ -298,9 +303,9 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     ln(g, [0, -h - rh + 2, 0, -h - rh - 3]); qmark(g, 0, -h - rh - 3 - 29 * s, s, lit);
   });
   function scales(g, x, y, s) { // y = the foot of the post
-    ln(g, [x, y, x, y - 18 * s]); ln(g, [x - 11 * s, y - 15 * s, x + 11 * s, y - 15 * s]);
+    ln(g, [x, y, x, y - 18 * s]); mv(g, 'swing', x, y - 15 * s, function () { ln(g, [x - 11 * s, y - 15 * s, x + 11 * s, y - 15 * s]);
     ln(g, [x - 14 * s, y - 6 * s, x - 11 * s, y - 15 * s, x - 8 * s, y - 6 * s]); ln(g, [x + 8 * s, y - 6 * s, x + 11 * s, y - 15 * s, x + 14 * s, y - 6 * s]);
-    add(g, YELLOW, half(g, x - 11 * s, y - 6 * s, 4.5 * s, 2.8 * s) + half(g, x + 11 * s, y - 6 * s, 4.5 * s, 2.8 * s) + el(g, x, y - 19 * s, 2 * s, 2 * s));
+    add(g, YELLOW, half(g, x - 11 * s, y - 6 * s, 4.5 * s, 2.8 * s) + half(g, x + 11 * s, y - 6 * s, 4.5 * s, 2.8 * s) + el(g, x, y - 19 * s, 2 * s, 2 * s)); }, { a: 10 });
   }
   def('jus', 'courthouse', function (g, T, R, lit) {
     if (T === 1) { cab(g, 0, 2, 9, 8, 14, R, lit); scales(g, 0, -22, 0.6); return; }
@@ -383,7 +388,7 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
   function washline(g, x0, y0, x1, y1, h, cols) {
     var c = [(x0 + x1) / 2, (y0 + y1) / 2 - h + 6], d = pl(g, [x0, y0, x0, y0 - h]) + pl(g, [x1, y1, x1, y1 - h]) + P(g, ['M', x0, y0 - h, 'Q', c[0], c[1], x1, y1 - h]), i;
     add(g, 'ln', d);
-    cols.forEach(function (col, i) { var t = (i + 1) / (cols.length + 1), u = 1 - t, x = u * u * x0 + 2 * t * u * c[0] + t * t * x1, y = u * u * (y0 - h) + 2 * t * u * c[1] + t * t * (y1 - h); add(g, col, pg(g, [x - 3, y, x + 3, y + 1, x + 3, y + 9, x - 3, y + 8])); });
+    cols.forEach(function (col, i) { var t = (i + 1) / (cols.length + 1), u = 1 - t, x = u * u * x0 + 2 * t * u * c[0] + t * t * x1, y = u * u * (y0 - h) + 2 * t * u * c[1] + t * t * (y1 - h); mv(g, 'swing', x, y, function () { add(g, col, pg(g, [x - 3, y, x + 3, y + 1, x + 3, y + 9, x - 3, y + 8])); }, { a: 22 }); });
   }
   function tub(g, x, y, r) { cyl(g, x, y, r, r + 1, 6, DIRT); add(g, WATER, el(g, x, y - 6, r, (r) * K)); add(g, PAPER, el(g, x - 2, y - 8, 2.4, 2.4) + el(g, x + 2.5, y - 9.5, 2, 2) + el(g, x + 0.5, y - 12, 1.6, 1.6)); }
   def('lav', 'laundry', function (g, T, R, lit) {
@@ -543,7 +548,7 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
       var d = '', i; for (i = 0; i < 3; i++) { var x = -31 + i * 7.5, y = i * 3.6; d += P(g, ['M', x - 3, y, 'Q', x - 2.6, y - 6, x, y - 6, 'Q', x + 2.6, y - 6, x + 3, y, 'z']); } add(g, YELLOW, d); }
     box(g, 0, 0, a, a, hh, PAPER); door(g, b, 0.5); wr(g, b, 0.5, hh * 0.55, 4, T > 1 ? 7 : 5, lit); top(g, 0, 0, a, a, hh, DIRT);
     ln(g, [c.Bx, c.By, c.Bx, c.By - ph]);
-    var w = 5 + T, by = -hh - 2; add(g, YELLOW, P(g, ['M', -w, by, 'Q', -w + 1, by - 11 - T, 0, by - 11 - T, 'Q', w - 1, by - 11 - T, w, by, 'z'])); add(g, 'k', el(g, 0, by + 1, 1.8, 1.8));
+    var w = 5 + T, by = -hh - 2; mv(g, 'swing', 0, by - 11 - T, function () { add(g, YELLOW, P(g, ['M', -w, by, 'Q', -w + 1, by - 11 - T, 0, by - 11 - T, 'Q', w - 1, by - 11 - T, w, by, 'z'])); add(g, 'k', el(g, 0, by + 1, 1.8, 1.8)); }, { a: 24 });
     ln(g, [c.Lx, c.Ly, c.Lx, c.Ly - ph]); ln(g, [c.Rx, c.Ry, c.Rx, c.Ry - ph]); // no front post: it would cross the bell
     hip(g, 0, 0, a, a, hh + ph, 12 + 2 * T, R === YELLOW ? RED : R, 0);
     if (T > 2) { var t = cor(0, -hh - ph, 0, 0); ln(g, [0, t.Fy - 12 - 2 * T, 0, t.Fy - 22 - 2 * T]); }
@@ -616,9 +621,9 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
   }
   function ballista(g) { // a giant crossbow on a turntable, aimed up and to the right
     box(g, 0, 0, 7, 6, 5, DIRT); top(g, 0, 0, 7, 6, 5, DIRT); ln(g, [0, -5, 0, -11]);
-    add(g, DIRT, pg(g, [-14, -8, -13, -14, 16, -22, 15, -16]));
-    add(g, 'ln', P(g, ['M', 5, -33, 'Q', 17, -21, 13, -5, 'M', 5, -33, 'L', -10, -12, 'L', 13, -5]));
-    bolt(g, -9, -12.5, 31, 9);
+    mv(g, 'kick', 0, 0, function () { add(g, DIRT, pg(g, [-14, -8, -13, -14, 16, -22, 15, -16]));
+      add(g, 'ln', P(g, ['M', 5, -33, 'Q', 17, -21, 13, -5, 'M', 5, -33, 'L', -10, -12, 'L', 13, -5])); }, { far: [-5, 1.5] });
+    mv(g, 'shoot', 0, 0, function () { bolt(g, -9, -12.5, 31, 9); }, { far: [62, -18] });
   }
   function butt(g, x, y) { g.q = 1; ln(g, [x, y + 14, x, y + 5]); g.q = 0; add(g, YELLOW, el(g, x, y, 5, 5.8)); add(g, RED, el(g, x, y, 2.8, 3.3)); disc(g, 'k', x, y, 1.1); } // a straw target on a post
   // a stone tower from the first level: the ballista stands on its fighting top, and the tower climbs under it
@@ -1089,8 +1094,8 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     if (T > 2) { var c = cor(22, -8, 7, 5); box(g, 22, -8, 7, 5, 8, DIRT); top(g, 22, -8, 7, 5, 8, DIRT); add(g, 'ln', pl(g, [c.Lx + 2, c.Ly - 8, c.Rx - 2, c.Ry - 8])); }
     add(g, MUTED, el(g, -18, 18, 7, 3.5)); add(g, 'p', el(g, -18, 17, 3, 1.4)); // coiled chain
     var as = T > 3 ? 1.2 : 1, ay = T > 1 ? 13 : 18, hh = 31 * as + 11;
-    if (T > 1) { box(g, -10, 19, 1.5, 1.5, hh, DIRT); add(g, DIRT, pg(g, [-13, 19 - hh, 25, 19 - hh, 25, 23 - hh, -13, 23 - hh])); ln(g, [6, 23 - hh, 6, ay - 29 * as]); } // a hoist: the anchor hangs from its beam
-    anchorS(g, 6, ay, as);
+    if (T > 1) { box(g, -10, 19, 1.5, 1.5, hh, DIRT); add(g, DIRT, pg(g, [-13, 19 - hh, 25, 19 - hh, 25, 23 - hh, -13, 23 - hh])); mv(g, 'swing', 6, 23 - hh, function () { ln(g, [6, 23 - hh, 6, ay - 29 * as]); }, { a: 11 }); } // a hoist: the anchor hangs from its beam
+    mv(g, 'swing', 6, T > 1 ? 23 - hh : ay, function () { anchorS(g, 6, ay, as); }, { a: 11 });
     if (T > 1) box(g, 22, 19, 1.5, 1.5, hh, DIRT);
     g.q = 1; var ch = '', ci; for (ci = 0; ci <= 8; ci++) { var t = ci / 8, u = 1 - t, cx = u * u * -12 + 2 * t * u * -2 + t * t * (6 - 3.6 * as), cy = u * u * 17 + 2 * t * u * 18 + t * t * (ay - 30 * as); ch += ci % 2 ? el(g, cx, cy, 1.2, 2) : el(g, cx, cy, 2, 1.2); } add(g, MUTED, ch); g.q = 0; // the chain runs from the coil up to the anchor's ring
   }));
@@ -1101,7 +1106,7 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     if (T > 1) posts(false);
     add(g, 'lb', P(g, ['M', x - 6, y - 8, 'Q', -8, y + 10, -22, y + 8]));
     for (i = 0; i < 4; i++) { var t = i * Math.PI / 2 + 0.4; d += P(g, ['M', x + Math.cos(t) * 7, y - 16 + Math.sin(t) * 3.5, 'L', x + Math.cos(t) * 20, y - 16 + Math.sin(t) * 10]); }
-    cyl(g, x, y, 8, 6.5, 16, DIRT); add(g, 'ln', ring(g, x, y - 5, 7.6) + ring(g, x, y - 10, 7)); add(g, MUTED, el(g, x, y - 16, 6.5, 6.5 * K)); add(g, 'ln', d);
+    cyl(g, x, y, 8, 6.5, 16, DIRT); add(g, 'ln', ring(g, x, y - 5, 7.6) + ring(g, x, y - 10, 7)); add(g, MUTED, el(g, x, y - 16, 6.5, 6.5 * K)); mv(g, 'wheel', x, y - 16, function () { add(g, 'ln', d); }, { a: 360, skew: [1, 0, 0, 0.5] });
     if (T > 1) { posts(true); cone(g, x, y, pr + 3, ph, T > 2 ? 13 : 10, R); } // the house is a round roof on posts: the bars swing out under its eaves
     if (T > 2) { cyl(g, x, y - ph - 9, 3.5, 3.5, 5, PAPER); cone(g, x, y - ph - 9, 5, 5, 5, R); } // a vent on the peak
     if (T > 3) pflag(g, x, y - ph - 23, 10, YELLOW);
@@ -1125,21 +1130,21 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     archL(g, c, 3, 12, 8); // the wide door the loads come in by
     add(g, YELLOW, el(g, dx, dy, 5.5, 5.5)); ln(g, [dx, dy, dx + 3, dy - 3.5]); disc(g, 'k', dx, dy, 1); // the dial on its gable
     g.q = 1; box(g, 19, 15, 9, 7, 2, MUTED); top(g, 19, 15, 9, 7, 2, MUTED); g.q = 0; // the weighing floor
-    scales(g, 19, 13, T > 2 ? 1.35 : 1.15); box(g, 19 - 11 * (T > 2 ? 1.35 : 1.15), 13 - 6.5 * (T > 2 ? 1.35 : 1.15), 2.6, 2.6, 4, DIRT); // a crate in one pan
+    scales(g, 19, 13, T > 2 ? 1.35 : 1.15); mv(g, 'swing', 19, 13 - 15 * (T > 2 ? 1.35 : 1.15), function () { box(g, 19 - 11 * (T > 2 ? 1.35 : 1.15), 13 - 6.5 * (T > 2 ? 1.35 : 1.15), 2.6, 2.6, 4, DIRT); }, { a: 10 }); // a crate in one pan
     add(g, DIRT, el(g, 3, 22, 4, 3) + el(g, 8, 24, 3, 2.4)); if (T > 2) add(g, DIRT, el(g, 5.5, 19.5, 3.4, 2.6));
   }));
   function anvil(g, x, y, s) { add(g, '#B9B4AE', pg(g, [x - 9 * s, y - 9 * s, x + 9 * s, y - 9 * s, x + 6 * s, y - 5 * s, x + 3 * s, y - 5 * s, x + 4 * s, y, x - 4 * s, y, x - 3 * s, y - 5 * s, x - 6 * s, y - 5 * s])); }
   def('fac', 'smithy', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     var as = T > 1 ? 1.45 : 1;
-    if (T === 1) { anvil(g, 16, 18, 1); add(g, YELLOW, el(g, 20, 6, 1.5, 1.5) + el(g, 24, 9, 1.2, 1.2) + el(g, 13, 4, 1.2, 1.2)); flame(g, -6, 8, 0.9); add(g, 'k', pg(g, [-12, 9, 0, 9, -2, 4, -10, 4])); if (lit) g.lit += el(g, -6, 2, 4, 5); return; }
+    if (T === 1) { anvil(g, 16, 18, 1); mv(g, 'spray', 16, 9, function () { add(g, YELLOW, el(g, 20, 6, 1.5, 1.5) + el(g, 24, 9, 1.2, 1.2) + el(g, 13, 4, 1.2, 1.2)); }); flame(g, -6, 8, 0.9); add(g, 'k', pg(g, [-12, 9, 0, 9, -2, 4, -10, 4])); if (lit) g.lit += el(g, -6, 2, 4, 5); return; }
     var b = [-8, -9, 14, 11], c = cor(-8, -9, 14, 11), h = T > 2 ? 17 : 13, sx = c.Fx + 11, sy = c.Fy - 11 * K - h - 2;
     box(g, -8, -9, 14, 11, h, PAPER); archL(g, c, 4, 20, 8); var gl = lq(g, c, 8, 16, 0, 7); add(g, '#FF6A1A', gl); g.lit += gl; // the forge glows in a wide open arch
     wr(g, b, 0.5, h * 0.3, 5, 5, lit); gable(g, -8, -9, 14, 11, h, 10, R, PAPER, 2);
     add(g, MUTED, P(g, ['M', sx - 5, sy - 7, 'Q', sx - 7, sy + 4, sx, sy + 5, 'Q', sx + 7, sy + 4, sx + 5, sy - 7, 'L', sx + 2.2, sy - 7, 'Q', sx + 3.2, sy + 1, sx, sy + 1.5, 'Q', sx - 3.2, sy + 1, sx - 2.2, sy - 7, 'z'])); // a horseshoe on the gable
     chimney(g, -16, -13, h + 8, 16); smoke(g, -16, -13 - h - 30);
     g.q = 1; cyl(g, 15, 21, 5.5, 4, 5, DIRT); g.q = 0; anvil(g, 15, 16, as); // the anvil on its block, out in front
-    ln(g, [22, 2, 27, -8]); add(g, MUTED, pg(g, [23, -11, 31, -8, 30, -4.5, 22, -7.5])); // the hammer, mid-swing
-    add(g, YELLOW, el(g, 21, 6, 1.5, 1.5) + el(g, 26, 9, 1.2, 1.2) + el(g, 11, 2, 1.2, 1.2));
+    mv(g, 'strike', 22, 2, function () { ln(g, [22, 2, 27, -8]); add(g, MUTED, pg(g, [23, -11, 31, -8, 30, -4.5, 22, -7.5])); }, { a: -82 }); // the hammer, mid-swing
+    mv(g, 'spray', 15, 4, function () { add(g, YELLOW, el(g, 21, 6, 1.5, 1.5) + el(g, 26, 9, 1.2, 1.2) + el(g, 11, 2, 1.2, 1.2)); });
     if (T > 2) { chimney(g, 0, -13, h + 5, 12); add(g, 'k', pg(g, [26, 21, 38, 21, 36, 17, 28, 17])); flame(g, 32, 20, 0.6); if (lit) g.lit += el(g, 32, 16, 3, 4); } // a second fire, on its own hearth
   }));
   def('torq', 'rope walk', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
@@ -1149,11 +1154,12 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     ln(g, [c.Lx, c.Ly, c.Lx, c.Ly - 9]); ln(g, [c.Rx, c.Ry, c.Rx, c.Ry - 9]);
     add(g, YELLOW, pg(g, [c.Lx, c.Ly - 5.5, c.Rx, c.Ry - 5.5, c.Rx, c.Ry - 9, c.Lx, c.Ly - 9]));
     var n = [5, 9, 12, 12][T - 1]; for (i = 1; i < n; i++) { var t = i / n, x = c.Lx + (c.Rx - c.Lx) * t, y = c.Ly + (c.Ry - c.Ly) * t; d += pl(g, [x - 1.5, y - 5.5, x + 1.5, y - 9]); }
-    add(g, 'ln', d);
+    mv(g, 'flow', 0, 0, function () { add(g, 'ln', d); }, { far: [2 * (len + 2) / n, 2 * (len - 2) * K / n] }); // the twist runs along the rope
     add(g, YELLOW, el(g, c.Lx - 4, c.Ly + 4, 6, 3) + el(g, c.Lx - 4, c.Ly + 1, 4, 2)); // coil
-    if (T > 2) { box(g, c.Rx + 3, c.Ry - 2, 3, 5, 12, DIRT); top(g, c.Rx + 3, c.Ry - 2, 3, 5, 12, DIRT); add(g, YELLOW, el(g, c.Rx + 1.5, c.Ry - 7.5, 1.3, 1.3) + el(g, c.Rx + 1.5, c.Ry - 10.5, 1.3, 1.3) + el(g, c.Rx + 1.5, c.Ry - 4.5, 1.3, 1.3)); ln(g, [c.Rx + 6, c.Ry - 9, c.Rx + 11, c.Ry - 11.5, c.Rx + 11, c.Ry - 6.5]); } // the jack that twists the strands, turned by its crank
+    if (T > 2) { box(g, c.Rx + 3, c.Ry - 2, 3, 5, 12, DIRT); top(g, c.Rx + 3, c.Ry - 2, 3, 5, 12, DIRT); add(g, YELLOW, el(g, c.Rx + 1.5, c.Ry - 7.5, 1.3, 1.3) + el(g, c.Rx + 1.5, c.Ry - 10.5, 1.3, 1.3) + el(g, c.Rx + 1.5, c.Ry - 4.5, 1.3, 1.3)); mv(g, 'spin', c.Rx + 6, c.Ry - 9, function () { ln(g, [c.Rx + 6, c.Ry - 9, c.Rx + 11, c.Ry - 11.5, c.Rx + 11, c.Ry - 6.5]); }, { a: 1080 }); } // the jack that twists the strands, turned by its crank
   }));
   function nail(g, x, y, H, w) { add(g, PAPER, pg(g, [x - w, y - H, x + w, y - H, x + w, y - w * 2, x, y + w * 2, x - w, y - w * 2])); add(g, MUTED, el(g, x, y - H, w * 2.6, w * 1.2)); add(g, 'sh', pg(g, [x, y - H, x + w, y - H, x + w, y - w * 2, x, y + w * 2])); }
+  nail = moving('drive', nail, 0, [0, -9]);
   def('pung', 'nail works', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
     if (T > 1) { var h = T > 2 ? 18 : 13, c = cor(-6, -4, 13, 11), gl = lq(g, c, 3, 9, 0, 6); cab(g, -6, -4, 13, 11, h, R, lit, 'h'); chimney(g, -14, -8, h + 6, 12); add(g, '#FF6A1A', gl); if (lit) g.lit += gl; // the forge mouth
       nail(g, -6, -4 - h - 6, T > 2 ? 24 : 18, T > 2 ? 3 : 2.6); } // its trade, driven through the roof
@@ -1168,8 +1174,8 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
       box(g, x - 1, y + 2, 10, 4, 3, DIRT); add(g, WATER, pg(g, (function (c) { return [c.Lx + 1, c.Ly - 3, c.Bx, c.By - 2.5, c.Rx - 1, c.Ry - 3, c.Fx, c.Fy - 3.5]; })(cor(x - 1, y + 2, 10, 4)))); // grindstones run wet
       add(g, DIRT, pg(g, [x - 9, y + 3, x - 7, y + 3, x + 1, y - r, x - 1, y - r]) + pg(g, [x + 9, y + 3, x + 7, y + 3, x - 1, y - r, x + 1, y - r]));
       add(g, '#B9B4AE', el(g, x, y - r, r * 0.45, r)); add(g, 'sh', el(g, x + r * 0.12, y - r, r * 0.3, r * 0.9)); add(g, 'k', el(g, x, y - r, r * 0.12, r * 0.22));
-      add(g, YELLOW, el(g, x + 7, y - 4, 1.6, 1.6) + el(g, x + 11, y - 7, 1.3, 1.3) + el(g, x + 9, y - 1, 1.2, 1.2));
-      ln(g, [x, y - r, x + 6, y - r - 2, x + 6, y - r + 4]); // its crank
+      mv(g, 'spray', x + 4, y - 3, function () { add(g, YELLOW, el(g, x + 7, y - 4, 1.6, 1.6) + el(g, x + 11, y - 7, 1.3, 1.3) + el(g, x + 9, y - 1, 1.2, 1.2)); });
+      mv(g, 'wheel', x, y - r, function () { ln(g, [x, y - r, x + 6, y - r - 2, x + 6, y - r + 4]); }, { a: 1080, skew: [0.62, 0, 0, 1] }); // its crank
     }
     if (T > 1) shelter(g, x, y - 2, 14, 10, 2 * r + 5, R, wheel, 'g'); else wheel(g); // the mill is a roof over the stone, open on every side
     if (T > 2) { g.q = 1; sword(g, x - 22, y + 12, 0.9); sword(g, x - 27, y + 9, 0.7); g.q = 0; } // blades wait their turn
@@ -1178,7 +1184,7 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     if (T > 1) { var r = T > 2 ? 10 : 8, h = T > 2 ? 24 : 18; cyl(g, -8, -6, r, r * 0.7, h, PAPER); add(g, 'k', el(g, -8, -6 - h, r * 0.7, r * 0.7 * K)); smoke(g, -6, -6 - h - 8); var gl = pg(g, [-11, -6 + r * K, -5, -6 + r * K, -5, -6 + r * K - 7, -11, -6 + r * K - 7]); add(g, '#FF6A1A', gl); g.lit += gl; }
     // a crucible pours into moulds shaped like a star, a heart and a disc
     g.q = 2; ln(g, [0, 12, 8, -12, 16, 12]); ln(g, [8, -12, 8, 0]); g.q = 0; // on a chain from an A-frame
-    var pour = P(g, ['M', 12, 1, 'Q', 16, 2, 15, 12, 'L', 13, 12, 'Q', 14, 4, 11, 3, 'z']); add(g, MUTED, pg(g, [4, 0, 12, 0, 11, 6, 5, 6])); add(g, '#FF6A1A', pour); if (lit) g.lit += pour;
+    var pour = P(g, ['M', 12, 1, 'Q', 16, 2, 15, 12, 'L', 13, 12, 'Q', 14, 4, 11, 3, 'z']); mv(g, 'pour', 8, 0, function () { add(g, MUTED, pg(g, [4, 0, 12, 0, 11, 6, 5, 6])); }, { a: 14 }); mv(g, 'gush', 13, 1, function () { add(g, '#FF6A1A', pour); }); if (lit) g.lit += pour;
     var y = 16; add(g, DIRT, pg(g, [-6, y, 12, y + 18 * K * 0.5, 26, y, 8, y - 18 * K * 0.5]));
     star(g, '#FF6A1A', 9, y - 1, 3.2, 1.4, 5); heart(g, 17, y + 2, 0.28, '#FF6A1A'); disc(g, '#FF6A1A', 1, y + 1, 2);
     if (T > 3) cab(g, 18, -14, 8, 7, 12, R, lit, 'g');
@@ -1335,5 +1341,5 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     if (T > 2) { g.q = 1; add(g, TREE, el(g, -22, -6, 7, 6) + el(g, 20, -14, 6, 5)); g.q = 0; }
     if (T > 3) at(g, -24, 22, 0.8, function () { guard(0, 0); });
   }));
-  Object.assign(KIT, { def: def, lift: lift, at: at, plinth: plinth, P: P, dome: dome, disc: disc, ring: ring, band: band, half: half, door: door, cab: cab, lq: lq, rq: rq, archL: archL, teeth: teeth, cwin: cwin, star: star, tr: tr, smoke: smoke, crowd: crowd, flame: flame, brazier: brazier, lantern: lantern, pflag: pflag, sp: sp, balloon: balloon, scroll: scroll, logs: logs, axe: axe, catapult: catapult, stones: stones, shelter: shelter, ravine: ravine, lion: lion, sheep: sheep, shroom: shroom, mirror: mirror, gear: gear, flask: flask, horn: horn, qmark: qmark, scales: scales, stork: stork, cross: cross, spire: spire, bootP: bootP, ruin: ruin, washline: washline, tub: tub, stall: stall, bust: bust, sword: sword, gazebo: gazebo, block: block, heart: heart, doves: doves, crown: crown, face: face, temple: temple, cloud: cloud, amphora: amphora, owl: owl, books: books, figure: figure, bolt: bolt, ballista: ballista, butt: butt, badge: badge, knife: knife, bubble: bubble, barrel: barrel, dlamp: dlamp, tophat: tophat, parasol: parasol, awning: awning, booth: booth, easel: easel, palette: palette, cake: cake, starfort: starfort, cannon: cannon, swan: swan, eiffel: eiffel, cuckoo: cuckoo, turret: turret, arrows: arrows, stone: stone, scarecrow: scarecrow, crows: crows, canalhouse: canalhouse, bagel: bagel, cart: cart, orrery: orrery, statueOn: statueOn, bookroof: bookroof, globe: globe, onion: onion, minaret: minaret, cactus: cactus, grow: grow, anchorS: anchorS, fish: fish, anvil: anvil, nail: nail, scope: scope, yurt: yurt, tent: tent, camel: camel });
+  Object.assign(KIT, { def: def, mv: mv, moving: moving, lift: lift, at: at, plinth: plinth, P: P, dome: dome, disc: disc, ring: ring, band: band, half: half, door: door, cab: cab, lq: lq, rq: rq, archL: archL, teeth: teeth, cwin: cwin, star: star, tr: tr, smoke: smoke, crowd: crowd, flame: flame, brazier: brazier, lantern: lantern, pflag: pflag, sp: sp, balloon: balloon, scroll: scroll, logs: logs, axe: axe, catapult: catapult, stones: stones, shelter: shelter, ravine: ravine, lion: lion, sheep: sheep, shroom: shroom, mirror: mirror, gear: gear, flask: flask, horn: horn, qmark: qmark, scales: scales, stork: stork, cross: cross, spire: spire, bootP: bootP, ruin: ruin, washline: washline, tub: tub, stall: stall, bust: bust, sword: sword, gazebo: gazebo, block: block, heart: heart, doves: doves, crown: crown, face: face, temple: temple, cloud: cloud, amphora: amphora, owl: owl, books: books, figure: figure, bolt: bolt, ballista: ballista, butt: butt, badge: badge, knife: knife, bubble: bubble, barrel: barrel, dlamp: dlamp, tophat: tophat, parasol: parasol, awning: awning, booth: booth, easel: easel, palette: palette, cake: cake, starfort: starfort, cannon: cannon, swan: swan, eiffel: eiffel, cuckoo: cuckoo, turret: turret, arrows: arrows, stone: stone, scarecrow: scarecrow, crows: crows, canalhouse: canalhouse, bagel: bagel, cart: cart, orrery: orrery, statueOn: statueOn, bookroof: bookroof, globe: globe, onion: onion, minaret: minaret, cactus: cactus, grow: grow, anchorS: anchorS, fish: fish, anvil: anvil, nail: nail, scope: scope, yurt: yurt, tent: tent, camel: camel });
 })();

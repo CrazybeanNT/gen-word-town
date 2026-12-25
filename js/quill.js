@@ -1,6 +1,6 @@
-import { C } from './constants.js?v=43';
-import { esc } from './ui.js?v=43';
-import { streak } from './streak.js?v=43';
+import { C } from './constants.js?v=44';
+import { esc } from './ui.js?v=44';
+import { streak } from './streak.js?v=44';
 export const DAY=[0];for(let L=1;L<=100;L++)DAY[L]=Math.max(DAY[L-1]+1,Math.round(1000*Math.pow((L-1)/99,1.8)));DAY[100]=1000;
 const MS=new Set([7,11,15,20,25,29,36,42,47,52,58,63,69,76,79,86,92,95,98,100]);
 export const isMilestone=L=>MS.has(L);
@@ -430,7 +430,7 @@ export function pauseOffscreen(root){if(io)io.disconnect();if(!globalThis.Inters
 // its tap is handled by quillActs
 export function streakChip(state, today) {
   const n = streak(state, today), q = shownLevel(state, n);
-  return `<button class="qchip" data-act="quill" aria-label="Streak quill${n ? ', level ' + q + ', ' + n + '-day streak' : ', no streak'}">${quillHtml(n ? q : 0, true)}<span>${n ? `<b>Level ${q}</b><span>${n} day${n === 1 ? '' : 's'}</span>` : '<b>No streak</b>'}</span></button>`;
+  return `<button class="qchip" data-act="quill" aria-label="Streak quill${n ? ', ' + n + '-day streak' : ', no streak'}">${quillHtml(n ? q : 0, true)}<b>${n ? n + (n === 1 ? ' day' : ' days') : 'No streak'}</b></button>`;
 }
 const quillSheet = (state, q, n) => `<div class="qwrap" data-act="qclose"><div class="sheet" role="dialog" aria-modal="true" aria-label="Streak quill">
     <div class="qbox" style="width:min(240px,64vw);align-self:center">${quillHtml(q)}</div>
