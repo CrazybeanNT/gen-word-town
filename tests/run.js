@@ -1277,15 +1277,17 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual(a('ask', 'realfake', true), []); assert.deepStrictEqual(a('done', 'realfake', true), ['word']);
     assert.deepStrictEqual(a('done', 'realfake', false), []);
   });
-  test('stats: the mastered graph is rebuilt from each word\'s md, cumulative by week; reviews due tomorrow', () => {
-    const st = openAll(store.blank()), mon = D.weekStart(T), ws = data.words.slice(0, 6);
-    masterAll(st, ws);
-    [mon - 50, mon - 14, mon - 13, mon - 7, mon + 1].forEach((d, i) => { st.words[ws[i].w].md = d; });
-    Object.assign(st.words[ws[1].w], { rl: 1 }); // broken: not mastered now
-    const h = St.masteredHistory(st, data, T);
-    assert.deepStrictEqual(h.map(x => x.s), Array.from({ length: 8 }, (_, i) => mon - (7 - i) * 7));
-    assert.deepStrictEqual(h.map(x => x.n), [2, 2, 2, 2, 2, 3, 4, 5]);
-    assert.ok(St.masteredHistory(store.blank(), data, T).every(x => x.n === 0));
+  test('stats: the last 7 days of mastered words come from each word\'s md, compared with the 7 before once both are full; reviews due tomorrow', () => {
+    const st = openAll(store.blank()), ws = data.words.slice(0, 6), show = () => St.render({ state: st, data, today: T });
+    masterAll(st, ws); st.days[T - 3] = { sessions: 1 };
+    [T, T, T - 6, T - 7, T - 13, T].forEach((d, i) => { st.words[ws[i].w].md = d; });
+    Object.assign(st.words[ws[5].w], { rl: 1 }); // broken: not mastered now
+    const w = St.masteredWeek(st, data, T);
+    assert.deepStrictEqual([w.days.map(x => x.n), w.days[6].d, w.sum, w.before, w.from], [[1, 0, 0, 0, 0, 0, 2], T, 3, 2, T - 3]);
+    assert.ok(show().includes('+3') && show().includes('>Today<') && !show().includes('7 days before'));
+    st.days[T - 12] = { sessions: 1 }; assert.ok(!show().includes('7 days before'));
+    st.days[T - 13] = { sessions: 1 }; assert.ok(show().includes('1 more than the 7 days before'));
+    assert.strictEqual(St.masteredWeek(store.blank(), data, T).sum, 0); assert.ok(St.render({ state: store.blank(), data, today: T }).includes('+0'));
     learn(st, data.words.slice(10, 13)); st.words[data.words[10].w].due = T + 1; st.words[data.words[11].w].due = T - 2; st.words[data.words[20].w] = { k: 1, due: T };
     assert.strictEqual(St.dueTomorrow(st, data, T), 2);
     st.open = [data.areaOf[data.words[10].group]]; assert.strictEqual(St.dueTomorrow(st, data, T), [10, 11].filter(i => st.open.includes(data.areaOf[data.words[i].group])).length); // the fog's reviews wait

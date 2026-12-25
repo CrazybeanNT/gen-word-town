@@ -1,7 +1,7 @@
-import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, ACTS, staged } from './art.js?v=57';
-import { villageState, ISLE } from './village.js?v=57';
-import { alive } from './streak.js?v=57';
-import { SAD, dust } from './fx.js?v=57';
+import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, ACTS, staged } from './art.js?v=58';
+import { villageState, ISLE } from './village.js?v=58';
+import { alive } from './streak.js?v=58';
+import { SAD, dust } from './fx.js?v=58';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 // reduced motion: the map's CSS animations (sheep, flowing water) are left out, as an image's own media queries may not see the setting
