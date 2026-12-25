@@ -1,4 +1,4 @@
-export const APP_VERSION = 37; // bump with node tools/bump-version.js, never by hand
+export const APP_VERSION = 38; // bump with node tools/bump-version.js, never by hand
 export const C = {
   SESSION_LEN: 15,
   MIX: { due: 0.6, fresh: 0.25, check: 0.15 }, // share of a session: due reviews, new words, mastered checks
