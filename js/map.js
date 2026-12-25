@@ -1,7 +1,7 @@
-import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged } from './art.js?v=60';
-import { villageState, bridged, curArea, ISLE } from './village.js?v=60';
-import { alive } from './streak.js?v=60';
-import { SAD, dust } from './fx.js?v=60';
+import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged } from './art.js?v=61';
+import { villageState, bridged, curArea, ISLE } from './village.js?v=61';
+import { alive } from './streak.js?v=61';
+import { SAD, dust } from './fx.js?v=61';
 // Renders each side of the bridge once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 // The two lie on one map, the far side over the near one, with nothing painted where there is only water: the page's own blue shows there.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
@@ -84,9 +84,9 @@ export function scene(state, data, today, opts = {}) {
     return s;
   }).reverse();
   const [n, f] = halves.map(h => h.v), all = k => n[k].concat(f[k]), [x, y, w, h] = f.vb;
-  // both sides as one: what the screens place things by. Until the bridge is built the far side is only fog, so the map stops at the first shore; mist: the fog over the bridge
-  const v = { areas: built ? Object.assign(n.areas.slice(), f.areas) : n.areas, clouds: built ? all('clouds') : n.clouds, plots: all('plots'), secrets: all('secrets'), epics: all('epics'), bridge: f.bridge, mist: f.mist, bank: f.clouds, cur: curArea(state),
-    vb: built ? [x, 0, n.vb[2] - x, y + h] : n.vb };
+  // both sides as one: what the screens place things by. Until the bridge is built the far side is one bank of fog, not areas to pick; pan: every area the map can be moved over; mist: the fog over the bridge
+  const pan = Object.assign(n.areas.slice(), f.areas), v = { pan, areas: built ? pan : n.areas, clouds: built ? all('clouds') : n.clouds, plots: all('plots'), secrets: all('secrets'), epics: all('epics'), bridge: f.bridge, mist: f.mist, bank: f.clouds, cur: curArea(state),
+    vb: [x, 0, n.vb[2] - x, y + h] };
   return { halves, v, vs, alive: up };
 }
 function half(st, data, over) {

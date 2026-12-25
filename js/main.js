@@ -1,31 +1,31 @@
-import { edge } from './ui.js?v=60';
-import { index, grow } from './data.js?v=60';
-import * as Art from './art.js?v=60';
-import { ISLE, bridged, updateAreas } from './village.js?v=60';
-import { creditFar } from './placement.js?v=60';
-import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=60';
-import { latest, isNewer, applyUpdate } from './update.js?v=60';
-import { dayNum } from './days.js?v=60';
-import { applyFreezes } from './streak.js?v=60';
-import { startRun, startRepair } from './session.js?v=60';
-import { startBoss } from './boss.js?v=60';
-import { startEpic, epicState, readyAreas } from './epic.js?v=60';
-import { play as playAudio, stop as stopAudio } from './audio.js?v=60';
-import { vary } from './fx.js?v=60';
-import { sound, outcome, play as playSound } from './sfx.js?v=60';
-import * as town from './screens/town.js?v=60';
-import * as bank from './screens/bank.js?v=60';
-import * as stats from './screens/stats.js?v=60';
-import * as play from './screens/play.js?v=60';
-import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=60';
-import * as collection from './screens/collection.js?v=60';
-import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=60';
+import { edge } from './ui.js?v=61';
+import { index, grow } from './data.js?v=61';
+import * as Art from './art.js?v=61';
+import { ISLE, bridged, updateAreas } from './village.js?v=61';
+import { creditFar } from './placement.js?v=61';
+import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=61';
+import { latest, isNewer, applyUpdate } from './update.js?v=61';
+import { dayNum } from './days.js?v=61';
+import { applyFreezes } from './streak.js?v=61';
+import { startRun, startRepair } from './session.js?v=61';
+import { startBoss } from './boss.js?v=61';
+import { startEpic, epicState, readyAreas } from './epic.js?v=61';
+import { play as playAudio, stop as stopAudio } from './audio.js?v=61';
+import { vary } from './fx.js?v=61';
+import { sound, outcome, play as playSound } from './sfx.js?v=61';
+import * as town from './screens/town.js?v=61';
+import * as bank from './screens/bank.js?v=61';
+import * as stats from './screens/stats.js?v=61';
+import * as play from './screens/play.js?v=61';
+import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=61';
+import * as collection from './screens/collection.js?v=61';
+import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=61';
 
 const SCREENS = { quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, placeIntro, place, placeDone };
 const app = document.getElementById('app');
 const getJson = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 let far; // the far side's words, families and art: asked for once, shortly before the bridge can be built
-const fetchFar = () => far = far || Promise.all([getJson('data/words-b.json'), getJson('data/groups-b.json'), import('./art2.js?v=60').catch(() => null)]).catch(() => { far = null; });
+const fetchFar = () => far = far || Promise.all([getJson('data/words-b.json'), getJson('data/groups-b.json'), import('./art2.js?v=61').catch(() => null)]).catch(() => { far = null; });
 const ctx = {
   state: null, data: null, base: null, today: dayNum(), screen: 'town', p: {},
   go(name, p = {}) {
@@ -91,7 +91,9 @@ app.addEventListener('input', e => { const S = SCREENS[ctx.screen]; if (S.input)
 app.addEventListener('change', e => { const S = SCREENS[ctx.screen]; if (S.change) S.change(ctx, e); });
 // a new day while the app sat open in the background: refresh the tab screens
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden || !ctx.state || dayNum() === ctx.today) return;
+  if (document.hidden || !ctx.state) return;
+  if (ctx.screen === 'town') ctx.checkUpdate(); // iOS keeps the app open for days: the map asks each time it comes back
+  if (dayNum() === ctx.today) return;
   if (applyFreezes(ctx.state, dayNum())) ctx.save();
   if (['town', 'bank', 'stats'].includes(ctx.screen)) ctx.render();
 });

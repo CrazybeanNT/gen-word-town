@@ -2084,7 +2084,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     st.words[w0.w].due = T + 1; assert.strictEqual(N().act, 'boss'); assert.ok(!dot(go()) && Tn.moreHtml(ctx).includes('Practise more'));
     st.boss = { wk: D.weekStart(T), won: true }; assert.ok(Ep.isRound(0)); assert.deepStrictEqual([N().act, N().a], ['epic', 0]); assert.ok(/data-act="epic" data-a="0"/.test(go()));
     st.epics[0] = { won: true }; assert.ok(N().done && N().sub === '1 review tomorrow'); assert.ok(/data-act="more"/.test(go()) && !dot(go()) && Tn.moreHtml(ctx).includes('Practise more'));
-    assert.ok(dot(go(Object.assign({}, ctx, { update: 99 }))) && /data-act="update"/.test(Tn.moreHtml(Object.assign({}, ctx, { update: 99 }))));
+    assert.ok(/data-act="update"/.test(Tn.updHtml(Object.assign({}, ctx, { update: 99 }))) && !Tn.updHtml(ctx) && !Tn.updHtml(Object.assign({}, ctx, { update: 0 })), 'a new version shows on the map');
     st.exported = T - 30; assert.ok(dot(go()) && /data-act="export"/.test(Tn.moreHtml(ctx)));
   });
   test('village: more reviews than a session holds still starts with them, and few new words', () => {
@@ -2177,7 +2177,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       const old = S.startRun(st, data, meta.day, seeded(7), JSON.parse(JSON.stringify(meta.plan))), copy = store.load(mem(save)); while (old.i < old.items.length) { S.answerItem(old, copy, true); old.i++; }
       assert.ok(S.finish(old, copy, data, meta.day).xp.total > 0, k + ': a session planned by the old rules still finishes');
       const s = Mp.scene(st, data, meta.day), [near, far] = s.halves.map(h => h.v);
-      assert.ok(!V.bridged(st) && !s.v.bridge && !far.land && !far.plots.length, 'the bridge and all past it are in fog'); assert.strictEqual(drawn(near), meta.scene, k + ': the town is drawn as v39 drew it, its mended buildings as whole ones');
+      assert.ok(!V.bridged(st) && !s.v.bridge && !far.plots.length, 'the bridge and all past it are in fog'); assert.strictEqual(drawn(near), meta.scene, k + ': the town is drawn as v39 drew it, its mended buildings as whole ones');
       V.updateAreas(st, data, meta.day); // on opening the village: every word of its area is already started
       assert.strictEqual(Tn.where(st, data), k === 'mid' ? 'Area 8 of 20 · choose the next' : 'All 20 areas open · bridge test ready', k);
     }
@@ -2322,9 +2322,9 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const st = atBridge(), two = store.blank(); two.open = [0, 1]; two.areasDone = 1;
     for (const s0 of [store.blank(), two, st]) for (const D of [data, data40]) {
       const s = Mp.scene(s0, D, T), far = s.halves[1].v, html = Tn.render({ state: s0, data: D, today: T, p: {} });
-      assert.ok(!s.v.bridge && !far.parts.bridge && !far.land && !far.env && !far.plots.length && !far.secrets.length && !far.epics.length && !far.posts.length, 'nothing over there is drawn');
+      assert.ok(!s.v.bridge && !far.parts.bridge && far.land && s.v.pan.filter(Boolean).length === 40 && !far.env && !far.plots.length && !far.secrets.length && !far.epics.length && !far.posts.length, 'over there only the shore shows round the fog, and the map reaches it');
       assert.ok(far.areas.filter(Boolean).every(A => A.state === 'fog'));
-      assert.ok(far.mist.length >= 9 && s.v.areas.length === ISLE && s.v.vb[0] === 0, 'the map ends at the first shore');
+      assert.ok(far.mist.length >= 9 && s.v.areas.length === ISLE && s.v.vb[0] < 0, 'only the near areas can be picked, and the map takes in the far shore');
       bare(html, 'the map');
       const o = Mp.fogRing(s.halves[1].v, 'bridge', true); assert.ok(o.ring && o.art);
       bare(JSON.stringify(Tn.bridgeFog(s0, D, T)), 'the card');

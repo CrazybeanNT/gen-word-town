@@ -131,6 +131,7 @@ nav.main .slide{color:var(--paper)}
 .scr.full{flex:1;padding:0}
 .full .map{border:0;border-radius:0;padding-top:env(safe-area-inset-top)}
 .mapchip{position:absolute;z-index:2;top:calc(var(--top) + 12px)}
+.full #upd{position:absolute;z-index:2;left:12px;top:calc(var(--top) + 12px)}#upd .btn{padding:0 14px}
 .mapchip{right:12px;padding:2px 10px 3px 4px;border:2px solid var(--ink);border-radius:14px;background:var(--paper)}
 /* two fingers here must not zoom the page; #info scrolls, so it needs its own */
 .full,#info,nav.main{touch-action:pan-y}

@@ -1,17 +1,17 @@
-import { esc, ic, nav, edge } from '../ui.js?v=60';
-import { plan } from '../session.js?v=60';
-import { bossWords, bossOpen } from '../boss.js?v=60';
-import { backupDue } from '../store.js?v=60';
-import { exportSave, dueTomorrow } from './stats.js?v=60';
-import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, ringsOf, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=60';
-import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=60';
-import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=60';
-import { PEEK } from '../peek.js?v=60';
-import { status } from '../scheduler.js?v=60';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=60';
-import { C } from '../constants.js?v=60';
-import { pick } from '../fx.js?v=60';
-import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=60';
+import { esc, ic, nav, edge } from '../ui.js?v=61';
+import { plan } from '../session.js?v=61';
+import { bossWords, bossOpen } from '../boss.js?v=61';
+import { backupDue } from '../store.js?v=61';
+import { exportSave, dueTomorrow } from './stats.js?v=61';
+import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, ringsOf, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=61';
+import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=61';
+import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=61';
+import { PEEK } from '../peek.js?v=61';
+import { status } from '../scheduler.js?v=61';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=61';
+import { C } from '../constants.js?v=61';
+import { pick } from '../fx.js?v=61';
+import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=61';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const view = ctx => scene(ctx.state, ctx.data, ctx.today);
@@ -32,6 +32,7 @@ export function render(ctx) {
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
     </div>
     <div class="mapchip">${streakChip(ctx.state, ctx.today)}</div>
+    <div id="upd"></div>
     <div id="dock"><div id="go"></div><div class="card" id="info" aria-live="polite" hidden></div></div>
   </div>${nav('town')}`;
 }
@@ -155,10 +156,11 @@ function update(ctx) {
   else if (sel) info = plotInfo(state, data, sel, vs.b[sel.a][sel.k], ui.words === sel.id);
   const box = document.getElementById('info');
   box.hidden = !info; box.innerHTML = info ? card(info) : '';
+  document.getElementById('upd').innerHTML = updHtml(ctx);
   const go = document.getElementById('go'); go.innerHTML = info ? '' : goHtml(ctx); // an open card has the space to itself
   // a built epic towers over its area: the view starts a little higher
   const VW = map.clientWidth, VH = map.clientHeight, [ax, ay, z = 1] = ui.at || [A.x, A.y - (v.epics.some(e => e.a === A.i && e.built) ? VH * 0.06 : 0)];
-  here = { areas: v.areas, VW, VH, vb: v.vb };
+  here = { areas: v.pan, VW, VH, vb: v.vb };
   aim(map, [ax, ay, zoomLimit(z, VW, VH, v.vb)]); // from here on the map stays put: a pick never moves it
   sky();
   const tags = document.getElementById('hits');
@@ -180,9 +182,10 @@ export function next({ state, data, today }) {
   const t = dueTomorrow(state, data, today);
   return { act: 'more', icon: 'check', done: true, label: 'Done for today', sub: `${t} review${t === 1 ? '' : 's'} tomorrow` };
 }
+export const updHtml = ctx => ctx.update ? '<button class="btn mid blue" data-act="update">Update ready</button>' : '';
 export function goHtml(ctx) {
   const N = next(ctx), { state, data, today } = ctx, at = `data-act="${N.act}"${N.a == null ? '' : ` data-a="${N.a}"`}`, tone = N.act === 'boss' ? ' red' : N.done ? '' : ' blue';
-  const dot = ctx.update || backupDue(state, today) || (N.n && bossOpen(state, today) && bossWords(state, data, today).length) ? '<i class="newdot"></i>' : '';
+  const dot = backupDue(state, today) || (N.n && bossOpen(state, today) && bossWords(state, data, today).length) ? '<i class="newdot"></i>' : '';
   return `<button class="btn main${tone}" ${at}>${ic(N.icon, 26)}<span><b>${esc(N.label)}</b><span>${esc(N.sub)}</span></span>${N.done ? dot : ''}</button>` +
     (N.done ? '' : `<button class="btn more" data-act="more" aria-label="More${dot ? ', something new' : ''}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>${dot}</button>`);
 }
@@ -201,7 +204,6 @@ export function moreHtml(ctx) {
     ${!N.n && N.act !== 'choose' ? row('Practise more', '', btn('start', ic('bolt', 18) + 'Start')) : ''}
     ${!bossOpen(state, today) ? '' : n ? row('Weekly boss', `${n} tough words · win +${C.BOSS.xp} XP`, btn('boss', 'Fight', ' red')) : row('Weekly boss · resting', `Wakes at ${C.BOSS.min} missed or learning words`)}
     ${a < 0 ? '' : row('Mystery plot · ' + AREAS[a].name, '“' + riddle(state, a, today) + '”', isRound(a) ? btn('epic" data-a="' + a, 'Try') : '')}
-    ${ctx.update ? row('New version ready', '', btn('update', 'Update')) : ''}
     ${backupDue(state, today) ? row('Back up your progress', '', btn('export', ic('down') + 'Export', '')) : ''}
     <div class="pb4"><button class="btn big" data-act="qclose">Close</button></div></div></div>`;
 }
