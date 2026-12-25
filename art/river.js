@@ -172,6 +172,8 @@ var RIVER = (function () {
     box(g, -4, -4, au, av, h, PAPER);
     add(g, 'k', 'M' + X(g, c.Lx + au - 6) + ' ' + Y(g, c.Ly + (au - 6) * K) + 'L' + X(g, c.Lx + au - 6) + ' ' + Y(g, c.Ly + (au - 6) * K - h + 4) + 'L' + X(g, c.Lx + au + 6) + ' ' + Y(g, c.Ly + (au + 6) * K - h + 4) + 'L' + X(g, c.Lx + au + 6) + ' ' + Y(g, c.Ly + (au + 6) * K) + 'z');
     wr(g, b, 0.5, h * 0.4, 5, 7, lit);
+    var lx = c.Fx + av * 1.55, ly = c.Fy - av * 1.55 * K - h * 0.5; add(g, RED, el(g, lx, ly, 3, 3.2)); add(g, PAPER, el(g, lx, ly, 1.3, 1.4)); // a life ring by the window, oars leant on the wall
+    ln(g, [c.Fx + 3, c.Fy - 3 * K + 3, c.Fx + 4.5, c.Fy - 4.5 * K - h + 3]); ln(g, [c.Fx + 7, c.Fy - 7 * K + 3, c.Fx + 6, c.Fy - 6 * K - h + 3]); add(g, DIRT, el(g, c.Fx + 4.5, c.Fy - 4.5 * K - h + 4.5, 1.5, 3) + el(g, c.Fx + 6, c.Fy - 6 * K - h + 4.5, 1.5, 3));
     gable(g, -4, -4, au, av, h, 10 + au * 0.3, R, PAPER, 2);
     g.q = 1; add(g, TEAL, pg(g, [-38.6, -2.9, 5.4, 21.2, -4.6, 26.6, -48.6, 2.5])); // the edge of the basin it opens onto
     var dl = c.Lx + au, dy = c.Ly + au * K; add(g, DIRT, pg(g, [dl - 6, dy - 6 * K, dl + 6, dy + 6 * K, dl - 4, dy + 6 * K + 10 * K, dl - 16, dy - 6 * K + 10 * K])); // a slipway from the boat door down to the water

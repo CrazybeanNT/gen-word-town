@@ -97,9 +97,11 @@ var BUILD = {}, BNAME = {};
   def('anim', 'balloon yard', function (g, T, R, lit) {
     var r = [7, 9, 11, 13][T - 1], y = [-24, -38, -50, -64][T - 1], x = T > 3 ? 10 : 4;
     if (T > 3) plinth(g, 22, 4);
-    g.q = 1; add(g, DIRT, el(g, 4, 8, 13, 6)); g.q = 0;
-    g.q = 2; if (T > 3 && g.w < 4) { ln(g, [-34, -10, -26, -50]); balloon(g, -26, -66, 8, RED, lit); } // tethered behind the house
-    g.q = 0; if (T > 1) cab(g, -18, -6, 7 + T, 7 + T, 10 + 3 * T, R, lit, 'g'); g.q = 2;
+    g.q = 1; add(g, DIRT, el(g, 4, 8, 13, 6)); add(g, MUTED, el(g, -8, 13, 2.6, 1.8) + el(g, 16, 13, 2.6, 1.8) + el(g, 5, 16, 2.6, 1.8)); g.q = 0; // the launch pad, and its sandbags
+    g.q = 2; if (T > 3 && g.w < 4) { ln(g, [-34, -10, -26, -50]); balloon(g, -26, -66, 8, RED, lit); } // tethered behind the hangar
+    g.q = 0; if (T > 1) shelter(g, -18, -6, 7 + T, 7 + T, 10 + 3 * T, R, function (g) { add(g, RED, half(g, -18, -3, 5 + T, 5 + 2 * T, 1)); ln(g, [-18, -3, -18, -8 - 2 * T]); }, 'g'); // an open hangar, the next envelope half-filled inside
+    if (T > 1) { var wy = -16 - 4 * T; ln(g, [26, -2, 26, wy]); add(g, RED, pg(g, [26, wy, 37, wy + 2.5, 37, wy + 5.5, 26, wy + 7])); add(g, PAPER, pg(g, [29.5, wy + 0.8, 33, wy + 1.6, 33, wy + 6, 29.5, wy + 6.6])); } // a windsock
+    g.q = 2;
     if (T > 1 && g.w > 3) { g.q = 0; return; } // the balloons have blown away
     ln(g, [2, 8, x - 1, y + r * 1.4 + 5]); if (T > 2) ln(g, [12, 7, x + 1, y + r * 1.4 + 5]);
     balloon(g, x, y, r, YELLOW, lit); g.q = 0;
@@ -245,14 +247,14 @@ var BUILD = {}, BNAME = {};
   function mirror(g, x, y, w, h) { add(g, YELLOW, el(g, x, y - h / 2, w / 2 + 2, h / 2 + 2)); add(g, WATER, el(g, x, y - h / 2, w / 2 - 0.5, h / 2 - 0.5)); ln(g, [x - w * 0.2, y - h * 0.6, x + w * 0.05, y - h * 0.8]); }
   def('verus', 'hall of mirrors', function (g, T, R, lit) {
     if (T === 1) { ln(g, [-5, 8, 0, 2, 5, 8]); mirror(g, 0, 2, 11, 18); at(g, -12, 6, 1, function (g) { person(g, BLUE); }); return; } // someone looking at themselves
-    if (T === 2) { cab(g, -8, -8, 12, 10, 16, R, lit); ln(g, [12, 18, 16, 12, 20, 18]); mirror(g, 16, 12, 12, 22); return; }
-    var au = T > 3 ? 18 : 16, av = T > 3 ? 12 : 11, h = T > 3 ? 26 : 22, b = [0, 0, au, av], c = cor(0, 0, au, av), i;
+    var au = [0, 13, 16, 18][T - 1], av = [0, 10, 11, 12][T - 1], h = [0, 18, 22, 26][T - 1], b = [0, 0, au, av], c = cor(0, 0, au, av), i, n = T > 2 ? T - 1 : 2;
     if (T > 3) plinth(g, 22, 4);
     box(g, 0, 0, au, av, h, PAPER);
-    for (i = 0; i < T - 1; i++) { var d = (i + 0.5) * 2 * au / (T - 1); if (Math.abs(d - au * 1.45) < 4) continue; add(g, YELLOW, el(g, c.Lx + d, c.Ly + d * K - h * 0.5, 4, 6.5)); add(g, WATER, el(g, c.Lx + d, c.Ly + d * K - h * 0.5, 2.5, 5)); }
+    for (i = 0; i < n; i++) { var d = (i + 0.5) * 2 * au / n; if (Math.abs(d - au * 1.45) < 4) continue; add(g, YELLOW, el(g, c.Lx + d, c.Ly + d * K - h * 0.5, 4, 6.5)); add(g, WATER, el(g, c.Lx + d, c.Ly + d * K - h * 0.5, 2.5, 5)); } // mirrors line its front
     wl(g, b, 0.72, 0, 7, 11); wr(g, b, 0.5, h * 0.45, 5, 7, lit);
     hip(g, 0, 0, au, av, h, 10, R, 2);
-    var mh = T > 3 ? 30 : 22; mirror(g, 0, -h - 8, mh * 0.66, mh);
+    var mh = [0, 18, 22, 30][T - 1]; mirror(g, 0, -h - 8, mh * 0.66, mh);
+    if (T === 2) { ln(g, [22, 20, 26, 14, 30, 20]); mirror(g, 26, 14, 9, 15); } // one stands out front too
     if (T > 3) { var cy = -h - 8 - mh / 2; for (i = 0; i < 6; i++) { var t = -Math.PI * (0.1 + i * 0.16); ln(g, [Math.cos(t) * 15, cy + Math.sin(t) * 19, Math.cos(t) * 21, cy + Math.sin(t) * 25]); } }
   });
   function gear(g, x, y, r) { var a = [], i; for (i = 0; i < 32; i++) { var rr = i % 4 < 2 ? r : r * 0.78, t = i * Math.PI / 16; a.push(x + rr * Math.cos(t), y + rr * Math.sin(t)); } add(g, YELLOW, pg(g, a)); disc(g, 'k', x, y, r * 0.3); }
@@ -266,8 +268,11 @@ var BUILD = {}, BNAME = {};
     var au = [0, 13, 16, 18][T - 1], av = [0, 10, 12, 13][T - 1], h = [0, 16, 22, 26][T - 1];
     if (T > 3) plinth(g, 22, 4);
     if (T > 2) { box(g, 20, -14, 3.5, 3.5, h + 18, PAPER); add(g, 'ln', P(g, ['M', 23, -h - 22, 'Q', 30, -h - 18, 23, -h - 14, 'Q', 16, -h - 10, 23, -h - 6, 'Q', 30, -h - 2, 23, -h + 2])); top(g, 20, -14, 3.5, 3.5, h + 18, MUTED); }
-    cab(g, 0, 0, au, av, h, R, lit);
-    var r = [0, 6, 8, 11][T - 1]; if (T > 2) ln(g, [r * 0.3, -h - 6 - r * 2.4, 16.5, -h - 28]); flask(g, 0, -h - 6 - r * 1.1, r); // the column's still pipes into the flask
+    var b = cab(g, 0, 0, au, av, h, R, lit, R); wl(g, b, 0.3, h * 0.42, au * 0.8, 6, lit); // a flat-roofed works, a long bench window
+    var r = [0, 6, 8, 11][T - 1], fy = -h - 4 - r; box(g, 0, -h, 3, 3, 4, DIRT); // the great flask stands on the roof
+    if (T > 2) ln(g, [r * 0.3, fy - r * 1.3, 16.5, -h - 28]); flask(g, 0, fy, r); // the column's still pipes into the flask
+    add(g, WATER, el(g, 2, fy - r * 1.7, 1.6, 1.6) + el(g, -2, fy - r * 1.7 - 5, 2.2, 2.2) + el(g, 3, fy - r * 1.7 - 11, 2.8, 2.8)); // it bubbles over
+    g.q = 1; box(g, -24, 14, 7, 3, 5, DIRT); top(g, -24, 14, 7, 3, 5, DIRT); g.q = 0; flask(g, -27, 4.5, 3); flask(g, -20, 7.5, 2.4); // a bench of glassware outside
     if (T > 3 && g.w < 4) flask(g, -14, -h + 2, 4);
   });
   function horn(g, x, y, d, s) { add(g, YELLOW, pg(g, [x, y - 2 * s, x + d * 15 * s, y - 7 * s, x + d * 15 * s, y + 7 * s, x, y + 2 * s])); add(g, 'k', el(g, x + d * 15 * s, y, 2.2 * s, 7 * s)); }
@@ -778,8 +783,10 @@ var BUILD = {}, BNAME = {};
     var au = [0, 14, 18, 20][T - 1], av = [0, 11, 11, 12][T - 1], h = [0, 22, 24, 26][T - 1], b = [0, -6, au, av];
     if (T > 3) plinth(g, 22, 4);
     box(g, 0, -6, au, av, h, PAPER); archL(g, cor(0, -6, au, av), au - 4, au + 4, 12); wl(g, b, 0.2, h * 0.55, 4, 7, lit); wl(g, b, 0.8, h * 0.55, 4, 7, lit); wr(g, b, 0.3, h * 0.55, 4, 7, lit); wr(g, b, 0.7, h * 0.55, 4, 7, lit);
+    add(g, YELLOW, el(g, -av, -6 + K * av - h + 3.6, 2.6, 2.9)); disc(g, BLUE, -av, -6 + K * av - h + 3.6, 1); // its crest over the door
     mansard(g, 0, -6, au, av, h, 12, R, 2);
     if (T > 3) { cyl(g, 0, -6 - h - 10, 6, 6, 6, PAPER); dome(g, 0, -6 - h - 10, 6, 6, R); }
+    var sx = 5 - av, sy = -4 + K * (av + 15); box(g, sx, sy, 2.6, 2.6, 9, BLUE); add(g, 'k', lq(g, cor(sx, sy, 2.6, 2.6), 1.2, 4, 0, 6.5)); hip(g, sx, sy, 2.6, 2.6, 9, 4, R, 1); // a sentry box at the gate
     var n = [0, 2, 3, 5][T - 1], list = [], i; for (i = 0; i < n; i++) { var u = -18 + i * 36 / Math.max(1, n - 1); if (n === 2) u = i ? 10 : -10; list.push([u - 20, K * (u + 20), 26 + (i % 2) * 2]); }
     poles(list);
   });
@@ -797,10 +804,12 @@ var BUILD = {}, BNAME = {};
     if (T === 1) { easel(g, 0, 8, 0.9); box(g, 12, 10, 2.5, 2.5, 6, DIRT); top(g, 12, 10, 2.5, 2.5, 6, DIRT); return; }
     var au = [0, 12, 15, 18][T - 1], av = [0, 10, 11, 12][T - 1], h = [0, 16, 22, 26][T - 1];
     if (T > 3) plinth(g, 22, 4);
-    var b = cab(g, -4, -8, au, av, h, R, lit, 'm'), c = cor(-4, -8 - h, au + 2, av + 2);
+    var b = cab(g, -4, -8, au, av, h, R, lit, 'm'), c = cor(-4, -8 - h, au + 2, av + 2), w = cor(-4, -8, au, av);
+    add(g, RED, el(g, w.Lx + 5, w.Ly + 5 * K - h * 0.55, 2.6, 2.2)); add(g, BLUE, el(g, w.Lx + 9, w.Ly + 9 * K - h * 0.3, 2, 1.7) + el(g, w.Lx + 3.5, w.Ly + 3.5 * K - h * 0.25, 1.3, 1.1)); add(g, YELLOW, el(g, w.Lx + 10.5, w.Ly + 10.5 * K - h * 0.68, 1.8, 1.5)); // paint gets everywhere
     var sk = pg(g, [c.Lx + 4, c.Ly + 4 * K, c.Fx - 4, c.Fy - 4 * K, c.Fx - 4 + 6, c.Fy - 4 * K - 9 * K - 7, c.Lx + 10, c.Ly + 4 * K - 9 * K - 7]); add(g, WATER, sk); if (lit) g.lit += sk; // the north light glows at night
     if (T > 2) { ln(g, [-4, -8 - h - 14, -4, -8 - h - 20]); palette(g, -4, -8 - h - 26, T > 3 ? 1.4 : 0.95); }
     if (T > 3) { add(g, DIRT, pg(g, [10, -8 - h - 30, 12, -8 - h - 31, 20, -8 - h - 52, 18, -8 - h - 53])); add(g, RED, pg(g, [18, -8 - h - 53, 20, -8 - h - 52, 22, -8 - h - 58])); }
+    g.q = 1; cyl(g, 2, 22, 2.2, 2.2, 3.5, RED); cyl(g, 7, 24.5, 2.2, 2.2, 3.5, BLUE); if (T > 2) cyl(g, -3, 19.5, 2.2, 2.2, 3.5, YELLOW); g.q = 0; // paint pots
     easel(g, 18, 18, 0.8);
   });
   function cake(g, x, y, rs, th, lit) {
@@ -810,10 +819,12 @@ var BUILD = {}, BNAME = {};
   }
   def('frfood', 'patisserie', function (g, T, R, lit) {
     if (T === 1) { box(g, 0, 6, 8, 6, 6, DIRT); top(g, 0, 6, 8, 6, 6, PAPER); cake(g, 0, 2, [5], 5); return; }
-    if (T === 2) { var rh = 8 + 12 * 0.35; cab(g, -2, -4, 12, 10, 16, R, lit, 'm'); cake(g, -2, -4 - 16 - 12, [7, 4.5], 5); return; }
+    if (T === 2) { var b = cab(g, -2, -4, 12, 10, 16, R, lit, 'm'), c = cor(-2, -4, 12, 10); wl(g, b, 0.28, 4, 9, 7, lit); disc(g, RED, c.Lx + 5, c.Ly + 5 * K - 7, 1.5); disc(g, YELLOW, c.Lx + 8.5, c.Ly + 8.5 * K - 7, 1.5); awning(g, c, 3, 21, 15, RED); // the shop window, and its striped awning
+      cake(g, -2, -4 - 16 - 12, [7, 4.5], 5); g.q = 1; box(g, 20, 16, 5, 5, 5, DIRT); top(g, 20, 16, 5, 5, 5, PAPER); g.q = 0; cake(g, 20, 11, [4], 3.5); return; } // one on a table outside
     if (T > 3) plinth(g, 22, 4);
     var z = cake(g, 0, 0, T > 3 ? [19, 14, 9] : [19, 13], T > 3 ? 13 : 16, lit);
     add(g, 'k', pg(g, [-3, 19 * K, 3, 19 * K, 3, 19 * K - 9, -3, 19 * K - 9]));
+    add(g, RED, P(g, ['M', -7, 19 * K - 10, 'L', 7, 19 * K - 10, 'L', 9, 19 * K - 6, 'L', -9, 19 * K - 6, 'z'])); // a shop awning over its door
     if (T > 3) { var d = '', f = ''; [-6, -2, 3, 7].forEach(function (x, i) { var yy = -z + Math.abs(x) * 0.15 - 1 + (i % 2); d += pl(g, [x, yy, x, yy - 6]); f += el(g, x, yy - 8, 1.2, 1.8); }); add(g, 'ln', d); add(g, YELLOW, f); }
   });
   function starfort(g, n, R1, R2, h, col) {
@@ -869,6 +880,8 @@ var BUILD = {}, BNAME = {};
     gable(g, x, y, au, av, h, rh, R, DIRT, 2.5);
     var cx = x + au, cy = y + K * au - h - rh * 0.38; add(g, PAPER, el(g, cx, cy, 4 * k, 4.2 * k)); ln(g, [cx, cy - 3 * k, cx, cy, cx + 2.2 * k, cy + 1 * k]);
     add(g, 'k', pg(g, [cx - 1.5 * k, cy + 5 * k, cx + 1.5 * k, cy + 5 * k, cx + 1.5 * k, cy + 9 * k, cx - 1.5 * k, cy + 9 * k]));
+    ln(g, [cx - 3 * k, cy + 4 * k, cx - 3 * k, cy + 13 * k]); ln(g, [cx + 3 * k, cy + 4 * k, cx + 3 * k, cy + 11 * k]); add(g, DIRT, el(g, cx - 3 * k, cy + 14.5 * k, 1.4 * k, 2.2 * k) + el(g, cx + 3 * k, cy + 12.5 * k, 1.4 * k, 2.2 * k)); // its pine-cone weights, and the pendulum
+    ln(g, [cx, cy + 9 * k, cx - 1.2 * k, cy + 16 * k]); add(g, YELLOW, el(g, cx - 1.2 * k, cy + 17 * k, 1.8 * k, 1.8 * k));
     ln(g, [cx + 1.5 * k, cy + 8 * k, cx + 6 * k, cy + 8 * k]); add(g, YELLOW, el(g, cx + 6 * k, cy + 6 * k, 2.4 * k, 1.8 * k)); add(g, RED, pg(g, [cx + 8 * k, cy + 5.5 * k, cx + 10.5 * k, cy + 6 * k, cx + 8 * k, cy + 6.8 * k]));
     var wx = [c.Fx + 2 * av * 0.25, c.Fx + 2 * av * 0.75], ey = function (px) { return c.Fy - (px - c.Fx) * K - h; };
     ln(g, [wx[0], ey(wx[0]), wx[0], ey(wx[0]) + h * 0.55]); ln(g, [wx[1], ey(wx[1]), wx[1], ey(wx[1]) + h * 0.35]);
@@ -967,10 +980,12 @@ var BUILD = {}, BNAME = {};
     var au = [0, 13, 15, 17][T - 1], av = [0, 10, 11, 12][T - 1], h = [0, 16, 26, 30][T - 1], rh = 8 + au * 0.35, r = [0, 7, 10, 14][T - 1];
     if (T > 3) plinth(g, 22, 4);
     var b = cab(g, -4, -4, au, av, h, R, lit), c = cor(-4, -4, au, av); if (T > 2) { wl(g, b, 0.3, h * 0.65, 5, 7, lit); wr(g, b, 0.5, h * 0.75, 5, 5, lit); }
+    wl(g, b, 0.28, 4, au * 0.75, 7, lit); bagel(g, c.Lx + au * 0.4, c.Ly + au * 0.4 * K - 7, 2.2); bagel(g, c.Lx + au * 0.72, c.Ly + au * 0.72 * K - 7, 2.2); // the shop window, bagels on show
     awning(g, c, 3, 2 * au - 3, 15, RED);
     ln(g, [-4 - r * 0.6, -4 - h - rh * 0.3, -4 - r * 0.6, -4 - h - rh - 2]); ln(g, [-4 + r * 0.6, -4 - h - rh * 0.3, -4 + r * 0.6, -4 - h - rh - 2]); bagel(g, -4, -4 - h - rh - 2 - r * 0.75, r);
+    g.q = 1; cyl(g, -24, 20, 4, 4, 5, DIRT); g.q = 0; bagel(g, -26, 13.5, 2.6); bagel(g, -22, 13, 2.6); bagel(g, -24, 11, 2.6); // a basket of them by the door
     if (T > 2) { cyl(g, 22, 14, 4.5, 4.5, 8, DIRT); add(g, TREE, el(g, 22, 6, 4.5, 4.5 * K)); }
-    if (T > 3) cart(g, -26, 16);
+    if (T > 3) cart(g, -30, 8);
   });
 
   function orrery(g, x, y, s, lit) {
@@ -981,10 +996,13 @@ var BUILD = {}, BNAME = {};
   }
   def('mytha', 'orrery hall', function (g, T, R, lit) {
     if (T === 1) { box(g, 0, 6, 5, 5, 7, DIRT); top(g, 0, 6, 5, 5, 7, DIRT); orrery(g, 0, -12, 0.55, lit); return; }
-    var au = [0, 12, 15, 17][T - 1], av = [0, 10, 12, 13][T - 1], h = [0, 14, 20, 24][T - 1], s = [0, 0.8, 1.15, 1.6][T - 1];
+    var r = [0, 13, 16, 18][T - 1], h = [0, 12, 17, 21][T - 1], s = [0, 0.8, 1.15, 1.6][T - 1];
     if (T > 3) plinth(g, 22, 4);
-    cab(g, 0, 0, au, av, h, R, lit);
-    orrery(g, 0, -h - 8 - au * 0.35 - 14 * s, s, lit);
+    cyl(g, 0, 0, r, r, h, PAPER); add(g, 'ln', ring(g, 0, -h + 3, r)); cwin(g, 0, 0, r, h * 0.4, T > 2 ? 4 : 2, 3, 5, lit); // a round hall under a dome, like the sky it models
+    add(g, 'k', P(g, ['M', -3.5, r * K, 'L', -3.5, r * K - 7, 'Q', 0, r * K - 12, 3.5, r * K - 7, 'L', 3.5, r * K, 'z']));
+    dome(g, 0, 0, r, h, R); add(g, 'k', pg(g, [r * 0.3, -h - r * 0.93, r * 0.45, -h - r * 0.87, r * 0.75, -h - r * 0.1, r * 0.55, -h - r * 0.05])); // the slit its telescope looks through
+    if (T > 2) star(g, YELLOW, -r * 0.45, -h - r * 0.45, 3, 1.2, 4);
+    orrery(g, 0, -h - r - 14 * s + 1, s, lit);
   });
   function statueOn(g, x, y, s, hat) {
     box(g, x, y, 3.5 * s, 3.5 * s, 7 * s, PAPER); top(g, x, y, 3.5 * s, 3.5 * s, 7 * s, PAPER); var yb = y - 7 * s;
@@ -1008,12 +1026,14 @@ var BUILD = {}, BNAME = {};
   }
   def('fiction', 'storybook house', function (g, T, R, lit) {
     if (T === 1) { bookroof(g, 0, 2, 9, 10, 0, 14, R); var w = el(g, 9, 1.5, 2, 2.6); add(g, YELLOW, w); if (lit) g.lit += w; return; } // a round window in the book's end
-    var au = [0, 11, 14, 16][T - 1], av = [0, 10, 11, 12][T - 1], h = [0, 12, 18, 22][T - 1];
+    var au = [0, 11, 14, 16][T - 1], av = [0, 10, 11, 12][T - 1], h = [0, 12, 18, 22][T - 1], c = cor(0, 0, au, av), i, cols = [BLUE, YELLOW, RED];
     if (T > 3) plinth(g, 22, 4);
     if (T > 2) chimney(g, -8, -8, h + 10, 14);
-    var b = [0, 0, au, av]; box(g, 0, 0, au, av, h, PAPER); door(g, b, 0.7); wl(g, b, 0.3, h * 0.45, 5, 6, lit); wr(g, b, 0.5, h * 0.4, 5, 6, lit);
+    var b = [0, 0, au, av]; box(g, 0, 0, au, av, h, PAPER);
+    for (i = 0; i < (T > 3 ? 2 : 1); i++) { var z = h * (T > 3 ? 0.36 + i * 0.36 : 0.62), sq = rq(g, c, 0, 2 * av, z, z + 3); add(g, cols[i], lq(g, c, 0, 2 * au, z, z + 3) + sq); add(g, 'sh', sq); } // its walls are a stack of books: a cover between each block of pages
+    door(g, b, 0.7); wl(g, b, 0.3, h * 0.45, 5, 6, lit); wr(g, b, 0.5, h * 0.4, 5, 6, lit);
     bookroof(g, 0, 0, au, av, h, 10 + au * 0.5, R);
-    if (T > 2) books(g, -24, 12);
+    books(g, -24, 12);
     if (T > 3) { books(g, -24, 4); books(g, 26, 14); }
   });
   function globe(g, x, y, r) {
@@ -1024,9 +1044,11 @@ var BUILD = {}, BNAME = {};
   }
   def('places', 'globe house', function (g, T, R, lit) {
     if (T === 1) { box(g, 0, 6, 4, 4, 6, PAPER); top(g, 0, 6, 4, 4, 6, DIRT); globe(g, 0, -10, 6); return; }
-    var au = [0, 12, 15, 17][T - 1], av = [0, 10, 11, 12][T - 1], h = [0, 15, 18, 22][T - 1], r = [0, 8, 9, 11][T - 1], rh = 8 + au * 0.35;
-    if (T > 3) { plinth(g, 22, 4); star(g, YELLOW, -26, 12, 7, 2.5, 4, 0); }
+    var au = [0, 12, 15, 17][T - 1], av = [0, 10, 11, 12][T - 1], h = [0, 15, 18, 22][T - 1], r = [0, 8, 9, 11][T - 1], rh = 8 + au * 0.35, c = cor(-4, 0, au, av), m = au * 0.9;
+    if (T > 3) plinth(g, 22, 4);
+    g.q = 1; star(g, YELLOW, -26, 14, T > 3 ? 7 : 5.5, 2.2, 4, 0); g.q = 0; // a compass rose set in the ground
     cab(g, -4, 0, au, av, h, R, lit);
+    add(g, YELLOW, lq(g, c, 2, m, h * 0.3, h * 0.88)); add(g, 'ln', P(g, ['M', c.Lx + 4, c.Ly + 4 * K - h * 0.45, 'Q', c.Lx + m * 0.4, c.Ly + m * 0.4 * K - h * 0.9, c.Lx + m * 0.6, c.Ly + m * 0.6 * K - h * 0.55, 'Q', c.Lx + m * 0.8, c.Ly + m * 0.8 * K - h * 0.3, c.Lx + m - 3, c.Ly + (m - 3) * K - h * 0.68])); disc(g, RED, c.Lx + m - 3, c.Ly + (m - 3) * K - h * 0.68, 1.4); // a wall map, the route and where it ends
     if (T > 2) { var px = T > 3 ? 34 : 30, ph = T > 3 ? 8 : 6; box(g, px, 2, 4, 4, ph, PAPER); top(g, px, 2, 4, 4, ph, DIRT); globe(g, px, 2 - ph - 6 - r, r); } else globe(g, -4, -h - rh - 6 - r, r); // a big globe stands in the yard, clear of the caravanserai behind
   });
   def('arabic', 'observatory', sp('observatory', [0.8, 0.92, 1, 1], 4, function (g) {
@@ -1226,7 +1248,7 @@ var BUILD = {}, BNAME = {};
     if (T > 3) { var tp = at(1); box(g, tp[0] + 4, tp[1] + 2, 6, 5, 3, '#CFCAC2'); top(g, tp[0] + 4, tp[1] + 2, 6, 5, 3, '#E6E1D8'); pflag(g, tp[0] + 8, tp[1] - 1, 18, R); } // the top platform
     var t = T > 1 ? 0.62 : 0.45, A = at(t - 0.11, -1), B = at(t + 0.11, -1);
     add(g, RED, pg(g, [A[0], A[1], B[0], B[1], B[0], B[1] - 15, A[0], A[1] - 15])); add(g, 'k', pg(g, [A[0] + 3, A[1] - 6, B[0] - 3, B[1] - 6, B[0] - 3, B[1] - 12, A[0] + 3, A[1] - 12]));
-    add(g, DIRT, el(g, A[0] + 3, A[1] - 1, 2.6, 2.6) + el(g, B[0] - 3, B[1] - 1, 2.6, 2.6));
+    gear(g, A[0] + 3, A[1] - 1, 3.6); gear(g, B[0] - 3, B[1] - 1, 3.6); // it climbs on cogs
   }));
   def('mors', 'bog barrow', grow([0.62, 0.78, 0.94, 1], function (g, T, R, lit) {
     add(g, TREE, P(g, ['M', -28, 14, 'Q', -20, -16, 4, -18, 'Q', 26, -16, 30, 14, 'Q', 0, 24, -28, 14, 'z']));
