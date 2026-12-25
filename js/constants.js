@@ -5,6 +5,7 @@ export const C = {
   LOW_ACC: 0.7, // last session under this accuracy: fewer new words
   NEW_WHEN_LOW: 2,
   NEW_WHEN_BEHIND: [2, 1], // reviews due past one session's worth, past two
+  OVERDUE_WHEN_BEHIND: 4, // slots kept for broken words, then the longest overdue, whatever their area
   NEW_PER_DAY: 20, // past this, the day's sessions are reviews only
   NEW_MAX: 6, // new words never fill empty review slots past this; the session runs shorter instead
   REALFAKE_MIN_LEN: 10, // sessions this long get one real-or-fake item for variety

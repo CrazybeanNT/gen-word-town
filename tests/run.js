@@ -1575,6 +1575,19 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const kn = store.blank(); a0.slice(0, 30).forEach(w => { kn.words[w.w] = { k: 1, due: T }; });
     p = S.plan(kn, data, T, seeded(2)); assert.ok(!p.behind && p.counts.fresh > 0);
   });
+  test('session: when behind, 4 slots go to broken words, then the longest overdue, whatever their area; the rest keep area order', () => {
+    const st = store.blank(), late = areaWords(12), rec = due => ({ seen: 1, s: 2, f: { D: 5, S: 2, I: 2 }, last: due - 2, due }), first = areaWords(0).slice(0, 40);
+    first.forEach(w => { st.words[w.w] = rec(T - 1); });
+    late.slice(0, 5).forEach((w, i) => { st.words[w.w] = rec(T - 60 + i); }); // the first is the longest overdue
+    Object.assign(st.words[late[4].w] = rec(T), { rl: 1, md: T - 9 });
+    const asked = () => S.plan(st, data, T, seeded(2)).items.filter(it => !['intro', 'realfake'].includes(it.type)).map(it => it.w);
+    const got = asked(), far = got.filter(w => data.areaOf[data.byW[w].group] === 12);
+    assert.deepStrictEqual([got.length, new Set(got).size, far.sort()], [14, 14, [0, 1, 2, 4].map(i => late[i].w).sort()]);
+    first.slice(10).forEach(w => { delete st.words[w.w]; }); // 15 due: not behind, area order only
+    assert.ok(!S.plan(st, data, T, seeded(2)).behind);
+    let day = T; for (; day < T + 7 && late.slice(0, 5).some(w => st.words[w.w].due < T); day++) { const run = S.startRun(st, data, day, seeded(day)); while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; } S.finish(run, st, data, day); }
+    assert.ok(day < T + 7);
+  });
   const credited = () => { const st = store.blank(); data.words.forEach(w => { st.words[w.w] = { k: 1, due: T }; }); return st; };
   test('session: words the placement test credited in unopened areas fill only the spare slots', () => {
     const st = credited(), held = p => p.items.filter(it => it.type === 'gap' && st.words[it.w].k && !st.open.includes(data.areaOf[data.byW[it.w].group]));

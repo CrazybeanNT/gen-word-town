@@ -48,6 +48,10 @@ export function plan(state, data, today, rnd = Math.random) {
   const low = state.lastAcc !== null && state.lastAcc < C.LOW_ACC, reviews = due.filter(w => rec(w).seen).length, behind = reviews > L; // more reviews due than one session holds: few new words and no early mastered checks until caught up
   const nNew = Math.min(left, behind ? C.NEW_WHEN_BEHIND[reviews > 2 * L ? 1 : 0] : low ? C.NEW_WHEN_LOW : Math.round(L * C.MIX.fresh));
   const nCheck = behind ? 0 : Math.min(Math.round(L * C.MIX.check), checks.length), nDue = L - nNew - nCheck; // unused check slots go to due words
+  if (behind) { // area order alone would leave words from later areas unasked for months
+    const late = due.filter(w => rec(w).seen).sort((a, b) => (rec(b).rl || 0) - (rec(a).rl || 0) || rec(a).due - rec(b).due).slice(0, C.OVERDUE_WHEN_BEHIND);
+    due.splice(0, due.length, ...late, ...due.filter(w => !late.includes(w)));
+  }
   const d = due.slice(0, nDue);
   const fresh = newWords(state, data, Math.min(left, low || behind ? nNew : C.NEW_MAX, nNew + nDue - d.length)); // a struggling learner gets no top-up
   const early = held.slice(0, Math.max(0, L - d.length - fresh.length - nCheck));
