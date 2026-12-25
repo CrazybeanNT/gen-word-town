@@ -41,29 +41,29 @@ def('ann', 'tree-stump lodge', grow([0.95, 1, 1, 1], function (g, T, R, lit) {
   }
 }));
 
-def('novsen', 'scaffolded ruin', grow([1.2, 1.12, 1, 1], function (g, T, R, lit) {
-  var ho = [32, 32, 31, 32][T - 1], hn = [19, 28, 38, 46][T - 1], na = T > 2 ? 8.5 : 10, nv = T > 2 ? 7 : 4, cx = -4 + na + nv, cy = 2.2 - K * (nv - na), b = [cx, cy, na, nv];
-  var o = cor(-10, -5.5, 10, 4), n = cor(cx, cy, na, nv), i, s = '', W = '#C58B4E', old = [0, 0, 20, 0, 20, ho, 17, ho, 15, ho * 0.84, 12, ho * 0.88, 9, ho * 0.62, 5, ho * 0.66, 3, ho * 0.4, 0, ho * 0.44];
-  function f(d, z) { return [o.Lx + d, o.Ly + d * K - z]; }
-  function p(d, z) { return [n.Lx + d - 3.5, n.Ly + d * K - z + 4]; }
+def('novsen', 'scaffolded ruin', grow([1, 1.05, 1, 1], function (g, T, R, lit) {
+  var hn = [21, 26, 36, 45][T - 1], nv = T > 2 ? 7 : 4, na = T > 2 ? 9 : 10, cx = 1 + na - 4 + nv, cy = (5 + na - nv) * K, i, s = '', W = '#E0A03C', OLD = '#96928C';
+  var n = cor(cx, cy, na, nv), b = [cx, cy, na, nv], old = [0, 0, 24, 0, 24, 5, 20, 5, 20, 11, 16.5, 11, 16.5, 19, 13, 19, 13, 25, 10, 25, 10, 29, 3, 29, 3, 25, 0, 25];
+  function f(d, z) { return [-28 + d, (d - 20) * K - z]; }
+  function p(d, z) { return [n.Lx + d - 4, n.Ly + (d + 4) * K - z]; }
   function wall(dx, dy) { var a = []; for (i = 0; i < old.length; i += 2) { var e = f(old[i], old[i + 1]); a.push(e[0] + dx, e[1] + dy); } return pg(g, a); }
-  function pole(d, z) { var e = p(d, 0); add(g, W, pg(g, [e[0] - 1.8, e[1], e[0] + 1.8, e[1], e[0] + 1.8, e[1] - z, e[0] - 1.8, e[1] - z])); }
-  add(g, '#8F8A86', wall(6, -6 * K)); kind(g, 'w'); add(g, STONE, wall(0, 0)); kind(g, 'w'); // the old half, thick and broken-topped
-  i = archL(g, o, 8, 15, ho * 0.32); if (lit) g.lit += i; // an empty window
-  s = ''; [[1, 7, 6], [16.5, 19.5, 9], [16.5, 19.5, 18], [4, 8, 14]].forEach(function (e) { s += pl(g, f(e[0], e[2]).concat(f(e[1], e[2]))); }); add(g, 'ln', s);
-  g.q = 2; add(g, TREE, P(g, ['M'].concat(f(-1, -1), 'Q', f(-5, 4), f(-1, 7), 'Q', f(-4, 11), f(0, 14), 'Q', f(2, 19), f(4, 14), 'Q', f(8, 13), f(5, 9), 'Q', f(9, 6), f(6, 3), 'Q', f(9, 0), f(5, -1), 'z'))); // ivy up the broken end
-  g.q = 1; stones(g, o.Lx - 1, o.Ly + 9); g.q = 0;
-  box(g, cx, cy, na, nv, hn, PAPER); // the new half, bright and square
-  s = ''; if (T < 3) for (i = 1; i < hn / 6; i++) { s += pl(g, [n.Lx, n.Ly - i * 6, n.Fx, n.Fy - i * 6]); } add(g, 'ln', s);
-  if (T > 2) { wl(g, b, 0.5, hn * 0.58, 4, 7, lit); wr(g, b, 0.5, hn * 0.6, 4, 6, lit); } if (T > 3) wl(g, b, 0.5, hn * 0.22, 4, 7, lit);
-  if (T > 2) hip(g, cx, cy, na, nv, hn, 11, R, 1.5);
+  add(g, '#6B6764', wall(7, -7 * K)); kind(g, 'w'); add(g, OLD, wall(0, 0)); kind(g, 'w'); // the old half: dark, stepped where it broke
+  i = P(g, ['M'].concat(f(4.5, 10), 'L', f(4.5, 18), 'Q', f(7, 25), f(9.5, 18), 'L', f(9.5, 10), 'z')); add(g, 'k', i); if (lit) g.lit += i; // an empty window
+  [[12, 17, 7], [12, 16, 14]].forEach(function (e) { s += pl(g, f(e[0], e[2]).concat(f(e[1], e[2]))); }); add(g, 'ln', s);
+  g.q = 2; add(g, TREE, P(g, ['M'].concat(f(-1, -1), 'Q', f(-5, 6), f(-1, 10), 'Q', f(-5, 16), f(-1, 19), 'Q', f(-4, 28), f(2, 28), 'Q', f(6, 25), f(3, 20), 'Q', f(5, 15), f(3, 11), 'Q', f(8, 8), f(6, 4), 'Q', f(9, 1), f(5, -1), 'z'))); // ivy up its outer end
+  if (T > 1) add(g, TREE, P(g, ['M'].concat(f(9, 30), 'Q', f(14, 31), f(14, 25), 'Q', f(18, 21), f(14, 15), 'Q', f(11, 14), f(12, 20), 'Q', f(9, 25), f(9, 30), 'z')));
+  g.q = 1; [[-17, 9], [-10, 11]].forEach(function (q) { box(g, q[0], q[1], 2.6, 2, 3, OLD); top(g, q[0], q[1], 2.6, 2, 3, OLD); }); g.q = 0; // its fallen blocks
+  box(g, cx, cy, na, nv, hn, PAPER); // the new half: white, square, course on course
+  s = ''; for (i = 1; i < hn / 7 - (T > 2 ? 2 : 0); i++) s += pl(g, [n.Fx, n.Fy - i * 7, n.Rx, n.Ry - i * 7]); add(g, 'ln', s);
+  if (T > 2) { wl(g, b, 0.5, hn - 11, 5, 7, lit); wr(g, b, 0.5, hn - 12, 4, 7, lit); hip(g, cx, cy, na, nv, hn, 11, R, 1.5); }
   else { top(g, cx, cy, na, nv, hn, PAPER); box(g, cx - na + 4, cy - (na - 4) * K - hn, 4, nv, 5, PAPER); top(g, cx - na + 4, cy - (na - 4) * K - hn, 4, nv, 5, PAPER); } // its top course only begun
-  g.q = 2;
-  [0, 2 * na].forEach(function (d) { pole(d, hn * (T > 2 ? 0.92 : 1) + (T > 2 ? 0 : 9)); });
-  [0.45].concat(T > 1 ? [0.85] : []).forEach(function (z) { add(g, W, pg(g, [].concat(p(-2.5, hn * z), p(2 * na + 2.5, hn * z), p(2 * na + 2.5, hn * z + 3.6), p(-2.5, hn * z + 3.6)))); });
-  i = p(na * 1.2, hn * 0.45 + 3.6); if (!(g.w > 3)) at(g, i[0], i[1], 0.8, function (g) { person(g, R); }); // the mason on his plank
-  if (T > 1) ln(g, p(1, 1).concat(p(2 * na - 1, hn * 0.45)));
-  if (T > 3) { var tx = cx, ty = cy - hn - 11; ln(g, [tx, ty + 4, tx - 20, ty - 4]); ln(g, [tx - 20, ty - 4, tx - 20, ty + 12]); add(g, PAPER, pg(g, [tx - 23.5, ty + 12, tx - 16.5, ty + 12, tx - 16.5, ty + 18, tx - 23.5, ty + 18])); } // a hoist lifts the next block
+  g.q = 2; // poles, planks and a brace, all on the new half
+  var u0 = 4, u1 = 2 * na + 1, z1 = hn * (T > 2 ? 0.4 : 0.5), zt = T > 2 ? hn - 10 : hn + 4;
+  ln(g, p(u0, 0).concat(p(u1, z1))); ln(g, p(u0, z1).concat(p(u1, 0)));
+  [z1].concat(T > 1 ? [zt - 5] : []).forEach(function (z) { add(g, W, pg(g, [].concat(p(u0 - 3, z), p(u1 + 3, z), p(u1 + 3, z + 3.6), p(u0 - 3, z + 3.6)))); });
+  [u0, u1].forEach(function (d) { var e = p(d, 0); add(g, W, pg(g, [e[0] - 1.6, e[1], e[0] + 1.6, e[1], e[0] + 1.6, e[1] - zt, e[0] - 1.6, e[1] - zt])); });
+  i = T > 2 ? p(na + 2, z1 + 3.6) : [cx + 3, cy + 3 * K - hn]; if (!(g.w > 3)) at(g, i[0], i[1], 0.85, function (g) { person(g, BLUE); }); // the mason, up on his work
+  if (T > 3) { var tx = cx, ty = cy - hn - 11; ln(g, [tx, ty + 4, tx + 22, ty - 4]); ln(g, [tx + 22, ty - 4, tx + 22, ty + 14]); add(g, PAPER, pg(g, [tx + 18.5, ty + 14, tx + 25.5, ty + 14, tx + 25.5, ty + 20, tx + 18.5, ty + 20])); } // a hoist lifts the next block
   g.q = 0;
 }));
 
