@@ -1081,23 +1081,37 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     }
     assert.deepStrictEqual([...new Set(bad)].slice(0, 10), []);
   });
-  test('village name tag: a picked building\'s name sits within 33px of its own drawing, never over its own sign, and over a neighbour\'s only when nothing nearer is clear', () => {
-    const { tagSpot } = Mp, bad = [], R2 = (i, k, s) => { const x = Math.sin(i * 12.9898 + k * 78.233 + s) * 43758.5453; return x - Math.floor(x); };
-    const sign = {}; Art.AREAS.forEach((A, a) => [0, 1, 2, 3, 4].forEach(k => { sign[a + '-' + k] = ['10', '#2A3FDB', '#FFF9E8']; }));
-    const mixes = [20, 8, 2, 0].map(L => Art.AREAS.map(() => [L, L, L, L, L])).concat([1, 2].map(s => Art.AREAS.map((_, i) => [0, 1, 2, 3, 4].map(k => Math.floor(R2(i, k, s) * 21)))));
-    let covers = 0, touching = 0, n = 0;
-    for (const lv of mixes) {
-      const v = Art.hamlet({ done: 19, lv, sign });
-      for (const p of v.plots) {
-        const tags = v.plots.filter(o => o.sign).map(o => ({ cost: o === p ? 1e8 : 1000, x0: o.sign.face[0], y0: o.sign.face[1], x1: o.sign.face[2], y1: o.sign.box[3] + 1, P: o.sign.P, post: o.sign.post }))
-          .concat(v.secrets.filter(x => !x.found).map(x => ({ x0: x.x - 14, x1: x.x + 14, y0: x.y, y1: x.y + 22 })));
-        const w = 8 * (p.n ? Art.BNAME[p.group] : 'empty plot').length + 24, s = tagSpot(p.box, w, 26, tags);
-        n++; covers += s.hide.length ? 1 : 0; touching += s.gap ? 0 : 1;
-        if (s.n >= 1e8) bad.push(p.id + ' over its own sign'); if (s.gap > 33) bad.push(p.id + ' ' + Math.round(s.gap) + 'px away');
-      }
-    }
-    assert.deepStrictEqual(bad, []);
-    assert.ok(touching > n * 0.83 && covers < n * 0.1, touching + ' touching, ' + covers + ' covering of ' + n);
+  test('town card: name, number, root and how many words are learned; the word list is closed until See words opens it', () => {
+    const st = store.blank(), g = data.areas[0][1], ws = data.byGroup[g]; masterAll(st, ws.slice(0, 4));
+    const v = Mp.scene(st, data, T).v, p = v.plots.find(x => x.group === g), show = open => Tn.card(Tn.plotInfo(st, data, p, V.buildingInfo(st, data, g, T), T, open));
+    const shut = show(false), wide = show(true);
+    assert.ok(shut.includes('>4/10<') && shut.includes('4 words learned · <button') && shut.includes('aria-expanded="false"') && shut.includes('See words') && /id="famwords" hidden/.test(shut));
+    assert.ok(wide.includes('aria-expanded="true"') && wide.includes('Hide words') && !/id="famwords" hidden/.test(wide) && ws.every(w => wide.includes(esc(w.w))));
+    assert.ok(![shut, wide].some(h => /Won back|Growing|Damaged/.test(h)));
+    st.words[ws[0].w].rl = 1;
+    assert.ok(/Damaged/.test(show(false)) && /data-act="repair"/.test(show(false)) && show(false).includes('3 words learned'));
+    masterAll(st, ws); st.words = { [ws[0].w]: st.words[ws[0].w] }; assert.ok(show(false).includes('1 word learned'));
+    assert.ok(!Tn.card(Tn.epicInfo(store.blank(), data, 0, T)).includes('See words')); // only a building has a list
+  });
+  test('town map: no floating name, the picked building is ringed, and only a tap makes it bounce', () => {
+    const st = store.blank(); masterAll(st, areaWords(0));
+    const { v, still, base } = Mp.scene(st, data, T), mill = v.plots.find(p => v.parts[p.id].turn), other = v.plots.find(p => p.n && !v.parts[p.id].turn);
+    assert.ok(!/id="pin"/.test(Tn.render({ state: st, data, today: T })));
+    assert.ok(still && still !== base, 'the town map leaves out the sails its live layer draws');
+    const rest = Mp.live(v, other.id, false), tap = Mp.live(v, other.id, true), spin = Mp.live(v, mill.id, true), none = Mp.live(v, '', false);
+    assert.ok(rest.ring.includes(Art.YELLOW) && !/class="[^"]*(hop|turn)/.test(rest.ring + rest.art));
+    assert.ok(tap.art.includes('class="hop"') && !tap.art.includes('class="turn"') && tap.ring.includes('hop stay'));
+    assert.ok(spin.art.includes('class="turn"'));
+    assert.ok(none.ring === '' && none.art.includes('rotate') === false && none.art.length > 0, 'the sails always show');
+    for (const p of v.plots.filter(p => p.n)) assert.ok(Mp.live(v, p.id, true).ring, p.id);
+    st.words[data.byGroup[mill.group][0].w].rl = 1; assert.ok(!Mp.scene(st, data, T).v.parts[mill.id].turn, 'a damaged mill stands still');
+  });
+  await test('tabs: the blue box slides from the last tab, and only when the tab changed', async () => {
+    const { nav } = await R('ui.js'); nav('home');
+    assert.ok(!/ go"/.test(nav('home'))); assert.ok(/class="slide go" style="--n:-2" aria-current/.test(nav('bank'))); assert.ok(!/ go"/.test(nav('bank')));
+  });
+  test('a right answer pops, a wrong one does not', () => {
+    const w = data.words[0]; assert.ok(sheet({ ok: true, title: 'x', word: w }).includes('class="yay"')); assert.ok(!sheet({ ok: false, title: 'x', word: w }).includes('yay'));
   });
   test('answer card: every building at every level fits inside the card', () => {
     const out = [];
@@ -1343,7 +1357,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual(run.items.map(i => i.w), [bw[0].w]);
     S.answerItem(run, st, true);
     assert.strictEqual(run.items[0].bld, 'mend');
-    assert.deepStrictEqual([r.rl, r.gold, r.due, sch.status(r), JSON.stringify(r.f)], [0, 1, d + 1, 'mastered', f0]); // not a review: its stability stays where the miss left it
+    assert.deepStrictEqual([r.rl, r.due, sch.status(r), JSON.stringify(r.f)], [0, d + 1, 'mastered', f0]); // not a review: its stability stays where the miss left it
     assert.ok(S.plan(st, data, d + 1, seeded(1)).items.some(i => i.w === bw[0].w));
     assert.strictEqual(one(st, bw[0], false, d + 1).bld, 'crack');
     assert.strictEqual(r.rl, 1);
@@ -1363,13 +1377,13 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     S.answerItem(run, st, true);
     assert.deepStrictEqual([st.words[bw[0].w].rl, run.items[run.i].bld], [1, undefined]);
   });
-  test('cracks: the building lists words lost and won back', () => {
+  test('cracks: the card says nothing of words won back, before or after a building breaks again', () => {
     const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30); one(st, bw[0], true, T + 31); one(st, bw[0], true, T + 32);
     assert.strictEqual(V.buildingInfo(st, data, g0, T + 40).worn, 0);
-    assert.ok(Tn.fixHtml(st, data, g0, T + 40).includes('Won back</b> ' + bw[0].w));
+    assert.strictEqual(Tn.fixHtml(st, data, g0, T + 40), '');
     one(st, bw[0], false, T + 50);
     assert.strictEqual(V.buildingInfo(st, data, g0, T + 50).worn, 1);
-    assert.ok(Tn.fixHtml(st, data, g0, T + 50).includes('Won back</b> ' + bw[0].w));
+    assert.ok(!Tn.fixHtml(st, data, g0, T + 50).includes('Won back'));
   });
   test('cracks: a mended word with low stability keeps the level and counts for its area; a broken one still counts', () => {
     const st = store.blank(), a0 = areaWords(0), need = V.needOf(0, a0.length);
@@ -1389,7 +1403,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const boss = Bs.startBoss(st, data, T + 31, seeded(2));
     assert.ok(boss.items.some(i => i.w === bw[0].w), 'in the boss');
     while (boss.i < boss.items.length) { S.answerItem(boss, st, true); boss.i++; }
-    assert.deepStrictEqual([st.words[bw[0].w].rl, st.words[bw[0].w].gold, st.words[bw[0].w].due], [0, 1, T + 32]);
+    assert.deepStrictEqual([st.words[bw[0].w].rl, st.words[bw[0].w].due], [0, T + 32]);
     one(st, bw[1], false, T + 30);
     assert.strictEqual(one(st, bw[1], true, T + 31).bld, 'mend');
   });
@@ -1810,7 +1824,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   const data40 = grow(data, farJson.words, farJson.groups), PORT = V.PORT, ISLE = V.ISLE;
   const sha = x => crypto.createHash('sha1').update(JSON.stringify(x)).digest('hex');
   const mem = raw => ({ d: { [store.KEY]: raw }, getItem(k) { return this.d[k] ?? null; }, setItem(k, v) { this.d[k] = v; }, removeItem(k) { delete this.d[k]; } });
-  const drawn = v => { const o = Object.assign({}, v); delete o.isle; delete o.vb; return sha(o); }; // v39 drew one island and said nothing of which
+  const drawn = v => { const o = Object.assign({}, v); delete o.isle; delete o.vb; delete o.parts; return sha(o); }; // v39 drew one island and said nothing of which, nor listed each building's own drawing
   const beside = (a, b) => Math.abs(Art.CELLS[a][0] - Art.CELLS[b][0]) === 1 && Math.abs(Art.CELLS[a][1] - Art.CELLS[b][1]) === 1;
   const playOn = (st, D, day, rnd, acc = 0.95) => { // one session as the app runs it, then the next area picked if one waits
     const run = S.startRun(st, D, day, rnd); run.ready = Ep.readyAreas(st, D, day);

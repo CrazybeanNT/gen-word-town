@@ -1,7 +1,7 @@
-import { createDeck, Grade } from './vendor/femto-fsrs.js?v=41';
-import { C } from './constants.js?v=41';
+import { createDeck, Grade } from './vendor/femto-fsrs.js?v=42';
+import { C } from './constants.js?v=42';
 // One record per word in state.words:
-// { seen, k (placement says known), s (stage: 0 quickfire, 1 pick, 2 gap, 3 mixed), f: FSRS card {D,S,I}, due, last, n, ok, gp (passed a gap), rl (broken: a mastered word missed), gold (times mended), md (day first mastered), wr (first misses, ever), bw (wr when last beaten in the boss) }
+// { seen, k (placement says known), s (stage: 0 quickfire, 1 pick, 2 gap, 3 mixed), f: FSRS card {D,S,I}, due, last, n, ok, gp (passed a gap), rl (broken: a mastered word missed), md (day first mastered), wr (first misses, ever), bw (wr when last beaten in the boss) }
 const deck = createDeck({ requestedRetentionRate: C.RETENTION });
 export { Grade };
 // once mastered, a word stays mastered until it is missed; a mended word counts again even if FSRS stability is still low
@@ -16,7 +16,7 @@ export function grade(r, ok, type, today, g = ok ? Grade.GOOD : Grade.AGAIN) {
   if (r.k && !r.seen) { // placement check: pass = mastered straight away, fail = learn it from the start
     r.f = deck.newCard(ok ? Grade.EASY : Grade.AGAIN);
     r.s = ok ? 3 : 0; r.gp = ok ? 1 : 0; r.k = 0;
-  } else if (mend) { r.rl = 0; r.gold = (r.gold || 0) + 1; } // mended at once; its schedule stays as the miss left it
+  } else if (mend) { r.rl = 0; } // mended at once; its schedule stays as the miss left it
   else {
     r.f = r.f ? deck.gradeCard(r.f, Math.max(0, today - r.last), g) : deck.newCard(g);
     r.s = ok ? Math.min(3, (r.s || 0) + 1) : Math.max(0, (r.s || 0) - 1);

@@ -1,19 +1,20 @@
-import { esc, nav } from '../ui.js?v=41';
-import { scene, place, bname, groupLabel, light, clockMin, sunTimes, badge, epicName, tagSpot, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=41';
-import { ISLE, total } from '../village.js?v=41';
-import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=41';
-import { status } from '../scheduler.js?v=41';
-import { unlock } from '../audio.js?v=41';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=41';
-import { C } from '../constants.js?v=41';
-import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=41';
-const ui = { view: 'area', area: -1, sel: '', phase: '', tour: -1, at: null, isle: -1 }; // isle: the island sailed to, or -1 for the one being built on
+import { esc, nav } from '../ui.js?v=42';
+import { scene, place, bname, groupLabel, light, clockMin, sunTimes, badge, epicName, live, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=42';
+import { ISLE, total } from '../village.js?v=42';
+import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=42';
+import { status } from '../scheduler.js?v=42';
+import { unlock } from '../audio.js?v=42';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=42';
+import { C } from '../constants.js?v=42';
+import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=42';
+const ui = { view: 'area', area: -1, sel: '', hop: '', words: '', phase: '', tour: -1, at: null, isle: -1 }; // hop: just tapped; words: the building whose word list is open; isle: the island sailed to, or -1 for the one being built on
 const far = state => state.open.some(a => a >= ISLE);
 const view = ctx => scene(ctx.state, ctx.data, ctx.today, far(ctx.state) && ui.isle >= 0 ? { isle: ui.isle } : {});
 let RAIN = '', tick, here = {};
 const STARS = [[18, 52, 1.6], [31, 96, 1.2], [44, 44, 1.2], [57, 80, 1.8], [69, 40, 1.2], [80, 112, 1.4], [92, 62, 1.6], [8, 128, 1.2], [63, 132, 1.2]].map(([x, y, r]) => `<circle cx="${x}%" cy="${y}" r="${r}"/>`).join('');
 for (let y = 16; y < 1400; y += 44) for (let x = 20 + (y % 88 ? 26 : 0); x < 600; x += 52) RAIN += 'M' + x + ' ' + y + 'l-5 12';
 
+const layer = (id, inner = '') => `<svg id="${id}" width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${inner}</svg>`;
 export function render(ctx) {
   ui.isle = -1;
   const s = view(ctx), mastered = ctx.data.words.filter(w => status(ctx.state.words[w.w]) === 'mastered').length;
@@ -24,13 +25,12 @@ export function render(ctx) {
       ${streakChip(ctx.state, ctx.today)}
     </div>
     <div class="map" id="map">
-      <div class="world"><img src="${s.base}" alt="" style="${place(s.v)}"></div>
+      <div class="world"><img src="${s.still || s.base}" alt="" style="${place(s.v)}">${layer('live')}</div>
       <div class="wash"></div><div class="wash glow"></div>
       <svg id="stars" width="100%" height="150" fill="${PAPER}" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none">${STARS}</svg>
       <div class="world" id="world"><img class="nightimg" src="${s.night}" alt="" style="${place(s.v)}"><div id="hits"></div></div>
       <svg id="sky" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;pointer-events:none;overflow:visible"></svg>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
-      <div id="pin" style="position:absolute;transform:translate(-50%,-100%);padding:0 10px;border:2px solid var(--paper);border-radius:14px;background:var(--ink);color:var(--g);font-size:13px;line-height:22px;font-weight:800;white-space:nowrap;pointer-events:none"></div>
       <div id="banner" style="position:absolute;left:8px;top:8px;max-width:calc(100% - 64px);padding:0 10px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);font-size:12px;line-height:20px;font-weight:800;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
       <button class="btn" data-act="tour" aria-label="How the village works" style="position:absolute;right:8px;top:8px;width:40px;height:40px;font-size:18px">?</button>
       <div style="position:absolute;right:8px;bottom:12px;display:flex;gap:8px">
@@ -94,17 +94,16 @@ export function mount(ctx, app) {
     clearTimeout(rest); rest = setTimeout(settle, 250);
   }, { passive: false });
   if (!ctx.state.toured) ui.tour = 0;
-  ui.at = null;
+  ui.at = null; ui.words = '';
   update(ctx);
   clearInterval(tick); // a minute timer, not animation frames: the light moves slowly and the battery lasts
   tick = setInterval(() => { const L = sky(); if (!L) clearInterval(tick); else if (L.phase !== ui.phase) update(ctx); }, 60000);
 }
 function aim(map, at) {
   ui.at = at; [here.ax, here.ay, here.z] = at;
-  const [tx, ty] = origin(here, at), pin = document.getElementById('pin');
+  const [tx, ty] = origin(here, at);
   map.querySelectorAll('.world').forEach(w => { w.style.transform = `translate(${tx}px, ${ty}px) scale(${at[2]})`; });
   map.style.setProperty('--k', 1 / at[2]);
-  if (here.spot) { pin.style.left = tx + here.spot.x * at[2] + 'px'; pin.style.top = ty + here.spot.y * at[2] + 'px'; }
 }
 const origin = ({ VW, VH }, [ax, ay, z]) => [Math.round(VW / 2 - ax * z), Math.round(VH * 0.52 - ay * z)];
 const SUN = c => `<circle cx="16" cy="16" r="7" fill="${c}"/><path d="M16 2.5v3.5M16 26v3.5M2.5 16H6M26 16h3.5M6.5 6.5L9 9M23 23l2.5 2.5M6.5 25.5L9 23M23 9l2.5-2.5"/>`;
@@ -129,7 +128,7 @@ function sky(VW = 0, VH = 0) {
 function update(ctx) {
   const { state, data, today } = ctx, s = view(ctx), v = s.v, vs = s.vs, map = document.getElementById('map'), B = v.vb;
   if (!map) return;
-  map.querySelectorAll('.world > img').forEach((img, i) => { const u = i ? s.night : s.base; if (img.getAttribute('src') !== u) { img.src = u; img.style.cssText = place(v); } }); // after a sail
+  map.querySelectorAll('.world > img').forEach((img, i) => { const u = i ? s.night : s.still || s.base; if (img.getAttribute('src') !== u) { img.src = u; img.style.cssText = place(v); } }); // after a sail
   const island = ui.view === 'island', L = look(), night = L.phase === 'night';
   ui.phase = L.phase;
   const home = v.areas[v.cur] ? v.cur : state.open.findLast(a => v.areas[a]); // on the other island: its last area opened
@@ -137,6 +136,9 @@ function update(ctx) {
   const mine = v.plots.filter(p => p.a === shown);
   const secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found && x.a === shown), epic = v.epics.find(e => 'e' + e.a === ui.sel && e.a === shown);
   const sel = mine.find(p => p.id === ui.sel) || mine.find(p => p.n < C.LEVELS) || mine[0];
+  const at = secret ? '' : epic ? ui.sel : sel.id, hop = ui.hop === at && !island; ui.hop = '';
+  const lit = live(v, island ? '' : at, hop);
+  document.getElementById('live').innerHTML = lit.art;
   const short = g => groupLabel(data, g);
   const hit = (x, y, w, h, on, mark, fs, lh, aria, bg, color, data) =>
     `<button class="hit" ${data} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" aria-label="${esc(aria)}" aria-pressed="${on}">${mark ? `<span style="background:${bg};color:${color};font-size:${fs}px;line-height:${lh}px">${esc(mark)}</span>` : ''}</button>`;
@@ -167,24 +169,14 @@ function update(ctx) {
       near.map(p => p.body ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.body}"/>` : '').join('') + '</svg>' +
       // and over the tags: a sign board under an epic's tag still picks its building
       `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:4" fill="#000" fill-opacity="0" stroke="none">` +
-      near.map(p => p.sign && p.sign.d ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.sign.d}"/>` : '').join('') + '</svg>';
+      near.map(p => p.sign && p.sign.d ? `<path data-act="plot" data-id="${p.id}" pointer-events="fill" d="${p.sign.d}"/>` : '').join('') + '</svg>' +
+      layer('ring', lit.ring || (secret || epic || sel.n ? '' : `<path d="M${sel.x} ${sel.y - 24}l45 24l-45 24l-45 -24z" stroke-width="7"/><path d="M${sel.x} ${sel.y - 24}l45 24l-45 24l-45 -24z" stroke="${YELLOW}" stroke-width="4"/>`));
     if (epic) info = epicInfo(state, data, epic.a, today, epic.dark);
     else if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[shown].name, words: 'Something stands here once the area is complete', note: '' };
     else if (!sel.n) info = { title: 'Empty plot', chip: 'Surprise', chipBg: PAPER, chipColor: INK, words: 'Building starts when you master a word that belongs here' };
-    else {
-      const g = data.groupById[sel.group] || { name: sel.name }, b = vs.b[sel.a][sel.k], bn = bname(data, sel.a, sel.k);
-      const words = (data.byGroup[sel.group] || []).map(w => `<span class="st-${status(state.words[w.w])[0]}">${esc(w.w)}</span>`).join(' · ');
-      const bd = badge(b);
-      info = { title: bn[0].toUpperCase() + bn.slice(1), chip: bd.text, chipBg: bd.bg, chipColor: bd.color, state: bd.state,
-        roots: roots(g.name), words, fix: fixHtml(state, data, sel.group, today) };
-    }
+    else info = plotInfo(state, data, sel, vs.b[sel.a][sel.k], today, ui.words === sel.id);
   }
-  document.getElementById('info').innerHTML = `<div class="between" style="align-items:center"><div style="min-width:0;display:flex;align-items:baseline;gap:8px"><div style="min-width:0;font-size:19px;line-height:24px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(info.title)}</div>${info.state ? `<div class="muted" style="flex-shrink:0;font-size:13px;line-height:17px;font-weight:700">${esc(info.state)}</div>` : ''}</div><div class="chip" style="background:${info.chipBg};color:${info.chipColor}">${esc(info.chip)}</div></div>
-    ${info.fix || ''}
-    ${info.sub ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.sub)}</div>` : ''}
-    ${info.roots ? `<div style="font-size:13px;line-height:17px;font-weight:500">${info.roots}</div>` : ''}
-    <div style="font-size:14px;line-height:19px;font-weight:500">${info.words}</div>
-    ${info.note ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.note)}</div>` : ''}${info.act || ''}`;
+  document.getElementById('info').innerHTML = card(info);
   // measure after #info is filled: a tall card shrinks the map
   // a built epic towers over its area: the view starts a little higher
   const VW = map.clientWidth, VH = map.clientHeight, [ax, ay, z = 1] = ui.at || [A.x, A.y - (v.epics.some(e => e.a === shown && e.built) ? VH * 0.06 : 0)], sc = island ? Math.min(VW / B[2], VH / B[3]) : zoomLimit(z, VW, VH, B);
@@ -205,29 +197,11 @@ function update(ctx) {
     if (dx) lab.style.translate = `${dx / sc}px`;
   };
   keepIn(); if (document.fonts) document.fonts.ready.then(keepIn);
-  const pin = document.getElementById('pin'), at = secret || epic || sel;
-  pin.hidden = island || !at;
-  if (at && !island) {
-    pin.textContent = secret ? 'secret' : epic ? epicName(state, epic.a) || 'mystery plot' : sel.n ? bname(data, sel.a, sel.k) : 'empty plot';
-    const place = () => {
-      const pr = pin.getBoundingClientRect(), memo = s.tagAt || (s.tagAt = new Map()), key = (secret ? 's' + secret.a : epic ? 'e' + epic.a : sel.id) + '|' + Math.round(pr.width / sc);
-      if (!memo.has(key)) {
-        const tags = v.secrets.filter(x => !x.found && x !== secret).map(x => ({ id: 's' + x.a, x0: x.x - 14, x1: x.x + 14, y0: x.y, y1: x.y + 22 }))
-          .concat(v.epics.filter(e => e !== epic).map(e => ({ id: 'e' + e.a, x0: e.x - 14, x1: e.x + 14, y0: e.built ? e.y - 104 : e.y - 62, y1: e.built ? e.y - 22 : e.y - 12 })))
-          .concat(v.plots.filter(p => p.sign).map(p => ({ id: p.id, cost: p === at ? 1e8 : 1000, x0: p.sign.face[0], y0: p.sign.face[1], x1: p.sign.face[2], y1: p.sign.box[3] + 1, P: p.sign.P, post: p.sign.post })));
-        const t = tagSpot(secret ? [at.x - 14, at.y - 22, at.x + 14, at.y + 22] : epic ? [at.x - 14, at.y - (epic.built ? 104 : 62), at.x + 14, at.y - (epic.built ? 22 : 12)] : sel.box, pr.width / sc, pr.height / sc, tags);
-        memo.set(key, { x: t.x, y: t.y, hide: t.hide.map(h => h.id) });
-      }
-      const spot = here.spot = memo.get(key);
-      pin.style.left = (tx + spot.x * sc) + 'px'; pin.style.top = (ty + spot.y * sc) + 'px';
-      map.querySelectorAll('.hit[data-act=plot]').forEach(e => e.classList.toggle('under', spot.hide.includes(e.dataset.id)));
-    };
-    place(); if (document.fonts) document.fonts.ready.then(place);
-  }
   const ar = vs.area(vs.cur), left = ar.left;
   document.getElementById('banner').textContent = !s.alive ? 'Rain · play today to bring them back out' : night ? 'Night · lit windows were reviewed today' :
     vs.done >= data.areas.length ? 'All ' + vs.done + ' areas complete' : vs.done === state.open.length ? 'Pick the next area on the Practice tab' : 'Area ' + (vs.done + 1) + ' of ' + total(state, data) + ' · ' + left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog';
-  map.querySelectorAll('[data-act=view]').forEach(b => { const on = b.dataset.v === ui.view; b.classList.toggle('on', on); b.classList.toggle('blue', on); b.setAttribute('aria-pressed', on); });
+  const was = map.querySelector('.slide');
+  map.querySelectorAll('[data-act=view]').forEach(b => { const on = b.dataset.v === ui.view; if (b !== was || !on) b.classList.toggle('go', on && !!was); b.classList.toggle('on', on); b.classList.toggle('slide', on); b.setAttribute('aria-pressed', on); });
   tour(); if (document.fonts) document.fonts.ready.then(tour);
   map.querySelector('.world').addEventListener('transitionend', tour, { once: true }); // ring the map only where it has zoomed to
 }
@@ -255,6 +229,20 @@ function tour() {
       <div class="row"><span class="grow muted" style="font-size:14px;font-weight:700">${ui.tour + 1} of ${steps.length}</span><button class="btn mid blue" data-act="tnext" style="padding:0 22px">${last ? 'Got it' : 'Next'}</button></div></div>`);
   app.querySelector('.coach .btn').focus();
 }
+// a building's card; its word list stays closed until See words is tapped
+export function plotInfo(state, data, p, b, today, open) {
+  const g = data.groupById[p.group] || { name: p.name }, bn = bname(data, p.a, p.k), bd = badge(b);
+  return { id: p.id, title: bn[0].toUpperCase() + bn.slice(1), chip: bd.text, chipBg: bd.bg, chipColor: bd.color, state: b.worn ? bd.state : '',
+    roots: roots(g.name), learned: b.mastered, open, fix: fixHtml(state, data, p.group, today),
+    words: (data.byGroup[p.group] || []).map(w => `<span class="st-${status(state.words[w.w])[0]}">${esc(w.w)}</span>`).join(' · ') };
+}
+export const card = info => `<div class="between" style="align-items:center"><div style="min-width:0;display:flex;align-items:baseline;gap:8px"><div style="min-width:0;font-size:19px;line-height:24px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(info.title)}</div>${info.state ? `<div class="muted" style="flex-shrink:0;font-size:13px;line-height:17px;font-weight:700">${esc(info.state)}</div>` : ''}</div><div class="chip" style="background:${info.chipBg};color:${info.chipColor}">${esc(info.chip)}</div></div>
+    ${info.fix || ''}
+    ${info.sub ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.sub)}</div>` : ''}
+    ${info.roots ? `<div style="font-size:13px;line-height:17px;font-weight:500">${info.roots}</div>` : ''}
+    ${info.open == null ? '' : `<div style="font-size:14px;line-height:19px;font-weight:700">${info.learned} word${info.learned === 1 ? '' : 's'} learned · <button class="see" data-act="words" data-id="${info.id}" aria-expanded="${info.open}" aria-controls="famwords">${info.open ? 'Hide words' : 'See words'}</button></div>`}
+    <div id="famwords"${info.open === false ? ' hidden' : ''} style="font-size:14px;line-height:19px;font-weight:500">${info.words}</div>
+    ${info.note ? `<div style="font-size:13px;line-height:17px;font-weight:700" class="muted">${esc(info.note)}</div>` : ''}${info.act || ''}`;
 // the "?" plot shows only what opens it: no name, picture or hint of what stands there until it is built
 export function epicInfo(state, data, a, today, dark) {
   const st = epicState(state, data, a, today), sub = AREAS[a].name;
@@ -268,13 +256,9 @@ export function epicInfo(state, data, a, today, dark) {
     act: st === 'ready' && isRound(a) ? `<button class="btn mid blue" data-act="epic" data-a="${a}" style="padding:0 14px;align-self:flex-start">Try</button>` : '' };
 }
 export function fixHtml(state, data, gid, today) {
-  const ws = data.byGroup[gid] || [], rec = w => state.words[w.w], list = a => esc(a.map(w => w.w).join(' · '));
-  const broken = ws.filter(w => rec(w) && rec(w).rl), won = ws.filter(w => rec(w) && rec(w).gold), n = broken.length;
-  const line = (lbl, txt) => `<div style="font-size:14px;line-height:19px;font-weight:500"><b style="font-weight:800">${lbl}</b> ${txt}</div>`;
-  let h = '';
-  if (broken.length) h += line('Broken by', list(broken)) + `<button class="btn mid blue" data-act="repair" data-g="${esc(gid)}" style="padding:0 14px;align-self:flex-start">Repair · ${n} word${n === 1 ? '' : 's'}</button>`;
-  if (won.length) h += line('Won back', list(won));
-  return h;
+  const ws = data.byGroup[gid] || [], rec = w => state.words[w.w];
+  const broken = ws.filter(w => rec(w) && rec(w).rl), n = broken.length;
+  return !n ? '' : `<div style="font-size:14px;line-height:19px;font-weight:500"><b style="font-weight:800">Broken by</b> ${esc(broken.map(w => w.w).join(' · '))}</div><button class="btn mid blue" data-act="repair" data-g="${esc(gid)}" style="padding:0 14px;align-self:flex-start">Repair · ${n} word${n === 1 ? '' : 's'}</button>`;
 }
 // "grex · pecus · flock, cattle" -> grex flock · pecus cattle; names whose roots and glosses don't pair up stay as written
 export function roots(name) {
@@ -291,7 +275,8 @@ export const act = {
   sail: ctx => { ui.isle = 1 - view(ctx).v.isle; ui.area = -1; ui.sel = ''; ui.at = null; update(ctx); },
   area: (ctx, d) => { ui.area = +d.a; ui.sel = ''; ui.at = null; update(ctx); },
   repair: (ctx, d) => { unlock(); ctx.startSession(false, d.g); },
-  plot: (ctx, d) => { ui.sel = d.id; ui.area = +d.id.replace(/^[se]/, '').split('-')[0]; update(ctx); },
+  words: (ctx, d) => { ui.words = ui.words === d.id ? '' : d.id; update(ctx); document.querySelector('.see').focus(); },
+  plot: (ctx, d) => { if (ui.sel !== d.id) ui.words = ''; ui.sel = ui.hop = d.id; ui.area = +d.id.replace(/^[se]/, '').split('-')[0]; update(ctx); },
   epic: (ctx, d) => { unlock(); ctx.startSession(false, null, +d.a); }
 };
 export const resize = update;

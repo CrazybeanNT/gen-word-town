@@ -1,29 +1,29 @@
-import { index, grow } from './data.js?v=41';
-import * as Art from './art.js?v=41';
-import { ISLE } from './village.js?v=41';
-import { creditFar } from './placement.js?v=41';
-import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=41';
-import { latest, isNewer, applyUpdate } from './update.js?v=41';
-import { dayNum } from './days.js?v=41';
-import { applyFreezes } from './streak.js?v=41';
-import { startRun, startRepair } from './session.js?v=41';
-import { startBoss } from './boss.js?v=41';
-import { startEpic, epicState, readyAreas } from './epic.js?v=41';
-import { play as playAudio, stop as stopAudio } from './audio.js?v=41';
-import * as home from './screens/home.js?v=41';
-import * as town from './screens/town.js?v=41';
-import * as bank from './screens/bank.js?v=41';
-import * as stats from './screens/stats.js?v=41';
-import * as play from './screens/play.js?v=41';
-import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=41';
-import * as collection from './screens/collection.js?v=41';
-import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=41';
+import { index, grow } from './data.js?v=42';
+import * as Art from './art.js?v=42';
+import { ISLE } from './village.js?v=42';
+import { creditFar } from './placement.js?v=42';
+import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=42';
+import { latest, isNewer, applyUpdate } from './update.js?v=42';
+import { dayNum } from './days.js?v=42';
+import { applyFreezes } from './streak.js?v=42';
+import { startRun, startRepair } from './session.js?v=42';
+import { startBoss } from './boss.js?v=42';
+import { startEpic, epicState, readyAreas } from './epic.js?v=42';
+import { play as playAudio, stop as stopAudio } from './audio.js?v=42';
+import * as home from './screens/home.js?v=42';
+import * as town from './screens/town.js?v=42';
+import * as bank from './screens/bank.js?v=42';
+import * as stats from './screens/stats.js?v=42';
+import * as play from './screens/play.js?v=42';
+import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=42';
+import * as collection from './screens/collection.js?v=42';
+import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=42';
 
 const SCREENS = { home, quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, placeIntro, place, placeDone };
 const app = document.getElementById('app');
 const getJson = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 let far; // the second island's words, families and art: asked for once, shortly before they are needed
-const fetchFar = () => far = far || Promise.all([getJson('data/words-b.json'), getJson('data/groups-b.json'), import('./art2.js?v=41').catch(() => null)]).catch(() => { far = null; });
+const fetchFar = () => far = far || Promise.all([getJson('data/words-b.json'), getJson('data/groups-b.json'), import('./art2.js?v=42').catch(() => null)]).catch(() => { far = null; });
 const ctx = {
   state: null, data: null, today: dayNum(), screen: 'home', p: {},
   go(name, p = {}) {
@@ -75,7 +75,11 @@ app.addEventListener('click', e => {
   if (a === 'hear') { const w = ctx.data.byW[el.dataset.w]; return playAudio(el.dataset.w, !!el.dataset.ex, el.dataset.ex && w ? w.ex : el.dataset.w); }
   const S = SCREENS[ctx.screen];
   if (S.act && S.act[a]) S.act[a](ctx, el.dataset, el);
+  // the screen was drawn again under the finger: the new copy of the button springs back in the old one's place
+  const key = JSON.stringify(el.dataset), copy = !el.isConnected && [...app.querySelectorAll('.btn,.tile')].find(b => JSON.stringify(b.dataset) === key);
+  if (copy) copy.classList.add('sprung');
 });
+document.addEventListener('touchstart', () => {}, { passive: true }); // iOS shows :active on a tap only when something listens for touches
 app.addEventListener('input', e => { const S = SCREENS[ctx.screen]; if (S.input) S.input(ctx, e); });
 app.addEventListener('change', e => { const S = SCREENS[ctx.screen]; if (S.change) S.change(ctx, e); });
 // a new day while the app sat open in the background: refresh the tab screens

@@ -115,6 +115,7 @@ var SPECIAL = {
     });
     cone(g, 0, 0, 12, hh, 14, R);
     if (g.w) g.q = 2;
+    var n0 = g.ops.length;
     for (var i = 0; i < 4; i++) {
       if (g.w > 3) break;
       if (g.w === 2 && !i) { ln(g, [hx, hy, hx + 13, hy + 7]); continue; } // one sail has snapped off
@@ -122,6 +123,7 @@ var SPECIAL = {
       add(g, PAPER, pg(g, [hx + dx * 9, hy + dy * 9, hx + dx * L, hy + dy * L, hx + dx * L + px, hy + dy * L + py, hx + dx * 9 + px, hy + dy * 9 + py]));
       ln(g, [hx, hy, hx + dx * L, hy + dy * L]); ln(g, [hx + dx * (L * 0.62) + px, hy + dy * (L * 0.62) + py, hx + dx * (L * 0.62), hy + dy * (L * 0.62)]);
     }
+    if (!g.w) g.turn = { x: X(g, hx), y: Y(g, hy), ops: g.ops.slice(n0), hub: el(g, hx, hy, 2.5, 2.5) }; // the town map spins these; a damaged mill stands still
     if (g.w < 4) add(g, 'k', el(g, hx, hy, 2.5, 2.5));
     if (g.w > 1) { g.q = 1; add(g, PAPER, pg(g, [-34, 6, -14, 13, -17, 19, -37, 12])); ln(g, [-27, 8.5, -30, 14.5]); ln(g, [-20.5, 11, -23.5, 17]); } // and lies on the grass
     g.q = 0;
@@ -893,7 +895,7 @@ function hamlet(st) {
       var eq = gp(cu + EP.at[0], cv + EP.at[1]), ed = function (g) { EP.draw(g, es === 'dark'); };
       if (!es) thing(eq[0], eq[1], function (g) { ln(g, [0, 2, 0, -13]); });
       else if (st.epicRise === a) { var eg = pen(eq[0], eq[1], 1, rise); ed(eg); lit += eg.lit; }
-      else thing(eq[0], eq[1], ed);
+      else { thing(eq[0], eq[1], ed); things[things.length - 1].part = 'e' + a; }
       epics.push({ a: a, x: Math.round(eq[0]), y: Math.round(eq[1]), built: !!es, dark: es === 'dark' });
     }
     (LAND[A.land] || LAND.plain).forEach(function (deco, k) {
@@ -943,12 +945,14 @@ function hamlet(st) {
   things.sort(function (a, b) { return a.y - b.y; });
   var ops = [];
   var drawn = [];
+  var parts = {}; // each standing building's own drawing, by plot id ('e' + area for an epic): { ops, at: its place in depth, turn }
   var depth = []; // per thing, back to front: its lit parts and its filled body, so the night layer can hide what stands behind
   things.forEach(function (t) {
     if (t.fold) { ops.push(t.fold); return; }
     var n0 = ops.length, last = ops[n0 - 1], l0 = last && typeof last.d === 'string' ? last.d.length : 0, g = pen(t.x, t.y, 1, ops), body = '';
     t.draw(g); lit += g.lit;
-    var mine = ops.slice(n0).concat(l0 && last.d.length > l0 ? [{ st: last.st, d: last.d.slice(l0) }] : []);
+    var pre = l0 && last.d.length > l0 ? [{ st: last.st, d: last.d.slice(l0) }] : [], mine = ops.slice(n0).concat(pre), pid = t.own ? t.own.id : t.part;
+    if (pid && mine.length) { parts[pid] = { ops: pre.concat(ops.slice(n0)), at: depth.length, turn: g.turn }; var end = parts[pid].ops; end.push(Object.assign({}, end.pop())); } // a copy: the next thing's lines can be added to the last op
     if (!t.fog) drawn.push({ own: t.own ? plots.indexOf(t.own) : -1, ops: mine }); // the fog grid has the clouds
     if (t.own) { t.own.paint = paintGrid(mine); t.own.girth = girthOf(mine, t.x, t.y); t.own.end = ops.length; t.own.holes = g.holes; t.own.boxes = g.boxes; t.own.cyls = g.cyls; t.own.di = depth.length; }
     if (last && l0 && last.d.length > l0 && SOLID(last.st)) body += last.d.slice(l0);
@@ -987,6 +991,7 @@ function hamlet(st) {
       p.sign = Object.assign({}, b);
       p.body = (p.body || '') + b.d; // the tap outline goes with the building's, so what stands in front still wins
       var o = hangOps(b, s[0]);
+      if (parts[p.id]) parts[p.id].ops = parts[p.id].ops.concat(o);
       if (p.risen) rise.push.apply(rise, o); else ops.splice.apply(ops, [p.end, 0].concat(o));
       plots.forEach(function (q) { if (q.end > p.end) q.end += o.length; });
     });
@@ -1039,7 +1044,7 @@ function hamlet(st) {
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= 20 * (isle + 1);
   function nz(s) { return s || 'M0 0'; }
-  return { env: Object.keys(css).join('') + env, air: air, ops: ops, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, ways: ways, posts: lp, land: land, ripple: ripple, clouds: clouds,
+  return { env: Object.keys(css).join('') + env, air: air, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, ways: ways, posts: lp, land: land, ripple: ripple, clouds: clouds,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all, isle: isle, vb: VB };
 }
 function SOLID(st) { return st !== 'sh' && st !== 'ln' && st !== 'lb' && st !== 'clip' && st !== 'end' && st !== 'raw'; }

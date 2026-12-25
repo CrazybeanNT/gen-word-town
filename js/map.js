@@ -1,6 +1,6 @@
-import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS } from './art.js?v=41';
-import { villageState, ISLE } from './village.js?v=41';
-import { alive } from './streak.js?v=41';
+import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS } from './art.js?v=42';
+import { villageState, ISLE } from './village.js?v=42';
+import { alive } from './streak.js?v=42';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 // reduced motion: the map's CSS animations (sheep, flowing water) are left out, as an image's own media queries may not see the setting
@@ -58,16 +58,18 @@ export function scene(state, data, today, opts = {}) {
   const key = JSON.stringify(st) + still();
   if (cache.has(key)) return cache.get(key);
   const v = hamlet(st), A = v.areas[v.cur] || v.areas[state.open.findLast(a => v.areas[a])] || v.areas.find(Boolean), lp = v.posts, B = v.vb; // a lamp post at each edge of an open area, unless a fog cloud in front would cover it; the signs keep off the same list
+  const turning = Object.values(v.parts).flatMap(p => p.turn ? p.turn.ops : []);
+  const map = ops => blobUrl(svg(ground(v) + paths(ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air + (v.isle ? '' : farFog), B, { water: true }));
   const s = {
-    v, vs, alive: st.alive,
-    base: blobUrl(svg(ground(v) + paths(v.ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air + (v.isle ? '' : farFog), B, { water: true })),
+    v, vs, alive: st.alive, base: map(v.ops),
+    still: turning.length ? map(v.ops.filter(o => !turning.includes(o))) : '', // for the town map, whose live layer draws what can turn
     night: blobUrl(svg(glowLayer(v, lp), B)),
     rise: v.rise.length ? blobUrl(svg(paths(v.rise), B)) : '',
     lift: v.lift.length ? blobUrl(svg(`<path d="${v.lift[0].d}" fill="${INK}" stroke="none"/><path d="${v.lift[1].d}" fill="${PAPER}" stroke="none"/>`, B)) : '',
     thumb: blobUrl(svg(ground(v) + paths(v.ops), [A.x - 190, A.y - 175, 380, 314], { w: 92, h: 76, sw: 5, water: true }))
   };
   cache.set(key, s);
-  if (cache.size > 4) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'night', 'rise', 'lift', 'thumb'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
+  if (cache.size > 4) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'still', 'night', 'rise', 'lift', 'thumb'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
   return s;
 }
 export const epicBuilt = (state, a) => !!(EPICS[a] && state.epics[a] && state.epics[a].won);
@@ -88,26 +90,31 @@ export function badge(b) {
   const [state, bg, color] = b.worn ? ['Damaged', RED, PAPER] : b.mastered >= b.size ? ['Complete', BLUE, PAPER] : b.level ? ['Growing', INK, YELLOW] : ['Not started', PAPER, INK];
   return { text: b.mastered + '/' + b.size, state, bg, color };
 }
-// where a picked building's name tag goes (its bottom middle): as close to the building's drawing as it can, then covering as
-// little of it as it can, then as near its top. box = [x0, y0, x1, y1] of the drawing, w x h the tag. Each tag it might
-// cover has a cost: a neighbour's sign or "?" (which hides while the name shows) weighs as much as 33px of distance
-// a tag rect [x0 y0 x1 y1] crosses a convex polygon unless one of their edges' axes parts them
-const crosses = (r, P) => [[1, 0], [0, 1]].concat(P.map((p, i) => { const q = P[(i + 1) % P.length]; return [q[1] - p[1], p[0] - q[0]]; })).every(([ax, ay]) => {
-  const pr = P.map(([x, y]) => x * ax + y * ay), rr = [[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]]].map(([x, y]) => x * ax + y * ay);
-  return Math.min(...pr) < Math.max(...rr) && Math.min(...rr) < Math.max(...pr);
-});
-export function tagSpot(box, w, h, tags) {
-  const [x0, y0, x1, y1] = box, cx = (x0 + x1) / 2, cut = (a0, a1, b0, b1) => Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
-  let best = null;
-  tags = tags.filter(t => t.x1 > x0 - w - 40 && t.x0 < x1 + w + 40 && t.y1 > y0 - h - 40 && t.y0 < y1 + h + 40);
-  for (let y = y0 - 40; y <= y1 + h + 40; y += 2) for (let x = x0 - w / 2 - 40; x <= x1 + w / 2 + 40; x += 2) {
-    const r = [x - w / 2, y - h, x + w / 2, y];
-    const hide = tags.filter(t => cut(r[0], r[2], t.x0, t.x1) && cut(r[1], r[3], t.y0, t.y1) && (!t.P || crosses(r, t.P) || (t.post && crosses(r, t.post))));
-    const gap = Math.max(x0 - x - w / 2, x - w / 2 - x1, y0 - y, y - h - y1, 0);
-    const n = hide.reduce((n, t) => n + (t.cost || 1000), 0) + gap * 30 + cut(r[0], r[2], x0, x1) * cut(r[1], r[3], y0, y1) * 0.05 + Math.hypot(x - cx, y - y0) * 0.3;
-    if (!best || n < best.n) best = { x, y, gap, hide, n };
+// The town map's live layer. The map is an image, so what moves on a tap is drawn again over it: `art` for under the light, `ring` over it.
+const shape = o => `<path d="${o.d}"${o.st === 'ln' || o.st === 'lb' ? ' fill="none"' : ''}/>`;
+const plain = ops => { let n = 0; return ops.filter(o => o.st === 'clip' ? (n++, false) : o.st === 'end' ? (n--, false) : !n && o.st !== 'raw'); }; // without crack marks and moving parts
+function inFront(v, id) { // what stands in front of a building hides it here too
+  const P = v.parts[id], t = v.depth[P.at], b = box(P.ops.filter(o => typeof o.d === 'string').map(o => o.d).join(''));
+  return v.depth.slice(P.at + 1).filter(d => d.body && Math.abs(d.x - t.x) < 160 && d.y - t.y < 220 && meets(b, box(d.body))).map(d => d.body)
+    .concat(v.plots.filter(p => p.sign && p.id !== id && v.parts[p.id] && v.parts[p.id].at > P.at).map(p => p.sign.d)).map(d => `<path d="${d}"/>`).join('');
+}
+const cut = (id, hide) => `<mask id="${id}" maskUnits="userSpaceOnUse" x="-3000" y="-500" width="5000" height="3500"><rect x="-3000" y="-500" width="5000" height="3500" fill="#fff" stroke="none"/><g fill="#000" stroke="#000">${hide}</g></mask>`;
+// sel: the picked building (a plot id, or 'e' + area); hop: it was just tapped
+export function live(v, sel, hop) {
+  const foot = id => { const t = v.depth[v.parts[id].at]; return `transform-origin:${t.x}px ${t.y + 8}px`; }, P = v.parts[sel];
+  let art = '', ring = '';
+  if (P && hop) art = `${cut('hopcut', inFront(v, sel))}<g mask="url(#hopcut)"><g class="hop" style="${foot(sel)}">${opsSvg(P.turn ? P.ops.filter(o => !P.turn.ops.includes(o)) : P.ops)}</g></g>`;
+  Object.keys(v.parts).forEach(id => {
+    const { turn, ops } = v.parts[id], go = hop && id === sel; if (!turn) return;
+    const over = ops.slice(ops.indexOf(turn.ops[turn.ops.length - 1]) + 2); // drawn after the sails and their hub
+    art += `${cut('cut' + id, inFront(v, id) + over.map(shape).join(''))}<g mask="url(#cut${id})"><g${go ? ` class="hop stay" style="${foot(id)}"` : ''}><g${go ? ' class="turn"' : ''} style="transform-origin:${turn.x}px ${turn.y}px">${opsSvg(turn.ops.concat({ st: 'k', d: turn.hub }))}</g></g></g>`;
+  });
+  if (P) {
+    const own = plain(P.ops), sails = P.turn ? P.turn.ops : [], line = ops => ops.map(shape).join('');
+    const pair = ops => `<g stroke="${INK}" stroke-width="10">${line(ops)}</g><g stroke="${YELLOW}" stroke-width="7">${line(ops)}</g>`;
+    ring = `${cut('ringcut', own.map(shape).join('') + inFront(v, sel))}<g class="ring1${hop ? ' hop stay' : ''}" style="${foot(sel)}" fill="none"><g mask="url(#ringcut)">${sails.length ? `<g${hop ? ' class="late"' : ''}>${pair(sails)}</g>` : ''}${pair(own.filter(o => !sails.includes(o)))}</g></g>`;
   }
-  return best;
+  return { art, ring };
 }
 // Melbourne's sunrise and sunset for a date, in minutes on its own clock (daylight saving from the first Sunday of
 // October to the first Sunday of April): the NOAA approximation, close to a minute or two

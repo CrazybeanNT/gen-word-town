@@ -15,7 +15,11 @@ export const WAVE = '<svg width="36" height="22" viewBox="0 0 32 20" fill="none"
 // font size that keeps a word on one line in a stamp about this wide (Bricolage 800 averages ~0.62em a letter)
 export const fit = (w, max, width) => Math.max(18, Math.min(max, Math.floor(width / (String(w).length * 0.62))));
 const TABS = [['home', 'bolt', 'Practice'], ['town', 'town', 'Village'], ['bank', 'book', 'Words'], ['stats', 'bars', 'Stats']];
-export const nav = cur => `<nav class="main" aria-label="Main">${TABS.map(([id, i, l]) => `<button data-act="tab" data-to="${id}"${id === cur ? ' aria-current="page"' : ''}>${ic(i)}${l}</button>`).join('')}</nav>`;
+let tabWas = -1; // the tab the blue box slides from
+export function nav(cur) {
+  const n = TABS.findIndex(t => t[0] === cur), from = tabWas < 0 ? n : tabWas; tabWas = n;
+  return `<nav class="main" aria-label="Main">${TABS.map(([id, i, l]) => `<button data-act="tab" data-to="${id}"${id === cur ? ` class="slide${from === n ? '' : ' go'}" style="--n:${from - n}" aria-current="page"` : ''}>${ic(i)}<span>${l}</span></button>`).join('')}</nav>`;
+}
 export const hear = (w, ex, label) => `<button class="btn sq" data-act="hear" data-w="${esc(w)}"${ex ? ' data-ex="1"' : ''} aria-label="${esc(label)}">${ic('sound')}</button>`;
 export const autoBtn = on => `<button class="btn${on ? ' on blue' : ''}" data-act="auto" aria-pressed="${on}" aria-label="Play the word automatically" style="flex-shrink:0;height:44px;padding:0 12px;font-size:14px">Auto</button>`;
 export const bar = (pct, cls = '') => `<div class="bar ${cls}"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>`;
@@ -27,7 +31,7 @@ export function markRoot(w, form) {
 // a family note that only repeats the family's name ("phone · sound, voice", "From Greek phone, sound, voice") is left out
 const tokens = s => s.toLowerCase().match(/[\p{L}]+/gu) || [];
 export const noteAdds = g => { const known = new Set([...tokens(g.name), 'from', 'greek', 'latin', 'and', 'or', 'to', 'the', 'a', 'of']); return tokens(g.note).some(t => !known.has(t)); };
-export function sheet({ ok, title, word, group, fake, act = 'next', note = '', chip = word && word.root }) {
+export function sheet({ ok, title, word, group, fake, act = 'next', note = '', yay = ok, chip = word && word.root }) {
   const parts = word && word.parts;
   const hook = !ok && !fake && word.hook; // on a miss the hook takes the example's and Root's place, so the card stays short
   const body = fake ? `<div style="font-size:16px;line-height:23px"><b style="font-weight:800">${esc(fake)}</b> · not a real word</div>` : `
@@ -35,6 +39,6 @@ export function sheet({ ok, title, word, group, fake, act = 'next', note = '', c
     ${hook ? '' : `<div class="row"><div class="grow muted" style="font-size:14px;line-height:20px">“${esc(word.ex)}”</div>${hear(word.w, true, 'Hear the example')}</div>
     ${parts ? `<div class="root">${chip ? `<div class="lbl">Root · ${esc(chip)}</div>` : ''}<div style="line-height:19px">${esc(word.parts)}</div></div>` : group ? `<div class="root"><div class="lbl">Root · ${esc(group.name)}</div>${noteAdds(group) ? `<div>${esc(group.note)}</div>` : ''}</div>` : ''}`}`;
   return `<div class="sheet" role="dialog" aria-label="${esc(title)}">
-    <div class="res ${ok ? 'ok' : 'no'}">${ic(ok ? 'check' : 'x')}${esc(title)}</div>${hook ? `<div class="root hook" style="background:#FFF1B8"><div class="lbl">Memory hook</div><div style="font-size:16px;line-height:22px;font-weight:700">${esc(hook)}</div></div>` : ''}${note}${body}
+    <div class="res ${ok ? 'ok' : 'no'}">${yay ? `<span class="yay">${ic('check')}</span>` : ic(ok ? 'check' : 'x')}${esc(title)}</div>${hook ? `<div class="root hook" style="background:#FFF1B8"><div class="lbl">Memory hook</div><div style="font-size:16px;line-height:22px;font-weight:700">${esc(hook)}</div></div>` : ''}${note}${body}
   </div><div class="pin"><button class="btn big blue" data-act="${act}">Continue</button></div>`;
 }

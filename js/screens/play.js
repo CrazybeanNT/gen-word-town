@@ -1,13 +1,13 @@
-import { esc, ic, bar, hear, sheet, fit, autoBtn, WAVE } from '../ui.js?v=41';
-import { buildQuestion, answerItem, finish } from '../session.js?v=41';
-import { settle } from '../epic.js?v=41';
-import { Grade } from '../scheduler.js?v=41';
-import { prefetch, play, stop } from '../audio.js?v=41';
-import { familyLandmarkPicture } from '../art.js?v=41';
-import { buildingInfo, isOpen } from '../village.js?v=41';
-import { bname } from '../map.js?v=41';
-import { rootParts } from '../seals.js?v=41';
-import { C } from '../constants.js?v=41';
+import { esc, ic, bar, hear, sheet, fit, autoBtn, WAVE } from '../ui.js?v=42';
+import { buildQuestion, answerItem, finish } from '../session.js?v=42';
+import { settle } from '../epic.js?v=42';
+import { Grade } from '../scheduler.js?v=42';
+import { prefetch, play, stop } from '../audio.js?v=42';
+import { familyLandmarkPicture } from '../art.js?v=42';
+import { buildingInfo, isOpen } from '../village.js?v=42';
+import { bname } from '../map.js?v=42';
+import { rootParts } from '../seals.js?v=42';
+import { C } from '../constants.js?v=42';
 const chipFirst = q => C.ROOT_CHIP !== 'after' || !q.clue; // a question saved before clues always shows its root
 const fetched = new WeakSet(); // runs whose audio is loading; a run restored after a reload is a new object, so it loads again
 function item(ctx) {
@@ -24,7 +24,7 @@ function item(ctx) {
 const top = (run, right) => `<div class="top"><button class="btn sq" data-act="quit" aria-label="End session">${ic('x')}</button>${bar(run.i / run.items.length * 100)}${run.boss ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px;background:var(--wrong);color:var(--paper)">Boss</div>' : run.repair ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px">Repair</div>' : run.epic != null ? '<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px;background:var(--blue);color:var(--paper)">Epic</div>' : ''}${right}</div>`;
 const pts = run => `<div class="pts">${run.pts} pts</div>`;
 const fb = (ctx, it, ok, title) => it.type === 'realfake' && !it.real ? sheet({ ok, title, fake: it.w }) :
-  sheet({ ok, title, word: ctx.data.byW[it.w], group: ctx.data.groupById[ctx.data.byW[it.w].group], note: bldNote(ctx, it),
+  sheet({ ok, title, word: ctx.data.byW[it.w], group: ctx.data.groupById[ctx.data.byW[it.w].group], note: bldNote(ctx, it), yay: ok && !it.pick,
     ...(it.type === 'root' && it.q.clue && chipFirst(it.q) ? { chip: '' } : {}) }); // that question already showed the root
 function bldNote(ctx, it) {
   const { data } = ctx, g = data.byW[it.w].group;
@@ -99,7 +99,7 @@ function choose(ctx, run, it, w) {
   const blank = `<span style="display:inline-block;min-width:116px;padding:0 10px;border:2px ${done ? 'solid' : 'dashed'} var(--ink);border-radius:14px;background:${!done ? 'var(--g)' : it.ok ? 'var(--right)' : 'var(--wrong)'};color:${done ? 'var(--paper)' : 'var(--ink)'};line-height:30px;font-weight:800;text-align:center;transform:rotate(${done ? '-2deg' : '0deg'})">${done ? esc(it.pick) : '&nbsp;'}</span>`;
   const opts = q.opts.map((o, i) => {
     if (done && !o.ok && o.w !== it.pick) return '';
-    const cls = done && o.ok ? 'good' : done && o.w === it.pick ? 'bad' : '';
+    const cls = done && o.ok ? (it.ok ? 'good yay' : 'good') : done && o.w === it.pick ? 'bad' : '';
     return `<button class="tile ${cls}${done ? ' flat' : ''}" data-act="opt" data-i="${i}"><span class="w">${esc(listen && !done ? o.m : o.w)}</span>${done ? `<span class="m">${esc(o.m)}</span>` : ''}</button>`;
   }).join('');
   return `<div class="scr${done ? ' g12 scroll' : ''}">${top(run, `<div class="chip" style="padding:4px 12px;font-size:15px;line-height:22px">Level ${w.lvl}</div>`)}
