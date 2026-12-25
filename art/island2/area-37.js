@@ -72,7 +72,7 @@ def('hypnos', 'four-poster inn', grow([0.85, 0.95, 1, 1], function (g, T, R, lit
     mansard(g, 0, -H - 3, au + 1.5, av + 1.5, 0.01, 7, R, 0);
     [[-4, BLUE], [0, PAPER], [4, RED]].forEach(function (q) { top(g, q[0], -H - 9 + q[0] * K, 2.2, 4, 1, q[1]); });
   }
-  if (T > 3) { g.q = 2; add(g, YELLOW, P(g, ['M', 22, -H - 22, 'Q', 31, -H - 16, 22, -H - 8, 'Q', 26, -H - 15, 22, -H - 22, 'z'])); star(g, YELLOW, 10, -H - 22, 3.2, 1.4, 5); star(g, YELLOW, 32, -H - 4, 2.6, 1.2, 5); g.q = 0; }
+  if (T > 3) { g.q = 2; add(g, YELLOW, P(g, ['M', 20, -H - 26, 'Q', 38, -H - 17, 20, -H - 6, 'Q', 27, -H - 16, 20, -H - 26, 'z']));  g.q = 0; }
 }));
 
 def('physis', 'treehouse', grow([0.85, 0.92, 1, 1], function (g, T, R, lit) {

@@ -30,26 +30,32 @@ def('thesis', 'shelf tower', grow([1, 1, 1, 1], function (g, T, R, lit) {
   g.q = 0;
 }));
 
-def('agog', 'schoolhouse', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
-  var au = [13, 14, 14, 15][T - 1], av = 8, h = [11, 12, 13, 14][T - 1], rh = 9, cx = -3, cy = -5, b = [cx, cy, au, av], c = cor(cx, cy, au, av), i;
+def('agog', 'schoolhouse', grow([1, 1, 1, 1], function (g, T, R, lit) {
+  var au = 14, av = 8, h = [20, 20, 21, 22][T - 1], rh = 7, cx = -1, cy = -4, b = [cx, cy, au, av], c = cor(cx, cy, au, av), ph = h + [5, 8, 10, 12][T - 1], i, s = '';
   function bell(x, y) { g.q = 2; add(g, YELLOW, P(g, ['M', x - 3, y, 'Q', x - 2.6, y - 6, x, y - 6.5, 'Q', x + 2.6, y - 6, x + 3, y, 'z'])); add(g, 'k', el(g, x, y + 0.8, 1.1, 1.1)); g.q = 0; }
-  if (T > 1) { // the belfry stands behind the hall and over it
-    var tx = cx - au + 4, ty = cy - (au - 4) * K - 3, th = h + rh + (T > 2 ? 15 : 9), tb = cor(tx, ty, 5, 5);
-    box(g, tx, ty, 5, 5, th, PAPER); add(g, 'k', lq(g, tb, 2, 8, th - 10, th - 2)); bell(tb.Lx + 5, tb.Ly + 5 * K - th + 9.5); hip(g, tx, ty, 5, 5, th, T > 2 ? 12 : 8, R, 1.5);
+  function pencil(x, y, col) { // the end posts are giant pencils, points up
+    add(g, col, pg(g, [x - 4.2, y - 1, x, y + 1.2, x + 4.2, y - 1, x + 4.2, y - ph, x - 4.2, y - ph])); kind(g, 'w'); ln(g, [x, y, x, y - ph + 1]);
+    add(g, '#F3D9A8', pg(g, [x - 4.2, y - ph, x - 2.1, y - ph + 1.5, x, y - ph, x + 2.1, y - ph + 1.5, x + 4.2, y - ph, x, y - ph - 13])); add(g, 'k', pg(g, [x - 1.8, y - ph - 7.5, x + 1.8, y - ph - 7.5, x, y - ph - 13]));
   }
-  box(g, cx, cy, au, av, h, PAPER);
-  for (i = 0; i < 3; i++) wl(g, b, 0.2 + i * 0.3, 3, 3.6, h - 5.5, lit);
-  wr(g, b, 0.5, 0, 5.5, 9);
+  if (T > 1) { // the belfry stands behind the hall and over it
+    var tx = cx - 1, ty = cy - 11, th = h + rh + (T > 2 ? 16 : 10), tb = cor(tx, ty, 5, 5);
+    box(g, tx, ty, 5, 5, th, PAPER); add(g, 'k', lq(g, tb, 2, 8, th - 10, th - 2)); bell(tb.Lx + 5, tb.Ly + 5 * K - th + 9.5); hip(g, tx, ty, 5, 5, th, 8, R, 1.5);
+  }
+  box(g, cx, cy, au, av, h, PAPER); wr(g, b, 0.5, 0, 6, 10);
   gable(g, cx, cy, au, av, h, rh, R, PAPER, 1.5);
+  add(g, DIRT, lq(g, c, 5.5, 26, 1, h - 2)); add(g, '#2F5D4A', lq(g, c, 7, 24.5, 3, h - 4)); // the long wall is the blackboard
+  function bd(d, z) { return [c.Lx + d, c.Ly + d * K - z]; }
+  add(g, 'p', pg(g, bd(9, 5).concat(bd(9, 9.5), bd(11.5, 13), bd(14, 9.5), bd(14, 5))) + pg(g, bd(16.5, 12).concat(bd(22.5, 12), bd(22.5, 10.4), bd(16.5, 10.4))) + pg(g, bd(16.5, 7.5).concat(bd(21, 7.5), bd(21, 5.9), bd(16.5, 5.9)))); // a chalk house and two chalk lines
   if (T < 2) { // a bell cot on the ridge
-    var x = cx + au - 5, y = cy + (au - 5) * K - h - rh;
+    var x = cx, y = cy - h - rh;
     ln(g, [x - 4.5, y - 2, x - 4.5, y - 11]); ln(g, [x + 4.5, y + 2.5, x + 4.5, y - 11]); bell(x, y - 2.5); add(g, R, pg(g, [x - 7.5, y - 10.5, x + 7.5, y - 10.5, x, y - 17])); kind(g, 'r');
   }
-  if (T > 2) cab(g, cx - 6 - av - 3, cy + (av + 3 - 6) * K, 5, 4, h - 3, R, lit, 'h', 6); // a wing for the little ones
-  var dx = c.Fx + av, dy = c.Fy - av * K, s = '';
-  for (i = 1; i < 5; i++) s += el(g, dx + i * 4.4, dy + i * 4.4 * K + (i % 2 ? 2 : -1.6), 2, 1.2); // small feet, all led the same way
-  g.q = 1; add(g, 'k', s); g.q = 0;
-  if (T > 3) { pflag(g, c.Fx - 4, c.Fy + 5, 30, RED); person(lift2(g, c.Fx - 9, c.Fy + 9), BLUE); lift2(g, 9 - c.Fx, -c.Fy - 9); crowd(g, [c.Fx - 15, c.Fy + 5, c.Fx - 20, c.Fy + 2], YELLOW); }
+  pencil(c.Lx, c.Ly, RED); pencil(c.Rx, c.Ry, BLUE);
+  for (i = 1; i < 4; i++) s += el(g, c.Fx + av + 3 + i * 4, c.Fy - av * K + (3 + i * 4) * K + (i % 2 ? 2 : -1.6), 2, 1.2); // small feet, all led the same way
+  g.q = 1; add(g, 'k', s);
+  if (T > 2) { [[-14, 9], [-6, 13]].slice(0, T - 1).forEach(function (q) { box(g, q[0], q[1], 3.5, 2, 3.5, DIRT); top(g, q[0], q[1], 3.5, 2, 3.5, DIRT); }); } // desks set out for a lesson
+  g.q = 0;
+  if (T > 3) { pflag(g, 14, 15, 26, RED); person(lift2(g, 8, 17), BLUE); lift2(g, -8, -17); }
 }));
 
 def('pher', 'ferris wheel', grow([1, 1, 1, 1], function (g, T, R, lit) {

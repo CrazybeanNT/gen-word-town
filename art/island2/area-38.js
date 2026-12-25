@@ -93,19 +93,25 @@ def('autos', 'robot house', grow([1, 1.04, 1.08, 1.05], function (g, T, R, lit) 
   arm(1, T > 1);
 }));
 
-def('homos', 'odd-one-out row', grow([1.05, 1.05, 1.08, 1.05], function (g, T, R, lit) {
-  var n = [4, 5, 6, 6][T - 1], odd = [2, 1, 4, 2][T - 1], L = [21, 22, 23, 23][T - 1], st = 2 * L / n, a = st / 2 - 0.5, av = 6.5, i, drs = '';
+def('homos', 'odd-one-out row', grow([1.05, 1.05, 1.05, 1.05], function (g, T, R, lit) {
+  var n = [4, 5, 5, 5][T - 1], odd = [2, 1, 3, 2][T - 1], L = 22, st = 2 * L / n, a = st / 2 - 1.1, av = 6, h = T > 2 ? 16 : 10, i, drs = '';
   for (i = 0; i < n; i++) {
-    var u = -L + st * (i + 0.5), x = u + 3, y = u * K - 4, b = [x, y, a, av];
-    if (i === odd) { // the one that will not match
-      var r = Math.min(a + 0.8, 5.5), th = T > 3 ? 24 : 19;
-      cyl(g, x, y, r, r, th, BLUE); drs += pg(g, [x - 1.7, y + r * K, x + 1.7, y + r * K, x + 1.7, y - 6, x - 1.7, y - 6]);
-      if (T > 1) { var w = el(g, x, y - 12, 1.8, 2.1); add(g, PAPER, w); if (lit) g.lit += w; }
-      if (T > 3) band(g, x, y - 17, r, r, 2.5, PAPER);
-      cone(g, x, y, r + 1.6, th, 10, R === RED ? PAPER : RED); if (T > 2) { g.q = 2; ln(g, [x, y - th - 10, x, y - th - 17]); add(g, BLUE, pg(g, [x, y - th - 17, x + 6.5, y - th - 15, x, y - th - 13])); g.q = 0; }
-    } else {
-      box(g, x, y, a, av, 10, PAPER); drs += lq(g, cor(x, y, a, av), a - 1.6, a + 1.6, 0, 6); if (T > 1 && (i === n - 1 || i === odd - 1)) wr(g, b, 0.5, 4, 3.6, 3.6, lit);
-      hip(g, x, y, a, av, 10, 8, R, 1);
+    var u0 = -L + st * (i + 0.5), x = u0 + 2, y = u0 * K - 3;
+    function p(u, v, z) { return [x + u - v, y + (u + v) * K - z]; }
+    if (i === odd) { // the one that will not match: round, blue and twice the height
+      var r = 5.6, th = h + 13;
+      cyl(g, x, y, r, r, th, BLUE); drs += pg(g, [x - 2, y + r * K, x + 2, y + r * K, x + 2, y - 5, x - 2, y - 5]);
+      var w = el(g, x, y - 13, 2.4, 2.6) + (T > 2 ? el(g, x, y - 21, 2.4, 2.6) : ''); add(g, YELLOW, w); if (lit) g.lit += w;
+      dome(g, x, y, r + 1.4, th, R === RED ? PAPER : RED); g.q = 2; ln(g, [x, y - th - 6, x, y - th - 13]);
+      if (T > 1) add(g, BLUE, pg(g, [x, y - th - 14, x + 7, y - th - 11.5, x, y - th - 9])); else add(g, YELLOW, el(g, x, y - th - 13, 1.8, 1.8));
+      g.q = 0;
+    } else { // the same front, door and gable every time
+      add(g, PAPER, pg(g, p(a, av, 0).concat(p(a, -av, 0), p(a, -av, h), p(a, av, h)))); kind(g, 'w');
+      add(g, 'sh', pg(g, p(a, av, 0).concat(p(a, -av, 0), p(a, -av, h), p(a, av, h))));
+      add(g, R, pg(g, p(a + 1, av + 1, h - 1.5).concat(p(a + 1, -av - 1, h - 1.5), p(0, -av - 1, h + 8), p(0, av + 1, h + 8)))); kind(g, 'r');
+      add(g, PAPER, pg(g, p(-a, av, 0).concat(p(a, av, 0), p(a, av, h), p(0, av, h + 7), p(-a, av, h)))); kind(g, 'w');
+      drs += pg(g, p(-1.6, av, 0).concat(p(1.6, av, 0), p(1.6, av, 6.5), p(-1.6, av, 6.5)));
+      if (T > 2) { var q = pg(g, p(-1.6, av, 10).concat(p(1.6, av, 10), p(1.6, av, 14), p(-1.6, av, 14))); drs += q; if (lit) g.lit += q; } // a second floor, on all of them
     }
   }
   add(g, 'k', drs); // every door alike

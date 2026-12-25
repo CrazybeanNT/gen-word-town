@@ -24,16 +24,18 @@ def('nautical', 'wheelhouse', grow([1.05, 1.1, 1.12, 1.1], function (g, T, R, li
   }
 }));
 
-def('building', 'folly', grow([1.05, 1.08, 1.1, 1.1], function (g, T, R, lit) {
-  var au = 11, av = 7, h = [13, 16, 17, 18][T - 1], ch = [13, 17, 19, 22][T - 1], c = cor(0, 0, au, av), STONE = '#B9B4AE', cx = -6, cy = -6 * K - h, dx = 5.5, dy = 5.5 * K - h;
-  box(g, 0, 0, au, av, h, PAPER); archL(g, c, au - 4.5, au + 4.5, h * 0.42); // an arch below
-  if (T > 2) { var rx = c.Fx + av, ry = c.Fy - av * K - h * 0.55, w = el(g, rx, ry, 3.4, 4); add(g, BLUE, w); if (lit) g.lit += w; add(g, 'ln', pl(g, [rx - 3.4, ry + 1.8, rx + 3.4, ry - 1.8]) + pl(g, [rx, ry - 4, rx, ry + 4])); } // a rose window
-  top(g, 0, 0, au, av, h, STONE);
-  if (T > 3) { g.q = 2; [[c.Lx, c.Ly - h, -1], [c.Fx, c.Fy - h, -0.2]].forEach(function (q) { add(g, STONE, pg(g, [q[0] + 1, q[1] + 1, q[0] + q[2] * 6 - 3, q[1] + 4.5, q[0] + q[2] * 6 - 4, q[1] + 2, q[0] - 1, q[1] + 3.5])); }); g.q = 0; } // gargoyles
-  cyl(g, cx, cy, 3.8, 3.4, ch, PAPER); ln(g, [cx - 0.6, cy + 1.5, cx - 0.5, cy - ch + 2]); // a column, with a spire on it
-  box(g, cx, cy - ch, 4.6, 4.6, 2, STONE); top(g, cx, cy - ch, 4.6, 4.6, 2, STONE); cone(g, cx, cy - ch - 2, 4, 0, T > 3 ? 13 : 9, R);
-  cyl(g, dx, dy, 5.5, 5.5, 4, PAPER); dome(g, dx, dy, 5.5, 4, BLUE); g.q = 2; ln(g, [dx, dy - 9.5, dx, dy - 14]); add(g, YELLOW, el(g, dx, dy - 15, 1.6, 1.6)); g.q = 0; // and a dome beside it
-  if (T > 1) { g.q = 1; box(g, c.Lx + au - 4, c.Ly + au * K + 4, 6.5, 2, 1.6, STONE); top(g, c.Lx + au - 4, c.Ly + au * K + 4, 6.5, 2, 1.6, STONE); g.q = 0; } // a step up to it
+def('building', 'folly', grow([1.05, 1.05, 1.05, 1], function (g, T, R, lit) {
+  var au = 11, av = 8, h = [13, 14, 16, 17][T - 1], ph = [11, 13, 14, 16][T - 1], c = cor(0, 0, au, av), STONE = '#B9B4AE', z = h + 2;
+  function col(u, v) { cyl(g, u - v, (u + v) * K - z, 1.9, 1.7, ph, PAPER); }
+  if (T > 3) { cyl(g, -21, -4, 5, 5, 27, STONE); cwin(g, -21, -4, 5, 15, 2.5, 3, 5, lit); cone(g, -21, -4, 6.5, 27, 11, YELLOW); } // a castle turret, for no reason
+  box(g, 0, 0, au, av, h, '#C8553D'); archL(g, c, au - 5, au + 5, h * 0.45); // a brick arch
+  if (T > 2) { var rx = c.Fx + av, ry = c.Fy - av * K - h * 0.5, w = el(g, rx, ry, 3.8, 4.4); add(g, YELLOW, w); if (lit) g.lit += w; add(g, 'ln', pl(g, [rx - 3.4, ry + 1.8, rx + 3.4, ry - 1.8]) + pl(g, [rx, ry - 4, rx, ry + 4])); } // a rose window
+  box(g, 0, -h, au + 1.5, av + 1.5, 2, STONE); top(g, 0, -h, au + 1.5, av + 1.5, 2, STONE);
+  col(-9, -6); col(-9, 6); if (T > 1) col(0, 6); col(9, -6); col(9, 6); // a temple stood on the arch
+  z += ph; box(g, 0, -z, au, av, 2, PAPER); gable(g, 0, -z, au, av, 2, 8, R, PAPER, 1.2);
+  z += 6; cyl(g, 0, -z, 5.5, 5.5, 7, YELLOW); if (T > 1) cwin(g, 0, -z, 5.5, 1.5, 2, 2.4, 4, lit); // a drum and dome stood on the temple
+  dome(g, 0, -z, 6.5, 7, TREE); cone(g, 0, -z - 12, 2.6, 0, T > 2 ? 15 : 10, RED); // and a spire on the dome
+  if (T > 1) { g.q = 1; [[4, 2.8], [7, 1.4]].forEach(function (q) { box(g, -av - q[0] + 1, (av + q[0] - 1) * K, 6.5, 1.6, q[1], STONE); top(g, -av - q[0] + 1, (av + q[0] - 1) * K, 6.5, 1.6, q[1], STONE); }); g.q = 0; } // steps up to it
   if (T > 2) { var fx = c.Rx - 3, fy = c.Ry + 2.5; box(g, fx + 8, fy + 1, 2.2, 2.2, h * 0.5, STONE); top(g, fx + 8, fy + 1, 2.2, 2.2, h * 0.5, STONE); add(g, STONE, pg(g, [fx + 6, fy + 1 - h * 0.5, fx + 9, fy - h * 0.5, fx + 0.5, fy - h + 3, fx - 1, fy - h + 6])); kind(g, 'w'); } // a flying buttress it does not need
 }));
 
