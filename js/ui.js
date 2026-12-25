@@ -1,4 +1,4 @@
-import { vary } from './fx.js?v=52';
+import { vary } from './fx.js?v=53';
 export const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const P = {
   x: 'M6 6l12 12M18 6L6 18', back: 'M14.5 6l-6 6 6 6', bolt: 'M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z',
@@ -18,7 +18,7 @@ export const fit = (w, max, width) => Math.max(18, Math.min(max, Math.floor(widt
 // the strip behind the phone's clock takes the page's own background (iOS 26 passes over theme-color, others read it): the map's colour on the village, yellow elsewhere
 export function edge(color = '') {
   const D = document, m = D.querySelector('meta[name=theme-color]');
-  D.documentElement.style.background = D.body.style.background = color; D.documentElement.style.setProperty('--edge', color);
+  D.documentElement.style.background = D.body.style.background = color;
   if (m) m.content = color || '#FFC72C';
 }
 const TABS = [['town', 'town', 'Village'], ['bank', 'book', 'Words'], ['stats', 'bars', 'Stats']];

@@ -1999,7 +1999,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       const at = h => Mp.strip(Mp.light(h * 60).top);
       assert.strictEqual(at(12), Art.WATER.toLowerCase()); assert.notStrictEqual(at(12), at(23));
       for (let h = 0; h < 24; h += 0.5) assert.ok((lum(at(h)) + 0.05) / 0.05 >= 4.5, h + ' ' + at(h));
-      U.edge(at(23)); assert.deepStrictEqual([html.style.background, body.style.background, html.style['--edge'], meta.content], Array(4).fill(at(23)));
+      U.edge(at(23)); assert.deepStrictEqual([html.style.background, body.style.background, meta.content], Array(3).fill(at(23)));
       U.edge(); assert.deepStrictEqual([html.style.background, body.style.background, meta.content], ['', '', '#FFC72C']);
     } finally { globalThis.document = was; }
     const main = fs.readFileSync(path.join(__dirname, '../js/main.js'), 'utf8'); assert.ok(/app\.innerHTML = S\.render\(ctx, ctx\.p\);\s+if \(ctx\.screen !== 'town'\) edge\(\);/.test(main), 'in the same step as the screen');
