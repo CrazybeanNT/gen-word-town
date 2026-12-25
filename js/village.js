@@ -1,6 +1,6 @@
-import { C } from './constants.js?v=38';
-import { status } from './scheduler.js?v=38';
-import { CELLS } from './art.js?v=38';
+import { C } from './constants.js?v=39';
+import { status } from './scheduler.js?v=39';
+import { CELLS } from './art.js?v=39';
 export function levelOf(mastered, size) { return size ? Math.round(C.LEVELS * mastered / size) : 0; }
 export function buildingInfo(state, data, gid, today) {
   const ws = data.byGroup[gid] || [];

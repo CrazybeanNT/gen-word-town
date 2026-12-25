@@ -1,13 +1,13 @@
-import { esc, ic, bar, hear, sheet, fit, autoBtn, WAVE } from '../ui.js?v=38';
-import { buildQuestion, answerItem, finish } from '../session.js?v=38';
-import { settle } from '../epic.js?v=38';
-import { Grade } from '../scheduler.js?v=38';
-import { prefetch, play, stop } from '../audio.js?v=38';
-import { familyLandmarkPicture } from '../art.js?v=38';
-import { buildingInfo, isOpen } from '../village.js?v=38';
-import { bname } from '../map.js?v=38';
-import { rootParts } from '../seals.js?v=38';
-import { C } from '../constants.js?v=38';
+import { esc, ic, bar, hear, sheet, fit, autoBtn, WAVE } from '../ui.js?v=39';
+import { buildQuestion, answerItem, finish } from '../session.js?v=39';
+import { settle } from '../epic.js?v=39';
+import { Grade } from '../scheduler.js?v=39';
+import { prefetch, play, stop } from '../audio.js?v=39';
+import { familyLandmarkPicture } from '../art.js?v=39';
+import { buildingInfo, isOpen } from '../village.js?v=39';
+import { bname } from '../map.js?v=39';
+import { rootParts } from '../seals.js?v=39';
+import { C } from '../constants.js?v=39';
 const chipFirst = q => C.ROOT_CHIP !== 'after' || !q.clue; // a question saved before clues always shows its root
 const fetched = new WeakSet(); // runs whose audio is loading; a run restored after a reload is a new object, so it loads again
 function item(ctx) {
