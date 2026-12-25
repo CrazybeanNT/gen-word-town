@@ -1,6 +1,6 @@
-import { C } from './constants.js?v=58';
-import { status } from './scheduler.js?v=58';
-import { CELLS, AREAS } from './art.js?v=58';
+import { C } from './constants.js?v=59';
+import { status } from './scheduler.js?v=59';
+import { CELLS, AREAS } from './art.js?v=59';
 export const total = (state, data) => state.open.length > ISLE ? data.areas.length : ISLE;
 export const ISLE = 20, PORT = AREAS.findIndex(A => A.port); // areas to an island; where the second island is landed on
 export function levelOf(mastered, size) { return size ? Math.round(C.LEVELS * mastered / size) : 0; }

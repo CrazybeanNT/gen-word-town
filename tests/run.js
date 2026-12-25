@@ -1287,6 +1287,10 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.ok(show().includes('+3') && show().includes('>Today<') && !show().includes('7 days before'));
     st.days[T - 12] = { sessions: 1 }; assert.ok(!show().includes('7 days before'));
     st.days[T - 13] = { sessions: 1 }; assert.ok(show().includes('1 more than the 7 days before'));
+    const pages = () => show().split('scroll-snap-align').length - 1, dm = d => new Date(d * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).replace('Sept', 'Sep');
+    assert.strictEqual(pages(), 2); assert.ok(show().includes(`+2</span>`) && show().includes(`${dm(T - 13)} – ${dm(T - 7)}`) && show().includes(`>${dm(T - 9)}<`) && !show().includes(`>${dm(T - 6)}<`)); // older days are dates, the last 7 stay weekdays
+    st.days[T - 14] = { sessions: 1 }; assert.strictEqual(pages(), 3);
+    assert.ok(!St.render({ state: store.blank(), data, today: T }).includes('data-act="week"')); // a first week has nothing to scroll to
     assert.strictEqual(St.masteredWeek(store.blank(), data, T).sum, 0); assert.ok(St.render({ state: store.blank(), data, today: T }).includes('+0'));
     learn(st, data.words.slice(10, 13)); st.words[data.words[10].w].due = T + 1; st.words[data.words[11].w].due = T - 2; st.words[data.words[20].w] = { k: 1, due: T };
     assert.strictEqual(St.dueTomorrow(st, data, T), 2);
