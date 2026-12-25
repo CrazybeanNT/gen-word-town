@@ -4,7 +4,7 @@ import { C } from '../constants.js?v=36';
 import { scene, bname, epicName, AREAS } from '../map.js?v=36';
 import { EPICS } from '../art.js?v=36';
 import { status } from '../scheduler.js?v=36';
-import { choices, chooseArea, areaLevel } from '../village.js?v=36';
+import { isOpen, choices, chooseArea, areaLevel } from '../village.js?v=36';
 import { INK, PAPER, YELLOW, BLUE } from '../art.js?v=36';
 import { sealHtml, sealText } from './collection.js?v=36';
 import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js?v=36';
@@ -122,7 +122,8 @@ export const city = {
     const { state, data, today, reward: r } = ctx, a = r.area, rp = r.repair, ids = {}, fresh = {};
     data.areas.forEach((gs, i) => gs.forEach((g, k) => { ids[g] = i + '-' + k; }));
     r.levelUps.forEach(u => { fresh[ids[u.gid]] = 1; });
-    const built = byBuilding(r.mastered, data), added = {};
+    const shown = w => isOpen(state, data, data.byW[w].group), mended = r.mended.filter(shown), cracked = r.cracked.filter(shown), hidden = r.mastered.filter(w => !shown(w));
+    const built = byBuilding(r.mastered.filter(shown), data), added = {};
     built.forEach(x => { added[ids[x.gid]] = x.words.length; });
     const inArea = built.find(x => data.areaOf[x.gid] === a), jump = rp ? ids[rp.gid] : inArea ? ids[inArea.gid] : undefined, s = scene(state, data, today, { fresh, jump });
     const n = r.mastered.length, ar = s.vs.area(a), left = ar.left;
@@ -131,7 +132,7 @@ export const city = {
         ${count ? `<span style="flex-shrink:0;font-size:13px;font-weight:800" class="muted">${count}</span>` : ''}<span class="grow" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(words.join(' · '))}</span></div>`;
     const plot = gid => { const [ai, k] = ids[gid].split('-').map(Number), b = s.vs.b[ai][k], bn = bname(data, ai, k); return [bn[0].toUpperCase() + bn.slice(1), b.mastered + '/' + b.size]; };
     const rows = rp ? row(...plot(rp.gid), r.mended) + (rp.left.length ? row('Still broken', '', rp.left) : '') : built.slice(0, 4).map(x => row(...plot(x.gid), x.words)).join('') + (built.length > 4 ? `<div style="font-size:15px;line-height:20px;font-weight:800">+${built.length - 4} more</div>` : '')
-      + (r.mended.length ? row('Mended', '', r.mended) : '') + (r.cracked.length ? row('Cracked', '', r.cracked) : ''); // a session that only mended or cracked is not "no new buildings"
+      + (hidden.length ? row('In the fog', '', hidden) : '') + (mended.length ? row('Mended', '', mended) : '') + (cracked.length ? row('Cracked', '', cracked) : ''); // a session that only mended or cracked is not "no new buildings"
     const learning = data.words.filter(w => status(state.words[w.w]) === 'learning').length;
     return `<div class="scr g14 scroll">${rp ? head('Repair done · Word Town', rp.left.length ? (r.mended.length ? r.mended.length + ' mended' : 'Not mended yet') : 'Mended with gold') : head('Session done · Word Town', '+' + n + ' word' + (n === 1 ? '' : 's'))}
       <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
@@ -164,7 +165,7 @@ export const seal = {
     const { state, data } = ctx, g = data.groupById[p.seal], got = data.groups.filter(x => state.seals[x.id]).length - (ctx.unlockQueue || []).filter(x => x.seal).length; // seals still to show are not counted yet
     return `<div class="scr g14 scroll">${head('Root seal · ' + got + ' of ' + data.groups.length, 'Family complete')}
       <div class="card pad" style="flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
-        ${sealHtml(g, 180)}${sealText(g)}
+        ${sealHtml(g, 180)}${sealText(g, isOpen(state, data, g.id))}
         <div class="muted" style="font-size:14px;line-height:19px;font-weight:600">All ${(data.byGroup[g.id] || []).length} words in this family mastered</div>
         <span class="chip" style="font-size:15px;line-height:24px">+${C.SEAL_XP} XP</span></div>
       <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;

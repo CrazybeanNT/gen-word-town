@@ -1559,14 +1559,53 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       }
     }
   });
-  test('session: over a session of reviews due pauses new words until caught up; placement checks do not count', () => {
+  test('session: with over a session of reviews due, 2 new words still come, 1 past two sessions, within the daily cap; placement checks do not count', () => {
     const st = store.blank(), ws = data.words.slice(0, 60), set = (n, rec) => ws.slice(0, n).forEach(w => { st.words[w.w] = rec(); });
     const seen = () => ({ seen: 1, s: 2, f: { D: 5, S: 2, I: 2 }, last: T - 3, due: T - 1 });
-    set(15, seen); let p = S.plan(st, data, T, seeded(2)); assert.ok(!p.paused && p.counts.fresh > 0);
-    set(16, seen); p = S.plan(st, data, T, seeded(2)); assert.ok(p.paused && p.counts.fresh === 0 && p.counts.checks === 0);
-    assert.ok(p.items.filter(it => it.type !== 'realfake').length === 15 && p.items.every(it => it.type !== 'intro'));
+    const intros = p => p.items.filter(it => it.type === 'intro').length;
+    set(15, seen); let p = S.plan(st, data, T, seeded(2)); assert.ok(!p.behind && p.counts.fresh > 2);
+    for (const [n, fresh] of [[16, 2], [30, 2], [31, 1], [60, 1]]) {
+      set(n, seen); p = S.plan(st, data, T, seeded(2));
+      assert.deepStrictEqual([p.behind, p.counts.fresh, intros(p), p.counts.checks, p.items.filter(it => it.type !== 'realfake').length], [true, fresh, fresh, 0, 15]);
+      st.lastAcc = 0.5; assert.strictEqual(S.plan(st, data, T, seeded(2)).counts.fresh, fresh); st.lastAcc = null; // a bad session does not add any
+    }
+    assert.ok(Hm.render({ state: st, data, today: T }).includes('60 to review · 1 new'));
+    st.days[T] = { sessions: 5, fresh: C.NEW_PER_DAY - 1 }; assert.strictEqual(S.plan(st, data, T, seeded(2)).counts.fresh, 1);
+    st.days[T].fresh++; p = S.plan(st, data, T, seeded(2)); assert.deepStrictEqual([p.counts.fresh, intros(p)], [0, 0]);
     const kn = store.blank(); a0.slice(0, 30).forEach(w => { kn.words[w.w] = { k: 1, due: T }; });
-    p = S.plan(kn, data, T, seeded(2)); assert.ok(!p.paused && p.counts.fresh > 0);
+    p = S.plan(kn, data, T, seeded(2)); assert.ok(!p.behind && p.counts.fresh > 0);
+  });
+  const credited = () => { const st = store.blank(); data.words.forEach(w => { st.words[w.w] = { k: 1, due: T }; }); return st; };
+  test('session: words the placement test credited in unopened areas fill only the spare slots', () => {
+    const st = credited(), held = p => p.items.filter(it => it.type === 'gap' && st.words[it.w].k && !st.open.includes(data.areaOf[data.byW[it.w].group]));
+    assert.strictEqual(held(S.plan(st, data, T, seeded(2))).length, C.NEW_MAX - 2); // no new words exist, so their slots are spare
+    masterAll(st, areaWords(0));
+    const p = S.plan(st, data, T, seeded(2));
+    assert.deepStrictEqual([held(p).length, p.counts.checks], [13, 2]); // the planned checks stay
+    areaWords(0).slice(0, 16).forEach(w => { st.words[w.w].due = T; });
+    assert.strictEqual(held(S.plan(st, data, T, seeded(2))).length, 2); // behind: two credited words in place of new ones
+    const run = Bs.startBoss(st, data, T, seeded(2)); assert.ok(run.items.every(it => !st.words[it.w].k));
+  });
+  test('session: an early check is right = mastered, wrong = an ordinary word to learn, back the next day, nothing cracked', () => {
+    const st = credited(), w = areaWords(9)[0], u = areaWords(9)[1], run = S.startRun(st, data, T, seeded(2), [w, u].map(x => ({ w: x.w, type: 'gap' })));
+    S.answerItem(run, st, false); run.i++; S.answerItem(run, st, true); run.i++;
+    const r = st.words[w.w], res = S.finish(run, st, data, T);
+    assert.deepStrictEqual([sch.status(r), !!r.rl, r.due, r.s, res.cracked, sch.status(st.words[u.w])], ['learning', false, T + 1, 0, [], 'mastered']);
+    assert.deepStrictEqual([st.open, st.areasDone, V.buildingInfo(st, data, w.group, T).worn], [[0], 0, 0]);
+  });
+  test('fog: words practised before their area opens never show its name, building or picture line', () => {
+    const st = credited(), ws = data.byGroup[data.areas[9][0]], g = data.groupById[ws[0].group], secret = [Mp.AREAS[9].name, Mp.bname(data, 9, 0), g.pic];
+    const bare = html => secret.forEach(x => assert.ok(!html.toLowerCase().includes(x.toLowerCase()), x));
+    const play = (ok, day) => { const run = S.startRun(st, data, day, seeded(2), ws.map(w => ({ w: w.w, type: 'gap' }))), ctx = { state: st, data, today: day, run, save() {}, render() {}, go() {} }; let html = '';
+      for (; run.i < ws.length; run.i++) { Pl.render(ctx); Pl.act.opt(ctx, { i: run.items[run.i].q.opts.findIndex(o => o.ok === ok) }); html += Pl.render(ctx); }
+      run.items.length = ws.length; ctx.reward = S.finish(run, st, data, day); return html + Rw.city.render(ctx) + (ctx.reward.seals.length ? Rw.seal.render(ctx, { seal: g.id }) : '') + Col.render(ctx) + Tn.render(ctx, {}); };
+    const won = play(true, T); bare(won);
+    assert.ok(won.includes('In the fog') && won.includes(ws[0].w) && st.seals[g.id]);
+    const lost = play(false, T + 30); bare(lost); assert.ok(!/cracked/i.test(lost));
+    const back = play(true, T + 31); bare(back); assert.ok(!/mended/i.test(back));
+    st.words[ws[0].w] = {}; const intro = { state: st, data, today: T + 31, run: S.startRun(st, data, T + 31, seeded(2), [{ w: ws[0].w, type: 'intro' }]) };
+    const hidden = Pl.render(intro); bare(hidden);
+    st.open.push(9); assert.ok(Pl.render(intro).length > hidden.length); // open: the building shows
   });
   test('epics: the "?" plot opens only once every word in the area is mastered, not at the fog line, and never while a building is damaged', () => {
     const st = store.blank(); masterAll(st, a0.slice(0, 25)); V.updateAreas(st, data, T);

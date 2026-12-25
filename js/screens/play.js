@@ -4,7 +4,7 @@ import { settle } from '../epic.js?v=36';
 import { Grade } from '../scheduler.js?v=36';
 import { prefetch, play, stop } from '../audio.js?v=36';
 import { familyLandmarkPicture } from '../art.js?v=36';
-import { buildingInfo } from '../village.js?v=36';
+import { buildingInfo, isOpen } from '../village.js?v=36';
 import { bname } from '../map.js?v=36';
 import { rootParts } from '../seals.js?v=36';
 import { C } from '../constants.js?v=36';
@@ -27,15 +27,16 @@ const fb = (ctx, it, ok, title) => it.type === 'realfake' && !it.real ? sheet({ 
   sheet({ ok, title, word: ctx.data.byW[it.w], group: ctx.data.groupById[ctx.data.byW[it.w].group], note: bldNote(ctx, it),
     ...(it.type === 'root' && it.q.clue && chipFirst(it.q) ? { chip: '' } : {}) }); // that question already showed the root
 function bldNote(ctx, it) {
-  if (!it.bld) return '';
-  const { data } = ctx, g = data.byW[it.w].group, b = buildingInfo(ctx.state, data, g, ctx.run.today), a = data.areaOf[g], bn = bname(data, a, data.areas[a].indexOf(g));
+  const { data } = ctx, g = data.byW[it.w].group;
+  if (!it.bld || !isOpen(ctx.state, data, g)) return ''; // a building still in the fog stays a secret
+  const b = buildingInfo(ctx.state, data, g, ctx.run.today), a = data.areaOf[g], bn = bname(data, a, data.areas[a].indexOf(g));
   const t = { crack: `Your ${bn} cracked`, mend: b.worn ? `A crack in your ${bn} is mended · ${b.worn} left` : `Your ${bn} is mended with gold` }[it.bld]; // other broken words keep it damaged
   return `<div class="bld ${it.bld}">${familyLandmarkPicture(g, { lv: b.level, worn: b.worn, gold: b.gold, vb: '70 4 160 124' })}<div>${esc(t)}</div></div>`;
 }
 
 export function render(ctx) {
   const run = ctx.run, it = item(ctx), w = ctx.data.byW[it.w];
-  if (it.phase === 'intro') return intro(run, w, ctx.data.groupById[w.group], ctx.state.auto, buildingInfo(ctx.state, ctx.data, w.group, run.today).level > 0);
+  if (it.phase === 'intro') return intro(run, w, ctx.data.groupById[w.group], ctx.state.auto, isOpen(ctx.state, ctx.data, w.group) && buildingInfo(ctx.state, ctx.data, w.group, run.today).level > 0);
   if (it.type === 'intro' || it.type === 'quickfire' || it.type === 'realfake') return quick(ctx, run, it, w);
   if (it.type === 'pick') return pick(ctx, run, it, w);
   return choose(ctx, run, it, w);

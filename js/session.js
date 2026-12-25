@@ -1,6 +1,6 @@
 import { C } from './constants.js?v=36';
 import { status, grade, typeFor, isMastered } from './scheduler.js?v=36';
-import { levelMap, updateAreas, curArea, rankOf } from './village.js?v=36';
+import { levelMap, updateAreas, curArea, rankOf, isOpen } from './village.js?v=36';
 import { streak, earnFreezes } from './streak.js?v=36';
 import { quillLevel, shownLevel } from './quill.js?v=36';
 import { sessionXp, titleAt } from './xp.js?v=36';
@@ -26,12 +26,13 @@ export function newWords(state, data, n) {
 }
 
 export function plan(state, data, today, rnd = Math.random) {
-  const L = C.SESSION_LEN, due = [], checks = [], ahead = [];
+  const L = C.SESSION_LEN, due = [], checks = [], ahead = [], held = [];
   for (const w of data.words) {
     const r = state.words[w.w], st = status(r);
-    // placement-known words wait for their area to open, so the village builds outward from the open area
-    if (st === 'new' || (st === 'known' && !state.open.includes(data.areaOf[w.group]))) continue;
-    if (r.due <= today) due.push(w);
+    if (st === 'new') continue;
+    // placement-known words outside the open areas only fill spare slots, so the village still builds outward from the open area
+    if (st === 'known' && !isOpen(state, data, w.group)) held.push(w);
+    else if (r.due <= today) due.push(w);
     else if (st === 'mastered') checks.push(w);
     else if (st === 'learning') ahead.push(w);
   }
@@ -41,24 +42,27 @@ export function plan(state, data, today, rnd = Math.random) {
   // within an area, placement checks first: a pass masters the word at once
   due.sort((a, b) => area(a) - area(b) || (rec(b).k || 0) - (rec(a).k || 0) || rec(a).due - rec(b).due);
   checks.sort(by(w => rec(w).last));
+  held.sort(by(area));
   ahead.sort((a, b) => area(a) - area(b) || rec(a).due - rec(b).due);
   const left = Math.max(0, C.NEW_PER_DAY - ((state.days[today] || {}).fresh || 0));
-  const low = state.lastAcc !== null && state.lastAcc < C.LOW_ACC, paused = due.filter(w => rec(w).seen).length > L; // more reviews due than one session holds: no new words or early checks until caught up
-  const nNew = paused ? 0 : Math.min(left, low ? C.NEW_WHEN_LOW : Math.round(L * C.MIX.fresh));
-  const nCheck = paused ? 0 : Math.min(Math.round(L * C.MIX.check), checks.length), nDue = L - nNew - nCheck; // unused check slots go to due words
+  const low = state.lastAcc !== null && state.lastAcc < C.LOW_ACC, reviews = due.filter(w => rec(w).seen).length, behind = reviews > L; // more reviews due than one session holds: few new words and no early mastered checks until caught up
+  const nNew = Math.min(left, behind ? C.NEW_WHEN_BEHIND[reviews > 2 * L ? 1 : 0] : low ? C.NEW_WHEN_LOW : Math.round(L * C.MIX.fresh));
+  const nCheck = behind ? 0 : Math.min(Math.round(L * C.MIX.check), checks.length), nDue = L - nNew - nCheck; // unused check slots go to due words
   const d = due.slice(0, nDue);
-  const fresh = newWords(state, data, Math.min(left, low ? nNew : C.NEW_MAX, nNew + nDue - d.length)); // a struggling learner gets no top-up
+  const fresh = newWords(state, data, Math.min(left, low || behind ? nNew : C.NEW_MAX, nNew + nDue - d.length)); // a struggling learner gets no top-up
+  const early = held.slice(0, Math.max(0, L - d.length - fresh.length - nCheck));
+  d.push(...early, ...due.slice(d.length, L - fresh.length - early.length - nCheck));
   const c = checks.slice(0, L - d.length - fresh.length);
   const extra = ahead.slice(0, L - d.length - fresh.length - c.length);
-  const reviews = typed(state, shuffle([...d, ...c, ...extra], rnd), rnd);
-  const items = reviews.slice(), step = (reviews.length + fresh.length) / Math.max(1, fresh.length);
+  const asked = typed(state, shuffle([...d, ...c, ...extra], rnd), rnd);
+  const items = asked.slice(), step = (asked.length + fresh.length) / Math.max(1, fresh.length);
   fresh.forEach((w, i) => items.splice(Math.min(items.length, Math.floor(i * step) + 1), 0, { w: w.w, type: 'intro' }));
   if (items.length >= C.REALFAKE_MIN_LEN && data.fakes.length) {
     const seen = data.words.filter(w => status(rec(w)) !== 'new' && status(rec(w)) !== 'known');
     const real = seen.length && rnd() < 0.5;
     items.splice(3 + Math.floor(rnd() * (items.length - 3)), 0, { w: real ? pickOne(seen, rnd).w : pickOne(data.fakes, rnd), type: 'realfake', real: !!real });
   }
-  return { items, counts: { due: due.length, fresh: fresh.length, checks: c.length }, capped: !left, paused };
+  return { items, counts: { due: due.length, fresh: fresh.length, checks: c.length }, capped: !left, behind };
 }
 
 // Never offered as a wrong answer for w: a wrong answer that also fits would be unfair.

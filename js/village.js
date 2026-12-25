@@ -27,6 +27,7 @@ export function villageState(state, data, today) {
 // the area being built: the last one opened, or the last one finished while the next waits to be chosen
 export const curArea = state => state.open[Math.min(state.areasDone, state.open.length - 1)];
 export const rankOf = (state, a) => { const i = state.open.indexOf(a); return i < 0 ? state.open.length + a : i; };
+export const isOpen = (state, data, gid) => state.open.includes(data.areaOf[gid]);
 // so the first reward comes in about a week
 export const needOf = (a, words) => a === 0 ? Math.ceil(words / 2) : words;
 // state.open: the areas whose fog has lifted, in order; the first areasDone of them are complete. Fog never comes back.
