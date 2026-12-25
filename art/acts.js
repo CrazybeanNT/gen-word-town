@@ -70,6 +70,8 @@ function staged(fn, x, y, T, ops, holes) {
       if (o.clip) { var id = 'actc' + n; svg = '<clipPath id="' + id + '"><path d="' + pg(g, o.clip) + '"/></clipPath><g clip-path="url(#' + id + ')">' + svg + '</g>'; }
       R[o.back ? 'back' : 'front'] += svg;
     },
+    // there for the act: fades in as drawn, goes through the frames given, and ends as it began
+    s: function (ax, ay, fr, draw, o) { a.k(ax, ay, [[0, 0, 0, 0, 1, 1, 0], [8, 0, 0, 0, 1, 1, 1]].concat(fr, (o || {}).stay ? [[93, null, null, null, null, null, 1], [100, null, null, null, null, null, 0]] : [[93, 0, 0, 0, 1, 1, 1], [100, 0, 0, 0, 1, 1, 0]]), draw, o); },
     // steps out of a door by dx, dy, does its turn (frames between 30 and 70) and goes back in
     out: function (ax, ay, dx, dy, draw, turn, o) { a.k(ax, ay, [[0, 0, 0, 0, 1, 1, 0], [7, 0, 0, 0, 1, 1, 1], [26, dx, dy]].concat((turn || []).map(function (f) { return [f[0], dx + (f[1] || 0), dy + (f[2] || 0), f[3] || 0, f[4] == null ? 1 : f[4], f[5] == null ? 1 : f[5]]; }), [[74, dx, dy, 0, 1, 1], [93, 0, 0, 0, 1, 1, 1], [100, 0, 0, 0, 1, 1, 0]]), draw, o); },
     // up from behind an edge through ax, ay with slope k, by up, and down again
@@ -93,8 +95,8 @@ function staged(fn, x, y, T, ops, holes) {
     },
     // stays put, turning n times by deg about pin
     wag: function (ax, ay, deg, n, draw, o) { var fr = [[0, 0, 0, 0, 1, 1, 0], [8, 0, 0, 0, 1, 1, 1]], i; for (i = 0; i < n; i++) fr.push([n1(12 + 78 * (i + 0.5) / n), 0, 0, deg], [n1(12 + 78 * (i + 1) / n), 0, 0, 0]); a.k(ax, ay, fr.concat([[94, 0, 0, 0, 1, 1, 1], [100, 0, 0, 0, 1, 1, 0]]), draw, o); },
-    // there for the act, still
-    prop: function (ax, ay, draw, o) { a.k(ax, ay, [[0, 0, 0, 0, 1, 1, 0], [8, 0, 0, 0, 1, 1, 1], [93, 0, 0, 0, 1, 1, 1], [100, 0, 0, 0, 1, 1, 0]], draw, o); }
+    // there for the act, standing still
+    prop: function (ax, ay, draw, o) { a.s(ax, ay, [], draw, o); }
   };
   fn(a); R.css = css; return R;
 }

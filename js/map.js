@@ -1,7 +1,7 @@
-import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, ACTS, staged } from './art.js?v=49';
-import { villageState, ISLE } from './village.js?v=49';
-import { alive } from './streak.js?v=49';
-import { SAD, dust } from './fx.js?v=49';
+import { hamlet, opsSvg, W, H, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, ACTS, staged } from './art.js?v=50';
+import { villageState, ISLE } from './village.js?v=50';
+import { alive } from './streak.js?v=50';
+import { SAD, dust } from './fx.js?v=50';
 // Renders the island once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 // reduced motion: the map's CSS animations (sheep, flowing water) are left out, as an image's own media queries may not see the setting
@@ -136,9 +136,9 @@ const ALL = new Proxy({}, { get: () => 1 });
 // sel: the picked building (a plot id, or 'e' + area); fx: what it plays: '' at rest, an act's number, or what a damaged building does. hole: the corner of the image the patch stands in for
 // how many of a building's first shapes are the ground it stands on: that never comes forward, or it would lie over the clouds and trees at its edge
 export function footing(ops, epic) {
-  const [a, b, c] = ops, w = a.d ? reach(a.d) : [0, 0, 0, 0], wide = w[2] - w[0] > (epic ? 30 : 50);
-  if (a.m || !wide || !epic && a.q !== 1) return 0;
-  return a.k === 't' ? 1 : a.k === 'w' && b.st === 'sh' && c.st === a.st && !c.m ? 3 : 0;
+  const flat = o => { if (o.m || !o.d || o.st === 'raw') return false; const b = reach(o.d), w = b[2] - b[0]; return w >= (epic ? 36 : o.q === 1 ? 50 : 72) && b[3] - b[1] < w * (epic ? 0.75 : 0.56); };
+  let n = 0; while (n < ops.length && (flat(ops[n]) || n && ops[n].st === 'sh' && !ops[n].m)) n++;
+  return n;
 }
 export function live(v, sel, fx, px = 1) { // px: screen pixels to a map unit
   const P = v.parts[sel];

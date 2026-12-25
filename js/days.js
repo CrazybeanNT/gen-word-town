@@ -1,4 +1,4 @@
-import { C } from './constants.js?v=49';
+import { C } from './constants.js?v=50';
 // Day number in the user's local calendar; the day rolls over at 4am.
 export function dayNum(date = new Date()) {
   const d = new Date(date.getTime() - C.ROLLOVER_HOUR * 3600e3);

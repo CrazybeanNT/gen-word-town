@@ -1,12 +1,12 @@
-import { esc, ic, nav, fit } from '../ui.js?v=49';
-import { status, isMastered } from '../scheduler.js?v=49';
-import { streak } from '../streak.js?v=49';
-import { weekStart, isoDay } from '../days.js?v=49';
-import { fmt, titleAt, titleName, titleSoft } from '../xp.js?v=49';
-import { migrate, blank, parseSave } from '../store.js?v=49';
-import { isOn, setOn, play } from '../sfx.js?v=49';
-import { openTab } from './bank.js?v=49';
-import { APP_VERSION } from '../constants.js?v=49';
+import { esc, ic, nav, fit } from '../ui.js?v=50';
+import { status, isMastered } from '../scheduler.js?v=50';
+import { streak } from '../streak.js?v=50';
+import { weekStart, isoDay } from '../days.js?v=50';
+import { fmt, titleAt, titleName, titleSoft } from '../xp.js?v=50';
+import { migrate, blank, parseSave } from '../store.js?v=50';
+import { isOn, setOn, play } from '../sfx.js?v=50';
+import { openTab } from './bank.js?v=50';
+import { APP_VERSION } from '../constants.js?v=50';
 const ui = { del: false };
 // a save from before md counts from the start
 export function masteredHistory(state, data, today, n = 8) {

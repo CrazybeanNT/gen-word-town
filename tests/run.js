@@ -1115,16 +1115,18 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     ['infront', 'inplace', 'away'].forEach(n => assert.ok(css.includes(`animation:${n} ${ms / 1000}s`), n));
     st.words[data.byGroup.vert[0].w].rl = 1; assert.ok(!Mp.scene(st, data, T).v.parts[mill.id].ops.some(o => o.m), 'the parts of a damaged building stay put');
   });
-  const DONE = 5; // the areas whose buildings have their three acts
+  const DONE = 20; // the areas whose buildings have their three acts
   test('effects: every building and epic of the done areas has exactly three acts of its own, all different at every size, and every move marked in the art has its animation', () => {
     const rule = n => css.includes('.' + n + '{'), kinds = new Set(), seen = new Map(), at = [1, 5, 10, 15];
+    const front = art => art.split('<g class="infront">')[1], own = art => (art.match(/animation:[^;}"]*infinite/g) || []).join();
     at.forEach(lv => { const v = Art.hamlet({ isle: 0, done: 40, open: Art.AREA_GROUPS.map((g, i) => i), lv: Art.AREA_GROUPS.map(() => [lv, lv, lv, lv, lv]), groups: Art.AREA_GROUPS, worn: {}, lit: {}, fresh: {}, epics: Object.fromEntries(Art.EPICS.map((e, a) => [a, 1])) });
       Object.values(v.parts).forEach(p => p.ops.forEach(o => { if (o.m) { kinds.add(o.m.k); assert.ok([o.m.x, o.m.y].every(Number.isFinite), o.m.k); } }));
       const mine = v.plots.filter(p => p.a < DONE).map(p => [p.id, p.group]).concat(Array.from({ length: DONE }, (_, a) => ['e' + a, 'e' + a])); assert.strictEqual(mine.length, DONE * 6);
       mine.forEach(([id, g]) => { assert.strictEqual(Mp.actCount(v, id), 3, g); assert.strictEqual(Art.ACTS[g].length, 3, g);
         [0, 1, 2].forEach(n => { const { art } = Mp.live(v, id, n); assert.ok(!/NaN|undefined/.test(art) && (/class="(m m-|act")/.test(art) || /^e\d/.test(id)), g + ' ' + n + ' at level ' + lv);
+          if (/a\.speed\(/.test(Art.ACTS[g][n])) assert.notStrictEqual(own(front(art)), own(front(Mp.live(v, id, [0, 1, 2].find(k => !/a\.speed\(/.test(Art.ACTS[g][k]))).art)), g + ' runs its own motion faster');
           assert.ok(!/class="bit"/.test(art), g + ' has a flight of bits'); }); }); });
-    for (const [g, set] of Object.entries(Art.ACTS)) set.forEach((f, n) => { const src = f.toString(), key = src.includes('arguments') || /apply/.test(src) ? g + n : src; assert.ok(!seen.has(key), g + ' plays what ' + seen.get(key) + ' plays'); seen.set(key, g); });
+    for (const [g, set] of Object.entries(Art.ACTS)) set.forEach((f, n) => { const src = f.toString(), key = src.includes('arguments') || /apply/.test(src) || /^e\d/.test(g) && src.includes('a.speed(') ? g + n : src; assert.ok(!seen.has(key), g + ' plays what ' + seen.get(key) + ' plays'); seen.set(key, g); });
     const acts = fs.readFileSync(path.join(__dirname, '../art/acts-island1.js'), 'utf8'); kinds.forEach(k => assert.ok(rule('m-' + k) || acts.includes(`a.move('${k}'`), 'm-' + k));
     Fx.SAD.forEach(f => assert.ok(rule('b-' + f), f)); assert.ok(rule('b-nudge'));
     console.log('     ' + Object.keys(Art.ACTS).length + ' buildings have three acts');
@@ -1976,7 +1978,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       for (const id of Object.keys(v.parts)) {
         const { art, hole: [x, y, w, h] } = Mp.live(v, id, 0);
         const P = v.parts[id], base = Mp.footing(P.ops, id[0] === 'e'), front = art.split('<g class="infront">')[1];
-        assert.ok(id[0] === 'e' || n < 15 || base === 3 || !(P.ops[0].k === 'w' && P.ops[0].q === 1 && P.ops[2].k === 't' && !P.ops[2].m), id);
+        assert.ok(id[0] === 'e' || n < 15 || base >= 3 || !(P.ops[0].k === 'w' && P.ops[0].q === 1 && P.ops[2].k === 't' && !P.ops[2].m), id);
         P.ops.slice(0, base).forEach(o => assert.ok(art.includes(`"${o.d}"`) && !front.includes(`"${o.d}"`), id + ': the ground it stands on stays under the clouds'));
         for (const { o, b } of all) if (!v.parts[id].ops.includes(o) && b[0] < x + w && x < b[2] && b[1] < y + h && y < b[3]) { assert.ok(art.includes(`"${o.d}"`), id + ' leaves out ' + o.d.slice(0, 40)); if (o.st === 'k' && rims.some(r => r.slice(0, 12) === o.d.slice(0, 12))) clouds++; }
       }
