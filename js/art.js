@@ -748,7 +748,7 @@ function footpaths(c, a, G, roads, hard, soft, builds) {
     if (hard(x, y)) return 3;
     var hid = soft(x, y);
     if (!hid && goal(x, y, rim) < -1.5) return 2; // it ends where it can be seen
-    for (k in SIDES) { var S = SIDES[k]; if ((S[2] ? v : u) * S[3] > STEP / 2 - (AREAS[a].isle && !roads[k] ? 0.2 : 0.135) && !(rim && roads[k])) return 3; }
+    for (k in SIDES) { var S = SIDES[k]; if ((S[2] ? v : u) * S[3] > STEP / 2 - 0.135 && !(rim && roads[k])) return 3; }
     if (near(wet, x, y) < 5 || G.yards.some(function (h) { return h.wet && yard(h, x, y) < 5; })) return 3;
     if (G.props.some(function (p) { return /^fence/.test(p[2]) ? Math.abs(u - p[0]) < 0.45 && Math.abs(v - p[1]) < 0.16 : Math.abs(u - p[0]) * DX + Math.abs(v - p[1]) * DY < 13; })) return 3;
     return hid ? 4 : 1;

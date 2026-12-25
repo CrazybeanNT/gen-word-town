@@ -891,29 +891,29 @@ def('ann', 'tree-stump lodge', grow([0.95, 1, 1, 1], function (g, T, R, lit) {
   }
 }));
 
-def('novsen', 'scaffolded ruin', grow([1.2, 1.12, 1, 1], function (g, T, R, lit) {
-  var ho = [32, 32, 31, 32][T - 1], hn = [19, 28, 38, 46][T - 1], na = T > 2 ? 8.5 : 10, nv = T > 2 ? 7 : 4, cx = -4 + na + nv, cy = 2.2 - K * (nv - na), b = [cx, cy, na, nv];
-  var o = cor(-10, -5.5, 10, 4), n = cor(cx, cy, na, nv), i, s = '', W = '#C58B4E', old = [0, 0, 20, 0, 20, ho, 17, ho, 15, ho * 0.84, 12, ho * 0.88, 9, ho * 0.62, 5, ho * 0.66, 3, ho * 0.4, 0, ho * 0.44];
-  function f(d, z) { return [o.Lx + d, o.Ly + d * K - z]; }
-  function p(d, z) { return [n.Lx + d - 3.5, n.Ly + d * K - z + 4]; }
+def('novsen', 'scaffolded ruin', grow([1, 1.05, 1, 1], function (g, T, R, lit) {
+  var hn = [21, 26, 36, 45][T - 1], nv = T > 2 ? 7 : 4, na = T > 2 ? 9 : 10, cx = 1 + na - 4 + nv, cy = (5 + na - nv) * K, i, s = '', W = '#E0A03C', OLD = '#96928C';
+  var n = cor(cx, cy, na, nv), b = [cx, cy, na, nv], old = [0, 0, 24, 0, 24, 5, 20, 5, 20, 11, 16.5, 11, 16.5, 19, 13, 19, 13, 25, 10, 25, 10, 29, 3, 29, 3, 25, 0, 25];
+  function f(d, z) { return [-28 + d, (d - 20) * K - z]; }
+  function p(d, z) { return [n.Lx + d - 4, n.Ly + (d + 4) * K - z]; }
   function wall(dx, dy) { var a = []; for (i = 0; i < old.length; i += 2) { var e = f(old[i], old[i + 1]); a.push(e[0] + dx, e[1] + dy); } return pg(g, a); }
-  function pole(d, z) { var e = p(d, 0); add(g, W, pg(g, [e[0] - 1.8, e[1], e[0] + 1.8, e[1], e[0] + 1.8, e[1] - z, e[0] - 1.8, e[1] - z])); }
-  add(g, '#8F8A86', wall(6, -6 * K)); kind(g, 'w'); add(g, STONE, wall(0, 0)); kind(g, 'w'); // the old half, thick and broken-topped
-  i = archL(g, o, 8, 15, ho * 0.32); if (lit) g.lit += i; // an empty window
-  s = ''; [[1, 7, 6], [16.5, 19.5, 9], [16.5, 19.5, 18], [4, 8, 14]].forEach(function (e) { s += pl(g, f(e[0], e[2]).concat(f(e[1], e[2]))); }); add(g, 'ln', s);
-  g.q = 2; add(g, TREE, P(g, ['M'].concat(f(-1, -1), 'Q', f(-5, 4), f(-1, 7), 'Q', f(-4, 11), f(0, 14), 'Q', f(2, 19), f(4, 14), 'Q', f(8, 13), f(5, 9), 'Q', f(9, 6), f(6, 3), 'Q', f(9, 0), f(5, -1), 'z'))); // ivy up the broken end
-  g.q = 1; stones(g, o.Lx - 1, o.Ly + 9); g.q = 0;
-  box(g, cx, cy, na, nv, hn, PAPER); // the new half, bright and square
-  s = ''; if (T < 3) for (i = 1; i < hn / 6; i++) { s += pl(g, [n.Lx, n.Ly - i * 6, n.Fx, n.Fy - i * 6]); } add(g, 'ln', s);
-  if (T > 2) { wl(g, b, 0.5, hn * 0.58, 4, 7, lit); wr(g, b, 0.5, hn * 0.6, 4, 6, lit); } if (T > 3) wl(g, b, 0.5, hn * 0.22, 4, 7, lit);
-  if (T > 2) hip(g, cx, cy, na, nv, hn, 11, R, 1.5);
+  add(g, '#6B6764', wall(7, -7 * K)); kind(g, 'w'); add(g, OLD, wall(0, 0)); kind(g, 'w'); // the old half: dark, stepped where it broke
+  i = P(g, ['M'].concat(f(4.5, 10), 'L', f(4.5, 18), 'Q', f(7, 25), f(9.5, 18), 'L', f(9.5, 10), 'z')); add(g, 'k', i); if (lit) g.lit += i; // an empty window
+  [[12, 17, 7], [12, 16, 14]].forEach(function (e) { s += pl(g, f(e[0], e[2]).concat(f(e[1], e[2]))); }); add(g, 'ln', s);
+  g.q = 2; add(g, TREE, P(g, ['M'].concat(f(-1, -1), 'Q', f(-5, 6), f(-1, 10), 'Q', f(-5, 16), f(-1, 19), 'Q', f(-4, 28), f(2, 28), 'Q', f(6, 25), f(3, 20), 'Q', f(5, 15), f(3, 11), 'Q', f(8, 8), f(6, 4), 'Q', f(9, 1), f(5, -1), 'z'))); // ivy up its outer end
+  if (T > 1) add(g, TREE, P(g, ['M'].concat(f(9, 30), 'Q', f(14, 31), f(14, 25), 'Q', f(18, 21), f(14, 15), 'Q', f(11, 14), f(12, 20), 'Q', f(9, 25), f(9, 30), 'z')));
+  g.q = 1; [[-17, 9], [-10, 11]].forEach(function (q) { box(g, q[0], q[1], 2.6, 2, 3, OLD); top(g, q[0], q[1], 2.6, 2, 3, OLD); }); g.q = 0; // its fallen blocks
+  box(g, cx, cy, na, nv, hn, PAPER); // the new half: white, square, course on course
+  s = ''; for (i = 1; i < hn / 7 - (T > 2 ? 2 : 0); i++) s += pl(g, [n.Fx, n.Fy - i * 7, n.Rx, n.Ry - i * 7]); add(g, 'ln', s);
+  if (T > 2) { wl(g, b, 0.5, hn - 11, 5, 7, lit); wr(g, b, 0.5, hn - 12, 4, 7, lit); hip(g, cx, cy, na, nv, hn, 11, R, 1.5); }
   else { top(g, cx, cy, na, nv, hn, PAPER); box(g, cx - na + 4, cy - (na - 4) * K - hn, 4, nv, 5, PAPER); top(g, cx - na + 4, cy - (na - 4) * K - hn, 4, nv, 5, PAPER); } // its top course only begun
-  g.q = 2;
-  [0, 2 * na].forEach(function (d) { pole(d, hn * (T > 2 ? 0.92 : 1) + (T > 2 ? 0 : 9)); });
-  [0.45].concat(T > 1 ? [0.85] : []).forEach(function (z) { add(g, W, pg(g, [].concat(p(-2.5, hn * z), p(2 * na + 2.5, hn * z), p(2 * na + 2.5, hn * z + 3.6), p(-2.5, hn * z + 3.6)))); });
-  i = p(na * 1.2, hn * 0.45 + 3.6); if (!(g.w > 3)) at(g, i[0], i[1], 0.8, function (g) { person(g, R); }); // the mason on his plank
-  if (T > 1) ln(g, p(1, 1).concat(p(2 * na - 1, hn * 0.45)));
-  if (T > 3) { var tx = cx, ty = cy - hn - 11; ln(g, [tx, ty + 4, tx - 20, ty - 4]); ln(g, [tx - 20, ty - 4, tx - 20, ty + 12]); add(g, PAPER, pg(g, [tx - 23.5, ty + 12, tx - 16.5, ty + 12, tx - 16.5, ty + 18, tx - 23.5, ty + 18])); } // a hoist lifts the next block
+  g.q = 2; // poles, planks and a brace, all on the new half
+  var u0 = 4, u1 = 2 * na + 1, z1 = hn * (T > 2 ? 0.4 : 0.5), zt = T > 2 ? hn - 10 : hn + 4;
+  ln(g, p(u0, 0).concat(p(u1, z1))); ln(g, p(u0, z1).concat(p(u1, 0)));
+  [z1].concat(T > 1 ? [zt - 5] : []).forEach(function (z) { add(g, W, pg(g, [].concat(p(u0 - 3, z), p(u1 + 3, z), p(u1 + 3, z + 3.6), p(u0 - 3, z + 3.6)))); });
+  [u0, u1].forEach(function (d) { var e = p(d, 0); add(g, W, pg(g, [e[0] - 1.6, e[1], e[0] + 1.6, e[1], e[0] + 1.6, e[1] - zt, e[0] - 1.6, e[1] - zt])); });
+  i = T > 2 ? p(na + 2, z1 + 3.6) : [cx + 3, cy + 3 * K - hn]; if (!(g.w > 3)) at(g, i[0], i[1], 0.85, function (g) { person(g, BLUE); }); // the mason, up on his work
+  if (T > 3) { var tx = cx, ty = cy - hn - 11; ln(g, [tx, ty + 4, tx + 22, ty - 4]); ln(g, [tx + 22, ty - 4, tx + 22, ty + 14]); add(g, PAPER, pg(g, [tx + 18.5, ty + 14, tx + 25.5, ty + 14, tx + 25.5, ty + 20, tx + 18.5, ty + 20])); } // a hoist lifts the next block
   g.q = 0;
 }));
 
@@ -2693,19 +2693,21 @@ def('nautical', 'wheelhouse', grow([1.05, 1.1, 1.12, 1.1], function (g, T, R, li
   }
 }));
 
-def('building', 'folly', grow([1.05, 1.05, 1.05, 1], function (g, T, R, lit) {
-  var au = 11, av = 8, h = [13, 14, 16, 17][T - 1], ph = [11, 13, 14, 16][T - 1], c = cor(0, 0, au, av), STONE = '#B9B4AE', z = h + 2;
-  function col(u, v) { cyl(g, u - v, (u + v) * K - z, 1.9, 1.7, ph, PAPER); }
-  if (T > 3) { cyl(g, -21, -4, 5, 5, 27, STONE); cwin(g, -21, -4, 5, 15, 2.5, 3, 5, lit); cone(g, -21, -4, 6.5, 27, 11, YELLOW); } // a castle turret, for no reason
-  box(g, 0, 0, au, av, h, '#C8553D'); archL(g, c, au - 5, au + 5, h * 0.45); // a brick arch
-  if (T > 2) { var rx = c.Fx + av, ry = c.Fy - av * K - h * 0.5, w = el(g, rx, ry, 3.8, 4.4); add(g, YELLOW, w); if (lit) g.lit += w; add(g, 'ln', pl(g, [rx - 3.4, ry + 1.8, rx + 3.4, ry - 1.8]) + pl(g, [rx, ry - 4, rx, ry + 4])); } // a rose window
-  box(g, 0, -h, au + 1.5, av + 1.5, 2, STONE); top(g, 0, -h, au + 1.5, av + 1.5, 2, STONE);
-  col(-9, -6); col(-9, 6); if (T > 1) col(0, 6); col(9, -6); col(9, 6); // a temple stood on the arch
-  z += ph; box(g, 0, -z, au, av, 2, PAPER); gable(g, 0, -z, au, av, 2, 8, R, PAPER, 1.2);
-  z += 6; cyl(g, 0, -z, 5.5, 5.5, 7, YELLOW); if (T > 1) cwin(g, 0, -z, 5.5, 1.5, 2, 2.4, 4, lit); // a drum and dome stood on the temple
-  dome(g, 0, -z, 6.5, 7, TREE); cone(g, 0, -z - 12, 2.6, 0, T > 2 ? 15 : 10, RED); // and a spire on the dome
-  if (T > 1) { g.q = 1; [[4, 2.8], [7, 1.4]].forEach(function (q) { box(g, -av - q[0] + 1, (av + q[0] - 1) * K, 6.5, 1.6, q[1], STONE); top(g, -av - q[0] + 1, (av + q[0] - 1) * K, 6.5, 1.6, q[1], STONE); }); g.q = 0; } // steps up to it
-  if (T > 2) { var fx = c.Rx - 3, fy = c.Ry + 2.5; box(g, fx + 8, fy + 1, 2.2, 2.2, h * 0.5, STONE); top(g, fx + 8, fy + 1, 2.2, 2.2, h * 0.5, STONE); add(g, STONE, pg(g, [fx + 6, fy + 1 - h * 0.5, fx + 9, fy - h * 0.5, fx + 0.5, fy - h + 3, fx - 1, fy - h + 6])); kind(g, 'w'); } // a flying buttress it does not need
+def('building', 'folly', grow([1, 1, 1, 0.98], function (g, T, R, lit) {
+  var h = [15, 16, 17, 18][T - 1], th = [23, 27, 31, 35][T - 1], ch = [25, 27, 29, 31][T - 1], STONE = '#B9B4AE', c = cor(0, 0, 8, 8), z = h, x = 16.5, y = 7.5, w;
+  function col(u, v) { cyl(g, u - v, (u + v) * K - z, 1.9, 1.7, 11, PAPER); }
+  if (T > 2) { box(g, -31, 0, 2.4, 2.4, 12, STONE); top(g, -31, 0, 2.4, 2.4, 12, STONE); add(g, STONE, pg(g, [-33, -12, -29, -11, -22, -21, -22, -27])); kind(g, 'w'); } // a flying buttress
+  cyl(g, -17, -5, 6, 6, th, STONE); cwin(g, -17, -5, 6, th - 9, 2.5, 3, 5, lit); cone(g, -17, -5, 8, th, 15, RED); // a castle turret and its spire
+  if (T > 2) { w = el(g, -18, -th + 13, 3.6, 3.6); add(g, YELLOW, w); if (lit) g.lit += w; add(g, 'ln', pl(g, [-21, -th + 13, -15, -th + 13]) + pl(g, [-18, -th + 10, -18, -th + 16])); } // a rose window
+  box(g, 0, 0, 8, 8, h, '#C8553D'); archL(g, c, 3, 13, h * 0.42); // a brick arch
+  if (T > 1) { // a temple stood on the arch
+    box(g, 0, -z, 9, 9, 2, STONE); top(g, 0, -z, 9, 9, 2, STONE); z += 2; col(-6, -6); col(-6, 6); col(0, 6); col(6, -6); col(6, 6); z += 11;
+  }
+  box(g, 0, -z, 8, 8, 2, PAPER); gable(g, 0, -z, 8, 8, 2, 9, R, PAPER, 1.5);
+  if (T > 3) onion(g, 0, -z - 9, 5, YELLOW); // an onion top on the ridge
+  box(g, x, y, 5, 5, 3, PAPER); top(g, x, y, 5, 5, 3, PAPER); cyl(g, x, y - 3, 3.6, 3, ch - 3, PAPER); add(g, 'ln', pl(g, [x - 0.8, y - 3, x - 0.8, y - ch]) + pl(g, [x + 1.6, y - 3, x + 1.4, y - ch])); // one giant column
+  box(g, x, y - ch, 5, 5, 2.5, PAPER); top(g, x, y - ch, 5, 5, 2.5, PAPER); cyl(g, x, y - ch - 2.5, 6.5, 6.5, 4, YELLOW); dome(g, x, y - ch, 8, 6.5, TREE); // with a dome for a hat
+  if (T > 1) { g.q = 1; [[4, 2.8], [7, 1.4]].forEach(function (q) { box(g, -7 - q[0], (7 + q[0]) * K, 5.5, 1.6, q[1], STONE); top(g, -7 - q[0], (7 + q[0]) * K, 5.5, 1.6, q[1], STONE); }); g.q = 0; } // steps up to it
 }));
 
 def('bookmaking', 'book press', grow([1.05, 1.05, 1.08, 1.05], function (g, T, R, lit) {
@@ -2750,23 +2752,22 @@ def('music', 'piano house', grow([1.05, 1.05, 1.08, 1.05], function (g, T, R, li
 }));
 
 def('games', 'house of cards', grow([1.1, 1.1, 1.1, 1.05], function (g, T, R, lit) {
-  var w = 6.5, H = [25, 18, 14.5, 14.5][T - 1], s = H * 0.36, rows = [1, 2, 3, 3][T - 1], r, i, n = 0;
+  var w = 6.5, H = [16, 14, 14.5, 14.5][T - 1], s = H * 0.36, rows = [2, 3, 3, 3][T - 1], r, i, n = 0;
   function A(u, z) { // two cards leaning together, their feet at u - s and u + s
     var ax = u, ay = u * K - z - H, lx = u - s, ly = (u - s) * K - z, rx = u + s, ry = (u + s) * K - z, d = w * K, bk = pg(g, [lx + w, ly - d, ax + w, ay - d, ax - w, ay + d, lx - w, ly + d]), mx = (rx + ax) / 2, my = (ry + ay) / 2, red = n++ % 2;
     add(g, R, bk); kind(g, 'w'); add(g, 'sh', bk);
     add(g, PAPER, pg(g, [rx + w, ry - d, ax + w, ay - d, ax - w, ay + d, rx - w, ry + d])); kind(g, 'w');
-    if (red) add(g, RED, pg(g, [mx, my - 3.4, mx + 2.6, my - 0.6, mx, my + 3.4, mx - 2.6, my + 0.6])); else add(g, 'k', el(g, mx, my + 0.4, 2.3, 2.3) + pg(g, [mx - 2.2, my, mx, my - 4, mx + 2.2, my]));
+    add(g, red ? RED : 'k', red ? P(g, ['M', mx, my + 4.5, 'L', mx - 4, my - 1, 'Q', mx - 3, my - 5, mx, my - 2, 'Q', mx + 3, my - 5, mx + 4, my - 1, 'z']) : P(g, ['M', mx, my - 4.5, 'L', mx + 4, my + 0.5, 'Q', mx + 3, my + 4, mx + 0.8, my + 2, 'L', mx + 1.6, my + 4.5, mx - 1.6, my + 4.5, mx - 0.8, my + 2, 'Q', mx - 3, my + 4, mx - 4, my + 0.5, 'z'])); // a heart or a spade
   }
   for (r = 0; r < rows; r++) {
     var m = rows - r, z = r * (H + 0.8);
     if (r) { add(g, PAPER, pg(g, (function () { var u0 = -m * s - s * 0.6, u1 = m * s + s * 0.6; return [u0 - w, u0 * K + w * K - z, u1 - w, u1 * K + w * K - z, u1 + w, u1 * K - w * K - z, u0 + w, u0 * K - w * K - z]; })())); kind(g, 't'); } // a card laid flat carries the next floor
     for (i = 0; i < m; i++) A((2 * i - m + 1) * s, z);
   }
-  if (T > 3) { // a pawn on top, and crossed foils
-    var y = -rows * (H + 0.8) + 0.8; g.q = 2;
-    ln(g, [-13, y + 4, 12, y - 22]); ln(g, [13, y + 4, -12, y - 22]); add(g, YELLOW, el(g, -8.5, y - 0.5, 2.3, 2.3) + el(g, 8.5, y - 0.5, 2.3, 2.3));
-    add(g, RED, pg(g, [-4, y, 4, y, 1.6, y - 7.5, -1.6, y - 7.5]) + el(g, 0, y - 10.5, 3.3, 3.3)); g.q = 0;
-  }
+  g.q = 2;
+  if (T > 2) { var y = -rows * (H + 0.8) + 1.5; add(g, RED, pg(g, [-3, y - 2, 3, y - 2, 1.8, y - 9, -1.8, y - 9]) + pg(g, [-5.5, y + 1.5, 5.5, y + 1.5, 4.5, y - 2.5, -4.5, y - 2.5]) + el(g, 0, y - 12.5, 4.5, 4.5)); } // a pawn on top
+  if (T > 3) { ln(g, [17, 9, 32, -20]); ln(g, [32, 9, 17, -20]); add(g, YELLOW, el(g, 19, 5, 3, 3) + el(g, 30, 5, 3, 3)); } // crossed foils
+  g.q = 0;
 }));
 
 ENV.P.quayrope = function (g) { add(g, '#E3C98F', el(g, 0, -1, 7.5, 4)); add(g, '#E3C98F', el(g, 0, -3.2, 6.2, 3.3)); add(g, 'k', el(g, 0, -3.4, 2.2, 1.1)); ln(g, [6, -2, 12, 2]); };
