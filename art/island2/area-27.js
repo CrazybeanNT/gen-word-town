@@ -41,21 +41,28 @@ def('ann', 'tree-stump lodge', grow([0.95, 1, 1, 1], function (g, T, R, lit) {
   }
 }));
 
-def('novsen', 'scaffolded ruin', grow([1, 1, 1, 1], function (g, T, R, lit) {
-  var ho = [27, 27, 28, 28][T - 1], hn = [22, 31, 38, 46][T - 1], na = T > 2 ? 8.5 : 10, nv = T > 2 ? 7 : 4, cx = -4 + na + nv, cy = 2.2 - K * (nv - na), b = [cx, cy, na, nv];
-  var o = cor(-10, -5.5, 10, 4), n = cor(cx, cy, na, nv), i, s = '';
+def('novsen', 'scaffolded ruin', grow([1.2, 1.12, 1, 1], function (g, T, R, lit) {
+  var ho = [32, 32, 31, 32][T - 1], hn = [19, 28, 38, 46][T - 1], na = T > 2 ? 8.5 : 10, nv = T > 2 ? 7 : 4, cx = -4 + na + nv, cy = 2.2 - K * (nv - na), b = [cx, cy, na, nv];
+  var o = cor(-10, -5.5, 10, 4), n = cor(cx, cy, na, nv), i, s = '', W = '#C58B4E', old = [0, 0, 20, 0, 20, ho, 17, ho, 15, ho * 0.84, 12, ho * 0.88, 9, ho * 0.62, 5, ho * 0.66, 3, ho * 0.4, 0, ho * 0.44];
   function f(d, z) { return [o.Lx + d, o.Ly + d * K - z]; }
   function p(d, z) { return [n.Lx + d - 3.5, n.Ly + d * K - z + 4]; }
-  add(g, STONE, pg(g, [].concat(f(0, 0), f(20, 0), f(20, ho), f(16, ho * 0.7), f(12, ho * 0.92), f(8, ho * 0.58), f(4, ho * 0.78), f(0, ho * 0.45)))); kind(g, 'w'); // the old half, crumbling
-  archL(g, o, 7, 14, ho * 0.25);
-  g.q = 2; add(g, TREE, el(g, f(1, ho * 0.42)[0], f(1, ho * 0.42)[1], 4, 3.6) + el(g, f(4, ho * 0.76)[0], f(4, ho * 0.76)[1], 3.6, 3.2) + el(g, f(0.5, ho * 0.16)[0], f(0.5, ho * 0.16)[1], 3.2, 4)); g.q = 1; stones(g, o.Lx - 3, o.Ly + 8); g.q = 0;
+  function wall(dx, dy) { var a = []; for (i = 0; i < old.length; i += 2) { var e = f(old[i], old[i + 1]); a.push(e[0] + dx, e[1] + dy); } return pg(g, a); }
+  function pole(d, z) { var e = p(d, 0); add(g, W, pg(g, [e[0] - 1.8, e[1], e[0] + 1.8, e[1], e[0] + 1.8, e[1] - z, e[0] - 1.8, e[1] - z])); }
+  add(g, '#8F8A86', wall(6, -6 * K)); kind(g, 'w'); add(g, STONE, wall(0, 0)); kind(g, 'w'); // the old half, thick and broken-topped
+  i = archL(g, o, 8, 15, ho * 0.32); if (lit) g.lit += i; // an empty window
+  s = ''; [[1, 7, 6], [16.5, 19.5, 9], [16.5, 19.5, 18], [4, 8, 14]].forEach(function (e) { s += pl(g, f(e[0], e[2]).concat(f(e[1], e[2]))); }); add(g, 'ln', s);
+  g.q = 2; add(g, TREE, P(g, ['M'].concat(f(-1, -1), 'Q', f(-5, 4), f(-1, 7), 'Q', f(-4, 11), f(0, 14), 'Q', f(2, 19), f(4, 14), 'Q', f(8, 13), f(5, 9), 'Q', f(9, 6), f(6, 3), 'Q', f(9, 0), f(5, -1), 'z'))); // ivy up the broken end
+  g.q = 1; stones(g, o.Lx - 1, o.Ly + 9); g.q = 0;
   box(g, cx, cy, na, nv, hn, PAPER); // the new half, bright and square
-  if (T > 1) wl(g, b, 0.5, hn * 0.55, 4, 7, lit); if (T > 3) { wl(g, b, 0.5, hn * 0.2, 4, 7, lit); wr(g, b, 0.5, hn * 0.6, 4, 6, lit); }
-  if (T > 2) hip(g, cx, cy, na, nv, hn, 11, R, 1.5); else top(g, cx, cy, na, nv, hn, PAPER);
+  s = ''; if (T < 3) for (i = 1; i < hn / 6; i++) { s += pl(g, [n.Lx, n.Ly - i * 6, n.Fx, n.Fy - i * 6]); } add(g, 'ln', s);
+  if (T > 2) { wl(g, b, 0.5, hn * 0.58, 4, 7, lit); wr(g, b, 0.5, hn * 0.6, 4, 6, lit); } if (T > 3) wl(g, b, 0.5, hn * 0.22, 4, 7, lit);
+  if (T > 2) hip(g, cx, cy, na, nv, hn, 11, R, 1.5);
+  else { top(g, cx, cy, na, nv, hn, PAPER); box(g, cx - na + 4, cy - (na - 4) * K - hn, 4, nv, 5, PAPER); top(g, cx - na + 4, cy - (na - 4) * K - hn, 4, nv, 5, PAPER); } // its top course only begun
   g.q = 2;
-  [1, na, 2 * na - 1].forEach(function (d) { s += pl(g, p(d, 0).concat(p(d, hn * (T > 2 ? 0.92 : 1.12)))); });
-  add(g, 'ln', s + (T > 1 ? pl(g, p(1, 0).concat(p(na, hn * 0.42))) : ''));
-  [0.42].concat(T > 1 ? [0.8] : []).forEach(function (z) { add(g, DIRT, pg(g, [].concat(p(-1, hn * z), p(2 * na + 1, hn * z), p(2 * na + 1, hn * z + 2), p(-1, hn * z + 2)))); });
+  [0, 2 * na].forEach(function (d) { pole(d, hn * (T > 2 ? 0.92 : 1) + (T > 2 ? 0 : 9)); });
+  [0.45].concat(T > 1 ? [0.85] : []).forEach(function (z) { add(g, W, pg(g, [].concat(p(-2.5, hn * z), p(2 * na + 2.5, hn * z), p(2 * na + 2.5, hn * z + 3.6), p(-2.5, hn * z + 3.6)))); });
+  i = p(na * 1.2, hn * 0.45 + 3.6); if (!(g.w > 3)) at(g, i[0], i[1], 0.8, function (g) { person(g, R); }); // the mason on his plank
+  if (T > 1) ln(g, p(1, 1).concat(p(2 * na - 1, hn * 0.45)));
   if (T > 3) { var tx = cx, ty = cy - hn - 11; ln(g, [tx, ty + 4, tx - 20, ty - 4]); ln(g, [tx - 20, ty - 4, tx - 20, ty + 12]); add(g, PAPER, pg(g, [tx - 23.5, ty + 12, tx - 16.5, ty + 12, tx - 16.5, ty + 18, tx - 23.5, ty + 18])); } // a hoist lifts the next block
   g.q = 0;
 }));
@@ -75,29 +82,33 @@ def('dies', 'sundial court', grow([0.95, 1, 1, 1], function (g, T, R, lit) {
   if (T > 2) { g.q = 1; box(g, r + 3, y + 14, 5, 4, 2, STONE); top(g, r + 3, y + 14, 5, 4, 2, STONE); g.q = 0; }
 }));
 
-def('prim', 'winner\'s podium', grow([1, 1, 1, 1], function (g, T, R, lit) {
-  var a = [6.5, 7, 7.5, 7.5][T - 1], v = 7, hs = [[9, 15, 6], [10, 17, 7], [11, 19, 8], [12, 21, 9]][T - 1], ph = T > 2 ? 26 : 16, cy = 3, ty = cy - hs[1], i;
+def('prim', 'winner\'s podium', grow([1.2, 1.1, 1.05, 1.05], function (g, T, R, lit) {
+  var a = 6.5, v = 6, hs = [[13, 20, 9], [14, 22, 9], [14, 23, 9], [15, 24, 10]][T - 1], cy = 4, ty = cy - hs[1];
+  function mark(c, k, h) { // 1, 2 or 3 drawn flat on the front of its step
+    var S = [[-2, 7, 0, 8.6, 2, 7, 2, 5.6, -2, 1, 2.4, 1], [-2, 6, 0, 8, 0, 1, -2, 1, 2, 1], [-2, 7.4, 2, 7.4, 0, 5, 2, 3, 0, 1, -2, 1.8]][k], n = k === 1 ? 1.35 : k ? 0.7 : 0.9, z = h - 1 - 8.6 * n - (k === 1 ? 3 : 0), o = [], i;
+    for (i = 0; i < S.length; i += 2) o.push(c.Lx + a + S[i] * n, c.Ly + (a + S[i] * n) * K - z - S[i + 1] * n);
+    add(g, 'ln', pl(g, o));
+  }
   function step(k) {
-    var x = (k - 1) * 2 * a, y = cy + (k - 1) * 2 * a * K, h = hs[k], c = cor(x, y, a, v), n = [2, 1, 3][k], j, d = '';
-    box(g, x, y, a, v, h, PAPER); add(g, [BLUE, RED, YELLOW][k], lq(g, c, 0, 2 * a, h - 3.5, h)); top(g, x, y, a, v, h, k === 1 ? RED : MUTED);
-    for (j = 0; j < n; j++) { var t = a + (j - (n - 1) / 2) * 3.6; d += el(g, c.Lx + t, c.Ly + t * K - h * 0.42 + 1.5, 1.4, 1.4); } // pips: first, second, third
-    add(g, 'k', d);
+    var x = (k - 1) * 2 * a, y = cy + x * K, h = hs[k], c = cor(x, y, a, v), side = rq(g, c, 0, 2 * v, 0, h);
+    add(g, [BLUE, PAPER, YELLOW][k], lq(g, c, 0, 2 * a, 0, h) + side); kind(g, 'w'); add(g, 'sh', side);
+    top(g, x, y, a, v, h, [BLUE, RED, YELLOW][k]); mark(c, k, h);
+    if (g.w > 3) return; // nobody stands on a fallen step
+    var s = k === 1 ? 1.05 : 0.85; g.q = 2;
+    ln(g, [x - 2 * s, y - h - 7 * s, x - 6 * s, y - h - 15 * s]); ln(g, [x + 2 * s, y - h - 7 * s, x + 6 * s, y - h - 15 * s]); // arms up
+    at(g, x, y - h, s, function (g) { person(g, [YELLOW, RED, BLUE][k]); }); g.q = 0;
   }
   if (T > 1) { // a laurel arch over the top step
-    g.q = 2; var at0 = ty - 30;
-    add(g, TREE, P(g, ['M', -24, -6, 'Q', -24, at0, 0, at0, 'Q', 24, at0, 24, 8, 'L', 19, 8, 'Q', 19, at0 + 6, 0, at0 + 6, 'Q', -19, at0 + 6, -19, -6, 'z']));
-    add(g, RED, el(g, -19.5, at0 + 12, 1.8, 1.8) + el(g, 0, at0 + 3, 1.8, 1.8) + el(g, 19.5, at0 + 12, 1.8, 1.8)); g.q = 0;
+    g.q = 2; var t = ty - 36;
+    add(g, TREE, P(g, ['M', -24, -8, 'Q', -24, t, 0, t, 'Q', 24, t, 24, 10, 'L', 19, 10, 'Q', 19, t + 6, 0, t + 6, 'Q', -19, t + 6, -19, -8, 'z']));
+    add(g, RED, el(g, -19.5, t + 13, 1.8, 1.8) + el(g, 0, t + 3, 1.8, 1.8) + el(g, 19.5, t + 13, 1.8, 1.8)); g.q = 0;
   }
   if (T > 3) { g.q = 2; [-31, 31].forEach(function (x, k) { var y = k ? 12 : -4, t = y - 34; ln(g, [x, y, x, t]); add(g, k ? BLUE : RED, pg(g, [x, t, x + 7, t, x + 7, t + 17, x + 3.5, t + 13, x, t + 17])); }); g.q = 0; } // banners
-  step(0);
-  g.q = 2; pflag(g, -a + 2, ty - v * K + 3, ph, RED); disc(g, PAPER, -a + 5, ty - v * K + 3 - ph + 3.5, 1.5); g.q = 0;
-  step(1);
-  if (T > 2) { // the cup
-    g.q = 2; add(g, 'ln', P(g, ['M', -4, ty - 11, 'Q', -8, ty - 9, -3, ty - 6]) + P(g, ['M', 4, ty - 11, 'Q', 8, ty - 9, 3, ty - 6]));
-    add(g, YELLOW, P(g, ['M', -4.5, ty - 13, 'L', 4.5, ty - 13, 'Q', 4.5, ty - 5, 0.9, ty - 4, 'L', 0.9, ty - 1.5, 3.5, ty, -3.5, ty, -0.9, ty - 1.5, -0.9, ty - 4, 'Q', -4.5, ty - 5, -4.5, ty - 13, 'z'])); g.q = 0;
-  }
+  step(0); step(1);
+  g.q = 2; var cu = ty - (T > 2 ? 20 : 17.2), cz = T > 2 ? 1.2 : 0.8, L; // the winner lifts the cup
+  at(g, 0, cu, cz, function (g) { L = P(g, ['M', -4.5, -9, 'L', 4.5, -9, 'Q', 4.5, -2, 0.9, -1, 'L', 0.9, 1, 3, 2.5, -3, 2.5, -0.9, 1, -0.9, -1, 'Q', -4.5, -2, -4.5, -9, 'z']); add(g, YELLOW, L); }); if (lit) g.lit += L; g.q = 0;
   step(2);
-  if (T > 3) { g.q = 1; crowd(g, [-14, 22, -6, 26, 2, 29], BLUE); g.q = 0; }
+  if (T > 3) { g.q = 1; crowd(g, [-16, 20, -8, 24.5, 0, 28], BLUE); g.q = 0; }
 }));
 
 ENV.P.dunespost = function (g) { add(g, '#7A5A46', pg(g, [-2, 1, 2, 1, 1, -12, -3, -11]) + pg(g, [6, 2, 10, 2, 11, -6, 7, -7])); add(g, '#F8D4AC', P(g, ['M', -9, 2, 'Q', 2, -5, 14, 2, 'z'])); };

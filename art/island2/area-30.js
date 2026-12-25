@@ -4,16 +4,26 @@ function gem(g, x, y, s, col) { add(g, col, pg(g, [x - 5 * s, y - 6 * s, x - 2.5
 function crystal(g, x, y, s, col) { add(g, col, pg(g, [x - 2.5 * s, y, x - 3 * s, y - 8 * s, x, y - 13 * s, x + 3 * s, y - 8 * s, x + 2.5 * s, y])); add(g, 'sh', pg(g, [x, y - 13 * s, x + 3 * s, y - 8 * s, x + 2.5 * s, y, x, y])); }
 function beam(g, x0, y0, x1, y1, w, col) { add(g, col, pg(g, [x0 - w, y0, x0 + w, y0, x1 + w, y1, x1 - w, y1])); }
 
-def('fort', 'martello tower', grow([1.15, 1.2, 1.12, 1.12], function (g, T, R, lit) {
-  var r = [15, 16, 17, 18][T - 1], r2 = r - 4, h = [17, 21, 23, 25][T - 1], f = r * K;
+def('fort', 'martello tower', grow([1.15, 1.15, 1.1, 1.08], function (g, T, R, lit) {
+  var r = [17, 18, 18, 19][T - 1], r2 = r - 4, h = [18, 22, 25, 27][T - 1], f = r * K, d = '', i, n = 14;
+  function teethAt(from, to) { for (i = from; i < to; i++) { var a = (i + 0.5) * 2 * Math.PI / n, x = (r2 + 0.5) * Math.cos(a), y = (r2 + 0.5) * K * Math.sin(a) - h - 3, w = 1.1 + 1.5 * Math.abs(Math.sin(a)); add(g, STONE, pg(g, [x - w, y + 0.5, x + w, y + 0.5, x + w, y - 4.5, x - w, y - 4.5])); kind(g, 'w'); } } // the gapped wall round the gun floor
+  function gun(x, y, s) { // a big gun on its wheel, run out over the wall
+    at(g, x, y, s, function (g) { add(g, MUTED, pg(g, [-4, -6.5, 11, -11, 11.5, -6.5, -3, -1])); add(g, MUTED, pg(g, [10, -11.8, 13, -12.6, 13.6, -5.8, 10.6, -5.2])); disc(g, DIRT, 0, -1.5, 3.4); disc(g, 'k', 0, -1.5, 0.8); });
+  }
   if (T > 2) { g.q = 1; add(g, WATER, el(g, 0, 1, r + 7, (r + 7) * K)); add(g, GRASS, el(g, 0, 0.5, r + 2.5, (r + 2.5) * K)); g.q = 0; } // the moat round it
   cyl(g, 0, 0, r, r2, h, STONE);
-  if (T > 1) { var z = h * 0.68, rz = r - 4 * z / h; band(g, 0, -z, rz, rz - 0.5, 2.5, R); cwin(g, 0, 0, r - 2.4, h * 0.36, 3, 3, 5, lit); }
-  add(g, 'k', pg(g, [-3, f - 0.5, 3, f - 0.5, 3, f - 10, -3, f - 10]));
-  if (T > 2) { g.q = 2; add(g, DIRT, pg(g, [-3.5, f - 0.5, 3.5, f - 0.5, 4.5, f + 7 * K + 2, -4.5, f + 7 * K + 2])); ln(g, [-4, f + 3, 4, f + 3]); g.q = 0; }
-  cyl(g, 0, -h, r2 + 1, r2 + 1, 3, STONE); add(g, STONE, el(g, 0, -h - 3, r2 + 1, (r2 + 1) * K)); kind(g, 't'); add(g, ROCK, el(g, 0, -h - 2.5, r2 - 2, (r2 - 2) * K)); // the thick parapet and the gun floor inside it
-  if (T > 3) { cyl(g, -2, -h - 3, 5.5, 5, 7, STONE); add(g, STONE, el(g, -2, -h - 10, 5, 5 * K)); kind(g, 't'); g.q = 2; cannon(g, -3, -h - 10); stones(g, 6, -h - 2); g.q = 0; }
-  g.q = 2; cannon(g, T > 3 ? -9 : -3, -h - (T > 3 ? 1.5 : 3)); g.q = 0;
+  if (T > 1) { band(g, 0, -h * 0.72, r - 2.9, r - 3.3, 2.5, R); }
+  add(g, 'k', P(g, ['M', -3.4, f - 0.5, 'L', -3.4, f - 8, 'Q', 0, f - 13, 3.4, f - 8, 'L', 3.4, f - 0.5, 'z']));
+  [-9.5, 9.5].forEach(function (x) { i = pg(g, [x - 1.2, 1, x + 1.2, 1, x + 1.2, -6, x - 1.2, -6]); add(g, 'k', i); if (lit) g.lit += i; }); // slits, too narrow to climb in by
+  if (T > 2) { g.q = 2; add(g, DIRT, pg(g, [-3.5, f - 0.5, 3.5, f - 0.5, 4.5, f + 7 * K + 2, -4.5, f + 7 * K + 2])); g.q = 0; }
+  cyl(g, 0, -h, r2 + 1.5, r2 + 1.5, 3, STONE); add(g, ROCK, el(g, 0, -h - 3, r2 + 1.5, (r2 + 1.5) * K)); kind(g, 't');
+  teethAt(n / 2, n);
+  g.q = 2;
+  if (T > 1) { i = [0, 26, 28, 38][T - 1]; ln(g, [-4, -h - (T > 3 ? 12 : 7), -4, -h - i]); add(g, RED, pg(g, [-4, -h - i, -17, -h - i + 4.5, -4, -h - i + 9])); } // the flag they never took
+  if (T > 3) { g.q = 0; cyl(g, 0, -h - 1, 7.5, 7, 9, STONE); add(g, ROCK, el(g, 0, -h - 10, 7, 7 * K)); kind(g, 't'); g.q = 2; } // the gun is raised on a turret of its own
+  gun(-1, -h - (T > 3 ? 9 : 2), 1.7);
+  g.q = 0; teethAt(0, n / 2);
+  if (T > 3) { g.q = 1; add(g, MUTED, el(g, -31, 13, 3, 3) + el(g, -25, 15.5, 3, 3) + el(g, -28, 10, 3, 3)); g.q = 0; }
 }));
 
 def('val', 'treasure house', grow([1.3, 1.35, 1.4, 1.4], function (g, T, R, lit) {
