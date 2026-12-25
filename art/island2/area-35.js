@@ -21,34 +21,36 @@ def('don', 'present house', grow([1.05, 1.05, 1, 1], function (g, T, R, lit) {
   if (T > 3) { parcel(g, -24, 12, 5, 9, PAPER, RED); }
 }));
 
-def('merc', 'trading post', grow([1.05, 1, 1, 1], function (g, T, R, lit) {
-  var au = [12, 12, 13, 13][T - 1], av = [8, 9, 9, 9][T - 1], h = [16, 27, 28, 30][T - 1], p = 5, cx = 6, cy = -6, b = [cx, cy, au, av], c = cor(cx, cy, au, av), i, s = '', oy = 2 * p * K;
-  box(g, cx, cy, au, av, h, LOG);
-  for (i = 1; i < h / 4.5; i++) s += pl(g, [c.Lx, c.Ly - i * 4.5, c.Fx, c.Fy - i * 4.5, c.Rx, c.Ry - i * 4.5]);
-  add(g, 'ln', s); // laid log on log
-  wl(g, b, 0.5, 0, 7, 9); wr(g, b, 0.5, 5, 6, 6, lit);
-  if (T > 1) { wl(g, b, 0.28, 18, 5, 6, lit); wl(g, b, 0.72, 18, 5, 6, lit); wr(g, b, 0.5, 18, 5, 6, lit); }
-  gable(g, cx, cy, au, av, h, 9, R, LOG, 2);
-  add(g, DIRT, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, c.Fx - 2 * p, c.Fy + oy, c.Lx - 2 * p, c.Ly + oy])); // the deep porch: its boards, posts and roof
-  ln(g, [c.Lx - 2 * p + 1, c.Ly + oy, c.Lx - 2 * p + 1, c.Ly + oy - 13]); ln(g, [c.Fx - 2 * p - 1, c.Fy + oy, c.Fx - 2 * p - 1, c.Fy + oy - 13]);
-  add(g, R, pg(g, [c.Lx - 1, c.Ly - 15, c.Fx + 1, c.Fy - 15, c.Fx - 2 * p - 2, c.Fy + oy - 12.5, c.Lx - 2 * p - 2, c.Ly + oy - 13.5])); kind(g, 'r');
-  g.q = 2;
-  function hang(d) { return [c.Lx - 2 * p + d, c.Ly + oy + d * K - 13]; }
-  var e = hang(au * 0.5); add(g, '#8A5A3C', pg(g, [e[0] - 3.5, e[1], e[0] + 3.5, e[1] + 1, e[0] + 2.2, e[1] + 4.5, e[0] + 3.6, e[1] + 9, e[0], e[1] + 7.5, e[0] - 3.6, e[1] + 8, e[0] - 2.2, e[1] + 4])); // a pelt
-  e = hang(au * 1.15); ln(g, [e[0], e[1], e[0], e[1] + 3]); add(g, MUTED, el(g, e[0], e[1] + 6, 3, 3.2)); // a pot
-  e = hang(au * 1.6); ln(g, [e[0], e[1], e[0], e[1] + 2]); add(g, RED, pg(g, [e[0] - 2.5, e[1] + 2, e[0] + 2.5, e[1] + 2, e[0] + 3.2, e[1] + 9, e[0] - 3.2, e[1] + 9]));
-  var sx = c.Rx + 1, sy = c.Ry + 13; // the swap sign: one arrow each way
-  at(g, sx, sy, 1, sign); seg(g, sx - 5, sy - 19, sx + 2, sy - 19, 0.9, RED); add(g, RED, pg(g, [sx + 2, sy - 21.5, sx + 6.5, sy - 19, sx + 2, sy - 16.5]));
-  seg(g, sx - 2, sy - 14.6, sx + 5, sy - 14.6, 0.9, BLUE); add(g, BLUE, pg(g, [sx - 2, sy - 17, sx - 6.5, sy - 14.6, sx - 2, sy - 12.2]));
-  if (T > 2) { // the hoist swings a crate up to the loft
-    var hx = c.Rx - 3, hy = c.Ry - h - 3; seg(g, hx - 6, hy + 1, hx + 9, hy - 5, 1.2, DIRT); ln(g, [hx + 8, hy - 4.5, hx + 8, hy + 8]);
-    box(g, hx + 8, hy + 16, 3.5, 3.5, 6, DIRT); top(g, hx + 8, hy + 16, 3.5, 3.5, 6, DIRT);
+def('merc', 'trading post', grow([1.1, 1.08, 1.05, 1.02], function (g, T, R, lit) {
+  var au = [14, 14, 15, 15][T - 1], av = 7, S = T > 1 ? 2 : 1, H = 20, hf = S * H + 3, hb = hf - 10, cx = 5, cy = -5, c = cor(cx, cy, au, av), GOODS = [RED, STRAW, BLUE, '#8A5A3C', YELLOW, MUTED], i, k, s = '', d, side;
+  function w(d, z) { return [c.Lx + d, c.Ly + d * K - z]; }
+  function post(x, y, h) { add(g, LOG, pg(g, [x - 2, y, x + 2, y, x + 2, y - h, x - 2, y - h])); kind(g, 'w'); add(g, STRAW, el(g, x, y - h, 2, 1.3)); }
+  side = pg(g, [c.Fx, c.Fy, c.Rx, c.Ry, c.Rx, c.Ry - hb, c.Fx, c.Fy - hf]);
+  add(g, LOG, lq(g, c, 0, 2 * au, 0, hf) + side); kind(g, 'w'); add(g, 'sh', side);
+  for (i = 1; i < hb / 4.5; i++) s += pl(g, [c.Fx, c.Fy - i * 4.5, c.Rx, c.Ry - i * 4.5]); add(g, 'ln', s);
+  for (k = 0; k < S; k++) { // the whole front stands open: shelves of goods from end to end
+    d = lq(g, c, 2, 2 * au - 2, k * H + 2, k * H + 20); add(g, 'k', d); if (lit) g.lit += lq(g, c, 3, 2 * au - 3, k * H + 17, k * H + 19);
+    add(g, LOG, lq(g, c, 2, 2 * au - 2, k * H + (k ? 2 : 9), k * H + (k ? 4 : 11)));
+    g.q = 2; for (i = 0; i < 4; i++) { var e = w(5.5 + i * (2 * au - 11) / 3, k * H + (k ? 4 : 11)), col = GOODS[(i + k * 3) % 6]; add(g, col, i % 2 ? P(g, ['M', e[0] - 2, e[1], 'Q', e[0] - 5, e[1] - 4, e[0] - 1.5, e[1] - 6.5, 'L', e[0] + 1.5, e[1] - 6.5, 'Q', e[0] + 5, e[1] - 4, e[0] + 2, e[1], 'z']) : pg(g, [e[0] - 2.8, e[1] - 1.4, e[0] + 2.8, e[1] + 1.4, e[0] + 2.8, e[1] - 5, e[0] - 2.8, e[1] - 8])); } g.q = 0;
   }
-  g.q = 0;
+  if (T > 2 && !(g.w > 3)) { // the hoist swings a crate up to the loft
+    var hx = c.Rx - 3, hy = c.Ry - hb; g.q = 2; seg(g, hx - 6, hy + 5, hx + 11, hy - 4, 1.5, DIRT); ln(g, [hx + 10, hy - 3.5, hx + 10, hy + 9]);
+    box(g, hx + 10, hy + 17, 3.8, 3.8, 6.5, DIRT); top(g, hx + 10, hy + 17, 3.8, 3.8, 6.5, DIRT); g.q = 0;
+  }
+  var px = cx - av - 5, py = cy + (av + 5) * K; // the counter where the swapping is done
+  g.q = 2; i = w(au + 1, 0); at(g, i[0] - 3, i[1] + 1, 0.95, function (g) { person(g, BLUE); }); g.q = 0;
+  box(g, px, py, au - 1, 2.5, 6, LOG); top(g, px, py, au - 1, 2.5, 6, '#E9CFA0');
+  g.q = 2; parcel(g, px - 8, py - 8 * K - 6, 2.8, 4, RED, YELLOW); coins(g, px + 7, py + 7 * K - 7, 3); g.q = 0;
+  post(c.Lx + 0.5, c.Ly + 1, hf); post(c.Fx - 0.5, c.Fy + 1, hf);
+  function rf(u, v, z) { return [cx + u + v, cy + (u - v) * K - z]; }
+  var A = rf(-au - 3, -av - 4, hf + 1.5), B = rf(au + 3, -av - 4, hf + 1.5), C = rf(au + 3, av + 2, hb + 1), D = rf(-au - 3, av + 2, hb + 1);
+  add(g, R, pg(g, [].concat(A, B, C, D))); kind(g, 'r'); add(g, '#E9CFA0', pg(g, [A[0], A[1], B[0], B[1], B[0], B[1] + 3, A[0], A[1] + 3])); // one deep roof tipped up to show the goods
+  g.q = 1; at(g, px - 13, py + 7, 1, function (g) { person(g, RED); }); g.q = 0;
+  g.q = 2; var x = c.Rx + 3.5, y = c.Ry + 15; ln(g, [x, y, x, y - 15]); // the swap sign: one arrow each way
+  add(g, RED, pg(g, [x - 8, y - 23, x + 2, y - 23, x + 2, y - 26, x + 9, y - 21, x + 2, y - 16.5, x + 2, y - 19.5, x - 8, y - 19.5])); add(g, YELLOW, pg(g, [x + 8, y - 15, x - 2, y - 15, x - 2, y - 18, x - 9, y - 13, x - 2, y - 8.5, x - 2, y - 11.5, x + 8, y - 11.5])); g.q = 0;
   if (T > 3) { // the wharf, flagged, where the boats tie up
     g.q = 1; add(g, WATER, el(g, 27, 21, 15, 5.5)); g.q = 0;
-    box(g, 25, 14, 5, 9, 4, DIRT); top(g, 25, 14, 5, 9, 4, DIRT); barrel(g, 20, 13, 0.6);
-    pflag(g, 34, 3, 16, BLUE);
+    box(g, 25, 14, 5, 8, 4, DIRT); top(g, 25, 14, 5, 8, 4, DIRT); barrel(g, 21, 13, 0.6); pflag(g, 35, 14, 11, BLUE);
   }
 }));
 
@@ -73,28 +75,28 @@ def('deb', 'piggy bank', grow([0.9, 1, 1, 1.05], function (g, T, R, lit) {
   if (T > 3) { var sx = -rx - 9; g.q = 2; at(g, sx, 14, 1, sign); add(g, 'ln', pl(g, [sx, -7, sx, 1]) + pl(g, [sx - 7, -4.5, sx - 2.5, -4.5]) + pl(g, [sx - 7, -1.5, sx - 3.5, -1.5]) + pl(g, [sx + 2.5, -4.5, sx + 7, -4.5])); g.q = 0; } // the ledger: owed on one side, owned on the other
 }));
 
-def('solv', 'toll booth', grow([1.25, 1.15, 1.15, 1.1], function (g, T, R, lit) {
-  var hx = T > 1 ? 0 : -15, hy = T > 1 ? 0 : 7, hh = [15, 17, 19, 25][T - 1], b = [hx, hy, 6, 6], L = T > 1 ? 22 : 26, i;
-  function lane(x, y) { g.q = 1; add(g, '#A9A6B4', pg(g, [x - 22, y - 6 * K, x + 6, y + 22 * K, x + 22, y + 6 * K, x - 6, y - 22 * K])); g.q = 0; }
-  function arm(x, y, dir, up) { // a striped pole on a pivot post, down across the lane or lifted clear
-    var ex = up ? x + dir * 8 : x + dir * L, ey = up ? y - 8 - L * 0.94 : y - dir * L * K - 8;
-    if (!up) box(g, ex, ey + 8, 1.5, 1.5, 7, PAPER);
-    box(g, x, y, 2, 2, 9, PAPER);
-    g.q = 2; seg(g, x - (ex - x) * 0.2, y - 8 - (ey - y + 8) * 0.2, x, y - 8, 2.3, 'k');
-    for (i = 0; i < 5; i++) seg(g, x + (ex - x) * i / 5, y - 8 + (ey - y + 8) * i / 5, x + (ex - x) * (i + 1) / 5, y - 8 + (ey - y + 8) * (i + 1) / 5, 2.2, i % 2 ? PAPER : RED);
-    g.q = 0;
+def('solv', 'toll booth', grow([1.2, 1.12, 1.12, 1.1], function (g, T, R, lit) {
+  var V = T > 1 ? 0 : -15, h = [19, 20, 22, 27][T - 1], x = V, y = -V * K, L = T > 1 ? 23 : 33, i, d;
+  function q(u, v, z) { return [u + v, (u - v) * K - z]; }
+  function lane(v0, v1) { g.q = 1; add(g, '#A9A6B4', pg(g, [].concat(q(-21, v0, 0), q(21, v0, 0), q(21, v1, 0), q(-21, v1, 0)))); g.q = 0; }
+  function arm(a, dir, up) { // the great striped bar, hinged on the booth, down across the lane or lifted clear
+    var e = up ? [a[0] - 11, a[1] - L * 1.1] : [a[0] + dir * L, a[1] - dir * L * K], n = 5, tx = (e[0] - a[0]) / n, ty = (e[1] - a[1]) / n;
+    if (!up) { box(g, e[0], e[1] + 10, 2, 2, 8, MUTED); top(g, e[0], e[1] + 10, 2, 2, 8, MUTED); }
+    seg(g, a[0] - tx * 0.9, a[1] - ty * 0.9, a[0], a[1], 4, MUTED); kind(g, 'w');
+    for (i = 0; i < n; i++) { seg(g, a[0] + tx * i, a[1] + ty * i, a[0] + tx * (i + 1), a[1] + ty * (i + 1), 3.3, i % 2 ? PAPER : RED); kind(g, 'w'); }
+    if (!up) { g.q = 2; disc(g, RED, a[0] + tx * 2.5, a[1] + ty * 2.5, 5.5); add(g, 'p', pg(g, [a[0] + tx * 2.5 - 3.4, a[1] + ty * 2.5 - 1.2, a[0] + tx * 2.5 + 3.4, a[1] + ty * 2.5 - 1.2, a[0] + tx * 2.5 + 3.4, a[1] + ty * 2.5 + 1.2, a[0] + tx * 2.5 - 3.4, a[1] + ty * 2.5 + 1.2])); g.q = 0; } // no way through yet
+    disc(g, YELLOW, a[0], a[1], 4); disc(g, 'k', a[0], a[1], 1.2);
   }
-  lane(hx + 9 + L / 2, hy - 4 - L * K / 2); if (T > 1) lane(hx - 8 - L / 2, hy + 5 + L * K / 2);
-  if (T > 2) { g.q = 1; at(g, hx - 17, hy + 17, 1, function (g) { person(g, BLUE); }); g.q = 0; } // paid, and waved through
-  arm(hx + 9, hy - 4, 1, 0);
-  box(g, hx, hy, 6, 6, hh, PAPER); wl(g, b, 0.5, 0, 5, 9); wr(g, b, 0.5, 6, 7, 6, lit);
-  add(g, DIRT, rq(g, cor(hx, hy, 6, 6), 1.5, 10.5, 4.5, 6)); // the sill the coins are slid across
-  if (T > 3) { wr(g, b, 0.5, 16, 5, 5, lit); wl(g, b, 0.5, 16, 5, 5, lit); }
-  hip(g, hx, hy, 6, 6, hh, 8, R, 2.5);
-  if (T > 1) arm(hx - 8, hy + 5, -1, T > 2);
+  lane(V + 8, T > 1 ? 21 : 13); if (T > 1) lane(-21, -8);
+  cyl(g, x, y, 7.5, 7.5, h, PAPER); band(g, x, y, 7.5, 7.5, 4, RED); band(g, x, y - h + 4, 7.5, 7.5, 4, RED); if (T > 3) band(g, x, y - 13.5, 7.5, 7.5, 3, RED); // the booth is the bar's own striped post
+  d = pg(g, [x - 5, y - h + 14, x + 1, y - h + 15, x + 1, y - h + 8, x - 5, y - h + 7]); add(g, 'k', d); if (lit) g.lit += d;
+  dome(g, x, y, 8.5, h, R); g.q = 2; d = el(g, x, y - h - 10, 2.6, 2.6); add(g, YELLOW, d); if (lit) g.lit += d; g.q = 0;
+  if (g.w > 3) { g.q = 1; d = [x + 11, y + 2]; for (i = 0; i < 4; i++) seg(g, d[0] + 5 * i, d[1] - 1.5 * i, d[0] + 5 * i + 5, d[1] - 1.5 * i - 1.5, 2.6, i % 2 ? PAPER : RED); g.q = 0; } // the bar lies in the road
+  else { arm([x + 7.5, y - 9], 1, 0); if (T > 1) arm([x - 7, y - 5], -1, T > 2); }
+  if (T > 2) { g.q = 1; i = q(6, -15, 0); at(g, i[0], i[1], 1, function (g) { person(g, BLUE); }); g.q = 0; } // paid, and waved through
   if (T > 3) { // the chute drops each coin into the strongbox
-    seg(g, hx + 5, hy - 2, hx + 14, hy + 9, 1.4, MUTED); box(g, hx + 16, hy + 13, 4.5, 3.5, 5, DIRT); top(g, hx + 16, hy + 13, 4.5, 3.5, 5, 'k');
-    g.q = 2; coins(g, hx + 26, hy + 14, 3); add(g, YELLOW, el(g, hx + 10, hy + 2, 2.2, 2.2)); g.q = 0;
+    seg(g, x + 4, y - 1, x + 10, y + 11, 1.6, MUTED); box(g, x + 12, y + 16, 4.5, 3.5, 5, DIRT); top(g, x + 12, y + 16, 4.5, 3.5, 5, 'k');
+    g.q = 2; coins(g, x + 22, y + 15, 3); g.q = 0;
   }
 }));
 
