@@ -1,17 +1,17 @@
-import { esc, ic, nav, edge } from '../ui.js?v=51';
-import { plan } from '../session.js?v=51';
-import { bossWords, bossOpen } from '../boss.js?v=51';
-import { backupDue } from '../store.js?v=51';
-import { exportSave, dueTomorrow } from './stats.js?v=51';
-import { scene, place, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=51';
-import { ISLE, choices, fogRule, total, villageState, curArea } from '../village.js?v=51';
-import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=51';
-import { PEEK } from '../peek.js?v=51';
-import { status } from '../scheduler.js?v=51';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=51';
-import { C } from '../constants.js?v=51';
-import { pick } from '../fx.js?v=51';
-import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=51';
+import { esc, ic, nav, edge } from '../ui.js?v=52';
+import { plan } from '../session.js?v=52';
+import { bossWords, bossOpen } from '../boss.js?v=52';
+import { backupDue } from '../store.js?v=52';
+import { exportSave, dueTomorrow } from './stats.js?v=52';
+import { scene, place, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=52';
+import { ISLE, choices, fogRule, total, villageState, curArea } from '../village.js?v=52';
+import { epicState, epicProgress, riddle, isRound, steps } from '../epic.js?v=52';
+import { PEEK } from '../peek.js?v=52';
+import { status } from '../scheduler.js?v=52';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS } from '../art.js?v=52';
+import { C } from '../constants.js?v=52';
+import { pick } from '../fx.js?v=52';
+import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=52';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', tour: -1, at: null, isle: -1, visit: null, help: false }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; isle: the island sailed to, or -1 for the one being built on
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const far = state => state.open.some(a => a >= ISLE);
@@ -154,10 +154,10 @@ function update(ctx) {
   else if (epic) info = epicInfo(state, data, epic.a, today, epic.dark);
   else if (secret) info = { title: 'Secret lot', chip: 'Hidden', chipBg: INK, chipColor: YELLOW, sub: AREAS[secret.a].name, words: 'Something stands here once the area is complete', note: '' };
   else if (sel && !sel.n) info = { title: 'Empty plot', chip: 'Surprise', chipBg: PAPER, chipColor: INK, words: 'Building starts when you master a word that belongs here' };
-  else if (sel) info = plotInfo(state, data, sel, vs.b[sel.a][sel.k], today, ui.words === sel.id);
+  else if (sel) info = plotInfo(state, data, sel, vs.b[sel.a][sel.k], ui.words === sel.id);
   const box = document.getElementById('info');
   box.hidden = !info; box.innerHTML = info ? card(info) : '';
-  const go = document.getElementById('go'); go.className = info ? 'small' : ''; go.innerHTML = goHtml(ctx, info);
+  const go = document.getElementById('go'); go.innerHTML = info ? '' : goHtml(ctx); // an open card has the space to itself
   // a built epic towers over its area: the view starts a little higher
   const VW = map.clientWidth, VH = map.clientHeight, [ax, ay, z = 1] = ui.at || [A.x, A.y - (v.epics.some(e => e.a === A.i && e.built) ? VH * 0.06 : 0)];
   here = { areas: v.areas, VW, VH, vb: B };
@@ -204,9 +204,8 @@ export function next({ state, data, today }) {
   const t = dueTomorrow(state, today);
   return { act: 'more', icon: 'check', done: true, label: 'Done for today', sub: `${t} review${t === 1 ? '' : 's'} tomorrow` };
 }
-export function goHtml(ctx, info) {
+export function goHtml(ctx) {
   const N = next(ctx), { state, data, today } = ctx, at = `data-act="${N.act}"${N.a == null ? '' : ` data-a="${N.a}"`}`, tone = N.act === 'boss' ? ' red' : N.done ? '' : ' blue';
-  if (info) return N.done || (info.act || '').includes(at) ? '' : `<button class="btn mid${tone}" ${at} aria-label="${esc(N.label)}">${ic(N.icon, 18)}${N.n || esc(N.label)}</button>`;
   const dot = ctx.update || backupDue(state, today) || (N.n && bossOpen(state, today) && bossWords(state, data, today).length) ? '<i class="newdot"></i>' : '';
   return `<button class="btn main${tone}" ${at}>${ic(N.icon, 26)}<span><b>${esc(N.label)}</b><span>${esc(N.sub)}</span></span>${N.done ? dot : ''}</button>` +
     (N.done ? '' : `<button class="btn more" data-act="more" aria-label="More${dot ? ', something new' : ''}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>${dot}</button>`);
@@ -235,10 +234,10 @@ export function fogInfo(state, data, vs, a) {
     note: rule === 'pick' ? 'Ready to lift' : rule === 'next' ? left + ' word' + (left === 1 ? '' : 's') + ' to lift the fog · if you pick this one' : 'Lift a fog next to it first', act: rule === 'pick' ? CHOOSE : '' };
 }
 // a building's card; its word list stays closed until See words is tapped
-export function plotInfo(state, data, p, b, today, open) {
+export function plotInfo(state, data, p, b, open) {
   const g = data.groupById[p.group] || { name: p.name }, bn = bname(data, p.a, p.k), bd = badge(b);
   return { id: p.id, title: bn[0].toUpperCase() + bn.slice(1), chip: bd.text, chipBg: bd.bg, chipColor: bd.color, state: b.worn ? bd.state : '',
-    roots: roots(g.name), learned: b.mastered, open, fix: fixHtml(state, data, p.group, today),
+    roots: roots(g.name), learned: b.mastered, open, fix: fixHtml(state, data, p.group), act: repairHtml(state, data, p.group),
     words: (data.byGroup[p.group] || []).map(w => `<span class="st-${status(state.words[w.w])[0]}">${esc(w.w)}</span>`).join(' · ') };
 }
 export const card = info => `<div class="between" style="align-items:center"><div style="min-width:0;display:flex;align-items:baseline;gap:8px"><div style="min-width:0;font-size:19px;line-height:24px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(info.title)}</div>${info.state ? `<div class="muted" style="flex-shrink:0;font-size:13px;line-height:17px;font-weight:700">${esc(info.state)}</div>` : ''}</div><div class="chip" style="background:${info.chipBg};color:${info.chipColor}">${esc(info.chip)}</div></div>
@@ -260,10 +259,14 @@ export function epicInfo(state, data, a, today, dark) {
     note: [steps(state, a), st === 'wait' ? 'Tried today · again the next game day' : ''].filter(Boolean).join(' · '),
     act: st === 'ready' && isRound(a) ? `<button class="btn mid blue" data-act="epic" data-a="${a}" style="padding:0 14px;align-self:flex-start">Try</button>` : '' };
 }
-export function fixHtml(state, data, gid, today) {
-  const ws = data.byGroup[gid] || [], rec = w => state.words[w.w];
-  const broken = ws.filter(w => rec(w) && rec(w).rl), n = broken.length;
-  return !n ? '' : `<div style="font-size:14px;line-height:19px;font-weight:500"><b style="font-weight:800">Broken by</b> ${esc(broken.map(w => w.w).join(' · '))}</div><button class="btn mid blue" data-act="repair" data-g="${esc(gid)}" style="padding:0 14px;align-self:flex-start">Repair · ${n} word${n === 1 ? '' : 's'}</button>`;
+const brokenBy = (state, data, gid) => (data.byGroup[gid] || []).filter(w => (state.words[w.w] || {}).rl);
+export function fixHtml(state, data, gid) {
+  const broken = brokenBy(state, data, gid);
+  return !broken.length ? '' : `<div style="font-size:14px;line-height:19px;font-weight:500"><b style="font-weight:800">Broken by</b> ${esc(broken.map(w => w.w).join(' · '))}</div>`;
+}
+export function repairHtml(state, data, gid) {
+  const n = brokenBy(state, data, gid).length;
+  return !n ? '' : `<button class="btn mid blue" data-act="repair" data-g="${esc(gid)}" style="margin-top:6px">Repair · ${n} word${n === 1 ? '' : 's'}</button>`;
 }
 // "grex · pecus · flock, cattle" -> grex flock · pecus cattle; names whose roots and glosses don't pair up stay as written
 export function roots(name) {

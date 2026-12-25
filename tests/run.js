@@ -1083,7 +1083,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   });
   test('town card: name, number, root and how many words are learned; the word list is closed until See words opens it', () => {
     const st = store.blank(), g = data.areas[0][1], ws = data.byGroup[g]; masterAll(st, ws.slice(0, 4));
-    const v = Mp.scene(st, data, T).v, p = v.plots.find(x => x.group === g), show = open => Tn.card(Tn.plotInfo(st, data, p, V.buildingInfo(st, data, g, T), T, open));
+    const v = Mp.scene(st, data, T).v, p = v.plots.find(x => x.group === g), show = open => Tn.card(Tn.plotInfo(st, data, p, V.buildingInfo(st, data, g, T), open));
     const shut = show(false), wide = show(true);
     assert.ok(shut.includes('>4/10<') && shut.includes('4 words learned · <button') && shut.includes('aria-expanded="false"') && shut.includes('See words') && /id="famwords" hidden/.test(shut));
     assert.ok(wide.includes('aria-expanded="true"') && wide.includes('Hide words') && !/id="famwords" hidden/.test(wide) && ws.every(w => wide.includes(esc(w.w))));
@@ -1450,12 +1450,12 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   });
   test('cracks: tapping a damaged building lists the words that broke it, and Repair practises just those', () => {
     const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30); one(st, bw[2], false, T + 30);
-    const h = Tn.fixHtml(st, data, g0, T + 31);
+    const h = Tn.fixHtml(st, data, g0) + Tn.repairHtml(st, data, g0);
     assert.ok(h.includes(bw[0].w + ' · ' + bw[2].w) && h.includes('data-act="repair"') && h.includes('Repair · 2 words'));
     const run = S.startRepair(st, data, g0, T + 31, seeded(3));
     assert.deepStrictEqual(run.items.map(i => i.w).sort(), [bw[0].w, bw[2].w].sort());
     assert.strictEqual(run.repair, g0);
-    assert.strictEqual(Tn.fixHtml(store.blank(), data, g0, T), '');
+    assert.strictEqual(Tn.fixHtml(store.blank(), data, g0) + Tn.repairHtml(store.blank(), data, g0), '');
   });
   test('cracks: a right answer mends a broken word at once, even the day it broke; it comes back the next day as a check, and a miss there cracks it again', () => {
     const st = store.blank(); masterAll(st, bw); const d = T + 30; one(st, bw[0], false, d);
@@ -1473,7 +1473,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const run = S.startRepair(st, data, g0, T + 30, seeded(3)), worn = [];
     while (run.i < run.items.length) { S.answerItem(run, st, true); worn.push(V.buildingInfo(st, data, g0, T + 30).worn); run.i++; }
     assert.deepStrictEqual(worn, [1, 0]);
-    assert.ok(!Tn.fixHtml(st, data, g0, T + 30).includes('data-act="repair"'));
+    assert.strictEqual(Tn.repairHtml(st, data, g0), '');
   });
   test('cracks: the retry of a word missed in a normal session does not mend it', () => {
     const st = store.blank(); masterAll(st, bw);
@@ -1486,10 +1486,10 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   test('cracks: the card says nothing of words won back, before or after a building breaks again', () => {
     const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30); one(st, bw[0], true, T + 31); one(st, bw[0], true, T + 32);
     assert.strictEqual(V.buildingInfo(st, data, g0, T + 40).worn, 0);
-    assert.strictEqual(Tn.fixHtml(st, data, g0, T + 40), '');
+    assert.strictEqual(Tn.fixHtml(st, data, g0) + Tn.repairHtml(st, data, g0), '');
     one(st, bw[0], false, T + 50);
     assert.strictEqual(V.buildingInfo(st, data, g0, T + 50).worn, 1);
-    assert.ok(!Tn.fixHtml(st, data, g0, T + 50).includes('Won back'));
+    assert.ok(!Tn.fixHtml(st, data, g0).includes('Won back'));
   });
   test('cracks: a mended word with low stability keeps the level and counts for its area; a broken one still counts', () => {
     const st = store.blank(), a0 = areaWords(0), need = V.needOf(0, a0.length);
@@ -2019,12 +2019,10 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.ok(dot(go(Object.assign({}, ctx, { update: 99 }))) && /data-act="update"/.test(Tn.moreHtml(Object.assign({}, ctx, { update: 99 }))));
     st.exported = T - 30; assert.ok(dot(go()) && /data-act="export"/.test(Tn.moreHtml(ctx)));
   });
-  test('village: more reviews than a session holds still starts with them, few new words, and the button steps aside for a card with the same one', () => {
+  test('village: more reviews than a session holds still starts with them, and few new words', () => {
     const st = store.blank(), ctx = { state: st, data, today: T }; st.exported = T; masterAll(st, areaWords(0).slice(0, 20)); areaWords(0).slice(0, 20).forEach(w => { st.words[w.w].due = T; });
     assert.ok(Tn.goHtml(ctx, null).includes('20 to review · 2 new'));
-    assert.ok(/aria-label="Start · 22 words"/.test(Tn.goHtml(ctx, {})));
-    st.areasDone = 1; const [f] = V.choices(st, data); assert.strictEqual(Tn.goHtml(ctx, Tn.fogInfo(st, data, V.villageState(st, data, T), f)), '');
-    assert.ok(Tn.goHtml(ctx, {}).includes('Pick the next area'));
+    st.areasDone = 1; assert.ok(Tn.goHtml(ctx).includes('Pick the next area'));
   });
   test('titles: every one fits the village chip in two short lines, whole', () => {
     for (let n = 1; n <= X.TITLES; n++) { const t = X.titleName(n), l = X.titleLines(t); assert.ok(l.length <= 2 && l.every(x => x.length <= 17), t); assert.strictEqual(l.length < 2 ? l[0] : l[0].endsWith('-') && !t.includes('- ') && t.replace(/-/g, '') === (l[0] + l[1]).replace(/-/g, '') ? t : l.join(' '), t); assert.strictEqual(X.titleSoft(t).replace('\u00AD', ''), t); }

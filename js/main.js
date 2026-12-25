@@ -1,31 +1,31 @@
-import { edge } from './ui.js?v=51';
-import { index, grow } from './data.js?v=51';
-import * as Art from './art.js?v=51';
-import { ISLE } from './village.js?v=51';
-import { creditFar } from './placement.js?v=51';
-import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=51';
-import { latest, isNewer, applyUpdate } from './update.js?v=51';
-import { dayNum } from './days.js?v=51';
-import { applyFreezes } from './streak.js?v=51';
-import { startRun, startRepair } from './session.js?v=51';
-import { startBoss } from './boss.js?v=51';
-import { startEpic, epicState, readyAreas } from './epic.js?v=51';
-import { play as playAudio, stop as stopAudio } from './audio.js?v=51';
-import { vary } from './fx.js?v=51';
-import { sound, outcome, play as playSound } from './sfx.js?v=51';
-import * as town from './screens/town.js?v=51';
-import * as bank from './screens/bank.js?v=51';
-import * as stats from './screens/stats.js?v=51';
-import * as play from './screens/play.js?v=51';
-import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=51';
-import * as collection from './screens/collection.js?v=51';
-import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=51';
+import { edge } from './ui.js?v=52';
+import { index, grow } from './data.js?v=52';
+import * as Art from './art.js?v=52';
+import { ISLE } from './village.js?v=52';
+import { creditFar } from './placement.js?v=52';
+import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=52';
+import { latest, isNewer, applyUpdate } from './update.js?v=52';
+import { dayNum } from './days.js?v=52';
+import { applyFreezes } from './streak.js?v=52';
+import { startRun, startRepair } from './session.js?v=52';
+import { startBoss } from './boss.js?v=52';
+import { startEpic, epicState, readyAreas } from './epic.js?v=52';
+import { play as playAudio, stop as stopAudio } from './audio.js?v=52';
+import { vary } from './fx.js?v=52';
+import { sound, outcome, play as playSound } from './sfx.js?v=52';
+import * as town from './screens/town.js?v=52';
+import * as bank from './screens/bank.js?v=52';
+import * as stats from './screens/stats.js?v=52';
+import * as play from './screens/play.js?v=52';
+import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=52';
+import * as collection from './screens/collection.js?v=52';
+import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=52';
 
 const SCREENS = { quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, placeIntro, place, placeDone };
 const app = document.getElementById('app');
 const getJson = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 let far; // the second island's words, families and art: asked for once, shortly before they are needed
-const fetchFar = () => far = far || Promise.all([getJson('data/words-b.json'), getJson('data/groups-b.json'), import('./art2.js?v=51').catch(() => null)]).catch(() => { far = null; });
+const fetchFar = () => far = far || Promise.all([getJson('data/words-b.json'), getJson('data/groups-b.json'), import('./art2.js?v=52').catch(() => null)]).catch(() => { far = null; });
 const ctx = {
   state: null, data: null, today: dayNum(), screen: 'town', p: {},
   go(name, p = {}) {

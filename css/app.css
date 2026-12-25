@@ -118,8 +118,7 @@ nav.main .slide{color:var(--paper)}
 .hit span{transition:box-shadow .12s}.hit[data-act=plot][aria-pressed=true] span{box-shadow:0 0 0 3px var(--g),0 0 0 5px var(--ink)}#hits.moving .hit[data-act=plot] span{box-shadow:none}
 /* one column, so the button and a card never overlap */
 #dock{position:absolute;z-index:2;left:12px;right:12px;bottom:16px;display:flex;flex-direction:column;gap:12px;pointer-events:none}#dock>*{pointer-events:auto}
-#go{display:flex;gap:10px}#go.small{align-self:flex-end}#go:empty{display:none}#go .btn{position:relative}
-#go.small .btn{padding:0 14px;font-size:17px}
+#go{display:flex;gap:10px}#go:empty{display:none}#go .btn{position:relative}
 #go .main{flex:1;min-width:0;min-height:60px;padding:6px 10px;gap:12px}#go .main>svg{flex-shrink:0}#go .main>span{min-width:0;display:flex;flex-direction:column;text-align:left;font-size:14px;line-height:18px;font-weight:700}#go .main b{font-size:20px;line-height:24px;font-weight:800}
 #go .more{flex-shrink:0;width:60px}
 .newdot{position:absolute;top:-8px;right:-6px;width:16px;height:16px;border:2px solid var(--ink);border-radius:50%;background:var(--wrong)}
@@ -190,11 +189,11 @@ nav.main .slide{color:var(--paper)}
 @keyframes mshot{0%,99%{opacity:1}}
 .bit{opacity:0;animation:bit .85s var(--t) ease-out;transform-box:fill-box;transform-origin:center}
 @keyframes bit{from{opacity:0;transform:scale(.3)}22%{opacity:1}65%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) scale(var(--s))}}
-/* a move, 1.4s in all (MOVE_MS in town.js): the outline goes as the building comes forward (.1s), it moves (.12s to 1.22s), then it drops back over its copy in place and the outline returns */
+/* a move, 1.4s in all (MOVE_MS in town.js): the outline waits, so a tap shows the move first, it moves (.12s to 1.22s), then it drops back over its copy in place and the outline fades in */
 .infront{opacity:0;animation:infront 1.4s linear}.inplace{animation:inplace 1.4s step-end}.away{animation:away 1.4s linear}
 @keyframes infront{from{opacity:0}7%,88%{opacity:1}95%,to{opacity:0}}
 @keyframes inplace{from{opacity:1}7%{opacity:0}87.5%,to{opacity:1}}
-@keyframes away{0%,2%{opacity:1}8.5%,90%{opacity:0}to{opacity:1}}
+@keyframes away{0%,85%{opacity:0}to{opacity:1}}
 .infront .m,.infront .act,.infront [class^=b-]{animation-delay:.12s!important}
 .infront .m-boom{animation-delay:.39s!important}.infront :is(.m-over,.m-arc,.m-shot){animation-delay:.42s!important}
 .badge{position:absolute;transform:translate(-50%,0);padding:0 5px;border:2px solid var(--ink);border-radius:14px;font-size:10px;line-height:14px;font-weight:800;white-space:nowrap}
