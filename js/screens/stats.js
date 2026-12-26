@@ -1,13 +1,13 @@
-import { isOpen } from '../village.js?v=76';
-import { esc, ic, nav, fit } from '../ui.js?v=76';
-import { status, isMastered } from '../scheduler.js?v=76';
-import { streak } from '../streak.js?v=76';
-import { weekday, isoDay } from '../days.js?v=76';
-import { fmt, titleAt, titleName, titleSoft } from '../xp.js?v=76';
-import { migrate, blank, parseSave } from '../store.js?v=76';
-import { isOn, setOn, play } from '../sfx.js?v=76';
-import { openTab } from './bank.js?v=76';
-import { APP_VERSION } from '../constants.js?v=76';
+import { isOpen } from '../village.js?v=77';
+import { esc, ic, nav, fit } from '../ui.js?v=77';
+import { status, isMastered } from '../scheduler.js?v=77';
+import { streak } from '../streak.js?v=77';
+import { weekday, isoDay } from '../days.js?v=77';
+import { fmt, titleAt, titleName, titleSoft } from '../xp.js?v=77';
+import { migrate, blank, parseSave } from '../store.js?v=77';
+import { isOn, setOn, play } from '../sfx.js?v=77';
+import { openTab } from './bank.js?v=77';
+import { APP_VERSION } from '../constants.js?v=77';
 const ui = { del: 0 }; // 1: asked once, 2: asked twice
 // words mastered on each of the 7 days up to today (or an earlier day); before: the 7 days before that; from: the first day played
 export function masteredWeek(state, data, today) {
@@ -56,7 +56,7 @@ export function render(ctx) {
     <div class="card pad row" style="flex-shrink:0"><div class="grow" style="font-size:17px;line-height:22px;font-weight:800">Sound</div>
       <button class="btn mid${isOn() ? ' on blue' : ''}" data-act="sound" role="switch" aria-checked="${isOn()}" aria-label="Button sounds" style="width:64px">${isOn() ? 'On' : 'Off'}</button></div>
     <div class="card pad row" style="flex-shrink:0"><div class="grow" style="font-size:17px;line-height:22px;font-weight:800">Version ${APP_VERSION}</div>
-      ${ctx.update ? `<button class="btn mid blue" data-act="update" style="padding:0 14px">Update to ${ctx.update}</button>` : `<button class="btn sq" data-act="check" aria-label="Check for updates" style="width:64px">${ic('refresh')}</button>`}</div>
+      <div id="upd" class="ver" aria-live="polite"></div></div>
     ${ui.del === 2 ? `<div class="sheet" id="delsheet" role="dialog" aria-label="Delete progress, last check" style="flex-shrink:0">
       <div class="res no">${ic('x')}Are you sure?</div>
       <div style="font-size:15px;line-height:21px;font-weight:600">You will lose ${fmt(n('mastered') + n('learning'))} words, ${fmt(state.xp)} XP and your ${streak(state, today)}-day streak.</div>
@@ -85,7 +85,7 @@ export const act = {
   seals: ctx => ctx.go('collection'),
   week: (ctx, d) => { const el = document.getElementById('weeks'); el.scrollBy({ left: d.k * (el.clientWidth + 16), behavior: 'smooth' }); },
   bank: (ctx, d) => { openTab(d.t); ctx.go('bank'); },
-  check: async (ctx, d, el) => { el.disabled = true; const v = await ctx.checkUpdate(); if (v === null) el.disabled = false; else if (!ctx.update) ctx.toast('This is the latest version'); },
+  check: async (ctx, d, el) => { el.disabled = true; const v = await ctx.checkUpdate(); el.disabled = false; if (v !== null && !ctx.update) ctx.toast('This is the latest version'); },
   // changed in place, so the page keeps its scroll
   sound: (ctx, d, el) => { const on = !isOn(); setOn(on); el.classList.toggle('on', on); el.classList.toggle('blue', on); el.setAttribute('aria-checked', on); el.textContent = on ? 'On' : 'Off'; play('tap'); },
   del: ctx => ask(ctx, 1),

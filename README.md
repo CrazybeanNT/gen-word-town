@@ -35,7 +35,7 @@ The drawing kit lives in `art/` as plain scripts: `village.js`, `towndata.js` (a
 
 ## Other tools
 
-- `node tools/bump-version.js` before pushing a release: bumps `version.json`, `APP_VERSION` and the service worker cache name, so open apps show "New version ready · Update". Update downloads the whole new version before switching; `js/guard.js` reloads a page that never draws, then offers "Tap to reload".
+- `node tools/bump-version.js` before pushing a release: bumps `version.json`, `APP_VERSION` and the service worker cache name, so open apps show "Update · version N" above Start. Update downloads the whole new version before switching; `js/guard.js` reloads a page that never draws, then offers "Tap to reload".
 - `node tools/make-icons.js` renders `icons/icon.svg` to PNG. It needs `playwright-core`; point `PLAYWRIGHT_PATH` at an install if it isn't global.
 
 ## Progress

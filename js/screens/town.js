@@ -1,19 +1,19 @@
-import { esc, ic, nav, edge } from '../ui.js?v=76';
-import { plan } from '../session.js?v=76';
-import { bossWords, bossOpen } from '../boss.js?v=76';
-import { backupDue } from '../store.js?v=76';
-import { exportSave, dueTomorrow } from './stats.js?v=76';
-import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, shore, zoomLimit, nearestArea, AREAS } from '../map.js?v=76';
-import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=76';
-import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=76';
-import { PEEK } from '../peek.js?v=76';
-import { status } from '../scheduler.js?v=76';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=76';
-import { C } from '../constants.js?v=76';
-import { pick, deal } from '../fx.js?v=76';
-import { play } from '../sfx.js?v=76';
-import { start as startSea } from '../sea.js?v=76';
-import { streakChip, quillSheet } from '../quill.js?v=76';
+import { esc, ic, nav, edge } from '../ui.js?v=77';
+import { plan } from '../session.js?v=77';
+import { bossWords, bossOpen } from '../boss.js?v=77';
+import { backupDue } from '../store.js?v=77';
+import { exportSave, dueTomorrow } from './stats.js?v=77';
+import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, shore, zoomLimit, nearestArea, AREAS } from '../map.js?v=77';
+import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=77';
+import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=77';
+import { PEEK } from '../peek.js?v=77';
+import { status } from '../scheduler.js?v=77';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=77';
+import { C } from '../constants.js?v=77';
+import { pick, deal } from '../fx.js?v=77';
+import { play } from '../sfx.js?v=77';
+import { start as startSea } from '../sea.js?v=77';
+import { streakChip, quillSheet } from '../quill.js?v=77';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const view = ctx => scene(ctx.state, ctx.data, ctx.today);
@@ -34,8 +34,7 @@ export function render(ctx) {
       <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="sealit" class="nightimg"></div><div id="hits"></div></div>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
     </div>
-    <div id="upd"></div>
-    <div id="dock"><div id="go"></div><div class="card" id="info" aria-live="polite" hidden></div></div>
+    <div id="dock"><div id="upd" aria-live="polite"></div><div id="go"></div><div class="card" id="info" aria-live="polite" hidden></div></div>
   </div>${nav('town')}`;
 }
 export function mount(ctx) {
@@ -104,10 +103,10 @@ function aim(map, at) {
   w.setProperty('--t', t + 'px'); w.setProperty('--s', s + 'px'); w.setProperty('--at', `${m(tx - x, t)}px ${m(ty - y, t / 2)}px`); w.transform = `translate(${x}px, ${y - t * .04}px)`;
   map.style.setProperty('--k', 1 / at[2]);
 }
-// the part of the map in view between the top corner, where Update ready shows, and the buttons or card at the bottom, [left, top, right, bottom] in map pixels
+// the part of the map in view between the phone's clock and the buttons or card at the bottom, [left, top, right, bottom] in map pixels
 function open(map) {
   const [tx, ty] = origin(here, [here.ax, here.ay, here.z]), y = map.getBoundingClientRect().top + ty, at = q => document.querySelector(q).getBoundingClientRect();
-  return [-tx / here.z, (at('#upd').bottom + 6 - y) / here.z, (here.VW - tx) / here.z, (at('#dock').top - 6 - y) / here.z];
+  return [-tx / here.z, (parseFloat(getComputedStyle(map).paddingTop) * 1.35 + 18 - ty) / here.z, (here.VW - tx) / here.z, (at('#dock').top - 6 - y) / here.z];
 }
 const origin = ({ VW, VH }, [ax, ay, z]) => [Math.round(VW / 2 - ax * z), Math.round(VH * 0.52 - ay * z)];
 const look = () => light(clockMin(), sunTimes());
@@ -193,7 +192,6 @@ function update(ctx) {
   else if (sel) info = plotInfo(state, data, sel, vs.b[sel.a][sel.k], ui.words === sel.id);
   const box = document.getElementById('info');
   box.hidden = !info; box.innerHTML = info ? card(info) : '';
-  document.getElementById('upd').innerHTML = updHtml(ctx);
   const go = document.getElementById('go'); go.innerHTML = info ? '' : goHtml(ctx); // an open card has the space to itself
   // a built epic towers over its area: the view starts a little higher
   const VW = map.clientWidth, VH = map.clientHeight, [ax, ay, z = 0.75] = ui.at || [A.x, A.y - (v.epics.some(e => e.a === A.i && e.built) ? VH * 0.06 : 0)];
@@ -219,7 +217,6 @@ export function next({ state, data, today }) {
   const t = dueTomorrow(state, data, today);
   return { act: 'start', icon: 'bolt', done: true, label: 'Practise more', sub: `Done today · ${t} tomorrow` };
 }
-export const updHtml = ctx => ctx.update ? '<button class="btn mid blue" data-act="update">Update ready</button>' : '';
 export function goHtml(ctx) {
   const N = next(ctx), { state, data, today } = ctx, at = `data-act="${N.act}"${N.a == null ? '' : ` data-a="${N.a}"`}`, tone = N.act === 'boss' ? ' red' : N.done ? '' : ' blue';
   const news = backupDue(state, today) || (N.n && bossOpen(state, today) && bossWords(state, data, today).length);
@@ -311,4 +308,3 @@ export const act = {
   epic: (ctx, d) => { ctx.startSession(false, null, d.a === 'bridge' ? d.a : +d.a); }
 };
 export const resize = update;
-export const news = ctx => { if (!ui.sel) update(ctx); }; // a move in play is left alone: closing the card draws the button again

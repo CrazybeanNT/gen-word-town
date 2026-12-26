@@ -717,6 +717,32 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual(await run({ update: offline }), [false]);
     assert.deepStrictEqual(await run({}), [true, 'reload']);
   });
+  await test('update: a downloaded version waits for the session to end before it takes over', async () => {
+    const log = []; let look, end;
+    const w = { state: 'installed', addEventListener: (t, f) => { look = f; }, postMessage: m => { log.push(m); w.state = 'activated'; setTimeout(look); } };
+    const done = U.applyUpdate({ getRegistration: async () => ({ update: async () => {}, waiting: w }) }, () => log.push('reload'), 20, () => end === true || new Promise(ok => { end = ok; }));
+    await new Promise(r => setTimeout(r, 60)); // past the download's time limit
+    assert.deepStrictEqual(log, []);
+    const go = end; end = true; go();
+    assert.ok(await done); assert.deepStrictEqual(log, ['activate', 'reload']);
+  });
+  test('update: Updated shows once, and only on the first start of a newer version', () => {
+    const kept = was => { const o = was == null ? {} : { 'wordtown.version': String(was) }; return { getItem: k => o[k] ?? null, setItem: (k, v) => { o[k] = String(v); } }; };
+    const twice = (hasSave, was) => { const ls = kept(was); return [U.justUpdated(hasSave, ls), U.justUpdated(hasSave, ls)]; };
+    assert.deepStrictEqual(twice(true, APP_VERSION - 1), [true, false]);
+    assert.deepStrictEqual(twice(true), [true, false]); // from a version that kept no note
+    assert.deepStrictEqual(twice(false), [false, false]); // a first install
+    assert.deepStrictEqual(twice(true, APP_VERSION), [false, false]);
+    assert.strictEqual(U.justUpdated(true, { getItem() { throw new Error('blocked'); } }), false);
+  });
+  test('update: the button says what it does in every state, on the village and in Stats', () => {
+    const at = (screen, o) => U.updHtml({ screen, ...o }), text = (...a) => at(...a).replace(/<[^>]+>/g, ''), taps = (...a) => at(...a).includes('data-act="update"');
+    const S = [{}, { update: 99 }, { update: 99, updating: true }, { updated: true }, { update: 99, updateFailed: true }];
+    assert.deepStrictEqual(S.map(o => text('town', o)), ['', 'Update · version 99', 'Updating…', 'Updated · version ' + APP_VERSION, 'No connection · try again']);
+    assert.deepStrictEqual(S.map(o => text('stats', o)), ['', 'Update', 'Updating…', 'Updated', 'Try again']);
+    for (const s of ['town', 'stats']) assert.deepStrictEqual(S.map(o => taps(s, o)), [false, true, false, false, true]);
+    assert.ok(at('stats', {}).includes('data-act="check"') && at('town', { update: 0 }) === '');
+  });
   await test('update: a new worker installs whole or not at all, and waits unless an untouched v33 cache is there', async () => {
     const src = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
     const install = async (old, fail) => { // true: it waits
@@ -2170,7 +2196,6 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     st.words[w0.w].due = T + 1; assert.strictEqual(N().act, 'boss'); assert.ok(!dot(go()) && Tn.streakSheetRows(ctx).includes('Practise more'));
     st.boss = { wk: D.weekStart(T), won: true }; assert.ok(Ep.isRound(0)); assert.deepStrictEqual([N().act, N().a], ['epic', 0]); assert.ok(/data-act="epic" data-a="0"/.test(go()));
     st.epics[0] = { won: true }; assert.ok(N().done && N().sub === 'Done today · 1 tomorrow'); assert.ok(/class="btn main" data-act="start"/.test(go()) && go().includes('Practise more') && !dot(go()) && !Tn.streakSheetRows(ctx).includes('Practise more'));
-    assert.ok(/data-act="update"/.test(Tn.updHtml(Object.assign({}, ctx, { update: 99 }))) && !Tn.updHtml(ctx) && !Tn.updHtml(Object.assign({}, ctx, { update: 0 })), 'a new version shows on the map');
     st.exported = T - 30; assert.ok(dot(go()) && /data-act="export"/.test(Tn.streakSheetRows(ctx)));
   });
   test('village: more reviews than a session holds still starts with them, and few new words', () => {
@@ -2182,7 +2207,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     for (let n = 1; n <= X.TITLES; n++) { const t = X.titleName(n), l = X.titleLines(t); assert.ok(l.length <= 2 && l.every(x => x.length <= 17), t); assert.strictEqual(l.length < 2 ? l[0] : l[0].endsWith('-') && !t.includes('- ') && t.replace(/-/g, '') === (l[0] + l[1]).replace(/-/g, '') ? t : l.join(' '), t); assert.strictEqual(X.titleSoft(t).replace('\u00AD', ''), t); }
   });
   test('Practice is gone: no screen, file or way to it, and an unknown screen is the village', () => {
-    const main = fs.readFileSync(path.join(__dirname, '../js/main.js'), 'utf8'); assert.ok(main.includes("ctx.screen = SCREENS[name] ? name : 'town'") && main.includes("ctx.run ? 'play' : ctx.state.placement ? 'town' : 'placeIntro'"));
+    const main = fs.readFileSync(path.join(__dirname, '../js/main.js'), 'utf8'); assert.ok(main.includes("ctx.screen = SCREENS[name] ? name : 'town'") && main.includes("ctx.run ? 'play' : !ctx.state.placement ? 'placeIntro' : back ? 'stats' : 'town'"));
     const js = path.join(__dirname, '../js'); for (const f of fs.readdirSync(js, { recursive: true }).filter(f => f.endsWith('.js'))) assert.ok(!/go\('home'\)|home\.js/.test(fs.readFileSync(path.join(js, f), 'utf8')), f);
   });
   test('fog: a picked one is outlined round its whole cloud, and it is that area\'s cloud, on both sides', () => {
