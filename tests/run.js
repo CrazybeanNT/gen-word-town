@@ -1708,11 +1708,25 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     ctx.unlockQueue = [];
     assert.ok(Rw.seal.render(ctx, { seal: gb }).includes('Root seal · 2 of 100'));
   });
-  test('titles: at the top title the XP line has no "out of" figure', () => {
-    const xp = { total: 10, n: 2, correct: 10, combo: 0, streak: 0 }, top = X.need(X.TITLES) + 5000;
-    const html = (before, after) => Rw.titles.render({ state: store.blank(), reward: { xp, xpBefore: before, xpAfter: after, titleBefore: X.titleAt(before), titleAfter: X.titleAt(after), freezes: 0 } });
-    assert.ok(html(top - 10, top).includes('<span>' + X.fmt(top) + ' XP</span>') && !html(top - 10, top).includes(' / '));
-    assert.ok(html(100, 110).includes('110 / 240 XP'));
+  const done = (before, after, x = {}) => ({ state: store.blank(), render() {}, reward: Object.assign({ xp: { total: after - before, n: 2, correct: 10, combo: 0, streak: 0 }, xpBefore: before, xpAfter: after, titleBefore: X.titleAt(before), titleAfter: X.titleAt(after), freezes: 0 }, x) });
+  test('titles: the end screen says what was earned, whose title it is and how far the next one is', () => {
+    const html = (...a) => Rw.titles.render(done(...a)), has = (h, ...ts) => ts.forEach(t => assert.ok(h.includes(t), t));
+    const one = html(221, 321); has(one, '+100 XP', 'You earned a new title!', 'Pointer-at-Things', 'Next title', 'Um-er', '59 XP to go', 'See all titles', '>Continue<'); assert.ok(!/Also earned|token/.test(one));
+    const none = html(281, 321); has(none, 'Your title', 'Your next title', '59 XP to go'); assert.ok(!none.includes('You earned'));
+    has(html(0, 250, { freezes: 1 }), 'You earned 2 new titles!', 'Also earned: Grunter<', 'Streak freeze token earned');
+    has(html(260, 321, { freezes: 2, xp: { total: 61, n: 2, correct: 10, combo: 0, streak: 1, seal: 50, boss: 100 } }), 'Streak freeze token × 2 earned', 'seal +50', 'boss +100');
+    const top = X.need(X.TITLES), every = 'You have all 120 titles';
+    for (const h of [html(top - 10, top), html(top + 10, top + 5000)]) { has(h, every, X.titleName(X.TITLES)); assert.ok(!/to go|undefined|NaN|next title/i.test(h)); }
+  });
+  test('titles: the list of all of them marks each as earned, yours or still to earn', () => {
+    const c = done(281, 321); Rw.titles.act.rtab(c, { t: 'all' });
+    let h = Rw.titles.render(c);
+    assert.ok(h.includes('3 of 120 earned') && h.includes('3 of 10 earned') && h.includes('>Continue<'));
+    assert.deepStrictEqual([h.match(/>Earned</g).length, h.match(/>Your title</g).length, h.match(/aria-current/g).length], [2, 1, 1]);
+    assert.ok(/Um-er<\/span><span[^>]*>59 XP to go</.test(h) && /Next streak freeze token[^]*179 XP to go/.test(h));
+    c.state.freezes = 2; assert.ok(!Rw.titles.render(c).includes('Next streak freeze token'), 'none to come while two are held');
+    const last = done(X.need(120), X.need(120) + 10); h = Rw.titles.render(last); assert.ok(h.includes('120 of 120 earned') && h.match(/All 10 earned/g).length === 12);
+    Rw.titles.act.rtab(c, { t: 'next' }); assert.ok(Rw.titles.render(c).includes('Session done'));
   });
   test('seals: leaving the end screen still shows a seal won this session, then the village', () => {
     const st = store.blank(), went = [], ctx = { state: st, data, reward: { seals: [g0], opened: [] }, go: (n, p) => went.push(p && p.seal ? n + ':' + p.seal : n) };
@@ -2077,13 +2091,10 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     ctx.reward = S.finish(normal, st, data, T); Rw.titles.act.cont(ctx);
     assert.deepStrictEqual(went, ['town', 'city']);
   });
-  test('titles: a 30-letter title is sized to stay on one line, wraps in its row instead of running under the XP, and takes two short lines at most on the village', () => {
-    const xp = { total: 10, n: 2, correct: 10, combo: 0, streak: 0 }, at = X.need(80);
-    const html = Rw.titles.render({ state: store.blank(), reward: { xp, xpBefore: at - 10, xpAfter: at, titleBefore: 79, titleAfter: 80, freezes: 0 } });
-    const size = +html.match(/class="stamp" style="font-size:(\d+)px/)[1];
-    assert.ok(size * 0.62 * X.titleName(80).length <= 340, 'heading ' + size + 'px');
-    assert.ok(/min-width:0;display:flex;flex-direction:column"><div style="[^"]*overflow-wrap:anywhere">Hippopotomonstrosesquipedalian/.test(html));
-    assert.ok(Rw.titles.render({ state: store.blank(), reward: { xp, xpBefore: 100, xpAfter: 110, titleBefore: 1, titleAfter: 2, freezes: 0 } }).includes('class="stamp" style="font-size:38px'));
+  test('titles: a 30-letter title is sized to fit its longer half on a line of the end screen, and takes two short lines at most on the village', () => {
+    const at = X.need(80), html = Rw.titles.render(done(at - 10, at));
+    const size = +html.match(/font-size:(\d+)px[^>]*>Hippopotomonstro\u00ADsesquipedalian</)[1];
+    assert.ok(size >= 18 && size * 0.62 * 16 <= 280, 'heading ' + size + 'px');
     const st = store.blank(); st.xp = at;
     const h = Q.streakChip(st, T); assert.ok(h.includes('>Hippopotomonstro-<br>sesquipedalian<')); assert.ok(St.render({ state: st, data, today: T }).includes('Hippopotomonstro\u00ADsesquipedalian</h1>')); assert.ok(Q.streakChip(store.blank(), T).includes('>Mumbler<'), 'a new player has a title from the start');
   });

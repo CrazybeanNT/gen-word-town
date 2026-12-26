@@ -1,5 +1,5 @@
 import { esc, fit, ICON_PATH } from '../ui.js?v=86';
-import { TIERS, TITLES, need, titleName, fmt } from '../xp.js?v=86';
+import { TIERS, TITLES, need, titleName, titleSoft, fmt } from '../xp.js?v=86';
 import { C } from '../constants.js?v=86';
 import { scene, pics, water, bname, epicName, AREAS } from '../map.js?v=86';
 import { EPICS, BRIDGE } from '../art.js?v=86';
@@ -10,7 +10,7 @@ import { INK, PAPER, YELLOW, BLUE } from '../art.js?v=86';
 import { sealHtml, sealText } from './collection.js?v=86';
 import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js?v=86';
 const tabsUi = { tab: 'next', open: -1 };
-const icon = k => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="${ICON_PATH[k]}"></path></svg>`;
+const icon = (k, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="${ICON_PATH[k]}"></path></svg>`;
 const head = (label, title, size = 34) => `<div class="head"><div class="lbl">${esc(label)}</div><h1 class="stamp" style="font-size:${size}px;line-height:${size + 10}px">${esc(title)}</h1></div>`;
 const pair = (l, r) => `<div class="between" style="font-size:15px;line-height:20px;font-weight:800"><span style="flex-shrink:0;white-space:nowrap">${esc(l)}</span><span style="font-weight:600;text-align:right">${esc(r)}</span></div>`;
 
@@ -62,52 +62,59 @@ export const quillUp = {
   act: { cont: ctx => ctx.go('titles') }
 };
 
+const fitTitle = (t, max, width) => {
+  const soft = titleSoft(t), one = Math.min(max, Math.floor(width / (t.length * 0.5)));
+  const size = one >= 24 ? one : fit(soft.split(/[ \-\u00AD]/).sort((a, b) => b.length - a.length)[0], Math.min(max, 32), width);
+  return `<div style="font-size:${size}px;line-height:${Math.round(size * 1.18)}px;font-weight:800;overflow-wrap:anywhere;text-wrap:balance">${esc(one >= 24 ? t : soft)}</div>`;
+};
 export const titles = {
   render(ctx) {
-    const r = ctx.reward, n = r.titleAfter, lo = need(n), hi = n < TITLES ? need(n + 1) : lo + 1, x = r.xp;
-    const blue = Math.max(0, r.xpBefore - lo) / (hi - lo) * 100, gain = Math.min(100 - blue, (r.xpAfter - Math.max(r.xpBefore, lo)) / (hi - lo) * 100);
-    const rows = [];
-    for (let t = r.titleBefore + 1; t <= r.titleAfter; t++) rows.push({ xp: need(t), kind: 'rank', title: titleName(t), sub: 'Title ' + t + ' of ' + TITLES, isNew: true });
-    if (r.freezes) rows.push({ xp: Math.floor(r.xpAfter / C.FREEZE_EVERY_XP) * C.FREEZE_EVERY_XP, kind: 'freeze', title: 'Streak freeze token' + (r.freezes > 1 ? ' × ' + r.freezes : ''), sub: 'Covers a missed day so the streak and village stay out', isNew: true });
-    for (let t = n + 1; t <= Math.min(TITLES, n + 4); t++) rows.push({ xp: need(t), kind: 'rank', title: titleName(t), sub: 'Title ' + t + ' of ' + TITLES });
-    if (ctx.state.freezes < C.FREEZE_MAX) rows.push({ xp: (Math.floor(r.xpAfter / C.FREEZE_EVERY_XP) + 1) * C.FREEZE_EVERY_XP, kind: 'freeze', title: 'Streak freeze token', sub: 'One every ' + C.FREEZE_EVERY_XP + ' XP · hold up to ' + C.FREEZE_MAX });
-    rows.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || a.xp - b.xp);
-    let seenNext = false;
-    const track = rows.map((row, i) => {
-      let h = '';
-      if (i === 0 && row.isNew) h = 'Earned today'; else if (!row.isNew && !seenNext) { h = 'Up next'; seenNext = true; }
-      const bg = row.isNew ? BLUE : row.kind === 'rank' ? YELLOW : 'transparent', color = row.isNew ? PAPER : INK, sub = row.isNew ? PAPER : row.kind === 'rank' ? INK : 'var(--muted)';
-      return `<div>${h ? `<div class="lbl s" style="padding:8px 14px 4px;border-top:2px solid ${i ? INK : 'transparent'}">${h}</div>` : ''}
-        <div style="min-height:48px;padding:6px 14px;border-top:2px solid ${h ? 'transparent' : INK};background:${bg};color:${color};display:flex;align-items:center;gap:12px">${icon(row.kind)}
-        <div class="grow" style="min-width:0;display:flex;flex-direction:column"><div style="font-size:16px;line-height:20px;font-weight:800;overflow-wrap:anywhere">${esc(row.title)}</div><div style="font-size:13px;line-height:17px;font-weight:600;color:${sub}">${esc(row.sub)}</div></div>
-        <div style="flex-shrink:0;font-size:14px;line-height:20px;font-weight:800">${fmt(row.xp)} XP</div></div></div>`;
-    }).join('');
-    const tiers = TIERS.map((t, i) => {
-      const first = i * 10 + 1, done = n > first + 9, here = n >= first && n <= first + 9, open = tabsUi.open === i || (tabsUi.open === -1 && here);
-      return `<div><button data-act="tier" data-i="${i}" aria-expanded="${open}" style="width:100%;min-height:52px;border:0;border-top:2px solid ${i ? INK : 'transparent'};background:${here ? INK : 'transparent'};color:${here ? YELLOW : done ? INK : 'var(--muted)'};padding:6px 14px;text-align:left;display:flex;align-items:center;gap:12px">
-        <span style="flex-shrink:0;width:52px;font-size:13px;line-height:18px;font-weight:800">${first}–${first + 9}</span><span class="grow" style="font-size:16px;line-height:20px;font-weight:800">${esc(t.name)}</span>
-        <span style="flex-shrink:0;font-size:13px;line-height:18px;font-weight:800">${done ? 'Done' : here ? (n - first + 1) + ' of 10' : fmt(need(first)) + ' XP'}</span></button>
-        ${open ? t.titles.map((name, j) => { const no = first + j, cur = no === n; return `<div style="min-height:36px;padding:6px 14px;border-top:2px solid ${INK};background:${cur ? BLUE : 'transparent'};color:${cur ? PAPER : no < n ? INK : 'var(--muted)'};display:flex;align-items:center;gap:12px;font-size:15px;line-height:20px"><span style="flex-shrink:0;width:52px;font-weight:700">${no}</span><span class="grow" style="font-weight:800;overflow-wrap:anywhere">${esc(name)}</span><span style="flex-shrink:0;font-size:13px;font-weight:700">${no < n ? 'Earned' : cur ? 'You' : fmt(need(no)) + ' XP'}</span></div>`; }).join('') : ''}</div>`;
-    }).join('');
-    const tab = (id, label) => `<button class="btn mid${tabsUi.tab === id ? ' on blue' : ''}" data-act="rtab" data-t="${id}" aria-pressed="${tabsUi.tab === id}">${label}</button>`;
-    return `<div class="scr g14">${head('Session done · title ' + n + ' of ' + TITLES, titleName(n), fit(titleName(n).split(/[ -]/).sort((a, b) => b.length - a.length)[0], 38, 300))}
-      <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">
-        <div class="between"><div style="flex-shrink:0;font-size:30px;line-height:34px;font-weight:800">+${fmt(x.total)} XP</div>
-          <div style="font-size:13px;line-height:17px;font-weight:700;text-align:right" class="muted">${x.n} correct +${x.correct}<br>combo +${x.combo} · streak +${x.streak}${x.seal ? ' · seal +' + x.seal : ''}${x.boss ? ' · boss +' + x.boss : ''}</div></div>
-        <div class="bar" role="img" aria-label="${fmt(r.xpAfter)}${n < TITLES ? ' of ' + fmt(hi) : ''} XP, ${x.total} gained today" style="height:24px"><i style="width:${blue}%"></i><i class="y growx${gain > 0 ? '' : ' z'}" style="width:${Math.max(0, gain)}%"></i></div>
-        <div class="between" style="font-size:14px;line-height:20px;font-weight:700"><span>${fmt(r.xpAfter)}${n < TITLES ? ' / ' + fmt(hi) : ''} XP</span><span class="muted">${n < TITLES ? fmt(hi - r.xpAfter) + ' XP to ' + esc(titleName(n + 1)) : 'Top title'}</span></div>
-      </div>
-      <div class="grid2 pb4" style="gap:10px">${tab('next', 'Next up')}${tab('all', 'All ' + TITLES + ' titles')}</div>
-      <div class="card list scrollbar-none" style="flex:1 1 auto">${tabsUi.tab === 'next' ? track : tiers}</div>
+    if (tabsUi.tab === 'all') return allTitles(ctx);
+    const r = ctx.reward, n = r.titleAfter, last = n === TITLES, x = r.xp, lo = need(n), hi = last ? lo + 1 : need(n + 1), togo = fmt(hi - r.xpAfter) + ' XP to go';
+    const before = Math.max(0, r.xpBefore - lo) / (hi - lo) * 100, now = (r.xpAfter - lo) / (hi - lo) * 100, gained = [];
+    for (let t = n; t > r.titleBefore; t--) gained.push(titleName(t));
+    const bar = h => `<div class="bar" role="img" aria-label="${fmt(r.xpAfter)} of ${fmt(hi)} XP, ${fmt(x.total)} gained this session" style="width:100%;height:${h}px;flex-shrink:0"><i style="width:${before}%"></i><i class="growx" style="width:${now - before}%${now ? ';border-right:2px solid var(--ink)' : ''}"></i></div>`;
+    const token = r.freezes ? `<div style="flex-shrink:0;display:flex;align-items:center;gap:8px;font-size:14px;line-height:18px;font-weight:700;text-align:left">${icon('freeze')}<span>Streak freeze token${r.freezes > 1 ? ' × ' + r.freezes : ''} earned<br>Covers a missed day</span></div>` : '';
+    const why = [x.n + ' correct +' + x.correct, 'combo +' + x.combo, 'streak +' + x.streak, x.seal && 'seal +' + x.seal, x.boss && 'boss +' + x.boss].filter(Boolean).map(w => `<span style="white-space:nowrap">${w}</span>`).join(' · ');
+    // on a short phone the picture shrinks first, then the card scrolls, so Continue stays on screen
+    const hero = (bg, color, pic, line, body) => `<div class="card scrollbar-none" style="flex:1 1 0;min-height:0;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;text-align:center;background:${bg};color:${color}">
+        <div style="flex:0 1 88px;min-height:36px;aspect-ratio:1;border:2px solid ${INK};border-radius:50%;background:${pic === 'rank' ? YELLOW : PAPER};color:${INK};display:flex;align-items:center;justify-content:center">${icon(pic, '56%')}</div>
+        <div style="flex-shrink:0;font-size:20px;line-height:26px;font-weight:800">${line}</div>${body}</div>`;
+    const stamp = `<div class="stamp y" style="flex-shrink:0;max-width:100%;padding:8px 16px">${fitTitle(titleName(n), 38, 280)}</div>`, every = `You have all ${TITLES} titles`;
+    const main = gained.length ? hero(BLUE, PAPER, 'rank', gained.length > 1 ? `You earned ${gained.length} new titles!` : 'You earned a new title!', stamp + (gained.length > 1 ? `<div style="flex-shrink:0;font-size:15px;line-height:20px;font-weight:700">Also earned: ${esc(gained.slice(1).join(', '))}</div>` : '') + token)
+        + `<div class="card pad" style="flex-shrink:0;display:flex;flex-direction:column;gap:8px">${last ? `<div style="font-size:18px;line-height:24px;font-weight:800">${every}</div>` : `<div class="between"><div class="grow"><div class="lbl s">Next title</div>${fitTitle(titleName(n + 1), 22, 190)}</div><div style="flex-shrink:0;font-size:18px;line-height:24px;font-weight:800">${togo}</div></div>${bar(20)}`}</div>`
+      : last ? hero(BLUE, PAPER, 'rank', 'Your title', stamp + `<div style="flex-shrink:0;font-size:17px;line-height:22px;font-weight:800">${every}</div>`)
+      : `<div class="card row" style="flex-shrink:0;padding:10px 14px;background:${BLUE};color:${PAPER}">${icon('rank', 30)}<div class="grow"><div class="lbl s" style="color:inherit">Your title</div>${fitTitle(titleName(n), 24, 280)}</div></div>`
+        + hero(PAPER, INK, 'lock', 'Your next title', `<div style="flex-shrink:0;max-width:100%">${fitTitle(titleName(n + 1), 44, 300)}</div>${bar(28)}<div style="flex-shrink:0;font-size:26px;line-height:30px;font-weight:800">${togo}</div>`);
+    return `<div class="scr g14"><div class="head" style="flex-shrink:0;gap:4px"><div class="lbl">Session done</div><h1 style="font-size:38px;line-height:42px;font-weight:800">+${fmt(x.total)} XP</h1><div style="font-size:14px;line-height:18px;font-weight:700">${why}</div>${gained.length ? '' : token}</div>
+      ${main}
+      <div class="pb4"><button class="btn mid" data-act="rtab" data-t="all" style="width:100%">See all titles</button></div>
       <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
+  mount(ctx, app) {
+    const list = app.querySelector('.list'), open = list && list.querySelector('[aria-expanded=true]');
+    if (open) list.scrollTop = open.offsetTop - list.offsetTop;
+  },
   act: {
-    rtab: (ctx, d) => { tabsUi.tab = d.t; ctx.render(); },
+    rtab: (ctx, d) => { tabsUi.tab = d.t; tabsUi.open = -1; ctx.render(); },
     tier: (ctx, d) => { tabsUi.open = tabsUi.open === +d.i ? -2 : +d.i; ctx.render(); },
     // a challenge round grades no words, so the town screen would show the area being built with nothing gained; its own end screen has said what happened
     cont: ctx => { tabsUi.tab = 'next'; tabsUi.open = -1; if (ctx.reward.round) leave(ctx); else ctx.go('city'); }
   }
 };
+function allTitles(ctx) {
+  const { xpAfter: xp, titleAfter: n } = ctx.reward, togo = at => fmt(at - xp) + ' XP to go', end = t => `<span style="flex-shrink:0;font-size:13px;line-height:18px;font-weight:700">${t}</span>`;
+  const tiers = TIERS.map((t, i) => {
+    const first = i * 10 + 1, done = n >= first + 9, here = n >= first && n <= first + 9, open = tabsUi.open === i || (tabsUi.open === -1 && here);
+    return `<div><button data-act="tier" data-i="${i}" aria-expanded="${open}" style="width:100%;min-height:52px;border:0;border-top:2px solid ${i ? INK : 'transparent'};background:${here ? INK : 'transparent'};color:${here ? YELLOW : done ? INK : 'var(--muted)'};padding:6px 14px;text-align:left;display:flex;align-items:center;gap:12px">
+        ${icon(done ? 'check' : here ? 'rank' : 'lock')}<span class="grow" style="font-size:16px;line-height:20px;font-weight:800">${esc(t.name)}</span>${end(done ? 'All 10 earned' : here ? n - first + 1 + ' of 10 earned' : togo(need(first)))}</button>
+        ${open ? t.titles.map((name, j) => { const no = first + j, cur = no === n; return `<div${cur ? ' aria-current="true"' : ''} style="min-height:44px;padding:6px 14px;border-top:2px solid ${INK};background:${cur ? BLUE : no === n + 1 ? YELLOW : 'transparent'};color:${cur ? PAPER : no <= n + 1 ? INK : 'var(--muted)'};display:flex;align-items:center;gap:12px;font-size:15px;line-height:20px">${icon(cur ? 'rank' : no < n ? 'check' : 'lock')}<span class="grow" style="font-weight:800;overflow-wrap:anywhere">${esc(titleSoft(name))}</span>${end(cur ? 'Your title' : no < n ? 'Earned' : togo(need(no)))}</div>`; }).join('') : ''}</div>`;
+  }).join('');
+  return `<div class="scr g14"><div class="row"><button class="btn sq" data-act="rtab" data-t="next" aria-label="Back">${icon('back')}</button><div class="grow"><h1 style="font-size:26px;line-height:30px;font-weight:800">All titles</h1><div class="lbl s">${n} of ${TITLES} earned · ${fmt(xp)} XP</div></div></div>
+      <div class="card list scrollbar-none" style="flex:1 1 auto">${tiers}</div>
+      ${ctx.state.freezes < C.FREEZE_MAX ? `<div class="card row" style="flex-shrink:0;padding:8px 14px">${icon('freeze')}<div class="grow"><div style="font-size:15px;line-height:20px;font-weight:800">Next streak freeze token</div><div class="muted" style="font-size:13px;line-height:17px;font-weight:600">One every ${C.FREEZE_EVERY_XP} XP · hold up to ${C.FREEZE_MAX}</div></div>${end(togo((Math.floor(xp / C.FREEZE_EVERY_XP) + 1) * C.FREEZE_EVERY_XP))}</div>` : ''}
+      <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
+}
 
 // added: plot id -> words mastered there this session
 function mapBox(s, a, h, cy, jump, added = {}) {
