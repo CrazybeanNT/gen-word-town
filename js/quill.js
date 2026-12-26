@@ -1,8 +1,8 @@
-import { C } from './constants.js?v=62';
-import { esc, ic, fit } from './ui.js?v=62';
-import { weekday } from './days.js?v=62';
-import { titleAt, titleName, titleSoft, titleLines } from './xp.js?v=62';
-import { streak } from './streak.js?v=62';
+import { C } from './constants.js?v=63';
+import { esc, ic, fit } from './ui.js?v=63';
+import { weekday } from './days.js?v=63';
+import { titleAt, titleName, titleSoft, titleLines } from './xp.js?v=63';
+import { streak } from './streak.js?v=63';
 export const DAY=[0];for(let L=1;L<=100;L++)DAY[L]=Math.max(DAY[L-1]+1,Math.round(1000*Math.pow((L-1)/99,1.8)));DAY[100]=1000;
 const MS=new Set([7,11,15,20,25,29,36,42,47,52,58,63,69,76,79,86,92,95,98,100]);
 export const isMilestone=L=>MS.has(L);
