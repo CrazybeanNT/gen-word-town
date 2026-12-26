@@ -1,19 +1,19 @@
-import { esc, ic, nav, edge } from '../ui.js?v=80';
-import { plan } from '../session.js?v=80';
-import { bossWords, bossOpen } from '../boss.js?v=80';
-import { backupDue } from '../store.js?v=80';
-import { exportSave, dueTomorrow } from './stats.js?v=80';
-import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, viewOf, shore, reachable, zoomLimit, nearestArea, AREAS } from '../map.js?v=80';
-import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=80';
-import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=80';
-import { PEEK } from '../peek.js?v=80';
-import { status } from '../scheduler.js?v=80';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=80';
-import { C } from '../constants.js?v=80';
-import { pick, deal, spray } from '../fx.js?v=80';
-import { play } from '../sfx.js?v=80';
-import { start as startSea, moved, aimed, under, afloat, spot, NAMES } from '../sea.js?v=80';
-import { streakChip, quillSheet } from '../quill.js?v=80';
+import { esc, ic, nav, edge } from '../ui.js?v=81';
+import { plan } from '../session.js?v=81';
+import { bossWords, bossOpen } from '../boss.js?v=81';
+import { backupDue } from '../store.js?v=81';
+import { exportSave, dueTomorrow } from './stats.js?v=81';
+import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, viewOf, shore, reachable, zoomLimit, nearestArea, AREAS } from '../map.js?v=81';
+import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=81';
+import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=81';
+import { PEEK } from '../peek.js?v=81';
+import { status } from '../scheduler.js?v=81';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=81';
+import { C } from '../constants.js?v=81';
+import { pick, deal, spray } from '../fx.js?v=81';
+import { play } from '../sfx.js?v=81';
+import { start as startSea, moved, aimed, under, afloat, spot, NAMES } from '../sea.js?v=81';
+import { streakChip, quillSheet } from '../quill.js?v=81';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const view = ctx => scene(ctx.state, ctx.data, ctx.today);
@@ -31,7 +31,7 @@ export function render(ctx) {
       <div id="waves"><i></i><i></i><i></i></div>
       <div class="world">${s.halves.map(h => pics({ halves: [h] }, 'floor') + pics({ halves: [h] }, 'base')).join('')}${layer('live')}<div id="sea"></div></div>
       <div class="wash"></div>
-      <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="sealit" class="nightimg"></div><div id="hits"></div>${layer('spray')}</div>
+      <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="sealit" class="nightimg"></div><div id="hits"></div><div id="spray"></div></div>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
     </div>
     <button class="btn sq" id="point" data-act="point" aria-label="Something on the sea: go there" hidden>${ic('arrow')}</button>
@@ -130,7 +130,8 @@ function tapSea(ctx, was, x, y) {
   const fresh = !hit.spotted, first = spot(ctx.state, hit, ctx.today);
   if (fresh) ctx.save();
   play(first ? 'spot' : 'plop');
-  document.getElementById('spray').innerHTML = spray((x - w.left) / here.z, (y - w.top) / here.z, 1 / here.z, first);
+  // a small picture of its own, gone once it has played: drawn in one as large as the map it could fill a phone's memory far out at 4x, and iOS then opens the page again
+  const drops = document.getElementById('spray'); drops.style.color = INK; drops.innerHTML = spray((x - w.left) / here.z, (y - w.top) / here.z, 1 / here.z, first); setTimeout(e => e.remove(), 1000, drops.lastChild);
   document.querySelectorAll('.sea').forEach(s => { s.classList.remove('hop'); s.getBoundingClientRect(); s.classList.add('hop'); });
   if (first) {
     document.querySelectorAll('.find').forEach(e => e.remove());

@@ -1,4 +1,4 @@
-import { INK, PAPER, YELLOW, BLUE, RED, MUTED, KIT } from '../art.js?v=80';
+import { INK, PAPER, YELLOW, BLUE, RED, MUTED, KIT } from '../art.js?v=81';
 // Boats, flying craft and people out on the water. Same shape as art/sea.js: map pixels about 0, 0 on the waterline, y down; box is all a thing ever covers;
 // draw gives its <style> and markup, moving by transform and opacity only. Only path, circle and ellipse are used: the night copy strips those and keeps class="lit".
 const { GRASS, TREE, DIRT, n1, hash } = KIT;

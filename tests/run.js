@@ -1229,6 +1229,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.ok(w.every(f => Fx.SAD.includes(f)) && new Set(w).size === 3); assert.strictEqual(Fx.pick('one', 1, false, rnd), 0); assert.strictEqual(Fx.pick('one', 1, false, rnd), 0);
     const b = Array.from({ length: 60 }, () => Fx.vary('t', 3, rnd)); assert.ok(noRepeat(b) && new Set(b).size === 3); assert.ok(noRepeat(Array.from({ length: 20 }, () => Fx.vary('u', 2, rnd))));
     assert.deepStrictEqual(Object.keys(Fx).sort(), ['SAD', 'deal', 'dust', 'pick', 'spray', 'vary'], 'no other effect to reach from a tap');
+    assert.ok(/^<svg width="140" height="140"/.test(Fx.spray(-1200, 2900, 0.25, true)) && !Tn.render.toString().includes("layer('spray')"), 'the splash is a small picture wherever it lands');
   });
   await test('tabs: the blue box slides from the last tab, and only when the tab changed', async () => {
     const { nav } = await R('ui.js'); nav('town');
