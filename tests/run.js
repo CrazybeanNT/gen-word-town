@@ -2621,6 +2621,10 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       }
     } finally { extra.forEach(k => Sea.things.splice(Sea.things.indexOf(k), 1)); Sea.things.push(...had); C.SEA.each = was.each; Math.random = was.random; delete was.random; delete was.each; Object.assign(globalThis, was); }
   });
+  await test('sea: the map can be drawn before the sea has started', async () => {
+    const was = globalThis.document, fresh = await import(require('url').pathToFileURL(path.join(__dirname, '..', 'js/sea.js')).href + '?fresh'); globalThis.document = { getElementById: () => null };
+    try { fresh.moved(); } finally { globalThis.document = was; }
+  });
   test('sea: a very rare one nobody saw comes back on the next visit until it is seen, one that was seen does not; ??? counts from open water too, but not while the arrow still points to it', () => {
     const was = { setTimeout, clearTimeout, document: globalThis.document }, due = new Map(), el = { sea: {}, sealit: {}, map: { classList: { contains: () => false, remove() {}, add() {} } } }; let id = 0, k;
     globalThis.setTimeout = (f, ms, ...a) => { due.set(++id, () => f(...a)); return id; }; globalThis.clearTimeout = k => due.delete(k);

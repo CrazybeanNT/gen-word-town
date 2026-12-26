@@ -118,7 +118,7 @@ function begin(n) {
   timer = setTimeout(() => { if (q && (k.tier === 'secret' || C.SEA.each[k.tier] && goal === n)) q.done = true; else if (q) played(q, look()); clean(); wait(); }, k.ms);
 }
 export function moved() {
-  const now = look(), top = goal && goal.k.tier === 'secret', b = top ? now.upper : now.box;
+  const now = goal && look(), top = goal && goal.k.tier === 'secret', b = goal && (top ? now.upper : now.box);
   if (goal) { const n = goal, [x, y] = n.mid; if (top ? inView(n, b) : x > b[0] && x < b[2] && y > b[1] && y < b[3]) { goal = null; if (out !== n) begin(n); } }
   const e = document.getElementById('point'); if (!e) return;
   e.hidden = !goal; if (!goal) return;
