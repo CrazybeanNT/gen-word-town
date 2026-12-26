@@ -1,4 +1,4 @@
-import { vary } from './fx.js?v=82';
+import { vary } from './fx.js?v=83';
 export const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const P = {
   x: 'M6 6l12 12M18 6L6 18', back: 'M14.5 6l-6 6 6 6', arrow: 'M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5', bolt: 'M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z',

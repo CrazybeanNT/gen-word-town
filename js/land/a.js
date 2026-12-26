@@ -1,4 +1,4 @@
-import { INK, PAPER, YELLOW, RED, MUTED } from '../art.js?v=82';
+import { INK, PAPER, YELLOW, RED, MUTED } from '../art.js?v=83';
 // Sightings on land, entries shaped like js/sea.js's plus on: 'ground' (feet on y 0) or 'air' (its shadow on the ground is part of the art, class shade).
 // Map pixels, y down; moves by transform and opacity only; every keyframe and clip id starts with the entry's id.
 const ORANGE = '#F28C28', CORAL = '#E8705A', DEEP = '#3F62B5', GREY = '#9AA8C4', STONE = '#7C89A8', COAL = '#2D2B52', DUSK = '#4A4776', CREAM = '#F3E3C2', TAN = '#D9A86C', FUR = '#9A6B45', BARK = '#6E4A33', PINK = '#F4A6A0', LEAF = '#3D9A50', LIME = '#8BCB5E', ICE = '#CFEBFA', SKY = '#5DB8EA';

@@ -1,8 +1,8 @@
-import { status, typeFor, canPick, Grade } from './scheduler.js?v=82';
-import { startRun, shuffle, banned } from './session.js?v=82';
-import { epicBuilt } from './map.js?v=82';
-import { ISLE, bridged } from './village.js?v=82';
-import { EPICS, AREAS } from './art.js?v=82';
+import { status, typeFor, canPick, Grade } from './scheduler.js?v=83';
+import { startRun, shuffle, banned } from './session.js?v=83';
+import { epicBuilt } from './map.js?v=83';
+import { ISLE, bridged } from './village.js?v=83';
+import { EPICS, AREAS } from './art.js?v=83';
 // Each area's "?" plot asks a riddle; working out what it wants and doing it builds the epic.
 // A round challenge is played from the plot, once per game day. A watch challenge is done in normal play.
 // Challenge play never grades words, so a miss there cracks nothing. state.epics[a] = { won, t: day of the last try, o: first day open, p: progress }

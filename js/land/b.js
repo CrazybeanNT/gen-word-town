@@ -1,4 +1,4 @@
-import { INK, PAPER, YELLOW, BLUE, RED, KIT } from '../art.js?v=82';
+import { INK, PAPER, YELLOW, BLUE, RED, KIT } from '../art.js?v=83';
 // Plants, fungi, weather and odd objects on land. Map pixels about 0, 0, where the feet stand, y down; box is all a thing ever covers.
 // draw gives its <style> and markup, moving by transform and opacity only. class="lit" shines at night, class="shade" is a shadow and no part to tap.
 const { TREE, DIRT, n1, hash } = KIT;

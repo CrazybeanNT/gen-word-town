@@ -6,8 +6,8 @@
 [hidden]{display:none !important}
 html,body{margin:0;height:100%;background:var(--g);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
 #app{height:100vh;height:100dvh;max-width:480px;margin:0 auto;position:relative;overflow:hidden;display:flex;flex-direction:column}
-/* on the Home Screen: after an update reloads the page iOS gives 100dvh one clock strip too little, leaving a gap at the bottom; 100vh stays the whole screen */
-@media (display-mode:standalone){html,body,#app{height:100vh}}
+/* on the Home Screen: after an update iOS can give 100dvh one clock strip too little, so the strip is added back, never past 100vh; when iOS starts the page below the clock the strip is 0 and 100vh is too tall, so 100dvh stands */
+@media (display-mode:standalone){html,body,#app{height:max(100dvh,min(100vh,100dvh + env(safe-area-inset-top)))}}
 .scr{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:16px;padding:calc(16px + var(--top)) 20px calc(24px + env(safe-area-inset-bottom))}
 .scr.tabbed{padding-bottom:12px}
 .g12{gap:12px}.g14{gap:14px}.g18{gap:18px}

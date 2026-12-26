@@ -1,4 +1,4 @@
-import { KIT, INK, PAPER, YELLOW, BLUE, RED } from '../art.js?v=82';
+import { KIT, INK, PAPER, YELLOW, BLUE, RED } from '../art.js?v=83';
 // Little scenes and contraptions on open ground, and some things in the air over the village. Same shape and helpers as js/sea/c.js, whose own are private to it: map pixels, feet on y = 0, y down.
 // Times are in seconds; only the frames of a loop (o.ms) are in percent.
 const { GRASS, TREE, DIRT, SLATE, n1, hash } = KIT, n3 = v => Math.round(v * 1000) / 1000;
