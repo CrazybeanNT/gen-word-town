@@ -5,23 +5,23 @@ import { SAD, dust } from './fx.js?v=71';
 // Renders each side of the bridge once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 // The two lie on one map, the far side over the near one, with nothing painted where there is only water: the page's own blue shows there.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
-// reduced motion: the map's CSS animations (sheep, flowing water) are left out, as an image's own media queries may not see the setting
+// reduced motion: the map's CSS animations (sheep, flowing water, an epic's moving parts, what crosses the bridge) are left out, as an image's own media queries may not see the setting
 export const still = () => !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const ground = v => `<path d="${v.land}" stroke-width="40"/><path d="${v.land}" stroke="${DIRT}" stroke-width="34"/>` +
-  `<path d="${v.land}" fill="${GRASS}" stroke="${GRASS}" stroke-width="12"/>${still() ? v.env.replace(/<style>[\s\S]*?<\/style>/g, '') : v.env}<path d="${v.tuft}" stroke="${TREE}"/><path d="${v.flowerY}" fill="${YELLOW}" stroke="none"/>` +
+  `<path d="${v.land}" fill="${GRASS}" stroke="${GRASS}" stroke-width="12"/>${v.env}<path d="${v.tuft}" stroke="${TREE}"/><path d="${v.flowerY}" fill="${YELLOW}" stroke="none"/>` +
   `<path d="${v.flowerP}" fill="${PAPER}" stroke="none"/><path d="${v.road}" stroke-width="12"/><path d="${v.road}" stroke="${DIRT}" stroke-width="8"/>${v.links}` +
   `<path d="${v.marks}" stroke-dasharray="4 4"/>`;
 const paths = opsSvg;
 // --clock: the sheep's walk keeps to the time of day, so a redraw finds them where they were
 const dayClock = () => Date.now() / 1000 % 86400;
 const svg = (inner, box, clock = dayClock()) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" style="--clock:-${clock.toFixed(2)}s" width="${box[2]}" height="${box[3]}" viewBox="${box.join(' ')}" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">` + inner + '</svg>';
+  `<svg xmlns="http://www.w3.org/2000/svg" style="--clock:-${clock.toFixed(2)}s" width="${box[2]}" height="${box[3]}" viewBox="${box.join(' ')}" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">` + (still() ? inner.replace(/<style>[\s\S]*?<\/style>/g, '') : inner) + '</svg>';
 const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
 const place = v => `left:${v.vb[0]}px;top:${v.vb[1]}px;width:${v.vb[2]}px;height:${v.vb[3]}px`;
-// one kind of a scene's images, 'base', 'night', 'rise' or 'lift': those of the near side first
+// one kind of a scene's images, 'base', 'night', 'rise' or 'lift': those of the near side first. at: the map point they grow from, which each image counts from its own corner
 // the lines on the water of the small, still maps; the village map has its own that move (#waves)
 export const water = s => `<svg width="1" height="1" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible" fill="none" stroke="${PAPER}" stroke-width="2" stroke-linecap="round"><path d="${s.halves.map(h => h.v.ripple).join('')}"/></svg>`;
-export const pics = (s, kind, cls = '', css = '') => s.halves.map(h => h[kind] ? `<img${cls ? ` class="${cls}"` : ''} src="${h[kind]}" alt="" style="${place(h.v)}${css}">` : '').join('');
+export const pics = (s, kind, cls = '', at) => s.halves.map(h => h[kind] ? `<img${cls ? ` class="${cls}"` : ''} src="${h[kind]}" alt="" style="${place(h.v)}${at ? `;transform-origin:${at[0] - h.v.vb[0]}px ${at[1] - h.v.vb[1]}px` : ''}">` : '').join('');
 const blobUrl = s => URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' }));
 const POST = p => p.map(([x, y]) => `M${x} ${y + 4}v-14`).join('');
 const HEAD = (p, r) => p.map(([x, y]) => `M${x - r} ${y - 12}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`).join('');
@@ -103,8 +103,8 @@ function half(st, data, over) {
     rise: v.rise.length ? blobUrl(svg(paths(v.rise), B)) : '',
     lift: v.lift.length ? blobUrl(svg(`<path d="${v.lift[0].d}" fill="${INK}" stroke="none"/><path d="${v.lift[1].d}" fill="${PAPER}" stroke="none"/>`, B)) : ''
   };
-  // the image runs on its own clock from when it loads, and keeps it for as long as something holds it: a sheep is found by that, not by the time of day
-  if (globalThis.Image && v.flock.length) { s.pic = new Image(); s.pic.onload = () => { const t0 = performance.now(); s.clock = () => clock + (performance.now() - t0) / 1000; }; s.pic.src = s.base; }
+  // the image runs on its own clock from when it loads, and keeps it for as long as something holds it: a sheep, or what crosses the bridge, is found by that, not by the time of day
+  if (globalThis.Image && (v.flock.length || v.bridge)) { s.pic = new Image(); s.pic.onload = () => { const t0 = performance.now(); s.clock = () => clock + (performance.now() - t0) / 1000; }; s.pic.src = s.base; }
   cache.set(key, s);
   if (cache.size > 8) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'floor', 'night', 'rise', 'lift'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
   return s;
@@ -203,10 +203,10 @@ export function live(v, sel, fx, px = 1, clock = dayClock()) { // px: screen pix
     const n0 = v.ops.indexOf(P.ops[0]), n1 = v.ops.indexOf(P.ops[P.ops.length - 1]) + 1, shots = P.ops.filter(o => o.m && o.m.shot && moves[o.m.k]).map(o => thrown(o.m.shot)).join('');
     const body = P.ops.map(o => o.st === 'raw' ? { ...o, d: renamed(o.d) } : o);
     art = `${act ? `<style>${act.css}</style>` : ''}${corner(v, hole, px, clock, by => `${by(v.ops.slice(0, n0))}${opsSvg(P.ops.slice(0, base))}<g class="inplace">${opsSvg(P.ops.slice(base))}</g>${by(v.ops.slice(n1))}`)}` +
-      `<g class="infront">${act ? act.back : ''}<g class="b-${sad ? fx : 'nudge'}" style="${foot}">${parts(body.slice(base), moves)}${act ? act.front : ''}</g>${shots}${fx === 'dust' ? dust(Math.round((b[0] + b[2]) / 2), Math.round(b[1] + 12)) : ''}</g>`;
+      `<g style="--clock:-${clock.toFixed(2)}s"><g class="infront">${act ? act.back : ''}<g class="b-${sad ? fx : 'nudge'}" style="${foot}">${parts(body.slice(base), moves)}${act ? act.front : ''}</g>${shots}${fx === 'dust' ? dust(Math.round((b[0] + b[2]) / 2), Math.round(b[1] + 12)) : ''}</g></g>`;
   }
   const line = own.map(shape).join('');
-  return { art, hole, ring: `${cut('ringcut', line + inFront(v, sel))}<g class="ring1${rest ? '' : ' away'}" fill="none"><g mask="url(#ringcut)"><g stroke="${INK}" stroke-width="10">${line}</g><g stroke="${YELLOW}" stroke-width="7">${line}</g></g></g>` };
+  return { art, hole, ring: `${cut('ringcut', line + inFront(v, sel) + (sel === 'bridge' ? `<path d="${v.bridge.hollow}"/>` : ''))}<g class="ring1${rest ? '' : ' away'}" fill="none"><g mask="url(#ringcut)"><g stroke="${INK}" stroke-width="10">${line}</g><g stroke="${YELLOW}" stroke-width="7">${line}</g></g></g>` };
 }
 // v.clouds has the puffs of every fog, area after area. a: an area, or 'bridge'
 const puffs = (v, a) => { if (a === 'bridge') return v.mist; const f = v.areas.filter(x => x.state === 'fog'), n = v.clouds.length / f.length, i = f.findIndex(x => x.i === a); return v.clouds.slice(i * n, i * n + n); };

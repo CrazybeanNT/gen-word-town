@@ -933,7 +933,7 @@ function hamlet(st) {
     });
     if (rises) { var bg = pen(bx, by, 1, rise); BRIDGE.draw(bg); lit += bg.lit; }
     else if (st.bridge === 'built') { thing(bx, by, BRIDGE.draw); things[things.length - 1].part = 'bridge'; }
-    if (st.bridge === 'built') bridge = { x: Math.round(bx), y: Math.round(by) };
+    if (st.bridge === 'built') bridge = { x: Math.round(bx), y: Math.round(by), hollow: BRIDGE.hollow(pen(bx, by, 1)) };
   }
   // a lamp post stands at the middle of each side, or steps along it to the nearest spot clear of everything that crosses there
   var moved = {};
@@ -3710,11 +3710,15 @@ var BRIDGE = (function () {
     var p = at(s, w, 9), x = p[0], y = p[1], b = [x, y, LEG, LEG], h = TOP - 9;
     box(g, x, y, LEG, LEG, h, PAPER);
     [38, 78].forEach(function (z) { box(g, x, y - z, LEG + 1.6, LEG + 1.6, 4, ROCK); top(g, x, y - z, LEG + 1.6, LEG + 1.6, 4, ROCK); });
-    [53, 92].forEach(function (z) { wl(g, b, 0.5, z, 4.5, 9, true); wr(g, b, 0.5, z, 4.5, 9, true); });
+    [53, 92].forEach(function (z) { wl(g, b, 0.5, z, 4.5, 9, true); wr(g, b, 0.5, z, 4.5, 9, w > 0 || z < 60); }); // the gate stands before a far tower's upper one
     box(g, x, y - h, LEG + 2.5, LEG + 2.5, 5, RED); top(g, x, y - h, LEG + 2.5, LEG + 2.5, 5, RED);
     hip(g, x, y, LEG, LEG, h + 5, 25, BLUE, 1);
     add(g, YELLOW, el(g, x, y - h - 32, 3, 3));
-    mv(g, 'flap', x, y - h - 46, function () { add(g, RED, pg(g, [x, y - h - 48, x + 14, y - h - 43.5, x, y - h - 39])); }); ln(g, [x, y - h - 35, x, y - h - 48]);
+    KIT.epic.frames(g, false, 'brflag', 6, 1.2, function (o, p) { // a flag rippling away from its pole
+      function wave(q) { return Math.sin((p - q) * 2 * Math.PI) * 2.6 * q; }
+      add(o, RED, pg(o, [x, y - h - 50, x + 6, y - h - 49 + wave(0.4), x + 12, y - h - 47 + wave(0.75), x + 19, y - h - 43.5 + wave(1), x + 12, y - h - 41 + wave(0.75), x + 6, y - h - 39.5 + wave(0.4), x, y - h - 39]));
+    });
+    ln(g, [x, y - h - 35, x, y - h - 50]);
   }
   // the wall between a tower's legs, over a pointed arch the road runs through, with its banner
   function gate(g, s) {
@@ -3735,21 +3739,69 @@ var BRIDGE = (function () {
       add(g, DEEP, pg(g, p.concat(at(b, 1, -3))));
     }
   }
+  function covered(p, w) { // by a near tower, or for the far cable by a gate too: such a light must not glow through at night
+    return TS.some(function (s) { var a = at(s, OUT, 0), o = at(s, 0, 0), x = p[0] - o[0] + 4, z = o[1] - p[1] + x * K; return Math.abs(p[0] - a[0]) < 2 * LEG + 5 && p[1] > a[1] - TOP - 30 || w < 0 && Math.abs(x) < 20 && z > 66 && z < TOP; });
+  }
+  function bulbs(g, w) { // lights run along the cables
+    function hang(o, col, r, i) { for (var d = '', k = 1; k < 36; k++) { var q = k / 36; if (k % 3 !== i || Math.min(Math.abs(q - TS[0]), Math.abs(q - TS[1])) < 0.015) continue; var p = at(q, w, cable(q)); if (!covered(p, w)) d += el(o, p[0], p[1], r, r); } add(o, col, d); return d; }
+    [0, 1, 2].forEach(function (i) { g.lit += hang(g, PAPER, 2.3, i); });
+    KIT.epic.frames(g, false, 'brbulb', 3, 1.2, function (o, p) { hang(o, YELLOW, 3.6, Math.round(p * 3)); });
+  }
+  // What crosses over, all day. Each is one drawing moved along the deck, on the map's own clock (--clock) as a tapped bridge is drawn again; stop: where it stands when nothing may move
+  function mover(g, name, sec, wait, w, path, stop, draw) {
+    var out = [], h = pen(0, 0, 1, out), keys = path.map(function (f) { return f[0] + '%{transform:' + place(f[1]) + (f[2] == null ? '' : ';opacity:' + f[2]) + '}'; }).join('');
+    function place(s) { var p = at(s, w, deck(s)), k = RISE * 4 * (1 - 2 * s) / LEN[0] * Z; return 'translate(' + n1(g.ox + p[0] * g.s) + 'px,' + n1(g.oy + p[1] * g.s) + 'px) skewY(' + n1(-Math.atan(k) * 180 / Math.PI) + 'deg)'; } // it leans as the deck does
+    draw(h);
+    g.ops.push({ st: 'raw', d: '<style>@keyframes ' + name + '{' + keys + '}.' + name + '{animation:' + name + ' ' + sec + 's linear infinite}@media (prefers-reduced-motion:reduce){.' + name + '{animation:none}}</style><g class="' + name + '" style="transform:' + place(stop) + ';animation-delay:calc(var(--clock,0s) - ' + wait + 's)">' + opsSvg(out) + '</g>' });
+  }
+  function run(s0, s1, from, to, ends) { for (var o = [], i = 0; i <= 10; i++) o.push([n1(from + (to - from) * i / 10), s0 + (s1 - s0) * i / 10, ends ? (i % 10 ? 1 : 0) : null]); return o; }
+  function tram(g) {
+    var A = 8, L = 25, b = [0, -5, A, L], i;
+    [-15, 15].forEach(function (q) { add(g, 'k', el(g, A - 1 + q, (A - 1 - q) * K - 2, 4, 4)); });
+    box(g, 0, -4, A, L, 5, YELLOW); box(g, 0, -9, A, L, 8, RED); box(g, 0, -17, A, L, 13, PAPER);
+    for (i = 0; i < 5; i++) add(g, BLUE, pg(g, wall(A, L, -L + 3.5 + i * 9, 6.6, 18, 28)));
+    add(g, BLUE, pg(g, [-L - A + 3, -20 + (L - A) * K + 3 * K, -L + A - 3, -20 + (L + A) * K - 3 * K, -L + A - 3, -29 + (L + A) * K - 3 * K, -L - A + 3, -29 + (L - A) * K + 3 * K]));
+    box(g, 0, -30, A + 2, L + 2, 3, RED); top(g, 0, -30, A + 2, L + 2, 3, RED);
+    box(g, 0, -33, 4, L - 8, 4, YELLOW); top(g, 0, -33, 4, L - 8, 4, YELLOW);
+  }
+  function wall(A, L, q, n, z0, z1) { function c(v, z) { return [A + v, (A - v) * K - z]; } return c(q, z0).concat(c(q + n, z0), c(q + n, z1), c(q, z1)); } // on the side that faces us: from q along it, n long
+  function crossing(g) {
+    var COL = [BLUE, YELLOW, TREE, RED];
+    function walkers(name, w, s0, s1) { for (var i = 0; i < 4; i++) mover(g, name, 24, i * 6, w, run(s0, s1, 0, 100, true), 0.14 + i * 0.22, function (h) { person(h, COL[i]); }); }
+    walkers('brfar', -0.74, 0.03, 0.97);
+    mover(g, 'brtram', 18, 0, 0, run(0.1, 0.9, 4, 46).concat(run(0.9, 0.1, 54, 96), [[100, 0.1]]), 0.5, tram);
+    walkers('brnear', 0.76, 0.97, 0.03);
+  }
+  // what crosses is drawn again in front of each gate, but only in the space beyond it: the road's own cross-section carried on to the far end
+  function beyond(g, s) {
+    var a = at(s, -1.1, deck(s) - 4), b = at(s, 1.1, deck(s) - 4), c = at(1.1, 1.1, -30), d = at(1.1, -1.1, -30), H = 66;
+    g.ops.push({ st: 'clip', d: [pg(g, [a[0], a[1], a[0], a[1] - H, b[0], b[1] - H, b[0], b[1], c[0], c[1], d[0], d[1], d[0], d[1] - H - 60, a[0], a[1] - H])] });
+    crossing(g); g.ops.push({ st: 'end' });
+  }
+  // all that stands on the near edge, in front of whoever is on the road
+  function near(g) {
+    rail(g, 1); [0.06, 0.16, 0.38, 0.5, 0.62, 0.84].forEach(function (s) { lamp(g, s, 1); }); rope(g, 1); bulbs(g, 1);
+    TS.forEach(function (s) { foot(g, s, OUT); leg(g, s, OUT); });
+  }
   function draw(g) {
-    rope(g, -1);
     TS.forEach(function (s) { foot(g, s, -OUT); leg(g, s, -OUT); });
-    rail(g, -1);
+    rope(g, -1); bulbs(g, -1); rail(g, -1);
     strip(g, PLANK, 0, 1, 24, -1, deck, 1, deck);
     var d = '', i; for (i = 1; i < 32; i++) d += pl(g, at(i / 32, -1, deck(i / 32)).concat(at(i / 32, 1, deck(i / 32)))); add(g, 'ln', d); // the planks
     strip(g, RED, 0.1, 0.9, 20, 1, deck, 1, function (s) { return deck(s) - 8; }); strip(g, 'sh', 0.1, 0.9, 20, 1, deck, 1, function (s) { return deck(s) - 8; });
     arches(g, 0, TS[0], 4); arches(g, TS[1], 1, 4);
-    [[0.4, -0.3, BLUE], [0.47, 0.35, RED], [0.6, -0.1, YELLOW]].forEach(function (q) { var p = at(q[0], q[1], deck(q[0])); person2(g, p, q[2]); });
-    TS.forEach(function (s) { gate(g, s); foot(g, s, OUT); leg(g, s, OUT); });
-    rail(g, 1); rope(g, 1);
-    [0.06, 0.16, 0.38, 0.5, 0.62, 0.84].forEach(function (s) { lamp(g, s, 1); });
+    crossing(g);
+    TS.forEach(function (s) { gate(g, s); beyond(g, s); });
+    near(g);
   }
-  function person2(g, p, col) { var h = pen(g.ox + p[0] * g.s, g.oy + p[1] * g.s, 1, g.ops); h.n0 = g.n0; h.w = g.w; h.m = g.m; person(h, col); }
-  return { name: 'Rubicon Bridge', line: 'Once you cross it, there is no going back', at: at, deck: deck, draw: draw, from: 11, t: 0.5 };
+  // the space over the road under its cables, and where the flags fly: a picked bridge's outline keeps out of it, or it would lie over what crosses
+  function hollow(g) {
+    var d = ''; [-1, 1].forEach(function (w) { d += pg(g, line(0, 1, 48, w, cable).concat(flip(line(0, 1, 24, w, deck)))); });
+    d += pg(g, line(0.04, 0.96, 24, -1, function (s) { return deck(s) + 42; }).concat(flip(line(0.04, 0.96, 24, 1, deck))));
+    TS.forEach(function (s) { [-OUT, OUT].forEach(function (w) { var p = at(s, w, TOP + 35); d += pg(g, [p[0] + 1, p[1] - 14, p[0] + 19, p[1] - 9, p[0] + 19, p[1] - 5, p[0] + 1, p[1] - 3]); }); });
+    return d;
+  }
+  return { name: 'Rubicon Bridge', line: 'Once you cross it, there is no going back', at: at, deck: deck, draw: draw, near: near, hollow: hollow, from: 11, t: 0.5 };
 })();
 
 // ---- art/acts.js
@@ -4716,15 +4768,19 @@ function staged(fn, x, y, T, ops, holes) {
 
   // ---- the bridge
   var at = BRIDGE.at, over = function (s, w) { return at(s, w, BRIDGE.deck(s)); };
-  acts('bridge', function (a) { // a ship goes under
-    a.play('flap'); var p = at(0.5, -7, 0), q = at(0.5, 7, 0);
-    a.go(p[0], p[1], q[0], q[1], function (g) { add(g, DIRT, pg(g, [-15, -4, 15, -4, 10, 4, -10, 4])); ln(g, [0, -4, 0, -27]); add(g, RED, pg(g, [2, -26, 2, -7, 14, -8])); add(g, PAPER, pg(g, [-2, -24, -2, -7, -11, -8])); }, 4, 1.5, { back: true });
-  }, function (a) { // a procession crosses, flags up
-    [0, 1, 2, 3].forEach(function (i) {
-      var s0 = 0.34 + i * 0.045, o = over(s0, 0.1), fr = [], j;
-      for (j = 0; j <= 10; j++) { var p = over(s0 + j * 0.022, 0.1); fr.push([j * 10, p[0] - o[0], p[1] - o[1] - (j % 2 ? 2.5 : 0), 0, 1, 1, j && j < 10 ? 1 : 0]); }
-      a.k(o[0], o[1], fr, man([BLUE, RED, TREE, YELLOW][i], INK, P.stick(16, [YELLOW, BLUE, RED, PAPER][i])), { ease: 'linear' });
+  acts('bridge', function (a) { // a ship goes under: out from below the road early on, then away over the open water
+    var o = at(0.46, 0, 0), fr = [[0, -5, 0], [6, -4, 1], [22, 0], [36, 2.6], [50, 4.2], [64, 5.8], [78, 7.3], [92, 8.8, 1], [100, 9.6, 0]].map(function (f, i) { var p = at(0.46, f[1], 0); return [f[0], p[0] - o[0], p[1] - o[1], i % 2 ? 2 : -2, 1, 1, f[2]]; });
+    a.k(o[0], o[1], fr, function (g) {
+      add(g, PAPER, pg(g, [-20, 3, 20, 3, 13, 7.5, -13, 7.5])); add(g, DIRT, pg(g, [-19, -6, 19, -6, 13, 5, -13, 5])); add(g, RED, pg(g, [-17.5, -3.5, 17.5, -3.5, 16, 0, -16, 0]));
+      ln(g, [0, -6, 0, -38]); add(g, YELLOW, pg(g, [2, -36, 2, -9, 18, -10])); add(g, PAPER, pg(g, [-2, -33, -2, -9, -15, -10])); add(g, BLUE, pg(g, [0, -44, 9, -41, 0, -38]));
+    }, { back: true, ease: 'linear' });
+  }, function (a) { // a procession crosses, flags up, behind the near rail, cables and towers
+    [0, 1, 2, 3, 4, 5].forEach(function (i) {
+      var s0 = 0.3 + i * 0.036, o = over(s0, 0.6), fr = [], j;
+      for (j = 0; j <= 10; j++) { var p = over(s0 + j * 0.022, 0.6); fr.push([j * 10, p[0] - o[0], p[1] - o[1] - (j % 2 ? 3 : 0), 0, 1, 1, j && j < 10 ? 1 : 0]); }
+      a.k(o[0], o[1], fr, man([BLUE, RED, TREE, YELLOW][i % 4], INK, P.stick(24, [YELLOW, BLUE, RED, PAPER][i % 4])), { ease: 'linear', size: 1.35 });
     });
+    a.k(0, 0, [[0, 0, 0], [100, 0, 0]], BRIDGE.near);
   }, function (a) { // fireworks over the towers
     [[0.27, -30, 0, YELLOW], [0.73, -40, 14, RED], [0.5, -70, 28, PAPER], [0.36, -10, 42, PINK], [0.64, -14, 50, YELLOW]].forEach(function (q) {
       var p = at(q[0], 0, 175 + q[1] * -0.5), f = q[2];

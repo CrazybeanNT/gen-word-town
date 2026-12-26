@@ -857,15 +857,19 @@
 
   // ---- the bridge
   var at = BRIDGE.at, over = function (s, w) { return at(s, w, BRIDGE.deck(s)); };
-  acts('bridge', function (a) { // a ship goes under
-    a.play('flap'); var p = at(0.5, -7, 0), q = at(0.5, 7, 0);
-    a.go(p[0], p[1], q[0], q[1], function (g) { add(g, DIRT, pg(g, [-15, -4, 15, -4, 10, 4, -10, 4])); ln(g, [0, -4, 0, -27]); add(g, RED, pg(g, [2, -26, 2, -7, 14, -8])); add(g, PAPER, pg(g, [-2, -24, -2, -7, -11, -8])); }, 4, 1.5, { back: true });
-  }, function (a) { // a procession crosses, flags up
-    [0, 1, 2, 3].forEach(function (i) {
-      var s0 = 0.34 + i * 0.045, o = over(s0, 0.1), fr = [], j;
-      for (j = 0; j <= 10; j++) { var p = over(s0 + j * 0.022, 0.1); fr.push([j * 10, p[0] - o[0], p[1] - o[1] - (j % 2 ? 2.5 : 0), 0, 1, 1, j && j < 10 ? 1 : 0]); }
-      a.k(o[0], o[1], fr, man([BLUE, RED, TREE, YELLOW][i], INK, P.stick(16, [YELLOW, BLUE, RED, PAPER][i])), { ease: 'linear' });
+  acts('bridge', function (a) { // a ship goes under: out from below the road early on, then away over the open water
+    var o = at(0.46, 0, 0), fr = [[0, -5, 0], [6, -4, 1], [22, 0], [36, 2.6], [50, 4.2], [64, 5.8], [78, 7.3], [92, 8.8, 1], [100, 9.6, 0]].map(function (f, i) { var p = at(0.46, f[1], 0); return [f[0], p[0] - o[0], p[1] - o[1], i % 2 ? 2 : -2, 1, 1, f[2]]; });
+    a.k(o[0], o[1], fr, function (g) {
+      add(g, PAPER, pg(g, [-20, 3, 20, 3, 13, 7.5, -13, 7.5])); add(g, DIRT, pg(g, [-19, -6, 19, -6, 13, 5, -13, 5])); add(g, RED, pg(g, [-17.5, -3.5, 17.5, -3.5, 16, 0, -16, 0]));
+      ln(g, [0, -6, 0, -38]); add(g, YELLOW, pg(g, [2, -36, 2, -9, 18, -10])); add(g, PAPER, pg(g, [-2, -33, -2, -9, -15, -10])); add(g, BLUE, pg(g, [0, -44, 9, -41, 0, -38]));
+    }, { back: true, ease: 'linear' });
+  }, function (a) { // a procession crosses, flags up, behind the near rail, cables and towers
+    [0, 1, 2, 3, 4, 5].forEach(function (i) {
+      var s0 = 0.3 + i * 0.036, o = over(s0, 0.6), fr = [], j;
+      for (j = 0; j <= 10; j++) { var p = over(s0 + j * 0.022, 0.6); fr.push([j * 10, p[0] - o[0], p[1] - o[1] - (j % 2 ? 3 : 0), 0, 1, 1, j && j < 10 ? 1 : 0]); }
+      a.k(o[0], o[1], fr, man([BLUE, RED, TREE, YELLOW][i % 4], INK, P.stick(24, [YELLOW, BLUE, RED, PAPER][i % 4])), { ease: 'linear', size: 1.35 });
     });
+    a.k(0, 0, [[0, 0, 0], [100, 0, 0]], BRIDGE.near);
   }, function (a) { // fireworks over the towers
     [[0.27, -30, 0, YELLOW], [0.73, -40, 14, RED], [0.5, -70, 28, PAPER], [0.36, -10, 42, PINK], [0.64, -14, 50, YELLOW]].forEach(function (q) {
       var p = at(q[0], 0, 175 + q[1] * -0.5), f = q[2];

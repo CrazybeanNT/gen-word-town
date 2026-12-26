@@ -2362,7 +2362,9 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const passed = round(lost.st, 'bridge', T + 1, missing(2), 7); // the app closed halfway
     assert.deepStrictEqual([passed.e.won, passed.st.epics.bridge, passed.run.answers.length, V.bridged(passed.st)], [true, { won: true, t: T + 1 }, 20, true]);
     assert.deepStrictEqual([Ep.epicState(passed.st, data, 'bridge', T + 9), V.choices(passed.st, data40)], ['built', [PORT]]);
-    const end = Rw.epicEnd.render({ state: passed.st, data, today: T + 1, reward: { epic: passed.e } }); assert.ok(end.includes(esc(Art.BRIDGE.name)) && end.includes('Epic built · the bridge') && end.includes('class="rise epic"'));
+    const end = Rw.epicEnd.render({ state: passed.st, data, today: T + 1, reward: { epic: passed.e } }); assert.ok(end.includes(esc(Art.BRIDGE.name)) && end.includes('Epic built · the bridge') && end.includes('class="rise epic span"'));
+    const at = Mp.scene(passed.st, data, T + 1).v.bridge, [x, y] = Art.hamlet({ isle: 1, open: [], done: 20, groups: data40.areas }).vb;
+    assert.ok(end.includes(`px;transform-origin:${at.x - x}px ${at.y + 6 - y}px"`), 'it rises from where it stands, counted from its picture\'s own corner');
   });
   test('bridge: in fog with all past it until the test is passed; then the bridge is clear and each far area keeps its fog until it is opened', () => {
     const st = atBridge(), two = store.blank(); two.open = [0, 1]; two.areasDone = 1;
@@ -2394,6 +2396,22 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const rnd = seeded(7), n = [0, 0, 0, 0], N = 50000; for (let i = 0; i < N; i++) n[Sea.roll(rnd)]++;
     assert.strictEqual(C.SEA.odds.reduce((a, b) => a + b), 100);
     n.forEach((x, t) => assert.ok(Math.abs(x / N * 100 - C.SEA.odds[t]) < 0.7, 'tier ' + t + ': ' + x / N * 100 + '%'));
+  });
+  test('bridge: what crosses it moves all day, between the far towers and the near ones, through both gates; asked for less motion all of it stands still', () => {
+    const st = reload(atBridge()); st.epics.bridge = { won: true, t: T };
+    const far = Mp.scene(st, data40, T).halves[1].v, ops = far.parts.bridge.ops, at = q => ops.map((o, i) => q(o) ? i : -1).filter(i => i >= 0), has = n => at(o => o.st === 'raw' && o.d.includes('@keyframes ' + n + '{'));
+    const tram = has('brtram'), clip = at(o => o.st === 'clip'), end = at(o => o.st === 'end'), flags = has('brflag');
+    assert.deepStrictEqual([tram.length, clip.length, end.length, flags.length, has('brbulb').length], [3, 2, 2, 4, 2]);
+    clip.forEach((c, i) => assert.ok(tram[i] < c && c < tram[i + 1] && tram[i + 1] < end[i], 'drawn again past gate ' + (i + 1)));
+    assert.ok(flags[1] < tram[0] && end[1] < has('brbulb')[1] && has('brbulb')[1] < flags[2], 'the near cable passes behind the near towers and in front of the road');
+    ops.filter(o => o.st === 'raw').forEach(o => assert.ok(/prefers-reduced-motion/.test(o.d) && !/NaN|undefined/.test(o.d)));
+    for (const n of [0, 1, 2]) assert.ok(/<g style="--clock:-[\d.]+s"><g class="infront">/.test(Mp.live(far, 'bridge', n).art), 'a tap draws the crossing again at the same moment');
+    const was = globalThis.matchMedia, B = globalThis.Blob, made = []; globalThis.Blob = class extends B { constructor(p, o) { super(p, o); made.push(p.join('')); } };
+    try {
+      const draw = () => { made.length = 0; const s = reload(st); s.open.push(PORT, 39, 38); Mp.scene(s, data40, T); // not a scene any test has drawn, which would come from the cache
+        return made.filter(x => x.includes('brtram')); };
+      assert.ok(draw().some(x => x.includes('<style>'))); globalThis.matchMedia = () => ({ matches: true }); const still = draw(); assert.ok(still.length && still.every(x => !x.includes('<style>')));
+    } finally { globalThis.Blob = B; globalThis.matchMedia = was; }
   });
   test('sea: everything stays on open water in view for its whole way, clear of land, buildings, fog and the bridge; with only land in view nothing comes', () => {
     const two = store.blank(); two.open = [0, 1]; two.areasDone = 1;

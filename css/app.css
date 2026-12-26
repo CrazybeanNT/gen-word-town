@@ -215,6 +215,9 @@ nav.main .slide{color:var(--paper)}
 @keyframes rise{from{transform:scaleY(0)}70%{transform:scaleY(1.08)}}
 .rise{animation:rise .7s cubic-bezier(.3,1.2,.5,1) .3s backwards}
 .rise.epic{animation:rise 1.8s cubic-bezier(.2,1.1,.4,1) .4s backwards}
+/* the bridge comes up along its own slope, so all of it starts under its fog: 28.74deg is the strait's */
+@keyframes span{from{transform:skewY(-28.74deg) scale(.75,0) skewY(28.74deg)}70%{transform:skewY(-28.74deg) scale(1,1.06) skewY(28.74deg)}to{transform:skewY(-28.74deg) scale(1,1) skewY(28.74deg)}}
+.rise.span{animation-name:span}
 @keyframes lift{from{opacity:1;transform:none}}
 .lift{opacity:0;transform:translateY(-36px) scale(1.25);animation:lift 1.6s ease-in .5s backwards}
 @keyframes grow{from{width:0}}

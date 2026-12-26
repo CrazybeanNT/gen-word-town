@@ -930,7 +930,7 @@ function hamlet(st) {
     });
     if (rises) { var bg = pen(bx, by, 1, rise); BRIDGE.draw(bg); lit += bg.lit; }
     else if (st.bridge === 'built') { thing(bx, by, BRIDGE.draw); things[things.length - 1].part = 'bridge'; }
-    if (st.bridge === 'built') bridge = { x: Math.round(bx), y: Math.round(by) };
+    if (st.bridge === 'built') bridge = { x: Math.round(bx), y: Math.round(by), hollow: BRIDGE.hollow(pen(bx, by, 1)) };
   }
   // a lamp post stands at the middle of each side, or steps along it to the nearest spot clear of everything that crosses there
   var moved = {};

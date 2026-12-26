@@ -113,10 +113,10 @@ export const titles = {
 function mapBox(s, a, h, cy, jump, added = {}) {
   const v = s.v, bridge = a === 'bridge', A = bridge ? v.bridge : v.areas[a], mine = v.plots.filter(p => p.a === a);
   const badges = mine.filter(p => added[p.id] && p.sign).map(p => `<div class="badge drop" style="left:${p.sign.x}px;top:${p.sign.y - 9}px;background:${BLUE};color:${PAPER}">+${added[p.id]}</div>`).join(''); // the session's gain, over the sign board
-  const hot = (!s.halves.some(h => h.lift) && (mine.find(p => p.id === jump) || v.epics.find(e => 'e' + e.a === jump))) || A, origin = hot.x + 'px ' + (hot.y + 6) + 'px';
+  const hot = (!s.halves.some(h => h.lift) && (mine.find(p => p.id === jump) || v.epics.find(e => 'e' + e.a === jump))) || A, origin = [hot.x, hot.y + 6];
   return `<div style="position:relative;height:${h}px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#5DB8EA">
     <div class="world" style="left:50%;top:${cy}px;transform:${bridge ? 'scale(.8) ' : ''}translate(${-A.x}px, ${-A.y}px);transition:none">${water(s)}${pics(s, 'base')}
-      ${pics(s, 'rise', bridge || /^e/.test(jump) ? 'rise epic' : 'rise', origin)}${pics(s, 'lift', 'lift', origin)}${badges}</div></div>`;
+      ${pics(s, 'rise', bridge ? 'rise epic span' : /^e/.test(jump) ? 'rise epic' : 'rise', origin)}${pics(s, 'lift', 'lift', origin)}${badges}</div></div>`;
 }
 export const city = {
   render(ctx) {
