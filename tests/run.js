@@ -2479,10 +2479,11 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     for (const { id, on, box: [l, u, r, d], draw } of Sea.side(true)) {
       assert.ok(l < r && u < d && (on === 'air' ? r - l <= 200 && d - u <= 110 : r - l <= 48 && d - u <= 48 && d >= 0 && d <= 4), id + ' box ' + [l, u, r, d]);
       const art = draw(), odd = /(?:fill|stroke|stop-color)[=:]"?\s*(?!none|#[\da-f]{6}\b|url\(|inherit)[^";}]+/i.exec(art); assert.ok(!odd, id + ' has ' + (odd || [])[0]);
-      const by = Sea.dim(art, '#5A56BE').replace(/<[^>]*(?: class="lit"|stroke-opacity="\.35")[^>]*>/g, ''); assert.ok(!/<style|class="shade"|#FFFFFF|#FFF9E8/i.test(by), id);
+      const by = Sea.dim(art, '#5A56BE').replace(/<[^>]*(?: class="lit"|stroke-opacity="\.35")[^>]*>/g, '').replace(/<[^>]+><\/(?:path|circle|ellipse|rect|line|polygon|polyline)>/g, ''); assert.ok(!/<style|class="shade"|#FFFFFF|#FFF9E8/i.test(by), id);
     }
     assert.strictEqual(Sea.dim('<style>a</style><path class="shade" d="M0 0"/><path fill="#ff8000" clip-path="url(#abcdef)"/>', '#808080'), '<g stroke="#0c0b1e"><path fill="#804000" clip-path="url(#abcdef)"/></g>');
     assert.strictEqual(Sea.dim('<path class="lit" d="M1 1" style="fill:#FF8000"/><path class="lit" d="M1 1" fill="#ffffff"/>', '#808080'), '<g stroke="#0c0b1e"><path class="lit" d="M1 1" style="fill:#FF8000"/><path  d="M1 1" fill="#FFC72C" stroke="#FFC72C" stroke-width="9" stroke-opacity=".35"/></g>', 'what is lit is not shaded');
+    const own = '<path d="M1 1" fill="#FF8000"></path>'; assert.strictEqual(Sea.dim('<g fill="#ff8000">' + own + '</g>', '#808080'), '<g stroke="#0c0b1e"><g fill="#804000">' + own + '</g></g>', 'nor is what keeps its own colours by night'); assert.strictEqual(Sea.lights(own), own);
   });
   test('sea: all of it is drawn whole, moves by transform and opacity only, and no two things share a keyframe name', () => {
     const names = new Map();
@@ -2679,7 +2680,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
           if (i % 7 === 6 && !on) { Sea.stop(); Sea.start(look); }
         }
         assert.ok(shown.every((q, i) => q !== shown[i - 1] || q.startsWith('x-big')), 'the same one twice in a row');
-        Sea.stop(); const left = kept.slice(), now = on ? left.indexOf(on.k.id) : -1; if (now >= 0) left.splice(now, 1); const count = l => l.reduce((o, q) => Object.assign(o, { [q]: (o[q] || 0) + 1 }), {}), lost = count(drawn); for (const q of [...shown, ...left]) lost[q] = (lost[q] || 0) - 1;
+        Sea.stop(); const left = kept.slice(), now = on && !on.spotted ? left.indexOf(on.k.id) : -1; if (now >= 0) left.splice(now, 1); const count = l => l.reduce((o, q) => Object.assign(o, { [q]: (o[q] || 0) + 1 }), {}), lost = count(drawn); for (const q of [...shown, ...left]) lost[q] = (lost[q] || 0) - 1;
         assert.ok(shown.length > 20 && Object.values(lost).every(q => q === 0), n + ' areas, ' + z + 'x: ' + JSON.stringify(Object.entries(lost).filter(q => q[1])) + ' ' + shown.length);
         if (n < 4 && z > 1) assert.ok(arrows > 5);
         assert.ok(seen.land > 5 && seen.sea > 5, JSON.stringify(seen));

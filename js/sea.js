@@ -162,11 +162,11 @@ export function lights(art) {
   for (let was; was !== s;) { was = s; s = s.replace(/<g\b[^>]*><\/g>/g, ''); }
   return /<(path|circle|ellipse|rect|line|poly)/.test(s.replace(/<clipPath.*?<\/clipPath>/gs, '')) ? s : '';
 }
-// one on land can be over a lit window, so by night it is drawn over the windows: what is lit as above, the rest in the colours the night's shade gives it. whole: its shadow too, as in the deep of night this is the only drawing of it
+// one on land can be over a lit window, so by night it is drawn over the windows: what is lit as above, what is written <path ...></path> in its own colours, as lights() keeps it, the rest in the colours the night's shade gives it. whole: its shadow too, as in the deep of night this is the only drawing of it
 export function dim(art, shade, whole) {
   const at = h => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.substr(i, 2), 16) * parseInt(shade.substr(i, 2), 16) / 255).toString(16).padStart(2, '0')).join('');
   if (!whole) art = art.replace(/<style>.*?<\/style>/s, '').replace(/<(path|circle|ellipse|rect|line|polygon|polyline)\b[^>]*class="shade"[^>]*\/>/g, '');
-  return `<g stroke="${at(INK)}">${art.replace(/<[^>]+>/g, tag => / class="lit"/.test(tag) ? glow(tag) : tag.replace(/(\(?)(#[\da-f]{6})\b/gi, (m, id, h) => id ? m : at(h)))}</g>`;
+  return `<g stroke="${at(INK)}">${art.replace(/<[^>]+>(?:<\/(?:path|circle|ellipse|rect|line|polygon|polyline)>)?/g, tag => / class="lit"/.test(tag) ? glow(tag) : /.<\/\w+>$/.test(tag) ? tag : tag.replace(/(\(?)(#[\da-f]{6})\b/gi, (m, id, h) => id ? m : at(h)))}</g>`;
 }
 function show(day, night) { const put = (id, s) => { const e = document.getElementById(id); if (e) e.innerHTML = s; }; put('sea', day); put('sealit', night); }
 function wait(s) { const [a, b] = C.SEA.pause; timer = setTimeout(play, 1000 * (s || a + Math.random() * (b - a))); }
