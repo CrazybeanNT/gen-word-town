@@ -118,7 +118,7 @@ var SPECIAL = {
   },
   windmill: function (g, T, R, lit) { // vert, to turn
     var hh = 34 + 8 * T, hx = -5, hy = -hh + 4;
-    cyl(g, 0, 0, 16, 10, hh, PAPER); add(g, 'k', pg(g, [-3, 8, 4, 8.5, 4, -4, -3, -4.5]));
+    cyl(g, 0, 0, 16, 10, hh, PAPER); add(g, 'k', pg(g, [-3, 8, 4, 8.5, 4, -4, -3, -4.5])); hole(g, 0.5, 8.25, 7, 12.5, 0, true);
     (T > 2 ? [[-7.5, 0.34], [6, 0.6]] : [[6, 0.56]]).forEach(function (w) { // the miller's windows, clear of the sail that hangs down the front
       var z = hh * w[1], rr = 16 - 6 * w[1], x = w[0], y = Math.sqrt(Math.max(0, rr * rr - x * x)) * K - z, d = pg(g, [x - 2, y + 0.4, x + 2, y - 0.4, x + 2, y - 6.4, x - 2, y - 5.6]);
       add(g, 'k', d); if (lit) g.lit += d; hole(g, x, y, 4, 6, 0);
@@ -663,7 +663,7 @@ function footpaths(c, a, G, roads, hard, soft, builds) {
     while (heap.length) {
       var top = pop(), cur = top[1], p; if (top[0] > dist[cur] + 0.001) continue; // an older, longer way to it
       p = xyOf(cur);
-      if (at(cur) === 2) { end = cur; break; }
+      if (at(cur) === 2 || !far && cur === start && soft(p[0], p[1]) === 2 && goal(p[0], p[1], rim) < -1.5) { end = cur; break; } // or the door opens onto it behind another roof
       for (e = -1; e <= 1; e++) for (f = -1; f <= 1; f++) {
         var y = cur % M + f, t = cur + e * M + f, kind; if (!(e || f) || y < 0 || y >= M || t < 0 || t >= M * M || (kind = at(t)) === 3) continue;
         var q = xyOf(t), nd = dist[cur] + Math.hypot(q[0] - p[0], q[1] - p[1]) * (kind === 4 ? 25 : 1);
@@ -1025,12 +1025,12 @@ function hamlet(st) {
       for (var i = 0; i < all.length; i++) { var p = all[i]; if (p.n ? Math.abs(y - p.y) < p.girth[Math.round((x - p.x) / 3) + 40] - 3 : Math.abs(x - p.x) / DX + Math.abs(y - p.y) / DY < 0.78) return true; }
       return posts.some(function (q) { return Math.abs(x - q[0]) < 5 && Math.abs(y - q[1]) < 4; }) || !!(e && Math.hypot(x - e.x, (y - e.y) / K) < (e.built ? 27 : 9));
     }
-    function soft(x, y) { // behind a hanging sign or a building, where it would not be seen: only if there is no other way
-      return built.some(function (p) { var s = p.sign && p.sign.box; return s && x + 3 > s[0] && x - 3 < s[2] && y + 3 > s[1] && y - 3 < s[3] || !!onG(p.paint, x, y); });
+    function soft(x, y) { // behind a building (2) or a hanging sign (1), where it would not be seen: only if there is no other way
+      return built.some(function (p) { return onG(p.paint, x, y); }) ? 2 : built.some(function (p) { var s = p.sign && p.sign.box; return s && x + 3 > s[0] && x - 3 < s[2] && y + 3 > s[1] && y - 3 < s[3]; }) ? 1 : 0;
     }
     var key = JSON.stringify([a, sides(a), roads, e && [e.x, e.y, e.built], posts, all.map(function (p) { return [p.n, p.n && p.girth.reduce(function (t, g, i) { return t + g * (i + 1); }, 0), p.sign && p.sign.box, p.holes && p.holes.map(function (h) { return h.door && [h.x, h.y]; })]; })]), got = PATHS.get(key);
     if (got == null) { PATHS.set(key, got = footpaths(c, a, E.geo(sides(a)), roads, hard, soft, built.map(function (p) {
-      var d = (p.holes || []).filter(function (h) { return h.door; }).map(function (h) { return [h.x, h.y, h.k > 0 ? -DX : DX, DY]; });
+      var d = (p.holes || []).filter(function (h) { return h.door; }).map(function (h) { return [h.x, h.y, h.k ? h.k > 0 ? -DX : DX : 0, DY]; }); // a round tower's door has no slope: straight out
       return { id: p.id, x: p.x, y: p.y, doors: d.length ? d : [[p.x - 6, p.y + 4, -DX, DY], [p.x + 6, p.y + 4, DX, DY]] }; // no door drawn: from the front of its plot
     }))); if (PATHS.size > 80) PATHS.delete(PATHS.keys().next().value); }
     env += got.svg; got.ways.forEach(function (w) { ways.push(w); });

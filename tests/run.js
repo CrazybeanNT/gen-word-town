@@ -1003,6 +1003,11 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual([...bad].slice(0, 8), []);
     assert.ok(behind.size <= 1, 'behind another building\'s sign only as a last resort: ' + [...behind]); // 475 paths here, one with no other way
   });
+  test('footpaths: the windmill\'s leaves by its own front door, and full grown among full neighbours its yard needs none', () => {
+    const way = (n, o) => { const v = Art.hamlet({ done: 1, open: [0, 1], lv: [[n, o, o, o, o], [0, 0, 0, 0, 0]], sign: allSigns('10') }), p = v.plots.find(q => q.id === '0-0'), w = v.ways.find(q => q.id === '0-0').p; return w.map(q => [q[0] - p.x, q[1] - p.y]); };
+    for (let n = 1; n <= 20; n++) for (const o of [0, 10, 20]) assert.ok(Math.abs(way(n, o)[0][0]) < 1, `level ${n} beside ${o}: starts ${way(n, o)[0][0].toFixed(1)} off the middle`);
+    const w = way(20, 20); assert.ok(w.every(q => Math.abs(q[0]) < 2), 'straight out onto the lane, no hook round the yard: ' + JSON.stringify(w));
+  });
   test('lane ends: the farm lane lies under the wharf boardwalk and ends inside its boards, and the hold\'s lanes stop clear of the moat\'s round end', () => {
     const env = Art.hamlet({ done: 1, open: [0, 1] }).env, wharf = env.slice(env.indexOf('id="ev1"')), nb = { 'u-': 'sea', 'u+': 'green', 'v-': 'fog', 'v+': 'sea' };
     const lane = wharf.lastIndexOf('stroke="#DDB884" stroke-width="12"'), boards = wharf.indexOf('stroke-width="46"');
