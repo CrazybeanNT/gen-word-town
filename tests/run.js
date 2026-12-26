@@ -2550,7 +2550,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       const s = Mp.scene(st, D, T), vs = s.halves.map(h => h.v), pts = vs.flatMap(v => v.depth.flatMap(t => Art.shapes(t.body).flatMap(q => q.p))); let n = 0;
       assert.strictEqual(Sea.choose({ halves: s.halves, box: [270, 560, 440, 700] }, rnd, Sea.things[0]), null, name + ': in the middle of the town');
       for (const [w, h] of [[390, 600], [900, 1300], [2200, 3200]]) for (let i = 0; i < 120; i++) {
-        const A = s.v.areas[Math.floor(rnd() * s.v.areas.length)], box = [A.x - w / 2, A.y - h / 2, A.x + w / 2, A.y + h / 2], hit = Sea.choose({ halves: s.halves, box }, rnd, Sea.things[turn++ % Sea.things.length]); if (!hit) continue;
+        const A = s.v.areas[Math.floor(rnd() * s.v.areas.length)], box = [A.x - w / 2, A.y - h / 2, A.x + w / 2, A.y + h / 2], hit = Sea.choose({ halves: s.halves, box, upper: box }, rnd, Sea.things[turn++ % Sea.things.length]); if (!hit) continue;
         const { k, x, y, f } = hit, [a, b, c, d] = [x + k.box[0] * f, y + k.box[1] * f, x + k.box[2] * f, y + k.box[3] * f], say = name + ': ' + k.id + ' at ' + x + ' ' + y; n++; seen.add(k.id);
         const part = (p, q, r, u) => (Math.min(q, u) - Math.max(p, r)) / (q - p); assert.ok(part(a, c, box[0], box[2]) > 0.38 && part(b, d, box[1], box[3]) > 0.38, say + ' is out of view');
         const X = q => Math.min(c, Math.max(a, q)), Y = q => Math.min(d, Math.max(b, q)); // the nearest point of its way
