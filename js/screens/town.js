@@ -1,19 +1,19 @@
-import { esc, ic, nav, edge } from '../ui.js?v=74';
-import { plan } from '../session.js?v=74';
-import { bossWords, bossOpen } from '../boss.js?v=74';
-import { backupDue } from '../store.js?v=74';
-import { exportSave, dueTomorrow } from './stats.js?v=74';
-import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, shore, zoomLimit, nearestArea, AREAS } from '../map.js?v=74';
-import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=74';
-import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=74';
-import { PEEK } from '../peek.js?v=74';
-import { status } from '../scheduler.js?v=74';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=74';
-import { C } from '../constants.js?v=74';
-import { pick, deal } from '../fx.js?v=74';
-import { play } from '../sfx.js?v=74';
-import { start as startSea } from '../sea.js?v=74';
-import { streakChip, quillSheet } from '../quill.js?v=74';
+import { esc, ic, nav, edge } from '../ui.js?v=75';
+import { plan } from '../session.js?v=75';
+import { bossWords, bossOpen } from '../boss.js?v=75';
+import { backupDue } from '../store.js?v=75';
+import { exportSave, dueTomorrow } from './stats.js?v=75';
+import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, shore, zoomLimit, nearestArea, AREAS } from '../map.js?v=75';
+import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=75';
+import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=75';
+import { PEEK } from '../peek.js?v=75';
+import { status } from '../scheduler.js?v=75';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=75';
+import { C } from '../constants.js?v=75';
+import { pick, deal } from '../fx.js?v=75';
+import { play } from '../sfx.js?v=75';
+import { start as startSea } from '../sea.js?v=75';
+import { streakChip, quillSheet } from '../quill.js?v=75';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const view = ctx => scene(ctx.state, ctx.data, ctx.today);
@@ -96,11 +96,12 @@ export function mount(ctx) {
   startSea(() => ({ halves: view(ctx).halves, box: open(map) }));
 }
 function aim(map, at) {
-  ui.at = at = shore(here.areas, at, here.VW, here.VH); [here.ax, here.ay, here.z] = at;
+  ui.at = at = shore(here.areas, at, here.VW, here.VH, here.vb); [here.ax, here.ay, here.z] = at;
   const [tx, ty] = origin(here, at);
   map.querySelectorAll('.world').forEach(w => { w.style.transform = `translate(${tx}px, ${ty}px) scale(${at[2]})`; });
-  const t = 480 * at[2], w = document.getElementById('waves').style, m = (n, d) => (n % d + d) % d - d; // the sheets only ever move within a tile, so they need be little larger than the screen
-  w.setProperty('--t', t + 'px'); w.transform = `translate(${m(tx, t)}px, ${m(ty, t / 2) - t * .04}px)`;
+  const t = 480 * at[2], s = t / Math.ceil(at[2] / 2), w = document.getElementById('waves').style, m = (n, d) => (n % d + d) % d - d; // the sheets only ever move within a tile, or past 2x a part of one, so they need be little larger than the screen and never outgrow a phone's memory
+  const x = m(tx, s), y = m(ty, s / 2);
+  w.setProperty('--t', t + 'px'); w.setProperty('--s', s + 'px'); w.setProperty('--at', `${m(tx - x, t)}px ${m(ty - y, t / 2)}px`); w.transform = `translate(${x}px, ${y - t * .04}px)`;
   map.style.setProperty('--k', 1 / at[2]);
 }
 // the part of the map in view between the top corner, where Update ready shows, and the buttons or card at the bottom, [left, top, right, bottom] in map pixels

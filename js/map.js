@@ -1,8 +1,8 @@
-import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged, KIT } from './art.js?v=74';
-import { villageState, bridged, curArea, ISLE } from './village.js?v=74';
-import { alive } from './streak.js?v=74';
-import { C } from './constants.js?v=74';
-import { SAD, dust } from './fx.js?v=74';
+import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged, KIT } from './art.js?v=75';
+import { villageState, bridged, curArea, ISLE } from './village.js?v=75';
+import { alive } from './streak.js?v=75';
+import { C } from './constants.js?v=75';
+import { SAD, dust } from './fx.js?v=75';
 // Renders each side of the bridge once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 // The two lie on one map, the far side over the near one, with nothing painted where there is only water: the page's own blue shows there.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
@@ -159,17 +159,18 @@ export function groupLabel(data, gid) {
 }
 const within = (as, k, n) => Math.min(Math.max(n, Math.min(...as.map(a => a[k]))), Math.max(...as.map(a => a[k])));
 export const clampPan = (areas, x, y) => { const as = areas.filter(Boolean); return [within(as, 'x', x), within(as, 'y', y)]; }; // the list can have gaps
-export const zoomLimit = (z, VW, VH, vb) => Math.min(2, Math.max(Math.min(VW / vb[2], VH / vb[3]), z)); // out to the whole map
+export const zoomLimit = (z, VW, VH, vb) => Math.min(4, Math.max(Math.min(VW / vb[2], VH / vb[3]), z)); // out to the whole map
 // where the middle of the screen may go: any corner of the map from twice the whole-map zoom up, drawing in to the map's own middle as all of it fits
 export function panBox(z, VW, VH, [x, y, w, h]) {
   const k = Math.min(1, Math.max(0, z / Math.min(VW / w, VH / h) - 1)) / 2, cx = x + w / 2, cy = y + h / 2;
   return [{ x: cx - w * k, y: cy - h * k }, { x: cx + w * k, y: cy + h * k }];
 }
-// keeps the open sea above and below the land in view down to a strip: room for the clock at the top, and at the bottom for the card of a building on the shore. Between the two sides the limits slope from one shore's to the other's
-export function shore(areas, [x, y, z], VW, VH) {
+// keeps the open sea above and below the land in view down to a strip: room for the clock at the top, and at the bottom for the card of a building on the shore. Between the two sides the limits slope from one shore's to the other's. Past 1x they open up, and from 2x all the sea on the map can be reached
+export function shore(areas, [x, y, z], VW, VH, vb) {
   const side = far => areas.filter(a => a && a.i >= ISLE === far).map(a => a.y), n = side(false), f = side(true).length ? side(true) : n;
   const at = (X, e) => { const t = Math.min(1, Math.max(0, (100 - X) / 500)); return e(...n) * (1 - t) + e(...f) * t; }, ends = [x - VW / 2 / z, x + VW / 2 / z];
-  const lo = Math.min(...ends.map(X => at(X, Math.min))) - 105 + (VH * 0.52 - 75) / z, hi = Math.max(...ends.map(X => at(X, Math.max))) + 105 - (VH * 0.48 - 200) / z; // an area reaches 105 from its middle
+  let lo = Math.min(...ends.map(X => at(X, Math.min))) - 105 + (VH * 0.52 - 75) / z, hi = Math.max(...ends.map(X => at(X, Math.max))) + 105 - (VH * 0.48 - 200) / z; // an area reaches 105 from its middle
+  const t = Math.min(1, Math.max(0, z - 1)); lo += t * Math.min(0, vb[1] - lo); hi += t * Math.max(0, vb[1] + vb[3] - hi);
   return [x, lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, y)), z];
 }
 // p and q: the gesture's centre at its start and now, in screen px from the view's anchor; the map point under p ends up under q
