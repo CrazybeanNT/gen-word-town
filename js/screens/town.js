@@ -1,18 +1,18 @@
-import { esc, ic, nav, edge } from '../ui.js?v=66';
-import { plan } from '../session.js?v=66';
-import { bossWords, bossOpen } from '../boss.js?v=66';
-import { backupDue } from '../store.js?v=66';
-import { exportSave, dueTomorrow } from './stats.js?v=66';
-import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, ringsOf, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=66';
-import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=66';
-import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=66';
-import { PEEK } from '../peek.js?v=66';
-import { status } from '../scheduler.js?v=66';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=66';
-import { C } from '../constants.js?v=66';
-import { pick } from '../fx.js?v=66';
-import { start as startSea } from '../sea.js?v=66';
-import { streakChip, quillSheet } from '../quill.js?v=66';
+import { esc, ic, nav, edge } from '../ui.js?v=67';
+import { plan } from '../session.js?v=67';
+import { bossWords, bossOpen } from '../boss.js?v=67';
+import { backupDue } from '../store.js?v=67';
+import { exportSave, dueTomorrow } from './stats.js?v=67';
+import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, ringsOf, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=67';
+import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=67';
+import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=67';
+import { PEEK } from '../peek.js?v=67';
+import { status } from '../scheduler.js?v=67';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=67';
+import { C } from '../constants.js?v=67';
+import { pick } from '../fx.js?v=67';
+import { start as startSea } from '../sea.js?v=67';
+import { streakChip, quillSheet } from '../quill.js?v=67';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const view = ctx => scene(ctx.state, ctx.data, ctx.today);
@@ -188,7 +188,7 @@ export function next({ state, data, today }) {
   const a = data.areas.findIndex((g, i) => isRound(i) && epicState(state, data, i, today) === 'ready');
   if (a >= 0) return { act: 'epic', a, icon: 'bolt', label: 'Mystery plot', sub: AREAS[a].name };
   const t = dueTomorrow(state, data, today);
-  return { act: 'quill', icon: 'check', done: true, label: 'Done for today', sub: `${t} review${t === 1 ? '' : 's'} tomorrow` };
+  return { act: 'start', icon: 'bolt', done: true, label: 'Practise more', sub: `Done today · ${t} tomorrow` };
 }
 export const updHtml = ctx => ctx.update ? '<button class="btn mid blue" data-act="update">Update ready</button>' : '';
 export function goHtml(ctx) {
@@ -207,7 +207,7 @@ export function streakSheetRows(ctx) {
   const row = (title, sub, btn = '') => `<div class="card pad row"><div class="grow" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(title)}</div>${sub ? `<div class="muted" style="font-size:13px;line-height:17px;font-weight:600">${esc(sub)}</div>` : ''}</div>${btn}</div>`;
   const btn = (act, label, cls = ' blue') => `<button class="btn mid${cls}" data-act="${act}" style="flex-shrink:0;padding:0 14px">${label}</button>`;
   return `<div style="font-size:15px;line-height:20px;font-weight:700">${esc(where(state, data, today))}</div>
-    ${!N.n && N.act !== 'choose' ? row('Practise more', '', btn('start', ic('bolt', 18) + 'Start')) : ''}
+    ${!N.n && !N.done && N.act !== 'choose' ? row('Practise more', '', btn('start', ic('bolt', 18) + 'Start')) : ''}
     ${!bossOpen(state, today) ? '' : n ? row('Weekly boss', `${n} tough words · win +${C.BOSS.xp} XP`, btn('boss', 'Fight', ' red')) : row('Weekly boss · resting', `Wakes at ${C.BOSS.min} missed or learning words`)}
     ${a < 0 ? '' : row('Mystery plot · ' + AREAS[a].name, '“' + riddle(state, a, today) + '”', isRound(a) ? btn('epic" data-a="' + a, 'Try') : '')}
     ${backupDue(state, today) ? row('Back up your progress', '', btn('export', ic('down') + 'Export', '')) : ''}`;

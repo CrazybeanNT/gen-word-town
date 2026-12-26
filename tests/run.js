@@ -2097,7 +2097,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual([N().label, N().sub], ['Start · 1 word', '1 to review · new words done']); assert.ok(dot(go()) && go().includes(', something new"') && Tn.streakSheetRows(ctx).includes('data-act="boss"'));
     st.words[w0.w].due = T + 1; assert.strictEqual(N().act, 'boss'); assert.ok(!dot(go()) && Tn.streakSheetRows(ctx).includes('Practise more'));
     st.boss = { wk: D.weekStart(T), won: true }; assert.ok(Ep.isRound(0)); assert.deepStrictEqual([N().act, N().a], ['epic', 0]); assert.ok(/data-act="epic" data-a="0"/.test(go()));
-    st.epics[0] = { won: true }; assert.ok(N().done && N().sub === '1 review tomorrow'); assert.ok(/class="btn main" data-act="quill"/.test(go()) && !dot(go()) && Tn.streakSheetRows(ctx).includes('Practise more'));
+    st.epics[0] = { won: true }; assert.ok(N().done && N().sub === 'Done today · 1 tomorrow'); assert.ok(/class="btn main" data-act="start"/.test(go()) && go().includes('Practise more') && !dot(go()) && !Tn.streakSheetRows(ctx).includes('Practise more'));
     assert.ok(/data-act="update"/.test(Tn.updHtml(Object.assign({}, ctx, { update: 99 }))) && !Tn.updHtml(ctx) && !Tn.updHtml(Object.assign({}, ctx, { update: 0 })), 'a new version shows on the map');
     st.exported = T - 30; assert.ok(dot(go()) && /data-act="export"/.test(Tn.streakSheetRows(ctx)));
   });
