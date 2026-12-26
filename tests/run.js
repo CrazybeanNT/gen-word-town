@@ -2036,6 +2036,8 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const toks = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/[a-z]+/g) || [], skip = new Set(['the', 'and', 'with', 'from', 'that', 'something', 'somebody', 'old', 'new']);
     const same = (a, b) => a === b || (Math.min(a.length, b.length) >= 4 && (a.startsWith(b) || b.startsWith(a)));
     const everywhere = new Set([...named.AREAS.flatMap(A => toks(A.name)), ...data40.words.map(w => w.w.toLowerCase()), ...named.AREAS.flatMap(A => A.plots.flatMap(p => p.roots.flatMap(r => toks(r[0]))))]);
+    // one line of the card on a 360 px phone: 304 px, which 44 letters of this type fill; wide letters need a look in WebKit
+    for (const hint of [...PEEK, Tn.bridgeFog(store.blank(), data, T).words]) assert.ok(hint.length <= 44, hint + ' takes two lines');
     PEEK.forEach((hint, a) => {
       if (!a) return assert.strictEqual(hint, '');
       assert.ok(hint.length > 10 && hint.split(' ').filter(w => w !== '·').length < 12 && !/\.$/.test(hint), a + ' length');

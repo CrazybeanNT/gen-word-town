@@ -249,7 +249,7 @@ export function epicInfo(state, data, a, today, dark) {
 // the fog over the bridge: what it takes to lift it, and nothing of what lies past it
 export function bridgeFog(state, data, today) {
   const st = epicState(state, data, 'bridge', today), n = state.open.length, T = BRIDGE_TEST, ready = st === 'ready';
-  return { title: 'In the fog', chip: ready ? 'Ready' : '?', chipBg: ready ? BLUE : INK, chipColor: ready ? PAPER : YELLOW, words: 'Waves lap · and the road runs on into the mist',
+  return { title: 'In the fog', chip: ready ? 'Ready' : '?', chipBg: ready ? BLUE : INK, chipColor: ready ? PAPER : YELLOW, words: 'Waves lap · the road runs on into the mist',
     note: st !== 'locked' ? `Bridge test · ${T.pass} of ${T.words} right lifts it` + (ready ? '' : ' · tried today, again tomorrow') : n < ISLE ? `${n} of ${ISLE} areas open · open them all for the bridge test` : fogText(villageState(state, data, today).area(state.open[ISLE - 1])),
     act: ready ? TRY('bridge') : '' };
 }
