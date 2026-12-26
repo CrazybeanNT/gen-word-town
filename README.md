@@ -6,7 +6,7 @@ A personal vocabulary app: 2,000 words in 200 root groups, on one map of 40 area
 
 ```
 python -m http.server 8799 --directory ..   # from this folder; then open http://127.0.0.1:8799/gen-word-town/
-node tests/run.js                            # logic tests (scheduler, session mix, village, XP curve, placement)
+node tests/run.js                            # logic tests (scheduler, session mix, village, XP curve, placement; with PLAYWRIGHT_PATH set to a playwright-core install, also the app in a real browser)
 ```
 
 There is no build step. The app is plain ES modules and uses relative URLs only, so it works from any subpath. On the phone: open the Pages URL in Safari, Share, Add to Home Screen.

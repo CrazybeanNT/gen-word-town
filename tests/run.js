@@ -2625,6 +2625,20 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const was = globalThis.document, fresh = await import(require('url').pathToFileURL(path.join(__dirname, '..', 'js/sea.js')).href + '?fresh'); globalThis.document = { getElementById: () => null };
     try { fresh.moved(); } finally { globalThis.document = was; }
   });
+  let chromium; try { ({ chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright-core')); } catch { console.log('SKIP page: the village opens in a real browser (set PLAYWRIGHT_PATH to run it)'); }
+  if (chromium) await test('page: the village opens in a real browser with no error, and something comes up on the sea', async () => {
+    const root = path.join(__dirname, '..'), types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
+    const srv = require('http').createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); r.writeHead(fs.existsSync(f) ? 200 : 404, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(fs.existsSync(f) ? fs.readFileSync(f) : ''); });
+    await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
+    const b = await chromium.launch({ executablePath: process.env.CHROME_SHELL || 'C:/Users/Nathan/AppData/Local/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-win64/chrome-headless-shell.exe' });
+    try {
+      const p = await b.newPage({ viewport: { width: 402, height: 874 }, serviceWorkers: 'block' }), errs = [], save = Object.assign(store.blank(), { placement: { skipped: true } }); p.on('pageerror', e => errs.push(e.message));
+      await p.addInitScript(s => localStorage.setItem('wordtown', s), JSON.stringify(save));
+      await p.goto('http://127.0.0.1:' + srv.address().port + '/'); await p.waitForSelector('#map', { timeout: 15000 });
+      await p.waitForFunction(() => document.querySelector('#sea svg') || !document.getElementById('point').hidden, null, { timeout: 60000 }).catch(e => errs.push(e.message));
+      assert.deepStrictEqual(errs, []);
+    } finally { await b.close(); srv.close(); }
+  });
   test('sea: a very rare one nobody saw comes back on the next visit until it is seen, one that was seen does not; ??? counts from open water too, but not while the arrow still points to it', () => {
     const was = { setTimeout, clearTimeout, document: globalThis.document }, due = new Map(), el = { sea: {}, sealit: {}, map: { classList: { contains: () => false, remove() {}, add() {} } } }; let id = 0, k;
     globalThis.setTimeout = (f, ms, ...a) => { due.set(++id, () => f(...a)); return id; }; globalThis.clearTimeout = k => due.delete(k);
