@@ -34,7 +34,7 @@ export function render(ctx) {
       <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="sealit" class="nightimg"></div><div id="hits"></div><div id="spray"></div></div>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
     </div>
-    <button class="btn sq" id="point" data-act="point" aria-label="Something on the sea: go there" hidden>${ic('arrow')}</button>
+    <button class="btn sq" id="point" data-act="point" aria-label="Something to see: go there" hidden>${ic('arrow')}</button>
     <div id="dock"><div id="upd" aria-live="polite"></div><div id="go"></div><div class="card" id="info" aria-live="polite" hidden></div></div>
   </div>${nav('town')}`;
 }
@@ -43,7 +43,7 @@ export function mount(ctx) {
   map.addEventListener('scroll', () => { map.scrollLeft = 0; map.scrollTop = 0; }); // a focused hit target must not scroll the clipped map
   map.addEventListener('dragstart', e => e.preventDefault()); // a mouse must not pick a map picture up mid-drag
   const pts = new Map();
-  let g = null, dragged = false, rest, up = null, sea = null; // sea: what was under the finger as it came down
+  let g = null, dragged = false, rest, up = null, sea = []; // sea: what was right under the finger as it came down, and what was near it
   const local = (x, y) => { const r = map.getBoundingClientRect(); return [x - r.left - map.clientLeft - here.VW / 2, y - r.top - map.clientTop - here.VH * 0.52]; };
   const fingers = () => { const [a, b = a] = [...pts.values()]; return { c: local((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), d: Math.hypot(a[0] - b[0], a[1] - b[1]) }; };
   // each finger that lands or lifts restarts the gesture from where the map is, so the fingers still down keep their hold
@@ -53,7 +53,7 @@ export function mount(ctx) {
     ui.area = nearestArea(here.areas, here.ax, here.ay); // where the next visit starts
   };
   map.addEventListener('pointerdown', e => {
-    if (e.isPrimary) { pts.clear(); dragged = false; sea = under(e.clientX, e.clientY); } // a first finger starts afresh, even if a lift was never reported
+    if (e.isPrimary) { pts.clear(); dragged = false; sea = [under(e.clientX, e.clientY, true), under(e.clientX, e.clientY)]; } // a first finger starts afresh, even if a lift was never reported
     pts.set(e.pointerId, [e.clientX, e.clientY]); start();
     if (pts.size > 1) dragged = true; // a pinch is never a tap
   });
@@ -75,8 +75,8 @@ export function mount(ctx) {
   map.addEventListener('click', e => {
     const at = up; up = null;
     if (dragged) { dragged = false; e.stopPropagation(); return; } // a drag is never a tap
-    if (e.isTrusted && e.detail && tapSheep(ctx, ...at || [e.clientX, e.clientY])) { e.stopPropagation(); return; }
-    if (e.isTrusted && e.detail && tapSea(ctx, sea, ...at || [e.clientX, e.clientY])) { e.stopPropagation(); return; }
+    const p = at || [e.clientX, e.clientY], on = sea[0] || under(...p, true);
+    if (e.isTrusted && e.detail && (!on && tapSheep(ctx, ...p) || tapSea(ctx, on, sea[1], ...p))) { e.stopPropagation(); return; }
     // the browser can nudge a tap's click onto a neighbour's larger tap box, which zoomed out is a near miss; pick what is under the finger
     const t = at && e.isTrusted && document.elementFromPoint(...at);
     if (t && t !== e.target) { e.stopPropagation(); t.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
@@ -94,7 +94,7 @@ export function mount(ctx) {
   update(ctx);
   clearInterval(tick); // a minute timer, not animation frames: the light moves slowly and the battery lasts
   tick = setInterval(() => { const L = sky(); if (!L) clearInterval(tick); else if (L.phase !== ui.phase) update(ctx); }, 60000);
-  startSea(() => ({ halves: view(ctx).halves, box: open(map), upper: open(map, true), px: (x, y) => { const [tx, ty] = origin(here, [here.ax, here.ay, here.z]); return [tx + x * here.z, ty + y * here.z]; }, go: (x, y, up) => viewOf(here, open(map, up), x, y), dark: look().lamps > 0, words: () => met(ctx), kept: ctx.state.seaDue, keep: ids => { if (ids.join() !== ctx.state.seaDue.join()) { ctx.state.seaDue = ids; ctx.save(); } } }));
+  startSea(() => ({ halves: view(ctx).halves, box: open(map), upper: open(map, true), px: (x, y) => { const [tx, ty] = origin(here, [here.ax, here.ay, here.z]); return [tx + x * here.z, ty + y * here.z]; }, go: (x, y, up) => viewOf(here, open(map, up), x, y), dark: look().lamps > 0, deep: look().lamps === 1, shade: look().bottom, words: () => met(ctx), kept: ctx.state.seaDue, keep: ids => { if (ids.join() !== ctx.state.seaDue.join()) { ctx.state.seaDue = ids; ctx.save(); } } }));
 }
 function aim(map, at) {
   ui.at = at = reachable(here.areas, at, here.VW, here.VH, here.vb); [here.ax, here.ay, here.z] = at;
@@ -124,14 +124,14 @@ function sky() {
 
 const drawn = (x, y) => document.elementFromPoint(x, y)?.closest('path[data-act], .hit span');
 const met = ({ state, data }) => ['mastered', 'learning'].flatMap(s => data.words.filter(w => status(state.words[w.w]) === s)).slice(0, 14).map(w => w.w);
-// was: the one it was on as it came down, which may have swum off since
-function tapSea(ctx, was, x, y) {
-  const w = document.getElementById('world').getBoundingClientRect(), hit = !drawn(x, y) && (was || under(x, y) || afloat((x - w.left) / here.z, (y - w.top) / here.z)); if (!hit) return false;
+// on: the one right under it, which is drawn in front of any building or sheep; was: the one it was near as it came down, which may have moved off since
+function tapSea(ctx, on, was, x, y) {
+  const w = document.getElementById('world').getBoundingClientRect(), hit = on || !drawn(x, y) && (was || under(x, y) || afloat((x - w.left) / here.z, (y - w.top) / here.z)); if (!hit) return false;
   const fresh = !hit.spotted, first = spot(ctx.state, hit, ctx.today);
   if (fresh) ctx.save();
-  play(first ? 'spot' : 'plop');
+  play(first ? 'spot' : hit.k.on ? 'poof' : 'plop');
   // a small picture of its own, gone once it has played: drawn in one as large as the map it could fill a phone's memory far out at 4x, and iOS then opens the page again
-  const drops = document.getElementById('spray'); drops.style.color = INK; drops.innerHTML = spray((x - w.left) / here.z, (y - w.top) / here.z, 1 / here.z, first); setTimeout(e => e.remove(), 1000, drops.lastChild);
+  const drops = document.getElementById('spray'); drops.style.color = INK; drops.innerHTML = spray((x - w.left) / here.z, (y - w.top) / here.z, 1 / here.z, first, hit.k.on === 'ground'); setTimeout(e => e.remove(), 1000, drops.lastChild);
   document.querySelectorAll('.sea').forEach(s => { s.classList.remove('hop'); s.getBoundingClientRect(); s.classList.add('hop'); });
   if (first) {
     document.querySelectorAll('.find').forEach(e => e.remove());

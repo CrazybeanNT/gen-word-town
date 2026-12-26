@@ -227,8 +227,9 @@ nav.main .slide{color:var(--paper)}
 .mean{display:inline;border:0;padding:0 2px;color:inherit;font-size:inherit;font-weight:800}
 .find{position:absolute;z-index:9;left:12px;right:12px;top:calc(var(--top) + 68px);padding:10px 14px;display:flex;align-items:center;gap:12px;pointer-events:none;animation:pop .35s ease-out}
 .tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;padding-bottom:4px}
+.tiers.two{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
 .tiers .btn{flex-direction:column;gap:0;height:46px;border-radius:12px;font-size:13px;line-height:16px}.tiers .btn span{font-size:12px;font-weight:600}
-.water{height:150px;border-bottom:2px solid var(--ink);border-radius:12px 12px 0 0;background:#5DB8EA;padding:4px;overflow:hidden}.water svg{display:block}
+.water{height:150px;border-bottom:2px solid var(--ink);border-radius:12px 12px 0 0;background:#5DB8EA;padding:4px;overflow:hidden}.water svg{display:block}.water.soil{background:#8BCB5E}
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .slots div{height:52px;border:2px dashed var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:14px;font-weight:700;color:var(--muted)}
 .wash{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}

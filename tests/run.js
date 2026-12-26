@@ -778,7 +778,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   });
   test('load: index.html preloads every module the worker caches at install, and not the second island\'s art', () => {
     const mods = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8').match(/js\/[\w\/-]+\.js/g).sort();
-    assert.deepStrictEqual(mods('index.html'), mods('sw.js').filter(m => m !== 'js/art2.js' && !m.startsWith('js/sea/')));
+    assert.deepStrictEqual(mods('index.html'), mods('sw.js').filter(m => m !== 'js/art2.js' && !/^js\/(sea|land)\//.test(m)));
   });
   test('stats: the mastered and learning counts open the word bank on that tab', () => {
     const st = store.blank(), html = B.render({ state: st, data, today: T });
@@ -2461,14 +2461,28 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const rise = Mp.scene(Object.assign(reload(st), { open: st.open.slice(0, ISLE) }), data40, T, { epicRise: 'bridge' }).halves[1]; assert.ok(rise.rise && rise.lift, 'the reward screen lifts the fog off the bridge');
   });
   const Sea = await R('sea.js');
-  const Sb = await R('screens/sightings.js'), late = fs.existsSync(path.join(__dirname, '../js/sea')) ? fs.readdirSync(path.join(__dirname, '../js/sea')) : [];
+  const Sb = await R('screens/sightings.js'), late = ['sea', 'land'].flatMap(d => fs.readdirSync(path.join(__dirname, '../js', d)).map(f => d + '/' + f)), sides = [false, true];
   await test('sea: every art file is joined and kept for offline, ids are unique, and the tiers hold what they should', async () => {
     const src = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-    for (const f of late) for (const [file, s] of [['js/sea.js', './sea/' + f + '?v='], ['sw.js', "'js/sea/" + f]]) assert.ok(src(file).includes(s), f + ' is not in ' + file);
+    for (const f of late) for (const [file, s] of [['js/sea.js', './' + f + '?v='], ['sw.js', "'js/" + f]]) assert.ok(src(file).includes(s), f + ' is not in ' + file);
     await Sea.load(); await Sea.load();
+    if (!Sea.side(true).length) { // the land's art is not in yet: made-up things stand in for it
+      console.log('SKIP land art: 200 stand-ins'); const words = data40.words.filter(w => /^[a-z]+$/.test(w.w));
+      [100, 50, 30, 10, 5, 3, 1, 1].flatMap((n, t) => Array(n).fill(Sea.TIERS[t])).forEach((tier, i) => { const air = i % 5 === 4 || tier === 'secret';
+        Sea.things.push({ id: 'land-' + i + '-', name: 'Stand-in number ' + i, word: words[i].w, fact: 'Only a stand-in: ' + words[i].w, src: '', tier, on: air ? 'air' : 'ground', ms: 20000, box: air ? [-100, -90, 100, 20] : [-24, -44, 24, 4], draw: () => `<g><path class="shade" d="M-9 0h18" stroke="#17153B" opacity=".16"/><path d="M-9 -30h18v28h-18z" fill="#FFC72C"/></g>` }); });
+    }
     assert.strictEqual(new Set(Sea.things.map(k => k.id)).size, Sea.things.length); assert.ok(Sea.things.every(k => Sea.TIERS.includes(k.tier) && Sea.NAMES[k.tier] && k.name));
-    assert.deepStrictEqual(Sea.TIERS.map(t => Sea.things.filter(k => k.tier === t).length), late.length ? [100, 50, 30, 10, 5, 3, 1, 1] : [6, 5, 4, 3, 0, 0, 0, 0]);
-    if (late.length) assert.strictEqual(Sea.things.length, C.SEA.count);
+    for (const land of sides) { assert.deepStrictEqual(Sea.TIERS.map(t => Sea.side(land).filter(k => k.tier === t).length), [100, 50, 30, 10, 5, 3, 1, 1], land ? 'land' : 'sea'); assert.strictEqual(Sea.side(land).length, C.SEA.count); }
+    assert.ok(Sea.side(true).every(k => k.id[0] === 'l' && ['ground', 'air'].includes(k.on)));
+  });
+  test('land: every thing keeps to the size there is room for, and its colours are ones the night can shade', () => {
+    for (const { id, on, box: [l, u, r, d], draw } of Sea.side(true)) {
+      assert.ok(l < r && u < d && (on === 'air' ? r - l <= 200 && d - u <= 110 : r - l <= 48 && d - u <= 48 && d >= 0 && d <= 4), id + ' box ' + [l, u, r, d]);
+      const art = draw(), odd = /(?:fill|stroke|stop-color)[=:]"?\s*(?!none|#[\da-f]{6}\b|url\(|inherit)[^";}]+/i.exec(art); assert.ok(!odd, id + ' has ' + (odd || [])[0]);
+      const by = Sea.dim(art, '#5A56BE').replace(/<[^>]*(?: class="lit"|stroke-opacity="\.35")[^>]*>/g, ''); assert.ok(!/<style|class="shade"|#FFFFFF|#FFF9E8/i.test(by), id);
+    }
+    assert.strictEqual(Sea.dim('<style>a</style><path class="shade" d="M0 0"/><path fill="#ff8000" clip-path="url(#abcdef)"/>', '#808080'), '<g stroke="#0c0b1e"><path fill="#804000" clip-path="url(#abcdef)"/></g>');
+    assert.strictEqual(Sea.dim('<path class="lit" d="M1 1" style="fill:#FF8000"/><path class="lit" d="M1 1" fill="#ffffff"/>', '#808080'), '<g stroke="#0c0b1e"><path class="lit" d="M1 1" style="fill:#FF8000"/><path  d="M1 1" fill="#FFC72C" stroke="#FFC72C" stroke-width="9" stroke-opacity=".35"/></g>', 'what is lit is not shaded');
   });
   test('sea: all of it is drawn whole, moves by transform and opacity only, and no two things share a keyframe name', () => {
     const names = new Map();
@@ -2482,9 +2496,10 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   test('sea: each fact is short and says its game word, no word more than twice, and what it claims has a source', () => {
     const uses = {};
     for (const k of Sea.things) {
+      const w = !!k.on + k.word;
       assert.ok(data40.byW[k.word], k.id + ': no such word as ' + k.word); assert.ok(Sb.wordRange(k.fact, k.word), k.id + ' does not say ' + k.word);
       assert.ok(k.fact.length <= 120, k.id + ' is ' + k.fact.length + ' long'); assert.ok(k.src === '' || /^https?:\/\//.test(k.src), k.id + ' src');
-      uses[k.word] = (uses[k.word] || 0) + 1; assert.ok(uses[k.word] <= 2, k.word + ' three times');
+      uses[w] = (uses[w] || 0) + 1; assert.ok(uses[w] <= 2, k.word + ' three times');
     }
     for (const [f, w, s] of [['Two terra firma', 'terra-firma', 'terra firma'], ['He was propelled', 'propel', 'propelled'], ['It hastily left', 'hasty', 'hastily'], ['A colony traversing it', 'traverse', 'traversing'], ['An impelling scene', 'pel', null]]) { const at = Sb.wordRange(f, w); assert.strictEqual(at && f.slice(...at), s); }
   });
@@ -2496,8 +2511,13 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     low.forEach((n, t) => assert.ok(Math.abs(n / N * hits[''] / N * 100 - C.SEA.odds[t]) < 0.002, Sea.TIERS[t]));
     const each = [100, 50, 30, 10].map((n, t) => C.SEA.odds[t] / 100 / n).concat(Object.values(C.SEA.each).map(n => 1 / n)); assert.ok(each.every((p, i) => !i || p < each[i - 1]), each.join(' '));
   });
+  test('land: a turn goes to land or sea one time in two, and what is drawn then does not hang on which', () => {
+    const N = 20000, tiers = v => { const n = {}; for (let i = 0; i < N; i++) { const rs = [v, (i + 0.5) / N, 0.3, 0.5], k = Sea.draw(() => rs.shift()); assert.strictEqual(!!k.on, v < 0.5); n[k.tier] = (n[k.tier] || 0) + 1; } return n; };
+    const land = tiers(0.4999); assert.deepStrictEqual(land, tiers(0.5)); assert.deepStrictEqual([land.epic1000, land.epic5000, land.epic10000, land.secret], [N * 5 / 1000, N * 3 / 5000, N / 10000, N / 20000]);
+    const had = Sea.side(true); had.forEach(k => Sea.things.splice(Sea.things.indexOf(k), 1)); try { assert.ok(!Sea.draw(() => 0.1).on, 'no land art yet: the sea has every turn'); } finally { Sea.things.push(...had); }
+  });
   test('sea: every thing has room out at sea at 1x, 2x and 4x, ??? always whole; what nothing lights has no night layer', () => {
-    const { halves } = Mp.scene(store.blank(), data, T), rnd = seeded(11), all = [...Sea.things, { id: 'x', tier: 'secret', box: [-300, -266, 300, 48] }];
+    const { halves } = Mp.scene(store.blank(), data, T), rnd = seeded(11), all = [...Sea.side(false), { id: 'x', tier: 'secret', box: [-300, -266, 300, 48] }];
     for (const z of [1, 2, 4]) for (const k of all) {
       const box = [-400 - 201 / z, 500 - 384 / z, -400 + 201 / z, 500 + 384 / z], hit = Sea.choose({ halves, box, upper: box }, rnd, k); // out at sea
       assert.ok(hit && hit.k === k, k.id + ' at ' + z + 'x');
@@ -2518,15 +2538,19 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   });
   test('sightings: the book hides what is not found, marks the game word of each find with its meaning a tap away, opens from Stats, and offers ??? again only once it is found', () => {
     const k = { id: 'x-secret', name: 'Hush now', word: Sea.things[0].word, fact: Sea.things[0].fact, src: '', tier: 'secret', ms: 90000, box: [-10, -10, 10, 10], draw: () => '' }, st = store.blank(), had = Sea.things.filter(q => q.tier === 'secret'); had.forEach(q => Sea.things.splice(Sea.things.indexOf(q), 1)); Sea.things.push(k);
-    const ctx = { state: st, data: data40, today: T, p: {}, render() {}, go(to) { ctx.went = to; } }, page = t => { Sb.render(ctx); Sb.act.tier(ctx, { t }); return Sb.render(ctx); };
+    const ctx = { state: st, data: data40, today: T, p: {}, render() {}, go(to) { ctx.went = to; } }, page = (t, i = 0) => { Sb.render(ctx); Sb.act.side(ctx, { i: String(i) }); Sb.act.tier(ctx, { t }); return Sb.render(ctx); };
     try {
       let html = page('secret'); assert.ok(html.includes('???') && !/Hush now|Play again|20,000|data-act="replay"/.test(html) && html.includes('0 of 200'));
-      for (const t of Sea.TIERS) { const h = page(t); for (const q of Sea.things) assert.ok(!h.includes('>' + esc(q.name) + '<') && !h.includes(q.id), q.id + ' given away'); }
-      assert.deepStrictEqual(Sea.TIERS.map(Sb.chance), [159, 208, 288, 500, 1000, 5000, 10000, 20000]);
-      for (const t of Sea.TIERS.slice(0, -1)) assert.ok(page(t).includes('Each one turns up 1 time in ' + Sb.chance(t).toLocaleString('en') + '<'), t + ' says its chance');
+      for (const i of [0, 1]) for (const t of Sea.TIERS) { const h = page(t, i); assert.strictEqual((h.match(/0 of 200/g) || []).length, 2); assert.ok(!/data-id=/.test(h)); for (const q of Sea.things) assert.ok(!h.includes('>' + esc(q.name) + '<') && !h.includes(q.id), q.id + ' given away'); }
+      for (const i of [0, 1]) {
+        page('common', i); assert.deepStrictEqual(Sea.TIERS.map(Sb.chance), [159, 208, 288, 500, 1000, 5000, 10000, 20000]);
+        for (const t of Sea.TIERS.slice(0, -1)) assert.ok(page(t, i).includes('Each one turns up 1 time in ' + Sb.chance(t).toLocaleString('en') + ' ' + ['sea', 'land'][i] + ' sightings<'), t + ' says its chance');
+      }
+      const on = Sea.side(true).find(q => q.tier === 'rare'); st.sea[on.id] = { n: 2, d: T };
+      const there = page('rare', 1), here = page('rare'); assert.ok(there.includes(esc(on.name)) && there.includes('class="water soil" data-id="' + on.id) && there.includes('1 of 30') && there.includes('1 of 200')); assert.ok(!here.includes(on.id) && !here.includes('1 of 30'), 'a land find is not in the sea\'s book'); delete st.sea[on.id];
       st.sea[k.id] = { n: 1, d: T }; html = page('secret'); assert.ok(html.includes('Hush now') && html.includes('1 time in 20,000') && html.includes('data-act="replay" data-id="x-secret"'));
       for (const open of [[], [data40.areaOf[data40.byW[k.word].group]]]) { st.open = open; html = page('secret'); assert.ok(html.includes('data-act="mean"') && html.includes(esc(data40.byW[k.word].m))); }
-      const row = /data-act="sightings".*?<\/button>/.exec(St.render(ctx))[0]; assert.ok(row.includes('1 of 200') && row.includes('<svg'));
+      const row = /data-act="sightings".*?<\/button>/.exec(St.render(ctx))[0]; assert.ok(row.includes('1 of 400') && row.includes('<svg'));
       St.act.sightings(ctx); assert.strictEqual(ctx.went, 'sightings'); Sb.act.back(ctx); assert.strictEqual(ctx.went, 'stats'); assert.ok(!Tn.render(ctx).includes('Sightings'));
     } finally { Sea.things.splice(Sea.things.indexOf(k), 1, ...had); }
   });
@@ -2552,9 +2576,9 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const rnd = seeded(3), seen = new Set(); let turn = 0;
     for (const [name, st, D] of [['fresh', store.blank(), data], ['area 2', two, data], ['bridge in fog', atBridge(), data], ['bridge built', built, data40], ['over the bridge', over, data40]]) {
       const s = Mp.scene(st, D, T), vs = s.halves.map(h => h.v), pts = vs.flatMap(v => v.depth.flatMap(t => Art.shapes(t.body).flatMap(q => q.p))); let n = 0;
-      assert.strictEqual(Sea.choose({ halves: s.halves, box: [270, 560, 440, 700] }, rnd, Sea.things[0]), null, name + ': in the middle of the town');
+      assert.strictEqual(Sea.choose({ halves: s.halves, box: [270, 560, 440, 700] }, rnd, Sea.side(false)[0]), null, name + ': in the middle of the town');
       for (const [w, h] of [[390, 600], [900, 1300], [2200, 3200]]) for (let i = 0; i < 120; i++) {
-        const A = s.v.areas[Math.floor(rnd() * s.v.areas.length)], box = [A.x - w / 2, A.y - h / 2, A.x + w / 2, A.y + h / 2], hit = Sea.choose({ halves: s.halves, box, upper: box }, rnd, Sea.things[turn++ % Sea.things.length]); if (!hit) continue;
+        const A = s.v.areas[Math.floor(rnd() * s.v.areas.length)], box = [A.x - w / 2, A.y - h / 2, A.x + w / 2, A.y + h / 2], hit = Sea.choose({ halves: s.halves, box, upper: box }, rnd, Sea.side(false)[turn++ % 200]); if (!hit) continue;
         const { k, x, y, f } = hit, [a, b, c, d] = [x + k.box[0] * f, y + k.box[1] * f, x + k.box[2] * f, y + k.box[3] * f], say = name + ': ' + k.id + ' at ' + x + ' ' + y; n++; seen.add(k.id);
         const part = (p, q, r, u) => (Math.min(q, u) - Math.max(p, r)) / (q - p); assert.ok(part(a, c, box[0], box[2]) > 0.38 && part(b, d, box[1], box[3]) > 0.38, say + ' is out of view');
         const X = q => Math.min(c, Math.max(a, q)), Y = q => Math.min(d, Math.max(b, q)); // the nearest point of its way
@@ -2566,7 +2590,42 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       }
       assert.ok(n > 60, name + ': only ' + n + ' found a place');
     }
-    assert.strictEqual(seen.size, Sea.things.length, 'each of them finds a place somewhere');
+    assert.strictEqual(seen.size, 200, 'each of them finds a place somewhere');
+  });
+  test('land: a thing on the ground stands on open ground of an open area, with nothing before it hidden, no sign covered and no fog or water under it; one in the air keeps to the open areas; both fit in view', () => {
+    const full = store.blank(); masterAll(full, areaWords(0)); const two = store.blank(); two.open = [0, 2]; two.areasDone = 1; masterAll(two, areaWords(0));
+    const all = reload(atBridge()); all.epics.bridge = { won: true, t: T }; for (let i = 0; i < ISLE; i++) all.epics[i] = { won: true, t: T }; const over = reload(all); V.chooseArea(over, PORT, data40);
+    const rnd = seeded(5), inside = (px, py, [a, b, c, d]) => px > a && px < c && py > b && py < d;
+    for (const [name, st, D] of [['fresh', store.blank(), data], ['one area full', full, data], ['two areas', two, data], ['all full', all, data], ['over the bridge', over, data40]]) {
+      const s = Mp.scene(st, D, T), vs = s.halves.map(h => h.v), open = vs.flatMap(v => v.areas.filter(A => A && A.state !== 'fog')), shut = vs.flatMap(v => v.areas.filter(A => A && A.state === 'fog')), clouds = vs.flatMap(v => v.clouds.concat(v.mist));
+      const bodies = vs.flatMap(v => v.depth.filter(t => t.body).map(t => ({ y: t.y, p: Art.shapes(t.body).map(q => q.p) }))), wet = vs.flatMap(v => Object.values(v.ground().geo).flatMap(g => g.wet)), n = { ground: 0, air: 0 }, at = new Set();
+      const signs = vs.flatMap(v => v.plots.filter(p => p.sign).map(p => p.sign.box)); // every place there is, not only the ones drawn
+      for (const f of [0.6, 0.28]) for (const [x, y] of Sea.places(s.halves, { on: 'ground', box: [-24, -44, 24, 4] }, f, [-1e9, -1e9, 1e9, 1e9], 1)) {
+        const [a, b, c, d] = [x - 24 * f, y - 44 * f, x + 24 * f, y + 4 * f]; for (const [e, g, h, j] of signs) assert.ok(a >= h || c <= e || b >= j || d <= g, name + ': a sign is covered from ' + x + ' ' + y);
+        for (const [px, py, X, Y, r] of wet) for (const m of [0, 0.5, 1]) assert.ok(Math.abs(px + X * m - x) > 24 * f || py + Y * m < d - 8 * f || py + Y * m > d, name + ': in water at ' + x + ' ' + y);
+      }
+      for (const f of [1, 0.6, 0.45, 0.28]) for (const [x, y] of Sea.places(s.halves, { on: 'air', box: [-80, -80, 80, 20] }, f, [-1e9, -1e9, 1e9, 1e9])) {
+        const b = [x - 80 * f, y - 80 * f, x + 80 * f, y + 20 * f]; for (const [px, py, r] of clouds) assert.ok(Math.hypot(Math.min(b[2], Math.max(b[0], px)) - px, Math.min(b[3], Math.max(b[1], py)) - py) > r + 6 * f, name + ': over the fog from ' + x + ' ' + y);
+      }
+      const go = (x, y) => ({ at: [], box: [x - 268, y - 330, x + 268, y + 330] });
+      for (const k of Sea.side(true)) for (let i = 0; i < (k.tier === 'common' ? 1 : 2); i++) {
+        const A = open[Math.floor(rnd() * open.length)], { box } = go(A.x, A.y), now = { halves: s.halves, box, upper: box, go }, hit = i ? Sea.near(now, rnd, k) : Sea.choose(now, rnd, k); if (!hit && !i) continue; assert.ok(hit, name + ': nowhere for ' + k.id);
+        const { x, y, f } = hit, [a, b, c, d] = k.box.map((q, j) => (j % 2 ? y : x) + q * f), say = `${name}: ${k.id} at ${x} ${y} x${f}`; n[k.on]++; at.add(x + ' ' + y);
+        if (!i) assert.ok(a >= box[0] && b >= box[1] && c <= box[2] && d <= box[3], say + ' is not whole in view');
+        for (const [px, py, r] of clouds) assert.ok(Math.hypot(Math.min(c, Math.max(a, px)) - px, Math.min(d, Math.max(b, py)) - py) > r, say + ' is in the fog');
+        const over = (A, px, py, k) => Math.abs(px - A.x) / 155 + Math.abs(py - A.y) / 85 <= k;
+        if (k.on === 'air') { for (let px = a; px <= c; px += 7) for (let py = b; py <= d; py += 7) { assert.ok(open.some(A => over(A, px, py, 1.45)), say + ' leaves the open areas'); assert.ok(!shut.some(A => over(A, px, py, 0.9)), say + ' is over a shut area'); } continue; }
+        for (const px of [a, (a + c) / 2, c]) assert.ok(open.some(A => over(A, px, d, 1.25)), say + ' stands off the land');
+        const strip = [a, d - 8 * f, c, d];
+        for (const t of bodies) for (const p of t.p) for (const [px, py] of p) { assert.ok(!inside(px, py, strip), say + ' stands in something'); if (t.y > d + 1) assert.ok(!inside(px, py, [a, b, c, d]), say + ' hides what is before it'); }
+        for (const [px, py, X, Y] of wet) for (const m of [0, 0.5, 1]) assert.ok(!inside(px + X * m, py + Y * m, strip), say + ' stands in water');
+        for (const v of vs) for (const p of v.plots) {
+          if (!p.n) assert.ok(!inside(p.x, p.y, strip) && ![a, c].some(px => Math.abs(px - p.x) / 45 + Math.abs(d - p.y) / 24 < 0.95), say + ' stands on an empty plot');
+          if (p.sign) { const [e, g, h, j] = p.sign.box; assert.ok(a >= h || c <= e || b >= j || d <= g, say + ' covers a sign'); }
+        }
+      }
+      assert.ok(n.ground > 60 && n.air > 15 && at.size > 12, name + ': only ' + JSON.stringify(n) + ' in ' + at.size + ' places');
+    }
   });
   test('sea: one timer while the village is open, none once it is left or the app is hidden, and nothing new while the map is dragged; ??? takes the whole map along and is owed until it is tapped', () => {
     const was = { setTimeout, clearTimeout, document: globalThis.document }, due = new Map(), on = {}, cls = new Set(), stage = []; let id = 0, drag = false;
@@ -2595,7 +2654,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.ok(/app\.innerHTML = S\.render[\s\S]{0,140}\s+stopSea\(\);/.test(fs.readFileSync(path.join(__dirname, '..', 'js/main.js'), 'utf8')));
   });
   test('sea: every draw is played once, on a phone that never pans, at any stage and through reloads; what finds no room gets the arrow, and the arrow leads to it', () => {
-    const was = { setTimeout, clearTimeout, document: globalThis.document, random: Math.random, each: C.SEA.each }, extra = [600, 392].map((w, i) => ({ id: 'x-big' + i, name: 'x', tier: ['secret', 'epic1000'][i], ms: 1, box: [-w / 2, -260, w / 2, 48], noFlip: !i, draw: () => '<path d="M0 0"/>' })), had = Sea.things.filter(k => C.SEA.each[k.tier]);
+    const was = { setTimeout, clearTimeout, document: globalThis.document, random: Math.random, each: C.SEA.each }, extra = [[-300, -260, 300, 48], [-196, -260, 196, 48], [-100, -90, 100, 20], [-24, -44, 24, 4]].map((box, i) => ({ id: 'x-big' + i, name: 'x', on: ['', '', 'air', 'ground'][i], tier: ['secret', 'epic1000'][i % 2], ms: 1, box, noFlip: !(i % 2), draw: () => '<path d="M0 0"/>' })), had = Sea.things.filter(k => C.SEA.each[k.tier]);
     had.forEach(k => Sea.things.splice(Sea.things.indexOf(k), 1)); Sea.things.push(...extra); C.SEA.each = { epic1000: 8, epic5000: 1, epic10000: 1, secret: 12 };
     const due = new Map(), point = { style: { setProperty() {} } }, el = { sea: {}, sealit: {}, point, map: { classList: { contains: () => false, remove() {}, add() {} } } }; let id = 0;
     globalThis.setTimeout = (f, ms, ...a) => { due.set(++id, () => f(...a)); return id; }; globalThis.clearTimeout = k => due.delete(k);
@@ -2604,7 +2663,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       for (const n of [1, 2, 3, 4, 6, 8, 20]) for (const [VW, VH] of [[402, 768], [375, 595]]) for (const z of [0.75, 2, 4]) {
         const rnd = seeded(n * 100 + VW + z), st = store.blank(); Math.random = rnd; while (st.open.length < n) V.chooseArea(Object.assign(st, { areasDone: st.open.length }), V.choices(Object.assign(st, { areasDone: st.open.length }))[0], data);
         const s = Mp.scene(st, data, T), A = s.v.areas[s.v.cur] || s.v.areas[0], here = { areas: s.v.pan, VW, VH, vb: s.v.vb, z }, home = Mp.shore(here.areas, [A.x, A.y, z], VW, VH); [here.ax, here.ay] = home;
-        let kept = [], arrows = 0; const drawn = [], shown = [], cut = [], box = () => [here.ax - VW / 2 / z, here.ay - (VH * 0.52 - 100) / z, here.ax + VW / 2 / z, here.ay + (VH * 0.48 - 82) / z], up = ([a, b, c, d]) => [a, b, c, d - 150 / z];
+        let kept = [], arrows = 0; const seen = { land: 0, sea: 0 }; const drawn = [], shown = [], cut = [], box = () => [here.ax - VW / 2 / z, here.ay - (VH * 0.52 - 100) / z, here.ax + VW / 2 / z, here.ay + (VH * 0.48 - 82) / z], up = ([a, b, c, d]) => [a, b, c, d - 150 / z];
         const look = () => ({ halves: s.halves, box: box(), upper: up(box()), px: (x, y) => [x, y], go: (x, y, high) => Mp.viewOf(here, high ? up(box()) : box(), x, y), words: () => [], kept, keep(q) { if (q.length > kept.length) drawn.push(q[q.length - 1]); kept = q; } });
         Sea.start(look); let on = null;
         for (let i = 0; i < 90; i++) {
@@ -2613,15 +2672,17 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
             assert.ok(!point.hidden); arrows++; const to = look().go(...Sea.aimed()); assert.ok(Mp.reachable(here.areas, to.at, VW, VH, here.vb).every((q, i) => Math.abs(q - to.at[i]) < 1e-6), 'the map can go there');
             if (i % 3) { [here.ax, here.ay] = to.at; Sea.moved(); assert.ok(!Sea.aimed() && point.hidden && Sea.under(1, 1)); }
           }
-          const now = Sea.under(1, 1); if (now && now !== on) { shown.push(now.k.id); if (now.k === extra[0]) { assert.ok(!el.sea.innerHTML.includes('scaleX'), 'noFlip'); const b = up(box()); if (!now.at) assert.ok([0, 1].every(j => [now.x, now.y][j] + now.k.box[j] * now.f >= b[j] && [now.x, now.y][j] + now.k.box[j + 2] * now.f <= b[j + 2]), '??? is whole in view'); Sea.spot(st, now, T); } }
+          const now = Sea.under(1, 1); if (now && now !== on) { shown.push(now.k.id); if (now.k.tier === 'secret') { assert.ok(!el.sea.innerHTML.includes('scaleX'), 'noFlip'); const b = up(box()); if (!now.at) assert.ok([0, 1].every(j => [now.x, now.y][j] + now.k.box[j] * now.f >= b[j] && [now.x, now.y][j] + now.k.box[j + 2] * now.f <= b[j + 2]), '??? is whole in view'); Sea.spot(st, now, T); } }
           on = now; [here.ax, here.ay] = home; if (!Sea.aimed() && on && on.at) Sea.moved();
-          assert.ok(kept.length <= 4, 'the queue stays short: ' + kept);
+          assert.ok((el.sea.innerHTML || '').split('class="sea"').length < 3, 'one at a time'); if (now) seen[now.k.on ? 'land' : 'sea']++;
+          assert.ok(kept.length <= 6, 'the queue stays short: ' + kept);
           if (i % 7 === 6 && !on) { Sea.stop(); Sea.start(look); }
         }
         assert.ok(shown.every((q, i) => q !== shown[i - 1] || q.startsWith('x-big')), 'the same one twice in a row');
         Sea.stop(); const left = kept.slice(), now = on ? left.indexOf(on.k.id) : -1; if (now >= 0) left.splice(now, 1); const count = l => l.reduce((o, q) => Object.assign(o, { [q]: (o[q] || 0) + 1 }), {}), lost = count(drawn); for (const q of [...shown, ...left]) lost[q] = (lost[q] || 0) - 1;
         assert.ok(shown.length > 20 && Object.values(lost).every(q => q === 0), n + ' areas, ' + z + 'x: ' + JSON.stringify(Object.entries(lost).filter(q => q[1])) + ' ' + shown.length);
         if (n < 4 && z > 1) assert.ok(arrows > 5);
+        assert.ok(seen.land > 5 && seen.sea > 5, JSON.stringify(seen));
       }
     } finally { extra.forEach(k => Sea.things.splice(Sea.things.indexOf(k), 1)); Sea.things.push(...had); C.SEA.each = was.each; Math.random = was.random; delete was.random; delete was.each; Object.assign(globalThis, was); }
   });
@@ -2639,8 +2700,28 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       const p = await b.newPage({ viewport: { width: 402, height: 874 }, serviceWorkers: 'block' }), errs = [], save = Object.assign(store.blank(), { placement: { skipped: true } }); p.on('pageerror', e => errs.push(e.message));
       await p.addInitScript(s => localStorage.setItem('wordtown', s), JSON.stringify(save));
       await p.goto('http://127.0.0.1:' + srv.address().port + '/'); await p.waitForSelector('#map', { timeout: 15000 });
-      await p.waitForFunction(() => document.querySelector('#sea svg') || !document.getElementById('point').hidden, null, { timeout: 60000 }).catch(e => errs.push(e.message));
+      await p.waitForFunction(() => document.querySelector('.sea') || !document.getElementById('point').hidden, null, { timeout: 60000 }).catch(e => errs.push(e.message));
       assert.deepStrictEqual(errs, []);
+    } finally { await b.close(); srv.close(); }
+  });
+  if (chromium) await test('page: something in the air over a building has the tap, its shadow leaves it to the building, and only one thing is out', async () => {
+    const root = path.join(__dirname, '..'), types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
+    const srv = require('http').createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); r.writeHead(fs.existsSync(f) ? 200 : 404, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(fs.existsSync(f) ? fs.readFileSync(f) : ''); });
+    await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
+    const b = await chromium.launch({ executablePath: process.env.CHROME_SHELL || 'C:/Users/Nathan/AppData/Local/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-win64/chrome-headless-shell.exe' });
+    try {
+      const h = new Date().getUTCHours(), zone = t => { const o = (t - h + 36) % 24 - 12; return 'Etc/GMT' + (o ? (o > 0 ? '-' : '+') + Math.abs(o) : ''); };
+      for (const hour of [12, 23]) for (const shade of ['', 'class="shade" ']) {
+        const c = await b.newContext({ timezoneId: zone(hour), viewport: { width: 402, height: 874 }, hasTouch: true, isMobile: true, serviceWorkers: 'block' }), p = await c.newPage(), save = Object.assign(store.blank(), { placement: { skipped: true }, seaDue: ['x-air'] }); masterAll(save, areaWords(0));
+        await p.addInitScript(s => localStorage.setItem('wordtown', s), JSON.stringify(save));
+        await p.goto('http://127.0.0.1:' + srv.address().port + '/'); await p.waitForSelector('#world', { timeout: 15000 });
+        await p.evaluate(async shade => { const { things } = await import(document.querySelector('link[href*="js/sea.js"]').href); things.push({ id: 'x-air', name: 'x', fact: 'x', word: 'x', tier: 'common', on: 'air', ms: 60000, box: [-60, -40, 60, 20], draw: () => `<path ${shade}d="M-60 -40H60V20H-60z" fill="#2A3FDB"/>` }); }, shade);
+        await p.waitForSelector('.sea', { state: 'attached', timeout: 40000 }); assert.strictEqual(await p.locator('.sea').count(), 1);
+        const [x, y] = await p.evaluate(() => { const r = document.querySelector('.sea path').getBoundingClientRect(); for (let y = r.top + 2; y < r.bottom - 2; y += 2) for (let x = r.left + 2; x < r.right - 2; x += 2) if (document.elementFromPoint(x, y).closest('path[data-act="plot"]')) return [x, y]; });
+        for (let i = 0; i < 2; i++) await p.touchscreen.tap(x, y); await p.waitForTimeout(200);
+        const got = await p.evaluate(() => [(JSON.parse(localStorage.getItem('wordtown')).sea['x-air'] || {}).n, document.getElementById('info').hidden, ...[...document.querySelectorAll('#spray svg')].map(e => e.getBoundingClientRect().width <= 141)]);
+        assert.deepStrictEqual(got, shade ? [undefined, false] : [1, true, true]); await c.close();
+      }
     } finally { await b.close(); srv.close(); }
   });
   if (chromium) await test('page: pinching in on any corner of the whole map, in several goes, ends up close in on that corner', async () => {

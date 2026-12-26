@@ -24,7 +24,7 @@ var FOLK = {
   bestiary: [3, 0, 'straw', TREE, YELLOW, 'pail', 'lift'], mytha: [2, 3, 'point', BLUE, MUTED, 'globe', 'lift'], mythb: [1, 1, 'laurel', YELLOW, '#E8743B', 'torch', 'wave'], fiction: [0, 3, 'point', TREE, RED, 'book', 'lift'], deculture: [0, 2, 'crown', YELLOW, TEAL, 'flower', 'wave'],
   duc: [3, 0, 'cap', YELLOW, BLUE, 'pail', 'lift'], mitt: [2, 0, 'cap', BLUE, RED, 'flag', 'wave'], ferre: [1, 1, 'wool', YELLOW, MUTED, 'key', 'lift'], trah: [0, 3, 'helm', '#B9C4CC', DIRT, 'rope', 'haul'], pell: [0, 1, 'sailor', PAPER, PAPER, 'coal', 'haul', 3]
 };
-var HELD = {}, folkInk, folkPic, folkOut = (function () {
+var HELD = {}, folkInk, folkPic, folkGround, folkOut = (function () {
   var CAP = 20, V = 13; // how many are out at once on one side of the bridge; px a second
   var SKIN = ['#FFD9B8', '#E8B088', '#B87848', '#7E4E30'], HAIR = ['#3A2F33', '#8A4A24', '#D9702B', '#CFCAC2'];
   function f(col, d, w) { return '<path d="' + d + '" fill="' + col + '" stroke-width="' + (w || 1.3) + '"/>'; }
@@ -105,6 +105,19 @@ var HELD = {}, folkInk, folkPic, folkOut = (function () {
   }
   function at(F, t) { for (var k = F.length - 2; k > 0 && F[k][0] > t; k--); var a = F[k], b = F[k + 1], f = b[0] > a[0] ? Math.min(1, (t - a[0]) / (b[0] - a[0])) : 0; return a[3] === 0 && b[3] === 0 ? null : [a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; } // null: indoors
 
+  // the ground under it all, in map pixels, by area: its dry lines, its water, what is laid on it, and the ways its crates run
+  folkGround = function (w) {
+    var geo = {}, crates = [];
+    Object.keys(w.mid).forEach(function (a) {
+      var E = ENVS[AREAS[a].land], G = E && E.geo && E.geo(w.sides(+a)), c = w.mid[a], q = { c: c, dry: [], wet: [], props: [], yards: [], nb: w.sides(+a), plots: w.plots.filter(function (p) { return Math.abs(p.x - c[0]) < 260 && Math.abs(p.y - c[1]) < 160; }) }; geo[a] = q;
+      if (!G) return;
+      function put(list, into) { list.forEach(function (L) { segsOf(curvePts(L.p.map(function (v) { return uvPx(c, v); }), L.sharp), L.w / 2, into); }); }
+      put(G.dry, q.dry); put(G.wet, q.wet); q.props = G.props; q.yards = G.yards.filter(function (h) { return h.wet; }).map(function (h) { var o = uvPx(c, h.h); return [o[0], o[1], (h.sq ? h.sq * DX * 2 : h.h[2]) + h.w / 2, (h.sq ? h.sq * DY * 2 : h.h[3]) + h.w / 2]; });
+    });
+    (w.env.match(/<animateMotion[^>]* path="[^"]+"/g) || []).filter(function (m, i, all) { var d = / path="[^"]+"/.exec(m)[0]; return !i || all[i - 1].indexOf(d) < 0; }).forEach(function (m) { shapes(/ path="([^"]+)"/.exec(m)[1]).forEach(function (s) { segsOf(s.p, 0, crates); }); });
+    return { geo: geo, crates: crates };
+  };
+
   // w: what hamlet has laid out. Returns { css, layers: [svg per gap], who: [{ id, late, T, out }] }. It takes seconds on a phone, so it stops at every yield for the caller to go on when there is time
   return function* (w) {
     var full = w.plots.filter(function (p) { return p.done && !p.worn && !p.risen; }), by = {}, who = [], r, css = CSS, layers = [];
@@ -117,14 +130,7 @@ var HELD = {}, folkInk, folkPic, folkOut = (function () {
     who = who.slice(0, w.cap || CAP);
 
     yield;
-    var geo = {}, crates = [], paths = [], cost = new Map(), W = 4000, sheep = readWalks(w.env), T = sheep.length ? sheep[0].T * (sheep[0].T < 160 ? 2 : 1) : 160, done = sheep.slice(), taken = sheep.map(function (s) { return [s.F[0][1], s.F[0][2]]; }), out = [];
-    Object.keys(w.mid).forEach(function (a) {
-      var E = ENVS[AREAS[a].land], G = E && E.geo && E.geo(w.sides(+a)), c = w.mid[a], q = { c: c, dry: [], wet: [], props: [], yards: [], nb: w.sides(+a), plots: w.plots.filter(function (p) { return Math.abs(p.x - c[0]) < 260 && Math.abs(p.y - c[1]) < 160; }) }; geo[a] = q;
-      if (!G) return;
-      function put(list, into) { list.forEach(function (L) { segsOf(curvePts(L.p.map(function (v) { return uvPx(c, v); }), L.sharp), L.w / 2, into); }); }
-      put(G.dry, q.dry); put(G.wet, q.wet); q.props = G.props; q.yards = G.yards.filter(function (h) { return h.wet; }).map(function (h) { var o = uvPx(c, h.h); return [o[0], o[1], (h.sq ? h.sq * DX * 2 : h.h[2]) + h.w / 2, (h.sq ? h.sq * DY * 2 : h.h[3]) + h.w / 2]; });
-    });
-    (w.env.match(/<animateMotion[^>]* path="[^"]+"/g) || []).filter(function (m, i, all) { var d = / path="[^"]+"/.exec(m)[0]; return !i || all[i - 1].indexOf(d) < 0; }).forEach(function (m) { shapes(/ path="([^"]+)"/.exec(m)[1]).forEach(function (s) { segsOf(s.p, 0, crates); }); });
+    var laid = folkGround(w), geo = laid.geo, crates = laid.crates, paths = [], cost = new Map(), W = 4000, sheep = readWalks(w.env), T = sheep.length ? sheep[0].T * (sheep[0].T < 160 ? 2 : 1) : 160, done = sheep.slice(), taken = sheep.map(function (s) { return [s.F[0][1], s.F[0][2]]; }), out = [];
     w.ways.forEach(function (p) { segsOf(p.p, 2.5, paths); });
 
     function xy(i) { return gp((Math.floor(i / W) - W / 2) / 20, (i % W - W / 2) / 20); }

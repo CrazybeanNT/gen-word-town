@@ -4,7 +4,7 @@
 const CACHE = 'wordtown_v81', AUDIO = 'wordtown-audio', V = CACHE.split('_v')[1];
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'fonts/bricolage-latin.woff2', 'fonts/bricolage-latin-ext.woff2',
   'data/words.json', 'data/groups.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
-  'js/guard.js', 'js/main.js', 'js/art.js', 'js/audio.js', 'js/sfx.js', 'js/fx.js', 'js/constants.js', 'js/data.js', 'js/days.js', 'js/map.js', 'js/peek.js', 'js/placement.js', 'js/scheduler.js', 'js/sea.js', 'js/sea/a.js', 'js/sea/b.js', 'js/sea/c.js', 'js/sea/d.js', 'js/sea/ultra.js',
+  'js/guard.js', 'js/main.js', 'js/art.js', 'js/audio.js', 'js/sfx.js', 'js/fx.js', 'js/constants.js', 'js/data.js', 'js/days.js', 'js/map.js', 'js/peek.js', 'js/placement.js', 'js/scheduler.js', 'js/sea.js', 'js/sea/a.js', 'js/sea/b.js', 'js/sea/c.js', 'js/sea/d.js', 'js/sea/ultra.js', 'js/land/a.js', 'js/land/b.js', 'js/land/c.js', 'js/land/d.js', 'js/land/ultra.js',
   'js/session.js', 'js/update.js', 'js/store.js', 'js/streak.js', 'js/ui.js', 'js/village.js', 'js/xp.js', 'js/quill.js', 'js/seals.js', 'js/boss.js', 'js/epic.js', 'js/vendor/femto-fsrs.js',
   'js/screens/bank.js', 'js/screens/collection.js', 'js/screens/placement.js', 'js/screens/play.js', 'js/screens/reward.js', 'js/screens/sightings.js', 'js/screens/stats.js', 'js/screens/town.js'];
 // the far side's files, areas 21 to 40: cached the first time they are fetched, and kept by an update once a cache holds them
