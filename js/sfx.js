@@ -1,7 +1,7 @@
 // Button sounds, made in code: one small mallet voice for all of them, so they sound like one family.
-import { buildingInfo, isOpen } from './village.js?v=70';
-import { Grade } from './scheduler.js?v=70';
-import { session } from './audio.js?v=70';
+import { buildingInfo, isOpen } from './village.js?v=71';
+import { Grade } from './scheduler.js?v=71';
+import { session } from './audio.js?v=71';
 // each note: [Hz, start, length, loudness], in seconds; an overtone gives it the wooden knock
 export const SOUNDS = {
   tap: { over: 3, notes: [[520, 0, 0.06, 0.15]] },

@@ -1,4 +1,4 @@
-import { isMastered } from './scheduler.js?v=70';
+import { isMastered } from './scheduler.js?v=71';
 // a seal stays won even if a word later relapses
 export const newSeals = (state, data) => data.groups.filter(g => !state.seals[g.id] && (data.byGroup[g.id] || []).length && data.byGroup[g.id].every(w => isMastered(state.words[w.w]))).map(g => g.id);
 // "bene · male · well, badly" -> root "bene · male", meaning "well, badly"
