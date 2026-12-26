@@ -1,4 +1,4 @@
-import { KIT, INK, PAPER, YELLOW, BLUE, RED, MUTED, WATER } from '../art.js?v=81';
+import { KIT, INK, PAPER, YELLOW, BLUE, RED, MUTED, WATER } from '../art.js?v=82';
 // The land's rarest sights. Drawn like js/sea/ultra.js: map pixels about 0, 0 at the feet (in the air: on the ground below), y down, inside box; all times here are in seconds.
 // Extra fields. still: the second that shows the thing best, for a picture that does not move. word: the game word its fact uses. src: where the fact can be checked.
 const ALL = [];
