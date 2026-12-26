@@ -1,7 +1,7 @@
 import { esc, fit, ICON_PATH } from '../ui.js?v=62';
 import { TIERS, TITLES, need, titleName, fmt } from '../xp.js?v=62';
 import { C } from '../constants.js?v=62';
-import { scene, pics, bname, epicName, AREAS } from '../map.js?v=62';
+import { scene, pics, water, bname, epicName, AREAS } from '../map.js?v=62';
 import { EPICS, BRIDGE } from '../art.js?v=62';
 import { status } from '../scheduler.js?v=62';
 import { epicState, BRIDGE_TEST } from '../epic.js?v=62';
@@ -115,7 +115,7 @@ function mapBox(s, a, h, cy, jump, added = {}) {
   const badges = mine.filter(p => added[p.id] && p.sign).map(p => `<div class="badge drop" style="left:${p.sign.x}px;top:${p.sign.y - 9}px;background:${BLUE};color:${PAPER}">+${added[p.id]}</div>`).join(''); // the session's gain, over the sign board
   const hot = (!s.halves.some(h => h.lift) && (mine.find(p => p.id === jump) || v.epics.find(e => 'e' + e.a === jump))) || A, origin = hot.x + 'px ' + (hot.y + 6) + 'px';
   return `<div style="position:relative;height:${h}px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#5DB8EA">
-    <div class="world" style="left:50%;top:${cy}px;transform:${bridge ? 'scale(.8) ' : ''}translate(${-A.x}px, ${-A.y}px);transition:none">${pics(s, 'base')}
+    <div class="world" style="left:50%;top:${cy}px;transform:${bridge ? 'scale(.8) ' : ''}translate(${-A.x}px, ${-A.y}px);transition:none">${water(s)}${pics(s, 'base')}
       ${pics(s, 'rise', bridge || /^e/.test(jump) ? 'rise epic' : 'rise', origin)}${pics(s, 'lift', 'lift', origin)}${badges}</div></div>`;
 }
 export const city = {
@@ -188,7 +188,7 @@ function choiceScreen(ctx, p, pick) {
   const { state, data } = ctx, { s, home } = choiceMap(ctx, pick), sel = pick.includes(p.sel) ? p.sel : -1, view = choiceView(s.v.areas, pick, home, sel);
   const mastered = data.words.filter(w => status(state.words[w.w]) === 'mastered').length;
   return `<div class="scr g14 scroll">${head('Area ' + p.n + ' of ' + total(state, data) + ' · ' + mastered + ' words mastered', 'Where next?')}
-      <div class="choicemap"><div class="world" style="transform:${view.world}">${pics(s, 'base')}
+      <div class="choicemap"><div class="world" style="transform:${view.world}">${water(s)}${pics(s, 'base')}
         ${pick.map(i => `<svg class="ring${i === sel ? ' on' : ''}" data-a="${i}" style="left:${s.v.areas[i].x}px;top:${s.v.areas[i].y}px" viewBox="0 0 310 170" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M155 6L304 85L155 164L6 85z" stroke="${INK}" stroke-width="12"/><path d="M155 6L304 85L155 164L6 85z" stroke="${YELLOW}" stroke-width="7"/></svg>`).join('')}</div>
         ${pick.map((i, k) => `<button class="cpin${i === sel ? ' on' : ''}" data-act="look" data-a="${i}" aria-label="Choice ${k + 1}" style="transform:${view.pins[k]}"><span>${k + 1}</span></button>`).join('')}</div>
       <div style="display:flex;flex-direction:column;gap:12px">${pick.map((i, k) => { const l = areaLevel(data, i);

@@ -7,7 +7,7 @@ import { SAD, dust } from './fx.js?v=62';
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 // reduced motion: the map's CSS animations (sheep, flowing water) are left out, as an image's own media queries may not see the setting
 export const still = () => !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-const ground = v => `<path d="${v.ripple}" stroke="${PAPER}"/><path d="${v.land}" stroke-width="40"/><path d="${v.land}" stroke="${DIRT}" stroke-width="34"/>` +
+const ground = v => `<path d="${v.land}" stroke-width="40"/><path d="${v.land}" stroke="${DIRT}" stroke-width="34"/>` +
   `<path d="${v.land}" fill="${GRASS}" stroke="${GRASS}" stroke-width="12"/>${still() ? v.env.replace(/<style>[\s\S]*?<\/style>/g, '') : v.env}<path d="${v.tuft}" stroke="${TREE}"/><path d="${v.flowerY}" fill="${YELLOW}" stroke="none"/>` +
   `<path d="${v.flowerP}" fill="${PAPER}" stroke="none"/><path d="${v.road}" stroke-width="12"/><path d="${v.road}" stroke="${DIRT}" stroke-width="8"/>${v.links}` +
   `<path d="${v.marks}" stroke-dasharray="4 4"/>`;
@@ -18,6 +18,8 @@ const svg = (inner, box) =>
 const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
 const place = v => `left:${v.vb[0]}px;top:${v.vb[1]}px;width:${v.vb[2]}px;height:${v.vb[3]}px`;
 // one kind of a scene's images, 'base', 'night', 'rise' or 'lift': those of the near side first
+// the lines on the water of the small, still maps; the village map has its own that move (#waves)
+export const water = s => `<svg width="1" height="1" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible" fill="none" stroke="${PAPER}" stroke-width="2" stroke-linecap="round"><path d="${s.halves.map(h => h.v.ripple).join('')}"/></svg>`;
 export const pics = (s, kind, cls = '', css = '') => s.halves.map(h => h[kind] ? `<img${cls ? ` class="${cls}"` : ''} src="${h[kind]}" alt="" style="${place(h.v)}${css}">` : '').join('');
 const blobUrl = s => URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' }));
 const POST = p => p.map(([x, y]) => `M${x} ${y + 4}v-14`).join('');

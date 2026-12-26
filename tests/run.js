@@ -2388,6 +2388,14 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     } finally { Object.assign(globalThis, was); delete globalThis.matchMedia; }
     assert.ok(/app\.innerHTML = S\.render[\s\S]{0,140}\s+stopSea\(\);/.test(fs.readFileSync(path.join(__dirname, '..', 'js/main.js'), 'utf8')));
   });
+  await test('sea lines: the village map has its own that move, the small maps still ones, and no cached map image holds any', async () => {
+    const st = store.blank(), s = Mp.scene(st, data, T), { resolveObjectURL } = require('buffer');
+    assert.ok(Tn.render({ state: st, data, today: T }).includes('<div id="waves"><i></i><i></i><i></i></div>'));
+    for (const h of s.halves) {
+      assert.ok(h.v.ripple && Mp.water(s).includes(h.v.ripple));
+      for (const k of ['base', 'floor', 'night']) assert.ok(!(await resolveObjectURL(h[k]).text()).includes(h.v.ripple), k);
+    }
+  });
   test('bridge: 20 areas and 100 plots are counted until it is built, then 40 and 200; an old save already over there has it; export and import keep it', () => {
     const st = atBridge(), n = (s, D) => [V.total(s, D), +/of (\d+)<\/span><\/button>/.exec(St.render({ state: s, data: D, today: T }))[1]]; // the app holds only the first 20 areas until then
     assert.deepStrictEqual(n(st, data), [20, 100]); assert.strictEqual(V.total(st, data40), 20);

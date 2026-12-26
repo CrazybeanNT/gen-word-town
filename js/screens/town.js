@@ -27,6 +27,7 @@ export function render(ctx) {
   const s = view(ctx);
   return `<div class="scr tabbed full">
     <div class="map" id="map">
+      <div id="waves"><i></i><i></i><i></i></div>
       <div class="world">${s.halves.map(h => pics({ halves: [h] }, 'floor') + pics({ halves: [h] }, 'base')).join('')}${layer('live')}<div id="sea"></div></div>
       <div class="wash"></div>
       <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="sealit" class="nightimg"></div><div id="hits"></div></div>
@@ -96,6 +97,8 @@ function aim(map, at) {
   ui.at = at; [here.ax, here.ay, here.z] = at;
   const [tx, ty] = origin(here, at);
   map.querySelectorAll('.world').forEach(w => { w.style.transform = `translate(${tx}px, ${ty}px) scale(${at[2]})`; });
+  const t = 480 * at[2], w = document.getElementById('waves').style, m = (n, d) => (n % d + d) % d - d; // the sheets only ever move within a tile, so they need be little larger than the screen
+  w.setProperty('--t', t + 'px'); w.transform = `translate(${m(tx, t)}px, ${m(ty, t / 2) - t * .04}px)`;
   map.style.setProperty('--k', 1 / at[2]);
 }
 // the part of the map in view between the chips at the top and the buttons or card at the bottom, [left, top, right, bottom] in map pixels

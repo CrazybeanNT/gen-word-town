@@ -112,6 +112,13 @@ nav.main .slide{color:var(--paper)}
 .scrollbar-none{scrollbar-width:none}.scrollbar-none::-webkit-scrollbar{display:none}
 .st-m{font-weight:800}.st-l{font-weight:500}.st-k{font-weight:500;text-decoration:underline dotted}.st-n{font-weight:500;color:var(--muted);opacity:.7}
 .map{flex-grow:1;min-height:0;position:relative;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#5DB8EA;touch-action:none}
+/* --t: a tile's width on screen, set by aim() */
+#waves{position:absolute;left:0;top:0;width:calc(100% + 1.1*var(--t));height:calc(100% + .6*var(--t));pointer-events:none}
+#waves i{position:absolute;inset:0;background-size:var(--t) calc(var(--t)/2);animation:wave 5s linear infinite}
+#waves i:nth-child(1){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 240'%3E%3Cpath d='M290 223l9 4M339 75l9 4M6 173l9 4M232 81l15 7M235 225l12 5M36 19l9 4M94 178l9 4M382 161l9 4M47 121l9 4M209 31l12 5M434 25l9 4M328 14l15 7' stroke='%23FFF9E8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+#waves i:nth-child(2){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 240'%3E%3Cpath d='M381 15l9 4M162 157l12 5M235 134l9 4M73 225l12 5M101 51l9 4M403 123l12 5M454 65l9 4M290 52l12 5M104 136l9 4M416 197l9 4M163 62l9 4M48 83l9 4' stroke='%23FFF9E8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");animation-duration:6.4s;animation-delay:-2s}
+#waves i:nth-child(3){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 240'%3E%3Cpath d='M312 168l15 7M441 154l9 4M262 16l9 4M12 220l15 7M171 116l12 5M370 218l15 7M395 50l15 7M235 171l12 5M308 105l12 5M165 198l12 5M116 95l9 4M151 11l15 7' stroke='%23FFF9E8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");animation-duration:7.8s;animation-delay:-5s}
+@keyframes wave{0%{opacity:0}30%,65%{opacity:1}100%{opacity:0;transform:translate(calc(var(--t)*-.08),calc(var(--t)*.036))}}
 .map.pan .world{transition:none}
 .world{position:absolute;left:0;top:0;width:865px;height:1100px;transform-origin:0 0;transition:transform .45s ease}
 .world img{position:absolute;left:0;top:0;width:865px;height:1100px;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
