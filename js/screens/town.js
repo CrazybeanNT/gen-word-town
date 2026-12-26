@@ -1,18 +1,18 @@
-import { esc, ic, nav, edge } from '../ui.js?v=67';
-import { plan } from '../session.js?v=67';
-import { bossWords, bossOpen } from '../boss.js?v=67';
-import { backupDue } from '../store.js?v=67';
-import { exportSave, dueTomorrow } from './stats.js?v=67';
-import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, ringsOf, fogRing, panZoom, zoomLimit, nearestArea, AREAS } from '../map.js?v=67';
-import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=67';
-import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=67';
-import { PEEK } from '../peek.js?v=67';
-import { status } from '../scheduler.js?v=67';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=67';
-import { C } from '../constants.js?v=67';
-import { pick } from '../fx.js?v=67';
-import { start as startSea } from '../sea.js?v=67';
-import { streakChip, quillSheet } from '../quill.js?v=67';
+import { esc, ic, nav, edge } from '../ui.js?v=68';
+import { plan } from '../session.js?v=68';
+import { bossWords, bossOpen } from '../boss.js?v=68';
+import { backupDue } from '../store.js?v=68';
+import { exportSave, dueTomorrow } from './stats.js?v=68';
+import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, ringsOf, fogRing, panZoom, panBox, zoomLimit, nearestArea, AREAS } from '../map.js?v=68';
+import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=68';
+import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=68';
+import { PEEK } from '../peek.js?v=68';
+import { status } from '../scheduler.js?v=68';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=68';
+import { C } from '../constants.js?v=68';
+import { pick } from '../fx.js?v=68';
+import { start as startSea } from '../sea.js?v=68';
+import { streakChip, quillSheet } from '../quill.js?v=68';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const view = ctx => scene(ctx.state, ctx.data, ctx.today);
@@ -40,6 +40,7 @@ export function render(ctx) {
 export function mount(ctx) {
   const map = document.getElementById('map');
   map.addEventListener('scroll', () => { map.scrollLeft = 0; map.scrollTop = 0; }); // a focused hit target must not scroll the clipped map
+  map.addEventListener('dragstart', e => e.preventDefault()); // a mouse must not pick a map picture up mid-drag
   const pts = new Map();
   let g = null, dragged = false, rest, up = null;
   const local = (x, y) => { const r = map.getBoundingClientRect(); return [x - r.left - map.clientLeft - here.VW / 2, y - r.top - map.clientTop - here.VH * 0.52]; };
@@ -61,7 +62,8 @@ export function mount(ctx) {
     const f = fingers(), z = g.at[2];
     if (!dragged && Math.hypot(f.c[0] - g.c[0], f.c[1] - g.c[1]) < 8) return;
     dragged = true; map.setPointerCapture(e.pointerId); map.classList.add('pan');
-    aim(map, panZoom(here.areas, g.at, z, g.d ? zoomLimit(z * f.d / g.d, here.VW, here.VH, here.vb) : z, g.c, f.c));
+    const to = g.d ? zoomLimit(z * f.d / g.d, here.VW, here.VH, here.vb) : z;
+    aim(map, panZoom(panBox(to, here.VW, here.VH, here.vb), g.at, z, to, g.c, f.c));
   });
   const drop = e => {
     if (!pts.delete(e.pointerId)) return;
@@ -81,8 +83,8 @@ export function mount(ctx) {
   map.addEventListener('wheel', e => {
     if (!e.ctrlKey) return;
     e.preventDefault(); map.classList.add('pan');
-    const c = local(e.clientX, e.clientY);
-    aim(map, panZoom(here.areas, [here.ax, here.ay], here.z, zoomLimit(here.z * Math.exp(-e.deltaY / 100), here.VW, here.VH, here.vb), c, c));
+    const c = local(e.clientX, e.clientY), to = zoomLimit(here.z * Math.exp(-e.deltaY / 100), here.VW, here.VH, here.vb);
+    aim(map, panZoom(panBox(to, here.VW, here.VH, here.vb), [here.ax, here.ay], here.z, to, c, c));
     clearTimeout(rest); rest = setTimeout(settle, 250);
   }, { passive: false });
   ui.at = null; ui.words = '';
@@ -167,7 +169,7 @@ function update(ctx) {
   document.getElementById('upd').innerHTML = updHtml(ctx);
   const go = document.getElementById('go'); go.innerHTML = info ? '' : goHtml(ctx); // an open card has the space to itself
   // a built epic towers over its area: the view starts a little higher
-  const VW = map.clientWidth, VH = map.clientHeight, [ax, ay, z = 1] = ui.at || [A.x, A.y - (v.epics.some(e => e.a === A.i && e.built) ? VH * 0.06 : 0)];
+  const VW = map.clientWidth, VH = map.clientHeight, [ax, ay, z = 0.75] = ui.at || [A.x, A.y - (v.epics.some(e => e.a === A.i && e.built) ? VH * 0.06 : 0)];
   here = { areas: v.pan, VW, VH, vb: v.vb };
   aim(map, [ax, ay, zoomLimit(z, VW, VH, v.vb)]); // from here on the map stays put: a pick never moves it
   sky();

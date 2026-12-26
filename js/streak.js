@@ -1,4 +1,4 @@
-import { C } from './constants.js?v=67';
+import { C } from './constants.js?v=68';
 // Freeze tokens bridge missed days without adding to the streak.
 const played = (s, d) => !!(s.days[d] && s.days[d].sessions);
 export function streak(s, today) {

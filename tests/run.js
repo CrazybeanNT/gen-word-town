@@ -1264,7 +1264,10 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   test('town zoom: between the whole map and 2x, and the map point under the fingers stays under them', () => {
     const as = [{ i: 0, x: 100, y: 200, state: 'cur' }, { i: 1, x: 300, y: 200, state: 'fog' }, { i: 2, x: 200, y: 600, state: 'done' }];
     const vb = [0, 0, Art.W, Art.H];
-    assert.strictEqual(Mp.zoomLimit(0.1, 390, 600, vb), Math.min(390 / Art.W, 600 / Art.H));
+    assert.strictEqual(Mp.zoomLimit(0.1, 390, 600, vb), 0.8 * Math.min(390 / Art.W, 600 / Art.H));
+    const far = [-1000, 0, 2000, 1000], box = z => Mp.panBox(z, 400, 600, far).map(p => [p.x, p.y]); // the whole map fits at 0.2
+    assert.deepStrictEqual(box(0.75), [[-1000, 0], [1000, 1000]]); assert.deepStrictEqual(box(0.4), box(2)); // zoomed in, every corner can be reached
+    assert.deepStrictEqual(box(0.2), [[0, 500], [0, 500]]); assert.deepStrictEqual(box(0.16), box(0.2)); // all of it in view: it sits in the middle
     assert.strictEqual(Mp.zoomLimit(5, 390, 600, vb), 2);
     assert.strictEqual(Mp.zoomLimit(1.3, 390, 600, vb), 1.3);
     assert.deepStrictEqual(Mp.panZoom(as, [200, 400], 1, 2, [50, 0], [50, 0]), [225, 400, 2]);
