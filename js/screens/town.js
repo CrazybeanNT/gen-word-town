@@ -34,7 +34,7 @@ export function render(ctx) {
       <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="sealit" class="nightimg"></div><div id="hits"></div>${layer('spray')}</div>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
     </div>
-    <button class="btn sq" id="point" data-act="point" aria-label="Something on the sea: go there" hidden>${ic('back')}</button>
+    <button class="btn sq" id="point" data-act="point" aria-label="Something on the sea: go there" hidden>${ic('arrow')}</button>
     <div id="dock"><div id="upd" aria-live="polite"></div><div id="go"></div><div class="card" id="info" aria-live="polite" hidden></div></div>
   </div>${nav('town')}`;
 }

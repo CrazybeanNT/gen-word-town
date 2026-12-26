@@ -220,9 +220,9 @@ nav.main .slide{color:var(--paper)}
 .sea{position:absolute;overflow:hidden;pointer-events:none;will-change:transform} /* a layer of its own: its frames never repaint the map images */
 .sea.hop{animation:hop .5s ease-out}
 @keyframes hop{35%{translate:0 -7px;scale:1.04}70%{translate:0 1px;scale:.99}}
-#point{position:absolute;z-index:2;animation:bob 1.2s ease-in-out infinite alternate}#point svg{rotate:calc(var(--a) + 180deg)}
+#point{position:absolute;z-index:2;border-radius:50%;background:var(--g);animation:bob 1.2s ease-in-out infinite alternate}#point svg{rotate:var(--a)}
 @keyframes bob{to{translate:calc(cos(var(--a))*5px) calc(sin(var(--a))*5px)}}
-#map.secret #sealit{opacity:1 !important}
+#map.secret #sealit{opacity:1 !important}#map.secret #waves i:nth-child(n+2){display:none} /* a third of the frame time */
 .stage{pointer-events:none}.stage.fixed{position:absolute;inset:0;overflow:hidden}
 .mean{display:inline;border:0;padding:0 2px;color:inherit;font-size:inherit;font-weight:800}
 .find{position:absolute;z-index:9;left:12px;right:12px;top:calc(var(--top) + 68px);padding:10px 14px;display:flex;align-items:center;gap:12px;pointer-events:none;animation:pop .35s ease-out}

@@ -1,7 +1,7 @@
 import { vary } from './fx.js?v=77';
 export const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const P = {
-  x: 'M6 6l12 12M18 6L6 18', back: 'M14.5 6l-6 6 6 6', bolt: 'M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z',
+  x: 'M6 6l12 12M18 6L6 18', back: 'M14.5 6l-6 6 6 6', arrow: 'M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5', bolt: 'M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z',
   book: 'M5 5.5h5a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H5V5.5zM19 5.5h-5a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2h5V5.5z',
   bars: 'M5 20v-6M12 20V5M19 20v-10', town: 'M4 11l8-6 8 6M6 10v9h12v-9M10 19v-5h4v5',
   sound: 'M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7', check: 'M5 12.5l4.5 4.5L19 7.5',
