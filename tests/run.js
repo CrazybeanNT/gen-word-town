@@ -119,7 +119,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const p = S.plan(st, data, T, seeded(40));
     assert.ok(p.capped && p.items.length > 0 && !p.items.some(i => i.type === 'intro'));
     assert.ok(S.plan(st, data, T + 1, seeded(41)).items.some(i => i.type === 'intro'));
-    const want = []; // Learn 5 more: 5 at a time, 10 a day, never with reviews due or after a bad session
+    const want = []; // Learn 5 more: 5 at a time, 10 a day, never with reviews due; a bad session does not hide it
     for (let k = 0; k < 4; k++) {
       const n = S.moreNew(st, data, T); want.push(n);
       const run = S.startRun(st, data, T, seeded(50 + k), S.plan(st, data, T, seeded(50 + k), C.NEW_EXTRA.step).items);
@@ -130,7 +130,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual([want, st.days[T].fresh], [[5, 5, 0, 0], C.NEW_PER_DAY + C.NEW_EXTRA.max]);
     st.days[T].fresh = 28; assert.strictEqual(S.moreNew(st, data, T), 2);
     st.days[T].fresh = 20; assert.strictEqual(S.moreNew(st, data, T), 5);
-    st.lastAcc = 0.5; assert.strictEqual(S.moreNew(st, data, T), 0); st.lastAcc = 1;
+    st.lastAcc = 0.5; assert.strictEqual(S.moreNew(st, data, T), 5); st.lastAcc = 1;
     Object.values(st.words)[0].due = T; assert.strictEqual(S.moreNew(st, data, T), 0);
     assert.strictEqual(S.moreNew(store.blank(), data, T), 0);
   });

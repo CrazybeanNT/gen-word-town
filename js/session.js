@@ -1,11 +1,11 @@
-import { C } from './constants.js?v=84';
-import { status, grade, typeFor, isMastered } from './scheduler.js?v=84';
-import { levelMap, updateAreas, curArea, rankOf, isOpen } from './village.js?v=84';
-import { streak, earnFreezes } from './streak.js?v=84';
-import { quillLevel, shownLevel } from './quill.js?v=84';
-import { sessionXp, titleAt } from './xp.js?v=84';
-import { newSeals, rootParts } from './seals.js?v=84';
-import { weekStart } from './days.js?v=84';
+import { C } from './constants.js?v=85';
+import { status, grade, typeFor, isMastered } from './scheduler.js?v=85';
+import { levelMap, updateAreas, curArea, rankOf, isOpen } from './village.js?v=85';
+import { streak, earnFreezes } from './streak.js?v=85';
+import { quillLevel, shownLevel } from './quill.js?v=85';
+import { sessionXp, titleAt } from './xp.js?v=85';
+import { newSeals, rootParts } from './seals.js?v=85';
+import { weekStart } from './days.js?v=85';
 
 export function shuffle(a, rnd = Math.random) {
   a = a.slice();
@@ -42,7 +42,7 @@ export function plan(state, data, today, rnd = Math.random, asks = 0) { // asks:
   checks.sort(by(w => rec(w).last));
   ahead.sort((a, b) => area(a) - area(b) || rec(a).due - rec(b).due);
   const used = (state.days[today] || {}).fresh || 0, left = Math.max(0, C.NEW_PER_DAY - used, Math.min(asks, C.NEW_PER_DAY + C.NEW_EXTRA.max - used));
-  const low = state.lastAcc !== null && state.lastAcc < C.LOW_ACC, reviews = due.filter(w => rec(w).seen).length, behind = reviews > L; // more reviews due than one session holds: few new words and no early mastered checks until caught up
+  const low = !asks && state.lastAcc !== null && state.lastAcc < C.LOW_ACC, reviews = due.filter(w => rec(w).seen).length, behind = reviews > L; // more reviews due than one session holds: few new words and no early mastered checks until caught up
   const nNew = Math.min(left, behind ? C.NEW_WHEN_BEHIND[reviews > 2 * L ? 1 : 0] : low ? C.NEW_WHEN_LOW : Math.round(L * C.MIX.fresh));
   const nCheck = behind ? 0 : Math.min(Math.round(L * C.MIX.check), checks.length), nDue = L - nNew - nCheck; // unused check slots go to due words
   if (behind) { // area order alone would leave words from later areas unasked for months
@@ -122,9 +122,8 @@ export function troubleWords(state, data, n = 5) {
   return data.words.filter(w => rec(w) && rec(w).seen && rec(w).wr > 0 && isOpen(state, data, w.group)).sort((a, b) => rec(b).wr - rec(a).wr || rec(a).f.S - rec(b).f.S).slice(0, n);
 }
 export const startTrouble = (state, data, today, rnd = Math.random) => startWords(state, data, today, troubleWords(state, data), rnd);
-// new words one more tap may add today: none until the day's are done, with reviews still due, or after a session with many misses
+// new words one more tap may add today: none until the day's are done, or with reviews still due
 export function moreNew(state, data, today) {
-  if (state.lastAcc !== null && state.lastAcc < C.LOW_ACC) return 0;
   const { counts, capped } = plan(state, data, today, () => 0.5);
   return capped && !counts.due ? plan(state, data, today, () => 0.5, C.NEW_EXTRA.step).counts.fresh : 0;
 }
