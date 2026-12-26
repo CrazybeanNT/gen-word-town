@@ -12,7 +12,7 @@ import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?
 import { C } from '../constants.js?v=77';
 import { pick, deal, spray } from '../fx.js?v=77';
 import { play } from '../sfx.js?v=77';
-import { start as startSea, moved, aimed, under, spot, NAMES } from '../sea.js?v=77';
+import { start as startSea, moved, aimed, under, afloat, spot, NAMES } from '../sea.js?v=77';
 import { streakChip, quillSheet } from '../quill.js?v=77';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
@@ -94,7 +94,7 @@ export function mount(ctx) {
   update(ctx);
   clearInterval(tick); // a minute timer, not animation frames: the light moves slowly and the battery lasts
   tick = setInterval(() => { const L = sky(); if (!L) clearInterval(tick); else if (L.phase !== ui.phase) update(ctx); }, 60000);
-  startSea(() => ({ halves: view(ctx).halves, box: open(map), px: (x, y) => { const [tx, ty] = origin(here, [here.ax, here.ay, here.z]); return [tx + x * here.z, ty + y * here.z]; }, go: (x, y) => viewOf(here, open(map), x, y), dark: look().lamps > 0, words: () => met(ctx), kept: ctx.state.seaDue, keep: ids => { if (ids.join() !== ctx.state.seaDue.join()) { ctx.state.seaDue = ids; ctx.save(); } } }));
+  startSea(() => ({ halves: view(ctx).halves, box: open(map), upper: open(map, true), px: (x, y) => { const [tx, ty] = origin(here, [here.ax, here.ay, here.z]); return [tx + x * here.z, ty + y * here.z]; }, go: (x, y, up) => viewOf(here, open(map, up), x, y), dark: look().lamps > 0, words: () => met(ctx), kept: ctx.state.seaDue, keep: ids => { if (ids.join() !== ctx.state.seaDue.join()) { ctx.state.seaDue = ids; ctx.save(); } } }));
 }
 function aim(map, at) {
   ui.at = at = shore(here.areas, at, here.VW, here.VH, here.vb); [here.ax, here.ay, here.z] = at;
@@ -106,10 +106,10 @@ function aim(map, at) {
   map.style.setProperty('--k', 1 / at[2]);
   moved();
 }
-// the part of the map in view between the phone's clock and the buttons or card at the bottom, [left, top, right, bottom] in map pixels
-function open(map) {
+// the part of the map in view between the phone's clock and the buttons or card at the bottom, [left, top, right, bottom] in map pixels. up: without the lowest 40% of the screen, where ???'s own layers rise
+function open(map, up) {
   const [tx, ty] = origin(here, [here.ax, here.ay, here.z]), y = map.getBoundingClientRect().top + ty, at = q => document.querySelector(q).getBoundingClientRect();
-  return [-tx / here.z, (parseFloat(getComputedStyle(map).paddingTop) * 1.35 + 18 - ty) / here.z, (here.VW - tx) / here.z, (at('#dock').top - 6 - y) / here.z];
+  return [-tx / here.z, (parseFloat(getComputedStyle(map).paddingTop) * 1.35 + 18 - ty) / here.z, (here.VW - tx) / here.z, (Math.min(at('#dock').top - 6, up ? innerHeight * 0.6 : 1e9) - y) / here.z];
 }
 const origin = ({ VW, VH }, [ax, ay, z]) => [Math.round(VW / 2 - ax * z), Math.round(VH * 0.52 - ay * z)];
 const look = () => light(clockMin(), sunTimes());
@@ -126,8 +126,8 @@ const drawn = (x, y) => document.elementFromPoint(x, y)?.closest('path[data-act]
 const met = ({ state, data }) => ['mastered', 'learning'].flatMap(s => data.words.filter(w => status(state.words[w.w]) === s)).slice(0, 14).map(w => w.w);
 // was: the one it was on as it came down, which may have swum off since
 function tapSea(ctx, was, x, y) {
-  const hit = !drawn(x, y) && (was || under(x, y)); if (!hit) return false;
-  const w = document.getElementById('world').getBoundingClientRect(), fresh = !hit.spotted, first = spot(ctx.state, hit, ctx.today);
+  const w = document.getElementById('world').getBoundingClientRect(), hit = !drawn(x, y) && (was || under(x, y) || afloat((x - w.left) / here.z, (y - w.top) / here.z)); if (!hit) return false;
+  const fresh = !hit.spotted, first = spot(ctx.state, hit, ctx.today);
   if (fresh) ctx.save();
   play(first ? 'spot' : 'plop');
   document.getElementById('spray').innerHTML = spray((x - w.left) / here.z, (y - w.top) / here.z, 1 / here.z, first);
@@ -135,7 +135,7 @@ function tapSea(ctx, was, x, y) {
   if (first) {
     document.querySelectorAll('.find').forEach(e => e.remove());
     const c = document.createElement('div'); c.className = 'card find'; c.setAttribute('role', 'status');
-    c.innerHTML = `<div class="grow"><div class="lbl s">New sighting</div><div style="font-size:20px;line-height:25px;font-weight:800">${esc(hit.k.name)}</div></div><span class="chip">${NAMES[hit.k.tier]}</span>`;
+    c.innerHTML = `<div class="grow"><div class="lbl s">New sighting</div>${hit.k.tier === 'secret' ? `<div class="s">${esc(hit.k.fact)}</div>` : `<div style="font-size:20px;line-height:25px;font-weight:800">${esc(hit.k.name)}</div>`}</div><span class="chip">${NAMES[hit.k.tier]}</span>`;
     document.getElementById('app').appendChild(c); setTimeout(() => c.remove(), 3000);
   }
   return true;
@@ -316,7 +316,7 @@ export function roots(name) {
   return esc(name);
 }
 export const act = {
-  point: () => { const to = aimed(), map = document.getElementById('map'); if (to) { aim(map, viewOf(here, open(map), ...to).at); ui.area = nearestArea(here.areas, here.ax, here.ay); } },
+  point: () => { const to = aimed(), map = document.getElementById('map'); if (to) { aim(map, viewOf(here, open(map, to[2]), to[0], to[1]).at); ui.area = nearestArea(here.areas, here.ax, here.ay); } },
   fog: (ctx, d) => { ui.words = ''; ui.sel = ui.hop = d.id; update(ctx); },
   choose: ctx => { const a = +ui.sel.slice(1); ctx.go('unlock', { n: ctx.state.areasDone, sel: ui.sel[0] === 'f' && choices(ctx.state, ctx.data).includes(a) ? a : -1 }); },
   start: ctx => { ctx.startSession(); },

@@ -54,8 +54,8 @@ function draw(rnd) {
 }
 // the secret tier always fits whole in the view: only its drawing can be tapped
 const sizes = (k, [x0, y0, x1, y1]) => { const [l, u, r, d] = k.box, f = Math.min(1, (x1 - x0) / (r - l + 4), (y1 - y0) / (d - u + 4)); return k.tier === 'secret' ? SIZES.map(s => s * f) : SIZES; };
-export function choose({ halves, box }, rnd, k) {
-  const G = taken(halves), [x0, y0, x1, y1] = box, whole = k.tier === 'secret';
+export function choose({ halves, box: all, upper }, rnd, k) {
+  const whole = k.tier === 'secret', box = whole ? upper : all, G = taken(halves), [x0, y0, x1, y1] = box;
   for (const f of whole ? sizes(k, box).slice(0, 2) : SIZES) {
     const [l, u, r, d] = k.box.map(n => n * f), wide = x1 - x0 - (r - l), high = y1 - y0 - (d - u);
     const within = (from, len, part) => from - part + rnd() * (len + 2 * part), half = [(r - l) / 2, (d - u) / 2];
@@ -67,8 +67,8 @@ export function choose({ halves, box }, rnd, k) {
   }
   return null;
 }
-export function near({ halves, box, go }, rnd, k) {
-  const G = taken(halves), cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2, all = sizes(k, box);
+export function near({ halves, box: whole, upper, go }, rnd, k) {
+  const high = k.tier === 'secret', box = high ? upper : whole, G = taken(halves), cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2, all = sizes(k, box);
   for (const fs of [all.slice(0, 2), all.slice(2)]) {
     const found = [];
     for (let i = 0; i < 6000; i++) {
@@ -76,7 +76,7 @@ export function near({ halves, box, go }, rnd, k) {
       if (clear(G, [x + l, y + u, x + r, y + d])) found.push({ k, x, y, f, mid: [x + (l + r) / 2, y + (u + d) / 2], size: [r - l, d - u] });
     }
     found.sort((a, b) => Math.hypot(a.mid[0] - cx, a.mid[1] - cy) - Math.hypot(b.mid[0] - cx, b.mid[1] - cy));
-    for (const n of found) { const to = go(...n.mid); if (inView(n, to.box)) return Object.assign(n, { at: to.at }); }
+    for (const n of found) { const to = go(...n.mid, high); if (inView(n, to.box)) return Object.assign(n, { at: to.at }); }
   }
   return null;
 }
@@ -116,7 +116,7 @@ function begin(n) {
   out = n; show(svg(n, flip, art), lit && svg(n, flip, lit));
   if (still()) document.querySelectorAll('.sea').forEach(e => { freeze(e, k); e.animate([{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.9 }, { opacity: 0 }], k.ms); });
   if (k.map) stage(n, flip, now);
-  timer = setTimeout(() => { if (q && k.tier === 'secret') q.done = true; else if (q) played(q, look()); clean(); wait(); }, k.ms);
+  timer = setTimeout(() => { if (q && (k.tier === 'secret' || C.SEA.each[k.tier] && goal === n)) q.done = true; else if (q) played(q, look()); clean(); wait(); }, k.ms);
 }
 export function moved() {
   if (goal) { const { box: b } = look(), n = goal, [x, y] = n.mid; if (x > b[0] && x < b[2] && y > b[1] && y < b[3]) { goal = null; if (out !== n) begin(n); } }
@@ -125,7 +125,7 @@ export function moved() {
   const { box: b, px } = look(), [l, t] = px(b[0], b[1]), [r, d] = px(b[2], b[3]), [x, y] = px(...goal.mid), X = Math.min(r - 34, Math.max(l + 34, x)), Y = Math.min(d - 34, Math.max(t + 34, y));
   e.style.left = X - 22 + 'px'; e.style.top = Y - 22 + 'px'; e.style.setProperty('--a', Math.atan2(y - Y, x - X) + 'rad');
 }
-export const aimed = () => goal && goal.mid;
+export const aimed = () => goal && [...goal.mid, goal.k.tier === 'secret'];
 function clean() { out = goal = null; moved(); show('', ''); hush(); document.querySelectorAll('.stage').forEach(e => e.remove()); document.getElementById('map').classList.remove('secret'); }
 function hush() { cues.forEach(clearTimeout); cues = []; }
 // a thing with a map field has the whole map play along: its layers go under the land, over the light and over it all, its css reacts to #map.secret
@@ -149,6 +149,8 @@ export function under(x, y) {
     const r = e.getBoundingClientRect(); return r.width + r.height > 2 && Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)) <= 22 && shown(e);
   }) ? out : null;
 }
+// its own layers can cover it, so open water counts as well
+export const afloat = (x, y) => out && out.k.tier === 'secret' && !out.spotted && !goal && clear(taken(look().halves), [x, y, x, y]) ? out : null;
 export function spot(state, hit, today) {
   if (hit.spotted) return false;
   hit.spotted = true; if (hit.q) played(hit.q, look());
@@ -159,7 +161,6 @@ export function spot(state, hit, today) {
 export const picture = k => `<svg aria-hidden="true" width="100%" height="100%" viewBox="${k.box[0]} ${k.box[1]} ${k.box[2] - k.box[0]} ${k.box[3] - k.box[1]}" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${k.draw()}</svg>`;
 function wake() { clearTimeout(timer); clean(); due = look().kept.map(id => ({ id, tries: 2 })); if (!document.hidden) wait(again && 0.8); }
 export function replay(id) { again = id; }
-// now: gives the scene's halves, the box in view, px (map to screen), go (where the map stands with a place in the middle of the view), whether it is dark, words the player has met, what the save holds as due and keep to change that
 export function start(now) {
   stop();
   look = now; asked = false; document.addEventListener('visibilitychange', wake); wake();

@@ -2497,7 +2497,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   test('sea: every thing has room out at sea at 1x, 2x and 4x, ??? always whole; what nothing lights has no night layer', () => {
     const { halves } = Mp.scene(store.blank(), data, T), rnd = seeded(11), all = [...Sea.things, { id: 'x', tier: 'secret', box: [-300, -266, 300, 48] }];
     for (const z of [1, 2, 4]) for (const k of all) {
-      const box = [-400 - 201 / z, 500 - 384 / z, -400 + 201 / z, 500 + 384 / z], hit = Sea.choose({ halves, box }, rnd, k); // out at sea
+      const box = [-400 - 201 / z, 500 - 384 / z, -400 + 201 / z, 500 + 384 / z], hit = Sea.choose({ halves, box, upper: box }, rnd, k); // out at sea
       assert.ok(hit && hit.k === k, k.id + ' at ' + z + 'x');
       if (k.tier === 'secret') assert.ok([0, 1].every(i => [hit.x, hit.y][i] + k.box[i] * hit.f >= box[i] && [hit.x, hit.y][i] + k.box[i + 2] * hit.f <= box[i + 2]), 'whole at ' + z + 'x');
     }
@@ -2569,7 +2569,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const node = () => ({ style: {}, setAttribute() {}, after(e) { stage.push(e); }, append(e) { stage.push(e); }, remove() { stage.splice(stage.indexOf(this), 1); } });
     const part = { id: 'sea', closest: () => null, getBoundingClientRect: () => ({ left: 0, top: 0, right: 9, bottom: 9, width: 9, height: 9 }) };
     const el = { sea: {}, sealit: {}, waves: node(), world: node(), map: Object.assign(node(), { classList: { contains: () => drag, add: c => cls.add(c), remove: c => cls.delete(c) }, querySelector: node, lastElementChild: node() }) };
-    const fire = () => { const [k, f] = [...due].pop(); due.delete(k); f(); }, view = { halves: Mp.scene(store.blank(), data, T).halves, box: [-900, -1200, 1300, 2000], kept: [], keep() {}, words: () => ['lucid'] }, look = () => view, idle = () => assert.deepStrictEqual([due.size, el.sea.innerHTML, stage.length, cls.size], [1, '', 0, 0]);
+    const fire = () => { const [k, f] = [...due].pop(); due.delete(k); f(); }, view = { halves: Mp.scene(store.blank(), data, T).halves, box: [-900, -1200, 1300, 2000], upper: [-900, -1200, 1300, 2000], kept: [], keep() {}, words: () => ['lucid'] }, look = () => view, idle = () => assert.deepStrictEqual([due.size, el.sea.innerHTML, stage.length, cls.size], [1, '', 0, 0]);
     globalThis.setTimeout = f => { due.set(++id, f); return id; }; globalThis.clearTimeout = k => due.delete(k);
     globalThis.document = { hidden: false, createElement: node, getElementById: k => el[k], querySelectorAll: q => q === '.stage' ? stage.slice() : /^#sea svg/.test(q) ? [part] : [], addEventListener: (t, f) => { on[t] = f; }, removeEventListener: (t, f) => { if (on[t] === f) delete on[t]; } };
     const k = { id: 'x-secret', name: 'x', tier: 'secret', ms: 90000, box: [-10, -10, 10, 10], cues: [[1, 'hush'], [2, 'end']], draw: () => '<path d="M0 0"/>', map: at => { k.at = at; return { css: 'a', low: 'b', tint: 'c', high: 'd', sky: 'e' }; }, calm: () => ({ css: 'calm' }) };
@@ -2600,8 +2600,8 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       for (const n of [1, 2, 3, 4, 6, 8, 20]) for (const [VW, VH] of [[402, 768], [375, 595]]) for (const z of [0.75, 2, 4]) {
         const rnd = seeded(n * 100 + VW + z), st = store.blank(); Math.random = rnd; while (st.open.length < n) V.chooseArea(Object.assign(st, { areasDone: st.open.length }), V.choices(Object.assign(st, { areasDone: st.open.length }))[0], data);
         const s = Mp.scene(st, data, T), A = s.v.areas[s.v.cur] || s.v.areas[0], here = { areas: s.v.pan, VW, VH, vb: s.v.vb, z }, home = Mp.shore(here.areas, [A.x, A.y, z], VW, VH, here.vb); [here.ax, here.ay] = home;
-        let kept = [], arrows = 0; const drawn = [], shown = [], cut = [], box = () => [here.ax - VW / 2 / z, here.ay - (VH * 0.52 - 100) / z, here.ax + VW / 2 / z, here.ay + (VH * 0.48 - 82) / z];
-        const look = () => ({ halves: s.halves, box: box(), px: (x, y) => [x, y], go: (x, y) => Mp.viewOf(here, box(), x, y), words: () => [], kept, keep(q) { if (q.length > kept.length) drawn.push(q[q.length - 1]); kept = q; } });
+        let kept = [], arrows = 0; const drawn = [], shown = [], cut = [], box = () => [here.ax - VW / 2 / z, here.ay - (VH * 0.52 - 100) / z, here.ax + VW / 2 / z, here.ay + (VH * 0.48 - 82) / z], up = ([a, b, c, d]) => [a, b, c, d - 150 / z];
+        const look = () => ({ halves: s.halves, box: box(), upper: up(box()), px: (x, y) => [x, y], go: (x, y, high) => Mp.viewOf(here, high ? up(box()) : box(), x, y), words: () => [], kept, keep(q) { if (q.length > kept.length) drawn.push(q[q.length - 1]); kept = q; } });
         Sea.start(look); let on = null;
         for (let i = 0; i < 90; i++) {
           assert.strictEqual(due.size, 1); const [k, f] = [...due][0]; due.delete(k); f();
@@ -2609,7 +2609,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
             assert.ok(!point.hidden); arrows++; const to = look().go(...Sea.aimed()); assert.ok(Mp.shore(here.areas, to.at, VW, VH, here.vb).every((q, i) => Math.abs(q - to.at[i]) < 1e-6), 'the map can go there');
             if (i % 3) { [here.ax, here.ay] = to.at; Sea.moved(); assert.ok(!Sea.aimed() && point.hidden && Sea.under(1, 1)); }
           }
-          const now = Sea.under(1, 1); if (now && now !== on) { shown.push(now.k.id); if (now.k === extra[0]) { assert.ok(!el.sea.innerHTML.includes('scaleX'), 'noFlip'); const b = now.at && i % 3 === 0 ? look().go(...now.mid).box : box(); if (!now.at) assert.ok([0, 1].every(j => [now.x, now.y][j] + now.k.box[j] * now.f >= b[j] && [now.x, now.y][j] + now.k.box[j + 2] * now.f <= b[j + 2]), '??? is whole in view'); Sea.spot(st, now, T); } }
+          const now = Sea.under(1, 1); if (now && now !== on) { shown.push(now.k.id); if (now.k === extra[0]) { assert.ok(!el.sea.innerHTML.includes('scaleX'), 'noFlip'); const b = up(box()); if (!now.at) assert.ok([0, 1].every(j => [now.x, now.y][j] + now.k.box[j] * now.f >= b[j] && [now.x, now.y][j] + now.k.box[j + 2] * now.f <= b[j + 2]), '??? is whole in view'); Sea.spot(st, now, T); } }
           on = now; [here.ax, here.ay] = home; if (!Sea.aimed() && on && on.at) Sea.moved();
           assert.ok(kept.length <= 4, 'the queue stays short: ' + kept);
           if (i % 7 === 6 && !on) { Sea.stop(); Sea.start(look); }
@@ -2620,6 +2620,30 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
         if (n < 4 && z > 1) assert.ok(arrows > 5);
       }
     } finally { extra.forEach(k => Sea.things.splice(Sea.things.indexOf(k), 1)); Sea.things.push(...had); C.SEA.each = was.each; Math.random = was.random; delete was.random; delete was.each; Object.assign(globalThis, was); }
+  });
+  test('sea: a very rare one nobody saw comes back on the next visit until it is seen, one that was seen does not; ??? counts from open water too, but not while the arrow still points to it', () => {
+    const was = { setTimeout, clearTimeout, document: globalThis.document }, due = new Map(), el = { sea: {}, sealit: {}, map: { classList: { contains: () => false, remove() {}, add() {} } } }; let id = 0, k;
+    globalThis.setTimeout = (f, ms, ...a) => { due.set(++id, () => f(...a)); return id; }; globalThis.clearTimeout = k => due.delete(k);
+    globalThis.document = { hidden: false, getElementById: k => el[k], querySelectorAll: () => [], addEventListener() {}, removeEventListener() {} };
+    const fire = () => { const [k, f] = [...due][0]; due.delete(k); f(); }, { halves } = Mp.scene(store.blank(), data, T), land = [270, 560, 440, 700]; let box, st;
+    const look = () => ({ halves, box, upper: box, px: (x, y) => [x, y], go: (x, y) => ({ at: [], box: [x - 300, y - 300, x + 300, y + 300] }), words: () => [], get kept() { return st.seaDue; }, keep(q) { st.seaDue = q; } });
+    try {
+      for (const tier of ['epic1000', 'epic5000', 'epic10000', 'secret', 'common']) {
+        k = { id: 'x-' + tier, name: 'x', tier, ms: 1, box: [-20, -20, 20, 20], draw: () => '<path d="M0 0"/>' }; Sea.things.push(k); st = store.blank(); st.seaDue = [k.id]; const rare = tier !== 'common', own = () => st.seaDue.filter(q => q === k.id).length;
+        for (let visit = 0; visit < (rare ? 3 : 1); visit++) {
+          box = land; Sea.start(look); fire(); assert.ok(Sea.aimed(), tier + ' visit ' + visit);
+          if (tier !== 'secret') fire(); assert.ok(el.sea.innerHTML && Sea.aimed()); assert.strictEqual(Sea.afloat(-700, 200), null);
+          fire(); assert.deepStrictEqual([el.sea.innerHTML, own()], ['', +rare], tier + ' unseen');
+        }
+        if (rare) {
+          st.seaDue = [k.id]; box = land; Sea.start(look); fire(); if (tier !== 'secret') fire(); box = [Sea.aimed()[0] - 90, Sea.aimed()[1] - 90, Sea.aimed()[0] + 90, Sea.aimed()[1] + 90]; Sea.moved(); assert.ok(!Sea.aimed());
+          const open = Sea.afloat(-700, 200); assert.strictEqual(!!open, tier === 'secret'); assert.strictEqual(Sea.afloat(350, 630), null, 'land does not count');
+          if (open) { Sea.spot(st, open, T); assert.strictEqual(Sea.afloat(-700, 200), null); } else fire();
+          assert.strictEqual(own(), 0, tier + ' seen');
+        }
+        Sea.stop(); Sea.things.splice(Sea.things.indexOf(k), 1);
+      }
+    } finally { Sea.stop(); if (Sea.things.includes(k)) Sea.things.splice(Sea.things.indexOf(k), 1); Object.assign(globalThis, was); }
   });
   await test('sea lines: the village map has its own that move, the small maps still ones, and no cached map image holds any', async () => {
     const st = store.blank(), s = Mp.scene(st, data, T), { resolveObjectURL } = require('buffer');
