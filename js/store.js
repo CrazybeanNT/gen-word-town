@@ -1,5 +1,5 @@
-import { dayNum } from './days.js?v=64';
-import { C } from './constants.js?v=64';
+import { dayNum } from './days.js?v=65';
+import { C } from './constants.js?v=65';
 export const KEY = 'wordtown', VERSION = 2;
 export function blank() {
   return { v: VERSION, created: dayNum(), words: {}, xp: 0, days: {}, placement: null, areasDone: 0, open: [0], lastAcc: null, freezes: 0, frozen: [], exported: null, persist: null, auto: true, quillBest: 0, seals: {}, boss: null, epics: {} };
