@@ -1,28 +1,28 @@
-import { esc, ic } from '../ui.js?v=78';
-import { dm } from './stats.js?v=78';
-import { still } from '../map.js?v=78';
-import { isOpen } from '../village.js?v=78';
-import { TIERS, NAMES, things, load, picture, pose, freeze, replay } from '../sea.js?v=78';
-import { C } from '../constants.js?v=78';
+import { esc, ic } from '../ui.js?v=79';
+import { dm } from './stats.js?v=79';
+import { still } from '../map.js?v=79';
+import { TIERS, NAMES, things, load, picture, pose, freeze, replay } from '../sea.js?v=79';
+import { C } from '../constants.js?v=79';
 const ui = { tier: 'common', p: null };
 let io;
 const seen = (state, t) => things.filter(k => k.tier === t && state.sea[k.id]).sort((a, b) => state.sea[a.id].d - state.sea[b.id].d);
 const count = t => things.filter(k => k.tier === t).length;
 const date = d => dm(d) + ' ' + new Date(d * 864e5).getUTCFullYear();
+// 1 time in this many for each single one: the top rarities have it set, the other four share theirs out
+export const chance = t => C.SEA.each[t] || Math.round(count(t) * 100 / C.SEA.odds[TIERS.indexOf(t)]);
 export function wordRange(fact, word) {
   const w = word.toLowerCase().replace(/-/g, '[- ]'), end = w[w.length - 1], m = new RegExp('\\b(?:' + [w + '(?:s|es|d|ed|r|ing|ly|n?ess)?', w.replace(/e$/, '') + '(?:ing|ed|es|y)', w.replace(/y$/, 'i') + '(?:es|ed|ly|er|est|ness)', w + end + '(?:ed|ing)', w.replace(/le$/, 'ly')].join('|') + ')\\b', 'i').exec(fact);
   return m && [m.index, m.index + m[0].length];
 }
 function fact(ctx, k) {
-  const at = k.word && wordRange(k.fact, k.word), w = ctx.data.byW[k.word]; if (!at) return esc(k.fact);
-  const s = esc(k.fact.slice(...at)), open = w && isOpen(ctx.state, ctx.data, w.group);
-  return esc(k.fact.slice(0, at[0])) + (open ? `<button class="hi mean" data-act="mean" aria-expanded="false">${s}</button>` : s) + esc(k.fact.slice(at[1]))
-    + (open ? `<div class="muted" hidden style="padding-top:3px">${esc(k.word)} · ${esc(w.m)}</div>` : '');
+  const at = k.word && wordRange(k.fact, k.word), w = ctx.data.byW[k.word]; if (!at || !w) return esc(k.fact);
+  return esc(k.fact.slice(0, at[0])) + `<button class="hi mean" data-act="mean" aria-expanded="false">${esc(k.fact.slice(...at))}</button>` + esc(k.fact.slice(at[1]))
+    + `<div class="muted" hidden style="padding-top:3px">${esc(k.word)} · ${esc(w.m)}</div>`;
 }
 export function render(ctx) {
   const { state } = ctx;
   if (ui.p !== ctx.p) Object.assign(ui, { p: ctx.p, tier: 'common' }); // each visit opens on the first
-  const got = seen(state, ui.tier), of = count(ui.tier), each = C.SEA.each[ui.tier];
+  const got = seen(state, ui.tier), of = count(ui.tier);
   const card = k => { const r = state.sea[k.id]; return `<div class="card"><div class="water" data-id="${k.id}"></div><div class="pad" style="padding-top:8px">
       <div style="font-size:19px;line-height:24px;font-weight:800">${esc(k.name)}</div>
       <div style="font-size:15px;line-height:20px;font-weight:600">${fact(ctx, k)}</div>
@@ -30,7 +30,7 @@ export function render(ctx) {
   return `<div class="scr g14 scroll">
     <div class="row"><button class="btn sq" data-act="back" aria-label="Back">${ic('back')}</button><h1 class="grow" style="font-size:26px;line-height:32px;font-weight:800">Sightings</h1><span class="chip">${TIERS.reduce((n, t) => n + seen(state, t).length, 0)} of ${C.SEA.count}</span></div>
     <div class="tiers">${TIERS.filter(count).map(t => `<button class="btn${t === ui.tier ? ' on blue' : ''}" data-act="tier" data-t="${t}" aria-pressed="${t === ui.tier}">${NAMES[t]}<span>${seen(state, t).length} of ${count(t)}</span></button>`).join('')}</div>
-    ${each && (ui.tier !== 'secret' || got.length) ? `<div style="font-size:15px;line-height:20px;font-weight:700">Each one turns up 1 time in ${each.toLocaleString('en')}</div>` : ''}
+    ${of && (ui.tier !== 'secret' || got.length) ? `<div style="font-size:15px;line-height:20px;font-weight:700">Each one turns up 1 time in ${chance(ui.tier).toLocaleString('en')}</div>` : ''}
     ${got.length ? '' : '<div class="muted" style="font-size:15px;line-height:20px;font-weight:600">Tap things out on the sea to add them here.</div>'}
     ${got.map(card).join('')}
     ${of > got.length ? `<div class="slots pb4">${`<div role="img" aria-label="${NAMES[ui.tier]}, not seen yet">${NAMES[ui.tier]}</div>`.repeat(of - got.length)}</div>` : ''}</div>`;

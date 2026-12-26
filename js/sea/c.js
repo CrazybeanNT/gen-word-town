@@ -1,4 +1,4 @@
-import { KIT, INK, PAPER, YELLOW, BLUE, RED, WATER } from '../art.js?v=78';
+import { KIT, INK, PAPER, YELLOW, BLUE, RED, WATER } from '../art.js?v=79';
 // Things that drift on the open sea, its weather and its lights. Same shape and helpers as art/sea.js, whose own are private to it: map pixels about 0, 0 on the waterline, y down.
 // Times are in seconds here; only the frames of a loop (o.ms) are in percent.
 const { GRASS, TREE, DIRT, SLATE, n1, hash } = KIT, n3 = v => Math.round(v * 1000) / 1000;

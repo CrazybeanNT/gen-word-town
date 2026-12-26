@@ -1347,14 +1347,16 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const vb = [0, 0, Art.W, Art.H];
     assert.strictEqual(Mp.zoomLimit(0.1, 390, 600, vb), Math.min(390 / Art.W, 600 / Art.H));
     const far = [-1000, 0, 2000, 1000], box = z => Mp.panBox(z, 400, 600, far).map(p => [p.x, p.y]); // the whole map fits at 0.2
-    assert.deepStrictEqual(box(0.75), [[-1000, 0], [1000, 1000]]); assert.deepStrictEqual(box(0.4), box(2)); // zoomed in, every corner can be reached
+    for (const z of [0.4, 0.75, 2]) { const [a, b] = Mp.panBox(z, 400, 600, far); assert.ok(a.x === -1000 && b.x === 1000 && a.y <= 0 && b.y >= 1000); } // zoomed in, every corner can be reached
     assert.deepStrictEqual(box(0.2), [[0, 500], [0, 500]]); assert.deepStrictEqual(box(0.16), box(0.2)); // all of it in view: it sits in the middle
     const land = [{ i: 0, y: 200 }, { i: 19, y: 1000 }, { i: 20, y: 900 }, { i: 39, y: 1500 }], y = (x, y, z = 1) => Math.round(Mp.shore(land, [x, y, z], 400, 800, far)[1]);
-    assert.deepStrictEqual([y(500, 0), y(500, 600), y(500, 5000)], [436, 600, 921]); // only a strip of sea past the near shore
-    assert.deepStrictEqual([y(-900, 0), y(-900, 5000)], [1136, 1421]); // and past the far one
+    assert.deepStrictEqual([y(500, 0, 0.75), y(500, 600, 0.75), y(500, 5000, 0.75)], [550, 600, 860]); // only a strip of sea past the near shore
+    assert.deepStrictEqual([y(-900, 0, 0.75), y(-900, 5000, 0.75)], [1250, 1360]); // and past the far one
     assert.strictEqual(y(500, 0, 0.2), y(500, 5000, 0.2)); // all the land in view: it sits in the middle
-    assert.strictEqual(y(500, y(500, 0)), y(500, 0)); // a second look never moves it
-    for (const z of [2, 4]) for (const x of [-900, 500]) assert.deepStrictEqual([y(x, 0, z), y(x, 1000, z)], [0, 1000]); // zoomed in, all the sea can be reached
+    assert.strictEqual(y(500, y(500, 0, 0.75), 0.75), y(500, 0, 0.75)); // a second look never moves it
+    for (const z of [1, 2, 4]) for (const x of [-900, 500]) assert.deepStrictEqual([y(x, 0, z), y(x, 1000, z)], [0, 1000]); // zoomed in, all the sea can be reached
+    const seen = (z, to) => { const c = Mp.shore(land, [500, to, z], 400, 800, far)[1]; return [c - 416 / z, c + 384 / z]; }, whole = seen(0.2, 500); // the top and bottom of the screen on the map
+    for (const z of [1, 1.5, 2, 4]) assert.ok(seen(z, -1e5)[0] <= whole[0] + 1 && seen(z, 1e5)[1] >= whole[1] - 1, 'what shows with the whole map in view can be zoomed in on at ' + z);
     assert.strictEqual(y(500, y(500, 0, 1.5), 1.5), y(500, 0, 1.5));
     assert.strictEqual(Mp.zoomLimit(5, 390, 600, vb), 4);
     assert.strictEqual(Mp.zoomLimit(1.3, 390, 600, vb), 1.3);
@@ -2514,14 +2516,16 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     st.seaDue = ['a', 'a']; assert.deepStrictEqual(reload(st).seaDue, ['a', 'a']); bad.seaDue = ['a', 5, null]; assert.deepStrictEqual(store.migrate(bad).seaDue, ['a']);
     const ls = { d: {}, getItem(q) { return this.d[q] ?? null; }, setItem(q, v) { this.d[q] = v; }, removeItem(q) { delete this.d[q]; } }; store.save(st, ls); store.deleteSave(ls); assert.deepStrictEqual(store.load(ls).sea, {});
   });
-  test('sightings: the book hides what is not found, shows a meaning only where the area is open, opens from Stats, and offers ??? again only once it is found', () => {
+  test('sightings: the book hides what is not found, marks the game word of each find with its meaning a tap away, opens from Stats, and offers ??? again only once it is found', () => {
     const k = { id: 'x-secret', name: 'Hush now', word: Sea.things[0].word, fact: Sea.things[0].fact, src: '', tier: 'secret', ms: 90000, box: [-10, -10, 10, 10], draw: () => '' }, st = store.blank(), had = Sea.things.filter(q => q.tier === 'secret'); had.forEach(q => Sea.things.splice(Sea.things.indexOf(q), 1)); Sea.things.push(k);
     const ctx = { state: st, data: data40, today: T, p: {}, render() {}, go(to) { ctx.went = to; } }, page = t => { Sb.render(ctx); Sb.act.tier(ctx, { t }); return Sb.render(ctx); };
     try {
       let html = page('secret'); assert.ok(html.includes('???') && !/Hush now|Play again|20,000|data-act="replay"/.test(html) && html.includes('0 of 200'));
       for (const t of Sea.TIERS) { const h = page(t); for (const q of Sea.things) assert.ok(!h.includes('>' + esc(q.name) + '<') && !h.includes(q.id), q.id + ' given away'); }
+      assert.deepStrictEqual(Sea.TIERS.map(Sb.chance), [159, 208, 288, 500, 1000, 5000, 10000, 20000]);
+      for (const t of Sea.TIERS.slice(0, -1)) assert.ok(page(t).includes('Each one turns up 1 time in ' + Sb.chance(t).toLocaleString('en') + '<'), t + ' says its chance');
       st.sea[k.id] = { n: 1, d: T }; html = page('secret'); assert.ok(html.includes('Hush now') && html.includes('1 time in 20,000') && html.includes('data-act="replay" data-id="x-secret"'));
-      st.open = []; assert.ok(!page('secret').includes('data-act="mean"')); st.open = [data40.areaOf[data40.byW[k.word].group]]; html = page('secret'); assert.ok(html.includes('data-act="mean"') && html.includes(esc(data40.byW[k.word].m)));
+      for (const open of [[], [data40.areaOf[data40.byW[k.word].group]]]) { st.open = open; html = page('secret'); assert.ok(html.includes('data-act="mean"') && html.includes(esc(data40.byW[k.word].m))); }
       const row = /data-act="sightings".*?<\/button>/.exec(St.render(ctx))[0]; assert.ok(row.includes('1 of 200') && row.includes('<svg'));
       St.act.sightings(ctx); assert.strictEqual(ctx.went, 'sightings'); Sb.act.back(ctx); assert.strictEqual(ctx.went, 'stats'); assert.ok(!Tn.render(ctx).includes('Sightings'));
     } finally { Sea.things.splice(Sea.things.indexOf(k), 1, ...had); }
