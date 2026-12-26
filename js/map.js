@@ -1,8 +1,8 @@
-import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged, KIT } from './art.js?v=73';
-import { villageState, bridged, curArea, ISLE } from './village.js?v=73';
-import { alive } from './streak.js?v=73';
-import { C } from './constants.js?v=73';
-import { SAD, dust } from './fx.js?v=73';
+import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged, KIT } from './art.js?v=74';
+import { villageState, bridged, curArea, ISLE } from './village.js?v=74';
+import { alive } from './streak.js?v=74';
+import { C } from './constants.js?v=74';
+import { SAD, dust } from './fx.js?v=74';
 // Renders each side of the bridge once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 // The two lie on one map, the far side over the near one, with nothing painted where there is only water: the page's own blue shows there.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
@@ -124,8 +124,8 @@ export function scene(state, data, today, opts = {}) {
     return s;
   }).reverse();
   const [n, f] = halves.map(h => h.v), all = k => n[k].concat(f[k]), [x, y, w, h] = f.vb;
-  // both sides as one: what the screens place things by. Until the bridge is built the far side is one bank of fog, not areas to pick; pan: every area the map can be moved over; mist: the fog over the bridge
-  const pan = Object.assign(n.areas.slice(), f.areas), v = { pan, areas: built ? pan : n.areas, clouds: built ? all('clouds') : n.clouds, plots: all('plots'), secrets: all('secrets'), epics: all('epics'), bridge: f.bridge, mist: f.mist, bank: f.clouds, cur: curArea(state),
+  // both sides as one: what the screens place things by. areas: those that can be picked, so none of the far side until the bridge is built; pan and sky: every area and every fog, for moving the map and tapping a fog; mist: the fog over the bridge
+  const pan = Object.assign(n.areas.slice(), f.areas), v = { pan, areas: built ? pan : n.areas, clouds: built ? all('clouds') : n.clouds, sky: all('clouds'), plots: all('plots'), secrets: all('secrets'), epics: all('epics'), bridge: f.bridge, mist: f.mist, cur: curArea(state),
     vb: [x, 0, n.vb[2] - x, y + h] };
   return { halves, v, vs, alive: up };
 }
@@ -249,13 +249,13 @@ export function live(v, sel, fx, px = 1, clock = dayClock()) { // px: screen pix
   const line = own.map(shape).join('');
   return { art, hole, ring: `${cut('ringcut', line + inFront(v, sel) + (sel === 'bridge' ? `<path d="${v.bridge.hollow}"/>` : ''))}<g class="ring1${rest ? '' : ' away'}" fill="none"><g mask="url(#ringcut)"><g stroke="${INK}" stroke-width="10">${line}</g><g stroke="${YELLOW}" stroke-width="7">${line}</g></g></g>` };
 }
-// v.clouds has the puffs of every fog, area after area. a: an area, or 'bridge'
-const puffs = (v, a) => { if (a === 'bridge') return v.mist; const f = v.areas.filter(x => x.state === 'fog'), n = v.clouds.length / f.length, i = f.findIndex(x => x.i === a); return v.clouds.slice(i * n, i * n + n); };
+// the puffs of every fog, area after area. a: an area, or 'bridge'
+const puffs = (v, a) => { if (a === 'bridge') return v.mist; const f = (v.pan || v.areas).filter(x => x.state === 'fog'), sky = v.sky || v.clouds, n = sky.length / f.length, i = f.findIndex(x => x.i === a); return sky.slice(i * n, i * n + n); };
 export const ringsOf = (ps, by = 0) => ps.map(([x, y, r]) => ring(x, y, r + by)).join('');
 export const cloudPath = (v, a, by = 0) => ringsOf(puffs(v, a), by);
 export function fogRing(v, a, hop) {
   const wide = n => `stroke-width:calc(${n}px*max(1,var(--k,1)))`; // zoomed out it stays as wide on screen
-  const A = a === 'bridge' ? { x: v.mist[4][0], y: v.mist[4][1] } : v.areas[a], d = cloudPath(v, a), foot = `transform-origin:${A.x}px ${A.y + 45}px`;
+  const A = a === 'bridge' ? { x: v.mist[4][0], y: v.mist[4][1] } : (v.pan || v.areas)[a], d = cloudPath(v, a), foot = `transform-origin:${A.x}px ${A.y + 45}px`;
   return { art: hop ? `<g class="puff" style="${foot}" stroke="none"><path d="${d}" fill="${INK}"/><path d="${cloudPath(v, a, -2.5)}" fill="${PAPER}"/></g>` : '',
     ring: `${cut('ringcut', `<path d="${d}"/>`)}<g class="ring1${hop ? ' puff' : ''}" style="${foot}" fill="none"><g mask="url(#ringcut)"><path d="${d}" stroke="${INK}" style="${wide(12)}"/><path class="fogline" d="${d}" stroke="${YELLOW}" style="${wide(9)}"/></g></g>` };
 }

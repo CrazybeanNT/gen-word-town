@@ -1,19 +1,19 @@
-import { esc, ic, nav, edge } from '../ui.js?v=73';
-import { plan } from '../session.js?v=73';
-import { bossWords, bossOpen } from '../boss.js?v=73';
-import { backupDue } from '../store.js?v=73';
-import { exportSave, dueTomorrow } from './stats.js?v=73';
-import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, ringsOf, fogRing, panZoom, panBox, shore, zoomLimit, nearestArea, AREAS } from '../map.js?v=73';
-import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=73';
-import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=73';
-import { PEEK } from '../peek.js?v=73';
-import { status } from '../scheduler.js?v=73';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=73';
-import { C } from '../constants.js?v=73';
-import { pick, deal } from '../fx.js?v=73';
-import { play } from '../sfx.js?v=73';
-import { start as startSea } from '../sea.js?v=73';
-import { streakChip, quillSheet } from '../quill.js?v=73';
+import { esc, ic, nav, edge } from '../ui.js?v=74';
+import { plan } from '../session.js?v=74';
+import { bossWords, bossOpen } from '../boss.js?v=74';
+import { backupDue } from '../store.js?v=74';
+import { exportSave, dueTomorrow } from './stats.js?v=74';
+import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, shore, zoomLimit, nearestArea, AREAS } from '../map.js?v=74';
+import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=74';
+import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=74';
+import { PEEK } from '../peek.js?v=74';
+import { status } from '../scheduler.js?v=74';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=74';
+import { C } from '../constants.js?v=74';
+import { pick, deal } from '../fx.js?v=74';
+import { play } from '../sfx.js?v=74';
+import { start as startSea } from '../sea.js?v=74';
+import { streakChip, quillSheet } from '../quill.js?v=74';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const view = ctx => scene(ctx.state, ctx.data, ctx.today);
@@ -153,7 +153,7 @@ function update(ctx) {
   ui.phase = look().phase;
   const A = v.areas[v.areas[ui.area] && v.areas[ui.area].state !== 'fog' ? ui.area : v.cur];
   const sel = v.plots.find(p => p.id === ui.sel), secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found), epic = v.epics.find(e => 'e' + e.a === ui.sel), bridge = v.bridge && ui.sel === 'bridge';
-  const fogs = v.areas.filter(a => a.state === 'fog'), fog = v.bridge ? fogs.find(a => 'f' + a.i === ui.sel) : [...fogs, { i: 'bridge' }].find(a => 'f' + a.i === ui.sel);
+  const fogs = v.pan.filter(a => a.state === 'fog'), fog = v.bridge ? fogs.find(a => 'f' + a.i === ui.sel) : [...fogs, { i: 'bridge' }].find(a => 'f' + a.i === ui.sel);
   const at = sel || epic || bridge ? ui.sel : '', tap = !!ui.sel && ui.hop === ui.sel && !(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); ui.hop = '';
   const worn = epic ? epic.dark : !!(sel && sel.worn), n = Math.max(0, s.halves.findIndex(h => h.v.parts[at])), half = s.halves[n], side = half.v, lit = live(side, at, tap && side.parts[at] ? pick(at, actCount(side, at), worn) : '', here.z * devicePixelRatio, half.clock && half.clock()), cloud = fog && fogRing(v, fog.i, tap);
   document.getElementById('live').innerHTML = lit.art + (cloud ? cloud.art : '');
@@ -167,7 +167,7 @@ function update(ctx) {
   // the fogs come first, so a building always wins a tap over one
   const hits = fogs.map(a => hit(a.x - 60, a.y - 44, 120, 60, '', 12, 18, 'Area in the fog', '', '', `data-act="fog" data-id="f${a.i}"`)).join('') + (v.bridge ? '' : hit(v.mist[4][0] - 60, v.mist[4][1] - 30, 120, 60, '', 12, 18, 'Fog over the water', '', '', 'data-act="fog" data-id="fbridge"')) +
     `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="#000" fill-opacity="0" stroke="none">` +
-    fogs.map(a => `<path data-act="fog" data-id="f${a.i}" pointer-events="fill" d="${cloudPath(v, a.i)}"/>`).join('') + (v.bridge ? '' : `<path data-act="fog" data-id="fbridge" pointer-events="fill" d="${cloudPath(v, 'bridge')}${ringsOf(v.bank)}"/>`) + '</svg>' + v.plots.map(p => {
+    fogs.map(a => `<path data-act="fog" data-id="f${a.i}" pointer-events="fill" d="${cloudPath(v, a.i)}"/>`).join('') + (v.bridge ? '' : `<path data-act="fog" data-id="fbridge" pointer-events="fill" d="${cloudPath(v, 'bridge')}"/>`) + '</svg>' + v.plots.map(p => {
     const b = vs.b[p.a][p.k], bd = badge(b);
     return hit(p.x - 28, p.y - 48, 56, 68, '', 12, 18, // the number is on the building's own sign board
       !p.n ? 'Empty plot' : bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`) +
@@ -242,9 +242,9 @@ export function streakSheetRows(ctx) {
 }
 // never a name: that would spoil the surprise of lifting it
 export function fogInfo(state, data, vs, a) {
-  const rule = fogRule(state, data, a);
+  const rule = a >= ISLE && !bridged(state) ? 'far' : fogRule(state, data, a);
   return { title: 'In the fog', chip: rule === 'pick' ? 'Ready' : '?', chipBg: rule === 'pick' ? BLUE : INK, chipColor: rule === 'pick' ? PAPER : YELLOW, words: esc(PEEK[a]),
-    note: rule === 'pick' ? 'Ready to lift' : rule === 'next' ? fogText(vs.area(vs.cur)) : 'Lift a fog next to it first', act: rule === 'pick' ? CHOOSE : '' };
+    note: rule === 'pick' ? 'Ready to lift' : rule === 'next' ? fogText(vs.area(vs.cur)) : rule === 'far' ? 'Build the bridge first' : 'Lift a fog next to it first', act: rule === 'pick' ? CHOOSE : '' };
 }
 // a building's card; its word list stays closed until See words is tapped
 export function plotInfo(state, data, p, b, open) {

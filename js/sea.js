@@ -1,6 +1,6 @@
-import { SEA, shapes, INK, YELLOW } from './art.js?v=73';
-import { C } from './constants.js?v=73';
-import { still } from './map.js?v=73';
+import { SEA, shapes, INK, YELLOW } from './art.js?v=74';
+import { C } from './constants.js?v=74';
+import { still } from './map.js?v=74';
 // What turns up on the open sea (drawn in art/sea.js): one thing at a time, on water all the way, while the village is open.
 const S = 8; // map pixels to a cell
 let last = '', grid = null, look = null, timer;

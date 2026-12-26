@@ -2414,6 +2414,13 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       bare(html, 'the map');
       const o = Mp.fogRing(s.halves[1].v, 'bridge', true); assert.ok(o.ring && o.art);
       bare(JSON.stringify(Tn.bridgeFog(s0, D, T)), 'the card');
+      const own = far.areas.filter(Boolean).map(A => Mp.cloudPath(s.v, A.i)); // each far fog is tapped, ringed and hinted on its own, and never offered
+      assert.ok(own.length === 20 && new Set(own).size === 20 && own.every(d => d) && own.join('') === Mp.ringsOf(far.clouds));
+      far.areas.filter(Boolean).forEach(A => {
+        const r = Mp.fogRing(s.v, A.i, true), i = Tn.fogInfo(s0, D, s.vs, A.i);
+        assert.ok(r.ring.includes(`transform-origin:${A.x}px`) && r.art);
+        assert.deepStrictEqual([i.note, i.act, i.chip], ['Build the bridge first', '', '?']); assert.ok(i.words);
+      });
     }
     st.epics.bridge = { won: true, t: T };
     const s = Mp.scene(st, data40, T), far = s.halves[1].v, html = Tn.render({ state: st, data: data40, today: T, p: {} });
