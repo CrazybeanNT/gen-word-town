@@ -546,6 +546,13 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual(Art.hamlet({ done: m.areasDone, open: m.open }).areas.map(a => a.state).slice(0, 5), ['done', 'done', 'done', 'cur', 'fog']);
     assert.deepStrictEqual([store.migrate(all).open.length, V.choices(store.migrate(all))], [20, []]);
   });
+  test('session: placement checks an old save spread over weeks can be asked at once, so no area runs out of words', () => {
+    const old = store.blank(), ws = areaWords(0).map(w => w.w);
+    ws.forEach((w, i) => { old.words[w] = { k: 1, due: T + 1 + i }; });
+    old.words[ws[0]] = { k: 0, seen: 1, s: 1, f: { D: 5, S: 9, I: 9 }, last: T, due: T + 9, n: 1, ok: 1 }; // answered already: keeps its date
+    old.words[areaWords(1)[0].w] = { k: 1, due: T + 1 }; // in the fog: still waits for its area
+    assert.strictEqual(S.plan(old, data, T, seeded(1)).counts.due, ws.length - 1);
+  });
   test('store: a save file cannot swap the state prototype and must hold word objects', () => {
     const s = store.migrate(store.parseSave('{"words":{},"__proto__":{"hacked":1},"constructor":{"prototype":{"x":1}}}'));
     assert.strictEqual(Object.getPrototypeOf(s), Object.prototype); assert.strictEqual(s.hacked, undefined); assert.strictEqual({}.x, undefined);

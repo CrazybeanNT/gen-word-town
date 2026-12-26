@@ -1,11 +1,11 @@
-import { C } from './constants.js?v=85';
-import { status, grade, typeFor, isMastered } from './scheduler.js?v=85';
-import { levelMap, updateAreas, curArea, rankOf, isOpen } from './village.js?v=85';
-import { streak, earnFreezes } from './streak.js?v=85';
-import { quillLevel, shownLevel } from './quill.js?v=85';
-import { sessionXp, titleAt } from './xp.js?v=85';
-import { newSeals, rootParts } from './seals.js?v=85';
-import { weekStart } from './days.js?v=85';
+import { C } from './constants.js?v=86';
+import { status, grade, typeFor, isMastered } from './scheduler.js?v=86';
+import { levelMap, updateAreas, curArea, rankOf, isOpen } from './village.js?v=86';
+import { streak, earnFreezes } from './streak.js?v=86';
+import { quillLevel, shownLevel } from './quill.js?v=86';
+import { sessionXp, titleAt } from './xp.js?v=86';
+import { newSeals, rootParts } from './seals.js?v=86';
+import { weekStart } from './days.js?v=86';
 
 export function shuffle(a, rnd = Math.random) {
   a = a.slice();
@@ -30,7 +30,7 @@ export function plan(state, data, today, rnd = Math.random, asks = 0) { // asks:
   for (const w of data.words) {
     const r = state.words[w.w], st = status(r);
     if (st === 'new' || !isOpen(state, data, w.group)) continue; // a word in the fog waits for its area, however well it is known
-    if (r.due <= today) due.push(w);
+    if (r.due <= today || st === 'known') due.push(w); // a placement check never waits: old saves spread them over weeks, which left an area with nothing to learn
     else if (st === 'mastered') checks.push(w);
     else if (st === 'learning') ahead.push(w);
   }
