@@ -119,6 +119,20 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const p = S.plan(st, data, T, seeded(40));
     assert.ok(p.capped && p.items.length > 0 && !p.items.some(i => i.type === 'intro'));
     assert.ok(S.plan(st, data, T + 1, seeded(41)).items.some(i => i.type === 'intro'));
+    const want = []; // Learn 5 more: 5 at a time, 10 a day, never with reviews due or after a bad session
+    for (let k = 0; k < 4; k++) {
+      const n = S.moreNew(st, data, T); want.push(n);
+      const run = S.startRun(st, data, T, seeded(50 + k), S.plan(st, data, T, seeded(50 + k), C.NEW_EXTRA.step).items);
+      assert.strictEqual(run.items.filter(i => i.type === 'intro').length, n);
+      while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; }
+      S.finish(run, st, data, T);
+    }
+    assert.deepStrictEqual([want, st.days[T].fresh], [[5, 5, 0, 0], C.NEW_PER_DAY + C.NEW_EXTRA.max]);
+    st.days[T].fresh = 28; assert.strictEqual(S.moreNew(st, data, T), 2);
+    st.days[T].fresh = 20; assert.strictEqual(S.moreNew(st, data, T), 5);
+    st.lastAcc = 0.5; assert.strictEqual(S.moreNew(st, data, T), 0); st.lastAcc = 1;
+    Object.values(st.words)[0].due = T; assert.strictEqual(S.moreNew(st, data, T), 0);
+    assert.strictEqual(S.moreNew(store.blank(), data, T), 0);
   });
   test('session: a missed word comes back later in the same session, once', () => {
     const st = store.blank(), run = S.startRun(st, data, T, seeded(6));
@@ -2195,9 +2209,10 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     st.open.push(1); st.days[T] = { sessions: 5, fresh: C.NEW_PER_DAY };
     const [w0, ...more] = areaWords(0); st.words[w0.w].due = T; [w0, ...more].slice(0, C.BOSS.min).forEach(w => { st.words[w.w].wr = 1; });
     assert.deepStrictEqual([N().label, N().sub], ['Start · 1 word', '1 to review · new words done']); assert.ok(dot(go()) && go().includes(', something new"') && Tn.streakSheetRows(ctx).includes('data-act="boss"'));
-    st.words[w0.w].due = T + 1; assert.strictEqual(N().act, 'boss'); assert.ok(!dot(go()) && Tn.streakSheetRows(ctx).includes('Practise more'));
+    st.words[w0.w].due = T + 1; assert.strictEqual(N().act, 'boss'); assert.ok(!dot(go()) && Tn.streakSheetRows(ctx).includes('Practise more') && Tn.streakSheetRows(ctx).includes('Learn 5 more'));
     st.boss = { wk: D.weekStart(T), won: true }; assert.ok(Ep.isRound(0)); assert.deepStrictEqual([N().act, N().a], ['epic', 0]); assert.ok(/data-act="epic" data-a="0"/.test(go()));
-    st.epics[0] = { won: true }; assert.ok(N().done && N().sub === 'Done today · 1 tomorrow'); assert.ok(/class="btn main" data-act="start"/.test(go()) && go().includes('Practise more') && !dot(go()) && !Tn.streakSheetRows(ctx).includes('Practise more'));
+    st.epics[0] = { won: true }; assert.deepStrictEqual([N().act, N().label, N().sub], ['more', 'Learn 5 more', 'Done today · 1 tomorrow']); assert.ok(/class="btn main" data-act="more"/.test(go()) && Tn.streakSheetRows(ctx).includes('Practise more') && !Tn.streakSheetRows(ctx).includes('Learn 5 more'));
+    st.days[T].fresh = C.NEW_PER_DAY + C.NEW_EXTRA.max; assert.ok(N().done && N().sub === 'Done today · 1 tomorrow'); assert.ok(/class="btn main" data-act="start"/.test(go()) && go().includes('Practise more') && !dot(go()) && !Tn.streakSheetRows(ctx).includes('Practise more'));
     st.exported = T - 30; assert.ok(dot(go()) && /data-act="export"/.test(Tn.streakSheetRows(ctx)));
   });
   test('village: more reviews than a session holds still starts with them, and few new words', () => {

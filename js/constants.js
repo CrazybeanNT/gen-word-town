@@ -1,4 +1,4 @@
-export const APP_VERSION = 83; // bump with node tools/bump-version.js, never by hand
+export const APP_VERSION = 84; // bump with node tools/bump-version.js, never by hand
 export const C = {
   SESSION_LEN: 15,
   MIX: { due: 0.6, fresh: 0.25, check: 0.15 }, // share of a session: due reviews, new words, mastered checks
@@ -7,6 +7,7 @@ export const C = {
   NEW_WHEN_BEHIND: [2, 1], // reviews due past one session's worth, past two
   OVERDUE_WHEN_BEHIND: 4, // slots kept for broken words, then the longest overdue, whatever their area
   NEW_PER_DAY: 20, // past this, the day's sessions are reviews only
+  NEW_EXTRA: { step: 5, max: 10 }, // Learn 5 more: how many new words one tap adds once the day's are done, and how many in a day
   NEW_MAX: 10, // new words never fill empty review slots past this; the session runs shorter instead
   REALFAKE_MIN_LEN: 10, // sessions this long get one real-or-fake item for variety
   OLD_SHARE: 0.3, // share of a session's new words that may come from areas opened before the one being built

@@ -1,19 +1,19 @@
-import { esc, ic, nav, edge } from '../ui.js?v=83';
-import { plan } from '../session.js?v=83';
-import { bossWords, bossOpen } from '../boss.js?v=83';
-import { backupDue } from '../store.js?v=83';
-import { exportSave, dueTomorrow } from './stats.js?v=83';
-import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, viewOf, shore, reachable, zoomLimit, nearestArea, AREAS } from '../map.js?v=83';
-import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=83';
-import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=83';
-import { PEEK } from '../peek.js?v=83';
-import { status } from '../scheduler.js?v=83';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=83';
-import { C } from '../constants.js?v=83';
-import { pick, deal, spray } from '../fx.js?v=83';
-import { play } from '../sfx.js?v=83';
-import { start as startSea, moved, aimed, under, afloat, spot, NAMES } from '../sea.js?v=83';
-import { streakChip, quillSheet } from '../quill.js?v=83';
+import { esc, ic, nav, edge } from '../ui.js?v=84';
+import { plan, moreNew } from '../session.js?v=84';
+import { bossWords, bossOpen } from '../boss.js?v=84';
+import { backupDue } from '../store.js?v=84';
+import { exportSave, dueTomorrow } from './stats.js?v=84';
+import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, viewOf, shore, reachable, zoomLimit, nearestArea, AREAS } from '../map.js?v=84';
+import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=84';
+import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=84';
+import { PEEK } from '../peek.js?v=84';
+import { status } from '../scheduler.js?v=84';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=84';
+import { C } from '../constants.js?v=84';
+import { pick, deal, spray } from '../fx.js?v=84';
+import { play } from '../sfx.js?v=84';
+import { start as startSea, moved, aimed, under, afloat, spot, NAMES } from '../sea.js?v=84';
+import { streakChip, quillSheet } from '../quill.js?v=84';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const view = ctx => scene(ctx.state, ctx.data, ctx.today);
@@ -236,7 +236,8 @@ export function next({ state, data, today }) {
   if (boss) return { act: 'boss', icon: 'rank', label: 'Weekly boss', sub: `${boss} tough words · +${C.BOSS.xp} XP` };
   const a = data.areas.findIndex((g, i) => isRound(i) && epicState(state, data, i, today) === 'ready');
   if (a >= 0) return { act: 'epic', a, icon: 'bolt', label: 'Mystery plot', sub: AREAS[a].name };
-  const t = dueTomorrow(state, data, today);
+  const t = dueTomorrow(state, data, today), more = moreNew(state, data, today);
+  if (more) return { act: 'more', icon: 'bolt', done: true, more, label: `Learn ${more} more`, sub: `Done today · ${t} tomorrow` };
   return { act: 'start', icon: 'bolt', done: true, label: 'Practise more', sub: `Done today · ${t} tomorrow` };
 }
 export function goHtml(ctx) {
@@ -251,11 +252,12 @@ export function where(state, data, today = 0) {
   return done >= data.areas.length ? `All ${done} areas complete` : choices(state, data).length ? `Area ${done} of ${of} · choose the next` : `Area ${done + 1} of ${of} · ${fogText(villageState(state, data, 0).area(curArea(state)))}`;
 }
 export function streakSheetRows(ctx) {
-  const { state, data, today } = ctx, N = next(ctx), a = data.areas.findIndex((g, i) => epicState(state, data, i, today) === 'ready'), n = bossOpen(state, today) ? bossWords(state, data, today).length : 0;
+  const { state, data, today } = ctx, N = next(ctx), more = moreNew(state, data, today), a = data.areas.findIndex((g, i) => epicState(state, data, i, today) === 'ready'), n = bossOpen(state, today) ? bossWords(state, data, today).length : 0;
   const row = (title, sub, btn = '') => `<div class="card pad row"><div class="grow" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(title)}</div>${sub ? `<div class="muted" style="font-size:13px;line-height:17px;font-weight:600">${esc(sub)}</div>` : ''}</div>${btn}</div>`;
   const btn = (act, label, cls = ' blue') => `<button class="btn mid${cls}" data-act="${act}" style="flex-shrink:0;padding:0 14px">${label}</button>`;
   return `<div style="font-size:15px;line-height:20px;font-weight:700">${esc(where(state, data, today))}</div>
-    ${!N.n && !N.done && N.act !== 'choose' ? row('Practise more', '', btn('start', ic('bolt', 18) + 'Start')) : ''}
+    ${more && !N.more ? row(`Learn ${more} more`, '', btn('more', ic('bolt', 18) + 'Start')) : ''}
+    ${!N.n && (!N.done || N.more) && N.act !== 'choose' ? row('Practise more', '', btn('start', ic('bolt', 18) + 'Start')) : ''}
     ${!bossOpen(state, today) ? '' : n ? row('Weekly boss', `${n} tough words · win +${C.BOSS.xp} XP`, btn('boss', 'Fight', ' red')) : row('Weekly boss · resting', `Wakes at ${C.BOSS.min} missed or learning words`)}
     ${a < 0 ? '' : row('Mystery plot · ' + AREAS[a].name, '“' + riddle(state, a, today) + '”', isRound(a) ? btn('epic" data-a="' + a, 'Try') : '')}
     ${backupDue(state, today) ? row('Back up your progress', '', btn('export', ic('down') + 'Export', '')) : ''}`;
@@ -321,6 +323,7 @@ export const act = {
   fog: (ctx, d) => { ui.words = ''; ui.sel = ui.hop = d.id; update(ctx); },
   choose: ctx => { const a = +ui.sel.slice(1); ctx.go('unlock', { n: ctx.state.areasDone, sel: ui.sel[0] === 'f' && choices(ctx.state, ctx.data).includes(a) ? a : -1 }); },
   start: ctx => { ctx.startSession(); },
+  more: ctx => { ctx.startSession(false, null, null, C.NEW_EXTRA.step); },
   boss: ctx => { ctx.startSession(true); },
   quill: ctx => { document.getElementById('app').insertAdjacentHTML('beforeend', quillSheet(ctx.state, ctx.today, streakSheetRows(ctx))); document.querySelector('.qwrap .btn.big').focus({ preventScroll: true }); },
   qclose: () => document.querySelectorAll('.qwrap').forEach(e => e.remove()),
