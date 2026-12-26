@@ -1035,7 +1035,9 @@ function hamlet(st) {
     }))); if (PATHS.size > 80) PATHS.delete(PATHS.keys().next().value); }
     env += got.svg; got.ways.forEach(function (w) { ways.push(w); });
   });
+  var flock = [];
   folds.forEach(function (F) {
+    var E = ENVS[AREAS[F.a].land], barn = plots.filter(function (p) { return p.a === F.a && p.group === E.fold; })[0];
     var c = F.c, near = plots.filter(function (p) { return p.n && Math.abs(p.x - c[0]) < 240 && Math.abs(p.y - c[1]) < 240; }), e = epics.filter(function (q) { return q.a === F.a; })[0];
     function clear(x, y) { // may a sheep stand here: off the standing buildings, the fog and the lamp posts, and not over a sign
       return !near.some(function (p) {
@@ -1047,8 +1049,9 @@ function hamlet(st) {
     }
     function shown(x, y) { return !near.some(function (p) { return p.y > y && [-9, 0, 9].some(function (d) { return onG(p.paint, x + d, y - 3) || onG(p.paint, x + d, y - 10); }); }); }
     var key = JSON.stringify([F.a, F.ys, open.slice(0, done + 1), e, near.map(function (p) { return [p.id, p.n, p.worn, p.girth, p.sign && p.sign.box]; })]), walk = WALKS.get(key);
-    if (!walk) { WALKS.set(key, walk = ENVS[AREAS[F.a].land].flock(c, F.a, clear, shown, F.ys)); if (WALKS.size > 8) WALKS.delete(WALKS.keys().next().value); }
-    env += walk.css; walk.layers.forEach(function (d, i) { F.layers[i].d = d || ''; });
+    if (!walk) { WALKS.set(key, walk = E.flock(c, F.a, clear, shown, F.ys, [5, 10, 15].filter(function (n) { return barn && barn.n >= n; }).length)); // one more for each new look of the barn after its first
+      if (WALKS.size > 8) WALKS.delete(WALKS.keys().next().value); }
+    flock = walk.sheep; env += walk.css; walk.layers.forEach(function (d, i) { F.layers[i].d = d || ''; });
   });
   plots.forEach(function (p) {
     var r = p.paint, i, b = [p.x - 10, p.y - 12, p.x + 10, p.y + 4], x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
@@ -1063,7 +1066,7 @@ function hamlet(st) {
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= 20 * (isle + 1);
   function nz(s) { return s || 'M0 0'; }
-  return { env: Object.keys(css).join('') + env, air: air, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, ways: ways, posts: lp, land: land, ripple: ripple, clouds: clouds,
+  return { env: Object.keys(css).join('') + env, air: air, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, ways: ways, posts: lp, land: land, ripple: ripple, clouds: clouds, flock: flock,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all, isle: isle, vb: VB };
 }
 function SOLID(st) { return st !== 'sh' && st !== 'ln' && st !== 'lb' && st !== 'clip' && st !== 'end' && st !== 'raw'; }

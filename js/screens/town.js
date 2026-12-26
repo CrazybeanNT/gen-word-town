@@ -3,14 +3,15 @@ import { plan } from '../session.js?v=69';
 import { bossWords, bossOpen } from '../boss.js?v=69';
 import { backupDue } from '../store.js?v=69';
 import { exportSave, dueTomorrow } from './stats.js?v=69';
-import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, ringsOf, fogRing, panZoom, panBox, zoomLimit, nearestArea, AREAS } from '../map.js?v=69';
+import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, ringsOf, fogRing, panZoom, panBox, zoomLimit, nearestArea, AREAS } from '../map.js?v=69';
 import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=69';
 import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=69';
 import { PEEK } from '../peek.js?v=69';
 import { status } from '../scheduler.js?v=69';
 import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=69';
 import { C } from '../constants.js?v=69';
-import { pick } from '../fx.js?v=69';
+import { pick, deal } from '../fx.js?v=69';
+import { play } from '../sfx.js?v=69';
 import { start as startSea } from '../sea.js?v=69';
 import { streakChip, quillSheet } from '../quill.js?v=69';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
@@ -74,6 +75,7 @@ export function mount(ctx) {
   map.addEventListener('click', e => {
     const at = up; up = null;
     if (dragged) { dragged = false; e.stopPropagation(); return; } // a drag is never a tap
+    if (e.isTrusted && e.detail && tapSheep(ctx, ...at || [e.clientX, e.clientY])) { e.stopPropagation(); return; }
     // the browser can nudge a tap's click onto a neighbour's larger tap box, which zoomed out is a near miss; pick what is under the finger
     const t = at && e.isTrusted && document.elementFromPoint(...at);
     if (t && t !== e.target) { e.stopPropagation(); t.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
@@ -117,6 +119,32 @@ function sky() {
   return L;
 }
 
+// a sheep under the finger, or near enough to it, does something. What is drawn there of a building, sign, tag or fog has the tap instead
+function tapSheep(ctx, x, y) {
+  const s = view(ctx).halves[0], drawn = (x, y) => document.elementFromPoint(x, y)?.closest('path[data-act], .hit span');
+  if (!s.clock || drawn(x, y)) return false;
+  const w = document.getElementById('world').getBoundingClientRect(), z = here.z, clock = s.clock(), near = Math.min(30, Math.max(12, 22 / z)); // in map pixels: 44 across on screen from the opening zoom up, and no more ground than that zoomed further out
+  const off = f => Math.hypot(w.left + f.x * z - x, w.top + (f.y - 7) * z - y) / z;
+  const one = flockAt(s.v, clock).filter(f => off(f) <= near).sort((a, b) => off(a) - off(b))[0]; if (!one) return false;
+  const over = drawn(w.left + one.x * z, w.top + (one.y - 7) * z), p = over && s.v.plots.find(p => p.id === over.dataset.id);
+  if (p && p.y > one.y) return false; // it is behind that
+  if (ui.ewe === one.sheep.id || document.getElementById('hits').classList.contains('moving')) return true; // at it already, or a building is
+  const { hole, art, act } = baa(s.v, one, deal('sheep', 4), z * devicePixelRatio, clock);
+  play(act.say);
+  document.getElementById('live').innerHTML = art; punch(s, hole); ui.ewe = one.sheep.id;
+  ui.done = setTimeout(rest, act.ms);
+  return true;
+}
+// a hole in a side's image where the live layer draws that corner again, or none
+function punch(s, h) {
+  clearTimeout(ui.done); ui.ewe = '';
+  document.querySelectorAll('#map .world > img').forEach(i => { i.style.clipPath = h && i.getAttribute('src') === s.base ? `path(evenodd, "M-9 -9H9999V9999H-9zM${h[0] - s.v.vb[0]} ${h[1] - s.v.vb[1]}h${h[2]}v${h[3]}h${-h[2]}z")` : ''; });
+}
+function rest() {
+  const l = document.getElementById('live'); if (!l) return;
+  punch(); l.innerHTML = ''; document.getElementById('hits').classList.remove('moving');
+}
+
 function update(ctx) {
   const { state, data, today } = ctx, s = view(ctx), v = s.v, vs = s.vs, map = document.getElementById('map');
   if (!map) return;
@@ -127,14 +155,12 @@ function update(ctx) {
   const sel = v.plots.find(p => p.id === ui.sel), secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found), epic = v.epics.find(e => 'e' + e.a === ui.sel), bridge = v.bridge && ui.sel === 'bridge';
   const fogs = v.areas.filter(a => a.state === 'fog'), fog = v.bridge ? fogs.find(a => 'f' + a.i === ui.sel) : [...fogs, { i: 'bridge' }].find(a => 'f' + a.i === ui.sel);
   const at = sel || epic || bridge ? ui.sel : '', tap = !!ui.sel && ui.hop === ui.sel && !(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); ui.hop = '';
-  const worn = epic ? epic.dark : !!(sel && sel.worn), n = Math.max(0, s.halves.findIndex(h => h.v.parts[at])), { v: side, base } = s.halves[n], lit = live(side, at, tap && side.parts[at] ? pick(at, actCount(side, at), worn) : '', here.z * devicePixelRatio), cloud = fog && fogRing(v, fog.i, tap);
+  const worn = epic ? epic.dark : !!(sel && sel.worn), n = Math.max(0, s.halves.findIndex(h => h.v.parts[at])), half = s.halves[n], side = half.v, lit = live(side, at, tap && side.parts[at] ? pick(at, actCount(side, at), worn) : '', here.z * devicePixelRatio, half.clock && half.clock()), cloud = fog && fogRing(v, fog.i, tap);
   document.getElementById('live').innerHTML = lit.art + (cloud ? cloud.art : '');
   // while a building moves, the image has a hole where the live layer draws that corner again; a tap in between simply starts over
-  const img = [...map.querySelectorAll('.world > img')].find(i => i.getAttribute('src') === base), h = lit.hole, B = side.vb; clearTimeout(ui.done);
-  map.querySelectorAll('.world > img').forEach(i => { i.style.clipPath = ''; });
-  img.style.clipPath = h ? `path(evenodd, "M-9 -9H9999V9999H-9zM${h[0] - B[0]} ${h[1] - B[1]}h${h[2]}v${h[3]}h${-h[2]}z")` : '';
+  const h = lit.hole; punch(half, h);
   document.getElementById('hits').classList.toggle('moving', !!h); // an epic's tag is ringed too, and lets go of it for the move
-  if (h || cloud) ui.done = setTimeout(() => { const l = document.getElementById('live'); img.style.clipPath = ''; if (l) { l.innerHTML = ''; document.getElementById('hits').classList.remove('moving'); } }, MOVE_MS);
+  if (h || cloud) ui.done = setTimeout(rest, MOVE_MS);
   const hit = (x, y, w, h, mark, fs, lh, aria, bg, color, data) =>
     `<button class="hit" ${data} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" aria-label="${esc(aria)}" aria-pressed="false">${mark ? `<span style="background:${bg};color:${color};font-size:${fs}px;line-height:${lh}px">${esc(mark)}</span>` : ''}</button>`;
   const near = v.plots.slice().sort((p, q) => p.y - q.y);

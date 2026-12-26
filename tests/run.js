@@ -1033,7 +1033,9 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const frames = (css, id) => { const at = css.indexOf('@keyframes ' + id + '{'); return [...css.slice(at + id.length + 12, css.indexOf('}}', at) + 1).matchAll(/([\d.]+)%\{transform:([^}]*)\}/g)].map(m => [+m[1], m[2]]); };
     const first = l => Art.AREAS.map((_, a) => a ? [0, 0, 0, 0, 0] : l), all = n => [n, n, n, n, n];
     const stages = [['empty', all(0)], ['one', [0, 0, 1, 0, 0]], ['some', [5, 0, 0, 15, 10]], ...[1, 5, 10, 15, 20].map(n => ['level ' + n, all(n)]), ['cracked', all(10), { worn: 2 }], ['fallen', all(5), { worn: 4 }],
-      ['epic', all(10), { epics: { 0: 'lit' } }], ['next, grown', all(20), { done: 1, epics: { 0: 'lit' } }], ['next', all(10), { done: 1, epics: { 0: 'dark' } }], ['grown', all(20), { done: 6, epics: { 0: 'lit' } }], ['open', all(10), { done: 20 }]];
+      ['epic', all(10), { epics: { 0: 'lit' } }], ['next, grown', all(20), { done: 1, epics: { 0: 'lit' } }], ['next', all(10), { done: 1, epics: { 0: 'dark' } }], ['grown', all(20), { done: 6, epics: { 0: 'lit' } }], ['open', all(10), { done: 20 }],
+      ...[1, 5, 10, 15, 20].flatMap(b => [['barn ' + b, [0, 0, b, 0, 0]], ['barn ' + b + ' among grown', [20, 20, b, 20, 20]], ['barn ' + b + ', next', [20, 20, b, 20, 20], { done: 1, epics: { 0: 'lit' } }]])]; // the barn's own plot is the third
+    assert.strictEqual(Art.AREA_GROUPS[0][2], 'grex'); const herd = lv => 2 + [5, 10, 15].filter(n => lv >= n).length;
     for (const [name, lv, o = {}] of stages) {
       const each = n => Object.fromEntries([0, 1, 2, 3, 4].map(k => ['0-' + k, n])), st = { done: o.done || 0, cur: o.done ? all(0) : lv, lv: first(lv), sign, epics: o.epics, worn: o.worn && each(o.worn) };
       const v = Art.hamlet(st), css = v.env.slice(v.env.lastIndexOf('<style>')), [cx, cy] = centre(0), T = +/fl0_0p ([\d.]+)s linear/.exec(css)[1], ways = [], fail = w => bad.add(name + ': ' + w);
@@ -1041,7 +1043,8 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       assert.strictEqual(css, Art.hamlet(st).env.slice(v.env.lastIndexOf('<style>')), 'a redraw keeps their way');
       const plots = v.plots.filter(p => p.n), board = plots.map(p => { const at = 'M' + Math.round((p.sign.x - p.sign.w / 2) * 10) / 10 + ' '; return v.ops.findIndex(q => q.st === 'p' && q.d.startsWith(at)); });
       const things = v.depth.filter(d => d.body && Math.abs(d.x - cx) < 240 && Math.abs(d.y - cy) < 200).map(d => ({ y: d.y, P: Art.shapes(d.body).map(s => s.p) }));
-      for (const id of ['fl0_0', 'fl0_1']) {
+      assert.strictEqual(v.flock.length, herd(lv[2]), name + ': one more sheep at each new look of the barn');
+      for (const id of v.flock.map(f => f.id)) {
         const pos = frames(css, id + 'p').map(([t, m]) => [t, ...m.match(/-?[\d.]+/g).map(Number)]), copies = v.ops.map((q, i) => [i, q.st === 'raw' && (q.d.match(new RegExp(id + 'z\\d+')) || [])[0]]).filter(q => q[1]).map(([i, c]) => [i, frames(css, c)]), way = [];
         const go = frames(css, id + 'w'), late = +new RegExp(id + 'p [^}]*- ([\\d.]+)s\\)').exec(css)[1], step = (list, t) => list.filter(f => f[0] <= t).pop()[1];
         assert.ok(frames(css, id + 'h').some(f => f[1] !== 'none') && css.includes('skewX('), 'heads graze and legs step');
@@ -1049,7 +1052,8 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
           const t = (s + late) % T / T * 100, k = pos.findIndex((p, i) => p[0] <= t && pos[i + 1][0] > t), a = pos[k], b = pos[k + 1], f = (t - a[0]) / (b[0] - a[0]), x = a[1] + (b[1] - a[1]) * f, y = a[2] + (b[2] - a[2]) * f, [u, w] = uvOf(0, x, y);
           const moving = Math.hypot(b[1] - a[1], b[2] - a[2]) > 0.2, on = copies.filter(c => step(c[1], t) === 'none');
           way.push([x, y]);
-          if (moving !== (step(go, t) === 'none') && Math.min(t - a[0], b[0] - t) > 0.05 && (b[0] - a[0]) * T > 40) fail('legs step only while it walks');
+          const at = v.flock[ways.length].at(s + 300 * T); if (Math.hypot(at[0] - x, at[1] - y) > 0.3) fail('is not where a tap would look for it');
+          if (go.length && moving !== (step(go, t) === 'none') && Math.min(t - a[0], b[0] - t) > 0.05 && (b[0] - a[0]) * T > 40) fail('legs step only while it walks');
           if (moving && Math.abs(b[1] - a[1]) > 3.2 && (b[1] < a[1]) !== (a[3] < 0)) fail('walks backwards');
           if (Math.max(Math.abs(u), Math.abs(w)) > 1.255) fail('off the area');
           if (w > 0.95 && Math.abs(u) < 0.36) fail('in the fence');
@@ -1063,11 +1067,16 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
         }
         ways.push(way);
       }
-      if (ways[0].some((p, i) => Math.hypot(p[0] - ways[1][i][0], p[1] - ways[1][i][1]) < 4)) fail('the two run into each other');
+      ways.forEach((w, n) => { if (ways.slice(0, n).some(o => w.some((p, i) => Math.hypot(p[0] - o[i][0], p[1] - o[i][1]) < 4))) fail('two run into each other'); });
       const xs = ways.flat().map(p => p[0]); reach[name] = Math.max(...xs) - Math.min(...xs);
     }
     assert.deepStrictEqual([...bad].slice(0, 12), []);
     assert.ok(reach.empty > 180 && reach['level 5'] > 140 && reach['level 10'] > 120, 'they cross the area: ' + JSON.stringify(reach));
+  });
+  test('first area: sheep that join leave the ways of those already there alone', () => {
+    const walk = more => Art.ENVS.green.flock([0, 0], 0, () => true, () => true, [-20, 30], more), css = (w, id) => w.css.match(new RegExp('@keyframes ' + id + '[phwsz]\\d*\\{.*?\\}\\}\\.' + id + '[^}]*\\}', 'g')).join('');
+    const few = walk(0), all = walk(3); assert.deepStrictEqual([few.sheep.length, all.sheep.length], [2, 5]);
+    for (const id of ['fl0_0', 'fl0_1']) assert.strictEqual(css(few, id), css(all, id));
   });
   test('village: damaged buildings draw at every level without error', () => {
     for (const L of [1, 5, 10, 15, 20]) for (const n of [1, 2, 4]) {
@@ -1160,7 +1169,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.ok(noRepeat(a) && noRepeat(w)); [0, 1, 2].forEach(n => { const share = a.filter(x => x === n).length / a.length; assert.ok(share > 0.31 && share < 0.36, share); });
     assert.ok(w.every(f => Fx.SAD.includes(f)) && new Set(w).size === 3); assert.strictEqual(Fx.pick('one', 1, false, rnd), 0); assert.strictEqual(Fx.pick('one', 1, false, rnd), 0);
     const b = Array.from({ length: 60 }, () => Fx.vary('t', 3, rnd)); assert.ok(noRepeat(b) && new Set(b).size === 3); assert.ok(noRepeat(Array.from({ length: 20 }, () => Fx.vary('u', 2, rnd))));
-    assert.deepStrictEqual(Object.keys(Fx).sort(), ['SAD', 'dust', 'pick', 'vary'], 'no other effect to reach from a tap');
+    assert.deepStrictEqual(Object.keys(Fx).sort(), ['SAD', 'deal', 'dust', 'pick', 'vary'], 'no other effect to reach from a tap');
   });
   await test('tabs: the blue box slides from the last tab, and only when the tab changed', async () => {
     const { nav } = await R('ui.js'); nav('town');
@@ -1233,6 +1242,19 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       Au.play('v', false, 'v'); assert.deepStrictEqual(took(), [], 'unlocked once only'); Au.stop();
       set('navigator', { userAgent: iPhone }); took(); Au.play('w', false, 'w'); assert.deepStrictEqual(took(), ['word'], 'words still play without sessions');
     } finally { was.forEach(([k, p]) => p ? Object.defineProperty(G, k, p) : delete G[k]); }
+  });
+  test('sheep taps: four acts of their own, each with its sound, drawn in the sheep\'s place while its walk goes on', () => {
+    const st = store.blank(); masterAll(st, areaWords(0)); const { v } = Mp.scene(st, data, T).halves[0], { EWE } = Art.KIT.env;
+    assert.strictEqual(EWE.length, 4); assert.strictEqual(new Set(EWE.map(a => a.say)).size, 4);
+    for (const a of EWE) assert.ok(a.ms >= 600 && a.ms <= 1500 && Sx.SOUNDS[a.say].notes.every(([, at, len]) => (at + len) * 1000 <= a.ms + 60), a.say);
+    for (const clock of [0, 40, 90]) for (const one of Mp.flockAt(v, clock)) EWE.forEach((a, n) => {
+      const { art, hole: [x, y, w, h] } = Mp.baa(v, one, n, 2, clock), others = v.flock.filter(f => f !== one.sheep);
+      assert.ok(!/NaN|undefined/.test(art) && art.includes(a.art) && !art.includes(one.sheep.body) && others.every(f => art.includes(f.body)), 'only the tapped one');
+      assert.ok(one.x - x > 30 && x + w - one.x > 30 && one.y - y > 30 && y + h - one.y > 10);
+    });
+    const rnd = seeded(5), run = Array.from({ length: 400 }, () => Fx.deal('t', 4, rnd));
+    run.forEach((x, i) => { assert.ok(!i || x !== run[i - 1], 'never twice running'); if (i % 4 === 0) assert.strictEqual(new Set(run.slice(i, i + 4)).size, 4); });
+    assert.ok(new Set(Array.from({ length: 100 }, (_, i) => run.slice(i * 4, i * 4 + 4).join(''))).size > 10, 'shuffled');
   });
   test('a right answer pops, a wrong one does not', () => {
     const w = data.words[0]; assert.ok(sheet({ ok: true, title: 'x', word: w }).includes('class="yay y')); assert.ok(!sheet({ ok: false, title: 'x', word: w }).includes('yay'));
@@ -2018,7 +2040,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   const mem = raw => ({ d: { [store.KEY]: raw }, getItem(k) { return this.d[k] ?? null; }, setItem(k, v) { this.d[k] = v; }, removeItem(k) { delete this.d[k]; } });
   // the marks on moving parts split a run of thin lines into several paths: joined up again, they must be the lines v39 drew
   const asDrawn = ops => ops.reduce((l, { m, ...o }) => { const p = l[l.length - 1]; if (p && p.st === o.st && p.q === o.q && ['sh', 'ln', 'lb', 'k', 'p'].includes(o.st)) p.d += o.d; else l.push(o); return l; }, []);
-  const drawn = v => { const o = Object.assign({}, v); for (const k of ['isle', 'vb', 'bridge', 'mist', 'over']) delete o[k]; delete o.parts; o.ops = asDrawn(o.ops); return sha(o); }; // v39 drew one island and said nothing of which or of a bridge, nor listed each building's own drawing
+  const drawn = v => { const o = Object.assign({}, v); for (const k of ['isle', 'vb', 'bridge', 'mist', 'over', 'flock']) delete o[k]; delete o.parts; o.ops = asDrawn(o.ops); return sha(o); }; // v39 drew one island and said nothing of which or of a bridge, nor listed each building's own drawing
   const beside = (a, b) => Math.abs(Art.CELLS[a][0] - Art.CELLS[b][0]) === 1 && Math.abs(Art.CELLS[a][1] - Art.CELLS[b][1]) === 1;
   const playOn = (st, D, day, rnd, acc = 0.95) => { // one session as the app runs it, then the next area picked if one waits
     const run = S.startRun(st, D, day, rnd); run.ready = Ep.readyAreas(st, D, day);

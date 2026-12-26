@@ -1,4 +1,4 @@
-import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged } from './art.js?v=69';
+import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged, KIT } from './art.js?v=69';
 import { villageState, bridged, curArea, ISLE } from './village.js?v=69';
 import { alive } from './streak.js?v=69';
 import { SAD, dust } from './fx.js?v=69';
@@ -13,8 +13,9 @@ const ground = v => `<path d="${v.land}" stroke-width="40"/><path d="${v.land}" 
   `<path d="${v.marks}" stroke-dasharray="4 4"/>`;
 const paths = opsSvg;
 // --clock: the sheep's walk keeps to the time of day, so a redraw finds them where they were
-const svg = (inner, box) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" style="--clock:-${(Date.now() / 1000 % 86400).toFixed(2)}s" width="${box[2]}" height="${box[3]}" viewBox="${box.join(' ')}" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">` + inner + '</svg>';
+const dayClock = () => Date.now() / 1000 % 86400;
+const svg = (inner, box, clock = dayClock()) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" style="--clock:-${clock.toFixed(2)}s" width="${box[2]}" height="${box[3]}" viewBox="${box.join(' ')}" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">` + inner + '</svg>';
 const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
 const place = v => `left:${v.vb[0]}px;top:${v.vb[1]}px;width:${v.vb[2]}px;height:${v.vb[3]}px`;
 // one kind of a scene's images, 'base', 'night', 'rise' or 'lift': those of the near side first
@@ -94,14 +95,16 @@ export function scene(state, data, today, opts = {}) {
 function half(st, data, over) {
   const key = JSON.stringify(st) + still();
   if (cache.has(key)) return cache.get(key);
-  const v = hamlet(Object.assign({ groups: data.areas }, st)), lp = v.posts, B = v.vb; // a lamp post at each edge of an open area, unless a fog cloud in front would cover it; the signs keep off the same list
+  const v = hamlet(Object.assign({ groups: data.areas }, st)), lp = v.posts, B = v.vb, clock = dayClock(); // a lamp post at each edge of an open area, unless a fog cloud in front would cover it; the signs keep off the same list
   const s = {
-    v, base: blobUrl(svg(ground(v) + paths(v.ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air, B)),
+    v, base: blobUrl(svg(ground(v) + paths(v.ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air, B, clock)),
     floor: blobUrl(svg(ground(v), B)), // the ground alone, under the town map: what a tapped building's patch stands on
     night: blobUrl(svg(glowLayer(v, lp, over), B)),
     rise: v.rise.length ? blobUrl(svg(paths(v.rise), B)) : '',
     lift: v.lift.length ? blobUrl(svg(`<path d="${v.lift[0].d}" fill="${INK}" stroke="none"/><path d="${v.lift[1].d}" fill="${PAPER}" stroke="none"/>`, B)) : ''
   };
+  // the image runs on its own clock from when it loads, and keeps it for as long as something holds it: a sheep is found by that, not by the time of day
+  if (globalThis.Image && v.flock.length) { s.pic = new Image(); s.pic.onload = () => { const t0 = performance.now(); s.clock = () => clock + (performance.now() - t0) / 1000; }; s.pic.src = s.base; }
   cache.set(key, s);
   if (cache.size > 8) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'floor', 'night', 'rise', 'lift'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
   return s;
@@ -165,7 +168,22 @@ export function footing(ops, epic) {
   let n = 0; while (n < ops.length && (flat(ops[n]) || n && ops[n].st === 'sh' && !ops[n].m)) n++;
   return n;
 }
-export function live(v, sel, fx, px = 1) { // px: screen pixels to a map unit
+// that corner drawn again. all(by): the drawing, by() giving what of some shapes reaches into it
+function corner(v, [x, y, w, h], px, clock, all) {
+  const near = [x - 6, y - 6, x + w + 6, y + h + 6], lp = v.posts, by = ops => opsSvg(ops.filter(o => typeof o.d !== 'string' || !o.d || o.st === 'raw' || meets(near, boxOf(o, o.d))));
+  // the clip sits on whole pixels: anywhere else it softens the edge of each layer by itself, and a hairline of what is under the clouds shows through. It overlaps the hole by a pixel even zoomed right out
+  const snap = n => Math.round(n * px) / px, L = snap(x - 4), T = snap(y - 4);
+  return `<clipPath id="patch"><rect x="${L}" y="${T}" width="${snap(x + w + 4) - L}" height="${snap(y + h + 4) - T}"/></clipPath><g clip-path="url(#patch)" style="--clock:-${clock.toFixed(2)}s">${(v.env.match(/<style>[\s\S]*?<\/style>/g) || []).join('')}` +
+    `${all(by)}<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>${v.air}${v.over ? by(v.over.ops) : ''}</g>`;
+}
+// the sheep and where each is now; asked for less motion they stand where their walk begins
+export const flockAt = (v, clock) => v.flock.map(sheep => { const [x, y] = sheep.at(still() ? -sheep.late : clock); return { sheep, x, y }; });
+// a tapped sheep: the corner it is in, with what it does in place of its own drawing, so its walk and what stands before it stay as they are
+export function baa(v, { sheep, x, y }, n, px, clock) {
+  const { EWE } = KIT.env, act = EWE[n], hole = [x - 46, y - 46, 92, 64].map(Math.round), one = `<g class="ewe">${still() ? EWE.still : act.art}</g>`;
+  return { hole, act, art: corner(v, hole, px, clock, by => by(v.ops).split(sheep.body).join(one)) };
+}
+export function live(v, sel, fx, px = 1, clock = dayClock()) { // px: screen pixels to a map unit; clock: the image's
   const P = v.parts[sel];
   if (!P) return { art: '', ring: '', hole: null };
   const t = v.depth[P.at], foot = `transform-origin:${t.x}px ${t.y + 8}px`, sad = SAD.includes(fx), rest = fx === '', own = plain(P.ops), b = bounds(P.ops), base = footing(P.ops, sel[0] === 'e');
@@ -175,14 +193,9 @@ export function live(v, sel, fx, px = 1) { // px: screen pixels to a map unit
     const act = mine ? staged(mine[fx], t.x, t.y, q ? q.n >= 15 ? 4 : q.n >= 10 ? 3 : q.n >= 5 ? 2 : 1 : 4, P.ops, P.holes) : null;
     moves = act ? act.moves : sad ? {} : ALL;
     hole = [b[0] - 50, b[1] - 55, b[2] - b[0] + 130, b[3] - b[1] + 75].map(Math.round);
-    const [x, y, w, h] = hole, near = [x - 6, y - 6, x + w + 6, y + h + 6], n0 = v.ops.indexOf(P.ops[0]), n1 = v.ops.indexOf(P.ops[P.ops.length - 1]) + 1, lp = v.posts;
-    const by = ops => opsSvg(ops.filter(o => typeof o.d !== 'string' || !o.d || o.st === 'raw' || meets(near, boxOf(o, o.d)))), shots = P.ops.filter(o => o.m && o.m.shot && moves[o.m.k]).map(o => thrown(o.m.shot)).join('');
+    const n0 = v.ops.indexOf(P.ops[0]), n1 = v.ops.indexOf(P.ops[P.ops.length - 1]) + 1, shots = P.ops.filter(o => o.m && o.m.shot && moves[o.m.k]).map(o => thrown(o.m.shot)).join('');
     const body = P.ops.map(o => o.st === 'raw' ? { ...o, d: renamed(o.d) } : o);
-    // the clip sits on whole pixels: anywhere else it softens the edge of each layer by itself, and a hairline of what is under the clouds shows through. It overlaps the hole by a pixel even zoomed right out
-    const snap = n => Math.round(n * px) / px, L = snap(x - 4), T = snap(y - 4);
-    art = `${act ? `<style>${act.css}</style>` : ''}<clipPath id="patch"><rect x="${L}" y="${T}" width="${snap(x + w + 4) - L}" height="${snap(y + h + 4) - T}"/></clipPath><g clip-path="url(#patch)" style="--clock:-${(Date.now() / 1000 % 86400).toFixed(2)}s">${(v.env.match(/<style>[\s\S]*?<\/style>/g) || []).join('')}` +
-      `${by(v.ops.slice(0, n0))}${opsSvg(P.ops.slice(0, base))}<g class="inplace">${opsSvg(P.ops.slice(base))}</g>${by(v.ops.slice(n1))}` +
-      `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>${v.air}${v.over ? by(v.over.ops) : ''}</g>` +
+    art = `${act ? `<style>${act.css}</style>` : ''}${corner(v, hole, px, clock, by => `${by(v.ops.slice(0, n0))}${opsSvg(P.ops.slice(0, base))}<g class="inplace">${opsSvg(P.ops.slice(base))}</g>${by(v.ops.slice(n1))}`)}` +
       `<g class="infront">${act ? act.back : ''}<g class="b-${sad ? fx : 'nudge'}" style="${foot}">${parts(body.slice(base), moves)}${act ? act.front : ''}</g>${shots}${fx === 'dust' ? dust(Math.round((b[0] + b[2]) / 2), Math.round(b[1] + 12)) : ''}</g>`;
   }
   const line = own.map(shape).join('');

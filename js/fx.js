@@ -4,6 +4,12 @@ export function vary(key, n, rnd = Math.random) { // 0..n-1
   const w = was[key], i = w === undefined ? Math.floor(rnd() * n) : (w + 1 + Math.floor(rnd() * (n - 1))) % n;
   return was[key] = i;
 }
+const packs = {};
+export function deal(key, n, rnd = Math.random) { // 0..n-1, each once in a shuffled round before any comes again
+  const p = packs[key] = packs[key] || { left: [], last: -1 };
+  if (!p.left.length) { p.left = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i; i--) { const j = Math.floor(rnd() * (i + 1)); [p.left[i], p.left[j]] = [p.left[j], p.left[i]]; } if (p.left[n - 1] === p.last) p.left.unshift(p.left.pop()); }
+  return p.last = p.left.pop();
+}
 export const SAD = ['creak', 'dust', 'sag'];
 // what a tapped building plays: one of its own n acts (art/acts.js) by number, or, damaged, one of the sad ones
 export const pick = (id, n, worn, rnd) => worn ? SAD[vary(id + ' worn', 3, rnd)] : vary(id, n, rnd);

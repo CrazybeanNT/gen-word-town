@@ -9,7 +9,12 @@ export const SOUNDS = {
   tok: { over: 2.7, notes: [[330, 0, 0.075, 0.2]] },
   right: { over: 4, notes: [[784, 0, 0.2, 0.15], [1047, 0.09, 0.28, 0.16]] },
   wrong: { over: 2, notes: [[262, 0, 0.3, 0.16]] },
-  build: { over: 4, notes: [[523, 0, 0.2, 0.12], [659, 0.055, 0.2, 0.12], [784, 0.11, 0.22, 0.12], [1047, 0.165, 0.28, 0.15]] }
+  build: { over: 4, notes: [[523, 0, 0.2, 0.12], [659, 0.055, 0.2, 0.12], [784, 0.11, 0.22, 0.12], [1047, 0.165, 0.28, 0.15]] },
+  // a tapped sheep: a bleat, a puff of wool, over and back up, a mouthful and a trot
+  baa: { over: 2, notes: [0, 1, 2, 3, 4, 5, 6].map(i => [440 - i * 9, 0.1 + i * 0.055, 0.09, 0.13 - i * 0.012]) },
+  poof: { over: 1.5, notes: [[165, 0, 0.12, 0.2], [880, 0.09, 0.1, 0.06], [1175, 0.16, 0.1, 0.05], [988, 0.25, 0.12, 0.04]] },
+  roll: { over: 2, notes: [[392, 0.05, 0.12, 0.12], [330, 0.16, 0.12, 0.12], [262, 0.28, 0.16, 0.14], [330, 0.98, 0.1, 0.1], [440, 1.08, 0.16, 0.12]] },
+  munch: { over: 2.7, notes: [0.14, 0.25, 0.36, 0.47].map(t => [220, t, 0.05, 0.14]).concat([0.66, 0.8, 0.93, 1.07, 1.2, 1.36].map((t, i) => [i % 2 ? 415 : 370, t, 0.05, 0.09])) }
 };
 // draws a sound into an audio context (the phone's, or an offline one) and returns its volume knob
 export function draw(ac, kind, t, tune = 1) {

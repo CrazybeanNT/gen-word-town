@@ -1038,7 +1038,9 @@ function hamlet(st) {
     }))); if (PATHS.size > 80) PATHS.delete(PATHS.keys().next().value); }
     env += got.svg; got.ways.forEach(function (w) { ways.push(w); });
   });
+  var flock = [];
   folds.forEach(function (F) {
+    var E = ENVS[AREAS[F.a].land], barn = plots.filter(function (p) { return p.a === F.a && p.group === E.fold; })[0];
     var c = F.c, near = plots.filter(function (p) { return p.n && Math.abs(p.x - c[0]) < 240 && Math.abs(p.y - c[1]) < 240; }), e = epics.filter(function (q) { return q.a === F.a; })[0];
     function clear(x, y) { // may a sheep stand here: off the standing buildings, the fog and the lamp posts, and not over a sign
       return !near.some(function (p) {
@@ -1050,8 +1052,9 @@ function hamlet(st) {
     }
     function shown(x, y) { return !near.some(function (p) { return p.y > y && [-9, 0, 9].some(function (d) { return onG(p.paint, x + d, y - 3) || onG(p.paint, x + d, y - 10); }); }); }
     var key = JSON.stringify([F.a, F.ys, open.slice(0, done + 1), e, near.map(function (p) { return [p.id, p.n, p.worn, p.girth, p.sign && p.sign.box]; })]), walk = WALKS.get(key);
-    if (!walk) { WALKS.set(key, walk = ENVS[AREAS[F.a].land].flock(c, F.a, clear, shown, F.ys)); if (WALKS.size > 8) WALKS.delete(WALKS.keys().next().value); }
-    env += walk.css; walk.layers.forEach(function (d, i) { F.layers[i].d = d || ''; });
+    if (!walk) { WALKS.set(key, walk = E.flock(c, F.a, clear, shown, F.ys, [5, 10, 15].filter(function (n) { return barn && barn.n >= n; }).length)); // one more for each new look of the barn after its first
+      if (WALKS.size > 8) WALKS.delete(WALKS.keys().next().value); }
+    flock = walk.sheep; env += walk.css; walk.layers.forEach(function (d, i) { F.layers[i].d = d || ''; });
   });
   plots.forEach(function (p) {
     var r = p.paint, i, b = [p.x - 10, p.y - 12, p.x + 10, p.y + 4], x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
@@ -1066,7 +1069,7 @@ function hamlet(st) {
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= 20 * (isle + 1);
   function nz(s) { return s || 'M0 0'; }
-  return { env: Object.keys(css).join('') + env, air: air, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, ways: ways, posts: lp, land: land, ripple: ripple, clouds: clouds,
+  return { env: Object.keys(css).join('') + env, air: air, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, ways: ways, posts: lp, land: land, ripple: ripple, clouds: clouds, flock: flock,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all, isle: isle, vb: VB };
 }
 function SOLID(st) { return st !== 'sh' && st !== 'ln' && st !== 'lb' && st !== 'clip' && st !== 'end' && st !== 'raw'; }
@@ -2707,7 +2710,8 @@ var ENVS = (function () {
   };
   // n sheep wander the whole area on closed walks, each its own way round, stopping to graze. clear(x, y): may one stand here; shown(x, y): would it be seen;
   // ys: the depths of what stands there, so a sheep has one copy per layer it walks through and only the right one shows. CSS only, so the map can stand them still
-  function flock(c, a, n, props, clear, shown, ys) {
+  // the first n share a walk's length; more join one by one on walks of that length, so those already there keep their ways
+  function flock(c, a, n, more, props, clear, shown, ys) {
     var V = 7, G = 25, M = 2 * G + 1, ok = [], xy = [], spots = [], css = '', layers = [], best = null, i, j, k;
     function dist(p, q) { var x = p[0] - q[0], y = p[1] - q[1]; return Math.sqrt(x * x + y * y); }
     function open(x, y) {
@@ -2727,11 +2731,11 @@ var ENVS = (function () {
       return from;
     }
     function straight(p, q) { for (var L = dist(p, q), t = 2; t < L; t += 2) { var x = (p[0] + (q[0] - p[0]) * t / L - c[0]) / DX, y = (p[1] + (q[1] - p[1]) * t / L - c[1]) / DY; if (!ok[Math.round((x + y) * 10 + G) * M + Math.round((y - x) * 10 + G)]) return false; } return true; }
-    function walk(start, seed, apart) { // apart: each keeps to its own end
+    function walk(start, seed, apart, stops) { // apart: each keeps to its own end
       var near = spots.map(function (t) { return dist(xy[t], xy[start]); }), pts = [], cur = start, s = 0, i, j; // near: from each spot to the closest stop so far
       do {
         var from = reach(cur), to = start, top = 0;
-        if (s++ < 12) spots.forEach(function (t, k) { // on to somewhere new, not too far off
+        if (s++ < (stops == null ? 12 : stops)) spots.forEach(function (t, k) { // on to somewhere new, not too far off
           if (from[t] == null || near[k] < 10 || apart && starts.some(function (o) { return dist(xy[o], xy[t]) < dist(xy[start], xy[t]); })) return;
           var w = 40 + Math.min(near[k], 80) * (0.5 + hash(k + seed, s)) - dist(xy[cur], xy[t]) * 0.35;
           if (w > top) { top = w; to = t; }
@@ -2755,28 +2759,43 @@ var ENVS = (function () {
     function where(P, t) { for (var k = P.length - 1; P[k].t > t; k--); var p = P[k], q = P[(k + 1) % P.length], f = p.len ? Math.max(0, t - p.t - p.g) / p.len : 0; return [p.x + (q.x - p.x) * f, p.y + (q.y - p.y) * f]; }
     // the fold may be cut in parts by buildings and fog: the first starts in the largest, the next as far off as it can in any part worth walking
     var part = {}, starts = []; spots.forEach(function (s) { if (part[s]) return; var f = reach(s), in_ = spots.filter(function (t) { return f[t] != null; }); in_.forEach(function (t) { part[t] = in_.length; }); });
-    if (!spots.length) return { css: '', layers: [] };
+    if (!spots.length) return { css: '', layers: [], sheep: [] };
     var big = Math.max.apply(null, spots.map(function (s) { return part[s]; })), home = spots.filter(function (s) { return part[s] > big / 3; });
-    for (i = 0; i < n; i++) starts.push(home.reduce(function (b, s) { var v = starts.length ? Math.min.apply(null, starts.map(function (o) { return dist(xy[o], xy[s]); })) : part[s] + hash(s, 5); return v > b[1] ? [s, v] : b; }, [home[0], -1])[0]);
+    function far(luck) { return home.reduce(function (b, s) { var v = starts.length ? Math.min.apply(null, starts.map(function (o) { return dist(xy[o], xy[s]); })) + (luck ? luck(s) : 0) : part[s] + hash(s, 5); return v > b[1] ? [s, v] : b; }, [home[0], -1])[0]; }
+    function track(P, T) { time(P, T); P.late = 0; for (var t = 0, w = []; t < T; t += 0.5) w.push(where(P, t)); return w; }
+    function settle(P, mine, others) { // sets off when that keeps it furthest from the others: returns its track from there, and how near they ever come
+      var top = -1;
+      for (var late = 0; late < mine.length; late += 6) {
+        var g = 1e9; others.forEach(function (o) { for (var t = 0; g > top && t < o.length; t++) g = Math.min(g, dist(o[t], mine[(t + late) % mine.length])); });
+        if (g > top) { top = g; P.late = late / 2; }
+      }
+      return { seen: mine.slice(P.late * 2).concat(mine.slice(0, P.late * 2)), gap: top };
+    }
+    for (i = 0; i < n; i++) starts.push(far());
     for (k = 0; k < 13 && !(best && best.gap > 17 - k * 1.3); k++) { // all take the same time round, so how near two ever come is known: each sets off when that keeps it furthest from the ones before
       var W = starts.map(function (s, i) { return time(walk(s, k * 10 + i, k > 9)); }), T = Math.max.apply(null, W.map(function (P) { return P.T; })), gap = 1e9;
-      var seen = W.map(function (P) { time(P, T); P.late = 0; for (var t = 0, w = []; t < T; t += 0.5) w.push(where(P, t)); return w; });
-      for (i = 1; i < n; i++) {
-        var top = -1;
-        for (var late = 0; late < seen[i].length; late += 6) {
-          var g = 1e9; for (j = 0; j < i; j++) seen[j].forEach(function (p, t) { g = Math.min(g, dist(p, seen[i][(t + late) % seen[i].length])); });
-          if (g > top) { top = g; W[i].late = late / 2; }
-        }
-        seen[i] = seen[i].slice(W[i].late * 2).concat(seen[i].slice(0, W[i].late * 2)); gap = Math.min(gap, top);
+      var seen = W.map(function (P) { return track(P, T); });
+      for (i = 1; i < n; i++) { var s = settle(W[i], seen[i], seen.slice(0, i)); seen[i] = s.seen; gap = Math.min(gap, s.gap); }
+      if (!best || gap > best.gap) best = { W: W, T: T, gap: gap, seen: seen };
+    }
+    for (i = n; i < n + more; i++) { // one that finds no long way clear of the rest keeps to a shorter one on ground they leave alone, at worst standing there
+      var join = null, calm = null;
+      for (k = 0; k < 16 && !(join && join.gap > 15 - k * 0.4); k++) {
+        if (k === 8) calm = spots.map(function (s) { return [best.seen.reduce(function (m, w) { for (var t = 0; t < w.length; t += 3) m = Math.min(m, dist(w[t], xy[s])); return m; }, 1e9), s]; }).sort(function (p, q) { return q[0] - p[0]; });
+        var st = calm ? calm[Math.min((k - 8) % 3 * 4, calm.length - 1)][1] : far(k && function (s) { return hash(s, k + i) * 12 * k; });
+        var P = time(walk(st, k * 10 + i, false, calm ? [3, 2, 1, 1, 1, 1, 0, 0][k - 8] : 7 - Math.floor(k / 2)));
+        if (P.T > best.T) continue;
+        var got = settle(P, track(P, best.T), best.seen);
+        if (!join || got.gap > join.gap) join = { P: P, st: st, seen: got.seen, gap: got.gap };
       }
-      if (!best || gap > best.gap) best = { W: W, T: T, gap: gap };
+      starts.push(join.st); best.W.push(join.P); best.seen.push(join.seen);
     }
     function keys(name, list, how, late) {
       css += '@keyframes ' + name + '{' + list.map(function (f) { return +(f[0] / best.T * 100).toFixed(3) + '%{transform:' + f[1] + '}'; }).join('') + '100%{transform:' + list[0][1] + '}}.' + name + '{animation:' + name + ' ' + n1(best.T) + 's ' + how + ' calc(var(--clock,0s) - ' + late + 's) infinite}';
     }
     function layer(y) { for (var i = 0; i < ys.length && ys[i] <= y; i++); return i; }
-    best.W.forEach(function (P, n) {
-      var id = 'fl' + a + '_' + n, pos = [], head = [], go = [], rest = [], on = [];
+    var sheep = best.W.map(function (P, n) {
+      var id = 'fl' + a + '_' + n, body = ewe(id), pos = [], head = [], go = [], rest = [], on = [];
       P.forEach(function (p, k) {
         var q = P[(k + 1) % P.length], t = p.t, xy = 'translate(' + n1(p.x) + 'px,' + n1(p.y) + 'px) scaleX(', cross = [0];
         pos.push([t, xy + p.was + ')']);
@@ -2789,14 +2808,51 @@ var ENVS = (function () {
       keys(id + 'p', pos, 'linear', P.late); keys(id + 'h', head, 'linear', P.late); keys(id + 'w', go, 'step-end', P.late); keys(id + 's', rest, 'step-end', P.late);
       on.map(function (o) { return o[1]; }).filter(function (l, i, all) { return all.indexOf(l) === i; }).forEach(function (l) {
         keys(id + 'z' + l, on.filter(function (o, i) { return !i || (o[1] === l) !== (on[i - 1][1] === l); }).map(function (o) { return [o[0], o[1] === l ? 'none' : 'scale(0)']; }), 'step-end', P.late);
-        layers[l] = (layers[l] || '') + '<g class="' + id + 'z' + l + '"' + (on[0][1] === l ? '' : ' transform="scale(0)"') + '><g class="' + id + 'p" transform="translate(' + n1(P[0].x) + ' ' + n1(P[0].y) + ')">' +
-          '<ellipse rx="6" ry="1.8" fill="' + INK + '" fill-opacity="0.16" stroke="none"/><g transform="translate(0 -3.6)" stroke-width="1.6"><path class="' + id + 's" d="M-4 0v3.6M-1.6 0v3.6M2 0v3.6M4.2 0v3.6"/>' +
-          '<g class="' + id + 'w" transform="scale(0)"><path class="flstep" d="M-4 0v3.6M2 0v3.6"/><path class="flstep" style="animation-direction:alternate-reverse" d="M-1.6 0v3.6M4.2 0v3.6"/></g></g>' +
-          '<ellipse cy="-7" rx="6.5" ry="4.4" fill="' + PAPER + '" stroke-width="1.6"/><g class="' + id + 'h"><ellipse cx="6.4" cy="-8.2" rx="2.3" ry="2.8" fill="' + INK + '" stroke="none"/></g></g></g>';
+        layers[l] = (layers[l] || '') + '<g class="' + id + 'z' + l + '"' + (on[0][1] === l ? '' : ' transform="scale(0)"') + '><g class="' + id + 'p" transform="translate(' + n1(P[0].x) + ' ' + n1(P[0].y) + ')">' + body + '</g></g>';
       });
+      return { id: id, body: body, late: P.late, at: function (s) { var T = +n1(best.T); return where(P, (s + P.late) % T / T * best.T); } }; // at: where it is, by the walk's clock in seconds: rounds as long as the CSS has them, or a day's worth would drift
     });
-    return { css: '<style>@keyframes flstep{0%{transform:skewX(-24deg)}100%{transform:skewX(24deg)}}.flstep{animation:flstep .4s ease-in-out infinite alternate}' + css + '</style>', layers: layers };
+    return { css: '<style>@keyframes flstep{0%{transform:skewX(-24deg)}100%{transform:skewX(24deg)}}.flstep{animation:flstep .4s ease-in-out infinite alternate}' + css + '</style>', layers: layers, sheep: sheep };
   }
+  var SHADE = '<ellipse rx="6" ry="1.8" fill="' + INK + '" fill-opacity="0.16" stroke="none"/>', STAND = '<path d="M-4 0v3.6M-1.6 0v3.6M2 0v3.6M4.2 0v3.6"/>',
+    STEPS = '<path class="flstep" d="M-4 0v3.6M2 0v3.6"/><path class="flstep" style="animation-direction:alternate-reverse" d="M-1.6 0v3.6M4.2 0v3.6"/>',
+    WOOL = '<ellipse cy="-7" rx="6.5" ry="4.4" fill="' + PAPER + '" stroke-width="1.6"/>', FACE = '<ellipse cx="6.4" cy="-8.2" rx="2.3" ry="2.8" fill="' + INK + '" stroke="none"/>';
+  function legs(d) { return '<g transform="translate(0 -3.6)" stroke-width="1.6">' + d + '</g>'; }
+  function ewe(id) { // one that walks and grazes
+    return SHADE + legs('<g class="' + id + 's">' + STAND + '</g><g class="' + id + 'w" transform="scale(0)">' + STEPS + '</g>') + WOOL + '<g class="' + id + 'h">' + FACE + '</g>';
+  }
+  // what a tapped sheep does, drawn in its own place while its walk carries on under it: { say: its sound, ms, art }
+  var LOOK = '<g transform="translate(0.6 -2.6)">' + FACE + '<circle cx="7" cy="-8.8" r="0.8" fill="' + PAPER + '" stroke="none"/></g>', // head up
+    CRY = '<path d="M12.4 -14.6l3-2.4M13.4 -11.4h4M12.4 -8.4l3 2" stroke-width="1.6"/>',
+    FLUFF = '<path d="M-7.6 -3.4a3.6 3.6 0 0 1 -2.4 -5.4a3.8 3.8 0 0 1 4 -5.2a4.4 4.4 0 0 1 7 -1.6a4.2 4.2 0 0 1 6.4 2.6a3.7 3.7 0 0 1 2 5.6a3.6 3.6 0 0 1 -3 4a4.4 4.4 0 0 1 -6.4 1a4.6 4.6 0 0 1 -7.6 -1z" fill="' + PAPER + '" stroke-width="1.6"/>';
+  function eweAct(ms, say, css, art) {
+    var n = 'ewe-' + say; // .ewe-hop-a{0%{..}}: part a of the act, its frames
+    return { say: say, ms: ms, art: '<style>' + Object.keys(css).map(function (k) { return '@keyframes ' + n + '-' + k + '{' + css[k] + '}.' + n + '-' + k + '{animation:' + n + '-' + k + ' ' + ms + 'ms ease-in-out both}'; }).join('') + '</style>' + art(function (k, d, o) { return '<g class="' + n + '-' + k + '"' + (o ? ' style="transform-origin:' + o + '"' : '') + '>' + d + '</g>'; }) };
+  }
+  var TUFTS = [[-15, -11, -21, 1], [-8, -20, -13, -6], [3, -23, 5, -8], [13, -17, 19, -3], [-18, -3, -24, 6]];
+  var EWE = [
+    // two hops and a baa
+    eweAct(950, 'baa', { up: '0%,100%{transform:none}9%{transform:scale(1.12,.8)}28%{transform:translateY(-15px) scale(.94,1.08)}46%{transform:scale(1.14,.8)}66%{transform:translateY(-8px)}84%{transform:scale(1.08,.88)}',
+      sh: '0%,9%,46%,84%,100%{transform:none}28%{transform:scale(.6)}66%{transform:scale(.78)}', kick: '0%,9%,46%,84%,100%{transform:none}28%{transform:scale(1.5,.8)}66%{transform:scale(1.3,.9)}',
+      cry: '0%,12%{transform:scale(0)}24%,60%{transform:none}42%{transform:scale(.8)}74%,100%{transform:scale(0)}' },
+    function (g) { return g('sh', SHADE) + g('up', g('kick', legs(STAND), '0 -3.6px') + WOOL + LOOK + g('cry', CRY, '9px -11px')); }),
+    // startled: all its wool stands on end and some flies off
+    eweAct(1150, 'poof', Object.assign({ up: '0%,34%,100%{transform:none}14%{transform:translateY(-7px)}', fat: '0%{transform:scale(.8)}12%{transform:scale(1.4)}20%{transform:scale(1.22)}26%{transform:scale(1.34)}60%{transform:scale(1.26)}82%{transform:scale(.8,.7)}83%,100%{transform:scale(0)}',
+      shake: '0%,28%,64%,100%{transform:none}34%,46%,58%{transform:translateX(-1.2px)}40%,52%{transform:translateX(1.2px)}' }, TUFTS.reduce(function (o, t, i) {
+      o['t' + i] = '0%,6%{transform:translate(0,-8px) scale(0)}30%{transform:translate(' + t[0] + 'px,' + t[1] + 'px) scale(1.1);animation-timing-function:ease-in}72%{transform:translate(' + t[2] + 'px,' + t[3] + 'px)}88%,100%{transform:translate(' + t[2] + 'px,' + (t[3] + 2) + 'px) scale(0)}'; return o; }, {})),
+    function (g) { return SHADE + g('up', g('shake', legs(STAND) + WOOL + g('fat', FLUFF, '0 -7px') + LOOK)) + TUFTS.map(function (t, i) { return g('t' + i, '<path d="M-2.6 1a1.9 1.9 0 0 1 .8 -3a2.2 2.2 0 0 1 3.8 .4a1.7 1.7 0 0 1 -.2 3z" fill="' + PAPER + '" stroke-width="1.3"/>'); }).join(''); }),
+    // over on its back, legs in the air, and up again
+    eweAct(1400, 'roll', { turn: '0%{transform:none}7%{transform:rotate(-14deg)}28%{transform:translateY(2.6px) rotate(180deg)}38%{transform:translateY(2.6px) rotate(166deg)}48%{transform:translateY(2.6px) rotate(194deg)}58%{transform:translateY(2.6px) rotate(170deg)}66%{transform:translateY(2.6px) rotate(180deg)}86%{transform:rotate(372deg)}94%,100%{transform:rotate(360deg)}',
+      a: '0%,28%,68%,100%{transform:none}36%,52%{transform:skewX(-32deg)}44%,60%{transform:skewX(32deg)}', b: '0%,28%,68%,100%{transform:none}36%,52%{transform:skewX(32deg)}44%,60%{transform:skewX(-32deg)}' },
+    function (g) { return SHADE + g('turn', legs(g('a', '<path d="M-4 0v3.6M2 0v3.6"/>') + g('b', '<path d="M-1.6 0v3.6M4.2 0v3.6"/>')) + WOOL + FACE, '0 -7px'); }),
+    // looks up with its mouth full, chews, then trots round in a circle
+    eweAct(1500, 'munch', { head: '0%{transform:translate(.2px,5px)}10%,17%,24%,31%,38%,100%{transform:none}13.5%,20.5%,27.5%,34.5%{transform:translate(.5px,1.6px)}', grass: '0%,24%{transform:none}38%,100%{transform:scale(0)}',
+      still: '0%,40%{transform:none}40.1%,97%{transform:scale(0)}97.1%,100%{transform:none}', trot: '0%,40%{transform:scale(0)}40.1%,97%{transform:none}97.1%,100%{transform:scale(0)}',
+      way: '0%,40%{transform:none;animation-timing-function:ease-out}54%{transform:translate(13px,-3.5px);animation-timing-function:ease-in}69%{transform:translate(0,-7px);animation-timing-function:ease-out}84%{transform:translate(-13px,-3.5px);animation-timing-function:ease-in}97%,100%{transform:none}',
+      face: '0%,52%{transform:none}56%,82%{transform:scaleX(-1)}86%,100%{transform:none}', bob: '0%,40%,49%,58%,67%,76%,85%,97%,100%{transform:none}44%,53%,62%,71%,80%,91%{transform:translateY(-2.4px)}' },
+    function (g) { return g('way', g('face', SHADE + g('bob', legs(g('still', STAND) + g('trot', STEPS)) + WOOL + g('head', LOOK + g('grass', '<path d="M9.6 -9.6q3 0 3.6 3M9.6 -9.6q3.4 -1.6 5 .4M9.6 -9.6q1 1.6 .8 4" stroke="' + TREE + '" stroke-width="1.5"/>', '9.6px -9.6px'))))); })
+  ];
+  EWE.still = SHADE + legs(STAND) + WOOL + LOOK + CRY; // for whoever asked for less motion
   // beads: SVG drawn at the origin; animateMotion carries it along the feature
   var B = {
     crate: function (i) { return '<rect x="-5" y="-5" width="10" height="10" fill="' + [RED, BLUE, YELLOW, PAPER][i % 4] + '"/>'; },
@@ -3002,7 +3058,7 @@ var ENVS = (function () {
         return s + '</g>';
       },
       air: function () { return ''; },
-      flock: o.flock ? function (c, a, clear, shown, ys) { return flock(c, a, o.flock, o.props, clear, shown, ys); } : null,
+      flock: o.flock ? function (c, a, clear, shown, ys, more) { return flock(c, a, o.flock, more, o.props, clear, shown, ys); } : null, fold: o.fold,
       things: function (c, thing, nb, ship) {
         function at(q, fn) { var p = sp(c, q[0], q[1]); thing(p[0], p[1], fn); }
         (o.props || []).forEach(function (p) {
@@ -3041,12 +3097,12 @@ var ENVS = (function () {
   var BROOK = [[INK, 16], ['#2E4F4A', 12], ['#3C6A60', 6]];
   // props sit where the feature leaves room ('I' frees v = 0, '-' frees u = 0), never on a link;
   // (0.9, 0) stays clear for the secret lots
-  KIT.env = { make: make, P: P, B: B, LINES: LINES, E: E, BUTT: BUTT, square: square, sp: sp, smooth: smooth, fire: fire, gate: gate, FOOT: FOOT, BROOK: BROOK, STONE_PATH: STONE_PATH, LANE_GREEN: LANE_GREEN, WAR: WAR };
+  KIT.env = { make: make, P: P, B: B, LINES: LINES, E: E, BUTT: BUTT, square: square, sp: sp, smooth: smooth, fire: fire, gate: gate, FOOT: FOOT, BROOK: BROOK, STONE_PATH: STONE_PATH, LANE_GREEN: LANE_GREEN, WAR: WAR, EWE: EWE };
   return {
     river: RIVER,
     green: make({ ground: GRASS, speck: '#7DBB52', fringe: [TREE, 1], shape: '-', layers: [[INK, 30], ['#CFA36A', 26], ['#DDB884', 12]], hub: [0, 0, 34, 15],
       spur: { 'v-': { p: [[0, -E], [-0.04, -1.08], [-0.18, -0.88]], layers: FOOT }, 'v+': { p: [[0, E], [0.04, 1.0], [-0.04, 0.72], [0, 0.42]], layers: FOOT } },
-      flock: 2,
+      flock: 2, fold: 'grex',
       props: [[0.22, 0.62, 'hay'], [-0.26, 0.95, 'tree'], [1.12, -0.6, 'tree'], [0, 1.1, 'fence', 'v+'], [0, 1.1, 'fenceo', '+v+']] }),
     wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']], coast: { 'v+': PAPER }, pier: { 'v+': 1 },
       spur: { 'u+': { p: [[E, 0], [0.6, 0], [0.15, 0]], under: true, layers: [[INK, 30, BUTT], ['#CFA36A', 26, BUTT], ['#DDB884', 12, BUTT]] } }, // the farm's own path, carried on under the boardwalk, whose edge ends it
