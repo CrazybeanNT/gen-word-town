@@ -962,6 +962,11 @@ function hamlet(st) {
     F.ys.concat(1e9).forEach(function (y, i) { var o = { st: 'raw', d: '' }; F.layers.push(o); things.push({ y: y === 1e9 ? F.ys[i - 1] + 0.01 : y - 0.01, fold: o }); });
     folds.push(F);
   });
+  var gaps = null; // the same for the villagers, over the whole side (st.folk: whose turn it is to be out; without it nobody is)
+  if (st.folk != null) {
+    gaps = { ys: things.map(function (t) { return t.fold ? null : t.y; }).filter(function (y) { return y != null; }).sort(function (p, q) { return p - q; }).filter(function (y, i, all) { return !i || y - all[i - 1] > 0.005; }), ops: [] };
+    gaps.ys.concat(1e9).forEach(function (y) { var o = { st: 'raw', d: '', folk: 1 }; gaps.ops.push(o); things.push({ y: y - 0.01, fold: o }); });
+  }
   things.sort(function (a, b) { return a.y - b.y; });
   var ops = [];
   var drawn = [];
@@ -974,7 +979,7 @@ function hamlet(st) {
     var mine = ops.slice(n0), pid = t.own ? t.own.id : t.part;
     if (pid && mine.length) parts[pid] = { ops: mine, at: depth.length, holes: g.holes || [] };
     if (!t.fog) drawn.push({ own: t.own ? plots.indexOf(t.own) : -1, ops: mine }); // the fog grid has the clouds
-    if (t.own) { t.own.paint = paintGrid(mine); t.own.girth = girthOf(mine, t.x, t.y); t.own.end = ops.length; t.own.holes = g.holes; t.own.boxes = g.boxes; t.own.cyls = g.cyls; t.own.di = depth.length; }
+    if (t.own) { t.own.mine = mine; t.own.paint = paintGrid(mine); t.own.girth = girthOf(mine, t.x, t.y); t.own.end = ops.length; t.own.holes = g.holes; t.own.boxes = g.boxes; t.own.cyls = g.cyls; t.own.di = depth.length; }
     for (var j = n0; j < ops.length; j++) if (SOLID(ops[j].st)) body += ops[j].d;
     depth.push({ x: t.x, y: t.y, lit: g.lit, body: body });
     if (t.own) t.own.body = body;
@@ -1053,6 +1058,13 @@ function hamlet(st) {
       if (WALKS.size > 8) WALKS.delete(WALKS.keys().next().value); }
     flock = walk.sheep; env += walk.css; walk.layers.forEach(function (d, i) { F.layers[i].d = d || ''; });
   });
+  var kept = gaps && !st.housed && plots.map(function (p) { return Object.assign({}, p); });
+  // the walks take a while to work out, so they are left to the caller: run people to its end and folk, env and the empty shapes among ops are filled in. It hands them back too: as st.housed they save working them out again
+  function house(out) { town.env = out.css + town.env; town.folk = out.who; out.layers.forEach(function (d, i) { gaps.ops[i].d = d || ''; }); return out; }
+  function* settleIn() {
+    var out = yield* folkOut({ turn: st.folk, born: st.born, cap: st.cap, plots: kept, epics: epics, secrets: secrets, clouds: clouds, lp: lp, ways: ways, env: env + links, mid: mid, sides: sides, depth: depth, ys: gaps.ys });
+    return out && house(out);
+  }
   plots.forEach(function (p) {
     var r = p.paint, i, b = [p.x - 10, p.y - 12, p.x + 10, p.y + 4], x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (i = 0; r && i < r.bits.length; i++) if (r.bits[i]) { var x = r.x0 + (i % r.w) * r.S, y = r.y0 + Math.floor(i / r.w) * r.S; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
@@ -1062,12 +1074,14 @@ function hamlet(st) {
       var q = s.p, k, j, a = 0; for (k = 0, j = q.length - 1; k < q.length; j = k++) a += (q[j][0] - q[k][0]) * (q[j][1] + q[k][1]);
       return 'M' + (a < 0 ? q.slice().reverse() : q).map(function (v) { return n1(v[0]) + ' ' + n1(v[1]); }).join('L') + 'z';
     }).join('');
-    delete p.paint; delete p.girth; delete p.end; delete p.di; delete p.holes; delete p.boxes; delete p.cyls; delete p.risen; delete p.rops;
+    delete p.mine; delete p.paint; delete p.girth; delete p.end; delete p.di; delete p.holes; delete p.boxes; delete p.cyls; delete p.risen; delete p.rops;
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= 20 * (isle + 1);
   function nz(s) { return s || 'M0 0'; }
-  return { env: Object.keys(css).join('') + env, air: air, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, ways: ways, posts: lp, land: land, ripple: ripple, clouds: clouds, flock: flock,
+  var town = { env: Object.keys(css).join('') + env, air: air, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, ways: ways, folk: [], people: gaps && settleIn(), posts: lp, land: land, ripple: ripple, clouds: clouds, flock: flock,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all, isle: isle, vb: VB };
+  if (gaps && st.housed) { house(st.housed); town.people = null; }
+  return town;
 }
 function SOLID(st) { return st !== 'sh' && st !== 'ln' && st !== 'lb' && st !== 'clip' && st !== 'end' && st !== 'raw'; }
 function sty(st) {

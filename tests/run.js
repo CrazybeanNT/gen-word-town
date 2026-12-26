@@ -1078,6 +1078,39 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const few = walk(0), all = walk(3); assert.deepStrictEqual([few.sheep.length, all.sheep.length], [2, 5]);
     for (const id of ['fl0_0', 'fl0_1']) assert.strictEqual(css(few, id), css(all, id));
   });
+  test('villagers: one per full, sound building, up to the cap and shared out; they keep off buildings, their fences and animals, signs, fog, sheep and each other, from the door step on, pass rightly in front and behind, and a redraw keeps their way', () => {
+    const sign = allSigns('10'), bad = new Set(), inside = Art.inside, at = (o, t) => { t = (t + o.late) % o.T; const k = Math.max(0, o.F.findIndex((f, i) => i && f[0] > t) - 1), a = o.F[k], b = o.F[k + 1]; if (!a[3] && !b[3]) return null; const f = b[0] > a[0] ? Math.min(1, (t - a[0]) / (b[0] - a[0])) : 0; return [a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f, o.gaps.filter(g => g[0] <= t).pop()[1]]; };
+    const all = v => { for (const _ of v.people); return v; }, draw = (n, more) => all(Art.hamlet(Object.assign({ done: n - 1, cur: [20, 20, 20, 20, 20], sign, folk: 0 }, more)));
+    assert.ok(!Art.hamlet({ done: 1, cur: [20, 20, 20, 20, 20], sign }).folk.length && !all(Art.hamlet({ done: 0, cur: [10, 15, 19, 5, 0], sign, folk: 0 })).folk.length, 'nobody before a building is full');
+    assert.ok(!draw(1, { worn: { '0-0': 1 } }).folk.some(f => f.id === '0-0'), 'a cracked building keeps its villager in');
+    assert.strictEqual(draw(2).env, draw(2).env);
+    const st0 = openAll(store.blank()); st0.open = [0, 1]; st0.areasDone = 1; masterAll(st0, areaWords(0).concat(areaWords(1).filter(w => w.group !== data.areas[1][2])));
+    Mp.scene(st0, data, T); masterAll(st0, data.byGroup[data.areas[1][2]]);
+    const v1 = all(Mp.scene(st0, data, T).halves[0].v), one = v1.folk.find(f => f.id === '1-2'), when = one.out - (Date.now() / 1000 % 86400 + one.late) % one.T; assert.ok(when > 0 && when < 14, 'a newcomer is first due out of its door just after the first look at its full building: ' + when);
+    const born = draw(20, { born: ['7-3', 0] }).folk; assert.ok(born.some(f => f.id === '7-3'), 'a newcomer is among those out');
+    assert.ok(new Set(born.map(f => f.id.split('-')[0])).size >= 18, 'shared between the areas');
+    for (const n of [1, 2, 3, 6, 20]) {
+      const v = draw(n), W = v.folk, fail = w => bad.add(n + ' areas: ' + w), P = v.depth.map(d => ({ y: d.y, x: d.x, S: Art.shapes(d.body).map(s => s.p) })), gaps = v.ops.filter(o => o.folk), sheepT = 250;
+      const yard = Object.fromEntries(v.plots.filter(q => v.parts[q.id]).map(q => { const ops = v.parts[q.id].ops, sign = 3; return [q.id, ops.slice(Mp.footing(ops), ops.length - sign).filter(o => typeof o.d === 'string' && o.st !== 'raw' && o.st !== 'sh').flatMap(o => Art.shapes(o.d).map(s => ({ p: s.p, line: o.st === 'ln' || o.st === 'lb' })))]; }));
+      const seg = (p, x, y) => p.some((a, k) => { const b = p[k + 1]; if (!b) return false; const X = b[0] - a[0], Y = b[1] - a[1], L = X * X + Y * Y, f = L ? Math.max(0, Math.min(1, ((x - a[0]) * X + (y - a[1]) * Y) / L)) : 0; return Math.hypot(x - a[0] - X * f, y - a[1] - Y * f) < 1; });
+      assert.ok(W.length <= 20 && W.length >= Math.min(20, n * 5) * 0.8, n + ' areas: ' + W.length + ' out');
+      let about = 0;
+      for (let t = 0; t < sheepT; t += 0.5) {
+        const now = W.map(o => at(o, t)); about += now.filter(Boolean).length / sheepT / 2;
+        now.forEach((p, i) => {
+          if (!p) return; const [x, y, g] = p, o = W[i], T = (t + o.late) % o.T, from = o.F.filter(f => !f[3]).sort((a, b) => Math.hypot(a[1] - x, a[2] - y) - Math.hypot(b[1] - x, b[2] - y))[0], away = Math.hypot(from[1] - x, from[2] - y);
+          if (v.clouds.some(c => Math.hypot(x - c[0], y - c[1]) < c[2])) fail(o.id + ' in the fog');
+          v.plots.forEach(q => { const s = q.sign && q.sign.face; if (s && y > q.y && x + 4 > s[0] && x - 4 < s[2] && y > s[1] && y - 18 < s[3]) fail(o.id + ' over the sign of ' + q.id); });
+          if (away > 13) v.plots.forEach(q => { if (Math.abs(q.x - x) < 80 && y > q.y && y < q.y + 60 && (yard[q.id] || []).some(s => s.line ? seg(s.p, x, y) : inside(s.p, x - 1, y - 1) && inside(s.p, x + 1, y - 1))) fail(o.id + ' walks through what stands at ' + q.id + ': ' + Math.round(x) + ' ' + Math.round(y)); });
+          if (away > 62) P.forEach(d => { if (Math.abs(d.x - x) < 60 && d.y < y && d.S.some(S => inside(S, x - 2, y - 1) && inside(S, x + 2, y - 1))) fail(o.id + ' stands on something at ' + Math.round(x) + ' ' + Math.round(y)); });
+          for (let j = 0; j < i; j++) if (now[j] && Math.abs(now[j][0] - x) < 7 && Math.abs(now[j][1] - y) < 4.5) fail(o.id + ' and ' + W[j].id + ' stacked');
+          if (!gaps[g] || !gaps[g].d.includes('fk' + o.id.replace('-', '_') + 'z' + g)) fail(o.id + ' has no copy in its gap');
+        });
+      }
+      assert.ok(about > W.length * 0.4, n + ' areas: only ' + about.toFixed(1) + ' of ' + W.length + ' about at a time');
+    }
+    assert.deepStrictEqual([...bad].slice(0, 12), []);
+  });
   test('village: damaged buildings draw at every level without error', () => {
     for (const L of [1, 5, 10, 15, 20]) for (const n of [1, 2, 4]) {
       const m = {}; Art.AREAS.forEach((_, a) => [0, 1, 2, 3, 4].forEach(k => { m[a + '-' + k] = n; }));
@@ -2045,7 +2078,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   const mem = raw => ({ d: { [store.KEY]: raw }, getItem(k) { return this.d[k] ?? null; }, setItem(k, v) { this.d[k] = v; }, removeItem(k) { delete this.d[k]; } });
   // the marks on moving parts split a run of thin lines into several paths: joined up again, they must be the lines v39 drew
   const asDrawn = ops => ops.reduce((l, { m, ...o }) => { const p = l[l.length - 1]; if (p && p.st === o.st && p.q === o.q && ['sh', 'ln', 'lb', 'k', 'p'].includes(o.st)) p.d += o.d; else l.push(o); return l; }, []);
-  const drawn = v => { const o = Object.assign({}, v); for (const k of ['isle', 'vb', 'bridge', 'mist', 'over', 'flock']) delete o[k]; delete o.parts; o.ops = asDrawn(o.ops); return sha(o); }; // v39 drew one island and said nothing of which or of a bridge, nor listed each building's own drawing
+  const drawn = v => { const o = Object.assign({}, v); for (const k of ['isle', 'vb', 'bridge', 'mist', 'over', 'flock', 'people']) delete o[k]; delete o.parts; delete o.folk; o.env = o.env.replace(/<style>@keyframes fkleg.*?<\/style>/, ''); o.ops = o.ops.filter(q => !q.folk); o.ops = asDrawn(o.ops); return sha(o); }; // v39 drew one island and said nothing of which or of a bridge, nor listed each building's own drawing
   const beside = (a, b) => Math.abs(Art.CELLS[a][0] - Art.CELLS[b][0]) === 1 && Math.abs(Art.CELLS[a][1] - Art.CELLS[b][1]) === 1;
   const playOn = (st, D, day, rnd, acc = 0.95) => { // one session as the app runs it, then the next area picked if one waits
     const run = S.startRun(st, D, day, rnd); run.ready = Ep.readyAreas(st, D, day);
@@ -2057,6 +2090,11 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   };
 
   const named = await import('../js/art.js?named'); (await R('art2.js')).install(named); // its own copy, so the second island's names reach no other test
+  test('villagers: every building of both sides has a look of its own, with something there is a drawing of in its hand', () => {
+    const { FOLK, HELD } = named.KIT, all = named.AREA_GROUPS.flat(), looks = all.map(g => FOLK[g]);
+    assert.deepStrictEqual(all.filter((g, i) => !looks[i] || !HELD[looks[i][5]] || /undefined/.test(named.folkPic(g))), []);
+    assert.strictEqual(new Set(looks.map(L => L.slice(2, 6).join())).size, all.length);
+  });
   test('fog: every area but the first has its own short glimpse, which gives away no name, building, root or word', () => {
     assert.strictEqual(PEEK.length, named.AREAS.length);
     assert.strictEqual(new Set(PEEK).size, PEEK.length);

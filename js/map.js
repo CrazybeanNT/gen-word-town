@@ -1,6 +1,7 @@
 import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged, KIT } from './art.js?v=72';
 import { villageState, bridged, curArea, ISLE } from './village.js?v=72';
 import { alive } from './streak.js?v=72';
+import { C } from './constants.js?v=72';
 import { SAD, dust } from './fx.js?v=72';
 // Renders each side of the bridge once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 // The two lie on one map, the far side over the near one, with nothing painted where there is only water: the page's own blue shows there.
@@ -65,6 +66,39 @@ function glowLayer(v, p, over) {
 }
 
 const cache = new Map();
+// the villagers: who has moved in, by side of the bridge, since the app was opened. The last new one, and when it is first due out of its door
+const moved = [{}, {}];
+function newcomer(m, full) {
+  const id = m.full && full.find(x => !m.full.includes(x)); m.full = full;
+  if (id) m.born = [id, Math.round(dayClock()) + 6];
+  return m.born;
+}
+// they come once the map shows, worked out a few milliseconds at a time, one side after the other; a map no longer on the page waits until it is shown again
+const wait = ms => new Promise(r => setTimeout(r, ms)), idle = () => new Promise(r => globalThis.requestIdleCallback ? requestIdleCallback(r, { timeout: 300 }) : setTimeout(r, 12));
+const shown = s => [...document.querySelectorAll('img')].filter(i => i.getAttribute('src') === s.base);
+const panning = () => !!document.querySelector('#map.pan');
+// each side's last walks, kept so that the next launch has them in its first drawing
+const HOUSED = 'wordtown-folk-', WALKED = new URL(import.meta.url).search;
+function housed(isle, key) { try { const [k, out] = JSON.parse(localStorage.getItem(HOUSED + isle)); return k === key ? out : null; } catch { return null; } }
+let turn = Promise.resolve();
+function moveIn(s) {
+  if (!globalThis.Image || !s.v.people || s.busy) return;
+  s.busy = true; turn = turn.then(() => arrive(s)).catch(() => {}).then(() => { s.busy = false; });
+}
+async function arrive(s) {
+  const v = s.v; let out; await wait(400);
+  for (let r; !(r && r.done);) {
+    if (!shown(s).length) return;
+    await idle(); if (panning()) continue; const t0 = performance.now();
+    do r = v.people.next(); while (!r.done && performance.now() - t0 < 24);
+    if (r.done) out = r.value;
+  }
+  v.people = null; if (!out || !v.folk.length) return;
+  try { localStorage.setItem(HOUSED + v.isle, JSON.stringify([s.key, { css: out.css, layers: out.layers, who: out.who.map(f => ({ id: f.id })) }])); } catch { /* no room: worked out again next time */ }
+  await idle(); const next = s.draw(); await next.pic.decode().catch(() => {});
+  while (panning() || document.querySelector('#hits.moving') || (document.getElementById('live') || {}).innerHTML) await wait(200); // a building or a sheep is at its act, over a hole in the old image
+  const old = s.base, on = shown(s); Object.assign(s, next); on.forEach(i => { i.src = s.base; }); URL.revokeObjectURL(old);
+}
 // opts: { fresh: {id: 1}, jump: id, lift: true, epicRise: area or 'bridge' } for the reward screens
 export function scene(state, data, today, opts = {}) {
   const vs = villageState(state, data, today), built = bridged(state), up = alive(state, today), sideOf = id => id === 'bridge' || parseInt(id, 10) >= ISLE ? 1 : 0;
@@ -82,6 +116,9 @@ export function scene(state, data, today, opts = {}) {
     if (opts.epicRise != null && sideOf(opts.epicRise) === isle) st.epicRise = opts.epicRise;
     if (opts.lift && mine(state.open[state.areasDone])) st.lift = true;
     st.bridge = built ? 'built' : 'fog';
+    const full = Object.keys(st.sign).filter(id => { const [a, k] = id.split('-'), b = vs.b[a][k]; return b.level >= C.LEVELS && !b.worn; });
+    st.folk = full.length > 20 ? today : 0; // another set of villagers is out each day, when there are more than the map holds
+    const born = Object.keys(opts).length ? 0 : newcomer(moved[isle], full); if (born) st.born = born;
     const s = half(st, data, isle ? [] : far.depth.filter(d => d.y < 1060)); // nothing else over there reaches this far up
     if (isle) far = s.v; else s.v.over = far;
     return s;
@@ -94,18 +131,22 @@ export function scene(state, data, today, opts = {}) {
 }
 function half(st, data, over) {
   const key = JSON.stringify(st) + still();
-  if (cache.has(key)) return cache.get(key);
-  const v = hamlet(Object.assign({ groups: data.areas }, st)), lp = v.posts, B = v.vb, clock = dayClock(); // a lamp post at each edge of an open area, unless a fog cloud in front would cover it; the signs keep off the same list
-  const s = {
-    v, base: blobUrl(svg(ground(v) + paths(v.ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air, B, clock)),
+  if (cache.has(key)) { const s = cache.get(key); moveIn(s); return s; }
+  const v = hamlet(Object.assign({ groups: data.areas, housed: st.folk == null ? null : housed(st.isle, WALKED + key) }, st)), lp = v.posts, B = v.vb; // a lamp post at each edge of an open area, unless a fog cloud in front would cover it; the signs keep off the same list
+  // the image runs on its own clock from when it loads, and keeps it for as long as something holds it: a sheep, or what crosses the bridge, is found by that, not by the time of day
+  const draw = () => {
+    const clock = dayClock(), o = { base: blobUrl(svg(ground(v) + paths(v.ops) + `<path d="${POST(lp)}" stroke-width="2.5"/><path d="${HEAD(lp, 3.5)}" fill="${PAPER}"/>` + v.air, B, clock)) };
+    if (globalThis.Image && (v.flock.length || v.bridge || v.people || v.folk.length)) { o.pic = new Image(); o.pic.onload = () => { const t0 = performance.now(); o.clock = () => clock + (performance.now() - t0) / 1000; if (s && s.pic === o.pic) s.clock = o.clock; }; o.pic.src = o.base; }
+    return o;
+  };
+  let s; s = {
+    v, key: WALKED + key, draw, ...draw(),
     floor: blobUrl(svg(ground(v), B)), // the ground alone, under the town map: what a tapped building's patch stands on
     night: blobUrl(svg(glowLayer(v, lp, over), B)),
     rise: v.rise.length ? blobUrl(svg(paths(v.rise), B)) : '',
     lift: v.lift.length ? blobUrl(svg(`<path d="${v.lift[0].d}" fill="${INK}" stroke="none"/><path d="${v.lift[1].d}" fill="${PAPER}" stroke="none"/>`, B)) : ''
   };
-  // the image runs on its own clock from when it loads, and keeps it for as long as something holds it: a sheep, or what crosses the bridge, is found by that, not by the time of day
-  if (globalThis.Image && (v.flock.length || v.bridge)) { s.pic = new Image(); s.pic.onload = () => { const t0 = performance.now(); s.clock = () => clock + (performance.now() - t0) / 1000; }; s.pic.src = s.base; }
-  cache.set(key, s);
+  cache.set(key, s); moveIn(s);
   if (cache.size > 8) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'floor', 'night', 'rise', 'lift'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
   return s;
 }
