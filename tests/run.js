@@ -2502,6 +2502,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       if (k.tier === 'secret') assert.ok([0, 1].every(i => [hit.x, hit.y][i] + k.box[i] * hit.f >= box[i] && [hit.x, hit.y][i] + k.box[i + 2] * hit.f <= box[i + 2]), 'whole at ' + z + 'x');
     }
     assert.deepStrictEqual(['<style>a</style><g><path d="M0 0"/></g>', '<g><g><path d="M0 0"/></g></g><clipPath id="q"><path d="M0 0"/></clipPath>'].map(Sea.lights), ['', '']);
+    assert.deepStrictEqual([{ ms: 1000 }, { ms: 1000, still: 0.7 }].map(Sea.pose), [400, 700]);
     assert.ok(Sea.lights('<g><path d="M0 0"/></g><path d="M1 1"></path>') === '<path d="M1 1"></path>' && /d="M1 1" fill=/.test(Sea.lights('<path class="lit" d="M1 1" fill="#fff"/>')));
   });
   test('sightings: a tap counts once each time a thing turns up, the first ever is told apart, and the save keeps them through backups, old saves and ids it does not know', () => {

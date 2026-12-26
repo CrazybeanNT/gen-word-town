@@ -138,8 +138,8 @@ function stage({ k, x, y, f }, flip, { halves, words }) {
   const s = document.createElement('style'); s.className = 'stage'; s.textContent = css; map.append(s); map.classList.add('secret');
   cues = (k.cues || []).map(([at, name]) => setTimeout(sound, at * 1000, name));
 }
-const POSE = 0.4;
-export function freeze(el, k) { if (el.getAnimations) for (const a of el.getAnimations({ subtree: true })) { a.pause(); a.currentTime = k.still ? k.still * 1000 : k.ms * POSE; } }
+export const pose = k => k.still ? k.still * 1000 : k.ms * 0.4;
+export function freeze(el, k) { if (el.getAnimations) for (const a of el.getAnimations({ subtree: true })) { a.pause(); a.currentTime = pose(k); } }
 // what is on the water within 22 px of a finger on the screen, by where its parts are at this moment: { k, x, y }, or null
 export function under(x, y) {
   if (!out) return null;

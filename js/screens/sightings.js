@@ -2,7 +2,7 @@ import { esc, ic } from '../ui.js?v=77';
 import { dm } from './stats.js?v=77';
 import { still } from '../map.js?v=77';
 import { isOpen } from '../village.js?v=77';
-import { TIERS, NAMES, things, load, picture, freeze, replay } from '../sea.js?v=77';
+import { TIERS, NAMES, things, load, picture, pose, freeze, replay } from '../sea.js?v=77';
 import { C } from '../constants.js?v=77';
 const ui = { tier: 'common', p: null };
 let io;
@@ -35,18 +35,18 @@ export function render(ctx) {
     ${got.map(card).join('')}
     ${of > got.length ? `<div class="slots pb4">${`<div role="img" aria-label="${NAMES[ui.tier]}, not seen yet">${NAMES[ui.tier]}</div>`.repeat(of - got.length)}</div>` : ''}</div>`;
 }
-// from: how far in it starts, so a card never scrolls in empty
-function live(el, from) {
+// posed: starts at its best moment, so a card never scrolls in empty
+function live(el, posed) {
   if (!el.isConnected) return;
-  const k = things.find(k => k.id === el.dataset.id), rest = still(); el.innerHTML = picture(k);
-  if (el.getAnimations) for (const a of el.getAnimations({ subtree: true })) { if (from) a.currentTime = from * k.ms; }
+  const k = things.find(k => k.id === el.dataset.id), rest = still(), from = posed ? pose(k) : 0; el.innerHTML = picture(k);
+  if (el.getAnimations) for (const a of el.getAnimations({ subtree: true })) { if (from) a.currentTime = from; }
   if (rest) freeze(el, k);
-  if (!rest) el.timer = setTimeout(live, k.ms * (1 - from) + 900, el, 0);
+  if (!rest) el.timer = setTimeout(live, k.ms - from + 900, el, false);
 }
 export function mount(ctx, app) {
   if (io) io.disconnect();
   // only what is on the screen is drawn: a full book has 200 of them
-  io = new IntersectionObserver(es => es.forEach(({ target: el, isIntersecting: on }) => { clearTimeout(el.timer); if (on) live(el, 0.4); else el.innerHTML = ''; }), { rootMargin: '60px' });
+  io = new IntersectionObserver(es => es.forEach(({ target: el, isIntersecting: on }) => { clearTimeout(el.timer); if (on) live(el, true); else el.innerHTML = ''; }), { rootMargin: '60px' });
   app.querySelectorAll('.water').forEach(el => io.observe(el));
   const n = things.length; load().then(() => { if (things.length > n && ctx.screen === 'sightings') ctx.render(); });
 }
