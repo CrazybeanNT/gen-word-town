@@ -31,7 +31,7 @@ If a file is missing, the app falls back to the phone's speech voice (en-AU when
 
 ## Village art
 
-The drawing kit lives in `art/` as plain scripts: `village.js`, `towndata.js` (areas, names, meanings, `AREA_GROUPS`), `buildings.js`, `river.js`, `envs.js`, `folk.js` (the villagers of full buildings; the second island's are in `island2/folk.js`) and `sea.js` (what turns up on the open water). After changing any of them, run `node tools/build-art.js` to regenerate `js/art.js`.
+The drawing kit lives in `art/` as plain scripts: `village.js`, `towndata.js` (areas, names, meanings, `AREA_GROUPS`), `buildings.js`, `river.js`, `envs.js`, `folk.js` (the villagers of full buildings; the second island's are in `island2/folk.js`) and `sea.js` (the first 18 things that turn up on the open water; the other 182 are in `js/sea/`, which `js/sea.js` fetches once the village is open). After changing any of them, run `node tools/build-art.js` to regenerate `js/art.js`.
 
 ## Other tools
 
