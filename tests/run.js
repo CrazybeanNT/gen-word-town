@@ -1349,14 +1349,13 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const far = [-1000, 0, 2000, 1000], box = z => Mp.panBox(z, 400, 600, far).map(p => [p.x, p.y]); // the whole map fits at 0.2
     for (const z of [0.4, 0.75, 2]) { const [a, b] = Mp.panBox(z, 400, 600, far); assert.ok(a.x === -1000 && b.x === 1000 && a.y <= 0 && b.y >= 1000); } // zoomed in, every corner can be reached
     assert.deepStrictEqual(box(0.2), [[0, 500], [0, 500]]); assert.deepStrictEqual(box(0.16), box(0.2)); // all of it in view: it sits in the middle
-    const land = [{ i: 0, y: 200 }, { i: 19, y: 1000 }, { i: 20, y: 900 }, { i: 39, y: 1500 }], y = (x, y, z = 1) => Math.round(Mp.shore(land, [x, y, z], 400, 800, far)[1]);
+    const land = [{ i: 0, y: 200 }, { i: 19, y: 1000 }, { i: 20, y: 900 }, { i: 39, y: 1500 }], y = (x, y, z = 0.75) => Math.round(Mp.shore(land, [x, y, z], 400, 800)[1]);
     assert.deepStrictEqual([y(500, 0, 0.75), y(500, 600, 0.75), y(500, 5000, 0.75)], [550, 600, 860]); // only a strip of sea past the near shore
     assert.deepStrictEqual([y(-900, 0, 0.75), y(-900, 5000, 0.75)], [1250, 1360]); // and past the far one
     assert.strictEqual(y(500, 0, 0.2), y(500, 5000, 0.2)); // all the land in view: it sits in the middle
     assert.strictEqual(y(500, y(500, 0, 0.75), 0.75), y(500, 0, 0.75)); // a second look never moves it
-    for (const z of [1, 2, 4]) for (const x of [-900, 500]) assert.deepStrictEqual([y(x, 0, z), y(x, 1000, z)], [0, 1000]); // zoomed in, all the sea can be reached
-    const seen = (z, to) => { const c = Mp.shore(land, [500, to, z], 400, 800, far)[1]; return [c - 416 / z, c + 384 / z]; }, whole = seen(0.2, 500); // the top and bottom of the screen on the map
-    for (const z of [1, 1.5, 2, 4]) assert.ok(seen(z, -1e5)[0] <= whole[0] + 1 && seen(z, 1e5)[1] >= whole[1] - 1, 'what shows with the whole map in view can be zoomed in on at ' + z);
+    const seen = (z, to) => { const c = Mp.reachable(land, [500, to, z], 400, 800, far)[1]; return [c - 416 / z, c + 384 / z]; }, whole = seen(0.2, 500); // the top and bottom of the screen on the map
+    for (const z of [0.2, 0.3, 0.5, 0.75, 1, 2, 4]) assert.ok(seen(z, -1e5)[0] <= whole[0] + 1 && seen(z, 1e5)[1] >= whole[1] - 1, 'what shows with the whole map in view can be zoomed in on at ' + z);
     assert.strictEqual(y(500, y(500, 0, 1.5), 1.5), y(500, 0, 1.5));
     assert.strictEqual(Mp.zoomLimit(5, 390, 600, vb), 4);
     assert.strictEqual(Mp.zoomLimit(1.3, 390, 600, vb), 1.3);
@@ -2603,14 +2602,14 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     try {
       for (const n of [1, 2, 3, 4, 6, 8, 20]) for (const [VW, VH] of [[402, 768], [375, 595]]) for (const z of [0.75, 2, 4]) {
         const rnd = seeded(n * 100 + VW + z), st = store.blank(); Math.random = rnd; while (st.open.length < n) V.chooseArea(Object.assign(st, { areasDone: st.open.length }), V.choices(Object.assign(st, { areasDone: st.open.length }))[0], data);
-        const s = Mp.scene(st, data, T), A = s.v.areas[s.v.cur] || s.v.areas[0], here = { areas: s.v.pan, VW, VH, vb: s.v.vb, z }, home = Mp.shore(here.areas, [A.x, A.y, z], VW, VH, here.vb); [here.ax, here.ay] = home;
+        const s = Mp.scene(st, data, T), A = s.v.areas[s.v.cur] || s.v.areas[0], here = { areas: s.v.pan, VW, VH, vb: s.v.vb, z }, home = Mp.shore(here.areas, [A.x, A.y, z], VW, VH); [here.ax, here.ay] = home;
         let kept = [], arrows = 0; const drawn = [], shown = [], cut = [], box = () => [here.ax - VW / 2 / z, here.ay - (VH * 0.52 - 100) / z, here.ax + VW / 2 / z, here.ay + (VH * 0.48 - 82) / z], up = ([a, b, c, d]) => [a, b, c, d - 150 / z];
         const look = () => ({ halves: s.halves, box: box(), upper: up(box()), px: (x, y) => [x, y], go: (x, y, high) => Mp.viewOf(here, high ? up(box()) : box(), x, y), words: () => [], kept, keep(q) { if (q.length > kept.length) drawn.push(q[q.length - 1]); kept = q; } });
         Sea.start(look); let on = null;
         for (let i = 0; i < 90; i++) {
           assert.strictEqual(due.size, 1); const [k, f] = [...due][0]; due.delete(k); f();
           if (Sea.aimed()) {
-            assert.ok(!point.hidden); arrows++; const to = look().go(...Sea.aimed()); assert.ok(Mp.shore(here.areas, to.at, VW, VH, here.vb).every((q, i) => Math.abs(q - to.at[i]) < 1e-6), 'the map can go there');
+            assert.ok(!point.hidden); arrows++; const to = look().go(...Sea.aimed()); assert.ok(Mp.reachable(here.areas, to.at, VW, VH, here.vb).every((q, i) => Math.abs(q - to.at[i]) < 1e-6), 'the map can go there');
             if (i % 3) { [here.ax, here.ay] = to.at; Sea.moved(); assert.ok(!Sea.aimed() && point.hidden && Sea.under(1, 1)); }
           }
           const now = Sea.under(1, 1); if (now && now !== on) { shown.push(now.k.id); if (now.k === extra[0]) { assert.ok(!el.sea.innerHTML.includes('scaleX'), 'noFlip'); const b = up(box()); if (!now.at) assert.ok([0, 1].every(j => [now.x, now.y][j] + now.k.box[j] * now.f >= b[j] && [now.x, now.y][j] + now.k.box[j + 2] * now.f <= b[j + 2]), '??? is whole in view'); Sea.spot(st, now, T); } }
@@ -2641,6 +2640,24 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       await p.goto('http://127.0.0.1:' + srv.address().port + '/'); await p.waitForSelector('#map', { timeout: 15000 });
       await p.waitForFunction(() => document.querySelector('#sea svg') || !document.getElementById('point').hidden, null, { timeout: 60000 }).catch(e => errs.push(e.message));
       assert.deepStrictEqual(errs, []);
+    } finally { await b.close(); srv.close(); }
+  });
+  if (chromium) await test('page: pinching in on any corner of the whole map, in several goes, ends up close in on that corner', async () => {
+    const root = path.join(__dirname, '..'), types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
+    const srv = require('http').createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); r.writeHead(fs.existsSync(f) ? 200 : 404, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); r.end(fs.existsSync(f) ? fs.readFileSync(f) : ''); });
+    await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
+    const b = await chromium.launch({ executablePath: process.env.CHROME_SHELL || 'C:/Users/Nathan/AppData/Local/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-win64/chrome-headless-shell.exe' });
+    try {
+      const c = await b.newContext({ viewport: { width: 402, height: 874 }, hasTouch: true, isMobile: true, serviceWorkers: 'block' }), p = await c.newPage(), cdp = await c.newCDPSession(p);
+      await p.addInitScript(s => localStorage.setItem('wordtown', s), JSON.stringify(Object.assign(store.blank(), { placement: { skipped: true } })));
+      await p.goto('http://127.0.0.1:' + srv.address().port + '/'); await p.waitForSelector('#world', { timeout: 15000 });
+      const pinch = async (x, y, d0, d1) => { const at = d => [-1, 1].map((s, id) => ({ x: x + s * d / 2, y, id })); await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(d0) }); for (let i = 1; i <= 6; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(d0 + (d1 - d0) * i / 6) }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); };
+      const under = (x, y) => p.evaluate(([x, y]) => { const w = document.getElementById('world'), r = w.getBoundingClientRect(), z = new DOMMatrix(getComputedStyle(w).transform).a; return [(x - r.left) / z, (y - r.top) / z, z]; }, [x, y]);
+      for (const [x, y] of [[45, 150], [357, 150], [45, 640], [357, 640]]) {
+        for (let i = 0; i < 3; i++) await pinch(201, 400, 320, 30);
+        const was = await under(x, y); for (let i = 0; i < 4; i++) await pinch(x, y, 30, 72); const now = await under(x, y);
+        assert.ok(was[2] < 0.2 && now[2] > 3, 'zoom ' + was[2] + ' to ' + now[2]); assert.ok(Math.hypot(now[0] - was[0], now[1] - was[1]) < 40, [x, y] + ' was over ' + was + ', is over ' + now);
+      }
     } finally { await b.close(); srv.close(); }
   });
   test('sea: a very rare one nobody saw comes back on the next visit until it is seen, one that was seen does not; ??? counts from open water too, but not while the arrow still points to it', () => {

@@ -1,19 +1,19 @@
-import { esc, ic, nav, edge } from '../ui.js?v=79';
-import { plan } from '../session.js?v=79';
-import { bossWords, bossOpen } from '../boss.js?v=79';
-import { backupDue } from '../store.js?v=79';
-import { exportSave, dueTomorrow } from './stats.js?v=79';
-import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, viewOf, shore, zoomLimit, nearestArea, AREAS } from '../map.js?v=79';
-import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=79';
-import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=79';
-import { PEEK } from '../peek.js?v=79';
-import { status } from '../scheduler.js?v=79';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=79';
-import { C } from '../constants.js?v=79';
-import { pick, deal, spray } from '../fx.js?v=79';
-import { play } from '../sfx.js?v=79';
-import { start as startSea, moved, aimed, under, afloat, spot, NAMES } from '../sea.js?v=79';
-import { streakChip, quillSheet } from '../quill.js?v=79';
+import { esc, ic, nav, edge } from '../ui.js?v=80';
+import { plan } from '../session.js?v=80';
+import { bossWords, bossOpen } from '../boss.js?v=80';
+import { backupDue } from '../store.js?v=80';
+import { exportSave, dueTomorrow } from './stats.js?v=80';
+import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, viewOf, shore, reachable, zoomLimit, nearestArea, AREAS } from '../map.js?v=80';
+import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=80';
+import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=80';
+import { PEEK } from '../peek.js?v=80';
+import { status } from '../scheduler.js?v=80';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=80';
+import { C } from '../constants.js?v=80';
+import { pick, deal, spray } from '../fx.js?v=80';
+import { play } from '../sfx.js?v=80';
+import { start as startSea, moved, aimed, under, afloat, spot, NAMES } from '../sea.js?v=80';
+import { streakChip, quillSheet } from '../quill.js?v=80';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const view = ctx => scene(ctx.state, ctx.data, ctx.today);
@@ -97,7 +97,7 @@ export function mount(ctx) {
   startSea(() => ({ halves: view(ctx).halves, box: open(map), upper: open(map, true), px: (x, y) => { const [tx, ty] = origin(here, [here.ax, here.ay, here.z]); return [tx + x * here.z, ty + y * here.z]; }, go: (x, y, up) => viewOf(here, open(map, up), x, y), dark: look().lamps > 0, words: () => met(ctx), kept: ctx.state.seaDue, keep: ids => { if (ids.join() !== ctx.state.seaDue.join()) { ctx.state.seaDue = ids; ctx.save(); } } }));
 }
 function aim(map, at) {
-  ui.at = at = shore(here.areas, at, here.VW, here.VH, here.vb); [here.ax, here.ay, here.z] = at;
+  ui.at = at = reachable(here.areas, at, here.VW, here.VH, here.vb); [here.ax, here.ay, here.z] = at;
   const [tx, ty] = origin(here, at);
   map.querySelectorAll('.world').forEach(w => { w.style.transform = `translate(${tx}px, ${ty}px) scale(${at[2]})`; });
   const t = 480 * at[2], s = t / Math.ceil(at[2] / 2), w = document.getElementById('waves').style, m = (n, d) => (n % d + d) % d - d; // the sheets only ever move within a tile, or past 2x a part of one, so they need be little larger than the screen and never outgrow a phone's memory
@@ -217,7 +217,7 @@ function update(ctx) {
   // a built epic towers over its area: the view starts a little higher
   const VW = map.clientWidth, VH = map.clientHeight, [ax, ay, z = 0.75] = ui.at || [A.x, A.y - (v.epics.some(e => e.a === A.i && e.built) ? VH * 0.06 : 0)];
   here = { areas: v.pan, VW, VH, vb: v.vb };
-  aim(map, [ax, ay, zoomLimit(z, VW, VH, v.vb)]); // from here on the map stays put: a pick never moves it
+  const to = [ax, ay, zoomLimit(z, VW, VH, v.vb)]; aim(map, ui.at ? to : shore(v.pan, to, VW, VH)); // from here on the map stays put: a pick never moves it
   sky();
   const tags = document.getElementById('hits');
   if (tags.drawn !== hits) { tags.innerHTML = hits; tags.drawn = hits; } // most taps change only what is picked, and the rest is slow to build

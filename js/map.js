@@ -1,8 +1,8 @@
-import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged, KIT } from './art.js?v=79';
-import { villageState, bridged, curArea, ISLE } from './village.js?v=79';
-import { alive } from './streak.js?v=79';
-import { C } from './constants.js?v=79';
-import { SAD, dust } from './fx.js?v=79';
+import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged, KIT } from './art.js?v=80';
+import { villageState, bridged, curArea, ISLE } from './village.js?v=80';
+import { alive } from './streak.js?v=80';
+import { C } from './constants.js?v=80';
+import { SAD, dust } from './fx.js?v=80';
 // Renders each side of the bridge once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 // The two lie on one map, the far side over the near one, with nothing painted where there is only water: the page's own blue shows there.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
@@ -163,23 +163,27 @@ export const zoomLimit = (z, VW, VH, vb) => Math.min(4, Math.max(Math.min(VW / v
 // where the middle of the screen may go: any corner of the map from twice the whole-map zoom up, drawing in to the map's own middle as all of it fits. A tall screen shows sea past the map's edge then, and the edge of the screen can go that far at any zoom
 export function panBox(z, VW, VH, [x, y, w, h]) {
   const all = Math.min(VW / w, VH / h), k = Math.min(1, Math.max(0, z / all - 1)) / 2, cx = x + w / 2, cy = y + h / 2;
-  const past = V => Math.max(0, V / all - V / z), dx = Math.max(w * k, past(VW) / 2), dy = Math.max(h * k, past(VH)); // up and down shore() has the last word
+  const past = V => Math.max(0, V / all - V / z), dx = Math.max(w * k, past(VW) / 2), dy = Math.max(h * k, past(VH)); // up and down reachable() has the last word
   return [{ x: cx - dx, y: cy - dy }, { x: cx + dx, y: cy + dy }];
 }
-// keeps the open sea above and below the land in view down to a strip: room for the clock at the top, and at the bottom for the card of a building on the shore. Between the two sides the limits slope from one shore's to the other's. Past the 0.75x the map opens at they open up, and from 1x all the sea can be reached
-export function shore(areas, [x, y, z], VW, VH, vb) {
+// where the map opens: keeps the open sea above and below the land in view down to a strip: room for the clock at the top, and at the bottom for the card of a building on the shore. Between the two sides the limits slope from one shore's to the other's.
+export function shore(areas, [x, y, z], VW, VH) {
   const side = far => areas.filter(a => a && a.i >= ISLE === far).map(a => a.y), n = side(false), f = side(true).length ? side(true) : n;
-  const at = (X, e) => { const t = Math.min(1, Math.max(0, (100 - X) / 500)); return e(...n) * (1 - t) + e(...f) * t; }, all = Math.min(VW / vb[2], VH / vb[3]);
+  const at = (X, e) => { const t = Math.min(1, Math.max(0, (100 - X) / 500)); return e(...n) * (1 - t) + e(...f) * t; };
   const land = (x, z) => { const ends = [x - VW / 2 / z, x + VW / 2 / z]; return [Math.min(...ends.map(X => at(X, Math.min))) - 105 + (VH * 0.52 - 75) / z, Math.max(...ends.map(X => at(X, Math.max))) + 105 - (VH * 0.48 - 200) / z]; }; // an area reaches 105 from its middle
-  let [lo, hi] = land(x, z); const [l, h] = land(vb[0] + vb[2] / 2, all), mid = l > h ? (l + h) / 2 : Math.min(h, Math.max(l, vb[1] + vb[3] / 2)); // where the whole map rests
-  const t = Math.min(1, Math.max(0, z * 4 - 3)), past = VH / all - VH / z; lo += t * Math.min(0, Math.min(vb[1], mid - past * 0.52) - lo); hi += t * Math.max(0, Math.max(vb[1] + vb[3], mid + past * 0.48) - hi);
+  const [lo, hi] = land(x, z);
   return [x, lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, y)), z];
+}
+// where the map may be moved to: at any zoom the screen can go up and down to the edge of what shows with the whole map in view. A pinch comes in several goes, so no zoom on the way in may pull it back to the land
+export function reachable(areas, [x, y, z], VW, VH, vb) {
+  const all = Math.min(VW / vb[2], VH / vb[3]), mid = shore(areas, [vb[0] + vb[2] / 2, vb[1] + vb[3] / 2, all], VW, VH)[1], past = Math.max(0, VH / all - VH / z);
+  return [x, Math.min(mid + past * 0.48, Math.max(mid - past * 0.52, y)), z];
 }
 // p and q: the gesture's centre at its start and now, in screen px from the view's anchor; the map point under p ends up under q
 export const panZoom = (areas, [ax, ay], z0, z1, [px, py], [qx, qy]) => [...clampPan(areas, ax + px / z0 - qx / z1, ay + py / z0 - qy / z1), z1];
 // where the map stands with x, y as near the middle of b, the part in view, as it can be moved, and what is then in view
 export function viewOf({ areas, ax, ay, z, VW, VH, vb }, b, x, y) {
-  const at = shore(areas, [...clampPan(panBox(z, VW, VH, vb), x - (b[0] + b[2]) / 2 + ax, y - (b[1] + b[3]) / 2 + ay), z], VW, VH, vb), dx = at[0] - ax, dy = at[1] - ay;
+  const at = reachable(areas, [...clampPan(panBox(z, VW, VH, vb), x - (b[0] + b[2]) / 2 + ax, y - (b[1] + b[3]) / 2 + ay), z], VW, VH, vb), dx = at[0] - ax, dy = at[1] - ay;
   return { at, box: [b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy] };
 }
 export const nearestArea = (areas, x, y) => areas.filter(a => a.state !== 'fog').reduce((b, a) => Math.hypot(a.x - x, a.y - y) < Math.hypot(b.x - x, b.y - y) ? a : b).i;

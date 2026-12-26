@@ -1,4 +1,4 @@
-import { KIT, opsSvg, INK, PAPER, YELLOW, BLUE, RED, MUTED, WATER } from '../art.js?v=79';
+import { KIT, opsSvg, INK, PAPER, YELLOW, BLUE, RED, MUTED, WATER } from '../art.js?v=80';
 // The sea's rarest sights. Drawn like art/sea.js: map pixels about 0, 0 on the waterline, y down, inside box; all times here are in seconds.
 // Extra fields. still: the second that shows the thing best, for a picture that does not move. word: the game word its fact uses. src: where the fact can be checked.
 const ALL = [];

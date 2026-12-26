@@ -1,14 +1,14 @@
-import { esc, ic, bar, hear, sheet, fit, autoBtn, WAVE } from '../ui.js?v=79';
-import { buildQuestion, answerItem, finish } from '../session.js?v=79';
-import { vary } from '../fx.js?v=79';
-import { settle } from '../epic.js?v=79';
-import { Grade } from '../scheduler.js?v=79';
-import { prefetch, play, stop } from '../audio.js?v=79';
-import { familyLandmarkPicture } from '../art.js?v=79';
-import { buildingInfo, isOpen } from '../village.js?v=79';
-import { bname } from '../map.js?v=79';
-import { rootParts } from '../seals.js?v=79';
-import { C } from '../constants.js?v=79';
+import { esc, ic, bar, hear, sheet, fit, autoBtn, WAVE } from '../ui.js?v=80';
+import { buildQuestion, answerItem, finish } from '../session.js?v=80';
+import { vary } from '../fx.js?v=80';
+import { settle } from '../epic.js?v=80';
+import { Grade } from '../scheduler.js?v=80';
+import { prefetch, play, stop } from '../audio.js?v=80';
+import { familyLandmarkPicture } from '../art.js?v=80';
+import { buildingInfo, isOpen } from '../village.js?v=80';
+import { bname } from '../map.js?v=80';
+import { rootParts } from '../seals.js?v=80';
+import { C } from '../constants.js?v=80';
 const chipFirst = q => C.ROOT_CHIP !== 'after' || !q.clue; // a question saved before clues always shows its root
 const cheers = new WeakMap(), cheer = it => { if (!cheers.has(it)) cheers.set(it, vary('yay', 4)); return cheers.get(it); }; // one celebration an answer, on the tile and on the card
 const fetched = new WeakSet(); // runs whose audio is loading; a run restored after a reload is a new object, so it loads again

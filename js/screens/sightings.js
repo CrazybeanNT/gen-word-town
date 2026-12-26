@@ -1,8 +1,8 @@
-import { esc, ic } from '../ui.js?v=79';
-import { dm } from './stats.js?v=79';
-import { still } from '../map.js?v=79';
-import { TIERS, NAMES, things, load, picture, pose, freeze, replay } from '../sea.js?v=79';
-import { C } from '../constants.js?v=79';
+import { esc, ic } from '../ui.js?v=80';
+import { dm } from './stats.js?v=80';
+import { still } from '../map.js?v=80';
+import { TIERS, NAMES, things, load, picture, pose, freeze, replay } from '../sea.js?v=80';
+import { C } from '../constants.js?v=80';
 const ui = { tier: 'common', p: null };
 let io;
 const seen = (state, t) => things.filter(k => k.tier === t && state.sea[k.id]).sort((a, b) => state.sea[a.id].d - state.sea[b.id].d);

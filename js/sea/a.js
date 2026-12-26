@@ -1,4 +1,4 @@
-import { INK, PAPER, YELLOW, RED, MUTED } from '../art.js?v=79';
+import { INK, PAPER, YELLOW, RED, MUTED } from '../art.js?v=80';
 // More of what turns up on the open sea, entries shaped like art/sea.js's (map pixels about 0, 0 on the waterline, y down; moves by transform and opacity only).
 // Drawn with plain SVG paths; every keyframe and clip id starts with the entry's id.
 const ORANGE = '#F28C28', CORAL = '#E8705A', DEEP = '#3F62B5', SKIN = '#6F87C9', GREY = '#9AA8C4', STONE = '#7C89A8', COAL = '#2D2B52', CREAM = '#F3E3C2', FUR = '#9A6B45', BARK = '#6E4A33', PINK = '#F4A6A0', LILAC = '#CDB4EC', LEAF = '#3D9A50', LIME = '#8BCB5E', ICE = '#CFEBFA', SHADE = '#2F7FBD';
