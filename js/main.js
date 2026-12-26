@@ -13,6 +13,7 @@ import { startEpic, epicState, readyAreas } from './epic.js?v=61';
 import { play as playAudio, stop as stopAudio } from './audio.js?v=61';
 import { vary } from './fx.js?v=61';
 import { sound, outcome, play as playSound } from './sfx.js?v=61';
+import { stop as stopSea } from './sea.js?v=61';
 import * as town from './screens/town.js?v=61';
 import * as bank from './screens/bank.js?v=61';
 import * as stats from './screens/stats.js?v=61';
@@ -53,6 +54,7 @@ const ctx = {
     const S = SCREENS[ctx.screen];
     app.innerHTML = S.render(ctx, ctx.p);
     if (ctx.screen !== 'town') edge(); // the village sets its own, by the hour
+    stopSea(); // the village starts it again
     if (ctx.undo && (ctx.screen === 'placeIntro' || ctx.screen === 'town'))
       app.insertAdjacentHTML('beforeend', '<div class="toast" role="status" style="bottom:110px;display:flex;align-items:center;justify-content:space-between;gap:12px">Progress deleted<button class="btn mid" data-act="undo" style="padding:0 14px">Undo</button></div>');
     if (S.mount) S.mount(ctx, app);

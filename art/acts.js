@@ -40,18 +40,19 @@ var PROP = (function () {
   return Q;
 })();
 function acts(id, a, b, c) { ACTS[id] = [a, b, c]; }
+// a @keyframes rule from frames [percent, dx, dy, turn, sx, sy, opacity, easing]; what a frame leaves out stays as it was. s: map pixels to a unit
+function keyed(id, fr, s) {
+  var was = [0, 0, 0, 0, 1, 1, 1], fades = fr.some(function (f) { return f[6] != null; });
+  return '@keyframes ' + id + '{' + fr.map(function (f) {
+    for (var i = 1; i < 7; i++) if (f[i] != null) was[i] = f[i];
+    return f[0] + '%{transform:translate(' + n1(was[1] * s) + 'px,' + n1(was[2] * s) + 'px) rotate(' + was[3] + 'deg) scale(' + was[4] + ',' + was[5] + ')' + (fades ? ';opacity:' + was[6] : '') + (f[7] ? ';animation-timing-function:' + f[7] : '') + '}';
+  }).join('') + '}';
+}
 // plays act fn for a building at x, y drawn by ops. moves: by mark, its rule from app.css (1) or its own animation; back and front: what goes behind and before the building
 var ACT_MS = 1100;
 function staged(fn, x, y, T, ops, holes) {
   var g = pen(x, y, 1, []), s = g.s, css = '', n = 0, a, R = { moves: {}, back: '', front: '', raw: null };
-  function frames(fr, o) { // [percent, dx, dy, turn, sx, sy, opacity, easing]; what a frame leaves out stays as it was
-    var was = [0, 0, 0, 0, 1, 1, 1], id = 'act' + n++, fades = fr.some(function (f) { return f[6] != null; });
-    css += '@keyframes ' + id + '{' + fr.map(function (f) {
-      for (var i = 1; i < 7; i++) if (f[i] != null) was[i] = f[i];
-      return f[0] + '%{transform:translate(' + n1(was[1] * s) + 'px,' + n1(was[2] * s) + 'px) rotate(' + was[3] + 'deg) scale(' + was[4] + ',' + was[5] + ')' + (fades ? ';opacity:' + was[6] : '') + (f[7] ? ';animation-timing-function:' + f[7] : '') + '}';
-    }).join('') + '}';
-    return id + ' ' + ACT_MS + 'ms ' + ((o || {}).ease || 'ease-in-out') + ' both';
-  }
+  function frames(fr, o) { var id = 'act' + n++; css += keyed(id, fr, s); return id + ' ' + ACT_MS + 'ms ' + ((o || {}).ease || 'ease-in-out') + ' both'; }
   a = {
     T: T,
     t: function () { return arguments[T - 1]; },

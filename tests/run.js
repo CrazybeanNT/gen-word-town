@@ -2338,6 +2338,56 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual([on.v.areas[PORT].state, on.v.areas.filter(A => A.state === 'fog').length, on.v.plots.filter(p => p.a >= ISLE).length], ['cur', 19, 5]);
     const rise = Mp.scene(Object.assign(reload(st), { open: st.open.slice(0, ISLE) }), data40, T, { epicRise: 'bridge' }).halves[1]; assert.ok(rise.rise && rise.lift, 'the reward screen lifts the fog off the bridge');
   });
+  const Sea = await R('sea.js');
+  test('sea: 6 common, 5 uncommon, 4 rare and 3 legendary, drawn whole, moving by transform and opacity only, and turning up by their odds', () => {
+    assert.deepStrictEqual([0, 1, 2, 3].map(t => Art.SEA.filter(k => k.tier === t).length), [6, 5, 4, 3]);
+    for (const k of Art.SEA) {
+      const art = k.draw(); assert.ok(!/NaN|undefined|<text/.test(art), k.name);
+      for (const [, rule] of art.matchAll(/\d%\{([^}]*)\}/g)) for (const p of rule.split(';')) assert.ok(/^(transform|opacity|animation-timing-function):/.test(p), k.name + ' moves by ' + p);
+    }
+    const rnd = seeded(7), n = [0, 0, 0, 0], N = 50000; for (let i = 0; i < N; i++) n[Sea.roll(rnd)]++;
+    assert.strictEqual(C.SEA.odds.reduce((a, b) => a + b), 100);
+    n.forEach((x, t) => assert.ok(Math.abs(x / N * 100 - C.SEA.odds[t]) < 0.7, 'tier ' + t + ': ' + x / N * 100 + '%'));
+  });
+  test('sea: everything stays on open water in view for its whole way, clear of land, buildings, fog and the bridge; with only land in view nothing comes', () => {
+    const two = store.blank(); two.open = [0, 1]; two.areasDone = 1;
+    const built = reload(atBridge()); built.epics.bridge = { won: true, t: T }; const over = reload(built); V.chooseArea(over, PORT, data40);
+    const rnd = seeded(3), seen = new Set(), odds = C.SEA.odds; C.SEA.odds = [25, 25, 25, 25];
+    for (const [name, st, D] of [['fresh', store.blank(), data], ['area 2', two, data], ['bridge in fog', atBridge(), data], ['bridge built', built, data40], ['over the bridge', over, data40]]) {
+      const s = Mp.scene(st, D, T), vs = s.halves.map(h => h.v), pts = vs.flatMap(v => v.depth.flatMap(t => Art.shapes(t.body).flatMap(q => q.p))); let n = 0;
+      assert.strictEqual(Sea.choose({ halves: s.halves, box: [270, 560, 440, 700] }, rnd), null, name + ': in the middle of the town');
+      for (const [w, h] of [[390, 600], [900, 1300], [2200, 3200]]) for (let i = 0; i < 60; i++) {
+        const A = s.v.areas[Math.floor(rnd() * s.v.areas.length)], box = [A.x - w / 2, A.y - h / 2, A.x + w / 2, A.y + h / 2], hit = Sea.choose({ halves: s.halves, box }, rnd); if (!hit) continue;
+        const { k, x, y } = hit, [a, b, c, d] = [x + k.box[0], y + k.box[1], x + k.box[2], y + k.box[3]], say = name + ': ' + k.name + ' at ' + x + ' ' + y; n++; seen.add(k.name);
+        assert.ok(b >= box[1] - 1 && d <= box[3] + 1 && (a + c) / 2 >= box[0] - 1 && (a + c) / 2 <= box[2] + 1, say + ' is out of view');
+        const X = q => Math.min(c, Math.max(a, q)), Y = q => Math.min(d, Math.max(b, q)); // the nearest point of its way
+        for (const v of vs) {
+          for (const A of v.areas.filter(Boolean)) for (let px = a; px <= c; px += 6) assert.ok(Math.abs(px - A.x) / 155 + Math.abs(Y(A.y) - A.y) / 85 > 1.28, say + ' is on the beach of area ' + (A.i + 1));
+          for (const [px, py, r] of v.clouds.concat(v.mist)) assert.ok(Math.hypot(X(px) - px, Y(py) - py) > r, say + ' is in the fog');
+        }
+        assert.ok(!pts.some(([px, py]) => px > a && px < c && py > b && py < d), say + ' is behind something');
+      }
+      assert.ok(n > 60, name + ': only ' + n + ' found a place');
+    }
+    C.SEA.odds = odds; assert.strictEqual(seen.size, Art.SEA.length, 'each of them finds a place somewhere');
+  });
+  test('sea: one timer while the village is open, none once it is left or the app is hidden, and nothing new while the map is dragged', () => {
+    const was = { setTimeout, clearTimeout, document: globalThis.document }, due = new Map(), on = {}, el = { sea: {}, sealit: {}, map: { drag: false, classList: { contains: () => el.map.drag } } }; let id = 0;
+    const fire = () => { const [k, f] = [...due][0]; due.delete(k); f(); };
+    globalThis.setTimeout = f => { due.set(++id, f); return id; }; globalThis.clearTimeout = k => due.delete(k);
+    globalThis.document = { hidden: false, getElementById: k => el[k], addEventListener: (t, f) => { on[t] = f; }, removeEventListener: (t, f) => { if (on[t] === f) delete on[t]; } };
+    try {
+      const { halves } = Mp.scene(store.blank(), data, T), hide = h => { document.hidden = h; on.visibilitychange(); };
+      Sea.start(() => ({ halves, box: [-900, -1200, 1300, 2000] })); Sea.start(() => ({ halves, box: [-900, -1200, 1300, 2000] }));
+      assert.deepStrictEqual([due.size, el.sea.innerHTML], [1, '']);
+      el.map.drag = true; fire(); assert.deepStrictEqual([due.size, el.sea.innerHTML], [1, '']); el.map.drag = false;
+      fire(); assert.ok(due.size === 1 && /^<svg class="sea"/.test(el.sea.innerHTML)); fire(); assert.deepStrictEqual([due.size, el.sea.innerHTML], [1, '']);
+      fire(); hide(true); assert.deepStrictEqual([due.size, el.sea.innerHTML], [0, '']); hide(false); assert.strictEqual(due.size, 1);
+      Sea.stop(); assert.deepStrictEqual([due.size, Object.keys(on)], [0, []]);
+      globalThis.matchMedia = () => ({ matches: true }); Sea.start(() => ({ halves })); assert.deepStrictEqual([due.size, Object.keys(on)], [0, []], 'reduced motion: a still sea');
+    } finally { Object.assign(globalThis, was); delete globalThis.matchMedia; }
+    assert.ok(/app\.innerHTML = S\.render[\s\S]{0,140}\s+stopSea\(\);/.test(fs.readFileSync(path.join(__dirname, '..', 'js/main.js'), 'utf8')));
+  });
   test('bridge: 20 areas and 100 plots are counted until it is built, then 40 and 200; an old save already over there has it; export and import keep it', () => {
     const st = atBridge(), n = (s, D) => [V.total(s, D), +/of (\d+)<\/span><\/button>/.exec(St.render({ state: s, data: D, today: T }))[1]]; // the app holds only the first 20 areas until then
     assert.deepStrictEqual(n(st, data), [20, 100]); assert.strictEqual(V.total(st, data40), 20);

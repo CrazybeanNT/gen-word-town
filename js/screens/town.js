@@ -11,6 +11,7 @@ import { status } from '../scheduler.js?v=61';
 import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=61';
 import { C } from '../constants.js?v=61';
 import { pick } from '../fx.js?v=61';
+import { start as startSea } from '../sea.js?v=61';
 import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=61';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
@@ -26,9 +27,9 @@ export function render(ctx) {
   const s = view(ctx);
   return `<div class="scr tabbed full">
     <div class="map" id="map">
-      <div class="world">${s.halves.map(h => pics({ halves: [h] }, 'floor') + pics({ halves: [h] }, 'base')).join('')}${layer('live')}</div>
+      <div class="world">${s.halves.map(h => pics({ halves: [h] }, 'floor') + pics({ halves: [h] }, 'base')).join('')}${layer('live')}<div id="sea"></div></div>
       <div class="wash"></div>
-      <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="hits"></div></div>
+      <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="sealit" class="nightimg"></div><div id="hits"></div></div>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
     </div>
     <div class="mapchip">${streakChip(ctx.state, ctx.today)}</div>
@@ -89,12 +90,18 @@ export function mount(ctx, app) {
   update(ctx);
   clearInterval(tick); // a minute timer, not animation frames: the light moves slowly and the battery lasts
   tick = setInterval(() => { const L = sky(); if (!L) clearInterval(tick); else if (L.phase !== ui.phase) update(ctx); }, 60000);
+  startSea(() => ({ halves: view(ctx).halves, box: open(map) }));
 }
 function aim(map, at) {
   ui.at = at; [here.ax, here.ay, here.z] = at;
   const [tx, ty] = origin(here, at);
   map.querySelectorAll('.world').forEach(w => { w.style.transform = `translate(${tx}px, ${ty}px) scale(${at[2]})`; });
   map.style.setProperty('--k', 1 / at[2]);
+}
+// the part of the map in view between the chips at the top and the buttons or card at the bottom, [left, top, right, bottom] in map pixels
+function open(map) {
+  const [tx, ty] = origin(here, [here.ax, here.ay, here.z]), y = map.getBoundingClientRect().top + ty, at = q => document.querySelector(q).getBoundingClientRect();
+  return [-tx / here.z, (at('.mapchip').bottom + 6 - y) / here.z, (here.VW - tx) / here.z, (at('#dock').top - 6 - y) / here.z];
 }
 const origin = ({ VW, VH }, [ax, ay, z]) => [Math.round(VW / 2 - ax * z), Math.round(VH * 0.52 - ay * z)];
 const look = () => light(clockMin(), sunTimes());
