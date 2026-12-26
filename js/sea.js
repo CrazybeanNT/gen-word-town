@@ -119,10 +119,11 @@ function begin(n) {
   timer = setTimeout(() => { if (q && (k.tier === 'secret' || C.SEA.each[k.tier] && goal === n)) q.done = true; else if (q) played(q, look()); clean(); wait(); }, k.ms);
 }
 export function moved() {
-  if (goal) { const { box: b } = look(), n = goal, [x, y] = n.mid; if (x > b[0] && x < b[2] && y > b[1] && y < b[3]) { goal = null; if (out !== n) begin(n); } }
+  const now = look(), top = goal && goal.k.tier === 'secret', b = top ? now.upper : now.box;
+  if (goal) { const n = goal, [x, y] = n.mid; if (top ? inView(n, b) : x > b[0] && x < b[2] && y > b[1] && y < b[3]) { goal = null; if (out !== n) begin(n); } }
   const e = document.getElementById('point'); if (!e) return;
   e.hidden = !goal; if (!goal) return;
-  const { box: b, px } = look(), [l, t] = px(b[0], b[1]), [r, d] = px(b[2], b[3]), [x, y] = px(...goal.mid), X = Math.min(r - 34, Math.max(l + 34, x)), Y = Math.min(d - 34, Math.max(t + 34, y));
+  const { px } = now, [l, t] = px(b[0], b[1]), [r, d] = px(b[2], b[3]), [x, y] = px(...goal.mid), X = Math.min(r - 34, Math.max(l + 34, x)), Y = Math.min(d - 34, Math.max(t + 34, y));
   e.style.left = X - 22 + 'px'; e.style.top = Y - 22 + 'px'; e.style.setProperty('--a', Math.atan2(y - Y, x - X) + 'rad');
 }
 export const aimed = () => goal && [...goal.mid, goal.k.tier === 'secret'];

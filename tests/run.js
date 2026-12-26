@@ -2636,7 +2636,9 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
           fire(); assert.deepStrictEqual([el.sea.innerHTML, own()], ['', +rare], tier + ' unseen');
         }
         if (rare) {
-          st.seaDue = [k.id]; box = land; Sea.start(look); fire(); if (tier !== 'secret') fire(); box = [Sea.aimed()[0] - 90, Sea.aimed()[1] - 90, Sea.aimed()[0] + 90, Sea.aimed()[1] + 90]; Sea.moved(); assert.ok(!Sea.aimed());
+          st.seaDue = [k.id]; box = land; Sea.start(look); fire();
+          if (tier === 'secret') { const [x, y] = Sea.aimed(); box = [x - 10, y - 90, x + 90, y + 90]; Sea.moved(); assert.ok(Sea.aimed(), 'its middle is in view and its edge is not: the arrow stays'); } else fire();
+          box = [Sea.aimed()[0] - 90, Sea.aimed()[1] - 90, Sea.aimed()[0] + 90, Sea.aimed()[1] + 90]; Sea.moved(); assert.ok(!Sea.aimed());
           const open = Sea.afloat(-700, 200); assert.strictEqual(!!open, tier === 'secret'); assert.strictEqual(Sea.afloat(350, 630), null, 'land does not count');
           if (open) { Sea.spot(st, open, T); assert.strictEqual(Sea.afloat(-700, 200), null); } else fire();
           assert.strictEqual(own(), 0, tier + ' seen');
