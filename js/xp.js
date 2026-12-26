@@ -24,7 +24,7 @@ export const titleSoft = t => BREAK[t] ? t.slice(0, BREAK[t]) + '\u00AD' + t.sli
 export function titleLines(t) {
   if (BREAK[t]) return [t.slice(0, BREAK[t]) + '-', t.slice(BREAK[t])];
   const gaps = [...t.matchAll(/ /g)].map(m => m.index);
-  if (t.length <= 16 || !gaps.length) return [t];
+  if (t.length <= 10 || !gaps.length) return [t];
   const at = gaps.reduce((a, b) => Math.abs(b - t.length / 2) < Math.abs(a - t.length / 2) ? b : a);
   return [t.slice(0, at), t.slice(at + 1)];
 }

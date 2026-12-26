@@ -128,18 +128,21 @@ nav.main .slide{color:var(--paper)}
 .hit span{transition:box-shadow .12s}.hit[data-act=plot][aria-pressed=true] span{box-shadow:0 0 0 3px var(--g),0 0 0 5px var(--ink)}#hits.moving .hit[data-act=plot] span{box-shadow:none}
 /* one column, so the button and a card never overlap */
 #dock{position:absolute;z-index:2;left:12px;right:12px;bottom:16px;display:flex;flex-direction:column;gap:12px;pointer-events:none}#dock>*{pointer-events:auto}
-#go{display:flex;gap:10px}#go:empty{display:none}#go .btn{position:relative}
-#go .main{flex:1;min-width:0;min-height:60px;padding:6px 10px;gap:12px}#go .main>svg{flex-shrink:0}#go .main>span{min-width:0;display:flex;flex-direction:column;text-align:left;font-size:14px;line-height:18px;font-weight:700}#go .main b{font-size:20px;line-height:24px;font-weight:800}
-#go .more{flex-shrink:0;width:60px}
+/* what the main button says fits its height in three lines */
+#go{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}#go:empty{display:none}#go .btn{position:relative;min-height:60px}
+#go .main{padding:0 8px;gap:8px}#go .main>svg{flex-shrink:0}#go .main>span{min-width:0;display:flex;flex-direction:column;text-align:left;font-size:13px;line-height:15px;font-weight:700}#go .main b{font-size:19px;line-height:23px;font-weight:800}
+#go .streak{padding:0 4px;gap:5px;font-size:14px;line-height:18px;font-weight:800;text-align:left;white-space:nowrap}
+#go .streak .qb{width:30px;height:38px}.qtitle{display:block;font-size:12px;line-height:14px;font-weight:700}
+#go .long{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;gap:0 4px}#go .long>span{display:contents}#go .long .qb{width:22px;height:22px}
+#go .long .qtitle{grid-column:1/-1;font-size:11px;line-height:13px;text-align:center}
+@media (max-width:374px){#go .main b{font-size:17px}#go .long .qtitle{font-size:10px}}
 .newdot{position:absolute;top:-8px;right:-6px;width:16px;height:16px;border:2px solid var(--ink);border-radius:50%;background:var(--wrong)}
 #info{max-height:168px;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:3px}
 #info>*{flex-shrink:0}
 /* the map runs up behind the phone's clock */
 .scr.full{flex:1;padding:0}
 .full .map{border:0;border-radius:0;padding-top:env(safe-area-inset-top)}
-.mapchip{position:absolute;z-index:2;top:calc(var(--top) + 12px)}
 .full #upd{position:absolute;z-index:2;left:12px;top:calc(var(--top) + 12px)}#upd .btn{padding:0 14px}
-.mapchip{right:12px;padding:2px 10px 3px 4px;border:2px solid var(--ink);border-radius:14px;background:var(--paper)}
 /* two fingers here must not zoom the page; #info scrolls, so it needs its own */
 .full,#info,nav.main{touch-action:pan-y}
 .see{margin:-12px -10px;padding:12px 10px;border:0;background:none;color:var(--blue);font-size:14px;line-height:19px;font-weight:800;text-decoration:underline}
@@ -219,8 +222,8 @@ nav.main .slide{color:var(--paper)}
 input[type=search]{flex-grow:1;min-width:0;height:40px;border:0;outline-offset:2px;background:transparent;color:var(--ink);font-size:16px;font-weight:600;padding:0;-webkit-appearance:none;appearance:none}
 input[type=search]::-webkit-search-cancel-button{display:none}
 .toast{position:absolute;left:20px;right:20px;bottom:90px;z-index:9;padding:10px 14px;border:2px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--g);font-weight:800;text-align:center}
-/* on the village messages go under the title chip, clear of the buttons */
-.full~.toast{top:calc(var(--top) + 132px);bottom:auto !important}
+/* on the village messages go under Update ready, clear of the buttons */
+.full~.toast{top:calc(var(--top) + 68px);bottom:auto !important}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .bld{display:flex;align-items:center;gap:10px;font-size:15px;line-height:20px;font-weight:800}.bld .pic{width:116px;height:auto}
 .bld.crack .pic{animation:shake .5s ease-out}
@@ -230,8 +233,6 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .qb>svg,.qlay>svg{position:absolute;inset:0;width:100%;height:100%}
 .qlay{position:absolute;inset:0}
 .qb.sm{width:44px;height:44px;flex-shrink:0}
-.qchip{flex-shrink:0;display:flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;padding:0;border-radius:10px;text-align:left;font-size:14px;line-height:18px;font-weight:800;color:var(--ink);white-space:nowrap}
-.qtitle{display:block;font-size:12px;line-height:14px;font-weight:700}
 .qb.mute,.qlay.mute{filter:grayscale(1);opacity:.45}
 .qbox{border:2px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden}
 .qb .burst{position:absolute;inset:0;pointer-events:none;opacity:0}
@@ -278,7 +279,9 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 @keyframes qfwing{0%,38%{transform:scale(.15);opacity:0}48%{transform:scale(1.12);opacity:1}56%,100%{transform:scale(1);opacity:1}}
 @keyframes qfring{0%,38%{transform:scale(.3);opacity:0}42%{opacity:1}60%,100%{transform:scale(1.7);opacity:0}}
 .qb.off *{animation-play-state:paused !important}
-.qwrap{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 20px calc(20px + env(safe-area-inset-bottom));background:rgba(23,21,59,.55)}
+.qwrap{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(12px + var(--top)) 20px calc(20px + env(safe-area-inset-bottom));background:rgba(23,21,59,.55)}
+.qwrap .sheet{max-height:100%;overflow-y:auto;overscroll-behavior:contain}.qwrap .sheet>*{flex-shrink:0}
+.qwrap .pb4{position:sticky;z-index:1;bottom:-14px;margin:-4px 0 -14px;padding:4px 0 18px;background:var(--paper)}
 /* choosing the next area */
 .choicemap{position:relative;height:250px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#5DB8EA}
 .choicemap .world{left:50%;top:50%;transition:transform .5s ease}

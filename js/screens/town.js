@@ -12,7 +12,7 @@ import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?
 import { C } from '../constants.js?v=65';
 import { pick } from '../fx.js?v=65';
 import { start as startSea } from '../sea.js?v=65';
-import { streakChip, quillActs, pauseOffscreen } from '../quill.js?v=65';
+import { streakChip, quillSheet } from '../quill.js?v=65';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const view = ctx => scene(ctx.state, ctx.data, ctx.today);
@@ -33,13 +33,11 @@ export function render(ctx) {
       <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="sealit" class="nightimg"></div><div id="hits"></div></div>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
     </div>
-    <div class="mapchip">${streakChip(ctx.state, ctx.today)}</div>
     <div id="upd"></div>
     <div id="dock"><div id="go"></div><div class="card" id="info" aria-live="polite" hidden></div></div>
   </div>${nav('town')}`;
 }
-export function mount(ctx, app) {
-  pauseOffscreen(app);
+export function mount(ctx) {
   const map = document.getElementById('map');
   map.addEventListener('scroll', () => { map.scrollLeft = 0; map.scrollTop = 0; }); // a focused hit target must not scroll the clipped map
   const pts = new Map();
@@ -101,10 +99,10 @@ function aim(map, at) {
   w.setProperty('--t', t + 'px'); w.transform = `translate(${m(tx, t)}px, ${m(ty, t / 2) - t * .04}px)`;
   map.style.setProperty('--k', 1 / at[2]);
 }
-// the part of the map in view between the chips at the top and the buttons or card at the bottom, [left, top, right, bottom] in map pixels
+// the part of the map in view between the top corner, where Update ready shows, and the buttons or card at the bottom, [left, top, right, bottom] in map pixels
 function open(map) {
   const [tx, ty] = origin(here, [here.ax, here.ay, here.z]), y = map.getBoundingClientRect().top + ty, at = q => document.querySelector(q).getBoundingClientRect();
-  return [-tx / here.z, (at('.mapchip').bottom + 6 - y) / here.z, (here.VW - tx) / here.z, (at('#dock').top - 6 - y) / here.z];
+  return [-tx / here.z, (at('#upd').bottom + 6 - y) / here.z, (here.VW - tx) / here.z, (at('#dock').top - 6 - y) / here.z];
 }
 const origin = ({ VW, VH }, [ax, ay, z]) => [Math.round(VW / 2 - ax * z), Math.round(VH * 0.52 - ay * z)];
 const look = () => light(clockMin(), sunTimes());
@@ -190,14 +188,13 @@ export function next({ state, data, today }) {
   const a = data.areas.findIndex((g, i) => isRound(i) && epicState(state, data, i, today) === 'ready');
   if (a >= 0) return { act: 'epic', a, icon: 'bolt', label: 'Mystery plot', sub: AREAS[a].name };
   const t = dueTomorrow(state, data, today);
-  return { act: 'more', icon: 'check', done: true, label: 'Done for today', sub: `${t} review${t === 1 ? '' : 's'} tomorrow` };
+  return { act: 'quill', icon: 'check', done: true, label: 'Done for today', sub: `${t} review${t === 1 ? '' : 's'} tomorrow` };
 }
 export const updHtml = ctx => ctx.update ? '<button class="btn mid blue" data-act="update">Update ready</button>' : '';
 export function goHtml(ctx) {
   const N = next(ctx), { state, data, today } = ctx, at = `data-act="${N.act}"${N.a == null ? '' : ` data-a="${N.a}"`}`, tone = N.act === 'boss' ? ' red' : N.done ? '' : ' blue';
-  const dot = backupDue(state, today) || (N.n && bossOpen(state, today) && bossWords(state, data, today).length) ? '<i class="newdot"></i>' : '';
-  return `<button class="btn main${tone}" ${at}>${ic(N.icon, 26)}<span><b>${esc(N.label)}</b><span>${esc(N.sub)}</span></span>${N.done ? dot : ''}</button>` +
-    (N.done ? '' : `<button class="btn more" data-act="more" aria-label="More${dot ? ', something new' : ''}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>${dot}</button>`);
+  const news = backupDue(state, today) || (N.n && bossOpen(state, today) && bossWords(state, data, today).length);
+  return `<button class="btn main${tone}" ${at}>${ic(N.icon, 26)}<span><b>${esc(N.label)}</b><span>${esc(N.sub)}</span></span></button>` + streakChip(state, today, !!news);
 }
 export function where(state, data, today = 0) {
   const done = state.areasDone, of = total(state, data);
@@ -205,17 +202,15 @@ export function where(state, data, today = 0) {
   if (bridged(state) && data.areas.length <= ISLE) return 'Go online once to load the next areas';
   return done >= data.areas.length ? `All ${done} areas complete` : choices(state, data).length ? `Area ${done} of ${of} · choose the next` : `Area ${done + 1} of ${of} · ${fogText(villageState(state, data, 0).area(curArea(state)))}`;
 }
-export function moreHtml(ctx) {
+export function streakSheetRows(ctx) {
   const { state, data, today } = ctx, N = next(ctx), a = data.areas.findIndex((g, i) => epicState(state, data, i, today) === 'ready'), n = bossOpen(state, today) ? bossWords(state, data, today).length : 0;
   const row = (title, sub, btn = '') => `<div class="card pad row"><div class="grow" style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(title)}</div>${sub ? `<div class="muted" style="font-size:13px;line-height:17px;font-weight:600">${esc(sub)}</div>` : ''}</div>${btn}</div>`;
   const btn = (act, label, cls = ' blue') => `<button class="btn mid${cls}" data-act="${act}" style="flex-shrink:0;padding:0 14px">${label}</button>`;
-  return `<div class="qwrap" data-act="qclose"><div class="sheet" role="dialog" aria-modal="true" aria-label="More">
-    <div style="font-size:15px;line-height:20px;font-weight:700">${esc(where(state, data, today))}</div>
+  return `<div style="font-size:15px;line-height:20px;font-weight:700">${esc(where(state, data, today))}</div>
     ${!N.n && N.act !== 'choose' ? row('Practise more', '', btn('start', ic('bolt', 18) + 'Start')) : ''}
     ${!bossOpen(state, today) ? '' : n ? row('Weekly boss', `${n} tough words · win +${C.BOSS.xp} XP`, btn('boss', 'Fight', ' red')) : row('Weekly boss · resting', `Wakes at ${C.BOSS.min} missed or learning words`)}
     ${a < 0 ? '' : row('Mystery plot · ' + AREAS[a].name, '“' + riddle(state, a, today) + '”', isRound(a) ? btn('epic" data-a="' + a, 'Try') : '')}
-    ${backupDue(state, today) ? row('Back up your progress', '', btn('export', ic('down') + 'Export', '')) : ''}
-    <div class="pb4"><button class="btn big" data-act="qclose">Close</button></div></div></div>`;
+    ${backupDue(state, today) ? row('Back up your progress', '', btn('export', ic('down') + 'Export', '')) : ''}`;
 }
 // never a name: that would spoil the surprise of lifting it
 export function fogInfo(state, data, vs, a) {
@@ -274,13 +269,13 @@ export function roots(name) {
   return esc(name);
 }
 export const act = {
-  ...quillActs,
   fog: (ctx, d) => { ui.words = ''; ui.sel = ui.hop = d.id; update(ctx); },
   choose: ctx => { const a = +ui.sel.slice(1); ctx.go('unlock', { n: ctx.state.areasDone, sel: ui.sel[0] === 'f' && choices(ctx.state, ctx.data).includes(a) ? a : -1 }); },
   start: ctx => { ctx.startSession(); },
   boss: ctx => { ctx.startSession(true); },
-  more: ctx => { document.getElementById('app').insertAdjacentHTML('beforeend', moreHtml(ctx)); document.querySelector('.qwrap .btn.big').focus(); },
-  export: async ctx => { await exportSave(ctx); quillActs.qclose(); update(ctx); },
+  quill: ctx => { document.getElementById('app').insertAdjacentHTML('beforeend', quillSheet(ctx.state, ctx.today, streakSheetRows(ctx))); document.querySelector('.qwrap .btn.big').focus({ preventScroll: true }); },
+  qclose: () => document.querySelectorAll('.qwrap').forEach(e => e.remove()),
+  export: async ctx => { await exportSave(ctx); act.qclose(); update(ctx); },
   repair: (ctx, d) => { ctx.startSession(false, d.g); },
   words: (ctx, d) => { ui.words = ui.words === d.id ? '' : d.id; update(ctx); document.querySelector('.see').focus(); },
   plot: (ctx, d) => { if (ui.sel !== d.id) ui.words = ''; ui.sel = ui.hop = d.id; update(ctx); },

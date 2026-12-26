@@ -1392,6 +1392,15 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     st.days[T] = { sessions: 1 }; assert.strictEqual(text(Q.streakChip(st, T)), '1 day Mumbler');
     st.days[T - 1] = { sessions: 1 }; st.quillBest = 5; assert.strictEqual(text(Q.streakChip(st, T)), '2 days Mumbler'); assert.ok(/aria-label="Streak quill, 2-day streak\. Mumbler"/.test(Q.streakChip(st, T)));
     assert.ok(Q.streakChip(st, T).includes('data-act="quill"'));
+    assert.ok(!Q.streakChip(st, T).includes('newdot') && /, something new"/.test(Q.streakChip(st, T, true)) && Q.streakChip(st, T, true).includes('newdot'));
+  });
+  test('quill: the streak sheet shows how far the next title is, and says when there is none', () => {
+    const st = store.blank(), at = xp => { st.xp = xp; return Q.quillSheet(st, T, '<p>rows</p>'); }, wide = h => +h.match(/class="bar "><i style="width:([\d.]+)%/)[1];
+    assert.ok(/Next title<\/span><span[^>]*>Grunter</.test(at(0)) && at(0).includes('Title 1 of 120') && at(0).includes(X.need(2) + ' XP to go')); assert.strictEqual(wide(at(0)), 0);
+    const lo = X.need(11), hi = X.need(12), mid = at((lo + hi) / 2); assert.ok(mid.includes('Crossword Dabbler') && mid.includes('Title 11 of 120') && mid.includes((hi - lo) / 2 + ' XP to go')); assert.strictEqual(wide(mid), 50);
+    assert.strictEqual(wide(at(hi)), 0);
+    for (const xp of [X.need(120), X.need(120) + 5000]) { const h = at(xp); assert.ok(h.includes('Top title') && h.includes(X.fmt(xp) + ' XP<') && !/Next title|to go|undefined|NaN/.test(h)); assert.strictEqual(wide(h), 100); }
+    assert.ok(mid.indexOf('<p>rows</p>') > 0 && mid.indexOf('<p>rows</p>') < mid.indexOf('>Close<'));
   });
   test('quill: the level-up is reported once, on the streak day that reaches it', () => {
     const st = store.blank();
@@ -1654,7 +1663,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   const hasFar = fs.existsSync(path.join(__dirname, '..', 'data', 'words-b.json'));
   const farJson = hasFar ? { words: read('words-b.json'), groups: read('groups-b.json') } : require('../tools/stub-far.js')(); // made-up words stand in until the real file is merged
   const data40 = grow(data, farJson.words, farJson.groups);
-  const start = ctx => { const c = Object.assign({ today: T }, ctx); return Tn.goHtml(c, null) + Tn.moreHtml(c); }; // all that replaced the Practice page
+  const start = ctx => { const c = Object.assign({ today: T }, ctx); return Tn.goHtml(c, null) + Tn.streakSheetRows(c); }; // all that replaced the Practice page
   // plays a challenge round as the UI does: decide(run, i) says whether answer i is right. cut: close the app after that many answers and resume from the saved copies
   const reload = st => store.migrate(store.parseSave(JSON.stringify(st)));
   const round = (st, a, day, decide = () => true, cut = -1, seed = 5, data = data0) => {
@@ -2085,12 +2094,12 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.strictEqual(N().act, 'choose'); assert.ok(!/data-act="start"/.test(start(ctx)));
     st.open.push(1); st.days[T] = { sessions: 5, fresh: C.NEW_PER_DAY };
     const [w0, ...more] = areaWords(0); st.words[w0.w].due = T; [w0, ...more].slice(0, C.BOSS.min).forEach(w => { st.words[w.w].wr = 1; });
-    assert.deepStrictEqual([N().label, N().sub], ['Start · 1 word', '1 to review · new words done']); assert.ok(dot(go()) && Tn.moreHtml(ctx).includes('data-act="boss"'));
-    st.words[w0.w].due = T + 1; assert.strictEqual(N().act, 'boss'); assert.ok(!dot(go()) && Tn.moreHtml(ctx).includes('Practise more'));
+    assert.deepStrictEqual([N().label, N().sub], ['Start · 1 word', '1 to review · new words done']); assert.ok(dot(go()) && go().includes(', something new"') && Tn.streakSheetRows(ctx).includes('data-act="boss"'));
+    st.words[w0.w].due = T + 1; assert.strictEqual(N().act, 'boss'); assert.ok(!dot(go()) && Tn.streakSheetRows(ctx).includes('Practise more'));
     st.boss = { wk: D.weekStart(T), won: true }; assert.ok(Ep.isRound(0)); assert.deepStrictEqual([N().act, N().a], ['epic', 0]); assert.ok(/data-act="epic" data-a="0"/.test(go()));
-    st.epics[0] = { won: true }; assert.ok(N().done && N().sub === '1 review tomorrow'); assert.ok(/data-act="more"/.test(go()) && !dot(go()) && Tn.moreHtml(ctx).includes('Practise more'));
+    st.epics[0] = { won: true }; assert.ok(N().done && N().sub === '1 review tomorrow'); assert.ok(/class="btn main" data-act="quill"/.test(go()) && !dot(go()) && Tn.streakSheetRows(ctx).includes('Practise more'));
     assert.ok(/data-act="update"/.test(Tn.updHtml(Object.assign({}, ctx, { update: 99 }))) && !Tn.updHtml(ctx) && !Tn.updHtml(Object.assign({}, ctx, { update: 0 })), 'a new version shows on the map');
-    st.exported = T - 30; assert.ok(dot(go()) && /data-act="export"/.test(Tn.moreHtml(ctx)));
+    st.exported = T - 30; assert.ok(dot(go()) && /data-act="export"/.test(Tn.streakSheetRows(ctx)));
   });
   test('village: more reviews than a session holds still starts with them, and few new words', () => {
     const st = store.blank(), ctx = { state: st, data, today: T }; st.exported = T; masterAll(st, areaWords(0).slice(0, 20)); areaWords(0).slice(0, 20).forEach(w => { st.words[w.w].due = T; });
@@ -2121,7 +2130,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   test('village: the map alone, with no tour or help button, and an old save that counted visits still opens', () => {
     const st = store.migrate(JSON.parse(JSON.stringify(Object.assign(store.blank(), { xp: 7, toured: 1, villageVisits: 1, villageDay: T })))), ctx = { state: st, data, today: T, p: {} };
     const first = Tn.render(ctx);
-    assert.ok(/id="info"[^>]* hidden/.test(first) && !/areas complete|data-act="view"|until area|lit windows|<h1/.test(first) && first.includes('data-act="quill"'));
+    assert.ok(/id="info"[^>]* hidden/.test(first) && !/areas complete|data-act="view"|until area|lit windows|<h1/.test(first) && Tn.goHtml(ctx).includes('data-act="quill"'));
     assert.ok(![first, St.render(ctx)].some(h => /data-act="tour"|How the village works/.test(h)));
     assert.strictEqual(st.xp, 7);
   });
