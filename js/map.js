@@ -175,6 +175,11 @@ export function shore(areas, [x, y, z], VW, VH, vb) {
 }
 // p and q: the gesture's centre at its start and now, in screen px from the view's anchor; the map point under p ends up under q
 export const panZoom = (areas, [ax, ay], z0, z1, [px, py], [qx, qy]) => [...clampPan(areas, ax + px / z0 - qx / z1, ay + py / z0 - qy / z1), z1];
+// where the map stands with x, y as near the middle of b, the part in view, as it can be moved, and what is then in view
+export function viewOf({ areas, ax, ay, z, VW, VH, vb }, b, x, y) {
+  const at = shore(areas, [...clampPan(panBox(z, VW, VH, vb), x - (b[0] + b[2]) / 2 + ax, y - (b[1] + b[3]) / 2 + ay), z], VW, VH, vb), dx = at[0] - ax, dy = at[1] - ay;
+  return { at, box: [b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy] };
+}
 export const nearestArea = (areas, x, y) => areas.filter(a => a.state !== 'fog').reduce((b, a) => Math.hypot(a.x - x, a.y - y) < Math.hypot(b.x - x, b.y - y) ? a : b).i;
 export const bname = (data, a, k) => BNAME[data.areas[a][k]] || HOME[AREAS[a].sec];
 export function badge(b) {

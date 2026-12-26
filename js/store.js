@@ -2,7 +2,7 @@ import { dayNum } from './days.js?v=77';
 import { C } from './constants.js?v=77';
 export const KEY = 'wordtown', VERSION = 2;
 export function blank() {
-  return { v: VERSION, created: dayNum(), words: {}, xp: 0, days: {}, placement: null, areasDone: 0, open: [0], lastAcc: null, freezes: 0, frozen: [], exported: null, persist: null, auto: true, quillBest: 0, seals: {}, boss: null, epics: {}, sea: {}, seaDue: '' }; // seaDue: the ??? that turned up and has not been tapped yet
+  return { v: VERSION, created: dayNum(), words: {}, xp: 0, days: {}, placement: null, areasDone: 0, open: [0], lastAcc: null, freezes: 0, frozen: [], exported: null, persist: null, auto: true, quillBest: 0, seals: {}, boss: null, epics: {}, sea: {}, seaDue: [] }; // seaDue: what was drawn for the sea and has not been played out yet
 }
 // MIGRATIONS[n] turns a version-n save into version n+1. Add one whenever the shape changes; never drop fields users have.
 const MIGRATIONS = {
@@ -19,6 +19,7 @@ export function migrate(s) {
   for (const r of Object.values(s.words)) if (r.rl && r.due > r.last + 1) r.due = r.last + 1; // before v35 a broken word could be scheduled a year out
   if (!isObj(s.sea)) s.sea = {}; // sightings: { id: { n: times, d: first day } }; an id this version does not know is kept
   for (const [id, r] of Object.entries(s.sea)) if (!isObj(r) || !(r.n > 0) || !Number.isFinite(r.d)) delete s.sea[id];
+  s.seaDue = Array.isArray(s.seaDue) ? s.seaDue.filter(id => typeof id === 'string').slice(0, 20) : [];
   return Object.assign(blank(), s);
 }
 export function load(ls = globalThis.localStorage) {

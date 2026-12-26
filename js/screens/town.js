@@ -3,7 +3,7 @@ import { plan } from '../session.js?v=77';
 import { bossWords, bossOpen } from '../boss.js?v=77';
 import { backupDue } from '../store.js?v=77';
 import { exportSave, dueTomorrow } from './stats.js?v=77';
-import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, shore, zoomLimit, nearestArea, AREAS } from '../map.js?v=77';
+import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, viewOf, shore, zoomLimit, nearestArea, AREAS } from '../map.js?v=77';
 import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=77';
 import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=77';
 import { PEEK } from '../peek.js?v=77';
@@ -12,7 +12,7 @@ import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?
 import { C } from '../constants.js?v=77';
 import { pick, deal, spray } from '../fx.js?v=77';
 import { play } from '../sfx.js?v=77';
-import { start as startSea, under, spot, NAMES } from '../sea.js?v=77';
+import { start as startSea, moved, aimed, under, spot, NAMES } from '../sea.js?v=77';
 import { streakChip, quillSheet } from '../quill.js?v=77';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
@@ -34,6 +34,7 @@ export function render(ctx) {
       <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="sealit" class="nightimg"></div><div id="hits"></div>${layer('spray')}</div>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
     </div>
+    <button class="btn sq" id="point" data-act="point" aria-label="Something on the sea: go there" hidden>${ic('back')}</button>
     <div id="dock"><div id="upd" aria-live="polite"></div><div id="go"></div><div class="card" id="info" aria-live="polite" hidden></div></div>
   </div>${nav('town')}`;
 }
@@ -93,7 +94,7 @@ export function mount(ctx) {
   update(ctx);
   clearInterval(tick); // a minute timer, not animation frames: the light moves slowly and the battery lasts
   tick = setInterval(() => { const L = sky(); if (!L) clearInterval(tick); else if (L.phase !== ui.phase) update(ctx); }, 60000);
-  startSea(() => ({ halves: view(ctx).halves, box: open(map), words: () => met(ctx), kept: ctx.state.seaDue, keep: id => { if (ctx.state.seaDue !== id) { ctx.state.seaDue = id; ctx.save(); } } }));
+  startSea(() => ({ halves: view(ctx).halves, box: open(map), px: (x, y) => { const [tx, ty] = origin(here, [here.ax, here.ay, here.z]); return [tx + x * here.z, ty + y * here.z]; }, go: (x, y) => viewOf(here, open(map), x, y), dark: look().lamps > 0, words: () => met(ctx), kept: ctx.state.seaDue, keep: ids => { if (ids.join() !== ctx.state.seaDue.join()) { ctx.state.seaDue = ids; ctx.save(); } } }));
 }
 function aim(map, at) {
   ui.at = at = shore(here.areas, at, here.VW, here.VH, here.vb); [here.ax, here.ay, here.z] = at;
@@ -103,6 +104,7 @@ function aim(map, at) {
   const x = m(tx, s), y = m(ty, s / 2);
   w.setProperty('--t', t + 'px'); w.setProperty('--s', s + 'px'); w.setProperty('--at', `${m(tx - x, t)}px ${m(ty - y, t / 2)}px`); w.transform = `translate(${x}px, ${y - t * .04}px)`;
   map.style.setProperty('--k', 1 / at[2]);
+  moved();
 }
 // the part of the map in view between the phone's clock and the buttons or card at the bottom, [left, top, right, bottom] in map pixels
 function open(map) {
@@ -314,6 +316,7 @@ export function roots(name) {
   return esc(name);
 }
 export const act = {
+  point: () => { const to = aimed(), map = document.getElementById('map'); if (to) { aim(map, viewOf(here, open(map), ...to).at); ui.area = nearestArea(here.areas, here.ax, here.ay); } },
   fog: (ctx, d) => { ui.words = ''; ui.sel = ui.hop = d.id; update(ctx); },
   choose: ctx => { const a = +ui.sel.slice(1); ctx.go('unlock', { n: ctx.state.areasDone, sel: ui.sel[0] === 'f' && choices(ctx.state, ctx.data).includes(a) ? a : -1 }); },
   start: ctx => { ctx.startSession(); },
