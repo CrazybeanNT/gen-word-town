@@ -1,13 +1,13 @@
-import { isOpen } from '../village.js?v=77';
-import { esc, ic, nav, fit } from '../ui.js?v=77';
-import { status, isMastered } from '../scheduler.js?v=77';
-import { streak } from '../streak.js?v=77';
-import { weekday, isoDay } from '../days.js?v=77';
-import { fmt, titleAt, titleName, titleSoft } from '../xp.js?v=77';
-import { migrate, blank, parseSave } from '../store.js?v=77';
-import { isOn, setOn, play } from '../sfx.js?v=77';
-import { openTab } from './bank.js?v=77';
-import { APP_VERSION, C } from '../constants.js?v=77';
+import { isOpen } from '../village.js?v=78';
+import { esc, ic, nav, fit } from '../ui.js?v=78';
+import { status, isMastered } from '../scheduler.js?v=78';
+import { streak } from '../streak.js?v=78';
+import { weekday, isoDay } from '../days.js?v=78';
+import { fmt, titleAt, titleName, titleSoft } from '../xp.js?v=78';
+import { migrate, blank, parseSave } from '../store.js?v=78';
+import { isOn, setOn, play } from '../sfx.js?v=78';
+import { openTab } from './bank.js?v=78';
+import { APP_VERSION, C } from '../constants.js?v=78';
 const ui = { del: 0 }; // 1: asked once, 2: asked twice
 // words mastered on each of the 7 days up to today (or an earlier day); before: the 7 days before that; from: the first day played
 export function masteredWeek(state, data, today) {

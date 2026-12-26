@@ -1,5 +1,5 @@
-import { APP_VERSION } from './constants.js?v=77';
-import { ic } from './ui.js?v=77';
+import { APP_VERSION } from './constants.js?v=78';
+import { ic } from './ui.js?v=78';
 // null when offline or the file can't be read: callers then say nothing
 export async function latest() {
   try { const r = await fetch('version.json', { cache: 'no-store' }); return r.ok ? (await r.json()).v : null; } catch (e) { return null; }

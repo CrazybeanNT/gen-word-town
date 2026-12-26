@@ -1,9 +1,9 @@
-import { esc, ic } from '../ui.js?v=77';
-import { dm } from './stats.js?v=77';
-import { still } from '../map.js?v=77';
-import { isOpen } from '../village.js?v=77';
-import { TIERS, NAMES, things, load, picture, pose, freeze, replay } from '../sea.js?v=77';
-import { C } from '../constants.js?v=77';
+import { esc, ic } from '../ui.js?v=78';
+import { dm } from './stats.js?v=78';
+import { still } from '../map.js?v=78';
+import { isOpen } from '../village.js?v=78';
+import { TIERS, NAMES, things, load, picture, pose, freeze, replay } from '../sea.js?v=78';
+import { C } from '../constants.js?v=78';
 const ui = { tier: 'common', p: null };
 let io;
 const seen = (state, t) => things.filter(k => k.tier === t && state.sea[k.id]).sort((a, b) => state.sea[a.id].d - state.sea[b.id].d);
