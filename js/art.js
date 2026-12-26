@@ -5174,10 +5174,12 @@ function staged(fn, x, y, T, ops, holes) {
 
 // ---- art/sea.js
 // Little things that turn up on the open sea, play once and go; js/sea.js picks one and finds it a place. Drawn in map pixels about 0, 0 on the waterline, y down.
-// tier: 0 common to 3 legendary; ms: how long it plays; box: [left, top, right, bottom] of all it ever covers; draw: gives its markup, moving by transform and opacity only
+// id: kept in saves, so it never changes; box: [left, top, right, bottom] of all it ever covers; draw: moves by transform and opacity only
+// word: the game word its fact uses; src: where the fact can be checked, empty for a playful line
+// holds: [[moment, seconds], ...]: the first story is timed in percent, and waits there that long, while beats timed in seconds play
 var SEA = (function () {
-  var KINDS = [], css, n, MS, DEEP = '#3F62B5', SKIN = '#6F87C9', GLASS = '#7FD1B0', FUR = '#9A6B45', ICE = '#CFEBFA', ROSE = '#E8705A', JADE = '#2FA58C', DUSK = '#4B4F8F', GHOST = '#D3F2E6';
-  function kind(name, tier, ms, box, draw) { KINDS.push({ name: name, tier: tier, ms: ms, box: box, draw: function () { css = ''; n = 0; MS = ms; var art = draw(); return '<style>' + css + '</style>' + art; } }); }
+  var KINDS = [], css, n, MS, ID, HOLD, RAW, DEEP = '#3F62B5', SKIN = '#6F87C9', GLASS = '#7FD1B0', FUR = '#9A6B45', ICE = '#CFEBFA', ROSE = '#E8705A', JADE = '#2FA58C', DUSK = '#4B4F8F', GHOST = '#D3F2E6';
+  function kind(id, name, fact, word, src, tier, ms, box, draw, holds) { KINDS.push({ id: id, name: name, fact: fact, word: word, src: src, tier: tier, ms: ms, box: box, draw: function () { css = ''; n = 0; MS = ms; ID = id; HOLD = holds || []; var art = draw(); return '<style>' + css + '</style>' + art; } }); }
   // fn's shapes, k times their size
   function d(fn, k) { var g = pen(0, 0, (k || 1) / Z); fn(g); return opsSvg(g.ops); }
   function P(a) { return KIT.P(pen(0, 0, 1 / Z), a); }
@@ -5189,23 +5191,52 @@ var SEA = (function () {
   function lamp(a) { return '<path class="lit" d="' + P(a) + '" fill="' + YELLOW + '"/>'; } // shines at night
   function lampAt(x, y, r) { return lamp(['M', x - r, y - r, 'L', x + r, y - r, x + r, y + r, x - r, y + r, 'z']); }
   function put(x, y, inner, more) { return '<g transform="translate(' + n1(x) + ' ' + n1(y) + ')' + (more || '') + '">' + inner + '</g>'; }
+  // percent of the first story to percent of the whole; after: past a wait at that very moment
+  function when(p, after) { var s = 0, all = 0; HOLD.forEach(function (h) { all += h[1]; if (h[0] < p || (after && h[0] === p)) s += h[1]; }); return Math.round((p / 100 * (MS / 1000 - all) + s) * 1e7 / MS) / 100; }
+  function stretch(fr) {
+    var out = []; fr.forEach(function (f) { var a = when(f[0]), b = when(f[0], 1); out.push([a].concat(f.slice(1))); if (b > a) out.push([b].concat(f.slice(1))); }); return out;
+  }
+  function raw(fn) { var was = RAW, r; RAW = 1; r = fn(); RAW = was; return r; }
+  function sec(s) { return Math.min(100, Math.round(s * 1e7 / MS) / 100); }
+  // the same helpers timed in seconds
+  function beat(fr, inner, o) {
+    return raw(function () { var a = fr.map(function (f) { return [sec(f[0])].concat(f.slice(1)); }); if (a[0][0] > 0) a.unshift([0].concat(a[0].slice(1, 7))); if (a[a.length - 1][0] < 100) a.push([100]); return move(a, inner, o); });
+  }
+  function on(s0, s1, inner, fade) { fade = fade || 0.3; return beat([[s0, 0, 0, 0, 1, 1, 0], [s0 + fade, 0, 0, 0, 1, 1, 1], [s1 - fade, 0, 0, 0, 1, 1, 1], [s1, 0, 0, 0, 1, 1, 0]], inner); }
+  function plip(x, y, r, s, many) { return raw(function () { return splash(x, y, r, sec(s), many); }); }
+  function blow(x, y, s, w) { return raw(function () { return bubbles(x, y, sec(s), w); }); }
+  // thrown from one point to the next: pts: [second, x, y, turn], up: how high over the higher end; gone before and after
+  function toss(pts, up, inner, stay) {
+    var fr = [[pts[0][0] - 0.05, pts[0][1], pts[0][2], pts[0][3] || 0, 1, 1, 0]];
+    pts.forEach(function (b, i) {
+      if (!i) return; var a = pts[i - 1], top = Math.min(a[2], b[2]) - up, k = Math.sqrt((a[2] - top) / ((b[2] - top) || 0.01)), m = k / (1 + k), j, u, v;
+      for (j = i > 1 ? 1 : 0; j <= 8; j++) { u = j / 8; v = u < m ? (m - u) / m : (u - m) / (1 - m); fr.push([a[0] + (b[0] - a[0]) * u, n1(a[1] + (b[1] - a[1]) * u), n1(top + (u < m ? a[2] - top : b[2] - top) * v * v), n1((a[3] || 0) + ((b[3] || 0) - (a[3] || 0)) * u), 1, 1, 1]); }
+    });
+    var z = pts[pts.length - 1]; if (!stay) fr.push([z[0] + 0.05, z[1], z[2], z[3] || 0, 1, 1, 0]);
+    return beat(fr, inner, { ease: 'linear' });
+  }
+  function drift(s, x, y, inner) { return beat([[s, x, y, 0, 0.3, 0.3, 0], [s + 0.3, x, y - 3, 0, 1, 1, 1], [s + 1.5, x + 4, y - 14, 0, 1, 1, 1], [s + 2.2, x + 6, y - 21, 0, 1.1, 1.1, 0]], inner); }
+  function heart(k) { k = k || 1; return shape(RED, ['M', 0, 5 * k, 'Q', -9 * k, -1 * k, -5 * k, -5 * k, 'Q', -2 * k, -7 * k, 0, -3 * k, 'Q', 2 * k, -7 * k, 5 * k, -5 * k, 'Q', 9 * k, -1 * k, 0, 5 * k, 'z']); }
+  function minnow(col) { return shape(col, ['M', -5, 0, 'Q', 1, -6, 7, 0, 'L', 12, -4, 12, 4, 7, 0, 'Q', 1, 6, -5, 0, 'z']) + dot(-1.6, -0.8, 1); } // swims left
+  function snooze() { return line(INK, 2, ['M', -3, -3.5, 'L', 3, -3.5, -3, 3.5, 3, 3.5]); }
   // inner goes through the frames (keyed() in acts.js). o.pin: what it turns about; o.ms: one round of a loop; o.late: a share of a round it is ahead by
   function move(fr, inner, o) {
-    o = o || {}; var id = 'sea' + n++, pin = o.pin || [0, 0]; css += keyed(id, fr, 1);
+    o = o || {}; if (!o.ms && !RAW && HOLD.length) fr = stretch(fr); var id = ID + n++, pin = o.pin || [0, 0]; css += keyed(id, fr, 1);
     return '<g style="transform-origin:' + pin[0] + 'px ' + pin[1] + 'px;animation:' + id + ' ' + (o.ms || MS) + 'ms ' + (o.ease || 'ease-in-out') + (o.ms ? ' ' + -Math.round((o.late || 0) * o.ms) + 'ms infinite' : '') + ' both">' + inner + '</g>';
   }
   function sway(deg, up, ms, inner, pin, late) { return move([[0, 0, 0, -deg], [50, 0, -up, deg], [100, 0, 0, -deg]], inner, { ms: ms, pin: pin, late: late }); }
   function show(t0, t1, inner, t) { t = t || 3; return move((t0 ? [[0, 0, 0, 0, 1, 1, 0], [t0, 0, 0, 0, 1, 1, 0]] : [[0, 0, 0, 0, 1, 1, 0]]).concat([[t0 + t, 0, 0, 0, 1, 1, 1], [t1 - t, 0, 0, 0, 1, 1, 1], [t1, 0, 0, 0, 1, 1, 0]], t1 < 100 ? [[100, 0, 0, 0, 1, 1, 0]] : []), inner); }
   // only what is above the waterline at y shows; rx: half the width of what sticks out, for a rounded front edge
   function above(inner, rx, y) {
-    var id = 'seac' + n++; rx = rx || 0; y = y || 0;
+    var id = ID + 'c' + n++; rx = rx || 0; y = y || 0;
     return '<clipPath id="' + id + '"><path d="M-400 -400H400V' + y + 'H' + rx + (rx ? 'A' + rx + ' ' + n1(rx * 0.3) + ' 0 0 1 ' + -rx + ' ' + y : '') + 'H-400z"/></clipPath><g clip-path="url(#' + id + ')">' + inner + '</g>';
   }
   function foam(x, y, w) { return line(PAPER, 2, ['M', x - w, y, 'Q', x - w * 0.8, y + w * 0.34, x, y + w * 0.36, 'Q', x + w * 0.8, y + w * 0.34, x + w, y, 'M', x - w - 7, y + 3, 'L', x - w - 3, y + 6, 'M', x + w + 7, y + 3, 'L', x + w + 3, y + 6]); }
   // from moment t (percent): a ring that spreads and drops that fly
   function splash(x, y, r, t, many) {
+    if (!RAW && HOLD.length) return raw(function () { return splash(x, y, r, when(t, 1), many); });
     var pc = 100 / MS, o = '<path d="M' + -r + ' 0a' + r + ' ' + n1(r * 0.36) + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + n1(r * 0.36) + ' 0 1 0 ' + -2 * r + ' 0z" fill="none" stroke="' + PAPER + '" stroke-width="2.5"/>', i, k = many || 5;
-    function at(q) { return Math.min(100, n1(t + q * pc)); }
+    function at(q) { return Math.min(100, Math.round((t + q * pc) * 100) / 100); }
     var hid = t ? [[0, 0, 0, 0, 0.3, 0.3, 0], [t, 0, 0, 0, 0.3, 0.3, 0]] : [[0, 0, 0, 0, 0.3, 0.3, 0]];
     o = move(hid.concat([[at(90), 0, 0, 0, 0.45, 0.45, 1], [at(900), 0, 0, 0, 1.1, 1.1, 0]], at(900) < 100 ? [[100]] : []), o, { ease: 'ease-out' });
     for (i = 0; i < k; i++) {
@@ -5228,113 +5259,182 @@ var SEA = (function () {
   function swim(x0, x1, inner) { return move([[0, x0, 0, 0, 1, 1, 0], [7, x0 + (x1 - x0) * 0.07, 0, 0, 1, 1, 1], [93, x0 + (x1 - x0) * 0.93, 0, 0, 1, 1, 1], [100, x1, 0, 0, 1, 1, 0]], inner, { ease: 'linear' }); }
 
   // ---- common
-  kind('fish', 0, 3400, [-62, -52, 62, 16], function () {
+  kind('sea-fish', 'Leaping fish', 'Danger from below can impel a fish to leap right out of the water.', 'impel', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3629028', 'common', 18500, [-64, -72, 64, 16], function () {
     var f = shape('#F28C28', ['M', -13, 0, 'Q', -2, -9, 9, 0, 'Q', -2, 9, -13, 0, 'z']) + shape('#F28C28', ['M', 7, 0, 'L', 16, -6, 14, 0, 16, 6, 'z']) + line(INK, 1.6, ['M', -4, -4, 'Q', -1, 0, -4, 4]) + dot(-8, -1.4, 1.3);
-    return above(leap(46, 2, 40, 6, 38, 42, 16, f) + leap(-8, -46, 28, 52, 80, 42, 16, f)) + splash(42, 1, 11, 6) + splash(4, 1, 13, 36) + splash(-10, 1, 10, 52) + splash(-44, 1, 12, 77);
+    return above(leap(46, 2, 40, 6, 38, 42, 16, f) + leap(-8, -46, 28, 52, 80, 42, 16, f)) +
+      above(beat([[3.8, -18, 24, 90], [4.6, -18, -3, 90], [4.9, -18, 1, 90], [6.6, -18, 1, 72], [7.2, -18, 1, 72], [7.8, -18, 1, 106], [8.3, -18, 1, 90], [8.6, -18, 3, 90], [8.8, -18, -1, 84], [9.6, -18, 3, 90], [9.8, -18, -1, 84], [10.9, -18, 1, 90], [11.6, -18, 25, 90]], f), 9, 1) + on(4.2, 11.4, foam(-18, 1, 9)) +
+      [8.8, 9.8].map(function (s) { return toss([[s, -20, -14], [s + 0.9, -50, 1]], 14, round(PAPER, 0, 0, 2.6)) + plip(-50, 1, 7, s + 0.9, 3); }).join('') +
+      above(toss([[12, -46, 14, -50], [13.5, 44, 14, 410]], 72, put(0, 0, f, ' scale(-1 1)'))) + plip(-44, 1, 12, 12.1) + plip(42, 1, 16, 13.3, 7) +
+      above(beat([[14.6, 30, 30, -90], [15.2, 30, 4, -90], [16, 30, 4, -112], [16.3, 30, 4, -70], [16.6, 30, 4, -112], [16.9, 30, 4, -90], [17.4, 30, 32, -90]], f), 8, 1) + on(14.9, 17.3, foam(30, 1, 8)) + blow(30, 0, 17.3) + splash(42, 1, 11, 6) + splash(4, 1, 13, 36) + splash(-10, 1, 10, 52) + splash(-44, 1, 12, 77);
+  }, [[100, 15.1]]);
+  kind('sea-ducks', 'Duck family', 'Its course is erratic, but the last duckling always catches up.', 'erratic', '', 'common', 19000, [-96, -36, 84, 16], function () {
+    function duck(col, k, late, act) { return foam(0, 1, 6.5 * k) + above(beat(act, sway(3, 1.4, 900, d(PROP.duck(col), k), [0, 0], late), { pin: [0, 2] }), 7 * k, 2); }
+    var dip = [[5.4, 0, 0, 0], [6, 1, 3, 78], [6.6, 1, 2, 66], [7.2, 1, 3, 80], [7.8, 0, 0, -6], [8.1, 0, 0, 0], [9.6, 0, 0, 0], [9.7, 0, 0, 7], [9.8, 0, 0, -7], [9.9, 0, 0, 7], [10, 0, 0, -7], [10.1, 0, 0, 7], [10.3, 0, 0, 0]];
+    return beat([[0, -30, 0, 0, 1, 1, 0], [1.3, -23, 0, 0, 1, 1, 1], [5, 0], [11.5, 4], [17.7, 34, 0, 0, 1, 1, 1], [19, 41, 0, 0, 1, 1, 0]], put(14, 0, duck(PAPER, 1.9, 0, dip)) + put(-12, 3, duck(YELLOW, 1, 0.3, [[8.2, 0, 0, 0], [8.7, 0, 1, 78], [9.2, 0, 1, 66], [9.8, 0, 0, -8], [10.1, 0, 0, 0]])) +
+      beat([[13.2, -28, 1], [13.5, -23, 1], [14.1, -28, 1]], duck(YELLOW, 1, 0.6, [[10.4, 0, 0, 0], [10.6, 0, -8, -10], [10.9, 0, 0, 0], [11.1, 0, -6, 8], [11.4, 0, 0, 0]])) +
+      beat([[0, -42, 3], [2, -42, 3], [6, -58, 4], [11.2, -62, 4], [13.2, -39, 3], [13.6, -43, 3]], duck(YELLOW, 1, 0.1, [[10.2, 0, 0, 0], [10.4, 0, -6, 0], [10.7, 0, 0, 0]]) + on(11, 13.4, line(PAPER, 2, ['M', -12, 1, 'L', -24, -2, 'M', -11, 5, 'L', -22, 6]))), { ease: 'linear' }) +
+      above(toss([[7.6, 40, 8, 40], [8.6, 66, 8, -40]], 26, put(0, 0, minnow('#F28C28'), ' scale(-1 1)'))) + plip(40, 2, 8, 7.6, 3) + plip(66, 2, 9, 8.5) + plip(16, 3, 12, 6) + plip(16, 3, 14, 9.8, 7) + plip(-12, 5, 6, 8.7, 3);
   });
-  kind('ducks', 0, 9500, [-92, -28, 80, 14], function () {
-    function duck(col, k, late) { return foam(0, 1, 6.5 * k) + sway(3, 1.4, 900, d(PROP.duck(col), k), [0, 0], late); }
-    return swim(-34, 44, put(14, 0, duck(PAPER, 1.9, 0)) + put(-12, 3, duck(YELLOW, 1, 0.3)) + put(-28, 1, duck(YELLOW, 1, 0.6)) + // the last one falls behind and hurries after
-      move([[0, -42, 3], [25, -42, 3], [55, -58, 4], [62, -58, 4], [78, -41, 3], [100, -41, 3]], duck(YELLOW, 1, 0.1)));
-  });
-  kind('bottle', 0, 8000, [-34, -42, 34, 16], function () {
-    var b = shape(GLASS, ['M', -7, 14, 'L', -7, -8, 'Q', -7, -13, -3, -15, 'L', -3, -23, 3, -23, 3, -15, 'Q', 7, -13, 7, -8, 'L', 7, 14, 'z']) + shape(DIRT, ['M', -2.6, -23, 'L', -3, -28, 3, -28, 2.6, -23, 'z']) + shape(PAPER, ['M', -3.5, 8, 'L', -3.5, -9, 3.5, -9, 3.5, 8, 'z']) + line(RED, 2.4, ['M', -3.5, -2, 'L', 3.5, -2]);
+  kind('sea-bottle', 'Message in a bottle', 'A missive can take its time: one thrown from a ship in a bottle in 1886 was found in 2018.', 'missive', 'https://www.npr.org/sections/thetwo-way/2018/03/06/591177889/oldest-known-message-in-a-bottle-found-in-australia', 'common', 18500, [-40, -72, 46, 16], function () {
+    var b = shape(GLASS, ['M', -7, 14, 'L', -7, -8, 'Q', -7, -13, -3, -15, 'L', -3, -23, 3, -23, 3, -15, 'Q', 7, -13, 7, -8, 'L', 7, 14, 'z']);
+    var cork = shape(DIRT, ['M', -2.6, -23, 'L', -3, -28, 3, -28, 2.6, -23, 'z']), roll = shape(PAPER, ['M', -3.5, 8, 'L', -3.5, -9, 3.5, -9, 3.5, 8, 'z']) + line(RED, 2.4, ['M', -3.5, -2, 'L', 3.5, -2]);
+    var letter = put(0, -29, beat([[5.6, 0, 0, 0, 1, 0, 0], [5.7, 0, 0, 0, 1, 0.1, 1], [6.4, 0, 0, 0, 1, 1.1, 1], [6.7, 0, 0, 0, 1, 1, 1], [11.6, 0, 0, 0, 1, 1, 1], [12.3, 0, 0, 0, 1, 0.1, 1], [12.4, 0, 0, 0, 1, 0, 0]], shape(PAPER, ['M', -13, 0, 'Q', -11, -13, -13, -26, 'L', 13, -26, 'Q', 15, -13, 13, 0, 'z']) + move([[0, 0, 0, 0, 1, 1], [20, 0, 0, 0, 1.25, 1.25], [45, 0, 0, 0, 1, 1], [100, 0, 0, 0, 1, 1]], heart(), { ms: 900, pin: [0, -17] }).replace(/<path d/, '<path transform="translate(0 -17)" d') + line(INK, 1.5, ['M', -8, -8, 'L', 8, -8, 'M', -8, -4, 'L', 4, -4])));
+    b = letter + b + beat([[4.7, 0, 0, 0, 1, 1, 1], [5.6, 0, -34, 0, 1, 1, 1], [5.7, 0, -34, 0, 1, 1, 0], [12.3, 0, -34, 0, 1, 1, 0], [12.4, 0, -34, 0, 1, 1, 1], [13.2, 0, 0, 0, 1, 1, 1]], roll) + beat([[3.4, 0, 0, 0], [3.6, 0, 1, 8], [3.7, 0, 1, -8], [3.8, 0, 0, 0], [3.9, 0, -4, 0, 1, 1, 1], [3.95, 0, -4, 0, 1, 1, 0]], cork);
     var star = shape(PAPER, ['M', 0, -8, 'L', 2, -2, 8, 0, 2, 2, 0, 8, -2, 2, -8, 0, -2, -2, 'z']);
-    return above(move([[0, 0, 36, 24], [9, 0, -8, 24], [15, 0, 3], [21, 0, 0], [84, 0, 0], [100, 0, 40, 24]], sway(9, 2.5, 1900, b, [0, 4])), 9, 2) + show(6, 92, foam(0, 2, 11)) + splash(0, 1, 13, 5) + bubbles(0, 1, 91) +
+    return above(move([[0, 0, 36, 24], [9, 0, -8, 24], [15, 0, 3], [21, 0, 0], [84, 0, 0], [100, 0, 40, 24]], sway(9, 2.5, 1900, b, [0, 4])), 9, 2) + show(6, 92, foam(0, 2, 11)) + splash(0, 1, 13, 5) + bubbles(0, 1, 91) + toss([[3.95, 0, -29, 0], [5, 30, 2, 400]], 26, put(0, 25, cork)) + on(4.95, 18.2, put(30, 2, sway(14, 1.5, 1300, put(0, 25, cork))) + foam(30, 2, 5), 0.1) + plip(30, 2, 8, 5) + drift(7.4, 8, -48, heart(0.7)) + drift(9.4, -6, -48, heart(0.6)) +
       put(13, -25, move([[0, 0, 0, 0, 0, 0], [45, 0, 0, 0, 0, 0], [52, 0, 0, 60, 1, 1], [60, 0, 0, 120, 0, 0], [100]], star));
+  }, [[40, 10.5]]);
+  kind('sea-paperboat', 'Paper boat', 'Folded with great care, but fragile. Not built for rain.', 'fragile', '', 'common', 18500, [-84, -74, 104, 16], function () {
+    var b = shape(PAPER, ['M', -10, -8, 'L', 0, -24, 10, -8, 'z']) + line(INK, 1.4, ['M', 0, -24, 'L', 1, -8]), hull = shape(PAPER, ['M', -19, -10, 'L', 19, -10, 11, 3, -11, 3, 'z']) + shape(BLUE, ['M', -15.3, -4, 'L', 15.3, -4, 13.4, -1, -13.4, -1, 'z']);
+    var wings = on(15.9, 18.4, move([[0, 0, 0, 0, 1, 1], [50, 0, 0, 0, 1, 0.3], [100, 0, 0, 0, 1, 1]], oval(ICE, -5, -9, 3, 6) + oval(ICE, 5, -9, 3, 6), { ms: 140, pin: [0, -4] }), 0.1);
+    var bug = wings + dot(0, -9.5, 3.4) + shape(RED, ['M', -7, 0, 'Q', -7, -9, 0, -9, 'Q', 7, -9, 7, 0, 'z']) + line(INK, 1.3, ['M', 0, -9, 'L', 0, 0]) + dot(-3.4, -3.5, 1.2) + dot(3.4, -3.5, 1.2) + '<circle cx="-1.3" cy="-10.4" r="0.8" fill="' + PAPER + '" stroke="none"/><circle cx="1.3" cy="-10.4" r="0.8" fill="' + PAPER + '" stroke="none"/>';
+    var leaf = beat([[7, 0, 0, 0, 0, 0], [7.5, 0, 0, 0, 1.15, 1.15], [7.8, 0, 0, 0, 1, 1], [13.6, 0, 0, 0, 1, 1], [14.1, 0, 0, 0, 0, 0]], line(INK, 2, ['M', 0, -6, 'L', 0, -20]) + shape(GRASS, ['M', -16, -18, 'Q', -8, -31, 1, -30, 'Q', 12, -29, 17, -18, 'Q', 8, -21, 0, -18, 'Q', -8, -21, -16, -18, 'z']) + line(INK, 1.2, ['M', 0, -30, 'L', 0, -19]), { pin: [0, -6] });
+    var crew = beat([[2.35, 12, 2, 0, 1, 1, 0], [2.4, 12, 1, 0, 1, 1, 1], [3, 12, -9, 0], [3.3, 12, -7, 0], [4.2, 12, -7, -10], [5, 12, -7, 10], [5.8, 12, -7, 0], [15.9, 12, -7, 0, 1, 1, 1], [16.4, 14, -22, 8, 1, 1, 1], [17, 8, -34, -8, 1, 1, 1], [17.9, 26, -44, 10, 1, 1, 1], [18.4, 34, -50, 10, 1, 1, 0]], leaf + bug);
+    var rain = [0, 1, 2, 3, 4].map(function (i) { return put(-18 + i * 10, -44, move([[0, 0, 0, 0, 1, 1, 0], [15, 0, 4, 0, 1, 1, 1], [80, -5, 34, 0, 1, 1, 1], [100, -6, 42, 0, 1, 1, 0]], line(PAPER, 2.2, ['M', 0, 0, 'L', -1, 6]), { ms: 700, late: i * 0.37, ease: 'linear' })); }).join('');
+    var cloud = beat([[5, -34, -52, 0, 0.5, 0.5, 0], [6, -14, -54, 0, 1, 1, 1], [7, 2, -54, 0, 1, 1, 1], [13.4, 2, -54, 0, 1, 1, 1], [14.6, 26, -56, 0, 0.6, 0.6, 0]], sway(0, 2, 1500, shape(SLATE, ['M', -22, 6, 'Q', -32, -4, -18, -7, 'Q', -14, -18, -1, -13, 'Q', 12, -18, 15, -6, 'Q', 30, -4, 21, 6, 'z'])));
+    return beat([[0, -56, 0, 0, 1, 1, 0], [0.8, -50, 0, 0, 1, 1, 1], [5, -16], [11, -2], [16, 40], [18.5, 46]], on(6.8, 13.6, rain) + cloud + above(beat([[13, 0, 0, 0], [15, 0, 2, 12], [16.2, 0, 8, 26], [17.8, 0, 36, 42]], sway(6, 1.6, 1500, b, [0, 2]), { ease: 'ease-in' }), 12, 2) + crew + above(beat([[13, 0, 0, 0], [15, 0, 2, 12], [16.2, 0, 8, 26], [17.8, 0, 36, 42]], sway(6, 1.6, 1500, hull, [0, 2]), { ease: 'ease-in' }), 12, 2) + on(0.1, 17.6, foam(0, 2, 15)), { ease: 'linear' }) +
+      plip(-8, 4, 7, 8, 3) + plip(6, 5, 7, 9.6, 3) + plip(16, 4, 7, 11.2, 3) + plip(43, 2, 14, 17.2) + blow(46, 1, 17.4, 8);
   });
-  kind('paperboat', 0, 9500, [-76, -36, 76, 16], function () {
-    var b = shape(PAPER, ['M', -10, -8, 'L', 0, -24, 10, -8, 'z']) + line(INK, 1.4, ['M', 0, -24, 'L', 1, -8]) + shape(PAPER, ['M', -19, -10, 'L', 19, -10, 11, 3, -11, 3, 'z']) + shape(BLUE, ['M', -15.3, -4, 'L', 15.3, -4, 13.4, -1, -13.4, -1, 'z']);
-    return move([[0, -54, 0, 0, 1, 1, 0], [6, -48, 0, 0, 1, 1, 1], [80, 44], [100, 52]], above(move([[0], [78, 0, 0], [86, 0, 6, 24], [96, 0, 34, 40], [100, 0, 34, 40]], sway(6, 1.6, 1500, b, [0, 2]), { ease: 'ease-in' }), 12, 2) + show(0, 95, foam(0, 2, 15)), { ease: 'linear' }) + bubbles(51, 1, 90, 8);
-  });
-  kind('gull', 0, 9000, [-90, -98, 90, 16], function () {
+  kind('sea-gull', 'Seagull', 'Sea water would dehydrate you, but a gull can drink it: glands above its eyes take out the salt.', 'dehydrate', 'https://www.audubon.org/magazine/how-do-seabirds-drink-salt-water', 'common', 19000, [-90, -98, 96, 16], function () {
     var wing = shape(PAPER, ['M', -7, -10, 'Q', -9, -30, -25, -41, 'Q', -17, -40, -9, -34, 'Q', 4, -24, 6, -9, 'z']) + shape(MUTED, ['M', -25, -41, 'Q', -17, -40, -9, -34, 'L', -15, -31, 'Q', -19, -37, -25, -41, 'z']);
     var body = shape(PAPER, ['M', -22, -9, 'Q', -8, -13, 2, -13, 'Q', 5, -20, 12, -18, 'Q', 17, -15, 13, -9, 'Q', 8, 1, -4, 1, 'Q', -14, 0, -22, -9, 'z']) + shape('#F28C28', ['M', 15, -15.5, 'L', 23, -13, 15, -11, 'z']) + dot(11, -14.5, 1.4);
     var catchIt = show(46, 100, put(23, -12, shape(SKIN, ['M', -3, 0, 'Q', 1, -5, 6, 0, 'L', 9, -3, 9, 3, 6, 0, 'Q', 1, 5, -3, 0, 'z'])), 0.5);
     var flap = move([[0, 0, 0, 0, 1, 1], [50, 0, 0, 0, 1, -0.55], [100, 0, 0, 0, 1, 1]], wing, { ms: 340, pin: [0, -9] }), rest = shape(PAPER, ['M', -21, -11, 'Q', -8, -16, 3, -8, 'Q', -6, -2, -21, -11, 'z']) + line(MUTED, 3, ['M', -20, -10.6, 'L', -14, -8.6]);
-    var bird = body + catchIt + show(0, 23, flap, 0.5) + show(22, 75, rest, 0.5) + show(74, 100, flap, 0.5);
-    return show(20, 76, foam(0, 1, 15)) + move([[0, -58, -46, 12, 1, 1, 0], [5, -44, -36, 12, 1, 1, 1], [20, 0, -2, -6, 1, 1, 1, 'ease-out'], [23, 0, 0, 0], [74, 0, 0, 0], [77, 4, -6, -16, 1, 1, 1, 'ease-in'], [96, 50, -42, -10, 1, 1, 1], [100, 58, -48, -10, 1, 1, 0]], above(move([[0], [36, 0, 0, 0], [40, 0, 4, 62], [47, 0, 4, 62], [52, 0, 0, 0], [100]], bird, { pin: [0, -4] }), 0, 3)) + splash(0, 1, 13, 20) + splash(10, 1, 9, 38);
-  });
-  kind('turtle', 0, 10000, [-74, -34, 80, 18], function () {
+    var again = on(11.4, 13, flap, 0.15); // a stretch of the wings
+    var bird = body + catchIt + show(0, 23, flap, 0.5) + show(22, 75, rest, 0.5) + show(74, 100, flap, 0.5) + again;
+    bird = beat([[2.8, 0, 0, 0], [3.1, 0, 0, -9], [3.7, 0, 0, -9], [4, 0, 0, 7], [4.7, 0, 0, 7], [5, 0, 0, 0], [9.4, 0, 0, 0], [9.5, 0, 0, -11], [9.65, 0, 0, 9], [9.8, 0, 0, -11], [9.95, 0, 0, 9], [10.1, 0, 0, -11], [10.3, 0, 0, 0], [11.3, 0, 0, 0], [11.6, 0, -5, -8], [12.8, 0, -4, -8], [13.2, 0, 0, 0], [13.7, 0, 0, -10], [14.3, 0, 0, 10], [14.8, 0, 0, 0]], bird);
+    return show(20, 76, foam(0, 1, 15)) + move([[0, -58, -46, 12, 1, 1, 0], [5, -44, -36, 12, 1, 1, 1], [20, 0, -2, -6, 1, 1, 1, 'ease-out'], [23, 0, 0, 0], [74, 0, 0, 0], [77, 4, -6, -16, 1, 1, 1, 'ease-in'], [96, 50, -42, -10, 1, 1, 1], [100, 58, -48, -10, 1, 1, 0]], above(move([[0], [36, 0, 0, 0], [40, 0, 4, 62], [47, 0, 4, 62], [52, 0, 0, 0], [100]], bird, { pin: [0, -4] }), 0, 3)) + plip(20, 2, 8, 9.7) + plip(0, 2, 14, 13.1) + above(toss([[13.4, 34, 10, 50], [14.5, 70, 10, -50]], 34, put(0, 0, minnow(ROSE), ' scale(-1 1)'))) + plip(34, 2, 8, 13.4, 3) + plip(70, 2, 10, 14.4) + splash(0, 1, 13, 20) + splash(10, 1, 9, 38);
+  }, [[28, 3], [60, 7]]);
+  kind('sea-turtle', 'Sea turtle', 'Sea turtles swim with ease, but a mother makes a laborious crawl up the beach to lay her eggs.', 'laborious', 'https://www.fisheries.noaa.gov/species/loggerhead-turtle', 'common', 19500, [-92, -72, 92, 20], function () {
     var head = shape(GRASS, ['M', 14, 2, 'L', 21, -12, 'Q', 23, -19, 30, -18, 'Q', 37, -16, 35, -10, 'Q', 33, -5, 27, -7, 'L', 25, 3, 'z']) + dot(30, -13, 1.6), shell = shape(TREE, ['M', -23, 3, 'Q', -20, -19, 0, -20, 'Q', 18, -19, 22, 3, 'z']) + line(INK, 1.6, ['M', -8, -18.6, 'L', -11, -9, -20, -6, 'M', -11, -9, 'L', -6, 2, 'M', 9, -18, 'L', 11, -9, 19, -7, 'M', 11, -9, 'L', 7, 2, 'M', -11, -9, 'L', 11, -9]);
     function flipper(x, late) { return put(x, 2, move([[0, 0, 0, -18], [50, 0, 0, 22], [100, 0, 0, -18]], shape(GRASS, ['M', 0, 0, 'Q', -9, 1, -16, 8, 'Q', -6, 9, 5, 2, 'z']), { ms: 1300, late: late })); }
-    var t = move([[0, 0, 18], [10, 0, 0], [46, 0, 0], [54, 0, 9], [62, 0, 9], [70, 0, 0], [100]], head) + shell;
-    return move([[0, -38], [84, 34], [100, 42]], above(move([[0, 0, 26, 0], [9, 0, 0, 0], [84, 0, 0, 0], [90, 0, -2, 12], [100, 0, 44, 34]], sway(2, 1, 1600, t)), 20, 1) + show(5, 92, flipper(14, 0) + flipper(-10, 0.4) + foam(0, 3, 24)), { ease: 'linear' }) + bubbles(48, 0, 92, 10);
-  });
+    var t = beat([[8.8, 0, 0, 0], [9.4, 0, 0, -12], [11.8, 0, 0, -12], [12.6, 0, 0, 8], [13.6, 0, 0, 8], [14.2, 0, 0, 0]], move([[0, 0, 18], [10, 0, 0], [46, 0, 0], [54, 0, 9], [62, 0, 9], [70, 0, 0], [100]], head), { pin: [18, 0] }) + shell;
+    var claw = shape(RED, ['M', 0, 0, 'Q', -8, -3, -7, -9, 'L', -3.5, -6, -1.5, -10, 'Q', 4, -5, 0, 0, 'z']);
+    var crab = line(INK, 1.8, ['M', -6, 0, 'L', -10, 4, 'M', -3, 1, 'L', -5, 5, 'M', 6, 0, 'L', 10, 4, 'M', 3, 1, 'L', 5, 5, 'M', -2.5, -4, 'L', -3, -8, 'M', 2.5, -4, 'L', 3, -8]) + put(-7, -3, sway(16, 1, 420, claw)) + put(7, -3, sway(16, 1, 420, put(0, 0, claw, ' scale(-1 1)'), [0, 0], 0.5)) + oval(RED, 0, -1.5, 7.5, 4.8) + round(PAPER, -3, -8.5, 2) + round(PAPER, 3, -8.5, 2) + dot(-2.7, -8.5, 0.9) + dot(3.3, -8.5, 0.9);
+    var guest = toss([[5.2, -52, 12, -40], [6.2, -4, -24, 0]], 24, crab) + on(6.15, 12.2, beat([[6.2, -4, -24, 0], [6.6, -4, -24, 0], [7.2, 8, -23, 6], [7.9, -10, -23, -6], [8.6, 6, -23, 4], [9, 0, -24, 0], [9.3, 0, -36, -12], [9.6, 0, -24, 0], [9.9, 0, -36, 12], [10.2, 0, -24, 0], [10.6, 0, -21, 0, 1.1, 0.8], [11, 0, -24, 0, 1, 1]], crab), 0.05) + toss([[12.15, 0, -24, 0], [13.4, 52, 12, 200]], 30, crab);
+    return beat([[0, -38], [4.6, -6], [14, 6], [17.8, 34], [19.5, 42]], above(move([[0, 0, 26, 0], [9, 0, 0, 0], [84, 0, 0, 0], [90, 0, -2, 12], [100, 0, 44, 34]], sway(2, 1, 1600, t)), 20, 1) + show(5, 92, flipper(14, 0) + flipper(-10, 0.4) + foam(0, 3, 24)) + above(guest, 0, 6), { ease: 'linear' }) + plip(-56, 4, 10, 5.2) + plip(57, 4, 13, 13.3) + blow(56, 3, 13.8) + bubbles(48, 0, 92, 10);
+  }, [[46, 9.5]]);
 
   // ---- uncommon
-  kind('dolphins', 1, 5600, [-128, -80, 128, 22], function () {
+  kind('sea-dolphins', 'Dolphins', 'Each bottlenose dolphin has a whistle of its own, an appellation it answers to.', 'appellation', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3740840', 'uncommon', 21500, [-128, -96, 128, 22], function () {
     function dol(col) { return shape(col, ['M', 30, 2, 'Q', 24, -4, 19, -6, 'Q', 6, -13, -10, -7, 'L', -26, 0, 'L', -37, -8, -34, 1, -39, 8, -25, 5, 'Q', -6, 9, 12, 6, 'Q', 22, 5, 30, 2, 'z']) + shape(PAPER, ['M', 25, 2.5, 'Q', 8, 1, -14, 3.6, 'Q', 6, 8, 25, 2.5, 'z']) + shape(col, ['M', 2, -10, 'Q', -4, -20, -11, -20, 'Q', -8, -13, -8, -7.6, 'z']) + shape(col, ['M', 5, 3, 'Q', 0, 12, -7, 13, 'Q', -4, 7, -3, 3, 'z']) + dot(18, -2, 1.6); }
     var a = dol(SKIN), b = put(0, 0, dol(DEEP), ' scale(.8)');
-    return above(leap(-84, -6, 46, 12, 44, -44, 26, b) + leap(12, 84, 40, 56, 86, -44, 26, b)) + splash(-78, -1, 13, 12) + splash(-10, -1, 15, 41) + splash(80, -1, 14, 83) +
+    var ball = round(PAPER, 0, 0, 10) + shape(RED, ['M', 0, -10, 'Q', 9, -8, 10, 0, 'Q', 4, -3, 0, -10, 'z']) + shape(YELLOW, ['M', 10, 0, 'Q', 8, 9, 0, 10, 'Q', 2, 2, 10, 0, 'z']) + shape(BLUE, ['M', 0, 10, 'Q', -9, 8, -10, 0, 'Q', -4, 3, 0, 10, 'z']);
+    function stand(x, side, hits, k, who) { // up on its tail, nodding at each hit
+      var fr = [[6.2 + k, x, 62, -78 * side], [7 + k, x, 0, -70 * side], [7.4 + k, x, 5, -74 * side]]; hits.forEach(function (h) { fr.push([h - 0.25, x, 9, -74 * side], [h, x, 0, -66 * side], [h + 0.35, x, 6, -74 * side]); });
+      return above(beat(fr.concat([[15.2, x, 6, -74 * side], [16, x, 66, -84 * side]]), put(0, 0, who, side < 0 ? ' scale(-1 1)' : '')), 14, 5) + on(6.7 + k, 15.7, foam(x, 5, 14)) + plip(x, 5, 18, 6.5 + k, 7) + plip(x, 5, 14, 15.7);
+    }
+    var game = stand(-54, 1, [8.7, 11.3, 13.9], 0, a) + stand(54, -1, [10, 12.6], 0.3, a) + toss([[7.5, -46, 12, 0], [8.7, -42, -38, 90], [10, 42, -38, 300], [11.3, -42, -38, 90], [12.6, 42, -38, 300], [13.9, -42, -38, 90], [15.2, 0, 2, 380]], 34, ball) +
+      on(15.15, 21.3, foam(0, 7, 11) + above(beat([[15.2, 0, 2, 20], [17.4, 0, 2, 20], [17.7, 0, -7, 120], [18.2, 0, 2, 200], [21.3, 16, 2, 300]], ball), 10, 7), 0.1) + plip(0, 6, 15, 15.2) +
+      above(toss([[16.9, 92, 26, 46], [18.6, -78, 26, -46]], 88, put(0, 0, b, ' scale(-1 1)'))) + plip(88, -1, 15, 17.1) + plip(-74, -1, 16, 18.4, 7) + above(toss([[17, -96, 28, -48], [18.8, 84, 28, 48]], 98, a), 0, 5) + plip(-90, 6, 17, 17.2) + plip(80, 6, 20, 18.6, 7);
+    return game + above(leap(-84, -6, 46, 12, 44, -44, 26, b) + leap(12, 84, 40, 56, 86, -44, 26, b)) + splash(-78, -1, 13, 12) + splash(-10, -1, 15, 41) + splash(80, -1, 14, 83) +
       above(leap(-98, -8, 52, 4, 38, -46, 28, a) + leap(6, 88, 50, 48, 80, -46, 28, a), 0, 5) + splash(-90, 6, 15, 4) + splash(-12, 6, 18, 35, 7) + splash(14, 6, 14, 48) + splash(82, 6, 18, 77, 7);
-  });
-  kind('angler', 1, 11500, [-52, -66, 66, 24], function () {
+  }, [[100, 15.9]]);
+  kind('sea-angler', 'Patient angler', 'He says the big one got away. The big one says that is hyperbole.', 'hyperbole', '', 'uncommon', 24000, [-84, -74, 66, 24], function () {
     var hull = shape('#C98F52', ['M', -34, -10, 'L', 25, -10, 'L', 31, -13, 'Q', 27, 2, 18, 6, 'L', -24, 6, 'Q', -32, 2, -34, -10, 'z']) + line(INK, 1.6, ['M', -32, -4, 'L', 26, -4]);
     var man = d(function (g) { add(g, RED, el(g, 0, -8, 6, 8)); add(g, PAPER, el(g, 0, -20, 5.4, 5.4)); add(g, YELLOW, el(g, 0, -23, 9, 2.6)); add(g, YELLOW, pg(g, [-5, -24, 5, -24, 3, -30, -3, -30])); add(g, 'k', el(g, 2.6, -20, 0.8, 0.8)); });
     var rod = line(INK, 2.4, ['M', 4, -17, 'Q', 26, -36, 43, -48]), boot = shape(MUTED, ['M', -5, 0, 'L', 4, 0, 4, 12, 13, 15, 13, 20, -5, 20, 'z']) + line(INK, 1.4, ['M', -5, 16.5, 'L', 12, 16.5]);
     var catchIt = above(put(43, 0, move([[0, 0, 4], [44, 0, 4], [56, 0, -30], [59, 0, -28], [74, 0, -28], [80, 0, 30], [100, 0, 30]], line(INK, 1.3, ['M', 0, -60, 'L', 0, 0]) + move([[0, 0, 0, -10], [50, 0, 0, 12], [100, 0, 0, -10]], boot, { ms: 900 }), { ease: 'ease-out' })), 0, 4);
     var wire = show(0, 47, above(line(INK, 1.3, ['M', 43, -48, 'L', 43, 4]), 0, 4) + move([[0], [28, 0, 0], [30, 0, 4], [32, 0, 0], [36, 0, 0], [38, 0, 6], [40, 0, 0], [43, 0, 9], [100]], round(RED, 43, 2, 3.6)), 1);
-    var pull = move([[0], [42, 0, 0, 0], [46, 0, 0, 3], [52, 0, 0, -4], [57, 0, 0, 0], [77, 0, 0, 0], [79, 0, 0, -3], [82, 0, 0, 0], [100]], put(-6, -7, man) + rod, { pin: [-6, -7] });
+    var pull;
+    var big = shape(TEAL, ['M', -21, 44, 'L', -23, -12, 'Q', -20, -40, 2, -41, 'Q', 24, -39, 24, -10, 'L', 21, 44, 'z']) + shape(TEAL, ['M', -8, -38, 'L', -12, -52, 0, -47, 6, -54, 11, -39, 'z']) + oval(PAPER, -6, -25, 6, 7) + oval(PAPER, 11, -25, 6, 7) + beat([[17, -1, 0], [17.8, 2.5, 0], [21, 2.5, 0]], dot(-6, -24, 2.6) + dot(11, -24, 2.6)) + shape(INK, ['M', -11, -11, 'Q', 4, -6, 17, -12, 'Q', 13, 3, 3, 3, 'Q', -8, 2, -11, -11, 'z']) + shape(PAPER, ['M', -8, -10, 'L', 14, -10.5, 13, -7, -6, -6, 'z']);
+    var peek = above(beat([[16, -46, 74, -8], [17, -46, 0, -4], [17.3, -46, 4, 0], [18.2, -46, 4, 6], [18.7, -46, 4, 6], [18.9, -46, -1, 3], [19.1, -46, 4, 8], [19.3, -46, -1, 3], [19.5, -46, 4, 8], [19.7, -46, -1, 3], [19.9, -46, 4, 4], [20.5, -46, 9, -10], [20.7, -46, 0, 10], [21.4, -46, 3, 4], [22.4, -46, 74, 0]], big), 20, 5) + on(16.6, 22.2, foam(-46, 5, 24)) + plip(-46, 5, 24, 16.5, 7) + plip(-46, 5, 18, 22);
+    var shower = [0, 1, 2, 3, 4].map(function (i) { return toss([[20.7 + i * 0.12, -38, -10], [21.4 + i * 0.12, -10 + i * 3, -28 + i * 3]], 18, round(PAPER, 0, 0, 2.6)); }).join('');
+    man = beat([[3, 0, 0, 0], [3.8, 0, 1, 13], [4.2, 0, 0, 8], [5, 0, 1, 16], [6.6, 0, 1, 16], [6.9, 0, -5, -8], [7.3, 0, 0, 0], [18, 0, 0, 0], [18.4, 0, 0, -8], [21.2, 0, 0, -8], [21.4, 0, -7, 10], [21.8, 0, 0, 6], [22, 0, 0, -6], [22.2, 0, 0, 6], [22.5, 0, 0, 0]], man);
+    pull = move([[0], [42, 0, 0, 0], [46, 0, 0, 3], [52, 0, 0, -4], [57, 0, 0, 0], [77, 0, 0, 0], [79, 0, 0, -3], [82, 0, 0, 0], [100]], put(-6, -7, man) + rod, { pin: [-6, -7] });
     // the line hangs in a window from the rod's tip down, so it never shows above it
-    return show(0, 100, sway(1.6, 1.2, 2600, pull + '<svg x="20" y="-50" width="46" height="80" viewBox="20 -50 46 80">' + show(44, 81, catchIt, 1) + '</svg>' + wire + hull) + foam(-3, 5, 31), 5) + splash(43, 4, 9, 45) + splash(43, 4, 10, 78);
-  });
-  kind('fin', 1, 9500, [-110, -58, 110, 20], function () {
+    return show(0, 100, peek + sway(1.6, 1.2, 2600, pull + '<svg x="20" y="-50" width="46" height="80" viewBox="20 -50 46 80">' + show(44, 81, catchIt, 1) + '</svg>' + wire + hull) + foam(-3, 5, 31) + shower + drift(4.4, 4, -40, snooze()) + drift(5.2, 6, -42, snooze()) + drift(6, 3, -40, snooze()), 5) + splash(43, 4, 9, 45) + splash(43, 4, 10, 78);
+  }, [[24, 5], [90, 7.5]]);
+  kind('sea-fin', 'Suspicious fin', 'A shark? That is only conjecture until you have seen the rest of it.', 'conjecture', '', 'uncommon', 20500, [-110, -58, 110, 20], function () {
     var fin = shape(SLATE, ['M', -13, 2, 'Q', -9, -20, 8, -27, 'Q', 5, -12, 11, 2, 'z']) + line(INK, 1.5, ['M', -4, -6, 'L', 0, -9]);
     var fish = shape(YELLOW, ['M', 17, 15, 'Q', 10, 1, -5, 2, 'Q', -14, 5, -17, 12, 'L', -27, 4, -26, 25, -17, 18, 'Q', 4, 32, 17, 15, 'z']) + oval(PAPER, 8, 11, 4.4, 4.8) + dot(9.4, 11, 2) + line(INK, 1.6, ['M', 11, 18.5, 'Q', 8, 20, 6, 18]) + shape(PAPER, ['M', -9, 1, 'L', 12, 1, 12, 5, -9, 5, 'z']);
+    fish = put(0, 14, sway(24, 0, 380, shape(YELLOW, ['M', -4, 2, 'Q', -12, 6, -15, 13, 'Q', -5, 12, 2, 5, 'z']), [-4, 2])) + fish + on(14.2, 14.6, oval(YELLOW, 8, 11, 4.4, 4.8) + line(INK, 1.6, ['M', 5, 12, 'Q', 8, 14, 11, 12]), 0.05) + on(12.6, 18.6, oval(ROSE, 1, 15, 2.6, 1.6), 0.5);
+    fin = beat([[13, 0, 0, 0], [13.3, 4, 3, 30], [15, 4, 3, 30], [15.2, 0, -5, -10], [15.5, 0, 0, 0]], fin, { pin: [10, 2] }); // the strap slips
+    var hide = [[5.5, 0, 0, 0], [6.3, 0, 34, 0], [6.4, 44, 34, 0], [7.2, 44, 0, 0], [7.7, 44, 0, -8], [8.2, 44, 0, 8], [8.7, 44, 0, 0], [9.3, 44, 34, 0], [9.4, 0, 34, 0], [10.1, 0, 0, 0]];
     var it = above(move([[0, 0, 30], [5, 0, 0], [56, 0, 0], [62, 0, -20], [65, 0, -17], [86, 0, -17], [92, 0, 34], [100]], move([[0], [66, 0, 0, 0, 1, 1], [70, 0, 0, 0, -1, 1], [78, 0, 0, 0, -1, 1], [82, 0, 0, 0, 1, 1], [100]], fish + fin, { ease: 'step-end' })), 14, 1);
-    return move([[0, -80, 0, 0, 1, 1], [30, 66, 0, 0, 1, 1], [33, 70, 0, 0, -1, 1], [52, -4, 0, 0, -1, 1], [55, -6, 0, 0, 1, 1], [100]], it + show(3, 92, foam(0, 2, 15)) + show(4, 54, line(PAPER, 2, ['M', -20, 1, 'L', -36, -3, 'M', -20, 6, 'L', -34, 9])), { ease: 'linear' }) + splash(-6, 1, 15, 57) + splash(-6, 1, 14, 89) + bubbles(-6, 0, 92);
-  });
-  kind('otter', 1, 11000, [-70, -40, 70, 24], function () {
+    it = above(beat(hide, it));
+    return move([[0, -80, 0, 0, 1, 1], [30, 66, 0, 0, 1, 1], [33, 70, 0, 0, -1, 1], [52, -4, 0, 0, -1, 1], [55, -6, 0, 0, 1, 1], [100]], it + on(0.5, 6.1, foam(0, 2, 15)) + on(7, 9.2, foam(44, 2, 15)) + on(9.9, 20, foam(0, 2, 15)) + show(4, 54, line(PAPER, 2, ['M', -20, 1, 'L', -36, -3, 'M', -20, 6, 'L', -34, 9])), { ease: 'linear' }) + above(toss([[12.4, 24, 10, 40], [13.4, 62, 10, -40]], 34, put(0, 0, minnow('#F28C28'), ' scale(-1 1)'))) + plip(24, 2, 8, 12.4, 3) + plip(62, 2, 10, 13.3) + plip(38, 2, 11, 7) + plip(-6, 2, 11, 9.9) + splash(-6, 1, 15, 57) + splash(-6, 1, 14, 89) + bubbles(-6, 0, 92);
+  }, [[55, 5], [74, 6]]);
+  kind('sea-otter', 'Sea otter', 'Sea otters wrap themselves in kelp while they rest, so they do not go adrift.', 'adrift', 'https://animaldiversity.org/accounts/enhydra_lutris/', 'uncommon', 22500, [-106, -48, 118, 26], function () {
     var body = shape(FUR, ['M', -32, -4, 'Q', -46, -8, -52, -2, 'Q', -44, 5, -30, 4, 'Q', -8, 10, 16, 5, 'L', 18, -7, 'Q', -8, -17, -32, -4, 'z']) + shape('#E3C9A2', ['M', -22, -5, 'Q', -4, -14, 15, -7, 'L', 14, -2, 'Q', -6, 2, -22, -5, 'z']) + shape(FUR, ['M', -29, -3, 'Q', -36, -16, -27, -17, 'Q', -22, -13, -23, -5, 'z']);
     var head = round(FUR, 13.5, -15, 2.4) + round(FUR, 34.5, -15, 2.4) + oval(FUR, 24, -9, 12, 11) + oval('#E3C9A2', 24, -5, 8.4, 5.4) + line(INK, 1.1, ['M', 14, -6, 'L', 5, -8, 'M', 14, -3.5, 'L', 5, -2.5, 'M', 34, -6, 'L', 43, -8, 'M', 34, -3.5, 'L', 43, -2.5]) + oval(INK, 24, -8, 2.2, 1.6) + dot(19, -11, 1.4) + dot(29, -11, 1.4);
     var shell = shape(ROSE, ['M', -7, 0, 'Q', -8, -10, 0, -11, 'Q', 8, -10, 7, 0, 'z']) + line(INK, 1.3, ['M', -3, 0, 'L', -4, -8, 'M', 0, 0, 'L', 0, -10, 'M', 3, 0, 'L', 4, -8]);
     var tap = move([[0, 0, 0], [45, 0, -9], [70, 0, 0], [100, 0, 0]], put(-3, -13, shell) + shape(FUR, ['M', 10, -10, 'L', 1, -17, 'L', 4, -21, 'L', 13, -14, 'z']), { ms: 560 }), open = put(-12, -13, move([[0], [100, 0, 0, -50]], shell, { ms: 1e5 })) + put(6, -13, shell) + put(-1, -14, round(PAPER, 0, 0, 3.6));
-    return swim(-14, 14, sway(2.5, 2, 2200, above(body + show(0, 62, tap, 1) + show(60, 100, open, 1), 0, 6) + move([[0], [66, 0, 0, 0], [70, 0, 0, -12], [74, 0, 0, 4], [78, 0, 0, -12], [82, 0, 0, 0], [100]], head, { pin: [16, -4] })) + foam(-8, 4, 34));
-  });
-  kind('periscope', 1, 8500, [-36, -58, 36, 18], function () {
+    var lids = on(17.6, 22.4, oval(FUR, 19, -11, 2.6, 2.4).replace('<path', '<path stroke="none"') + oval(FUR, 29, -11, 2.6, 2.4).replace('<path', '<path stroke="none"') + line(INK, 1.5, ['M', 16.6, -11, 'Q', 19, -9, 21.4, -11, 'M', 26.6, -11, 'Q', 29, -9, 31.4, -11]), 0.2);
+    var pal = beat([[12.6, 96, 0, 0, 1, 1, 0], [13.4, 90, 0, 0, 1, 1, 1], [15.8, 72, 0, 0, 1, 1, 1], [16, 74, 0, 0, 1, 1, 1], [22.5, 74, 0, 0, 1, 1, 1]], put(0, 0, sway(2.5, 2, 2400, above(body, 0, 6) + head + lids) + foam(-8, 4, 34), ' scale(-1 1)'));
+    var paws = on(16.2, 22.5, line(INK, 7, ['M', 29, 1, 'Q', 37, -5, 45, 1]) + line(FUR, 4, ['M', 29, 1, 'Q', 37, -5, 45, 1]), 0.4);
+    return beat([[0, -30, 0, 0, 1, 1, 0], [1.4, -28, 0, 0, 1, 1, 1], [21.3, -18, 0, 0, 1, 1, 1], [22.5, -17, 0, 0, 1, 1, 0]], pal + sway(2.5, 2, 2200, above(body + show(0, 62, tap, 1) + show(60, 100, open, 1), 0, 6) + move([[0], [66, 0, 0, 0], [70, 0, 0, -12], [74, 0, 0, 4], [78, 0, 0, -12], [82, 0, 0, 0], [100]], head, { pin: [16, -4] }) + lids) + foam(-8, 4, 34) + paws + drift(16.6, 37, -22, heart(0.8)) + drift(18.6, 32, -22, heart(0.6)) + drift(19.8, 42, -20, snooze()), { ease: 'linear' });
+  }, [[40, 4], [92, 7.5]]);
+  kind('sea-periscope', 'Periscope', 'Somebody down there is just as inquisitive as you are.', 'inquisitive', '', 'uncommon', 20500, [-52, -96, 52, 18], function () {
     var pipe = shape(YELLOW, ['M', -6, 40, 'L', -6, -34, 6, -34, 6, 40, 'z']) + line(INK, 1.6, ['M', -6, -10, 'L', 6, -10, 'M', -6, -14, 'L', 6, -14]);
     var top = shape(YELLOW, ['M', -8, -28, 'L', -8, -42, 'Q', -8, -47, -3, -47, 'L', 15, -47, 15, -30, 6, -30, 6, -28, 'z']) + oval(PAPER, 15, -38.5, 4.6, 8.4) + move([[0, 0, 0], [30, 0, -2], [60, 0, 2], [100, 0, 0]], oval(BLUE, 15.8, -38.5, 2.6, 4.2), { ms: 1700 }) + '<ellipse class="lit" cx="15" cy="-38.5" rx="4" ry="7" fill="none" stroke="none"/>';
-    return above(move([[0, 0, 56], [10, 0, 0], [13, 0, 3], [84, 0, 0], [87, 0, -4], [94, 0, 60], [100]], pipe + move([[0], [24, 0, 0, 0, 1, 1], [30, 0, 0, 0, -1, 1], [48, 0, 0, 0, -1, 1], [54, 0, 0, 0, 1, 1], [66, 0, 0, 0, 1, 1], [70, 0, 0, 0, -1, 1], [76, 0, 0, 0, -1, 1], [80, 0, 0, 0, 1, 1], [100]], top)), 6, 1) + show(4, 93, foam(0, 1, 11)) + splash(0, 1, 13, 3) + splash(0, 1, 12, 88) + bubbles(0, 0, 91);
-  });
+    top = beat([[8.4, 0, 0, 0, 1, 1], [8.7, 0, 0, 0, -1, 1], [9.7, 0, 0, 0, -1, 1], [10, 0, 0, 0, 1, 1], [10.8, 0, 0, 0, 1, 1], [11.1, 0, 0, 0, -1, 1], [11.8, 0, 0, 0, -1, 1], [12.1, 0, 0, 0, 1, 1], [15.4, 0, 0, 0, 1, 1], [15.7, 0, 0, 0, -1, 1], [16.6, 0, 0, 0, -1, 1], [16.9, 0, 0, 0, 1, 1]], top);
+    var F = put(0, 0, minnow('#F28C28'), ' scale(1.7)'), flop = on(7.35, 13.6, put(3, -54, sway(14, 3, 420, F)), 0.05);
+    return toss([[6.3, -36, 10, 60], [7.4, 3, -54, -10]], 26, F) + plip(-36, 2, 11, 6.3) + plip(0, 2, 15, 12.9, 7) + plip(0, 1, 13, 14.5) + above(beat([[7.35, 0, 0, 0], [7.5, 0, 7, 0], [7.8, 0, 0, 0], [12.4, 0, 0, 0], [12.6, 0, -4, 0], [13.3, 0, 70, 0], [14.4, 0, 70, 0], [15, 0, -3, 0], [15.3, 0, 0, 0]], flop + move([[0, 0, 56], [10, 0, 0], [13, 0, 3], [84, 0, 0], [87, 0, -4], [94, 0, 60], [100]], pipe + move([[0], [24, 0, 0, 0, 1, 1], [30, 0, 0, 0, -1, 1], [48, 0, 0, 0, -1, 1], [54, 0, 0, 0, 1, 1], [66, 0, 0, 0, 1, 1], [70, 0, 0, 0, -1, 1], [76, 0, 0, 0, -1, 1], [80, 0, 0, 0, 1, 1], [100]], top))), 6, 1) + above(toss([[14.2, 16, 12, 0], [15.4, 40, 12, -120]], 30, put(0, 0, F, ' scale(-1 1)'))) + plip(40, 2, 10, 15.3) + on(0.4, 13.2, foam(0, 1, 11)) + on(14.6, 19.8, foam(0, 1, 11)) + splash(0, 1, 13, 3) + splash(0, 1, 12, 88) + bubbles(0, 0, 91);
+  }, [[60, 12]]);
 
   // ---- rare
-  kind('whale', 2, 9000, [-124, -136, 124, 32], function () {
+  kind('sea-whale', 'Whale', 'To dispel an old myth: a whale does not spout water. It is mostly warm breath, turning to mist.', 'dispel', 'https://stellwagen.noaa.gov/visit/whalewatching/whale-behaviors.html', 'rare', 26000, [-124, -136, 124, 34], function () {
     var w = shape(DEEP, ['M', 62, -4, 'Q', 58, -24, 26, -25, 'Q', -16, -26, -46, -5, 'L', -68, -18, -65, 0, -72, 15, -46, 8, 'Q', -12, 28, 30, 23, 'Q', 60, 18, 62, -4, 'z']) + shape(PAPER, ['M', 61, 4, 'Q', 34, 3, 8, 11, 'Q', -8, 16, -20, 15.6, 'Q', 6, 25, 32, 22.6, 'Q', 56, 18, 61, 4, 'z']) + line(INK, 1.5, ['M', 54, 9, 'Q', 32, 9, 8, 17, 'M', 48, 14, 'Q', 32, 15, 14, 20.5]) + dot(43, -4, 2.6) + shape(DEEP, ['M', 20, 6, 'Q', 8, 24, -9, 31, 'Q', -8, 14, 3, 6, 'z']);
     var fluke = shape(DEEP, ['M', -7, 44, 'Q', -3, 8, -5, -14, 'Q', -20, -20, -36, -38, 'Q', -14, -40, 0, -25, 'Q', 14, -40, 36, -38, 'Q', 20, -20, 5, -14, 'Q', 3, 8, 7, 44, 'z']) + line(PAPER, 2, ['M', -26, -33, 'Q', -12, -31, -3, -20, 'M', 26, -33, 'Q', 12, -31, 3, -20]);
-    return above(move([[0, -46, 96, -74], [8, -42, 92, -72, 1, 1, 1, 'ease-out'], [24, -14, -62, -40, 1, 1, 1, 'ease-in-out'], [30, 4, -68, -8, 1, 1, 1, 'ease-in'], [43.9, 42, 60, 46, 1, 1, 1], [44, 42, 60, 46, 1, 1, 0], [100]], w), 0, 6) + splash(-34, 6, 34, 11, 7) + splash(34, 8, 46, 39, 9) + splash(30, 4, 30, 44, 7) +
+    function spout(x, y, s, k) {
+      return put(x, y, beat([[s, 0, 0, 0, 0.5, 0, 0], [s + 0.1, 0, 0, 0, 0.6, 0.1, 1], [s + 0.5, 0, 0, 0, 1, 1, 1], [s + 1.3, 0, 0, 0, 1.12, 1.04, 1], [s + 2, 0, -8, 0, 1.3, 1.1, 0]], shape(PAPER, ['M', -3 * k, 0, 'Q', -5 * k, -22 * k, -22 * k, -34 * k, 'Q', -26 * k, -48 * k, -12 * k, -46 * k, 'Q', -4 * k, -60 * k, 6 * k, -48 * k, 'Q', 20 * k, -54 * k, 22 * k, -38 * k, 'Q', 6 * k, -24 * k, 3 * k, 0, 'z'])) +
+        [-14, 0, 13].map(function (dx, i) { return beat([[s + 0.5, dx * k, -44 * k, 0, 0.5, 0.5, 0], [s + 0.8, dx * k * 1.2, -52 * k, 0, 1, 1, 1], [s + 1.7 + i * 0.2, dx * k * 2.1, -40 * k, 0, 1, 1, 1], [s + 2.2 + i * 0.2, dx * k * 2.4, -24 * k, 0, 1, 1, 0]], round(PAPER, 0, 0, 3.4 * k)); }).join(''));
+    }
+    function wink(s) { return on(s, s + 0.35, oval(DEEP, 43, -4, 4, 4).replace('<path', '<path stroke="none"') + line(INK, 2, ['M', 39, -4, 'Q', 43, -1, 47, -4]), 0.05); }
+    var calf = put(0, 0, w, ' scale(.42)');
+    var rest = beat([[6, -14, 0], [21, 4, 0]], above(beat([[5, 0, 64, 5], [6.8, 0, -2, -2], [7.4, 0, 3, 0], [20, 0, 3, 0], [22, 0, 70, 9]], sway(1.5, 2.5, 3200, w + wink(10.8) + wink(11.4) + wink(17.6))), 0, 8) + on(6.2, 21.4, foam(-4, 9, 62), 0.5) + spout(26, -20, 8.9, 1) + spout(26, -20, 17.4, 0.85), { ease: 'linear' });
+    var small = above(beat([[10.6, -112, 40, -10], [11.5, -96, 6, -6], [14, -58, 8, 0], [15, -50, 8, 6], [15.4, -54, 8, 0], [19.6, -50, 8, 0], [21, -40, 46, 16]], sway(5, 3, 1100, calf)), 0, 17) + on(11.3, 20.5, beat([[11.5, -96, 0], [14, -58, 0], [15, -52, 0], [20, -50, 0]], foam(0, 17, 25)), 0.4) + spout(-41, 0, 12.9, 0.42) + drift(15.6, -22, -28, heart()) + plip(-96, 16, 14, 11) + plip(-46, 17, 14, 20.3);
+    return rest + small + plip(-8, 8, 34, 6, 7) + plip(6, 8, 30, 21, 7) + above(beat([[22.6, -36, 60], [23.4, -36, 13], [23.8, -36, 15, -12], [24.2, -36, 15, 12], [24.6, -36, 15, 0], [25.4, -36, 60, 0]], put(0, 0, fluke, ' scale(.42)')), 0, 14) + on(23.1, 25.2, foam(-36, 14, 8)) + above(move([[0, -46, 96, -74], [8, -42, 92, -72, 1, 1, 1, 'ease-out'], [24, -14, -62, -40, 1, 1, 1, 'ease-in-out'], [30, 4, -68, -8, 1, 1, 1, 'ease-in'], [43.9, 42, 60, 46, 1, 1, 1], [44, 42, 60, 46, 1, 1, 0], [100]], w), 0, 6) + splash(-34, 6, 34, 11, 7) + splash(34, 8, 46, 39, 9) + splash(30, 4, 30, 44, 7) +
       above(put(26, 0, move([[0, 0, 70], [58, 0, 70], [68, 0, 0], [72, 0, 0, -9], [77, 0, 0, 9], [82, 0, 0, -6], [86, 0, 0, 0], [97, 0, 76, 0], [100]], fluke, { pin: [0, 20] })), 0, 8) + show(60, 96, foam(26, 7, 14)) + splash(26, 7, 20, 93);
-  });
-  kind('octopus', 2, 12000, [-104, -122, 104, 30], function () {
+  }, [[50, 17]]);
+  kind('sea-octopus', 'Octopus', 'An octopus has three hearts, and blue blood: copper carries its oxygen, not haemoglobin.', 'haemoglobin', 'https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/', 'rare', 27500, [-104, -122, 104, 32], function () {
     function arm(x, side, late) { // out of the water, curling at the tip
       var p = ['M', 0, 30, 'Q', side * 6, -8, side * 18, -20, 'Q', side * 32, -34, side * 20, -46, 'Q', side * 10, -52, side * 8, -42], spots = [[4, 6], [9, -8], [18, -19], [25, -30]].map(function (q) { return '<circle cx="' + side * q[0] + '" cy="' + q[1] + '" r="2" fill="' + PAPER + '" stroke="none"/>'; }).join('');
       return put(x, 4, move([[0, 0, 0, -6 * side], [50, 0, 0, 9 * side], [100, 0, 0, -6 * side]], line(INK, 15, p) + line(ROSE, 11, p) + spots, { ms: 1800, late: late }));
     }
     var head = shape(ROSE, ['M', -27, 34, 'Q', -20, 6, -28, -14, 'Q', -36, -50, 0, -52, 'Q', 36, -50, 28, -14, 'Q', 20, 6, 27, 34, 'z']) + oval('#F3A08F', -14, -38, 6, 4) + oval(PAPER, -10, -15, 7.5, 9) + oval(PAPER, 10, -15, 7.5, 9) + move([[0, -2, -3], [33, 0, -4], [66, 2, -3], [100, -2, -3]], dot(-10, -14, 3.4) + dot(10, -14, 3.4), { ms: 1500 }) + line(INK, 2, ['M', -6, 1, 'Q', 0, 6, 6, 1]);
     var balls = [RED, YELLOW, BLUE, GRASS].map(function (col, i) { return move([0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (k) { var u = k / 8; return [n1(u * 82), n1(62 - 124 * u), n1(-46 - 62 * 4 * u * (1 - u))]; }).concat([[91, 0, -38], [100, 62, -46]]), round(col, 0, 0, 7), { ms: 2000, late: i / 4, ease: 'linear' }); }).join('');
+    var hat = shape(INK, ['M', -15, 0, 'L', -13, -24, 13, -24, 15, 0, 'z']) + shape(RED, ['M', -14.6, -3, 'L', -14.1, -9, 14.1, -9, 14.6, -3, 'z']) + shape(INK, ['M', -24, 0, 'Q', 0, 8, 24, 0, 'Q', 0, -5, -24, 0, 'z']) + oval(MUTED, 0, -24, 13, 3), duck = d(PROP.duck(YELLOW), 1.4);
+    function wink(s, x) { return on(s, s + 0.7, oval(ROSE, x, -15, 7.5, 9) + line(INK, 2, ['M', x - 6, -14, 'Q', x, -9, x + 6, -14]), 0.08); }
+    var lodger = '<g transform="translate(0 -24)">' + above(beat([[16.2, 0, 20, 0], [16.7, 0, -5, 0], [17, 0, -1, 0], [17.7, 0, -1, -12], [18.3, 0, -1, 12], [18.8, 0, -1, 0], [19.4, 0, 20, 0]], duck), 12, 1) + '</g>';
+    var worn = on(9.95, 27.5, put(0, -48, beat([[10, 0, 0, 0, 1, 1], [10.1, 0, 3, 0, 1.06, 0.85], [10.4, 0, 0, 0, 1, 1], [15.8, 0, 0, 0, 1, 1], [15.95, 0, 0, 0, 1.05, 0.85], [16.2, 0, 0, 0, 0.98, 1.08], [16.5, 0, 0, 0, 1, 1]], hat + lodger)), 0.05);
+    head = beat([[11.2, 0, 0, 0], [11.8, 0, 6, 13], [12.6, 0, 6, 13], [13.1, 0, 0, 0], [13.6, 0, 6, -13], [14.4, 0, 6, -13], [15, 0, 0, 0]], head + wink(8, -10) + wink(20.2, 10) + worn, { pin: [0, 20] });
+    var flying = toss([[8.9, 88, 24, 200], [10, 0, -48, 0]], 36, hat);
     function rise(t, h, inner) { return move([[0, 0, h], [t, 0, h], [t + 9, 0, -5], [t + 12, 0, 0], [86, 0, 0], [96, 0, h], [100]], inner); }
-    return show(18, 86, balls, 2) + above(rise(2, 100, arm(-34, -1, 0) + arm(34, 1, 0.25)) + rise(5, 100, sway(2, 3, 1800, head)), 0, 4) + above(rise(9, 100, arm(-54, -1, 0.5) + arm(54, 1, 0.75)), 0, 13) +
+    return show(18, 86, balls, 2) + above(flying, 0, 12) + plip(86, 12, 14, 8.9) + above(rise(2, 100, arm(-34, -1, 0) + arm(34, 1, 0.25)) + rise(5, 100, sway(2, 3, 1800, head)), 0, 4) + above(rise(9, 100, arm(-54, -1, 0.5) + arm(54, 1, 0.75)), 0, 13) +
       show(8, 93, foam(0, 5, 28) + foam(-54, 12, 10) + foam(54, 12, 10)) + splash(0, 4, 30, 5, 7) + splash(-54, 12, 14, 10) + splash(54, 12, 14, 11) + splash(0, 6, 30, 91, 7) + bubbles(0, 4, 93, 20);
-  });
-  kind('submarine', 2, 13000, [-118, -92, 118, 30], function () {
+  }, [[50, 15.5]]);
+  kind('sea-submarine', 'Submarine', 'Up for some air and a little reconnaissance. It has written down all the gulls.', 'reconnaissance', '', 'rare', 28500, [-118, -98, 118, 32], function () {
     var hull = shape(YELLOW, ['M', -56, -4, 'Q', -56, -26, -26, -27, 'L', 34, -27, 'Q', 66, -24, 68, -3, 'Q', 64, 16, 34, 19, 'L', -26, 19, 'Q', -54, 18, -56, -4, 'z']) + shape(RED, ['M', -54, -12, 'L', -74, -24, -74, 12, -55, 4, 'z']) + line(INK, 1.6, ['M', -30, -27, 'Q', -36, -4, -30, 19, 'M', 42, -26, 'Q', 48, -4, 42, 18]) +
       [-14, 6, 26].map(function (x) { return round(PAPER, x, -9, 7.4) + '<circle class="lit" cx="' + x + '" cy="-9" r="4.6" fill="' + BLUE + '"/>'; }).join('');
     var tower = shape(YELLOW, ['M', -14, -26, 'L', -10, -48, 18, -48, 22, -26, 'z']) + line(INK, 1.6, ['M', -12.6, -34, 'L', 20.6, -34]), scope = line(INK, 6.5, ['M', 14, -46, 'L', 14, -66, 'L', 21, -66]) + line(YELLOW, 3, ['M', 14, -46, 'L', 14, -66, 'L', 21, -66]);
     var man = d(function (g) { add(g, BLUE, el(g, 0, -4, 7, 9)); add(g, PAPER, el(g, 0, -17, 5.8, 5.8)); add(g, PAPER, pg(g, [-6.4, -20, 6.4, -20, 7.4, -26, -7.4, -26])); add(g, 'k', pg(g, [-6.4, -19, 9, -19, 6.4, -21, -6.4, -21])); add(g, 'k', el(g, 2.6, -16, 0.8, 0.8)); }) + move([[0, 0, 0, -22], [50, 0, 0, 26], [100, 0, 0, -22]], line(INK, 6, ['M', 6, -6, 'L', 15, -17]) + line(BLUE, 2.6, ['M', 6, -6, 'L', 15, -17]) + round(PAPER, 16, -18, 3), { ms: 640, pin: [6, -6] });
     var lid = put(-6, -48, move([[0], [22, 0, 0, 0], [27, 0, 0, -108], [66, 0, 0, -108], [71, 0, 0, 0], [100]], shape(RED, ['M', 0, 0, 'L', 1, -4, 18, -4, 19, 0, 'z'])));
     var crew = above(put(3, -46, move([[0, 0, 32], [27, 0, 32], [34, 0, -3], [37, 0, 0], [60, 0, 0], [66, 0, 32], [100]], man)), 0, -47);
+    var bird = shape(PAPER, ['M', -11, -4, 'Q', -3, -7, 1, -7, 'Q', 3, -12, 7, -10, 'Q', 9, -7, 6, -4, 'Q', 3, 1, -3, 1, 'z']) + shape('#F28C28', ['M', 8, -9, 'L', 13, -7, 8, -6, 'z']) + dot(5.6, -8.4, 0.9), wings = move([[0, 0, 0, 0, 1, 1], [50, 0, 0, 0, 1, -0.6], [100, 0, 0, 0, 1, 1]], shape(PAPER, ['M', -5, -5, 'Q', -9, -16, -15, -19, 'Q', -3, -17, 2, -5, 'z']), { ms: 300, pin: [0, -5] });
+    var gull = beat([[7.2, -66, -28, 10, 1, 1, 0], [7.6, -54, -22, 10, 1, 1, 1], [8.6, 0, 0, -8, 1, 1, 1], [8.9, 0, 0, 0, 1, 1, 1], [10, 0, 0, 0], [10.2, 0, 0, 20], [10.5, 0, 0, 0], [10.8, 0, 0, 20], [11.1, 0, 0, 0], [15, 0, 0, 0, 1, 1, 1], [15.4, 8, -5, -12, 1, 1, 1], [16.4, 62, -26, -12, 1, 1, 1], [16.8, 74, -28, -12, 1, 1, 0]], bird + on(7.2, 8.8, wings, 0.1) + on(15, 16.8, wings, 0.1));
+    scope = put(0, 0, beat([[17, 14, 0, 0, 1, 1], [17.2, 14, 3, 0, 1, 1], [17.6, 14, -4, 0, 1, 1], [18.4, 14, -4, 0, 1, 1], [18.7, 14, -4, 0, -1, 1], [20.4, 14, -4, 0, -1, 1], [20.7, 14, -4, 0, 1, 1], [22, 14, -4, 0, 1, 1], [22.3, 14, -4, 0, -1, 1], [23.4, 14, -4, 0, -1, 1], [23.7, 14, 0, 0, 1, 1]], put(-14, 0, scope), { pin: [0, 0] })) + put(18, -69, gull);
+    hull += [[-14, 17.4, 24.2, RED], [6, 18.6, 24.6, BLUE], [26, 19.8, 24.4, YELLOW]].map(function (q, i) {
+      var face = i === 1 ? oval(FUR, 0, 1, 4.6, 4.6) + dot(-1.6, 0, 0.9) + dot(1.6, 0, 0.9) + round(FUR, -3.4, -3, 1.5) + round(FUR, 3.4, -3, 1.5) : oval(PAPER, 0, 1, 4.4, 4.6) + shape(q[3], ['M', -4.6, -1, 'L', -4, -4.6, 4, -4.6, 4.6, -1, 'z']) + dot(-1.5, 1, 0.8) + dot(1.5, 1, 0.8);
+      return put(q[0], -9, beat([[q[1], 0, 0, 0, 0, 0], [q[1] + 0.3, 0, 0, 0, 1.15, 1.15], [q[1] + 0.5, 0, 0, 0, 1, 1], [q[1] + 1.5, 0, 0, -12, 1, 1], [q[1] + 2.5, 0, 0, 12, 1, 1], [q[2] - 0.3, 0, 0, 0, 1, 1], [q[2], 0, 0, 0, 0, 0]], face));
+    }).join('');
     return move([[0, -22], [22, -8], [72, 14], [100, 26]], above(move([[0, 0, 96, -7], [16, 0, 5, -2], [20, 0, 9, 0], [78, 0, 9, 0], [96, 0, 102, 9], [100]], sway(1.2, 1.5, 2600, scope + crew + tower + lid + hull)), 66, 1) + show(12, 88, foam(2, 3, 66)), { ease: 'linear' }) + splash(-10, 6, 40, 7, 7) + splash(18, 8, 38, 82, 7) + bubbles(20, 6, 92, 22);
-  });
-  kind('iceberg', 2, 13000, [-116, -116, 116, 40], function () {
+  }, [[50, 6], [75, 9.5]]);
+  kind('sea-iceberg', 'Iceberg', 'You never see the true magnitude of an iceberg: about nine tenths of it is under the water.', 'magnitude', 'https://usgs.gov/media/images/ninety-percent-iceberg-below-waterline', 'rare', 28000, [-116, -120, 122, 40], function () {
     var berg = shape(ICE, ['M', -72, 8, 'L', -64, -22, -44, -34, -34, -70, -14, -82, -2, -62, 14, -52, 26, -32, 62, -8, 70, 8, 'Q', 0, 26, -72, 8, 'z']) + shape(PAPER, ['M', -34, -70, 'L', -14, -82, -2, -62, 14, -52, 26, -32, 62, -8, 30, -6, 6, -22, -8, -44, -24, -52, 'z']) + line(INK, 1.5, ['M', -64, -22, 'L', -44, -16, -34, 6, 'M', -44, -16, 'L', -24, -52, 'M', 6, -22, 'L', -4, 8]);
     function pen1(late) { return sway(5, 0, 1000 + late * 300, d(function (g) { add(g, '#F28C28', el(g, -3, 0, 3, 1.6) + el(g, 3, 0, 3, 1.6)); add(g, INK, el(g, 0, -10, 7, 10)); add(g, PAPER, el(g, 1.4, -8, 4.4, 7)); add(g, INK, el(g, 0, -21, 5.4, 5.4)); add(g, '#F28C28', pg(g, [4, -22, 10, -20, 4, -18.6])); add(g, 'p', el(g, 2, -22, 1.5, 1.5)); }), [0, 0], late); }
     var slide = move([[0, -12, -78, 0], [34, -12, -78, 0], [38, -4, -62, 58, 1, 1, 1, 'ease-in'], [47, 28, -32, 66, 1, 1, 1, 'linear'], [53, 66, -14, 78, 1, 1, 1, 'linear'], [58, 84, 26, 110], [100]], pen1(0.2));
     var back = put(88, 4, move([[0, 0, 34], [66, 0, 34], [71, 0, 2], [74, 0, 7], [90, 0, 7], [97, 0, 36], [100]], pen1(0.6)));
-    return swim(-14, 6, sway(1.3, 1.5, 3400, put(-52, -28, pen1(0)) + berg + put(-14, -36, pen1(0.8)) + put(28, -13, pen1(0.4))) + foam(-2, 10, 70) + above(slide, 0, 10) + above(back, 0, 6) + show(69, 95, foam(88, 6, 10)) + splash(82, 9, 22, 55, 7));
-  });
+    var climber = beat([[9, -14, -36, 0, 1, 1, 1], [9.3, -14, -58, -8, 1, 1, 1], [9.7, -13, -62, 0, 1, 1, 1], [10, -13, -88, 8, 1, 1, 1], [10.3, -12, -78, 0, 1, 1, 1], [11, -12, -78, 24, 1, 1, 1], [11.5, -14, -78, -14, 1, 1, 1], [12.3, -14, -78, -14, 1, 1, 1], [12.7, -12, -78, 26, 1, 1, 1], [13.1, -13, -78, -8, 1, 1, 1], [13.5, -12, -78, 0, 1, 1, 1, 'ease-in'], [13.9, -4, -62, 58, 1, 1, 1, 'ease-in'], [15, 28, -32, 66, 1, 1, 1, 'linear'], [15.6, 66, -14, 78, 1, 1, 1, 'linear'], [16.2, 84, 28, 110, 1, 1, 1]], pen1(0.8));
+    var diver = beat([[17, 28, -13, 0], [17.3, 28, -9, 0, 1.1, 0.8], [17.5, 34, -30, 10, 1, 1], [17.9, 52, -44, 120], [18.4, 74, -20, 200], [18.8, 84, 28, 200]], pen1(0.4));
+    function up(x, s, late, cheer) { return above(beat([[s, x, 40, 0], [s + 0.6, x, 5, 0], [s + 0.9, x, 12, 0], [s + 2.6, x, 12, 0], [s + 2.8, x, cheer, -10], [s + 3.1, x, 12, 0], [s + 3.3, x, cheer, 10], [s + 3.6, x, 12, 0], [26.4, x, 12, 0], [27.4, x, 44, 0]], pen1(late)), 8, 12) + on(s + 0.4, 27, foam(x, 12, 9)) + plip(x, 12, 12, s + 0.3); }
+    var fishy = above(toss([[21, -100, 16, 60], [22, -82, 16, -60]], 34, put(0, 0, minnow('#F28C28'), ' scale(-1.2 1.2)')), 0, 12) + plip(-100, 12, 8, 21, 3) + plip(-82, 12, 8, 21.9, 3);
+    return swim(-14, 6, sway(1.3, 1.5, 3400, beat([[16.4, 0, 0, 0], [16.6, 0, -6, 0], [16.8, 0, 0, 0], [18.9, 0, 0, 0], [19.1, 0, -7, 0], [19.3, 0, 0, 0], [19.5, 0, -5, 0], [19.7, 0, 0, 0]], put(-52, -28, pen1(0))) + berg) + above(climber, 0, 10) + above(diver, 0, 10) + plip(84, 10, 24, 16.1, 7) + plip(84, 10, 20, 18.7, 7) + up(106, 17.8, 0.3, 2) + up(-90, 20, 0.7, 3) + fishy + foam(-2, 10, 70) + above(slide, 0, 10) + above(back, 0, 6) + show(69, 95, foam(88, 6, 10)) + splash(82, 9, 22, 55, 7));
+  }, [[64, 15]]);
 
   // ---- legendary
-  kind('serpent', 3, 15000, [-164, -146, 164, 34], function () {
+  kind('sea-serpent', 'Sea serpent', 'Sailors have reported sea serpents for centuries. This leviathan has started to report sailors.', 'leviathan', 'https://en.wikipedia.org/wiki/Sea_serpent', 'legendary', 32000, [-164, -150, 170, 34], function () {
     function hump(x, w, h, late, t) { // rises and falls after the one before it
       var p = [], i; for (i = 1; i < 6; i++) { var a = Math.PI * i / 6, X0 = -Math.cos(a) * w, Y0 = 8 - Math.sin(a) * (h + 8), q = 7; p.push(shape(YELLOW, ['M', X0 - q * Math.sin(a), Y0 - q * 0.2 * Math.cos(a), 'L', X0 - Math.cos(a) * 11, Y0 - Math.sin(a) * 12, X0 + q * Math.sin(a), Y0 + q * 0.2 * Math.cos(a) + (a > 1.6 ? 4 : 0), 'z'])); }
       var arch = p.join('') + shape(JADE, ['M', -w, 40, 'L', -w, 8, 'Q', -w, -h, 0, -h, 'Q', w, -h, w, 8, 'L', w, 40, w - 19, 40, w - 19, 8, 'Q', w - 20, 19 - h, 0, 19 - h, 'Q', 20 - w, 19 - h, 19 - w, 8, 'L', 19 - w, 40, 'z']) + [-0.6, -0.2, 0.2, 0.6].map(function (u) { return line(INK, 1.5, ['M', u * w - 3, 10 - h * (1 - u * u * 0.55), 'Q', u * w, 14 - h * (1 - u * u * 0.55), u * w + 3, 10 - h * (1 - u * u * 0.55)]); }).join('');
@@ -5346,10 +5446,17 @@ var SEA = (function () {
     var puffs = [0, 1, 2].map(function (i) { return put(58, -92, move([[0, 0, 0, 0, 0.3, 0.3, 0], [42 + i * 4, 0, 0, 0, 0.3, 0.3, 0], [45 + i * 4, 10, -2, 0, 0.8, 0.8, 1], [56 + i * 3, 34, -12 - i * 5, 0, 1.4, 1.4, 0], [100]], '<circle r="7" fill="' + PAPER + '"/>')); }).join('');
     var rider = put(-26, -39, d(PROP.man(RED, BLUE, PROP.stick(12, YELLOW)), 1.05)); // someone has caught a lift
     var ride = put(0, 0, above(move([[0, 0, 80], [10, 0, 80], [20, 0, 0], [86.5, 0, 0], [96.5, 0, 80], [100, 0, 80]], move([[0, 0, 0], [50, 0, 13], [100, 0, 0]], rider, { ms: 2400, late: 0.35 })), 0, 7));
-    return move([[0, -22], [100, 16]], hump(-112, 21, 23, 0, 16) + ride + hump(-72 + 46, 28, 38, 0.35, 10) + put(44, 0, above(move([[0, 0, 150], [3, 0, 150], [15, 0, -6], [19, 0, 0], [84, 0, 0], [95, 0, 150], [100]], move([[0, 0, 0, -2], [50, 0, 4, 3], [100, 0, 0, -2]], spikes + shape(JADE, neck) + [-4, -22, -40, -58, -76].map(function (y, i) { return line(INK, 1.5, ['M', [0, 1, 8, 13, 14][i], y, 'L', [9, 14, 20, 25, 26][i], y - 1]); }).join('') + head + puffs, { ms: 3000 })), 14, 9) + show(8, 92, foam(-5, 10, 22))), { ease: 'linear' }) +
+    var chick = d(PROP.duck(YELLOW), 1.7), sail = beat([[10, 122, 0, 0, 1, 1, 0], [10.8, 116, 0, 0, 1, 1, 1], [12.6, 98, 0, 0, 1, 1, 1], [15.9, 98, 0, 0, 1, 1, 1], [16.1, 96, 0, -14, 1, 1, 1], [16.6, 112, -26, 160, 1, 1, 1], [17.2, 122, 0, 360, 1, 1, 1], [20.5, 118, 0, 360, 1, 1, 1], [24, 108, 0, 360, 1, 1, 1], [26, 112, 0, 360, 1, 1, 1], [27, 116, 0, 360, 1, 1, 0]], put(0, 0, sway(4, 1.5, 900, chick) + foam(0, 2, 10), ' scale(-1 1)'));
+    var rings = [0, 1, 2].map(function (i) { return beat([[19.6 + i * 1.1, 58, -92, -14, 0.2, 0.2, 0], [19.9 + i * 1.1, 64, -94, -14, 0.5, 0.5, 1], [21.4 + i * 1.1, 92, -108, -14, 1.2, 1.2, 1], [22.6 + i * 1.1, 106, -122, -14, 1.6, 1.6, 0]], '<ellipse rx="7" ry="10" fill="none" stroke="' + INK + '" stroke-width="7"/><ellipse rx="7" ry="10" fill="none" stroke="' + PAPER + '" stroke-width="3.6"/>'); }).join('');
+    var blast = [0, 1, 2, 3].map(function (i) { return beat([[16, 56, -92, 0, 0.3, 0.3, 0], [16.1 + i * 0.05, 60, -90, 0, 1, 1, 1], [16.8 + i * 0.1, 86 + i * 7, -88 + i * 11, 0, 1.9, 1.9, 0]], '<circle r="7" fill="' + PAPER + '"/>'); }).join('');
+    var gape = [[15, 0, 0, 0], [15.6, 0, 0, 14], [15.9, 0, 0, 18], [16.05, 0, 0, 2], [16.5, 0, 0, 0], [19.4, 0, 0, 0], [19.6, 0, 0, 10], [22.3, 0, 0, 10], [22.6, 0, 0, 0]], lid = on(24, 24.5, oval(JADE, 20, -103, 5.6, 6) + line(INK, 1.8, ['M', 15, -102, 'Q', 20, -98, 25, -102]), 0.06);
+    head = head.replace(jaw, beat(gape, jaw, { pin: [14, -92] })) + rings + blast + lid + on(15.2, 15.9, oval(JADE, 20, -103, 5.6, 6) + line(INK, 1.8, ['M', 15, -103, 'L', 25, -101]), 0.06);
+    var bend = [[11.4, 0, 0, 0], [12.6, 0, 0, 13], [14.8, 0, 0, 13], [15.7, 0, 0, -8], [15.95, 0, 0, -9], [16.15, 0, 0, 12], [17, 0, 0, 0], [22.8, 0, 0, 0], [23.6, 0, 0, 9], [25, 0, 0, 9], [25.8, 0, 0, 0]];
+    ride = beat([[15.95, 0, 0], [16.2, 0, -12], [16.6, 0, 0], [16.8, 0, -4], [17, 0, 0]], ride);
+    return above(sail, 0, 5) + plip(120, 3, 13, 17.1) + move([[0, -22], [100, 16]], hump(-112, 21, 23, 0, 16) + ride + hump(-72 + 46, 28, 38, 0.35, 10) + put(44, 0, above(move([[0, 0, 150], [3, 0, 150], [15, 0, -6], [19, 0, 0], [84, 0, 0], [95, 0, 150], [100]], beat(bend, move([[0, 0, 0, -2], [50, 0, 4, 3], [100, 0, 0, -2]], spikes + shape(JADE, neck) + [-4, -22, -40, -58, -76].map(function (y, i) { return line(INK, 1.5, ['M', [0, 1, 8, 13, 14][i], y, 'L', [9, 14, 20, 25, 26][i], y - 1]); }).join('') + head + puffs, { ms: 3000 }), { pin: [0, 10] })), 14, 9) + show(8, 92, foam(-5, 10, 22))), { ease: 'linear' }) +
       splash(26, 8, 30, 5, 7) + splash(-44, 6, 26, 13, 7) + splash(-128, 6, 20, 19) + splash(56, 8, 34, 88, 9);
-  });
-  kind('isle', 3, 17000, [-160, -146, 160, 40], function () {
+  }, [[64, 17]]);
+  kind('sea-isle', 'Island that swims', 'Always check terra firma for a face before you plant a flag.', 'terra-firma', '', 'legendary', 33000, [-164, -150, 164, 40], function () {
     var shell = shape(TREE, ['M', -98, 14, 'Q', -92, -22, -56, -34, 'L', 52, -34, 'Q', 88, -24, 96, 14, 'z']) + line(INK, 1.8, ['M', -70, -28, 'L', -58, -8, -84, 8, 'M', -58, -8, 'L', -22, -8, -10, -32, 'M', -22, -8, 'L', -12, 12, 'M', 32, -32, 'L', 26, -8, -22, -8, 'M', 26, -8, 'L', 34, 12, 'M', 26, -8, 'L', 62, -8, 70, -26, 'M', 62, -8, 'L', 84, 8]);
     var land = shape(DIRT, ['M', -68, -30, 'Q', -40, -50, 0, -50, 'Q', 44, -50, 64, -30, 'Q', 0, -18, -68, -30, 'z']) + '<path d="' + P(['M', -56, -33, 'Q', -34, -50, 0, -50, 'Q', 36, -50, 52, -33, 'Q', 0, -23, -56, -33, 'z']) + '" fill="' + GRASS + '"/>';
     var house = d(function (g) { box(g, 0, 0, 13, 11, 15, PAPER); add(g, 'k', pg(g, [-9, 4, -4, 6.7, -4, -4, -9, -6.7])); gable(g, 0, 0, 13, 11, 15, 12, RED, PAPER, 3); }, 1), win = lamp(['M', 7, -4, 'L', 12, -7, 12, -13, 7, -10, 'z']);
@@ -5357,14 +5464,20 @@ var SEA = (function () {
     var palm = line(INK, 7, ['M', 0, 0, 'Q', 2, -16, 9, -28]) + line('#C98F52', 3.6, ['M', 0, 0, 'Q', 2, -16, 9, -28]) + sway(4, 0, 1700, [[-20, 6], [-14, -11], [6, -16], [21, -4], [17, 11]].map(function (q) { return shape(TREE, ['M', 9, -29, 'Q', 9 + q[0] * 0.5 - q[1] * 0.35, -33 + q[1] * 0.5, 9 + q[0], -29 + q[1], 'Q', 9 + q[0] * 0.5 + q[1] * 0.2, -26 + q[1] * 0.6, 9, -29, 'z']); }).join(''), [9, -29]);
     var smoke = [0, 0.33, 0.66].map(function (l) { return put(-30, -78, move([[0, 0, 0, 0, 0.4, 0.4, 0], [20, 2, -5, 0, 0.7, 0.7, 1], [100, 13, -30, 0, 1.3, 1.3, 0]], '<circle r="5" fill="' + PAPER + '" stroke-width="1.6"/>', { ms: 2700, late: l, ease: 'linear' })); }).join('');
     var top = put(34, -36, light) + smoke + put(-26, -35, house + win) + put(4, -30, palm) + put(-52, -31, d(PROP.man(BLUE, YELLOW), 1.1)) + put(18, -28, sway(0, 4, 700, d(PROP.man(RED), 1)));
+    var kite = put(-57, -44, beat([[11, 0, 0, 0, 0.2, 0.2, 0], [11.3, 0, -4, 0, 0.3, 0.3, 1], [13.6, 0, 0, 0, 1, 1, 1], [26.6, 0, 0, 0, 1, 1, 1], [28.4, 0, 0, 0, 0.2, 0.2, 1], [28.6, 0, 0, 0, 0.2, 0.2, 0]], move([[0, 0, 0, -7], [50, 0, 0, 9], [100, 0, 0, -7]], line(INK, 1.2, ['M', 0, 0, 'Q', -4, -26, -26, -46]) + put(-26, -46, sway(9, 3, 900, line(RED, 2, ['M', 6, 8, 'Q', 14, 12, 10, 18, 'Q', 8, 24, 15, 27]) + shape(RED, ['M', -10, -13, 'L', 6, -8, 7, 9, -9, 4, 'z']) + shape(YELLOW, ['M', -10, -13, 'L', 6, -8, -9, 4, 'z']))), { ms: 3700 })));
+    var jump = [[23.3, 0, 0, 0], [23.5, 0, -11, 0], [23.8, 0, 0, 0], [24, 0, -4, 0], [24.2, 0, 0, 0]];
+    top = beat(jump, top) + kite;
+    var bird = shape(PAPER, ['M', -11, -4, 'Q', -3, -7, 1, -7, 'Q', 3, -12, 7, -10, 'Q', 9, -7, 6, -4, 'Q', 3, 1, -3, 1, 'z']) + shape('#F28C28', ['M', 8, -9, 'L', 13, -7, 8, -6, 'z']) + dot(5.6, -8.4, 0.9), wings = move([[0, 0, 0, 0, 1, 1], [50, 0, 0, 0, 1, -0.6], [100, 0, 0, 0, 1, 1]], shape(PAPER, ['M', -5, -5, 'Q', -9, -16, -15, -19, 'Q', -3, -17, 2, -5, 'z']), { ms: 300, pin: [0, -5] });
+    var gull = put(138, -53, beat([[14.6, -86, -60, 12, 1, 1, 0], [15, -72, -52, 12, 1, 1, 1], [16.6, 0, 0, -8, 1, 1, 1], [17, 0, 0, 0, 1, 1, 1], [18.4, 0, 0, 0, 1, 1, 1], [18.6, 0, 0, 22, 1, 1, 1], [18.9, 0, 0, 0, 1, 1, 1], [19.3, 0, 0, 22, 1, 1, 1], [19.6, 0, 0, 0, 1, 1, 1], [23.2, 0, 0, 0, 1, 1, 1], [23.5, -4, -30, -300, 1, 1, 1], [24.2, -26, -52, -370, 1, 1, 1], [25.6, -110, -72, -370, 1, 1, 0]], bird + on(14.6, 16.9, wings, 0.1) + on(23.8, 25.6, wings, 0.1)));
+    var achoo = [0, 1, 2, 3].map(function (i) { return beat([[23.2, 144, -34, 0, 0.3, 0.3, 0], [23.3 + i * 0.04, 146, -33, 0, 0.8, 0.8, 1], [24 + i * 0.1, 152 + i * 2, -30 + i * 9, 0, 1.5, 1.5, 0]], '<circle r="5" fill="' + PAPER + '" stroke-width="1.6"/>'); }).join('');
     var head = shape(GRASS, ['M', 70, 30, 'Q', 84, 0, 96, -30, 'Q', 98, -58, 122, -58, 'Q', 146, -56, 146, -38, 'Q', 144, -22, 122, -22, 'Q', 112, 0, 112, 30, 'z']) + oval(PAPER, 126, -43, 6, 7) + move([[0, -2, 0], [60, -2, 0], [64, 2, 0], [100, 2, 0]], dot(126, -42, 3), { ms: 4000 }) + move([[0, 0, 0, 0, 1, 0], [91, 0, 0, 0, 1, 0], [94, 0, 0, 0, 1, 1], [97, 0, 0, 0, 1, 1], [100, 0, 0, 0, 1, 0]], oval(GRASS, 126, -43, 6, 7), { ms: 2600, pin: [126, -50] }) + line(INK, 2, ['M', 145, -34, 'Q', 134, -28, 126, -30]) + line(INK, 1.5, ['M', 97, -14, 'L', 106, -11, 'M', 92, 0, 'L', 102, 3]);
     function flipper(x, w, late) { return put(x, 10, move([[0, 0, 0, -12], [50, 0, 0, 14], [100, 0, 0, -12]], shape(GRASS, ['M', 0, 0, 'Q', -20 * w, 0, -36 * w, 18, 'Q', -14 * w, 24, 14 * w, 4, 'z']), { ms: 2800, late: late })); }
     // first a small island, then what carries it
     var up = [[0, 0, 128], [9, 0, 46], [12, 0, 50], [26, 0, 50], [38, 0, 8], [42, 0, 12], [82, 0, 12], [97, 0, 150], [100]];
-    return move([[0, -14], [38, -10], [100, 12]], above(move(up, sway(0.8, 2, 3600, move([[0, -44, 66], [40, -44, 66], [50, 2, -3], [54, 0, 0], [66, 0, 0, 0], [71, -4, 0, -7], [77, -4, 0, -7], [82, 0, 0, 0], [100]], head, { pin: [90, 20] }) + shell + land + top)), 92, 4) + show(41, 85, flipper(58, 1, 0) + flipper(-58, 0.9, 0.4)) + show(5, 38, foam(0, 2, 68)) + show(34, 90, foam(0, 2, 94)), { ease: 'linear' }) +
-      splash(-6, 6, 34, 3, 7) + splash(-8, 12, 72, 30, 9) + splash(96, 12, 24, 45, 7) + splash(8, 12, 72, 88, 9) + bubbles(8, 8, 93, 30);
-  });
-  kind('phantom', 3, 16000, [-150, -166, 150, 34], function () {
+    return move([[0, -14], [38, -10], [100, 12]], above(move(up, sway(0.8, 2, 3600, move([[0, -44, 66], [40, -44, 66], [50, 2, -3], [54, 0, 0], [66, 0, 0, 0], [71, -4, 0, -7], [77, -4, 0, -7], [82, 0, 0, 0], [100]], beat([[21.2, 0, 0, 0], [22, 0, 0, -5], [22.4, 0, 0, -4], [22.9, 0, 0, -12], [23.15, 0, 0, -13], [23.35, 0, 4, 9], [24, 0, 0, -2], [24.6, 0, 0, 0]], head + gull + achoo + on(22.4, 23.4, oval(GRASS, 126, -43, 6, 7) + line(INK, 1.8, ['M', 121, -42, 'L', 131, -44]), 0.06), { pin: [90, 20] }), { pin: [90, 20] }) + shell + land + top)), 92, 4) + show(41, 85, flipper(58, 1, 0) + flipper(-58, 0.9, 0.4)) + show(5, 38, foam(0, 2, 68)) + show(34, 90, foam(0, 2, 94)), { ease: 'linear' }) +
+      plip(110, 12, 20, 23.4) + plip(-80, 13, 20, 23.7) + splash(-6, 6, 34, 3, 7) + splash(-8, 12, 72, 30, 9) + splash(96, 12, 24, 45, 7) + splash(8, 12, 72, 88, 9) + bubbles(8, 8, 93, 30);
+  }, [[58, 9], [74, 7]]);
+  kind('sea-phantom', 'Ghost ship', 'Even a phantom has a timetable. This one has never once kept to it.', 'phantom', '', 'legendary', 32000, [-154, -168, 154, 36], function () {
     var hull = shape(DUSK, ['M', -80, -44, 'L', -52, -42, -46, -28, 48, -28, 62, -40, 92, -46, 'Q', 78, 0, 54, 16, 'L', -58, 16, 'Q', -76, -6, -80, -44, 'z']) + line(INK, 1.6, ['M', -70, -18, 'L', 72, -18, 'M', -65, -6, 'L', 66, -6]) + shape(INK, ['M', -30, -18, 'L', -14, -18, -18, -9, -23, -12, -27, -6, 'z']) + line(GHOST, 2, ['M', -77, -36, 'L', -54, -34]) +
       [-60, 10, 30, 50].map(function (x) { return lampAt(x, -23 + (x < 0 ? -9 : 0), 3.6); }).join('');
     function mast(x, h, w) { // a torn sail that fills and falls slack
@@ -5376,9 +5489,13 @@ var SEA = (function () {
     var stem = line(INK, 5, ['M', 86, -44, 'L', 118, -62]) + line(MUTED, 2, ['M', 86, -44, 'L', 118, -62]) + shape(GHOST, ['M', 114, -61, 'L', 40, -108, 66, -50, 78, -56, 84, -48, 'z']);
     var wheel = line(INK, 2, ['M', -72, -46, 'L', -72, -62]) + round(MUTED, -72, -62, 7);
     var fog = [[-96, 6, 17], [-62, 12, 21], [-22, 14, 19], [20, 14, 22], [62, 12, 20], [98, 6, 16]].map(function (q, i) { return put(q[0], q[1], move([[0, -7, 0], [50, 7, -3], [100, -7, 0]], '<ellipse rx="' + q[2] + '" ry="' + n1(q[2] * 0.55) + '" fill="' + PAPER + '" stroke="none" opacity=".8"/>', { ms: 3300, late: i * 0.37 })); }).join('');
-    var ship = stem + ghost(-32, -34, 0.2) + mast(-44, 96, 24) + mast(4, 126, 30) + put(4, 0, flag) + wheel + ghost(-60, -46, 0.6) + ghost(66, -44, 0) + hull;
-    return move([[0, -26], [100, 18]], above(move([[0, -10, 180, -24], [4, -10, 176, -24], [20, 0, -8, -9], [27, 0, 4, 3], [32, 0, 0, 0], [80, 0, 0, 0, 1, 1, 1], [97, 0, 150, 10, 1, 1, 0.5], [100]], sway(1.8, 3, 3200, ship)), 0, 14) + show(12, 96, fog, 8), { ease: 'linear' }) + splash(-22, 12, 46, 8, 9) + bubbles(14, 8, 93, 40);
-  });
+    var captain = above(put(34, -30, beat([[15.6, 0, 40, 0], [16.6, 0, -4, 0], [16.9, 0, 0, 0], [18.4, 0, 0, -6], [20, 0, 0, 6], [21.6, 0, 0, 0], [22.6, 0, 0, 0], [23.4, 0, 40, 0]], shape(PAPER, ['M', -12, 14, 'L', -12, -14, 'Q', -11, -30, 0, -30, 'Q', 11, -30, 12, -14, 'L', 12, 14, 'z']) + dot(-3, -18, 2.2) + dot(5, -18, 2.2) + line(INK, 2, ['M', -4, -10, 'Q', 1, -6, 7, -10]) + shape(INK, ['M', -18, -26, 'Q', -10, -30, -10, -36, 'Q', 0, -44, 10, -36, 'Q', 11, -30, 19, -26, 'Q', 0, -32, -18, -26, 'z']) + round(YELLOW, 0, -34, 2.4) + put(15, -25, move([[0, 0, 0, -26], [50, 0, 0, 26], [100, 0, 0, -26]], line(INK, 2, ['M', 0, 0, 'L', 0, 10]) + lampAt(0, 15, 5), { ms: 1500 })))), 0, -29);
+    var looper = beat([[9.8, -32, -34, 0, 1, 1, 0], [10.3, -32, -48, -20, 1, 1, 1], [11, -66, -96, -30, 1, 1, 1], [11.8, -34, -134, 20, 1, 1, 1], [12.5, 26, -140, 60, 1, 1, 1], [13.1, 44, -100, 160, 1, 1, 1], [13.7, 12, -74, 300, 1, 1, 1], [14.3, -32, -50, 360, 1, 1, 1], [14.7, -32, -34, 360, 1, 1, 0]], put(0, 0, ghost(0, 0, 0), ' scale(.9)'));
+    var through = above(toss([[19, -58, 26, 60], [20.8, 70, 26, -60]], 84, put(0, 0, minnow(GHOST), ' scale(-2 2)')), 0, 14) + plip(-56, 14, 12, 19.1) + plip(68, 14, 14, 20.6);
+    var ship = stem + ghost(-32, -34, 0.2) + mast(-44, 96, 24) + mast(4, 126, 30) + put(4, 0, flag) + wheel + ghost(-60, -46, 0.6) + ghost(66, -44, 0) + captain + looper + hull;
+    ship = beat([[13.9, 0, 0, 0, 1, 1, 1], [14.6, 0, 0, 0, 1, 1, 0.12], [15.1, 0, 0, 0, 1, 1, 0.12], [15.3, 0, 0, 0, 1, 1, 0.7], [15.4, 0, 0, 0, 1, 1, 0.2], [15.7, 0, 0, 0, 1, 1, 1]], ship);
+    return move([[0, -26], [100, 18]], above(move([[0, -10, 180, -24], [4, -10, 176, -24], [20, 0, -8, -9], [27, 0, 4, 3], [32, 0, 0, 0], [80, 0, 0, 0, 1, 1, 1], [97, 0, 150, 10, 1, 1, 0.5], [100]], sway(1.8, 3, 3200, ship)), 0, 14) + show(12, 96, fog, 8), { ease: 'linear' }) + through + splash(-22, 12, 46, 8, 9) + bubbles(14, 8, 93, 40);
+  }, [[60, 16]]);
   return KINDS;
 })();
 

@@ -10,9 +10,9 @@ import { PEEK } from '../peek.js?v=77';
 import { status } from '../scheduler.js?v=77';
 import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=77';
 import { C } from '../constants.js?v=77';
-import { pick, deal } from '../fx.js?v=77';
+import { pick, deal, spray } from '../fx.js?v=77';
 import { play } from '../sfx.js?v=77';
-import { start as startSea } from '../sea.js?v=77';
+import { start as startSea, under, spot, NAMES } from '../sea.js?v=77';
 import { streakChip, quillSheet } from '../quill.js?v=77';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
@@ -31,7 +31,7 @@ export function render(ctx) {
       <div id="waves"><i></i><i></i><i></i></div>
       <div class="world">${s.halves.map(h => pics({ halves: [h] }, 'floor') + pics({ halves: [h] }, 'base')).join('')}${layer('live')}<div id="sea"></div></div>
       <div class="wash"></div>
-      <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="sealit" class="nightimg"></div><div id="hits"></div></div>
+      <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="sealit" class="nightimg"></div><div id="hits"></div>${layer('spray')}</div>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
     </div>
     <div id="dock"><div id="upd" aria-live="polite"></div><div id="go"></div><div class="card" id="info" aria-live="polite" hidden></div></div>
@@ -42,7 +42,7 @@ export function mount(ctx) {
   map.addEventListener('scroll', () => { map.scrollLeft = 0; map.scrollTop = 0; }); // a focused hit target must not scroll the clipped map
   map.addEventListener('dragstart', e => e.preventDefault()); // a mouse must not pick a map picture up mid-drag
   const pts = new Map();
-  let g = null, dragged = false, rest, up = null;
+  let g = null, dragged = false, rest, up = null, sea = null; // sea: what was under the finger as it came down
   const local = (x, y) => { const r = map.getBoundingClientRect(); return [x - r.left - map.clientLeft - here.VW / 2, y - r.top - map.clientTop - here.VH * 0.52]; };
   const fingers = () => { const [a, b = a] = [...pts.values()]; return { c: local((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), d: Math.hypot(a[0] - b[0], a[1] - b[1]) }; };
   // each finger that lands or lifts restarts the gesture from where the map is, so the fingers still down keep their hold
@@ -52,7 +52,7 @@ export function mount(ctx) {
     ui.area = nearestArea(here.areas, here.ax, here.ay); // where the next visit starts
   };
   map.addEventListener('pointerdown', e => {
-    if (e.isPrimary) { pts.clear(); dragged = false; } // a first finger starts afresh, even if a lift was never reported
+    if (e.isPrimary) { pts.clear(); dragged = false; sea = under(e.clientX, e.clientY); } // a first finger starts afresh, even if a lift was never reported
     pts.set(e.pointerId, [e.clientX, e.clientY]); start();
     if (pts.size > 1) dragged = true; // a pinch is never a tap
   });
@@ -75,6 +75,7 @@ export function mount(ctx) {
     const at = up; up = null;
     if (dragged) { dragged = false; e.stopPropagation(); return; } // a drag is never a tap
     if (e.isTrusted && e.detail && tapSheep(ctx, ...at || [e.clientX, e.clientY])) { e.stopPropagation(); return; }
+    if (e.isTrusted && e.detail && tapSea(ctx, sea, ...at || [e.clientX, e.clientY])) { e.stopPropagation(); return; }
     // the browser can nudge a tap's click onto a neighbour's larger tap box, which zoomed out is a near miss; pick what is under the finger
     const t = at && e.isTrusted && document.elementFromPoint(...at);
     if (t && t !== e.target) { e.stopPropagation(); t.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
@@ -92,7 +93,7 @@ export function mount(ctx) {
   update(ctx);
   clearInterval(tick); // a minute timer, not animation frames: the light moves slowly and the battery lasts
   tick = setInterval(() => { const L = sky(); if (!L) clearInterval(tick); else if (L.phase !== ui.phase) update(ctx); }, 60000);
-  startSea(() => ({ halves: view(ctx).halves, box: open(map) }));
+  startSea(() => ({ halves: view(ctx).halves, box: open(map), words: () => met(ctx), kept: ctx.state.seaDue, keep: id => { if (ctx.state.seaDue !== id) { ctx.state.seaDue = id; ctx.save(); } } }));
 }
 function aim(map, at) {
   ui.at = at = shore(here.areas, at, here.VW, here.VH, here.vb); [here.ax, here.ay, here.z] = at;
@@ -119,9 +120,27 @@ function sky() {
   return L;
 }
 
+const drawn = (x, y) => document.elementFromPoint(x, y)?.closest('path[data-act], .hit span');
+const met = ({ state, data }) => ['mastered', 'learning'].flatMap(s => data.words.filter(w => status(state.words[w.w]) === s)).slice(0, 14).map(w => w.w);
+// was: the one it was on as it came down, which may have swum off since
+function tapSea(ctx, was, x, y) {
+  const hit = !drawn(x, y) && (was || under(x, y)); if (!hit) return false;
+  const w = document.getElementById('world').getBoundingClientRect(), fresh = !hit.spotted, first = spot(ctx.state, hit, ctx.today);
+  if (fresh) ctx.save();
+  play(first ? 'spot' : 'plop');
+  document.getElementById('spray').innerHTML = spray((x - w.left) / here.z, (y - w.top) / here.z, 1 / here.z, first);
+  document.querySelectorAll('.sea').forEach(s => { s.classList.remove('hop'); s.getBoundingClientRect(); s.classList.add('hop'); });
+  if (first) {
+    document.querySelectorAll('.find').forEach(e => e.remove());
+    const c = document.createElement('div'); c.className = 'card find'; c.setAttribute('role', 'status');
+    c.innerHTML = `<div class="grow"><div class="lbl s">New sighting</div><div style="font-size:20px;line-height:25px;font-weight:800">${esc(hit.k.name)}</div></div><span class="chip">${NAMES[hit.k.tier]}</span>`;
+    document.getElementById('app').appendChild(c); setTimeout(() => c.remove(), 3000);
+  }
+  return true;
+}
 // a sheep under the finger, or near enough to it, does something. What is drawn there of a building, sign, tag or fog has the tap instead
 function tapSheep(ctx, x, y) {
-  const s = view(ctx).halves[0], drawn = (x, y) => document.elementFromPoint(x, y)?.closest('path[data-act], .hit span');
+  const s = view(ctx).halves[0];
   if (!s.clock || drawn(x, y)) return false;
   const w = document.getElementById('world').getBoundingClientRect(), z = here.z, clock = s.clock(), near = Math.min(30, Math.max(12, 22 / z)); // in map pixels: 44 across on screen from the opening zoom up, and no more ground than that zoomed further out
   const off = f => Math.hypot(w.left + f.x * z - x, w.top + (f.y - 7) * z - y) / z;

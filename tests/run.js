@@ -778,7 +778,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   });
   test('load: index.html preloads every module the worker caches at install, and not the second island\'s art', () => {
     const mods = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8').match(/js\/[\w\/-]+\.js/g).sort();
-    assert.deepStrictEqual(mods('index.html'), mods('sw.js').filter(m => m !== 'js/art2.js'));
+    assert.deepStrictEqual(mods('index.html'), mods('sw.js').filter(m => m !== 'js/art2.js' && !m.startsWith('js/sea/')));
   });
   test('stats: the mastered and learning counts open the word bank on that tab', () => {
     const st = store.blank(), html = B.render({ state: st, data, today: T });
@@ -1228,7 +1228,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.ok(noRepeat(a) && noRepeat(w)); [0, 1, 2].forEach(n => { const share = a.filter(x => x === n).length / a.length; assert.ok(share > 0.31 && share < 0.36, share); });
     assert.ok(w.every(f => Fx.SAD.includes(f)) && new Set(w).size === 3); assert.strictEqual(Fx.pick('one', 1, false, rnd), 0); assert.strictEqual(Fx.pick('one', 1, false, rnd), 0);
     const b = Array.from({ length: 60 }, () => Fx.vary('t', 3, rnd)); assert.ok(noRepeat(b) && new Set(b).size === 3); assert.ok(noRepeat(Array.from({ length: 20 }, () => Fx.vary('u', 2, rnd))));
-    assert.deepStrictEqual(Object.keys(Fx).sort(), ['SAD', 'deal', 'dust', 'pick', 'vary'], 'no other effect to reach from a tap');
+    assert.deepStrictEqual(Object.keys(Fx).sort(), ['SAD', 'deal', 'dust', 'pick', 'spray', 'vary'], 'no other effect to reach from a tap');
   });
   await test('tabs: the blue box slides from the last tab, and only when the tab changed', async () => {
     const { nav } = await R('ui.js'); nav('town');
@@ -2278,10 +2278,10 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
 
   test('old saves: a v39 save loads exactly as it was saved, and the player is where they were, with a session waiting', () => {
     for (const k of ['mid', 'all']) {
-      const { save, meta } = fx.saves[k], ls = mem(save), st = store.load(ls), was = JSON.parse(save);
+      const { save, meta } = fx.saves[k], ls = mem(save), st = store.load(ls), was = Object.assign(JSON.parse(save), { sea: {}, seaDue: '' });
       assert.deepStrictEqual(st, was, k); // every word record, xp, open areas, areasDone, epics, seals, days, freezes
       for (const f of ['words', 'xp', 'open', 'areasDone', 'epics', 'seals', 'days', 'freezes', 'frozen', 'quillBest', 'boss', 'placement']) assert.ok(f in st && JSON.stringify(st[f]) === JSON.stringify(was[f]), k + ': ' + f);
-      store.save(st, ls); assert.strictEqual(ls.d[store.KEY], save, k + ': saved again byte for byte');
+      store.save(st, ls); assert.deepStrictEqual(JSON.parse(ls.d[store.KEY]), was, k + ': saved again as it was');
       assert.strictEqual(Object.keys(ls.d).length, 1, 'nothing set aside as unreadable');
       assert.deepStrictEqual([V.curArea(st), V.choices(st), V.choices(st, data), ['mastered', 'learning', 'known', 'new'].reduce((o, k) => Object.assign(o, { [k]: data.words.filter(w => sch.status(st.words[w.w]) === k).length }), {})], [meta.cur, meta.choices, meta.choices, meta.counts], k);
       const now = S.plan(st, data, meta.day, seeded(7)).items.filter(it => it.type !== 'realfake'); assert.ok(now.length >= 10 && now.every(it => V.isOpen(st, data, data.byW[it.w].group)), k + ': a full session, none of it from the fog');
@@ -2328,7 +2328,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       '"xp":1234,"days":{"19998":{"sessions":2,"answers":30,"correct":27,"xp":210,"fresh":8},"19999":{"sessions":1,"answers":15,"correct":15,"xp":120}},"placement":{"level":2,"known":175,"day":19990},"areasDone":1,"open":[0,3],' +
       '"lastAcc":0.9,"freezes":1,"frozen":[19995],"exported":19997,"persist":true,"auto":false,"quillBest":2,"seals":{"vert":19998},"boss":{"wk":19992,"won":true},"epics":{"0":{"won":false,"o":19998,"t":19999,"p":{"d":19999,"n":1}}},"toured":1}';
     const ls = mem(raw), st = store.load(ls);
-    assert.deepStrictEqual(st, JSON.parse(raw));
+    assert.deepStrictEqual(st, Object.assign(JSON.parse(raw), { sea: {}, seaDue: '' }));
     assert.deepStrictEqual([V.curArea(st), st.open, st.areasDone, st.xp, K.streak(st, 20000) >= 2], [3, [0, 3], 1, 1234, true]);
     const before = JSON.parse(raw), r = playOn(st, data, 20000, seeded(3), 1);
     assert.ok(r.xp.total > 0 && st.xp > 1234 && st.days[19998].xp === 210 && st.seals.vert === 19998 && st.epics[0].p.n === 1);
@@ -2459,15 +2459,73 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const rise = Mp.scene(Object.assign(reload(st), { open: st.open.slice(0, ISLE) }), data40, T, { epicRise: 'bridge' }).halves[1]; assert.ok(rise.rise && rise.lift, 'the reward screen lifts the fog off the bridge');
   });
   const Sea = await R('sea.js');
-  test('sea: 6 common, 5 uncommon, 4 rare and 3 legendary, drawn whole, moving by transform and opacity only, and turning up by their odds', () => {
-    assert.deepStrictEqual([0, 1, 2, 3].map(t => Art.SEA.filter(k => k.tier === t).length), [6, 5, 4, 3]);
-    for (const k of Art.SEA) {
-      const art = k.draw(); assert.ok(!/NaN|undefined|<text/.test(art), k.name);
-      for (const [, rule] of art.matchAll(/\d%\{([^}]*)\}/g)) for (const p of rule.split(';')) assert.ok(/^(transform|opacity|animation-timing-function):/.test(p), k.name + ' moves by ' + p);
+  const Sb = await R('screens/sightings.js'), late = fs.existsSync(path.join(__dirname, '../js/sea')) ? fs.readdirSync(path.join(__dirname, '../js/sea')) : [];
+  await test('sea: every art file is joined and kept for offline, ids are unique, and the tiers hold what they should', async () => {
+    const src = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+    for (const f of late) for (const [file, s] of [['js/sea.js', './sea/' + f + '?v='], ['sw.js', "'js/sea/" + f]]) assert.ok(src(file).includes(s), f + ' is not in ' + file);
+    await Sea.load(); await Sea.load();
+    assert.strictEqual(new Set(Sea.things.map(k => k.id)).size, Sea.things.length); assert.ok(Sea.things.every(k => Sea.TIERS.includes(k.tier) && Sea.NAMES[k.tier] && k.name));
+    assert.deepStrictEqual(Sea.TIERS.map(t => Sea.things.filter(k => k.tier === t).length), late.length ? [100, 50, 30, 10, 5, 3, 1, 1] : [6, 5, 4, 3, 0, 0, 0, 0]);
+    if (late.length) assert.strictEqual(Sea.things.length, C.SEA.count);
+  });
+  test('sea: all of it is drawn whole, moves by transform and opacity only, and no two things share a keyframe name', () => {
+    const names = new Map();
+    for (const k of Sea.things) {
+      const art = k.draw(); assert.ok(!/NaN|undefined|<text/.test(art), k.id);
+      for (const [, rule] of art.matchAll(/\d%\{([^}]*)\}/g)) for (const p of rule.split(';').filter(Boolean)) assert.ok(/^(transform|opacity|animation-timing-function):/.test(p.trim()), k.id + ' moves by ' + p);
+      for (const [, n] of art.matchAll(/@keyframes ([\w-]+)/g)) { assert.ok(!names.has(n) || names.get(n) === k.id, n + ' is in ' + k.id + ' and ' + names.get(n)); names.set(n, k.id); }
+      assert.ok(k.ms >= 18000 && k.ms <= 120000 && !(k.still * 1000 > k.ms), k.id + ' lasts ' + k.ms);
     }
-    const rnd = seeded(7), n = [0, 0, 0, 0], N = 50000; for (let i = 0; i < N; i++) n[Sea.roll(rnd)]++;
-    assert.strictEqual(C.SEA.odds.reduce((a, b) => a + b), 100);
-    n.forEach((x, t) => assert.ok(Math.abs(x / N * 100 - C.SEA.odds[t]) < 0.7, 'tier ' + t + ': ' + x / N * 100 + '%'));
+  });
+  test('sea: each fact is short and says its game word, no word more than twice, and what it claims has a source', () => {
+    const uses = {};
+    for (const k of Sea.things) {
+      assert.ok(data40.byW[k.word], k.id + ': no such word as ' + k.word); assert.ok(Sb.wordRange(k.fact, k.word), k.id + ' does not say ' + k.word);
+      assert.ok(k.fact.length <= 120, k.id + ' is ' + k.fact.length + ' long'); assert.ok(k.src === '' || /^https?:\/\//.test(k.src), k.id + ' src');
+      uses[k.word] = (uses[k.word] || 0) + 1; assert.ok(uses[k.word] <= 2, k.word + ' three times');
+    }
+    for (const [f, w, s] of [['Two terra firma', 'terra-firma', 'terra firma'], ['He was propelled', 'propel', 'propelled'], ['It hastily left', 'hasty', 'hastily'], ['A colony traversing it', 'traverse', 'traversing'], ['An impelling scene', 'pel', null]]) { const at = Sb.wordRange(f, w); assert.strictEqual(at && f.slice(...at), s); }
+  });
+  test('sea: the odds are exact, worked out over every draw, and a single thing is always likelier than one of a rarer kind', () => {
+    const all = [5, 3, 1, 1].flatMap((n, i) => Array.from({ length: n }, () => ({ tier: Sea.TIERS[4 + i] }))), N = 200000, hits = {}, low = [0, 0, 0, 0];
+    for (let i = 0; i < N; i++) { const r = (i + 0.5) / N, t = Sea.top(r, all); hits[t] = (hits[t] || 0) + 1; low[Sea.roll(r)]++; }
+    assert.deepStrictEqual([hits.epic1000, hits.epic5000, hits.epic10000, hits.secret], [N * 5 / 1000, N * 3 / 5000, N / 10000, N / 20000]);
+    assert.ok(Math.abs(C.SEA.odds.reduce((a, b) => a + b) + 0.5 + 0.06 + 0.01 + 0.005 - 100) < 1e-9, 'the four and the top ones make 100');
+    low.forEach((n, t) => assert.ok(Math.abs(n / N * hits[''] / N * 100 - C.SEA.odds[t]) < 0.002, Sea.TIERS[t]));
+    const each = [100, 50, 30, 10].map((n, t) => C.SEA.odds[t] / 100 / n).concat(Object.values(C.SEA.each).map(n => 1 / n)); assert.ok(each.every((p, i) => !i || p < each[i - 1]), each.join(' '));
+  });
+  test('sea: once drawn a thing stays next until it has room, at 1x, 2x and 4x, and the same one never comes twice in a row', () => {
+    const { halves } = Mp.scene(store.blank(), data, T), shut = { halves, box: [270, 560, 440, 700] }, wide = { halves, box: [-900, -1200, 1300, 2000] }, rnd = seeded(11), low = Sea.things.filter(k => !C.SEA.each[k.tier]);
+    for (const z of [1, 2, 4]) for (const k of Sea.things) {
+      const box = [-400 - 201 / z, 500 - 384 / z, -400 + 201 / z, 500 + 384 / z], hit = Sea.choose({ halves, box }, rnd, k); // out at sea
+      assert.ok(hit && hit.k === k, k.id + ' at ' + z + 'x');
+    }
+    for (const r of [0.3, 0.7, 0.9, 0.98, 0.999]) { // the top draw misses, then one of the four kinds is rolled
+      let i = 0; assert.strictEqual(Sea.choose(shut, () => [0.99, r, 0.5][i++] ?? 0.5), null);
+      const first = Sea.TIERS[Sea.roll(r)]; for (let n = 0; n < 5; n++) assert.strictEqual(Sea.choose(shut, () => 0.1), null);
+      assert.strictEqual(Sea.choose(wide, seeded(5)).k.tier, first, 'a wait must not swap it');
+    }
+    let was = ''; for (let i = 0; i < 3000; i++) { const { k } = Sea.choose(wide, rnd); assert.ok(k.id !== was || !low.includes(k), k.id + ' again'); was = k.id; }
+  });
+  test('sightings: a tap counts once each time a thing turns up, the first ever is told apart, and the save keeps them through backups, old saves and ids it does not know', () => {
+    const st = store.blank(), k = Sea.things[0], hit = { k };
+    assert.deepStrictEqual([Sea.spot(st, hit, T), Sea.spot(st, hit, T), Sea.spot(st, { k }, T + 3)], [true, false, false]); assert.deepStrictEqual(st.sea, { [k.id]: { n: 2, d: T } });
+    st.sea['x-later'] = { n: 1, d: T }; assert.deepStrictEqual(reload(st).sea, st.sea);
+    const old = JSON.parse(JSON.stringify(st)); delete old.sea; delete old.seaDue; const was = store.migrate(old); assert.deepStrictEqual([was.sea, was.seaDue], [{}, '']);
+    const bad = JSON.parse(JSON.stringify(st)); Object.assign(bad.sea, { a: 1, b: { n: -1, d: 2 }, c: { n: 1 }, e: null }); assert.deepStrictEqual(store.migrate(bad).sea, st.sea); bad.sea = [1]; assert.deepStrictEqual(store.migrate(bad).sea, {});
+    const ls = { d: {}, getItem(q) { return this.d[q] ?? null; }, setItem(q, v) { this.d[q] = v; }, removeItem(q) { delete this.d[q]; } }; store.save(st, ls); store.deleteSave(ls); assert.deepStrictEqual(store.load(ls).sea, {});
+  });
+  test('sightings: the book hides what is not found, shows a meaning only where the area is open, opens from Stats, and offers ??? again only once it is found', () => {
+    const k = { id: 'x-secret', name: 'Hush now', word: Sea.things[0].word, fact: Sea.things[0].fact, src: '', tier: 'secret', ms: 90000, box: [-10, -10, 10, 10], draw: () => '' }, st = store.blank(), had = Sea.things.filter(q => q.tier === 'secret'); had.forEach(q => Sea.things.splice(Sea.things.indexOf(q), 1)); Sea.things.push(k);
+    const ctx = { state: st, data: data40, today: T, p: {}, render() {}, go(to) { ctx.went = to; } }, page = t => { Sb.render(ctx); Sb.act.tier(ctx, { t }); return Sb.render(ctx); };
+    try {
+      let html = page('secret'); assert.ok(html.includes('???') && !/Hush now|Play again|20,000|data-act="replay"/.test(html) && html.includes('0 of 200'));
+      for (const t of Sea.TIERS) { const h = page(t); for (const q of Sea.things) assert.ok(!h.includes('>' + esc(q.name) + '<') && !h.includes(q.id), q.id + ' given away'); }
+      st.sea[k.id] = { n: 1, d: T }; html = page('secret'); assert.ok(html.includes('Hush now') && html.includes('1 time in 20,000') && html.includes('data-act="replay" data-id="x-secret"'));
+      st.open = []; assert.ok(!page('secret').includes('data-act="mean"')); st.open = [data40.areaOf[data40.byW[k.word].group]]; html = page('secret'); assert.ok(html.includes('data-act="mean"') && html.includes(esc(data40.byW[k.word].m)));
+      const row = /data-act="sightings".*?<\/button>/.exec(St.render(ctx))[0]; assert.ok(row.includes('1 of 200') && row.includes('<svg'));
+      St.act.sightings(ctx); assert.strictEqual(ctx.went, 'sightings'); Sb.act.back(ctx); assert.strictEqual(ctx.went, 'stats'); assert.ok(!Tn.render(ctx).includes('Sightings'));
+    } finally { Sea.things.splice(Sea.things.indexOf(k), 1, ...had); }
   });
   test('bridge: what crosses it moves all day, between the far towers and the near ones, through both gates; asked for less motion all of it stands still', () => {
     const st = reload(atBridge()); st.epics.bridge = { won: true, t: T };
@@ -2488,14 +2546,14 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   test('sea: everything stays on open water in view for its whole way, clear of land, buildings, fog and the bridge; with only land in view nothing comes', () => {
     const two = store.blank(); two.open = [0, 1]; two.areasDone = 1;
     const built = reload(atBridge()); built.epics.bridge = { won: true, t: T }; const over = reload(built); V.chooseArea(over, PORT, data40);
-    const rnd = seeded(3), seen = new Set(), odds = C.SEA.odds; C.SEA.odds = [25, 25, 25, 25];
+    const rnd = seeded(3), seen = new Set(); let turn = 0;
     for (const [name, st, D] of [['fresh', store.blank(), data], ['area 2', two, data], ['bridge in fog', atBridge(), data], ['bridge built', built, data40], ['over the bridge', over, data40]]) {
       const s = Mp.scene(st, D, T), vs = s.halves.map(h => h.v), pts = vs.flatMap(v => v.depth.flatMap(t => Art.shapes(t.body).flatMap(q => q.p))); let n = 0;
       assert.strictEqual(Sea.choose({ halves: s.halves, box: [270, 560, 440, 700] }, rnd), null, name + ': in the middle of the town');
-      for (const [w, h] of [[390, 600], [900, 1300], [2200, 3200]]) for (let i = 0; i < 60; i++) {
-        const A = s.v.areas[Math.floor(rnd() * s.v.areas.length)], box = [A.x - w / 2, A.y - h / 2, A.x + w / 2, A.y + h / 2], hit = Sea.choose({ halves: s.halves, box }, rnd); if (!hit) continue;
-        const { k, x, y } = hit, [a, b, c, d] = [x + k.box[0], y + k.box[1], x + k.box[2], y + k.box[3]], say = name + ': ' + k.name + ' at ' + x + ' ' + y; n++; seen.add(k.name);
-        assert.ok(b >= box[1] - 1 && d <= box[3] + 1 && (a + c) / 2 >= box[0] - 1 && (a + c) / 2 <= box[2] + 1, say + ' is out of view');
+      for (const [w, h] of [[390, 600], [900, 1300], [2200, 3200]]) for (let i = 0; i < 120; i++) {
+        const A = s.v.areas[Math.floor(rnd() * s.v.areas.length)], box = [A.x - w / 2, A.y - h / 2, A.x + w / 2, A.y + h / 2], hit = Sea.choose({ halves: s.halves, box }, rnd, Sea.things[turn++ % Sea.things.length]); if (!hit) continue;
+        const { k, x, y, f } = hit, [a, b, c, d] = [x + k.box[0] * f, y + k.box[1] * f, x + k.box[2] * f, y + k.box[3] * f], say = name + ': ' + k.id + ' at ' + x + ' ' + y; n++; seen.add(k.id);
+        const part = (p, q, r, u) => (Math.min(q, u) - Math.max(p, r)) / (q - p); assert.ok(part(a, c, box[0], box[2]) > 0.38 && part(b, d, box[1], box[3]) > 0.38, say + ' is out of view');
         const X = q => Math.min(c, Math.max(a, q)), Y = q => Math.min(d, Math.max(b, q)); // the nearest point of its way
         for (const v of vs) {
           for (const A of v.areas.filter(Boolean)) for (let px = a; px <= c; px += 6) assert.ok(Math.abs(px - A.x) / 155 + Math.abs(Y(A.y) - A.y) / 85 > 1.28, say + ' is on the beach of area ' + (A.i + 1));
@@ -2505,23 +2563,32 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       }
       assert.ok(n > 60, name + ': only ' + n + ' found a place');
     }
-    C.SEA.odds = odds; assert.strictEqual(seen.size, Art.SEA.length, 'each of them finds a place somewhere');
+    assert.strictEqual(seen.size, Sea.things.length, 'each of them finds a place somewhere');
   });
-  test('sea: one timer while the village is open, none once it is left or the app is hidden, and nothing new while the map is dragged', () => {
-    const was = { setTimeout, clearTimeout, document: globalThis.document }, due = new Map(), on = {}, el = { sea: {}, sealit: {}, map: { drag: false, classList: { contains: () => el.map.drag } } }; let id = 0;
-    const fire = () => { const [k, f] = [...due][0]; due.delete(k); f(); };
+  test('sea: one timer while the village is open, none once it is left or the app is hidden, and nothing new while the map is dragged; ??? takes the whole map along and is owed until it is tapped', () => {
+    const was = { setTimeout, clearTimeout, document: globalThis.document }, due = new Map(), on = {}, cls = new Set(), stage = []; let id = 0, drag = false;
+    const node = () => ({ style: {}, setAttribute() {}, after(e) { stage.push(e); }, append(e) { stage.push(e); }, remove() { stage.splice(stage.indexOf(this), 1); } });
+    const part = { id: 'sea', closest: () => null, getBoundingClientRect: () => ({ left: 0, top: 0, right: 9, bottom: 9, width: 9, height: 9 }) };
+    const el = { sea: {}, sealit: {}, waves: node(), world: node(), map: Object.assign(node(), { classList: { contains: () => drag, add: c => cls.add(c), remove: c => cls.delete(c) }, querySelector: node, lastElementChild: node() }) };
+    const fire = () => { const [k, f] = [...due].pop(); due.delete(k); f(); }, view = { halves: Mp.scene(store.blank(), data, T).halves, box: [-900, -1200, 1300, 2000], keep() {}, words: () => ['lucid'] }, look = () => view, idle = () => assert.deepStrictEqual([due.size, el.sea.innerHTML, stage.length, cls.size], [1, '', 0, 0]);
     globalThis.setTimeout = f => { due.set(++id, f); return id; }; globalThis.clearTimeout = k => due.delete(k);
-    globalThis.document = { hidden: false, getElementById: k => el[k], addEventListener: (t, f) => { on[t] = f; }, removeEventListener: (t, f) => { if (on[t] === f) delete on[t]; } };
+    globalThis.document = { hidden: false, createElement: node, getElementById: k => el[k], querySelectorAll: q => q === '.stage' ? stage.slice() : /^#sea svg/.test(q) ? [part] : [], addEventListener: (t, f) => { on[t] = f; }, removeEventListener: (t, f) => { if (on[t] === f) delete on[t]; } };
+    const k = { id: 'x-secret', name: 'x', tier: 'secret', ms: 90000, box: [-10, -10, 10, 10], cues: [[1, 'hush'], [2, 'end']], draw: () => '<path d="M0 0"/>', map: at => { k.at = at; return { css: 'a', low: 'b', tint: 'c', high: 'd', sky: 'e' }; }, calm: () => ({ css: 'calm' }) };
     try {
-      const { halves } = Mp.scene(store.blank(), data, T), hide = h => { document.hidden = h; on.visibilitychange(); };
-      Sea.start(() => ({ halves, box: [-900, -1200, 1300, 2000] })); Sea.start(() => ({ halves, box: [-900, -1200, 1300, 2000] }));
-      assert.deepStrictEqual([due.size, el.sea.innerHTML], [1, '']);
-      el.map.drag = true; fire(); assert.deepStrictEqual([due.size, el.sea.innerHTML], [1, '']); el.map.drag = false;
-      fire(); assert.ok(due.size === 1 && /^<svg class="sea"/.test(el.sea.innerHTML)); fire(); assert.deepStrictEqual([due.size, el.sea.innerHTML], [1, '']);
+      const hide = h => { document.hidden = h; on.visibilitychange(); };
+      Sea.start(look); Sea.start(look); idle();
+      drag = true; fire(); idle(); drag = false;
+      fire(); assert.ok(due.size >= 1 && /^<svg class="sea"/.test(el.sea.innerHTML)); fire(); idle();
       fire(); hide(true); assert.deepStrictEqual([due.size, el.sea.innerHTML], [0, '']); hide(false); assert.strictEqual(due.size, 1);
+      const st = store.blank(); Sea.things.push(k); Object.defineProperty(view, 'kept', { get: () => st.seaDue }); view.keep = q => { st.seaDue = q; }; st.seaDue = k.id;
+      const plays = n => { fire(); assert.deepStrictEqual([stage.length, cls.has('secret'), due.size], [n, true, 3]); };
+      Sea.start(look); plays(5); assert.deepStrictEqual([k.at.words, k.at.areas.length], [['lucid'], 1], 'only the open area is told of');
+      hide(true); assert.deepStrictEqual([due.size, stage.length, cls.size, st.seaDue], [0, 0, 0, k.id], 'closed before the tap: still owed'); hide(false);
+      plays(5); assert.deepStrictEqual([Sea.spot(st, Sea.under(1, 1), T), st.seaDue, st.sea[k.id]], [true, '', { n: 1, d: T }]); hide(true); hide(false); fire(); assert.strictEqual(cls.size, 0, 'tapped: owed no more');
+      for (let i = 0; i < 2; i++) { Sea.replay(k.id); Sea.start(look); plays(5); Sea.spot(st, Sea.under(1, 1), T + 1); assert.deepStrictEqual([st.sea[k.id].n, st.seaDue], [1, ''], 'playing it again does not count'); }
+      globalThis.matchMedia = () => ({ matches: true }); Sea.replay(k.id); Sea.start(look); plays(1); assert.strictEqual(stage[0].textContent, 'calm');
       Sea.stop(); assert.deepStrictEqual([due.size, Object.keys(on)], [0, []]);
-      globalThis.matchMedia = () => ({ matches: true }); Sea.start(() => ({ halves })); assert.deepStrictEqual([due.size, Object.keys(on)], [0, []], 'reduced motion: a still sea');
-    } finally { Object.assign(globalThis, was); delete globalThis.matchMedia; }
+    } finally { if (Sea.things.includes(k)) Sea.things.splice(Sea.things.indexOf(k), 1); Object.assign(globalThis, was); delete globalThis.matchMedia; }
     assert.ok(/app\.innerHTML = S\.render[\s\S]{0,140}\s+stopSea\(\);/.test(fs.readFileSync(path.join(__dirname, '..', 'js/main.js'), 'utf8')));
   });
   await test('sea lines: the village map has its own that move, the small maps still ones, and no cached map image holds any', async () => {

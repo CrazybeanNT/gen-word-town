@@ -6,7 +6,7 @@ const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'fonts
   'data/words.json', 'data/groups.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
   'js/guard.js', 'js/main.js', 'js/art.js', 'js/audio.js', 'js/sfx.js', 'js/fx.js', 'js/constants.js', 'js/data.js', 'js/days.js', 'js/map.js', 'js/peek.js', 'js/placement.js', 'js/scheduler.js', 'js/sea.js',
   'js/session.js', 'js/update.js', 'js/store.js', 'js/streak.js', 'js/ui.js', 'js/village.js', 'js/xp.js', 'js/quill.js', 'js/seals.js', 'js/boss.js', 'js/epic.js', 'js/vendor/femto-fsrs.js',
-  'js/screens/bank.js', 'js/screens/collection.js', 'js/screens/placement.js', 'js/screens/play.js', 'js/screens/reward.js', 'js/screens/stats.js', 'js/screens/town.js'];
+  'js/screens/bank.js', 'js/screens/collection.js', 'js/screens/placement.js', 'js/screens/play.js', 'js/screens/reward.js', 'js/screens/sightings.js', 'js/screens/stats.js', 'js/screens/town.js'];
 // the far side's files, areas 21 to 40: cached the first time they are fetched, and kept by an update once a cache holds them
 const FAR = ['data/words-b.json', 'data/groups-b.json', 'js/art2.js'];
 // Safari kills the old worker's unfinished requests when a new one takes over, which left a loading page blank. So a new

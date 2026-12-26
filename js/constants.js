@@ -21,7 +21,7 @@ export const C = {
   SEAL_XP: 50, // one-time bonus for a root seal (every word in a family mastered)
   ROOT_CHIP: 'after', // a Root question's root chip ("greg · flock"): 'before' shows it with the clue; 'after' shows only the clue and puts the chip on the answer card, so letters can't be matched
   QUILL_KEEP_BEST: false, // false: the streak quill drops back when the streak resets; true: it keeps the best level reached
-  SEA: { odds: [70, 22, 7, 1], pause: [6, 14] }, // what turns up on the open water: how often common, uncommon, rare and legendary (percent), and the seconds of empty sea before the next
+  SEA: { each: { epic1000: 1000, epic5000: 5000, epic10000: 10000, secret: 20000 }, count: 200, odds: [62.995, 24, 10.43, 2], pause: [6, 14] }, // what turns up on the open water: every single epic comes 1 time in this many, drawn first; all other times are shared between common, uncommon, rare and legendary by odds; then the seconds of empty sea before the next
   BACKUP_EVERY_DAYS: 7, // the village nudges an export once the last one (or the first day) is older than this
   PLACEMENT: { items: 40, fakeEvery: 7, startLvl: 3, passAcc: 0.7, minItems: 3, guessFakes: 0.5 }
 };

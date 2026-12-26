@@ -20,9 +20,10 @@ import * as stats from './screens/stats.js?v=77';
 import * as play from './screens/play.js?v=77';
 import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=77';
 import * as collection from './screens/collection.js?v=77';
+import * as sightings from './screens/sightings.js?v=77';
 import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=77';
 
-const SCREENS = { quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, placeIntro, place, placeDone };
+const SCREENS = { quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, sightings, placeIntro, place, placeDone };
 const app = document.getElementById('app');
 const getJson = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 let far; // the far side's words, families and art: asked for once, shortly before the bridge can be built

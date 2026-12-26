@@ -1,0 +1,58 @@
+import { esc, ic } from '../ui.js?v=77';
+import { dm } from './stats.js?v=77';
+import { still } from '../map.js?v=77';
+import { isOpen } from '../village.js?v=77';
+import { TIERS, NAMES, things, load, picture, freeze, replay } from '../sea.js?v=77';
+import { C } from '../constants.js?v=77';
+const ui = { tier: 'common', p: null };
+let io;
+const seen = (state, t) => things.filter(k => k.tier === t && state.sea[k.id]).sort((a, b) => state.sea[a.id].d - state.sea[b.id].d);
+const count = t => things.filter(k => k.tier === t).length;
+const date = d => dm(d) + ' ' + new Date(d * 864e5).getUTCFullYear();
+export function wordRange(fact, word) {
+  const w = word.toLowerCase().replace(/-/g, '[- ]'), end = w[w.length - 1], m = new RegExp('\\b(?:' + [w + '(?:s|es|d|ed|r|ing|ly|n?ess)?', w.replace(/e$/, '') + '(?:ing|ed|es|y)', w.replace(/y$/, 'i') + '(?:es|ed|ly|er|est|ness)', w + end + '(?:ed|ing)', w.replace(/le$/, 'ly')].join('|') + ')\\b', 'i').exec(fact);
+  return m && [m.index, m.index + m[0].length];
+}
+function fact(ctx, k) {
+  const at = k.word && wordRange(k.fact, k.word), w = ctx.data.byW[k.word]; if (!at) return esc(k.fact);
+  const s = esc(k.fact.slice(...at)), open = w && isOpen(ctx.state, ctx.data, w.group);
+  return esc(k.fact.slice(0, at[0])) + (open ? `<button class="hi mean" data-act="mean" aria-expanded="false">${s}</button>` : s) + esc(k.fact.slice(at[1]))
+    + (open ? `<div class="muted" hidden style="padding-top:3px">${esc(k.word)} · ${esc(w.m)}</div>` : '');
+}
+export function render(ctx) {
+  const { state } = ctx;
+  if (ui.p !== ctx.p) Object.assign(ui, { p: ctx.p, tier: 'common' }); // each visit opens on the first
+  const got = seen(state, ui.tier), of = count(ui.tier), each = C.SEA.each[ui.tier];
+  const card = k => { const r = state.sea[k.id]; return `<div class="card"><div class="water" data-id="${k.id}"></div><div class="pad" style="padding-top:8px">
+      <div style="font-size:19px;line-height:24px;font-weight:800">${esc(k.name)}</div>
+      <div style="font-size:15px;line-height:20px;font-weight:600">${fact(ctx, k)}</div>
+      <div class="muted" style="font-size:13px;line-height:18px;font-weight:700;padding-top:3px">Seen ${esc(r.n)} time${r.n === 1 ? '' : 's'} · first on ${date(r.d)}</div>${k.tier === 'secret' ? `<button class="btn big blue" style="margin:10px 0 4px" data-act="replay" data-id="${k.id}">Play again</button>` : ''}</div></div>`; };
+  return `<div class="scr g14 scroll">
+    <div class="row"><button class="btn sq" data-act="back" aria-label="Back">${ic('back')}</button><h1 class="grow" style="font-size:26px;line-height:32px;font-weight:800">Sightings</h1><span class="chip">${TIERS.reduce((n, t) => n + seen(state, t).length, 0)} of ${C.SEA.count}</span></div>
+    <div class="tiers">${TIERS.filter(count).map(t => `<button class="btn${t === ui.tier ? ' on blue' : ''}" data-act="tier" data-t="${t}" aria-pressed="${t === ui.tier}">${NAMES[t]}<span>${seen(state, t).length} of ${count(t)}</span></button>`).join('')}</div>
+    ${each && (ui.tier !== 'secret' || got.length) ? `<div style="font-size:15px;line-height:20px;font-weight:700">Each one turns up 1 time in ${each.toLocaleString('en')}</div>` : ''}
+    ${got.length ? '' : '<div class="muted" style="font-size:15px;line-height:20px;font-weight:600">Tap things out on the sea to add them here.</div>'}
+    ${got.map(card).join('')}
+    ${of > got.length ? `<div class="slots pb4">${`<div role="img" aria-label="${NAMES[ui.tier]}, not seen yet">${NAMES[ui.tier]}</div>`.repeat(of - got.length)}</div>` : ''}</div>`;
+}
+// from: how far in it starts, so a card never scrolls in empty
+function live(el, from) {
+  if (!el.isConnected) return;
+  const k = things.find(k => k.id === el.dataset.id), rest = still(); el.innerHTML = picture(k);
+  if (el.getAnimations) for (const a of el.getAnimations({ subtree: true })) { if (from) a.currentTime = from * k.ms; }
+  if (rest) freeze(el, k);
+  if (!rest) el.timer = setTimeout(live, k.ms * (1 - from) + 900, el, 0);
+}
+export function mount(ctx, app) {
+  if (io) io.disconnect();
+  // only what is on the screen is drawn: a full book has 200 of them
+  io = new IntersectionObserver(es => es.forEach(({ target: el, isIntersecting: on }) => { clearTimeout(el.timer); if (on) live(el, 0.4); else el.innerHTML = ''; }), { rootMargin: '60px' });
+  app.querySelectorAll('.water').forEach(el => io.observe(el));
+  const n = things.length; load().then(() => { if (things.length > n && ctx.screen === 'sightings') ctx.render(); });
+}
+export const act = {
+  back: ctx => ctx.go('stats'),
+  mean: (ctx, d, el) => { const m = el.nextElementSibling; m.hidden = !m.hidden; el.setAttribute('aria-expanded', !m.hidden); } , // in place, so the page keeps its scroll
+  replay: (ctx, d) => { replay(d.id); ctx.go('town'); },
+  tier: (ctx, d) => { ui.tier = d.t; ctx.render(); }
+};

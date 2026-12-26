@@ -7,7 +7,7 @@ import { fmt, titleAt, titleName, titleSoft } from '../xp.js?v=77';
 import { migrate, blank, parseSave } from '../store.js?v=77';
 import { isOn, setOn, play } from '../sfx.js?v=77';
 import { openTab } from './bank.js?v=77';
-import { APP_VERSION } from '../constants.js?v=77';
+import { APP_VERSION, C } from '../constants.js?v=77';
 const ui = { del: 0 }; // 1: asked once, 2: asked twice
 // words mastered on each of the 7 days up to today (or an earlier day); before: the 7 days before that; from: the first day played
 export function masteredWeek(state, data, today) {
@@ -17,7 +17,7 @@ export function masteredWeek(state, data, today) {
 }
 export const dueTomorrow = (state, data, today) => data.words.filter(w => { const r = state.words[w.w]; return r && r.seen && r.due <= today + 1 && isOpen(state, data, w.group); }).length;
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const dm = d => new Date(d * 864e5).getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][new Date(d * 864e5).getUTCMonth()];
+export const dm = d => new Date(d * 864e5).getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][new Date(d * 864e5).getUTCMonth()];
 // one page per 7 days back to the first day played; reversed, so it opens on the newest and older weeks sit to the left
 function weeks(state, data, today) {
   const n = Math.floor((today - masteredWeek(state, data, today).from) / 7) + 1, arrow = (k, l, off) => `<button class="btn sq" data-act="week" data-k="${k}" aria-label="${l}"${off ? ' disabled' : ''}>${ic('back')}</button>`;
@@ -42,6 +42,7 @@ export function render(ctx) {
     <h1 lang="en" style="font-size:${fit(title.split(/[ \u00AD-]/).sort((a, b) => b.length - a.length)[0], 26, 300)}px;line-height:1.2;font-weight:800;overflow-wrap:anywhere">${esc(title)}</h1>${data.stub ? '<span class="chip" style="align-self:flex-start;background:var(--wrong);color:var(--paper)">Stub word data</span>' : ''}
     <div class="grid2" style="gap:10px">${tile(streak(state, today), 'day streak')}${tile(answers ? Math.round(correct / answers * 100) + '%' : '–', 'accuracy')}${tile(fmt(state.xp), 'total XP')}${tile(state.freezes, 'streak freeze' + (state.freezes === 1 ? '' : 's'))}${tile(n('mastered'), 'mastered', 'mastered')}${tile(n('learning'), 'learning', 'learning')}</div>
     <button class="card pad row" data-act="seals" style="flex-shrink:0;text-align:left"><span class="grow" style="font-size:17px;line-height:22px;font-weight:800">Quills and root seals</span><span class="chip">${data.groups.filter(g => state.seals[g.id]).length} of ${data.groups.length}</span></button>
+    <button class="card pad row" data-act="sightings" style="flex-shrink:0;text-align:left">${ic('scope', 26)}<span class="grow" style="font-size:17px;line-height:22px;font-weight:800">Sightings</span><span class="chip">${Object.keys(state.sea).length} of ${C.SEA.count}</span></button>
     <div class="card pad" style="display:flex;flex-direction:column;gap:10px;flex-shrink:0">
       ${weeks(state, data, today)}
       <div style="font-size:15px;line-height:20px;font-weight:700">${due} review${due === 1 ? '' : 's'} due tomorrow</div>
@@ -83,6 +84,7 @@ const ask = (ctx, step) => { ui.del = step; ctx.render(); document.getElementByI
 export const act = {
   export: exportSave,
   seals: ctx => ctx.go('collection'),
+  sightings: ctx => ctx.go('sightings'),
   week: (ctx, d) => { const el = document.getElementById('weeks'); el.scrollBy({ left: d.k * (el.clientWidth + 16), behavior: 'smooth' }); },
   bank: (ctx, d) => { openTab(d.t); ctx.go('bank'); },
   check: async (ctx, d, el) => { el.disabled = true; const v = await ctx.checkUpdate(); el.disabled = false; if (v !== null && !ctx.update) ctx.toast('This is the latest version'); },
