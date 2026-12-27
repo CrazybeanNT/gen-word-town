@@ -384,9 +384,8 @@ var ENVS = (function () {
         return s;
       },
       ground: function (c, a, nb, ship) {
-        var P = plan(nb), dp = diamond(c), s = '<clipPath id="ev' + a + '"><path d="' + dp + '"/></clipPath><g clip-path="url(#ev' + a + ')">', sk = '', i;
-        s += '<path d="' + dp + '" fill="' + o.ground + '" stroke="none"/>';
-        for (i = 0; i < 46; i++) { var q = sp(c, (hash(i, a + 31) - 0.5) * STEP, (hash(a + 37, i) - 0.5) * STEP), r = 1.5 + hash(i, a + 41) * 2; sk += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }
+        var P = plan(nb), dp = diamond(c), s = '<clipPath id="ev' + a + '"><path d="' + dp + '"/></clipPath><path d="' + plot(c, nb) + '" fill="' + o.ground + '" stroke="none"/><g clip-path="url(#ev' + a + ')">', sk = '', i;
+        for (i = 0; i < 46; i++) { var q = sp(c, (hash(i, a + 31) - 0.5) * 2.1, (hash(a + 37, i) - 0.5) * 2.1), r = 1.5 + hash(i, a + 41) * 2; sk += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }
         s += '<path d="' + sk + '" fill="' + o.speck + '" stroke="none"/>' + mix(c, a, nb, P.ends);
         var ms = P.lines.map(function (l) { return path(c, l, o.sharp); }), m = ms.join(''), hub = o.hub && (o.hub[4] ? o.hub[4](c) : oval(c, o.hub));
         var ss = P.spurs.filter(function (q) { return !q.stones; }), n = Math.max.apply(null, [o.layers.length].concat(ss.map(function (q) { return q.layers.length; })));

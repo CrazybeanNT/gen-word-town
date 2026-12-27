@@ -386,15 +386,15 @@ function boat(g, sail) { add(g, DIRT, pg(g, [-12, -3, 12, -3, 8, 3, -8, 3])); ln
 var SIDES = { 'u-': [-1, -1, 0, -1], 'u+': [1, 1, 0, 1], 'v-': [1, -1, 1, -1], 'v+': [-1, 1, 1, 1] };
 function edgeUV(s, t, d) { var S = SIDES[s]; return S[2] ? [t, S[3] * d] : [S[3] * d, t]; } // d along the side's axis, t along its edge
 function uvPx(c, q) { return [c[0] + (q[0] - q[1]) * DX, c[1] + (q[0] + q[1]) * DY]; }
-// a link is an area's own line stroked again over the border road, inside a window cut square to the border: it meets what lies under it exactly,
+// a link is an area's own line stroked again over the border, inside a window cut square to the border: it meets what lies under it exactly,
 // whatever its curve, width or dashes. e: how far inside the border, in plots (negative: beyond it)
-var RIM = 0.067, ROADH = 0.1, SHORE = 0.335; // out from the border: where the road's dirt ends, where its ink ends, where the beach ends
+var ROADH = 0.1, SHORE = 0.335; // out from the border: how far in a verge goes, where the beach ends
 function halfT(w) { return w / 2 / 0.843 / 70.7; } // how far half a stroke reaches along the border it crosses
-function crossing(c, id, s, e, st, d, ml) { // ml: the neighbour's path that this one runs straight into, with no road between (its widths), if any
+function crossing(c, id, s, e, st, d, ml) { // ml: the neighbour's path that this one runs straight into (its widths), if any
   var L = e.layers, w = L[0][1], hw = halfT(w) + 0.08, all = L.concat(e.flow || []), out = '', n = 0;
-  var IN = ROADH + 0.025; // a window reaches in only as far as the road does, so nothing is drawn twice where it shows
+  var IN = ROADH + 0.025; // a window reaches in only as far as a verge does, so nothing is drawn twice where it shows
   function pt(t, d) { var p = uvPx(c, edgeUV(s, t, 1.25 - d)); return n1(p[0]) + ' ' + n1(p[1]); }
-  function part(e0, e1, layers, both) { // both: the outer end is stepped as well, where it lies on another area's line and not under a road
+  function part(e0, e1, layers, both) { // both: the outer end is stepped as well, where it lies on another area's line
     layers.forEach(function (l, j) { // each layer reaches in a little further than the one under it, so no soft edge of a lower one shows through an upper one
       var k = id + '_' + n++, e2 = e1 + j * 0.012;
       var e3 = e0 - (both ? j * 0.012 : 0);
@@ -408,11 +408,11 @@ function crossing(c, id, s, e, st, d, ml) { // ml: the neighbour's path that thi
     part(-PIER, IN, all); across(-PIER + 0.017);
     [-1, 0, 1].forEach(function (k) { var p = uvPx(c, edgeUV(s, e.t + k * halfT(w - 2), 1.25 + PIER - 0.017)); out += '<path d="M' + n1(p[0]) + ' ' + n1(p[1]) + 'v7"/>'; });
   } else if (st === 'sea' && e.mouth) {
-    var m = e.water === 'lava' ? -0.13 : 0; // a river meets the sea under its bridge; lava runs on over the road, then cools to a crust
+    var m = e.water === 'lava' ? -0.13 : 0; // a river meets the sea under its bridge; lava runs on over the turf, then cools to a crust
     part(m, IN, all); part(-SHORE + 0.025, m, [[INK, w]]); part(e.water === 'lava' ? -SHORE + 0.04 : -SHORE - 0.02, m, [[e.water === 'lava' ? L[1][0] : WATER, w - 4]]); // the crust stops at the shoreline; water opens it
     if (e.water === 'lava') { across(m); var q = uvPx(c, edgeUV(s, e.t, 1.25 + SHORE + 0.035)); out += '<path d="' + CI(n1(q[0] - 6), n1(q[1] - 8), 5) + CI(n1(q[0] + 4), n1(q[1] - 13), 6) + CI(n1(q[0] - 1), n1(q[1] - 21), 4) + '" fill="' + PAPER + '" stroke-width="1.5"/>'; } // and steams
   } else if (e.water) part(0, IN, all); // a liquid runs to the border, where its neighbour's takes over
-  else if (ml && w >= ml.W) part(-0.02, IN, all, 1); // no road here: the wider path is laid a little over the border, so the two leave no seam
+  else if (ml && w >= ml.W) part(-0.02, IN, all, 1); // the wider path is laid a little over the border, so the two leave no seam
   else if (ml) { // the narrower one widens to meet it
     var S = SIDES[s], len = Math.min(0.32, Math.max(0.16, (ml.W - w) / 2 / 59.6 * 1.3)), tc = e.t, k, P = e.l || [];
     for (k = 0; k < P.length - 1; k++) { // where its own line is, that far in
@@ -424,7 +424,13 @@ function crossing(c, id, s, e, st, d, ml) { // ml: the neighbour's path that thi
     });
     part(0, len + 0.02, all.slice(2));
   }
-  else part(RIM, IN, all.slice(1)); // dry ground opens onto the road: only the road's inner rim is covered
+  else if (st === 'sea' && e.coast) { part(-0.12, IN, all); across(-0.12); } // over the turf to its jetty
+  else { // a dry line that nothing goes on from stops at the grass: laid boards or stones square, bare ground worn away
+    var laid = L.some(function (l) { return /dash/.test(l[2]); }), end = pt(e.t + hw, 0.05), z, m = 2 * Math.ceil(hw / 0.08), D = function (z) { return laid ? 0.05 : 0.05 + 0.1 * hash(z + 9, w); };
+    for (z = m; z > -m; z--) end += 'Q' + pt(e.t + hw * z / m, D(z)) + ' ' + pt(e.t + hw * (z - 0.5) / m, (D(z) + D(z - 1)) / 2);
+    out += '<path id="' + id + '_f" d="M' + pt(e.t - hw, -0.04) + 'L' + pt(e.t + hw, -0.04) + 'L' + end + 'z" fill="' + GRASS + '" stroke="none"/>';
+    if (laid) across(0.05);
+  }
   return out;
 }
 var PIER = 0.6, OPP = { 'u-': 'u+', 'u+': 'u-', 'v-': 'v+', 'v+': 'v-' };
@@ -583,21 +589,33 @@ function digits(t, x, y, fs, k) { // centred on x with its baseline at y there, 
 }
 var FS = 9.5, CAP = 0.7; // the number on a sign: its size, and a digit's height in ems
 // none where a fog cloud in front would cover it; moved: {key: [dx, dy]}
-// neighbours with no road between them: their paths meet and their ground runs together (pairs of area numbers, lower first)
-// the ground of two melded areas along their shared side: a wavy edge with no ink, flat to nothing at the path and at the corners
-function meldEdge(c, s, own, other, gap) {
-  var out = '', sg, t, k, a, b, w, d0 = STEP / 2;
-  function px(t, d) { var p = uvPx(c, edgeUV(s, t, d)); return n1(p[0]) + ' ' + n1(p[1]); }
-  for (sg = -1; sg <= 1; sg += 2) {
-    a = ''; b = '';
-    for (k = 0; k <= 40; k++) {
-      t = gap + (1.1 - gap) * k / 40; w = (0.075 * Math.sin(t * 8.3 + sg) + 0.04 * Math.sin(t * 19 + 2 * sg)) * Math.min(1, (t - gap) / 0.15, (1.1 - t) / 0.15);
-      a += 'L' + px(sg * t, d0 + w); b = 'L' + px(sg * t, d0 + w) + b;
-    }
-    out += '<path d="M' + px(sg * gap, d0 - 0.13) + a + 'L' + px(sg * 1.1, d0 - 0.13) + 'z" fill="' + own + '" stroke="none"/>' +
-      '<path d="M' + px(sg * 1.1, d0 + 0.13) + b + 'L' + px(sg * gap, d0 + 0.13) + 'z" fill="' + other + '" stroke="none"/>';
+// a closed line round corners p (clockwise), off(edge, x, y) px out from each edge, its corners rounded
+function ragged(p, off) {
+  var q = [], n = p.length, m = function (a, b) { return n1((a[0] + b[0]) / 2) + ' ' + n1((a[1] + b[1]) / 2); };
+  function cut(k, d) { // how much of the edges at a corner to leave out: up to where the two lines cross, and a little more
+    var a = p[(k + n - 1) % n], b = p[k % n], c = p[(k + 1) % n], X = b[0] - a[0], Y = b[1] - a[1], Z = c[0] - b[0], W = c[1] - b[1], t = Math.atan2(X * W - Y * Z, X * Z + Y * W);
+    return 9 + 12 * hash(b[0], b[1]) + Math.max(0, -d * Math.tan(t / 2));
   }
-  return out;
+  p.forEach(function (a, k) {
+    var b = p[(k + 1) % n], L = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (b[0] - a[0]) / L, y = (b[1] - a[1]) / L, d = off(k, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2), s0 = cut(k, d), s1 = L - cut(k + 1, d), N = Math.round((s1 - s0) / 12), i;
+    var o = p[(k + n - 1) % n], M = Math.hypot(a[0] - o[0], a[1] - o[1]), X0 = y + (a[1] - o[1]) / M, Y0 = -x - (a[0] - o[0]) / M, R = Math.hypot(X0, Y0);
+    if (d > 0 && (a[0] - o[0]) * y - (a[1] - o[1]) * x > 0) q.push([a[0] + X0 / R * d * 0.8, a[1] + Y0 / R * d * 0.8]); // the tip of a cape
+    for (i = 0; i <= N; i++) { var s = s0 + (s1 - s0) * i / N, X = a[0] + x * s, Y = a[1] + y * s; d = off(k, X, Y); q.push([X + y * d, Y - x * d]); }
+  });
+  return 'M' + m(q[q.length - 1], q[0]) + q.map(function (a, k) { return 'Q' + n1(a[0]) + ' ' + n1(a[1]) + ' ' + m(a, q[(k + 1) % q.length]); }).join('') + 'z';
+}
+function rough(x, y, k) { x = Math.round(x); y = Math.round(y); return 0.6 * hash(x + k, y) + 0.4 * (0.5 + 0.5 * Math.sin(x / 13 + y / 9 + k)); } // 0 to 1
+var ROUND = ['v-', 'u+', 'v+', 'u-']; // an area's sides, clockwise from its top corner
+function diaPts(c) { var h = STEP / 2; return [[-h, -h], [h, -h], [h, h], [-h, h]].map(function (q) { return uvPx(c, q); }); }
+// an area's own ground: out to the turf of the coast, short of its border elsewhere, so grass shows between two areas
+function plot(c, nb) { return ragged(diaPts(c), function (k, x, y) { return nb && nb[ROUND[k]] === 'sea' ? 5 - 6 * rough(x, y, 3) : -3 - 9 * rough(x, y, 5 + k); }); }
+// calm: [x, y, r] where a river or a pier meets the sea
+function coastline(edges, calm) {
+  var loops = [], sand = '', turf = '';
+  while (edges.length) { var l = [edges.pop()], e; while ((e = edges.findIndex(function (q) { return q[0] + '' === l[l.length - 1][1] + ''; })) >= 0) l.push(edges.splice(e, 1)[0]); loops.push(l.map(function (q) { return q[0]; })); }
+  function out(k, x, y) { return calm.some(function (q) { return Math.hypot(x - q[0], y - q[1]) < q[2]; }) ? 17 : 17 - 6 * rough(x, y, 1); }
+  loops.forEach(function (p) { sand += ragged(p, out); turf += ragged(p, function (k, x, y) { return Math.min(10, out(k, x, y) - 3 - 6 * rough(x, y, 2)); }); });
+  return { sand: sand, turf: turf };
 }
 // --- footpaths: from each standing building's door to the nearest of its area's lanes (or stepping stones, or the road round a wet area), in the area's own material.
 // The way is found over a grid of the ground, 20 cells to a plot, each cell looked at only when the search reaches it.
@@ -837,7 +855,7 @@ function hangOps(b, t) {
 function hamlet(st) {
   function gid(a, k) { var t = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : st.groups; return t ? t[a][k] : ''; }
   var isle = st.isle || 0, done = st.done || 0, open = st.open || AREAS.slice(0, 20 * (isle + 1)).map(function (A, i) { return i; }), cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], epics = [], rise = [], lift = [], clouds = [], bridge = null, mist = [];
-  var ways = [], env = '', air = '', links = '', css = {}, lit = '', marks = '', road = '', lamps = '', land = '', tuft = '', flowerY = '', flowerP = '', ripple = '', i;
+  var ways = [], env = '', air = '', links = '', css = {}, lit = '', marks = '', shore = [], calm = [], lamps = '', tuft = '', flowerY = '', flowerP = '', ripple = '', i;
   VB = VIEW[isle];
   function thing(x, y, draw, fog) { things.push({ x: x, y: y, draw: draw, fog: fog }); }
   // each side's neighbour: 'sea' (no cell), 'fog' (not open yet) or its land
@@ -846,7 +864,6 @@ function hamlet(st) {
   function across(a, s) { var b = cellAt[[CELLS[a][0] + SIDES[s][0], CELLS[a][1] + SIDES[s][1]]]; return b == null ? -1 : b; }
   function sides(a) { var nb = {}; Object.keys(SIDES).forEach(function (s) { var b = across(a, s); nb[s] = b < 0 ? 'sea' : rankOf(b) > done ? 'fog' : AREAS[b].land; }); return nb; }
   function endsOf(a) { var E = ENVS[AREAS[a].land]; return ends[a] || (ends[a] = E && E.edges ? E.edges(sides(a)) : {}); }
-  // two open neighbours whose dry paths meet at the same place have no road between them: the paths run straight on and the grounds run together
   var meld = {};
   function melded(a, s) {
     var k = a + s, b = across(a, s), r = null; if (k in meld) return meld[k];
@@ -860,8 +877,13 @@ function hamlet(st) {
   AREAS.forEach(function (A, a) {
     if (A.isle !== isle) return; // one island to a drawing
     var rank = open.indexOf(a) < 0 ? 99 : open.indexOf(a), cell = CELLS[a], cu = (cell[0] + cell[1]) / 2 * STEP, cv = (cell[1] - cell[0]) / 2 * STEP, c = gp(cu, cv), h = STEP / 2, sum = 0;
-    var dia = [gp(cu - h, cv - h), gp(cu + h, cv - h), gp(cu + h, cv + h), gp(cu - h, cv + h)], dpath = 'M' + dia.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
-    land += dpath;
+    var dia = diaPts(c);
+    ROUND.forEach(function (s, k) {
+      if (across(a, s) >= 0) return;
+      shore.push([dia[k], dia[(k + 1) % 4]].map(function (p) { return p.map(Math.round); }));
+      var E = ENVS[A.land]; ((E && E.edges && E.edges(sides(a))[s]) || []).forEach(function (e) { if (e.mouth || e.pier) calm.push(uvPx(c, edgeUV(s, e.t, h)).concat(e.layers[0][1] / 2 + 24)); });
+      if (a === BRIDGE.from && s === 'v+' || a === PORT && s === 'v-') calm.push(uvPx(c, edgeUV(s, BRIDGE.t, h)).concat(48)); // the bridge's ends
+    });
     if (rank > done || (rank === done && st.lift)) { // one cloud per area: ink rim first, then the paper, so the puffs merge
       var rim = '', body = '';
       puffs(cu, cv).forEach(function (p) { rim += CI(p[0], p[1], p[2] + 2.5); body += CI(p[0], p[1], p[2]); if (rank > done) clouds.push([p[0], p[1], p[2] + 2.5]); });
@@ -871,11 +893,6 @@ function hamlet(st) {
       areas[a] = { i: a, name: A.name, land: A.land, x: Math.round(c[0]), y: Math.round(c[1]), state: 'fog', words: 0 };
       return;
     }
-    ['v-', 'u+', 'v+', 'u-'].forEach(function (s, k) { // the road runs along each side but a melded one
-      var m = melded(a, s);
-      if (!m) road += 'M' + n1(dia[k][0]) + ' ' + n1(dia[k][1]) + 'L' + n1(dia[(k + 1) % 4][0]) + ' ' + n1(dia[(k + 1) % 4][1]);
-      else if (m.b > a) links += meldEdge(c, s, ENVS[A.land].col, ENVS[AREAS[m.b].land].col, halfT(Math.max(m.W, m.w)) + 0.06);
-    });
     var E = ENVS[A.land], nb = sides(a), ml = {}; mid[a] = c;
     Object.keys(SIDES).forEach(function (s) { if (melded(a, s)) ml[s] = melded(a, s); });
     var ship = !!(E && E.ship) && A.plots.some(function (P, k) { return gid(a, k) === E.ship && lvOf(a, k) > 0; }); // a ship calls only once the area's shipyard stands
@@ -939,7 +956,7 @@ function hamlet(st) {
     Object.keys(SIDES).forEach(function (s) {
       var b = across(a, s), S = SIDES[s], all = (ends[a][s] || []).concat(b >= 0 && ends[b] ? ends[b][OPP[s]] || [] : []), t = 0, i;
       var px = Math.round(c[0]) + (S[2] ? -S[3] : S[3]) * 77.5, py = Math.round(c[1]) + S[3] * 42.5, dx = S[2] ? 62 : -62;
-      if (melded(a, s)) { moved[Math.round(px) + ' ' + Math.round(py)] = null; return; } // no road, no lamp post
+      if (melded(a, s)) { moved[Math.round(px) + ' ' + Math.round(py)] = null; return; } // the lane needs no lamp post
       function clear(t) {
         if (bridge && a === PORT && s === 'v-' && Math.abs(t - BRIDGE.t) < 0.4) return false; // the bridge lands here
         return all.every(function (e) { return Math.abs(t - e.t) > (e.stones ? 0.16 : Math.max(halfT(e.layers[0][1]) + 0.1, e.water ? 0.44 : 0)); }) && // a liquid has a bridge, a slab or a gate over it
@@ -951,6 +968,21 @@ function hamlet(st) {
   });
   var lp = lampPosts(areas, moved);
   lp.forEach(function (q) { lamps += CI(q[0], n1(q[1] - 5), 2.5); });
+  var wild = ['', '', '', '']; // mock-up switch: LOOK 'A' leaves them out
+  if (globalThis.LOOK !== 'A') Object.keys(ends).forEach(function (a) {
+    a = +a; ROUND.forEach(function (s, k) {
+      var b = across(a, s), on = b >= 0 && ends[b], all = (ends[a][s] || []).concat(on ? ends[b][OPP[s]] || [] : []), j; if (on && b < a) return;
+      for (j = 0; j < 8; j++) {
+        var h = hash(a * 9 + k, j + 0.5), t = (j - 3.5) * 0.29 + (h - 0.5) * 0.2, q = uvPx(mid[a], edgeUV(s, t, 1.25 + (on ? 0.1 * (hash(j, a + k) - 0.5) : b < 0 ? 0.06 : -0.04))), x = Math.round(q[0]), y = Math.round(q[1]), n = Math.floor(hash(a + j * 7, k + 3) * 7);
+        if (n > 4 || all.some(function (e) { return Math.abs(t - e.t) < (e.layers ? halfT(e.layers[0][1]) : 0.1) + 0.22; }) || lp.some(function (p) { return Math.abs(p[0] - x) < 13 && Math.abs(p[1] - y) < 12; }) || things.some(function (o) { return !o.fog && Math.abs(o.x - x) < 24 && Math.abs(o.y - y) < 14; })) continue;
+        if (n < 2) wild[0] += 'M' + (x - 5) + ' ' + (y - 4) + 'l3 6l3 -9l3 9l3 -6';
+        else if (n === 2) wild[1] += 'M' + (x - 5) + ' ' + (y + 2) + 'q-1 -6 5 -6q6 0 5 6z' + (h > 0.5 ? 'M' + (x + 4) + ' ' + (y + 4) + 'q0 -4 3.5 -4q4 0 3.5 4z' : '');
+        else if (n === 3) wild[2] += 'M' + (x - 9) + ' ' + (y + 3) + 'q-3 -6 3 -7q1 -6 7 -5q6 -1 6 5q5 2 2 7z';
+        else wild[3] += CI(x - 5, y, 2.2) + CI(x + 1, y - 3, 2.2) + CI(x + 5, y + 2, 2.2);
+      }
+    });
+  });
+  var dress = '<path d="' + wild[0] + '" stroke="' + TREE + '"/><path d="' + wild[1] + '" fill="#CFCAC2" stroke-width="1.5"/><path d="' + wild[2] + '" fill="' + TREE + '" stroke-width="1.5"/><path d="' + wild[3] + '" fill="' + PAPER + '" stroke="' + TREE + '" stroke-width="1"/>';
   for (i = 0; i < 70; i++) { var rx = Math.round(VB[0] + hash(i, 21) * VB[2]), ry = Math.round(VB[1] + hash(i, 23) * VB[3]); if (!isle || rx < 20 || ry > 1110) ripple += 'M' + rx + ' ' + ry + 'l9 4'; } // the far side's drawing lies over the first side's land
   // walking sheep pass in front of some things and behind others, so between each two things near them there is a layer to fill once their way is known
   var folds = [];
@@ -1078,7 +1110,7 @@ function hamlet(st) {
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= 20 * (isle + 1);
   function nz(s) { return s || 'M0 0'; }
-  var town = { env: Object.keys(css).join('') + env, air: air, beside: sides, ground: function () { return folkGround({ env: env + links, mid: mid, sides: sides, plots: [] }); }, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, ways: ways, folk: [], people: gaps && settleIn(), posts: lp, land: land, ripple: ripple, clouds: clouds, flock: flock,
+  var town = { env: Object.keys(css).join('') + env, air: air, beside: sides, ground: function () { return folkGround({ env: env + links, mid: mid, sides: sides, plots: [] }); }, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), coast: coastline(shore, calm), dress: dress, links: links, ways: ways, folk: [], people: gaps && settleIn(), posts: lp, ripple: ripple, clouds: clouds, flock: flock,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all, isle: isle, vb: VB };
   if (gaps && st.housed) { house(st.housed); town.people = null; }
   return town;

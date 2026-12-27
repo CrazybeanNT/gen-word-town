@@ -972,12 +972,12 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     }
     assert.deepStrictEqual([...new Set(bad)].slice(0, 8), []);
   });
-  test('area links: no lamp post and no road where two dry lanes run together, a post beside the lane where it still meets a road, and the drawn posts, glow dots and sign room use one list', () => {
+  test('area links: no lamp post where two dry lanes run together, a post beside the lane where it ends in the grass, and the drawn posts, glow dots and sign room use one list', () => {
     const v = Art.hamlet({ done: 1, open: [0, 1] }), mid = [Math.round(355 - 77.5), Math.round(630 - 42.5)]; // the first area and the wharf share its back-left edge: their lanes run straight on into each other
     const on = (p, [x, y]) => Math.abs((p[0] - mid[0]) * 34 + (p[1] - mid[1]) * 62) < 80 && Math.hypot(p[0] - mid[0], p[1] - mid[1]) < 60 && (p[0] !== x || p[1] !== y); // on that edge, off the spot
-    const f = Art.hamlet({ done: 0, open: [0, 1] }); // the wharf still in fog: the lane still opens onto the road there, so the post stands aside
+    const f = Art.hamlet({ done: 0, open: [0, 1] }); // the wharf still in fog: the lane still ends there, so the post stands aside
     assert.ok(!v.posts.some(p => on(p, mid) || (p[0] === mid[0] && p[1] === mid[1])), 'no post between them');
-    assert.ok(f.road.includes('M200 630L355 545') && !v.road.includes('M200 630L355 545') && v.road.includes('M355 545L510 630'), 'no road between them, and the other sides keep theirs');
+    assert.ok(f.links.includes('"lk0um0_f"') && !v.links.includes('"lk0um0_f"'), 'their lanes meet, and one with nothing to meet ends in the grass');
     assert.ok(f.posts.some(p => on(p, mid)) && !f.posts.some(([x, y]) => x === mid[0] && y === mid[1]));
     const lone = Art.hamlet({ done: 0, open: [5] }).posts, m5 = centre(5); // nothing crosses a side: the post keeps its middle
     assert.ok(lone.some(([x, y]) => x === Math.round(m5[0] - 77.5) && y === Math.round(m5[1] - 42.5)));
@@ -992,7 +992,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       for (const a of on) for (const [s, es] of Object.entries(ends(a))) es.forEach((e, i) => {
         if (e.stones) return;
         const id = 'lk' + a + s.replace('+', 'p').replace('-', 'm') + (v.links.includes('"lk' + a + s.replace('+', 'p').replace('-', 'm') + '_0"') ? '' : i) + '_0', m = v.links.match(new RegExp('<clipPath id="' + id + '"><path d="M([^"]+)z"'));
-        if (!m) return v.links.includes('id="' + id.slice(0, -2) + '_f"') || v.links.includes('id="' + id.slice(0, -2) + i + '_f"') ? 0 : bad.push(tag + 'no link for area ' + (a + 1) + ' ' + s); // where it widens into a wider neighbour, that is its link
+        if (!m) return ['', 0, i].some(n => v.links.includes('"lk' + a + s.replace('+', 'p').replace('-', 'm') + n + '_f"')) ? 0 : bad.push(tag + 'no link for area ' + (a + 1) + ' ' + s); // where it widens into a wider neighbour, or ends in the grass, that is its link
         const sea = land(nbOf(a)[s]) === 'sea';
         for (const [x, y] of m[1].split('L').map(p => p.split(' ').map(Number))) { // a window sits on the road; only a pier or a river mouth goes beyond it
           const [u, w] = uvOf(a, x, y), d = 1.25 - (Art.SIDES[s][2] ? w : u) * Art.SIDES[s][3];
@@ -1017,9 +1017,9 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       }
     }
     assert.deepStrictEqual([...new Set(bad)].slice(0, 8), []);
-    const v = Art.hamlet({ done: 1, open: [1, 0] }); // the wharf's boardwalk: square on to the road toward fog, a pier toward the sea
+    const v = Art.hamlet({ done: 1, open: [1, 0] }); // the wharf's boardwalk: it ends square toward fog, a pier toward the sea
     assert.ok(!Art.ENVS.wharf.edges({ 'u-': 'sea', 'u+': 'green', 'v-': 'fog', 'v+': 'sea' })['v-'][0].coast && Art.ENVS.wharf.edges({ 'v-': 'fog', 'v+': 'sea' })['v+'][0].pier);
-    assert.ok(/id="lk1vm0_0"/.test(v.links) && /id="lk1vp0_0"/.test(v.links), 'both ends of the boardwalk are linked');
+    assert.ok(/id="lk1vm0_f"/.test(v.links) && /id="lk1vp0_0"/.test(v.links), 'both ends of the boardwalk are linked');
   });
   test('footpaths: every standing building has a way to its area\'s lane, over open ground only, and none is laid before its building', () => {
     const bad = new Set(), behind = new Set(), all = n => Art.AREAS.map((_, a) => [0, 1, 2, 3, 4].map(k => typeof n === 'function' ? n(a, k) : n)), everyone = Art.AREAS.map((_, a) => a);
@@ -2470,7 +2470,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const st = atBridge(), two = store.blank(); two.open = [0, 1]; two.areasDone = 1;
     for (const s0 of [store.blank(), two, st]) for (const D of [data, data40]) {
       const s = Mp.scene(s0, D, T), far = s.halves[1].v, html = Tn.render({ state: s0, data: D, today: T, p: {} });
-      assert.ok(!s.v.bridge && !far.parts.bridge && far.land && s.v.pan.filter(Boolean).length === 40 && !far.env && !far.plots.length && !far.secrets.length && !far.epics.length && !far.posts.length, 'over there only the shore shows round the fog, and the map reaches it');
+      assert.ok(!s.v.bridge && !far.parts.bridge && far.coast.sand && s.v.pan.filter(Boolean).length === 40 && !far.env && !far.plots.length && !far.secrets.length && !far.epics.length && !far.posts.length, 'over there only the shore shows round the fog, and the map reaches it');
       assert.ok(far.areas.filter(Boolean).every(A => A.state === 'fog'));
       assert.ok(far.mist.length >= 9 && s.v.areas.length === ISLE && s.v.vb[0] < 0, 'only the near areas can be picked, and the map takes in the far shore');
       bare(html, 'the map');
@@ -2486,7 +2486,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     }
     st.epics.bridge = { won: true, t: T };
     const s = Mp.scene(st, data40, T), far = s.halves[1].v, html = Tn.render({ state: st, data: data40, today: T, p: {} });
-    assert.ok(s.v.bridge && far.parts.bridge && !far.mist.length && far.land);
+    assert.ok(s.v.bridge && far.parts.bridge && !far.mist.length && far.coast.sand);
     assert.deepStrictEqual([s.v.areas.filter(A => A.state === 'fog').length, far.plots.length], [20, 0], 'all 20 far areas are still in fog');
     bare(html.split(esc(Art.BRIDGE.name)).join(''), 'the map');
     V.chooseArea(st, PORT, data40); const on = Mp.scene(st, data40, T);

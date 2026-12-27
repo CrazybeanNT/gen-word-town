@@ -55,7 +55,7 @@ export function taken(halves) {
   return grid = g;
 }
 const HARD = 9999;
-// the open areas for a thing on land. foot: where it can not stand, 2, and would stand in the way, 1: a road, a path, a lane; tall: how far down the map what is drawn there stands, so a thing covers only what is behind it, and HARD where nothing may be covered: signs, tags, fog; sky: where none may fly
+// foot: 2 where a thing on land can not stand, 1 where it would be in the way; tall: HARD where nothing may be covered
 export function ground(halves) {
   if (kept(soil, halves)) return soil;
   const vs = halves.map(h => h.v), foot = board(vs, 2), tall = board(vs, 2), sky = board(vs, 8);
@@ -89,7 +89,7 @@ export function ground(halves) {
     for (const g of Object.values(G.geo)) { g.wet.forEach(seg(2)); g.yards.forEach(q => foot.round(...q, 2)); g.dry.forEach(seg(1)); }
     G.crates.forEach(([x, y, X, Y]) => foot.line([[x, y], [x + X, y + Y]], 10, 2));
     for (const { at, late } of v.flock) for (let t = 0; t < 320; t += 2) { const [x, y] = at(t - late); foot.fill(x - 8, y - 2, x + 8, y + 2); }
-    v.ways.forEach(({ p }) => foot.line(p, 3, 1)); shapes(v.road).forEach(({ p }) => foot.line(p, 5, 1));
+    v.ways.forEach(({ p }) => foot.line(p, 3, 1));
   }
   for (const g of [foot, sky]) { g.free = []; g.on.forEach((n, c) => { if (n < (g === foot ? 2 : 1)) g.free.push(c); }); }
   return soil = { vs, foot, tall, sky };

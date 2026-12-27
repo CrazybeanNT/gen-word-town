@@ -9,9 +9,9 @@ import { beach } from './beach.js?v=88';
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 // reduced motion: the map's CSS animations (sheep, flowing water, an epic's moving parts, what crosses the bridge) are left out, as an image's own media queries may not see the setting
 export const still = () => !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-const ground = (v, b = beach(v)) => `<path d="${v.land}" stroke-width="40"/>${b.edge}<path d="${v.land}" stroke="${DIRT}" stroke-width="34"/>${b.sand}` +
-  `<path d="${v.land}" fill="${GRASS}" stroke="${GRASS}" stroke-width="12"/>${v.env}<path d="${v.tuft}" stroke="${TREE}"/><path d="${v.flowerY}" fill="${YELLOW}" stroke="none"/>` +
-  `<path d="${v.flowerP}" fill="${PAPER}" stroke="none"/><path d="${v.road}" stroke-width="12"/><path d="${v.road}" stroke="${DIRT}" stroke-width="8"/>${b.small}${v.links}` +
+const ground = (v, b = beach(v)) => `<path d="${v.coast.sand}" stroke-width="6"/>${b.edge}<path d="${v.coast.sand}" fill="${DIRT}" stroke="none"/>${b.sand}` +
+  `<path d="${v.coast.turf}" fill="${GRASS}" stroke="none"/>${v.env}<path d="${v.tuft}" stroke="${TREE}"/><path d="${v.flowerY}" fill="${YELLOW}" stroke="none"/>` +
+  `<path d="${v.flowerP}" fill="${PAPER}" stroke="none"/>${b.small}${v.dress}${v.links}` +
   `<path d="${v.marks}" stroke-dasharray="4 4"/>`;
 const paths = opsSvg;
 // --clock: the sheep's walk keeps to the time of day, so a redraw finds them where they were
