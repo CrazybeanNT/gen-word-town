@@ -2493,7 +2493,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.deepStrictEqual([on.v.areas[PORT].state, on.v.areas.filter(A => A.state === 'fog').length, on.v.plots.filter(p => p.a >= ISLE).length], ['cur', 19, 5]);
     const rise = Mp.scene(Object.assign(reload(st), { open: st.open.slice(0, ISLE) }), data40, T, { epicRise: 'bridge' }).halves[1]; assert.ok(rise.rise && rise.lift, 'the reward screen lifts the fog off the bridge');
   });
-  const Sea = await R('sea.js');
+  const Sea = await R('sea.js'), Beach = await R('beach.js');
   const Sb = await R('screens/sightings.js'), late = ['sea', 'land'].flatMap(d => fs.readdirSync(path.join(__dirname, '../js', d)).map(f => d + '/' + f)), sides = [false, true];
   await test('sea: every art file is joined and kept for offline, ids are unique, and the tiers hold what they should', async () => {
     const src = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
@@ -2618,6 +2618,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
         const X = q => Math.min(c, Math.max(a, q)), Y = q => Math.min(d, Math.max(b, q)); // the nearest point of its way
         for (const v of vs) {
           for (const A of v.areas.filter(Boolean)) for (let px = a; px <= c; px += 6) assert.ok(Math.abs(px - A.x) / 155 + Math.abs(Y(A.y) - A.y) / 85 > 1.28, say + ' is on the beach of area ' + (A.i + 1));
+          for (let px = a; px <= c + 6; px += 6) for (let py = b; py <= d + 6; py += 6) assert.ok(!Beach.onSand(Math.min(px, c), Math.min(py, d), 17), say + ' is on a wide beach');
           for (const [px, py, r] of v.clouds.concat(v.mist)) assert.ok(Math.hypot(X(px) - px, Y(py) - py) > r, say + ' is in the fog');
         }
         assert.ok(!pts.some(([px, py]) => px > a && px < c && py > b && py < d), say + ' is behind something');
@@ -2649,7 +2650,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
         for (const [px, py, r] of clouds) assert.ok(Math.hypot(Math.min(c, Math.max(a, px)) - px, Math.min(d, Math.max(b, py)) - py) > r, say + ' is in the fog');
         const over = (A, px, py, k) => Math.abs(px - A.x) / 155 + Math.abs(py - A.y) / 85 <= k;
         if (k.on === 'air') { for (let px = a; px <= c; px += 7) for (let py = b; py <= d; py += 7) { assert.ok(open.some(A => over(A, px, py, 1.45)), say + ' leaves the open areas'); assert.ok(!shut.some(A => over(A, px, py, 0.9)), say + ' is over a shut area'); } continue; }
-        for (const px of [a, (a + c) / 2, c]) assert.ok(open.some(A => over(A, px, d, 1.25)), say + ' stands off the land');
+        for (const px of [a, (a + c) / 2, c]) assert.ok(open.some(A => over(A, px, d, 1.25)) || Beach.onSand(px, d, 15), say + ' stands off the land');
         const strip = [a, d - 8 * f, c, d];
         for (const t of bodies) for (const p of t.p) for (const [px, py] of p) { assert.ok(!inside(px, py, strip), say + ' stands in something'); if (t.y > d + 1) assert.ok(!inside(px, py, [a, b, c, d]), say + ' hides what is before it'); }
         for (const [px, py, X, Y] of wet) for (const m of [0, 0.5, 1]) assert.ok(!inside(px + X * m, py + Y * m, strip), say + ' stands in water');
@@ -2659,6 +2660,22 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
         }
       }
       assert.ok(n.ground > 60 && n.air > 15 && at.size > 12, name + ': only ' + JSON.stringify(n) + ' in ' + at.size + ' places');
+    }
+  });
+  test('beaches: a thing on land can stand on the wide sand of an open area, never on that of one in fog nor on what lies there, which only the second area has; the far side has none', () => {
+    const two = store.blank(); two.open = [0, 1]; two.areasDone = 1;
+    const far = (A, x, y) => Math.abs(x - A.x) / 155 + Math.abs(y - A.y) / 85, box = [-6, -12, 6, 0];
+    for (const [name, st, some] of [['fresh', store.blank(), 0], ['area 2', two, 1], ['all open', atBridge(), 1]]) {
+      const s = Mp.scene(st, data, T), [v, over] = s.halves.map(h => h.v), all = v.areas.filter(Boolean), things = Beach.lies(v);
+      const on = Sea.places(s.halves, { on: 'ground', box }, 1, [-1e9, -1e9, 1e9, 1e9]).filter(([x, y]) => Beach.onSand(x, y, 0) && all.every(A => far(A, x, y) > 1.2));
+      assert.strictEqual(on.length > 20, !!some, name + ': ' + on.length + ' places on the wide sand');
+      assert.strictEqual(things.length > 0, !!some, name); assert.strictEqual(!!Beach.beach(v).small, !!some, name);
+      for (const [x, y] of on) {
+        assert.ok(all.reduce((b, A) => far(A, x, y) < far(b, x, y) ? A : b).state !== 'fog', name + ': on the beach of a shut area at ' + x + ' ' + y);
+        assert.ok(!things.some(([a, b, c, d]) => x + 6 > a && x - 6 < c && y > b && y - 8 < d), name + ': stands on what lies there at ' + x + ' ' + y);
+      }
+      assert.ok(Object.values(Beach.beach(over)).every(d => !d) && !Beach.lies(over).length, 'the far side has no wide beach');
+      const [X, Y, W, H] = v.vb; for (const p of Beach.SANDS) for (const [x, y] of p) assert.ok(x - 20 > X && x + 20 < X + W && y - 20 > Y && y + 20 < Y + H, 'a beach is cut off by the edge of the picture');
     }
   });
   test('sea: one timer while the village is open, none once it is left or the app is hidden, and nothing new while the map is dragged; ??? takes the whole map along and is owed until it is tapped', () => {

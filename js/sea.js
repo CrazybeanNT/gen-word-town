@@ -1,6 +1,7 @@
 import { SEA, shapes, SIDES, INK, YELLOW } from './art.js?v=87';
 import { C } from './constants.js?v=87';
 import { still } from './map.js?v=87';
+import { SANDS, onSand, lies } from './beach.js?v=87';
 import { play as sound } from './sfx.js?v=87';
 export const TIERS = ['common', 'uncommon', 'rare', 'legendary', 'epic1000', 'epic5000', 'epic10000', 'secret'];
 export const NAMES = { common: 'Common', uncommon: 'Uncommon', rare: 'Rare', legendary: 'Legendary', epic1000: 'Mythic', epic5000: 'Fabled', epic10000: 'Impossible', secret: '???' };
@@ -43,6 +44,7 @@ const PIER = /<clipPath[^>]*><path d="([^"]+)"/g;
 export function taken(halves) {
   if (kept(grid, halves)) return grid;
   const g = board(halves.map(h => h.v), 8), { fill, cover } = g;
+  SANDS.forEach(p => g.line([...p, p[0]], 24, 1)); // as far past a wider beach's edge
   for (const v of g.vs) {
     for (const A of v.areas) if (A) for (let y = -120; y <= 120; y += g.S) { const r = 210 * (1 - Math.abs(y) / 120); fill(A.x - r, A.y + y, A.x + r, A.y + y); } // 25 px past the border, where the beach ends
     for (const [x, y, r] of v.clouds.concat(v.mist)) g.round(x, y, r + 4, r + 4);
@@ -62,6 +64,13 @@ export function ground(halves) {
   const each = (g, k, f, fog = 0) => { for (const v of vs) for (const A of v.areas) if (A && +(A.state === 'fog') === fog) { const nb = v.beside(A.i); for (let y = A.y - 85 * k; y <= A.y + 85 * k; y += g.S) for (let x = A.x - 155 * k; x <= A.x + 155 * k; x += g.S) { const p = (x - A.x) / 155, q = (y - A.y) / 85; if (Math.abs(p) + Math.abs(q) <= k && f(p, q, nb)) g.on[Math.floor((y - g.y0) / g.S) * g.w + Math.floor((x - g.x0) / g.S)] = fog; } } };
   // the ground of an area ends 1 from its middle, and its beach goes on where there is sea
   each(foot, 1.16, (p, q, nb) => Math.abs(p) + Math.abs(q) <= 1 || Object.keys(SIDES).every(s => (SIDES[s][2] ? q - p : q + p) * SIDES[s][3] <= (nb[s] === 'sea' ? 1.16 : 1)));
+  // a wider beach is open where the nearest area is
+  const areas = vs.flatMap(v => v.areas.filter(Boolean)), off = (A, x, y) => Math.abs(x - A.x) / 155 + Math.abs(y - A.y) / 85, M = 12;
+  for (const p of SANDS) {
+    const near = areas.filter(A => Math.abs(A.x - p[0][0]) < 160 && Math.abs(A.y - p[0][1]) < 90), xs = p.map(q => q[0]), ys = p.map(q => q[1]); if (near.every(A => A.state === 'fog')) continue; // those that meet at its corner
+    for (let y = Math.min(...ys) - M; y <= Math.max(...ys) + M; y += foot.S) for (let x = Math.min(...xs) - M; x <= Math.max(...xs) + M; x += foot.S)
+      if (onSand(x, y, M, [p]) && near.reduce((b, A) => off(A, x, y) < off(b, x, y) ? A : b).state !== 'fog') foot.on[Math.floor((y - foot.y0) / foot.S) * foot.w + Math.floor((x - foot.x0) / foot.S)] = 0;
+  }
   each(sky, 1.4, () => true);
   each(sky, 1, () => true, 1);
   for (const v of vs) {
@@ -71,6 +80,7 @@ export function ground(halves) {
       if (!p.n) foot.cover(`M${p.x - 45} ${p.y}L${p.x} ${p.y - 24}L${p.x + 45} ${p.y}L${p.x} ${p.y + 24}z`, 0, never);
       if (p.sign) { const [a, b, c, d] = p.sign.box; foot.fill(a, b, c, d, 2); tall.fill(a - 2, b - 2, c + 2, d + 2, HARD); }
     }
+    for (const [a, b, c, d] of lies(v)) { foot.fill(a, b, c, d, 2); tall.fill(a, b, c, d, Math.round(d)); }
     for (const e of v.epics) if (!e.built) { foot.fill(e.x - 11, e.y - 36, e.x + 11, e.y + 8, 2); tall.fill(e.x - 14, e.y - 62, e.x + 14, e.y - 10, HARD); }
     for (const x of v.secrets) if (!x.found) tall.fill(x.x - 14, x.y - 50, x.x + 14, x.y + 4, HARD);
     for (const [x, y] of v.posts) { foot.fill(x - 5, y - 4, x + 5, y + 5, 2); tall.fill(x - 5, y - 17, x + 5, y + 5, Math.round(y + 4)); }
