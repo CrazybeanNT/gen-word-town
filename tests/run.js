@@ -2653,7 +2653,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   test('sea: one timer while the village is open, none once it is left or the app is hidden, and nothing new while the map is dragged; ??? takes the whole map along and is owed until it is tapped', () => {
     const was = { setTimeout, clearTimeout, document: globalThis.document }, due = new Map(), on = {}, cls = new Set(), stage = []; let id = 0, drag = false;
     const node = () => ({ style: {}, setAttribute() {}, after(e) { stage.push(e); }, append(e) { stage.push(e); }, remove() { stage.splice(stage.indexOf(this), 1); } });
-    const part = { id: 'sea', closest: () => null, getBoundingClientRect: () => ({ left: 0, top: 0, right: 9, bottom: 9, width: 9, height: 9 }) };
+    const part = { id: 'sea', closest: () => null, get ownerSVGElement() { return this; }, getBoundingClientRect: () => ({ left: 0, top: 0, right: 9, bottom: 9, width: 9, height: 9 }) };
     const el = { sea: {}, sealit: {}, waves: node(), world: node(), map: Object.assign(node(), { classList: { contains: () => drag, add: c => cls.add(c), remove: c => cls.delete(c) }, querySelector: node, lastElementChild: node() }) };
     const fire = () => { const [k, f] = [...due].pop(); due.delete(k); f(); }, view = { halves: Mp.scene(store.blank(), data, T).halves, box: [-900, -1200, 1300, 2000], upper: [-900, -1200, 1300, 2000], kept: [], keep() {}, words: () => ['lucid'] }, look = () => view, idle = () => assert.deepStrictEqual([due.size, el.sea.innerHTML, stage.length, cls.size], [1, '', 0, 0]);
     globalThis.setTimeout = f => { due.set(++id, f); return id; }; globalThis.clearTimeout = k => due.delete(k);
@@ -2681,7 +2681,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     had.forEach(k => Sea.things.splice(Sea.things.indexOf(k), 1)); Sea.things.push(...extra); C.SEA.each = { epic1000: 8, epic5000: 1, epic10000: 1, secret: 12 };
     const due = new Map(), point = { style: { setProperty() {} } }, el = { sea: {}, sealit: {}, point, map: { classList: { contains: () => false, remove() {}, add() {} } } }; let id = 0;
     globalThis.setTimeout = (f, ms, ...a) => { due.set(++id, () => f(...a)); return id; }; globalThis.clearTimeout = k => due.delete(k);
-    globalThis.document = { hidden: false, getElementById: k => el[k], querySelectorAll: () => [{ id: 'sea', closest: () => null, remove() {}, getBoundingClientRect: () => ({ left: 0, top: 0, right: 9, bottom: 9, width: 9, height: 9 }) }], addEventListener() {}, removeEventListener() {} };
+    globalThis.document = { hidden: false, getElementById: k => el[k], querySelectorAll: () => [{ id: 'sea', closest: () => null, remove() {}, get ownerSVGElement() { return this; }, getBoundingClientRect: () => ({ left: 0, top: 0, right: 9, bottom: 9, width: 9, height: 9 }) }], addEventListener() {}, removeEventListener() {} };
     try {
       for (const n of [1, 2, 3, 4, 6, 8, 20]) for (const [VW, VH] of [[402, 768], [375, 595]]) for (const z of [0.75, 2, 4]) {
         const rnd = seeded(n * 100 + VW + z), st = store.blank(); Math.random = rnd; while (st.open.length < n) V.chooseArea(Object.assign(st, { areasDone: st.open.length }), V.choices(Object.assign(st, { areasDone: st.open.length }))[0], data);
@@ -2708,6 +2708,21 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
         assert.ok(seen.land > 5 && seen.sea > 5, JSON.stringify(seen));
       }
     } finally { extra.forEach(k => Sea.things.splice(Sea.things.indexOf(k), 1)); Sea.things.push(...had); C.SEA.each = was.each; Math.random = was.random; delete was.random; delete was.each; Object.assign(globalThis, was); }
+  });
+  test('sightings: one that leaves untapped is not in the book, a tap puts it there once, a part past the edge of its drawing takes no tap, and playing it again from the book records nothing', () => {
+    const was = { setTimeout, clearTimeout, document: globalThis.document }, due = new Map(), el = { sea: {}, sealit: {}, map: { classList: { contains: () => false, remove() {}, add() {} } } }; let id = 0, at = [0, 9];
+    const box = (left, right) => ({ left, top: 0, right, bottom: 9, width: right - left, height: 9 }), part = { id: 'sea', closest: () => null, getBoundingClientRect: () => box(...at), ownerSVGElement: { getBoundingClientRect: () => box(0, 9) } };
+    const { halves } = Mp.scene(store.blank(), data, T), all = [-900, -1200, 1300, 2000], old = { n: 3, d: 5 }, st = store.blank(); st.sea.old = old;
+    const look = () => ({ halves, box: all, upper: all, go: () => ({ at: [], box: all }), words: () => [], get kept() { return st.seaDue; }, keep(q) { st.seaDue = q; } }), fire = () => { const [k, f] = [...due][0]; due.delete(k); f(); };
+    globalThis.setTimeout = (f, ms, ...a) => { due.set(++id, () => f(...a)); return id; }; globalThis.clearTimeout = k => due.delete(k);
+    globalThis.document = { hidden: false, getElementById: k => el[k], querySelectorAll: q => /^#sea svg/.test(q) ? [part] : [], addEventListener() {}, removeEventListener() {} };
+    try {
+      Sea.start(look); let came = 0; for (let i = 0; i < 40; i++) { fire(); came += !!Sea.under(1, 1); } assert.ok(came > 10); assert.deepStrictEqual(st.sea, { old }, 'nobody tapped');
+      while (!Sea.under(1, 1)) fire(); const hit = Sea.under(1, 1);
+      at = [-90, -1]; assert.strictEqual(Sea.under(1, 1), null, 'out of sight'); at = [-90, 4]; assert.ok(Sea.under(26, 1) && !Sea.under(27, 1) && !Sea.under(-23, 1), '22 px round what can be seen'); at = [0, 9];
+      assert.deepStrictEqual([Sea.spot(st, hit, T), Sea.spot(st, hit, T)], [true, false]); const book = { old, [hit.k.id]: { n: 1, d: T } }; assert.deepStrictEqual(st.sea, book); assert.deepStrictEqual(reload(st).sea, book);
+      Sea.replay(hit.k.id); Sea.start(look); fire(); const again = Sea.under(1, 1); assert.strictEqual(again.k, hit.k); assert.ok(!Sea.spot(st, again, T + 1)); assert.deepStrictEqual(st.sea, book);
+    } finally { Sea.stop(); Object.assign(globalThis, was); }
   });
   await test('sea: the map can be drawn before the sea has started', async () => {
     const was = globalThis.document, fresh = await import(require('url').pathToFileURL(path.join(__dirname, '..', 'js/sea.js')).href + '?fresh'); globalThis.document = { getElementById: () => null };

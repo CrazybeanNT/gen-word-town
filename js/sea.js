@@ -211,13 +211,14 @@ function stage({ k, x, y, f }, flip, { halves, words }) {
 }
 export const pose = k => k.still ? k.still * 1000 : k.ms * 0.4;
 export function freeze(el, k) { if (el.getAnimations) for (const a of el.getAnimations({ subtree: true })) { a.pause(); a.currentTime = pose(k); } }
-// what is out within 22 px of a finger on the screen, by where its parts are at this moment: { k, x, y }, or null. on: only one on land right under it
+// what is out within 22 px of a finger on the screen, by where its parts are at this moment, as far as they are inside its drawing and so can be seen: { k, x, y }, or null. on: only one on land right under it
 export function under(x, y, on) {
   if (!out || on && !out.k.on) return null;
   const shown = e => { for (; e.id !== out.in; e = e.parentNode) if (getComputedStyle(e).opacity < 0.2) return false; return true; };
   return [...document.querySelectorAll('#' + out.in + ' svg :is(path,circle,ellipse,rect,line,polygon,polyline)')].some(e => {
     if (e.closest('clipPath,defs,mask,.shade')) return false;
-    const r = e.getBoundingClientRect(); return r.width + r.height > 2 && Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)) <= (on ? 0 : 22) && shown(e);
+    const r = e.getBoundingClientRect(), b = e.ownerSVGElement.getBoundingClientRect(), left = Math.max(r.left, b.left), top = Math.max(r.top, b.top), right = Math.min(r.right, b.right), bottom = Math.min(r.bottom, b.bottom);
+    return r.width + r.height > 2 && left <= right && top <= bottom && Math.hypot(Math.max(left - x, 0, x - right), Math.max(top - y, 0, y - bottom)) <= (on ? 0 : 22) && shown(e);
   }) ? out : null;
 }
 // its own layers can cover it, so open water, or the open areas, count as well
