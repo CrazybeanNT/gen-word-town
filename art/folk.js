@@ -109,9 +109,9 @@ var HELD = {}, folkInk, folkPic, folkGround, folkOut = (function () {
   folkGround = function (w) {
     var geo = {}, crates = [];
     Object.keys(w.mid).forEach(function (a) {
-      var E = ENVS[AREAS[a].land], G = E && E.geo && E.geo(w.sides(+a)), c = w.mid[a], q = { c: c, dry: [], wet: [], props: [], yards: [], nb: w.sides(+a), plots: w.plots.filter(function (p) { return Math.abs(p.x - c[0]) < 260 && Math.abs(p.y - c[1]) < 160; }) }; geo[a] = q;
+      var G = w.land(+a), c = w.mid[a], q = { c: c, dry: [], wet: [], props: [], yards: [], nb: w.sides(+a), plots: w.plots.filter(function (p) { return Math.abs(p.x - c[0]) < 260 && Math.abs(p.y - c[1]) < 160; }) }; geo[a] = q;
       if (!G) return;
-      function put(list, into) { list.forEach(function (L) { segsOf(curvePts(L.p.map(function (v) { return uvPx(c, v); }), L.sharp), L.w / 2, into); }); }
+      function put(list, into) { list.forEach(function (L) { segsOf(curvePts(L.p.map(function (v) { return uvPx(c, v); }), L.sharp), (L.verge || L.w) / 2, into); }); }
       put(G.dry, q.dry); put(G.wet, q.wet); q.props = G.props; q.yards = G.yards.filter(function (h) { return h.wet; }).map(function (h) { var o = uvPx(c, h.h); return [o[0], o[1], (h.sq ? h.sq * DX * 2 : h.h[2]) + h.w / 2, (h.sq ? h.sq * DY * 2 : h.h[3]) + h.w / 2]; });
     });
     (w.env.match(/<animateMotion[^>]* path="[^"]+"/g) || []).filter(function (m, i, all) { var d = / path="[^"]+"/.exec(m)[0]; return !i || all[i - 1].indexOf(d) < 0; }).forEach(function (m) { shapes(/ path="([^"]+)"/.exec(m)[1]).forEach(function (s) { segsOf(s.p, 0, crates); }); });

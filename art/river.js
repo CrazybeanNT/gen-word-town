@@ -28,7 +28,6 @@ var RIVER = (function () {
     s += '<clipPath id="rv' + a + '"><path d="' + dp + '"/></clipPath><path d="' + plot(c, nb) + '" fill="' + STONE + '" stroke="none"/><g clip-path="url(#rv' + a + ')">';
     var pebbles = '', i; for (i = 0; i < 60; i++) { var q = sp(c, (hash(i, 31) - 0.5) * 2.1, (hash(i, 37) - 0.5) * 2.1), r = 1.6 + hash(i, 41) * 2; pebbles += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }
     s += '<path d="' + pebbles + '" fill="' + PEBBLE + '" stroke="none"/>' + mix(c, a, nb, edges(nb));
-    if (ln) LANE_INK.forEach(function (L) { s += stroke(ln, L[0], L[1]); });
     s += stroke(m, INK, 64) + stroke(m, SAND, 60) + stroke(m, INK, 44) + stroke(m, TEAL, 40) + stroke(m, SHINE, 14, ' stroke-opacity="0.55"');
     s += '<g class="rv-cur" stroke="' + PAPER + '" stroke-width="3" fill="none">' + stroke(m, PAPER, 3, ' stroke-dasharray="10 16"') +
       '<path d="' + m + '" transform="translate(-10 5)" stroke-dasharray="6 22"/><path d="' + m + '" transform="translate(10 -4)" stroke-dasharray="7 24"/></g>';
@@ -186,17 +185,17 @@ var RIVER = (function () {
   // the river runs under its bridges even toward fog
   function edges(nb) {
     var e = { 'v-': [{ layers: WET_LAYERS, t: 0.02, water: 1 }], 'v+': [{ layers: WET_LAYERS, t: -0.13, water: 1 }] };
-    lanes(nb).forEach(function (k) { e[k] = [{ layers: LANE_INK, t: 0, l: LANE[k] }]; });
+    lanes(nb).forEach(function (k) { e[k] = [{ layers: LANE_INK, t: 0, l: LANE[k], worn: 1 }]; });
     return e;
   }
   function geo(nb) { // the ground as a footpath sees it (footpaths, village.js)
     var on = lanes(nb);
-    return { dry: on.map(function (k) { return { p: LANE[k], w: LANE_INK[0][1], col: LANE_INK[1][0], ext: 4 }; }), wet: [{ p: MAIN, w: WET_LAYERS[0][1] }], stones: on.length ? STONES : [], yards: [],
+    return { dry: on.map(function (k) { return { p: LANE[k], w: 14, col: LANE_INK[1][0], ext: 4, worn: 1 }; }), wet: [{ p: MAIN, w: WET_LAYERS[0][1] }], stones: on.length ? STONES : [], yards: [], worn: [],
       props: [[0.45, 0.12, 'willow'], [0.38, -0.66, 'reeds'], [0.24, 0.98, 'jetty'], [0.3, 0.9, 'fisher']], foot: { col: '#CFCAC2', stones: 1 }, rim: true };
   }
-  function links(c, a, nb, meld) {
+  function links(c, a, nb) {
     var E = edges(nb), s = '';
-    Object.keys(E).forEach(function (k) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm'), k, E[k][0], nb ? nb[k] : 'land', smooth(pts(c, LANE[k] || MAIN)), meld && meld[k]); });
+    Object.keys(E).forEach(function (k) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm'), k, E[k][0], nb ? nb[k] : 'land', smooth(pts(c, LANE[k] || MAIN))); });
     return s;
   }
   return { ground: ground, air: air, css: CSS, things: things, edges: edges, links: links, geo: geo, col: STONE, speck: PEBBLE, kind: 'water', wet: WET_LAYERS };
