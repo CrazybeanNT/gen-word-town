@@ -1,11 +1,11 @@
-import { C } from './constants.js?v=86';
-import { status, grade, typeFor, isMastered } from './scheduler.js?v=86';
-import { levelMap, updateAreas, curArea, rankOf, isOpen } from './village.js?v=86';
-import { streak, earnFreezes } from './streak.js?v=86';
-import { quillLevel, shownLevel } from './quill.js?v=86';
-import { sessionXp, titleAt } from './xp.js?v=86';
-import { newSeals, rootParts } from './seals.js?v=86';
-import { weekStart } from './days.js?v=86';
+import { C } from './constants.js?v=87';
+import { status, grade, typeFor, isMastered } from './scheduler.js?v=87';
+import { levelMap, updateAreas, curArea, rankOf, isOpen } from './village.js?v=87';
+import { streak, earnFreezes } from './streak.js?v=87';
+import { quillLevel, shownLevel } from './quill.js?v=87';
+import { sessionXp, titleAt } from './xp.js?v=87';
+import { newSeals, rootParts } from './seals.js?v=87';
+import { weekStart } from './days.js?v=87';
 
 export function shuffle(a, rnd = Math.random) {
   a = a.slice();
