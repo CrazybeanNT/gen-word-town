@@ -646,7 +646,7 @@ function curveD(p) {
 // G: the area's ground (ENVS[land].geo): dry lines and yards a path may join, wet ones it keeps off, stepping stones, props, and its path material `foot`
 // roads: which sides have a road; hard / soft: what stands on the ground; builds: [{ id, x, y, doors: [[x, y, dx, dy]] }]
 // -> { svg, ways: [{ id, p: [[x, y]...] }] }
-function footpaths(c, a, G, roads, hard, soft, builds) {
+function footpaths(c, a, G, roads, hard, soft, builds, misty) {
   var N = 25, M = 2 * N + 1, F = G.foot, dry = [], wet = [], W = 5, inks = '', fills = '', ways = [], cells = [null, null], dist = new Float32Array(M * M), from = new Int16Array(M * M), seen = new Int32Array(M * M), runs = 0;
   function sp(u, v) { return [c[0] + (u - v) * DX, c[1] + (u + v) * DY]; }
   function segs(list, into) { list.forEach(function (L) { var p = curvePts(L.p.map(function (q) { return sp(q[0], q[1]); }), L.sharp), k; for (k = 0; k < p.length - 1; k++) into.push([p[k][0], p[k][1], p[k + 1][0] - p[k][0], p[k + 1][1] - p[k][1], L.w / 2, L]); }); }
@@ -724,7 +724,7 @@ function footpaths(c, a, G, roads, hard, soft, builds) {
     }
     if (!best) return;
     ways.push({ id: b.id, p: best.p.concat([best.e]) });
-    if (best.len < 5) return; // it opens straight onto the lane
+    if (best.len < 5 || best.p.concat([best.e]).some(function (q, i, l) { var o = l[i - 1] || q; return [0, 0.25, 0.5, 0.75].some(function (t) { return misty(q[0] + (o[0] - q[0]) * t, q[1] + (o[1] - q[1]) * t); }); })) return; // it opens straight onto the lane, or would lead off under a cloud
     var open = best.L && best.L.col === F.col && !F.stones ? best.L.ext : 0, end = function (n) { return best.p.concat([[best.e[0] + best.u[0] * n, best.e[1] + best.u[1] * n]]); }, ink = end(1), k;
     if (F.stones) { // stepping stones, the last one short of what they lead to
       var run = 4, d = '';
@@ -1054,10 +1054,10 @@ function hamlet(st) {
     });
   }
   var worn = trails();
-  function landOf(a) { // an area's ground with its worn lanes where they were laid
+  function landOf(a, walk) { // an area's ground with its worn lanes where they were laid
     var E = ENVS[AREAS[a].land]; if (!E || !E.geo) return null;
     var G = E.geo(sides(a)), c = mid[a], mine = worn.list.filter(function (t) { return t.a === a || t.b === a; });
-    G.dry = G.dry.filter(function (L) { return !L.worn; }).concat(mine.map(function (t) { return { p: t.p.filter(function (q, i) { return i % 3 === 0 || i === t.p.length - 1; }).map(function (q) { var x = (q[0] - c[0]) / DX, y = (q[1] - c[1]) / DY; return [(x + y) / 2, (y - x) / 2]; }), w: 13, verge: 30, col: G.foot.col, ext: 4 }; }));
+    G.dry = G.dry.filter(function (L) { return walk || !L.worn; }).concat(mine.map(function (t) { return { p: t.p.filter(function (q, i) { return i % 3 === 0 || i === t.p.length - 1; }).map(function (q) { var x = (q[0] - c[0]) / DX, y = (q[1] - c[1]) / DY; return [(x + y) / 2, (y - x) / 2]; }), w: 13, verge: 30, col: G.foot.col, ext: 4 }; }));
     if (G.steps && mine.length) G.rim = false;
     if (G.steps) G.stones = G.stones.filter(function (p) { var q = uvPx(c, p); return !mine.some(function (t) { return t.p.some(function (z) { return Math.hypot(z[0] - q[0], z[1] - q[1]) < 22; }); }); });
     return G;
@@ -1066,20 +1066,22 @@ function hamlet(st) {
   areas.forEach(function (A) {
     var a = A.i, E = ENVS[A.land], c = mid[a]; if (!c || !E || !E.geo) return;
     var all = plots.filter(function (p) { return p.a === a; }), built = all.filter(function (p) { return p.n && p.girth; }), e = epics.filter(function (q) { return q.a === a; })[0], roads = {}; if (!built.length) return;
+    var fog = clouds.filter(function (f) { return Math.abs(f[0] - c[0]) < 170 + f[2] && Math.abs(f[1] - c[1]) < 100 + f[2]; });
     var posts = lp.filter(function (q) { return Math.abs(q[0] - c[0]) < 170 && Math.abs(q[1] - c[1]) < 100; });
     Object.keys(SIDES).forEach(function (s) { roads[s] = !melded(a, s); });
     function hard(x, y) { // nothing may be laid here: under a building, on an empty lot, at a lamp post or where the epic stands
       for (var i = 0; i < all.length; i++) { var p = all[i]; if (p.n ? Math.abs(y - p.y) < p.girth[Math.round((x - p.x) / 3) + 40] - 3 : Math.abs(x - p.x) / DX + Math.abs(y - p.y) / DY < 0.78) return true; }
       return posts.some(function (q) { return Math.abs(x - q[0]) < 5 && Math.abs(y - q[1]) < 4; }) || !!(e && Math.hypot(x - e.x, (y - e.y) / K) < (e.built ? 27 : 9));
     }
-    function soft(x, y) { // behind a building (2) or a hanging sign (1), where it would not be seen: only if there is no other way
-      return built.some(function (p) { return onG(p.paint, x, y); }) ? 2 : built.some(function (p) { var s = p.sign && p.sign.box; return s && x + 3 > s[0] && x - 3 < s[2] && y + 3 > s[1] && y - 3 < s[3]; }) ? 1 : 0;
+    function misty(x, y) { return fog.some(function (f) { return Math.hypot(x - f[0], y - f[1]) < f[2] + 5; }); }
+    function soft(x, y) { // behind a building or under a cloud (2) or a hanging sign (1), where it would not be seen: only if there is no other way
+      return built.some(function (p) { return onG(p.paint, x, y); }) || misty(x, y) ? 2 : built.some(function (p) { var s = p.sign && p.sign.box; return s && x + 3 > s[0] && x - 3 < s[2] && y + 3 > s[1] && y - 3 < s[3]; }) ? 1 : 0;
     }
-    var G = landOf(a), key = JSON.stringify([a, G.dry, sides(a), roads, e && [e.x, e.y, e.built], posts, all.map(function (p) { return [p.n, p.n && p.girth.reduce(function (t, g, i) { return t + g * (i + 1); }, 0), p.sign && p.sign.box, p.holes && p.holes.map(function (h) { return h.door && [h.x, h.y]; })]; })]), got = PATHS.get(key);
+    var G = landOf(a), key = JSON.stringify([a, G.dry, sides(a), roads, e && [e.x, e.y, e.built], posts, fog, all.map(function (p) { return [p.n, p.n && p.girth.reduce(function (t, g, i) { return t + g * (i + 1); }, 0), p.sign && p.sign.box, p.holes && p.holes.map(function (h) { return h.door && [h.x, h.y]; })]; })]), got = PATHS.get(key);
     if (got == null) { PATHS.set(key, got = footpaths(c, a, G, roads, hard, soft, built.map(function (p) {
       var d = (p.holes || []).filter(function (h) { return h.door; }).map(function (h) { return [h.x, h.y, h.k ? h.k > 0 ? -DX : DX : 0, DY]; }); // a round tower's door has no slope: straight out
       return { id: p.id, x: p.x, y: p.y, doors: d.length ? d : [[p.x - 6, p.y + 4, -DX, DY], [p.x + 6, p.y + 4, DX, DY]] }; // no door drawn: from the front of its plot
-    }))); if (PATHS.size > 80) PATHS.delete(PATHS.keys().next().value); }
+    }), misty)); if (PATHS.size > 80) PATHS.delete(PATHS.keys().next().value); }
     env += got.svg; got.ways.forEach(function (w) { ways.push(w); });
   });
   function trails() {
@@ -1126,7 +1128,7 @@ function hamlet(st) {
       ROUND.forEach(function (s, k) {
         var j = joined(a, s), px = function (o, s) { return function (p) { return uvPx(mid[o], p); }; };
         if (j && j.b < a) return;
-        var es = j ? [j.e] : (endsOf(a)[s] || []).filter(function (e) { return e.worn && !e.water; });
+        var es = j ? [j.e] : across(a, s) >= 0 ? [] : (endsOf(a)[s] || []).filter(function (e) { return e.worn && !e.water; });
         es.forEach(function (e) {
           var p = wayOut(e, s).map(px(a)), as = j ? [a, j.b] : [a], n = p.length;
           p.push(uvPx(mid[a], edgeUV(s, e.t, STEP / 2)));
@@ -1184,7 +1186,7 @@ function hamlet(st) {
   // the walks take a while to work out, so they are left to the caller: run people to its end and folk, env and the empty shapes among ops are filled in. It hands them back too: as st.housed they save working them out again
   function house(out) { town.env = out.css + town.env; town.folk = out.who; out.layers.forEach(function (d, i) { gaps.ops[i].d = d || ''; }); return out; }
   function* settleIn() {
-    var out = yield* folkOut({ turn: st.folk, born: st.born, cap: st.cap, plots: kept, epics: epics, secrets: secrets, clouds: clouds, lp: lp, ways: ways, env: env + links, mid: mid, sides: sides, land: landOf, depth: depth, ys: gaps.ys });
+    var out = yield* folkOut({ turn: st.folk, born: st.born, cap: st.cap, plots: kept, epics: epics, secrets: secrets, clouds: clouds, lp: lp, ways: ways, env: env + links, mid: mid, sides: sides, land: function (a) { return landOf(a, true); }, depth: depth, ys: gaps.ys });
     return out && house(out);
   }
   plots.forEach(function (p) {
