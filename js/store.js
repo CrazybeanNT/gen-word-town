@@ -1,6 +1,6 @@
-import { dayNum } from './days.js?v=92';
-import { C } from './constants.js?v=92';
-import { ITEMS } from './gear-items.js?v=92';
+import { dayNum } from './days.js?v=93';
+import { C } from './constants.js?v=93';
+import { ITEMS } from './gear-items.js?v=93';
 export const KEY = 'wordtown', VERSION = 2;
 // Equipment. own: { id: day won }; on: { group: id worn }; box: a win's boxes, { wk, ids, open }, until one is kept; n: wins that gave boxes; rare: a rare find has been offered; sets: { matching set: day first worn }; last: the share right of the last 7 rounds
 // day: what counts for one game day only, KIT_DAY; st: each item's own counts, KIT
