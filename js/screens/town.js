@@ -203,7 +203,7 @@ function update(ctx) {
     return hit(p.x - 28, p.y - 48, 56, 68, '', 12, 18, // the number is on the building's own sign board
       !p.n ? 'Empty plot' : bname(data, p.a, p.k, names(state)) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`) +
       (p.sign ? `<i class="tsign" style="position:absolute;pointer-events:none;left:${p.sign.face[0]}px;top:${p.sign.face[1]}px;width:${p.sign.face[2] - p.sign.face[0]}px;height:${p.sign.face[3] - p.sign.face[1]}px"></i>` : '');
-  }).join('') + flowers(ctx, v.plots) + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('') +
+  }).join('') + flowers(ctx, v) + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('') +
     v.epics.map(e => hit(e.x - 14, e.built ? e.y - 104 : e.y - 18, 28, e.built ? 82 : 34, e.built ? 'Epic' : '?', 12, 18, e.built ? epicName(state, e.a) : 'Mystery plot', e.dark ? MUTED : e.built ? BLUE : INK, e.built ? PAPER : YELLOW, `data-act="plot" data-id="e${e.a}"`)).join('') +
     (v.bridge ? hit(v.bridge.x - 45, v.bridge.y - 48, 90, 68, 'Epic', 12, 18, BRIDGE.name, BLUE, PAPER, 'data-act="plot" data-id="bridge"') : '') +
     // over the tap boxes: each building's own drawing with its sign, back to front, so a tap on what shows picks what shows

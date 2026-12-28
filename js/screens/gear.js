@@ -264,9 +264,16 @@ export function skimAt(ctx, x, y, k) {
 }
 // flowers by the signs, and what hangs over the village
 const PETAL = { latin: '#C2361B', greek: '#2A3FDB', french: '#F2A0A8', germanic: '#FFC72C', other: '#7A4FB5' };
-export function flowers(ctx, plots) {
+// by the sign, on the first side of it that is clear of every sign, and of every epic if one is
+export function beside(p, { plots, epics }) {
+  const [l, u, r, d] = p.sign.box, x = (l + r) / 2 - 11, y = (u + d) / 2 - 11, signs = plots.filter(q => q.sign).map(q => q.sign.box), tall = epics.map(e => [e.x - 14, e.y - 104, e.x + 14, e.y - 22]);
+  const spots = [[r, y], [l - 22, y], [x, d], [x, u - 22], [r, u - 22], [l - 22, u - 22], [r, d], [l - 22, d]];
+  const clear = not => spots.find(([a, b]) => !not.some(n => a < n[2] && a + 22 > n[0] && b < n[3] && b + 22 > n[1]));
+  return clear([...signs, ...tall]) || clear(signs) || spots[0];
+}
+export function flowers(ctx, v) {
   const up = G.blooms(ctx.state, ctx.data, ctx.today); if (!up.length) return '';
-  return plots.filter(p => p.sign && up.includes(p.group)).map(p => `<svg width="22" height="22" viewBox="-11 -11 22 22" aria-hidden="true" style="position:absolute;left:${p.sign.box[2] - 6}px;top:${p.sign.box[1] - 12}px;pointer-events:none" stroke="${INK}" stroke-width="1.6">${[0, 72, 144, 216, 288].map(a => `<circle r="4.2" cy="-5" transform="rotate(${a})" fill="${PETAL[ctx.data.groupById[p.group].origin] || PETAL.other}"/>`).join('')}<circle r="3" fill="#FFF9E8"/></svg>`).join('');
+  return v.plots.filter(p => p.sign && up.includes(p.group)).map(p => { const [x, y] = beside(p, v); return `<svg width="22" height="22" viewBox="-11 -11 22 22" aria-hidden="true" style="position:absolute;left:${x}px;top:${y}px;pointer-events:none" stroke="${INK}" stroke-width="1.6">${[0, 72, 144, 216, 288].map(a => `<circle r="4.2" cy="-5" transform="rotate(${a})" fill="${PETAL[ctx.data.groupById[p.group].origin] || PETAL.other}"/>`).join('')}<circle r="3" fill="#FFF9E8"/></svg>`; }).join('');
 }
 export function festoon(ctx, dark) {
   const s = G.parties(ctx.state, ctx.today), wreath = G.blooms(ctx.state, ctx.data, ctx.today).length >= 8, C6 = ['#C2361B', '#FFC72C', '#2A3FDB', '#FFF9E8', '#4DB15F'];

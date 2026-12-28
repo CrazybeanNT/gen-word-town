@@ -148,6 +148,10 @@ module.exports = async ({ test, R, assert, data, store, seeded, masterAll, openA
   item('t5', () => { const st = player(['t5']); st.sea[Sea.things[0].id] = { n: 1, d: T }; for (let k = 0; k < 5; k++) play(st, [], T, { s: 5 + k }); eq(G.kit(st, 't5').n, 3); ok(G.whistle(st, Sea.things[0].id, T) && !G.whistle(st, Sea.things[1].id, T)); eq([G.kit(st, 't5').n, st.sea[Sea.things[0].id].n], [2, 1]); });
   item('t6', () => { const st = player(['t6']), ks = Sea.things.filter(k => k.word && st.words[k.word]).slice(0, 5); ks.forEach(k => { st.sea[k.id] = { n: 1, d: T }; }); eq([xp(play(st), 't6'), xp(play(st, [], T, { s: 6 }), 't6'), xp(play(st, [], T, { s: 7 }), 't6')], [30, 5, 0]); });
   item('t7', () => { const st = player(['t7']), g = data.byGroup[data.areas[0][0]]; eq(xp(end(st, fake(st, [...g, ...g].slice(0, 12))), 't7') > 0, true); ok(G.blooms(st, data, T).includes(g[0].group) && !G.blooms(st, data, T + 7).length); });
+  await test('equipment t7: what stands by a sign covers no sign, with all of them up', async () => {
+    const Mp = await R('map.js'), st = store.blank(); st.open = data.areas.map((x, i) => i); st.areasDone = 20; masterAll(st, data.words, T);
+    for (const { v } of Mp.scene(st, data, T).halves) for (const p of v.plots.filter(p => p.sign)) { const [x, y] = Gs.beside(p, v); ok(!v.plots.some(q => q.sign && x < q.sign.box[2] && x + 22 > q.sign.box[0] && y < q.sign.box[3] && y + 22 > q.sign.box[1]), p.id); }
+  });
   item('t8', () => { const st = player(['t8']); G.kit(st, 't8').names[data.areas[0][0]] = 'x'.repeat(40); eq(store.migrate(clone(st)).gear.st.t8.names[data.areas[0][0]].length, 24); st.gear.on = {}; ok(Gs.names(st)[data.areas[0][0]], 'the name stays with it off'); });
   item('t9', () => { const st = player(['t9']), k = Sea.things.find(k => k.word); st.gear.day.right = [k.word]; eq(G.weigher(st)(k), 25); eq(G.tapped(st, k, T).heard, k.word); });
   item('t10', () => { const st = player(['t10']), r = end(st, fake(st, data.words)); ok(rows(r, 't10').some(x => x.xp === 60)); eq(G.kit(st, 't10').got, ''); eq(rows(r, 't10')[0].xp, 5 * rows(r, 't10')[0].t.split(': ')[1].split(', ').length); });
