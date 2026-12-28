@@ -26,9 +26,9 @@ var RIVER = (function () {
   function diamond(c) { var h = STEP / 2; return 'M' + [sp(c, -h, -h), sp(c, h, -h), sp(c, h, h), sp(c, -h, h)].map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z'; }
   function ground(c, a, nb) {
     var dp = diamond(c), m = smooth(pts(c, MAIN)), s = '', ln = lanes(nb).map(function (k) { return smooth(pts(c, LANE[k])); }).join('');
-    s += '<clipPath id="rv' + a + '"><path d="' + dp + '"/></clipPath><path clip-path="url(#turf)" d="' + plot(c, nb) + '" fill="' + STONE + '" stroke="none"/><g clip-path="url(#rv' + a + ')">';
+    s += '<clipPath id="rv' + a + '"><path d="' + dp + '"/></clipPath><g clip-path="url(#rv' + a + ')">';
     var pebbles = '', i; for (i = 0; i < 60; i++) { var q = sp(c, (hash(i, 31) - 0.5) * 2.1, (hash(i, 37) - 0.5) * 2.1), r = 1.6 + hash(i, 41) * 2; pebbles += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }
-    s += '<path d="' + pebbles + '" fill="' + PEBBLE + '" stroke="none"/>' + mix(c, a, nb, edges(nb));
+    s += '<path d="' + pebbles + '" fill="' + PEBBLE + '" stroke="none"/>';
     var q0 = sp(c, 0, 0), shore = 'M' + n1(q0[0] - SHOREY[2]) + ' ' + n1(q0[1]) + 'a' + SHOREY[2] + ' ' + SHOREY[3] + ' 0 1 0 ' + 2 * SHOREY[2] + ' 0a' + SHOREY[2] + ' ' + SHOREY[3] + ' 0 1 0 ' + -2 * SHOREY[2] + ' 0z';
     s += '<path d="' + shore + '" stroke-width="4"/>' + stroke(m, INK, 64) + '<path d="' + shore + '" fill="' + SAND + '" stroke="none"/>' + stroke(m, SAND, 60) + stroke(m, INK, 44) + stroke(m, TEAL, 40) + stroke(m, SHINE, 14, ' stroke-opacity="0.55"');
     s += '<g class="rv-cur" stroke="' + PAPER + '" stroke-width="3" fill="none">' + stroke(m, PAPER, 3, ' stroke-dasharray="10 16"') +

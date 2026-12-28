@@ -1098,6 +1098,24 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     }
     assert.ok(sides > 20, sides + ' coast sides');
   });
+  test('ground: no grass shows between two open areas, whichever of their neighbours are open, and none lies over an area it only meets at a corner', () => {
+    let pairs = 0;
+    for (const isle of [0, 1]) for (const skip of [0, 2, 3]) { // skip: every so many areas still under cloud
+      const open = both.AREAS.map((_, i) => i).filter(i => both.AREAS[i].isle < isle || both.AREAS[i].isle === isle && !(skip && i % skip === 1)), v = both.hamlet({ isle, done: open.length - 1, open });
+      const turf = both.shapes(v.coast.turf).map(s => s.p), own = [...v.env.matchAll(/<path clip-path="url\(#turf\)" d="([^"]+)"/g)].map(m => both.shapes(m[1]).map(s => s.p)), on = (list, p) => list.some(q => both.inside(q, ...p));
+      const areas = v.areas.filter(A => A && A.state !== 'fog' && both.AREAS[A.i].isle === isle); assert.strictEqual(own.length, areas.length);
+      areas.forEach((A, k) => {
+        const at = (u, w) => [A.x + (u - w) * 62, A.y + (u + w) * 34], nb = v.beside(A.i);
+        Object.entries(both.SIDES).forEach(([s, d]) => {
+          if (nb[s] === 'sea' || nb[s] === 'fog') return;
+          pairs++;
+          for (let t = -1.2; t < 1.25; t += 0.1) for (const o of [1.1, 1.15, 1.2, 1.25]) { const p = d[2] ? at(t, o * d[3]) : at(o * d[3], t); if (on(turf, p)) assert.ok(own.some(g => on(g, p)), `area ${A.i} ${s}: grass between it and its neighbour`); }
+        });
+        for (const u of [-1.1, 1.1]) for (const w of [-1.1, 1.1]) own.forEach((g, j) => assert.ok(j === k || !on(g, at(u, w)), `area ${areas[j].i}'s ground lies over area ${A.i}`));
+      });
+    }
+    assert.ok(pairs > 120, pairs + ' sides');
+  });
   test('wharf: crates splash into the sea until its shipyard stands, and only then does a ship call for them', () => {
     const k = Art.AREA_GROUPS[1].indexOf(Art.ENVS.wharf.ship), wharf = lv => Art.hamlet({ done: 1, open: [0, 1], lv: [[5, 5, 5, 5, 5], lv] }).links;
     assert.ok(k >= 0, 'the wharf has its shipyard');
