@@ -413,9 +413,14 @@ function crossing(c, id, s, e, st, d) {
     part(-PIER, IN, all); across(-PIER + 0.017);
     [-1, 0, 1].forEach(function (k) { var p = uvPx(c, edgeUV(s, e.t + k * halfT(w - 2), 1.25 + PIER - 0.017)); out += '<path d="M' + n1(p[0]) + ' ' + n1(p[1]) + 'v7"/>'; });
   } else if (st === 'sea' && e.mouth) {
-    if (e.water === 'lava') { // over the beach and out into the sea, where it cools to rock
-      part(-SHORE - 0.06, IN, all);
-      [[-0.5, 7, 4.5], [0.52, 6, 4], [0.05, 8, 5]].forEach(function (r) { var p = uvPx(c, edgeUV(s, e.t + r[0] * hw * 1.5, 1.25 + SHORE + 0.05 + (r[1] === 8 ? 0.06 : 0))); var x = p[0], y = p[1], a = r[1], b = r[2]; out += '<path d="M' + [[-a, b * 0.6], [-a * 0.7, -b * 0.7], [0, -b * 1.3], [a * 0.8, -b * 0.5], [a, b * 0.6], [0, b]].map(function (q) { return n1(x + q[0]) + ' ' + n1(y + q[1]); }).join('L') + 'z" fill="#8A8494" stroke-width="2"/>'; });
+    if (e.water === 'lava') { // over the beach and on into the sea as a glowing tongue, cooled to rock along its sides, steaming at its tip
+      var sea = function (q) { return uvPx(c, edgeUV(s, e.t + q[0], 1.25 + SHORE + q[1])); }, xy = function (p) { return n1(p[0]) + ' ' + n1(p[1]); },
+        lick = function (q) { q = q.map(sea); return 'M' + xy(q[0]) + q.slice(1, -1).map(function (p, i) { var z = q[i + 2]; return 'Q' + xy(p) + ' ' + xy(i + 3 < q.length ? [(p[0] + z[0]) / 2, (p[1] + z[1]) / 2] : z); }).join(''); };
+      part(-SHORE - 0.03, IN, all);
+      out += '<path d="' + lick([[-0.13, 0.01], [-0.15, 0.08], [-0.2, 0.22], [-0.15, 0.36], [0, 0.42], [0.13, 0.34], [0.17, 0.2], [0.14, 0.08], [0.13, 0.01]]) + '" fill="' + L[2][0] + '" stroke-width="2.4"/>';
+      part(-SHORE - 0.32, -SHORE, e.flow);
+      [[-0.27, 0, 7, 4.5], [0.27, 0.02, 7, 4.5], [0.28, 0.17, 4.5, 3]].forEach(function (r) { var p = sea(r), x = p[0], y = p[1], a = r[2], b = r[3]; out += '<path d="M' + [[-a, b * 0.6], [-a * 0.7, -b * 0.7], [0, -b * 1.3], [a * 0.8, -b * 0.5], [a, b * 0.6], [0, b]].map(function (q) { return n1(x + q[0]) + ' ' + n1(y + q[1]); }).join('L') + 'z" fill="#8A8494" stroke-width="2"/>'; });
+      [[0, 0.34, -10, 3.4], [0, 0.34, -16, 2.4]].forEach(function (r) { var p = sea(r), R = r[3]; out += '<path d="M' + n1(p[0] - R + (r[2] + 10) / 3) + ' ' + n1(p[1] + r[2]) + 'a' + R + ' ' + R + ' 0 1 0 ' + 2 * R + ' 0a' + R + ' ' + R + ' 0 1 0 ' + -2 * R + ' 0z" fill="' + PAPER + '" stroke-width="2"/>'; });
     } else { part(0, IN, all); part(-SHORE + 0.025, 0, [[INK, w]]); part(-SHORE - 0.02, 0, [[WATER, w - 4]]); } // a river meets the sea under its bridge
   } else if (e.water) part(0, IN, all); // a liquid runs to the border, where its neighbour's takes over
   else if (st === 'sea' && e.coast) { part(-0.12, IN, all); across(-0.12); } // over the turf to its jetty
@@ -907,6 +912,7 @@ function hangSpot(p, id, t, room, sees) {
   pass(); if (!best || best.sc >= 40) pass(0, 1); if (!best || best.sc >= 1e7) { var b0 = best; best = null; pass(1); pass(1, 1); if (!best) { pass(2); pass(2, 1); } if (!best) { pass(3); pass(3, 1); } if (best) best.sc += 1e5; if (b0 && (!best || b0.sc < best.sc)) best = b0; } // a wall with a lamp or a neighbour in the way beats none, but not one in the fog or crowded out
   if (!best) return null;
   var b = best; if (b.sc >= 1e4) b.tight = 1; delete b.sc; // nowhere clear of everything else, or off its walls
+  b.L = Math.abs(b.x - b.ax) + b.w / 2 + 3; // the bar ends just past its board
   var arm = [[b.ax, b.ay - 0.6], [b.ax + b.sd * b.L, b.ay + K * b.L - 0.6], [b.ax + b.sd * b.L, b.ay + K * b.L + 0.6], [b.ax, b.ay + 0.6]];
   b.P = corners(b.x, b.y, b.w + 4, b.h + 4, b.k); b.arm = arm; // P and post: the board and bracket out to their ink, which a name tag keeps off
   var all = b.P.concat(arm), xs = all.map(function (q) { return q[0]; }), ys = all.map(function (q) { return q[1]; });
@@ -1200,9 +1206,9 @@ function hamlet(st) {
           o = cost[q.length - 1].indexOf(Math.min.apply(null, cost[q.length - 1])); best = { p: [], hits: 0 };
           for (i = q.length - 1; i >= 0; i--) { z = q[i]; m = [z[0] + z[2] * (o - W) * 2, z[1] + z[3] * (o - W) * 2]; best.p.unshift(m); o = from[i][o]; }
           function clash(z) { return blocked(z, as); }
-          function wharf(a) { return geos[a].yards.some(function (h) { return h.run; }); } 
-          while (best.p.length && clash(best.p[0])) best.p.shift(); while (best.p.length && clash(best.p[best.p.length - 1])) best.p.pop();
-          function under(o, f) { var z = best.p[f ? 0 : best.p.length - 1], c = mid[o], t; if (z && wharf(o)) for (t = 0.1; t < 0.6; t += 0.1) best.p[f ? 'unshift' : 'push']([z[0] + (c[0] - z[0]) * t, z[1] + (c[1] - z[1]) * t]); } // on in under the deck, which covers its end
+          function wharf(a) { return geos[a].yards.some(function (h) { return h.run; }); } 
+          while (best.p.length && clash(best.p[0])) best.p.shift(); while (best.p.length && clash(best.p[best.p.length - 1])) best.p.pop();
+          function under(o, f) { var z = best.p[f ? 0 : best.p.length - 1], c = mid[o], t; if (z && wharf(o)) for (t = 0.1; t < 0.6; t += 0.1) best.p[f ? 'unshift' : 'push']([z[0] + (c[0] - z[0]) * t, z[1] + (c[1] - z[1]) * t]); } // on in under the deck, which covers its end
           under(a, 1); if (j) under(j.b);
           best.hits = best.p.filter(clash).length;
           if (best.p.length < 4) return;

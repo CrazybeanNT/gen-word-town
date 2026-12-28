@@ -2783,7 +2783,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
         if (!i) assert.ok(a >= box[0] && b >= box[1] && c <= box[2] && d <= box[3], say + ' is not whole in view');
         for (const [px, py, r] of clouds) assert.ok(Math.hypot(Math.min(c, Math.max(a, px)) - px, Math.min(d, Math.max(b, py)) - py) > r, say + ' is in the fog');
         const over = (A, px, py, k) => Math.abs(px - A.x) / 155 + Math.abs(py - A.y) / 85 <= k;
-        if (k.on === 'air') { for (let px = a; px <= c; px += 7) for (let py = b; py <= d; py += 7) { assert.ok(open.some(A => over(A, px, py, 1.45)), say + ' leaves the open areas'); assert.ok(!shut.some(A => over(A, px, py, 0.9)), say + ' is over a shut area'); } continue; }
+        if (k.on === 'air') { for (let px = a; px <= c; px += 7) for (let py = b; py <= d; py += 7) { assert.ok(open.some(A => over(A, px, py, 1.55)), say + ' leaves the open areas'); assert.ok(!shut.some(A => over(A, px, py, 0.9)), say + ' is over a shut area'); } continue; } // 1.4 and the 8px cell it is worked out in
         for (const px of [a, (a + c) / 2, c]) assert.ok(open.some(A => over(A, px, d, 1.25)) || Beach.onSand(px, d, 15), say + ' stands off the land');
         const strip = [a, d - 8 * f, c, d];
         for (const t of bodies) for (const p of t.p) for (const [px, py] of p) { assert.ok(!inside(px, py, strip), say + ' stands in something'); if (t.y > d + 1) assert.ok(!inside(px, py, [a, b, c, d]), say + ' hides what is before it'); }
