@@ -2,6 +2,7 @@
 function hoop(g, x, y, rx, ry, w, col) { var a = n1((rx - w) * g.s), b = n1((ry - w) * g.s); add(g, col, el(g, x, y, rx, ry) + 'M' + X(g, x - rx + w) + ' ' + Y(g, y) + 'a' + a + ' ' + b + ' 0 1 1 ' + n1(2 * a) + ' 0a' + a + ' ' + b + ' 0 1 1 ' + n1(-2 * a) + ' 0z'); }
 function beam(g, x0, y0, x1, y1, w, col) { add(g, col, pg(g, [x0 - w, y0, x0 + w, y0, x1 + w, y1, x1 - w, y1])); }
 function ladder(g, x0, y0, x1, y1, n) { var s = pl(g, [x0 - 1.8, y0, x1 - 1.8, y1]) + pl(g, [x0 + 1.8, y0, x1 + 1.8, y1]), i; for (i = 1; i < n; i++) { var x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; s += pl(g, [x - 1.8, y, x + 1.8, y]); } add(g, 'ln', s); }
+ladder = fine(ladder);
 function petals(g, x, y, r, n, col) { var a = [], i; for (i = 0; i < 2 * n; i++) { var q = i % 2 ? r * 0.66 : r, t = i * Math.PI / n; a.push(x + q * Math.cos(t), y + q * Math.sin(t)); } add(g, col, pg(g, a)); }
 function lift2(g, x, y) { lift(g, y, x); return g; }
 
@@ -22,7 +23,7 @@ def('thesis', 'shelf tower', grow([1, 1, 1, 1], function (g, T, R, lit) {
   }
   side(au - 1.2);
   box(g, 0, -H, au + 1, av + 1, 2.5, R); top(g, 0, -H, au + 1, av + 1, 2.5, R);
-  if (T > 3) { add(g, R, pg(g, [c.Lx - 1, c.Ly - H - 2.5, c.Fx - 1, c.Fy - H - 2.5, (c.Lx + c.Fx) / 2 - 1, (c.Ly + c.Fy) / 2 - H - 13])); kind(g, 'r'); }
+  if (T > 3) { gable(g, 0, -H - 2.5, au + 1, av + 1, 0, 9, R, PAPER, 0); }
   g.q = 2;
   if (T > 1) mv(g, 'drift', 0, 0, function () { ladder(g, c.Lx + 3, c.Ly + 9, c.Lx + 8, c.Ly + 8 * K - H * 0.62, T + 3); }, { far: [au * 0.7, au * 0.7 * K] });
   if (T > 3) ladder(g, c.Fx - 9, c.Fy + 4, c.Fx - 5, c.Fy - 5 * K - H * 0.4, 5);
@@ -84,12 +85,12 @@ def('pher', 'ferris wheel', grow([1, 1, 1, 1], function (g, T, R, lit) {
 def('trop', 'sunflower tower', grow([1.15, 1.1, 1.05, 1], function (g, T, R, lit) {
   var h = [28, 38, 46, 52][T - 1], hr = [11, 12, 13, 14][T - 1], LEAF = '#5FB04A', i;
   function leaf(y, d, s) { add(g, LEAF, P(g, ['M', d * 3, y, 'Q', d * 9 * s, y - 9 * s, d * 17 * s, y - 4 * s, 'Q', d * 10 * s, y + 3 * s, d * 3, y, 'z'])); kind(g, 't'); add(g, 'ln', pl(g, [d * 3, y, d * 13 * s, y - 3.5 * s])); }
-  function head(x, y, r) { mv(g, 'swing', x, y + r * 0.6, function () { g.q = 2; petals(g, x, y, r, 9, YELLOW); g.q = 0; add(g, DIRT, el(g, x, y, r * 0.52, r * 0.52)); kind(g, 'r'); add(g, 'k', el(g, x - r * 0.18, y - r * 0.1, 1, 1) + el(g, x + r * 0.2, y - r * 0.15, 1, 1) + el(g, x, y + r * 0.2, 1, 1)); }, { a: 9 }); }
+  function head(x, y, r) { g.t = r < 9 ? 1 : 0; mv(g, 'swing', x, y + r * 0.6, function () { g.q = 2; petals(g, x, y, r, 9, YELLOW); g.q = 0; add(g, DIRT, el(g, x, y, r * 0.52, r * 0.52)); kind(g, 'r'); add(g, 'k', el(g, x - r * 0.18, y - r * 0.1, 1, 1) + el(g, x + r * 0.2, y - r * 0.15, 1, 1) + el(g, x, y + r * 0.2, 1, 1)); }, { a: 9 }); g.t = 0; }
   if (T > 3) { cyl(g, 0, 2, 13, 13, 7, PAPER); cwin(g, 0, 2, 13, 2, 3, 3, 3.5, lit); cone(g, 0, 2, 14.5, 7, 7, DIRT); add(g, 'k', el(g, -6, -6, 1, 1) + el(g, 5, -5.5, 1, 1) + el(g, -1, -3.5, 1, 1) + el(g, 9, -3.5, 1, 1) + el(g, -10, -3.5, 1, 1)); } // a roof tiled with seeds
   if (T > 2) { add(g, 'ln', P(g, ['M', 2, -h * 0.5, 'Q', 16, -h * 0.5, 17, -h * 0.7])); head(17, -h * 0.7 - 5, 7); }
   if (T > 3) { add(g, 'ln', P(g, ['M', -2, -h * 0.62, 'Q', -17, -h * 0.62, -18, -h * 0.84])); head(-18, -h * 0.84 - 5, 7); }
   cyl(g, 0, 0, 6.5, 5, h, LEAF);
-  if (T < 4) add(g, 'k', pg(g, [-2, 2.5, 2, 2.5, 2, -5, 0, -6.5, -2, -5]));
+  if (T < 4) { g.dim = pg(g, [-2, 2.5, 2, 2.5, 2, -5, 0, -6.5, -2, -5]); add(g, 'k', g.dim); }
   for (i = 1; i < T; i++) { var w = el(g, 0, -h * (0.2 + 0.2 * i), 1.5, 2.2); add(g, 'k', w); if (lit) g.lit += w; }
   leaf(-h * 0.3, -1, 1); leaf(-h * 0.42, 1, 0.9);
   if (T > 1) { leaf(-h * 0.62, -1, 0.75); g.q = 1; person(lift2(g, -11, -h * 0.3 - 4), RED); lift2(g, 11, h * 0.3 + 4); g.q = 0; } // someone out on a leaf
@@ -98,7 +99,7 @@ def('trop', 'sunflower tower', grow([1.15, 1.1, 1.05, 1], function (g, T, R, lit
 
 def('stasis', 'stilt house', grow([1, 1, 1, 1], function (g, T, R, lit) {
   var L = [15, 20, 22, 24][T - 1], cx = T > 3 ? -8 : 0, cy = 0, c = cor(cx, cy, 9, 7), p = cor(cx, cy - L, 12, 10), WOOD = '#C99A5B', b, s = '', i;
-  function leg(x, y, h) { add(g, DIRT, pg(g, [x - 1.1, y, x + 1.1, y, x + 1.1, y - h, x - 1.1, y - h])); kind(g, 'w'); }
+  function leg(x, y, h) { fine(add)(g, DIRT, pg(g, [x - 1.4, y, x + 1.4, y, x + 1.4, y - h, x - 1.4, y - h])); kind(g, 'w'); }
   if (T > 3) { // a walkway out to a lookout on its own two legs
     leg(17, -10, L + 6); leg(25, -6, L + 6); box(g, 21, -8 - L - 4, 5, 4, 2, WOOD); top(g, 21, -8 - L - 4, 5, 4, 2, WOOD); hip(g, 21, -8 - L - 6, 4, 3.5, 8, 6, R, 1.5); ln(g, [17, -8 - L - 6, 17, -8 - L - 14]); ln(g, [25.5, -5 - L - 6, 25.5, -5 - L - 14]);
     add(g, WOOD, pg(g, [p.Rx - 4, p.Ry - 2, 16, -8 - L - 6, 18, -8 - L - 3, p.Rx - 2, p.Ry + 1])); add(g, 'ln', pl(g, [p.Rx - 4, p.Ry - 7, 16, -8 - L - 11]));

@@ -1,7 +1,7 @@
 // Area 28: number and size: one, two, great, small, equal.
 var SAND = '#EAD9A6', PINK = '#F28CB8';
 function blob(g, x, y, a, b) { return P(g, ['M', x - a, y, 'Q', x - a, y - b, x, y - b, 'Q', x + a, y - b, x + a, y, 'Q', x + a, y + b, x, y + b, 'Q', x - a, y + b, x - a, y, 'z']); }
-function onOwnIsland(sc, fn) { return function (g, T, R, lit) { g.q = 1; add(g, SAND, blob(g, 0, 2, 40, 22)); add(g, GRASS, blob(g, 0, 0.5, 35, 18.5)); g.q = 0; if (T > 3) plinth(g, 22, 4); at(g, 0, 0, sc[T - 1], function (g) { fn(g, T, R, lit); }); }; }
+function onOwnIsland(sc, fn) { return function (g, T, R, lit) { g.q = 1; add(g, SAND, T > 3 ? blob(g, 0, 2, 50, 29) : blob(g, 0, 2, 40, 22)); add(g, GRASS, T > 3 ? blob(g, 0, 0.5, 46, 26) : blob(g, 0, 0.5, 35, 18.5)); g.q = 0; if (T > 3) plinth(g, 22, 4); at(g, 0, 0, sc[T - 1], function (g) { fn(g, T, R, lit); }); }; }
 function spiralHorn(g, x, y, w, h) { add(g, PAPER, pg(g, [x - w, y, x + w, y, x, y - h])); kind(g, 'r'); var d = '', i, n = Math.round(h / 6); for (i = 1; i < n; i++) { var t = i / n, u = (i + 0.7) / n; d += pl(g, [x - w * (1 - t), y - h * t, x + w * (1 - u), y - h * u]); } add(g, 'ln', d); }
 function unicornHead(g, x, y, s) {
   at(g, x, y, s, function (g) {
@@ -32,7 +32,7 @@ def('unus', 'unicorn stable', onOwnIsland([0.9, 0.95, 1, 1], function (g, T, R, 
 function biplane(g, x, y, s, tail) { // nose down-left, so both wings show one over the other
   at(g, x, y, s, function (g) {
     function wing(z) { add(g, RED, pg(g, [-10, -10 * K - z, 10, 10 * K - z, 13.5, 10 * K - 3.5 * K - z, -6.5, -10 * K - 3.5 * K - z])); }
-    add(g, 'k', el(g, -3, 3.5, 1.6, 2) + el(g, 3.5, 6.5, 1.6, 2));
+    ln(g, [-3, -4, -3, 4]); ln(g, [3.5, -1, 3.5, 7]); add(g, 'k', el(g, -3, 4, 1.8, 2.2) + el(g, 3.5, 7, 1.8, 2.2));
     wing(2);
     if (tail) add(g, PAPER, pg(g, [2, -6, 14, -6 - 12 * K, 15, -9 - 12 * K, 13, -15 - 12 * K, 10, -10 - 12 * K + 2, 3, -10]));
     add(g, PAPER, el(g, 0, -5, 4, 4.4)); add(g, BLUE, el(g, -0.8, -4.6, 1.7, 1.9));
@@ -47,8 +47,8 @@ def('duo', 'biplane hangar', onOwnIsland([0.85, 0.95, 1, 1], function (g, T, R, 
   function arch(r, hh, dx, dy) { var a = [], i; for (i = 0; i <= n; i++) { var t = Math.PI * i / n, d = au - r * Math.cos(t); a.push(c.Lx + d + dx, c.Ly + d * K - hh * Math.sin(t) + dy); } return a; }
   if (T > 3) { var tx = cx + au + 6, ty = cy - av - 2; cyl(g, tx, ty, 5, 4.5, 40, PAPER); cyl(g, tx, ty - 40, 7, 7.5, 7, BLUE); cwin(g, tx, ty - 40, 7.2, 1.2, 3, 4, 4.5, lit); cone(g, tx, ty, 8.5, 47, 6, R); }
   f = arch(au, h, 0, 0); bk = arch(au, h, 2 * av, -2 * av * K);
-  var rf = []; for (i = bk.length - 2; i >= 0; i -= 2) rf.push(bk[i], bk[i + 1]);
-  add(g, R, pg(g, f.concat(rf))); kind(g, 'r');
+  var rf = f.slice(0, 8).concat(bk.slice(6), f.slice(-2)); // up the front arch, over along the ridge, down the back one
+  add(g, R, pg(g, rf)); kind(g, 'r');
   add(g, 'ln', pl(g, [f[6], f[7], bk[6], bk[7]]) + pl(g, [f[10], f[11], bk[10], bk[11]]));
   add(g, PAPER, pg(g, f)); kind(g, 'w'); var o = pg(g, arch(au - 3, h - 3, 0, 0)); add(g, MUTED, o); if (lit) g.lit += pg(g, arch(3, 3, 0, -h + 6));
   g.q = 1;
@@ -82,11 +82,13 @@ def('magn', 'giant beanstalk', onOwnIsland([1, 1, 1, 1], function (g, T, R, lit)
   }
 }));
 
+biplane = fine(biplane);
 function weeHouse(g, x, y, a, b, h, col, lit) { // two shapes each: there are many of them
   var c = cor(x, y, a, b), px = x + a, py = y + K * a - h * 1.9;
   add(g, PAPER, pg(g, [c.Lx, c.Ly, c.Fx, c.Fy, c.Rx, c.Ry, c.Rx, c.Ry - h, px, py, c.Fx, c.Fy - h, c.Lx, c.Ly - h])); kind(g, 'w'); if (lit) wl(g, [x, y, a, b], 0.5, 0.8, 1.6, 2, lit);
   add(g, col, pg(g, [c.Lx, c.Ly - h, c.Fx, c.Fy - h, px, py, px - 2 * a, py - 2 * a * K])); kind(g, 'r');
 }
+weeHouse = fine(weeHouse);
 def('min', 'model village', onOwnIsland([0.95, 1, 1, 1], function (g, T, R, lit) {
   var hs = [[-16, -3, RED], [-2, -14, BLUE], [12, 6, R]], i;
   function church() { weeHouse(g, 1, 0, 6.5, 4, 6, R, lit); box(g, -4.5, -2.5, 2.8, 2.8, 12, PAPER); hip(g, -4.5, -2.5, 2.8, 2.8, 12, 10, RED, 0.6); }
@@ -96,9 +98,9 @@ def('min', 'model village', onOwnIsland([0.95, 1, 1, 1], function (g, T, R, lit)
   if (T > 3) { box(g, -4, -17, 6, 5, 6, '#B9B4AE'); teeth(g, -4, -17, 6, 5, 6, '#B9B4AE'); cyl(g, -11, -17, 2.8, 2.8, 10, '#B9B4AE'); cone(g, -11, -17, 3.6, 10, 6, RED); hs.splice(1, 1); }
   hs.sort(function (a, b) { return a[1] - b[1]; }).forEach(function (q, k) { if (k === 1) church(); weeHouse(g, q[0], q[1], 4.6, 3.8, 4.4, q[2], lit && k % 2); });
   if (T > 2) {
-    g.q = 1; add(g, 'ln', pl(g, [-2, 23, 24, 9, 34, 14]) + pl(g, [-5, 21, 24, 6, 36, 12]));
+    g.q = g.t = 1; add(g, 'ln', pl(g, [-2, 23, 24, 9, 34, 14]) + pl(g, [-5, 21, 24, 6, 36, 12]));
     mv(g, 'drift', 0, 0, function () { for (i = 0; i < 3; i++) { var x = 4 + i * 8, y = 18 - i * 4.4; add(g, i ? [BLUE, YELLOW][i - 1] : 'k', pg(g, [x - 3.5, y, x + 3.5, y - 3.8, x + 3.5, y - 8, x - 3.5, y - 4.2])); } }, { far: [8, -4.4] });
-    g.q = 0;
+    g.q = g.t = 0;
   }
   g.q = 1; at(g, 21, -11, 1.5, function (g) { person(g, BLUE); }); if (T > 1) at(g, -21, 21, 1.5, function (g) { person(g, RED); }); g.q = 0; // full-size visitors, so the houses read as small
 }));
@@ -115,14 +117,14 @@ def('par', 'see-saw yard', onOwnIsland([0.88, 0.95, 1, 1], function (g, T, R, li
         var px = d * (L - 5);
         if (T > 1) { add(g, BLUE, pg(g, [px - 5, -z - 0.4, px + 5, -z - 0.4, px + 7, -z - 3.4, px - 3, -z - 3.4])); add(g, 'ln', pl(g, [px - d * 7, -z - 2, px - d * 7, -z - 11]) + pl(g, [px - d * 7 - 2.5, -z - 11, px - d * 7 + 2.5, -z - 11])); }
         at(g, px + 1, -z - 2.5, 1.3, function (g) { person(g, col); });
-        if (T > 2 && s === 1) pflag(g, d * (L + 2), -z - 2, 22, BLUE);
+        if (T > 2 && s === 1) flag(g, d * (L + 2), -z - 2, d);
       }); }, { a: 8 });
       g.q = 0;
     });
   }
   g.q = 1; top(g, 0, 0, 22, 22, 0, SAND); g.q = 0;
   seesaw(0, T > 3 ? -7 : 0, 1, RED);
-  if (T > 3) seesaw(2, 17, 0.55, BLUE);
+  if (T > 3) fine(function (g) { seesaw(2, 17, 0.55, BLUE); })(g);
 }));
 
 ENV.P.islesbig = function (g) { add(g, SAND, el(g, 0, 0, 20, 10)); add(g, GRASS, el(g, 0, -1, 16, 7.5)); tr(g, -2, -2, 0.8); add(g, TREE, el(g, 8, -2, 4, 3)); };

@@ -62,8 +62,8 @@ def('pon', 'cairn', grow([1.4, 1.3, 1.2, 1.12], function (g, T, R, lit) {
   if (T > 1) { g.q = 2; pflag(g, 0.5, t + 2, 13, R); g.q = 0; }
   if (T > 2) pile(24, 12, 2, 3.6);
   if (T > 3) {
-    g.q = 2; ln(g, [0.5, t - 3, -30, 14]); ln(g, [-30, 17, -30, 9]);
-    [0.25, 0.45, 0.65, 0.85].forEach(function (f, i) { var x = 0.5 - 30.5 * f, y = t - 3 + (17 - t) * f; mv(g, 'swing', x, y - 2, function () { add(g, [BLUE, YELLOW, R, PAPER][i], pg(g, [x - 2.5, y - 1, x + 2.5, y - 4, x + 1, y + 4.5])); }, { a: 20 }); }); g.q = 0;
+    g.q = 2; ln(g, [0.5, t - 3, -26, 9]); ln(g, [-26, 12, -26, 4]);
+    [0.25, 0.45, 0.65, 0.85].forEach(function (f, i) { var x = 0.5 - 26.5 * f, y = t - 3 + (12 - t) * f; mv(g, 'swing', x, y - 2, function () { add(g, [BLUE, YELLOW, R, PAPER][i], pg(g, [x - 2.5, y - 1, x + 2.5, y - 4, x + 1, y + 4.5])); }, { a: 20 }); }); g.q = 0;
   }
 }));
 
@@ -83,7 +83,7 @@ def('claud', 'padlock vault', grow([0.84, 0.94, 1, 1.04], function (g, T, R, lit
       for (i = 0; i < 6; i++) s += el(g, q[0] + (q[2] - q[0]) * (i + 0.5) / 6, q[1] + (q[3] - q[1]) * (i + 0.5) / 6, 1.7, 2.6);
       add(g, MUTED, pg(g, [q[2] - 2, q[3] + 2, q[2] + 2, q[3] + 2, q[2] + 1.4, q[3] - 5, q[2] - 1.4, q[3] - 5]));
     });
-    add(g, 'ln', s);
+    fine(add)(g, STONE, s);
     var kx = c.Fx - 15, ky = c.Fy + 3; add(g, STONE, el(g, kx, ky, 3.6, 2.6)); add(g, STONE, pg(g, [kx + 3, ky - 0.8, kx + 14, ky + 2.6, kx + 14, ky + 4.4, kx + 11.5, ky + 6, kx + 10, ky + 3.4, kx + 3, ky + 1.2])); add(g, 'k', el(g, kx, ky, 1.3, 0.9));
     g.q = 0;
   }
@@ -103,12 +103,13 @@ def('jung', 'covered bridge', grow([1.05, 1.05, 1.05, 1], function (g, T, R, lit
   sp = T > 2 ? [[2.5, au - 1.5], [au + 1.5, 2 * au - 2.5]] : [[2.5, 2 * au - 2.5]];
   sp.forEach(function (e) { d = lq(g, c, e[0], e[1], 4, 9.5); add(g, 'k', d); if (lit) g.lit += d; }); // open sides, posts between
   for (d = 1; d < 4; d++) s += lq(g, c, au * d / 2 - 1.2, au * d / 2 + 1.2, 4, 9.5);
-  add(g, W, s);
+  fine(add)(g, W, s);
   add(g, 'k', rq(g, c, 2, 2 * av - 2, 0, 9.5));
   gable(g, 0, -z0, au, av, h, 8, R, W, 2.5);
   add(g, DIRT, quad([q(au, -av, z0), q(E, -av, 0), q(au, -av, 0)])); kind(g, 'w'); // and down on the near one
   add(g, '#E9CFA0', quad([q(au, -av, z0), q(au, av, z0), q(E, av, 0), q(E, -av, 0)])); kind(g, 't');
   if (T > 1) { lantern(g, c.Fx - 1, c.Fy - h + 1, lit); lantern(g, c.Rx + 1.5, c.Ry - h - 1, lit); }
+  if (T === 3) pflag(g, 0, -z0 - h - 8, 14, BLUE);
   if (T > 3) { p = -z0 - h - 3; b = [0, p, 4, 4]; box(g, 0, p, 4, 4, 12, W); wl(g, b, 0.5, 5, 3, 4.5, lit); wr(g, b, 0.5, 5, 3, 4.5, lit); gable(g, 0, p, 4, 4, 12, 6, R, W, 1.5); pflag(g, 0, p - 17, 10, BLUE); }
 }));
 

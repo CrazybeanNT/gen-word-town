@@ -10,8 +10,8 @@ def('duc', 'aqueduct', grow([1, 1, 1, 1], function (g, T, R, lit) {
     for (i = 0; i < n; i++) archL(g, c, i * w + (w - aw) / 2, i * w + (w + aw) / 2, h - 3 - aw * 0.45);
     top(g, 0, -z, au, av, h, t < tiers - 1 ? '#B9B4AE' : PAPER); z += h;
   }
-  top(g, 0, -z, au, av - 1.6, 0, WATER); // the channel it leads the water along
-  var x = au + 1, y = au * K + 1; g.q = 2; mv(g, 'gush', x, y - z - 1, function () { add(g, WATER, pg(g, [x - 2.5, y - z - 1, x + 1.5, y - z - 2.5, x + 3.5, y + 2, x - 1.5, y + 2])); }); g.q = 1; // and spills from its low end
+  if (g.w < 4) top(g, 0, -z, au, av - 1.6, 0, WATER); // the channel it leads the water along
+  var x = au + 1, y = au * K + 1; g.q = 2; if (g.w < 4) mv(g, 'gush', x, y - z - 1, function () { add(g, WATER, pg(g, [x - 2.5, y - z - 1, x + 1.5, y - z - 2.5, x + 3.5, y + 2, x - 1.5, y + 2])); }); g.q = 1; // and spills from its low end
   if (T > 3) cyl(g, x + 1, y + 4, 7, 7, 3, '#B9B4AE'); add(g, WATER, el(g, x + 1, y + (T > 3 ? 1 : 3), T > 3 ? 5.5 : 7, T > 3 ? 3 : 3.5)); g.q = 0;
   if (T > 1) { g.q = 1; tr(g, -au - 2, 6, 0.55); g.q = 0; }
 }));
@@ -86,20 +86,20 @@ def('pell', 'paddle steamer', function (g, T, R, lit) {
     g.q = 1; add(g, WATER, P(g, ['M', -42, 5, 'Q', 0, -14, 44, 7, 'Q', 2, 27, -42, 5, 'z'])); add(g, 'p', pl(g, [-34, 10, -24, 10]) + pl(g, [20, 15, 32, 15])); g.q = 0;
     add(g, PAPER, lq(g, c, 0, 2 * L, 0, hh) + pg(g, [c.Fx, c.Fy, c.Fx, c.Fy - hh, c.Rx, c.Ry - hh, tx, ty - hh - 1, tx - 1.5, ty - 1])); kind(g, 'w'); add(g, RED, lq(g, c, 0, 2 * L, 0, 1.8)); add(g, 'sh', pg(g, [c.Rx, c.Ry - hh, tx, ty - hh - 1, tx - 1.5, ty - 1, (c.Fx + c.Rx) / 2, (c.Fy + c.Ry) / 2]));
     add(g, DIRT, pg(g, [c.Lx, c.Ly - hh, c.Fx, c.Fy - hh, tx, ty - hh - 1, c.Rx, c.Ry - hh, c.Bx, c.By - hh])); kind(g, 't');
-    var p = on(-2), b = [p[0], p[1], L - 6, av - 1.5];
+    var p = on(-2), b = [p[0], p[1], L - 6, av - 1.5]; g.t = 1;
     box(g, b[0], b[1], b[2], b[3], 5, PAPER); for (i = T > 1 ? 1 : 2; i < (T > 1 ? 4 : 3); i++) wl(g, b, i / 4, 1.5, 3, 2.5, lit); top(g, b[0], b[1], b[2], b[3], 5, T > 1 ? PAPER : R);
     if (T > 1) { p = on(-3, 5); b = [p[0], p[1], L - 10, av - 2.2]; box(g, b[0], b[1], b[2], b[3], 5, PAPER); wl(g, b, 0.3, 1.5, 3, 2.5, lit); wl(g, b, 0.7, 1.5, 3, 2.5, lit); top(g, b[0], b[1], b[2], b[3], 5, R); } // a second deck
     funnel(T > 1 ? -5 : -3); if (T > 2) funnel(1);
     if (T > 2) { p = on(L - 9, 5); box(g, p[0], p[1], 2.6, 2.6, 5, PAPER); wl(g, [p[0], p[1], 2.6, 2.6], 0.5, 1.5, 3, 2.5, lit); top(g, p[0], p[1], 2.6, 2.6, 5, BLUE); } // the wheelhouse
-    var wx = c.Lx + L + 2, wy = c.Ly + (L + 2) * K - 2, r = [9, 10, 11, 11][T - 1]; // the wheel that pushes it, on the near side
+    g.t = 0; var wx = c.Lx + L + 2, wy = c.Ly + (L + 2) * K - 2, r = [9, 10, 11, 11][T - 1]; // the wheel that pushes it, on the near side
     mv(g, 'spin', wx, wy, function () { add(g, DIRT, el(g, wx, wy, r * 0.9, r)); add(g, PAPER, el(g, wx, wy, r * 0.62, r * 0.7)); spokes(g, wx, wy, r * 0.9, r, 4, 0.5); }, { a: 360 });
     add(g, R, half(g, wx, wy - 2, r * 0.9 + 2.5, r + 2.5, 1)); kind(g, 'r');
     if (T > 3) { // bunting from stern to funnel to bow
-      g.q = 2; var a = on(-L + 1, 0), m = on(-5, 21), e = [tx - 2, ty - hh - 1], fl = ['', '', ''];
+      g.q = 2; g.t = 1; var a = on(-L + 1, 0), m = on(-5, 21), e = [tx - 2, ty - hh - 1], fl = ['', '', ''];
       ln(g, [a[0], a[1], a[0], a[1] - 12]); ln(g, [a[0], a[1] - 12, m[0], m[1], e[0], e[1]]);
       [[a[0], a[1] - 12, m[0], m[1]], [m[0], m[1], e[0], e[1]]].forEach(function (q, j) { for (i = 1; i < 5; i++) { var x = q[0] + (q[2] - q[0]) * i / 5, y = q[1] + (q[3] - q[1]) * i / 5; fl[(i + j) % 3] += pg(g, [x - 2, y, x + 2, y, x, y + 4.5]); } });
       [RED, YELLOW, BLUE].forEach(function (col, k) { add(g, col, fl[k]); });
-      g.q = 0;
+      g.q = g.t = 0;
     }
   });
 });

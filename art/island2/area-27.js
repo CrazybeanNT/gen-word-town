@@ -11,7 +11,7 @@ def('temp', 'hourglass house', grow([1, 1, 1, 1], function (g, T, R, lit) {
   box(g, 0, y, a, a, b, DIRT); top(g, 0, y, a, a, b, DIRT);
   if (T > 3) { wl(g, bx, 0.5, 0, 6, 9, lit); wr(g, bx, 0.5, 4, 4, 5, lit); } // a doorway in the base
   post(-px); post(px);
-  g.q = 2; mv(g, 'swing', 0, m, function () { glass(g, w, y0, m, t); }, { a: 13 }); g.q = 0;
+  g.q = 2; if (g.w < 4) mv(g, 'swing', 0, m, function () { glass(g, w, y0, m, t); }, { a: 13 }); g.q = 0;
   box(g, 0, t, a, a, 3, DIRT); top(g, 0, t, a, a, 3, DIRT);
   if (T > 1) { g.q = 1; add(g, SAND, P(g, ['M', -px - 12, y + 6, 'Q', -px - 6, y - 6, -px, y + 8, 'z'])); ln(g, [-px - 3, y + 2, -px + 3, y - 9]); g.q = 0; } // spilt sand and a shovel
   if (T > 2) { ln(g, [px, m, px + 5, m]); gear(g, px + 7, m, T > 3 ? 8 : 7); } // the gear that turns it over
@@ -35,9 +35,9 @@ def('ann', 'tree-stump lodge', grow([0.95, 1, 1, 1], function (g, T, R, lit) {
     add(g, TREE, el(g, sx + 1, sy - sh - 2, 4.5, 3.4) + el(g, sx + 8, sy - sh * 0.7 - 1, 4, 3) + el(g, sx - 5, sy - sh * 0.5, 3.6, 2.8));
     if (T > 3) { // a page for each day, strung from the shoot
       ln(g, [sx + 1, sy - sh, r + 8, y - h - 12, r + 8, y + 4]);
-      for (i = 1; i < 4; i++) { var x = sx + 1 + (r + 7 - sx) * i / 4, yy = sy - sh + (sh - 11 + sy - sy) * i / 4 + 1; add(g, PAPER, pg(g, [x - 2.6, yy, x + 2.6, yy, x + 2.6, yy + 6.5, x - 2.6, yy + 6.5])); add(g, RED, pg(g, [x - 2.6, yy, x + 2.6, yy, x + 2.6, yy + 2.2, x - 2.6, yy + 2.2])); }
+      g.t = 1; for (i = 2; i < 5; i++) { var x = sx + 1 + (r + 7 - sx) * i / 5, yy = sy - sh + (sh - 11) * i / 5 + 1; add(g, PAPER, pg(g, [x - 2.6, yy, x + 2.6, yy, x + 2.6, yy + 6.5, x - 2.6, yy + 6.5])); add(g, RED, pg(g, [x - 2.6, yy, x + 2.6, yy, x + 2.6, yy + 2.2, x - 2.6, yy + 2.2])); }
     }
-    g.q = 0;
+    g.q = g.t = 0;
   }
 }));
 

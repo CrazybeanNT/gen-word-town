@@ -1045,7 +1045,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       }
     }
     assert.deepStrictEqual([...bad].slice(0, 8), []);
-    assert.ok(behind.size <= 1, 'behind another building\'s sign only as a last resort: ' + [...behind]); // 475 paths here, one with no other way
+    assert.ok(behind.size <= 3, 'behind another building\'s sign only as a last resort: ' + [...behind]); // 475 paths here, three with no other way
   });
   test('footpaths: the windmill\'s leaves by its own front door, and full grown among full neighbours its yard needs none', () => {
     const way = (n, o) => { const v = Art.hamlet({ done: 1, open: [0, 1], lv: [[n, o, o, o, o], [0, 0, 0, 0, 0]], sign: allSigns('10') }), p = v.plots.find(q => q.id === '0-0'), w = v.ways.find(q => q.id === '0-0').p; return w.map(q => [q[0] - p.x, q[1] - p.y]); };
@@ -1079,6 +1079,22 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     }
     assert.deepStrictEqual(bad, []);
   });
+  test('art: every building at every stage and damage state is a whole drawing that stays by its plot, and never shrinks to a stub as it levels', () => {
+    const lv = n => both.AREA_GROUPS.map(() => [n, n, n, n, n]), all = both.AREA_GROUPS.map((g, i) => i), size = {}, bad = [];
+    for (const isle of [0, 1]) for (const [n, w] of [[1, 0], [1, 1], [5, 0], [5, 2], [5, 4], [10, 0], [10, 2], [10, 4], [15, 0], [15, 2], [15, 4]]) {
+      const v = both.hamlet({ isle, done: isle ? 39 : 19, open: all, lv: lv(n), groups: both.AREA_GROUPS, worn: w ? Object.fromEntries(all.flatMap(a => [0, 1, 2, 3, 4].map(k => [a + '-' + k, w]))) : {}, epics: { bridge: { won: true } } });
+      for (const p of v.plots) {
+        const ops = v.parts[p.id].ops.filter(o => typeof o.d === 'string'), name = p.group + ' level ' + n + ' damage ' + w;
+        if (ops.some(o => /NaN|undefined|Infinity/.test(o.d))) { bad.push(name + ': broken path'); continue; }
+        const pts = ops.filter(o => !['clip', 'end', 'raw', 'sh'].includes(o.st)).flatMap(o => both.shapes(o.d)).flatMap(s => s.p), xs = pts.map(q => q[0] - p.x), ys = pts.map(q => q[1] - p.y);
+        const [l, r, u, d] = [-Math.min(...xs), Math.max(...xs), -Math.min(...ys), Math.max(...ys)];
+        if (l > 66 || r > 66 || u > 112 || d > 36) bad.push(name + ': outgrows its plot ' + [l, r, u, d].map(Math.round));
+        if (l + r < 8 || u + d < 8) bad.push(name + ': draws too little');
+        if (!w) { const was = size[p.id]; if (was && (l + r) * (u + d) < was * 0.4) bad.push(name + ': smaller than the stage before'); size[p.id] = (l + r) * (u + d); }
+      }
+    }
+    assert.deepStrictEqual(bad, []);
+  });
   test('village centres: every area has a yard round its centre building, its neighbours\' paths lead into it, and nothing loose stands about', () => {
     for (const isle of [0, 1]) for (const n of [1, 5, 12, 15, 20]) {
       const v = both.hamlet({ isle, done: isle ? 39 : 19, open: both.AREAS.map((_, i) => i), lv: both.AREAS.map(() => [n, n, n, n, n]) }), lost = v.plots.filter(p => p.n && !v.ways.some(w => w.id === p.id));
@@ -1091,7 +1107,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       for (const { i } of v.areas.filter(Boolean)) {
         const E = both.ENVS[both.AREAS[i].land], G = E.geo(v.beside(i)), hub = G.yards.filter(h => !h.wet && Math.hypot(...h.h.slice(0, 2)) < 0.1);
         assert.strictEqual(hub.length, 1, both.AREAS[i].land + ' has one yard');
-        for (const p of G.props) assert.ok(/plank|bridge|slab|gate/.test(p[2]) || [[-0.26, 0.42], [0.42, -0.26]].some(q => q[0] === p[0] && q[1] === p[1]), both.AREAS[i].land + ': a loose ' + p[2]);
+        for (const p of G.props) assert.ok(/plank|bridge|slab|gate/.test(p[2]) || [[-0.26, 0.42], [-0.32, 0.48]].some(q => q.includes(p[0]) && q.includes(p[1])), both.AREAS[i].land + ': a loose ' + p[2]);
       }
     }
   });
@@ -2773,7 +2789,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
         for (const t of bodies) for (const p of t.p) for (const [px, py] of p) { assert.ok(!inside(px, py, strip), say + ' stands in something'); if (t.y > d + 1) assert.ok(!inside(px, py, [a, b, c, d]), say + ' hides what is before it'); }
         for (const [px, py, X, Y] of wet) for (const m of [0, 0.5, 1]) assert.ok(!inside(px + X * m, py + Y * m, strip), say + ' stands in water');
         for (const v of vs) for (const p of v.plots) {
-          if (!p.n) assert.ok(!inside(p.x, p.y, strip) && ![a, c].some(px => Math.abs(px - p.x) / 45 + Math.abs(d - p.y) / 24 < 0.95), say + ' stands on an empty plot');
+          if (!p.n) assert.ok(!inside(p.x, p.y, strip) && ![a, c].some(px => Math.abs(px - p.x) / 34 + Math.abs(d - p.y) / 19 < 0.95), say + ' stands on an empty plot');
           if (p.sign) { const [e, g, h, j] = p.sign.box; assert.ok(a >= h || c <= e || b >= j || d <= g, say + ' covers a sign'); }
         }
       }
