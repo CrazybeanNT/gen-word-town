@@ -122,7 +122,7 @@ env('crag', { ground: '#6F6B7C', speck: '#5D596A', shape: '+', arms: ['v-', 'v+'
   foot: { col: STONE },
   pair: 'cragheather' });
 
-epic(30, 'The Great Buttress', 'Strong, hard and worth its weight, it holds up the crag it conquered', EK.AT_R, function (g, c, dark, id) {
+epic(30, 'The Great Buttress', 'Strong, hard and worth its weight, it holds up the crag it conquered', function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view
   var n = 8, i, st = [-52, -46], w;
   add(g, c(ROCK), pg(g, [6, 8, 14, -40, 10, -84, 20, -120, 38, -130, 54, -110, 58, -60, 66, 4, 40, 13])); add(g, 'sh', pg(g, [38, -130, 54, -110, 58, -60, 66, 4, 40, 13, 44, -60]));

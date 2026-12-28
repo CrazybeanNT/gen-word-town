@@ -294,8 +294,8 @@ var ENVS = (function () {
   // o.props: only what a line needs to cross or end; anything else would stand about loose. o.pair: one thing that suits the area, either side of its centre
   var YARD = [0, 0, 34, 15]; // the trodden ground every centre building stands in
   function make(o) {
-    var HUB = o.hub || o.yard || YARD, laid = !o.hub || o.worn, PROPS = (o.props || []).concat(o.pair ? [[-0.26, 0.42, o.pair], [0.42, -0.26, o.pair]] : []);
-    var base = split(o.lines || LINES[o.shape || 'I']), NAT = base.arms, FIX = base.fixed, liquid = (o.kind || 'path') !== 'path' && o.kind;
+    var HUB = o.hub || o.yard || YARD, laid = !o.hub || o.worn, AT = o.pairAt || [-0.26, 0.42], PROPS = (o.props || []).concat(o.pair ? [[AT[0], AT[1], o.pair], [AT[1], AT[0], o.pair]] : []);
+    var base = split(o.lines || LINES[o.shape || 'I']), NAT = base.arms, FIX = base.fixed, liquid = (o.kind || 'path') !== 'path' && o.kind, lava = liquid === 'lava';
     var FLOW = (o.flow || []).map(function (F) { return [F[0], F[1], ' stroke-dasharray="' + F[2] + '" stroke-linecap="' + (F[4] || 'round') + '"' + (o.moves ? ' style="animation:envflow ' + F[3] + 's linear infinite"' : '')]; });
     function plan(nb) {
       var on = {}, ends = {}, spurs = [], lines = [], far = {};
@@ -345,7 +345,7 @@ var ENVS = (function () {
       edges: function (nb) { return plan(nb).ends; },
       ship: o.ship, // the building whose standing brings a ship to the pier
       geo: function (nb) { // the ground as a footpath sees it (footpaths, village.js)
-        var P = plan(nb), wetMain = !!liquid || !!o.footWet, G = { dry: [], wet: [], stones: [], yards: [], worn: laid && !o.deck ? [HUB] : [], bank: wetMain, foot: o.foot || { col: o.layers[1][0] } };
+        var P = plan(nb), wetMain = !!liquid || !!o.footWet, G = { dry: [], wet: [], stones: [], yards: [], worn: laid && !o.deck ? [HUB] : [], bank: wetMain && !lava, foot: o.foot || { col: o.layers[1][0] } };
         function ln(L) { var w2 = L[2] && !L[2][2] && L[2][1] < L[1][1] ? L[2][1] : L[1][1] - 8; return { w: L[0][1], col: L[1][0], ext: (L[0][1] - L[1][1]) / 2 + Math.max(1, Math.min(4, (L[1][1] - w2) / 2 - 0.5)) }; } // ext: how far in its plain edge reaches
         function put(into, p, L, sharp, worn) { var q = ln(L); q.p = p; q.sharp = sharp; q.worn = worn; into.push(q); } // worn: laid by trails (village.js)
         P.lines.forEach(function (l) { put(wetMain ? G.wet : G.dry, l, o.walk ? o.layers.slice(o.walk) : o.layers, o.sharp, o.worn); }); // walk: the first layer a footpath meets, past any trim outside it
@@ -354,12 +354,13 @@ var ENVS = (function () {
           (q.pads || []).forEach(function (h) { var y = ln(q.layers); y.h = h; y.wet = !!q.water; G.yards.push(y); });
         });
         if (o.pool) { var w = ln(o.layers); w.h = o.pool; w.wet = 1; G.yards.push(w); }
-        var y = ln(o.layers); if (laid) y.w = 28; y.h = HUB; y.sq = o.deck || HUB[4] && HUB[4].r; if (o.deck) y.w = 4; G.yards.push(y);
+        var y = ln(o.layers); if (laid) y.w = 28; y.h = HUB; y.sq = o.deck || HUB[4] && HUB[4].r; y.run = !!o.deck; if (o.deck) y.w = 4; G.yards.push(y);
         G.props = PROPS.filter(function (p) { var tag = p[3], s = tag && tag.slice(-2); return !(tag && (tag.length === 3) === closed(nb, s)); });
         return G;
       },
       links: function (c, a, nb, ship) {
-        var E = plan(nb).ends, s = '', D = dock(nb, ship);
+        var P = plan(nb), E = P.ends, s = '', D = dock(nb, ship);
+        if (lava) o.layers.concat(FLOW).forEach(function (L) { s += '<g clip-path="url(#ev' + a + ')">' + stroke(P.lines.map(function (l) { return path(c, l.map(function (q, i) { return reach(q) ? q : (i = l[i ? i - 1 : 1], [i[0] * 0.5, i[1] * 0.5]); }), o.sharp); }).join(''), L[0], L[1], L[2]) + '</g>'; }); // over the trodden yard, so it is seen to come out from under the building
         Object.keys(E).forEach(function (k) { E[k].forEach(function (e, i) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm') + i, k, e, nb ? nb[k] : 'land', path(c, e.l, e.sharp)); }); });
         if (D) { // the crates run on along the pier, above it and the road: off its end into the sea, or onto the ship moored there
           var T = D.T, kept = keep(D.l, WALK), end = kept[kept.length - 1], S = SIDES[D.s], tt = S[2] ? end[0] : end[1], len = 0, i;
@@ -400,12 +401,12 @@ var ENVS = (function () {
         for (i = 0; i < n; i++) { // layer by layer, so arms, spurs and yards join with no seams
           ss.forEach(function (q) { var L = q.layers[i]; if (!L || q.under || (q.water && !liquid)) return; s += stroke(path(c, q.p, q.sharp), L[0], L[1], L[2]); (q.pads || []).forEach(function (h) { s += pad(oval(c, h), L); }); });
           var L = o.layers[i]; if (!L) continue;
-          if (m) s += stroke(m, L[0], L[1], L[2]);
+          if (m && !lava) s += stroke(m, L[0], L[1], L[2]);
           if (hub) s += pad(hub, L);
-          if (deck && L[2]) s += '<clipPath id="dk' + a + '"><path d="' + deck + '"/></clipPath><g clip-path="url(#dk' + a + ')"><path d="' + deck + '" fill="' + o.layers[i - 1][0] + '" stroke="none"/>' + stroke(path(c, [[-E, 0], [E, 0]]), L[0], 200, L[2]) + '</g><path d="' + deck + '" stroke-width="4"/>'; // planks laid across the boardwalk's, so the deck reads as a square of its own
-          else if (deck) s += '<path d="' + deck + '" fill="' + L[0] + '" stroke="' + (i ? 'none' : INK) + '" stroke-width="4"/>';
+          if (deck && L[2]) s += '<clipPath id="dk' + a + '"><path d="' + square(o.deck - 0.034)(c) + '"/></clipPath><g clip-path="url(#dk' + a + ')">' + stroke(path(c, [[0, 0], [0, -E]]), L[0], 60, L[2]) + '</g>'; // the pier's own planks run on back under the building
+          else if (deck) s += '<path d="' + square(o.deck - (i ? 0.034 : 0))(c) + '" fill="' + L[0] + '" stroke="none"/>';
         }
-        if (m) FLOW.forEach(function (F) { s += stroke(m, F[0], F[1], F[2]); });
+        if (m && !lava) FLOW.forEach(function (F) { s += stroke(m, F[0], F[1], F[2]); });
         var D = dock(nb, ship);
         if (o.bead) P.lines.forEach(function (l, j) { // split along the lines, so a junction adds no walkers; each comes into view and fades inside the area, never under the road
           var k = Math.ceil(o.bead.n / ms.length), d = path(c, keep(l, WALK), o.sharp), t;
@@ -449,7 +450,7 @@ var ENVS = (function () {
   var JAG_E = [[[0, 0], [0.38, 0.12], [0.66, -0.1], [0.95, 0.12], [E, 0]]]; // the lava runs out to the sea only
   var HEIGHTS = [[[0.06, -1.0], [-0.1, -0.75], [0.08, -0.35], [0, 0], [-0.12, 0.35], [-0.12, 0.7]]]; // a stream from its spring to the tarn, wholly inside
   var WAVE_H = [[[-E, 0.08], [-0.75, -0.1], [-0.35, 0.08], [0, 0], [0.35, -0.08], [0.75, 0.1], [E, -0.06]]];
-  var FORGE = [[[0, 0], [-0.6, 0], [-E, 0]]]; // from the furnace at the centre out to the sea
+  var FORGE = [[[0, 0], [-0.4, 0.03], [-0.85, -0.08], [-E, 0]]]; // from the furnace at the centre out to the sea
   function square(r) { var f = function (c) { return 'M' + [[-r, -r], [r, -r], [r, r], [-r, r]].map(function (q) { var p = sp(c, q[0], q[1]); return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z'; }; f.r = r; return f; }
   var LANE_GREEN = [[INK, 22], ['#CFA36A', 18], ['#DDB884', 8]], FOOT = [[INK, 14], ['#DDB884', 10]], STONE_PATH = [[INK, 16], ['#B9B4AE', 12]], WAR = [[INK, 18], ['#9A8A7A', 14]];
   var BROOK = [[INK, 16], ['#2E4F4A', 12], ['#3C6A60', 6]];
@@ -461,14 +462,14 @@ var ENVS = (function () {
     green: make({ ground: GRASS, speck: '#7DBB52', shape: '-', layers: [[INK, 30], ['#CFA36A', 26], ['#DDB884', 12]], hub: [0, 0, 34, 15],
       worn: 1, spur: { 'v-': { p: [[0, -E], [-0.04, -1.08], [-0.1, -0.88]], layers: FOOT }, 'v+': { p: [[0, E], [0.04, 1.0], [-0.04, 0.72], [0, 0.42]], layers: FOOT } },
       flock: 2, fold: 'grex' }),
-    wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']], deck: 0.66, coast: { 'v+': PAPER }, pier: { 'v+': 1 },
-      spur: { 'u+': { p: [[E, 0], [0.85, 0.05], [0.39, 0]], layers: FOOT } }, // up to the boardwalk's edge
+    wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']], deck: 0.386, arms: ['v+'], coast: { 'v+': PAPER }, pier: { 'v+': 1 },
+      spur: { 'u+': { p: [[E, 0], [0.85, 0.05], [0.39, 0]], layers: FOOT }, 'v-': { p: [[0, -E], [0.04, -0.85], [0, -0.39]], layers: FOOT } }, // up to the boardwalk's edge
       foot: { col: '#C6D1D9' }, ship: 'capere', // pale flagstones on the quay; the shipyard brings the ship
       bead: { kind: 'crate', n: 5, dur: 20 } }),
     gorge: make({ foot: { col: '#B9B4AE' }, ground: '#D2693F', speck: '#B9552F', layers: [[INK, 44], ['#7A2E2A', 40], ['#A63F2E', 24], ['#D9A066', 6]], 
       spur: { 'u-': { p: [[-E, 0], [-1.0, 0.13], [-0.7, 0.11], [-0.45, 0]], layers: STONE_PATH }, 'u+': { p: [[E, 0], [0.7, 0], [0.42, 0]], layers: STONE_PATH, pads: [[0.9, 0, 22, 12]] } },
       pair: 'cactus' }),
-    forge: make({ foot: { col: '#8A8494' }, moves: true, kind: 'lava', ground: '#5E5866', speck: '#4E4856', lines: FORGE, mouth: { 'u-': 1 }, layers: [[INK, 40], ['#3A2F33', 36], ['#FF6A1A', 22]], flow: [['#FFD23F', 8, '14 10', 1.6]], glow: true,
+    forge: make({ foot: { col: '#8A8494' }, moves: true, kind: 'lava', ground: '#5E5866', speck: '#4E4856', lines: FORGE, mouth: { 'u-': 1 }, layers: [[INK, 28], ['#3A2F33', 24], ['#FF6A1A', 15]], flow: [['#FFD23F', 6, '14 10', 1.6]], glow: true,
       spur: { 'v-': { p: [[0, -E], [0.04, -0.85]], layers: FOOT }, 'u+': { p: [[E, 0], [0.85, 0.03]], layers: FOOT } },
       pair: 'brazier' }),
     cape: make({ moves: true, ground: '#5F7F86', speck: '#53727A', shape: 'star', only: ['u-', 'u+', 'v-', 'v+'], hub: [0, 0, 28, 12], layers: [[INK, 34], ['#FFF1A6', 30]], flow: [[PAPER, 10, '20 20', 2.5]], glow: true,

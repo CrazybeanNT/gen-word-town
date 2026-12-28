@@ -22,12 +22,12 @@ def('viv', 'terrarium', grow([1.1, 1.15, 1.2, 1.25], function (g, T, R, lit) {
   one(-3, 1, r, h, 1);
   if (T > 1) { var d = el(g, 2, 1 - h * 0.75, 1.9, 1.9); g.q = 2; add(g, YELLOW, d); g.q = 0; if (lit) g.lit += d; }
   if (T > 3) { cyl(g, -3, 1 - h - r * 1.3 + 3, 6, 4.5, 4.5, BRASS); dome(g, -3, 1, 4.5, h + r * 1.3 + 1.5, BRASS); }
-  if (T > 2) { // vines have got out and up the glass
-    var s = '', lf = '', x = -3 + r; for (i = 0; i < 4; i++) { var y = 1 - h * (i + 0.6) / 4; lf += el(g, x + (i % 2 ? -3 : 3), y, 3.2, 2); s += pl(g, [x, y + h / 4, x + (i % 2 ? -1 : 1), y]); }
-    g.q = 2; add(g, 'ln', s); add(g, TREE, lf); g.q = 0;
+  if (T > 2 && g.w < 4) { // vines have got out and up the glass
+    var s = '', lf = '', x = -3 + r; for (i = 0; i < 4; i++) { var y = 1 - h * (i + 0.6) / 4; lf += el(g, x + (i % 2 ? -2 : 2), y, 3.2, 2); s += pl(g, [x, y + h / 4, x + (i % 2 ? -1 : 1), y]); }
+    g.q = 2; fine(add)(g, 'ln', s); fine(add)(g, TREE, lf); g.q = 0;
   }
-  if (T > 1) one(15, 8, 7, 5);
-  if (T > 2) one(-21, 9, 6, 4);
+  g.t = 1; if (T > 1) one(15, 8, 7, 5);
+  if (T > 2) one(-21, 9, 6, 4); g.t = 0;
 }));
 
 function skep(g, x, y, r) { cyl(g, x, y, r, r * 0.96, r * 0.42, STRAW); cyl(g, x, y - r * 0.42, r * 0.96, r * 0.76, r * 0.42, STRAW); dome(g, x, y, r * 0.76, r * 0.84, STRAW); add(g, 'k', half(g, x, y + r * K - 0.5, r * 0.24, r * 0.34, 1)); }
@@ -60,11 +60,11 @@ def('san', 'apothecary', grow([1.15, 1.2, 1.25, 1.25], function (g, T, R, lit) {
   var r = [14, 15, 16, 17][T - 1], h = [22, 25, 28, 31][T - 1], yt = 4 - h, b = 5.5 + T * 0.5, tx = r * 0.9 + T, ty = yt - 12 - 3 * T, d = '';
   function rz(z) { return r * (0.6 + 0.4 * z / h); }
   function bed(x, y) { box(g, x, y, 5, 3, 2, DIRT); top(g, x, y, 5, 3, 2, SOIL); fern(g, x - 2, y - 2.5, 0.45); fern(g, x + 3, y - 1.5, 0.4, LEAF); }
-  if (T > 1) { g.q = 1; bed(-19, 9); bed(19, 7); g.q = 0; }
+  if (T > 1) { g.q = g.t = 1; bed(-19, 9); bed(19, 7); g.q = g.t = 0; }
   cyl(g, 0, 7, r * 0.78, r * 0.62, 3.5, '#B9B4AE');
   cyl(g, 0, 4, r * 0.6, r, h, PAPER);
   if (T > 3) band(g, 0, 4 - (h - 7), rz(h - 7), rz(h - 3), 4, R);
-  add(g, 'k', P(g, ['M', -3.6, 4 + r * 0.6 * K - 0.5, 'L', -3.6, -2, 'Q', 0, -9, 3.6, -2, 'L', 3.6, 4 + r * 0.6 * K - 0.5, 'z']));
+  g.dim = P(g, ['M', -3.6, 4 + r * 0.6 * K - 0.5, 'L', -3.6, -2, 'Q', 0, -9, 3.6, -2, 'L', 3.6, 4 + r * 0.6 * K - 0.5, 'z']); add(g, 'k', g.dim);
   g.q = 2; add(g, CURE, cross12(g, 0, 4 - h * 0.7 + (T > 3 ? -1 : 0), 2.2, b - (T > 3 ? 1 : 0))); g.q = 0;
   if (T > 2) { // windows cut like medicine bottles
     [-1, 1].forEach(function (s) { var x = s * r * 0.6, y = 4 - h * 0.56; d += pg(g, [x - 2.3, y + 4, x + 2.3, y + 4, x + 2.3, y - 1, x + 1, y - 2.5, x + 1, y - 5, x - 1, y - 5, x - 1, y - 2.5, x - 2.3, y - 1]); });
@@ -124,7 +124,7 @@ env('marsh', { ground: '#5DB98C', speck: '#3F9A70', shape: '+', arms: ['u-', 'u+
   layers: [[INK, 24], ['#C89B62', 20], ['#8A6238', 20, ' stroke-dasharray="1.5 6" stroke-linecap="butt"']],
   pair: 'marshrush' });
 
-epic(33, 'The Breathing Lotus', 'It opens and breathes each morning, and everything alive in the marsh was born in it', EK.AT_R, function (g, c, dark, id) {
+epic(33, 'The Breathing Lotus', 'It opens and breathes each morning, and everything alive in the marsh was born in it', function (g, c, dark, id) {
   var PINK = '#F4A9C8', DEEP = '#DB6FA0', by = -56;
   function petal(h, a, len, wid, col) { var s = Math.sin(a), k = Math.cos(a), tx = len * s, ty = by - len * k, mx = tx * 0.45, my = by - len * k * 0.45; add(h, c(col), P(h, ['M', 0, by, 'Q', mx + wid * k, my + wid * s, tx, ty, 'Q', mx - wid * k, my - wid * s, 0, by, 'z'])); }
   add(g, c('#3E6F7A'), el(g, 0, -2, 27, 13));

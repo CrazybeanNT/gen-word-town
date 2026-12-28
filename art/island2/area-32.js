@@ -19,7 +19,7 @@ def('am', 'rose arbour', grow([1.1, 1.1, 1.15, 1.15], function (g, T, R, lit) {
     g.q = 2; add(g, k % 2 ? '#F29BB4' : RED, d); g.q = 0;
   }
   if (T > 2) {
-    g.q = 2; ln(g, [-22, 22, -22, 10]); ln(g, [-8, 27, -8, 15]); ln(g, [-22, 18, -8, 23]); heart(g, -15, 20, 0.8, RED); heart(g, -15, 17, 0.4, PAPER); g.q = 0;
+    g.q = 2; heart(g, -9, 16 - h - w, 0.9, RED); g.q = 0; // over the nearest arch, clear of the couple
   }
   if (T > 3) {
     var z = h + w - 6, b = '';
@@ -123,10 +123,10 @@ def('pax', 'hammock house', grow([1.05, 1.1, 1.1, 1.1], function (g, T, R, lit) 
   add(g, 'ln', pl(g, [-w - 1, yr - 3, w + 1, yr - 3]) + pl(g, [-w + 2, yr - 7, w - 2, yr - 7]));
   if (T > 1) lantern(g, w - 5, yr + 1, lit);
   if (T > 3) {
-    g.q = 2; pflag(g, 0, yr - 11, 13, PAPER);
+    g.q = 2; pflag(g, 0, yr - 11, 13, PAPER); g.t = 1;
     ln(g, [-w - 3, yr + 1, -w - 3, yr + 4]); ln(g, [-w - 6, yr + 4, -w, yr + 4]);
-    add(g, MUTED, pg(g, [-w - 6.5, yr + 4, -w - 4.5, yr + 4, -w - 4.5, yr + 11, -w - 6.5, yr + 11]) + pg(g, [-w - 4, yr + 4, -w - 2, yr + 4, -w - 2, yr + 14, -w - 4, yr + 14]) + pg(g, [-w - 1.5, yr + 4, -w + 0.5, yr + 4, -w + 0.5, yr + 9, -w - 1.5, yr + 9]));
-    g.q = 0;
+    add(g, '#B9B4AE', pg(g, [-w - 6.5, yr + 4, -w - 4.5, yr + 4, -w - 4.5, yr + 11, -w - 6.5, yr + 11]) + pg(g, [-w - 4, yr + 4, -w - 2, yr + 4, -w - 2, yr + 14, -w - 4, yr + 14]) + pg(g, [-w - 1.5, yr + 4, -w + 0.5, yr + 4, -w + 0.5, yr + 9, -w - 1.5, yr + 9]));
+    g.q = g.t = 0;
   }
 }));
 
@@ -139,7 +139,7 @@ env('moor', { ground: '#C2A25C', speck: '#9A62A8', lines: [[[0.06, -ENV.E], [-0.
   layers: [[INK, 22], ['#7A5C44', 18], ['#DDD2BC', 9, ' stroke-dasharray="7 7" stroke-linecap="round"']],
   pair: 'moorheather' });
 
-epic(32, 'The Heart\'s Barometer', 'Its needle swings from fear to laughter, from grief to love, and rests at fair', EK.AT_R, function (g, c, dark, id) {
+epic(32, 'The Heart\'s Barometer', 'Its needle swings from fear to laughter, from grief to love, and rests at fair', function (g, c, dark, id) {
   var cy = -84, r = 37, S = '#B9B4AE', m = r - 13;
   function spot(k) { var a = (-160 + 35 * k) * Math.PI / 180; return [m * Math.cos(a), cy + m * Math.sin(a)]; }
   EK.slab(g, c(S), 22, 15, 0, 6);

@@ -5,6 +5,7 @@ function feather(g, x0, y0, x1, y1, w, col) { // a quill: nib at (x0, y0), tip o
   add(g, 'k', pg(g, [x0, y0, x0 + dx * 0.07 + nx * 0.14, y0 + dy * 0.07 + ny * 0.14, x0 + dx * 0.07 - nx * 0.14, y0 + dy * 0.07 - ny * 0.14]));
 }
 function letter(g, x, y, s) { add(g, PAPER, pg(g, [x - 4 * s, y - 2.6 * s, x + 4 * s, y - 2.6 * s, x + 4 * s, y + 2.6 * s, x - 4 * s, y + 2.6 * s])); add(g, 'ln', pl(g, [x - 4 * s, y - 2.6 * s, x, y + 0.6 * s, x + 4 * s, y - 2.6 * s])); }
+letter = fine(letter);
 var INKB = '#2B3F7A';
 
 def('scrib', 'inkwell tower', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
@@ -29,7 +30,7 @@ def('leg', 'open-book hall', grow([0.84, 0.92, 1, 1], function (g, T, R, lit) {
     add(g, PAPER, P(g, ['M', p[0][0], p[0][1], 'Q', p[1][0], p[1][1], p[2][0], p[2][1], 'L', q[2][0], q[2][1], 'Q', q[1][0], q[1][1], q[0][0], q[0][1], 'z'])); kind(g, 'r');
     for (i = 1; i < 4; i++) { var v = V * i / 4, a = [], t; for (t = 0.18; t < 0.9; t += 0.32) { var w = f(d0 + au * t, zc(t, side), v); a.push(w[0], w[1]); } s += pl(g, a); }
   }
-  if (T > 2) { g.q = 1; [[-au - 4, 12, 7, RED], [-au - 4, 9.5, 6, BLUE], [-au - 5, 7, 5, YELLOW]].forEach(function (q) { box(g, q[0], q[1], q[2], 3.5, 2.5, q[3]); top(g, q[0], q[1], q[2], 3.5, 2.5, PAPER); }); g.q = 0; } // volumes for steps
+  if (T > 2) { g.q = g.t = 1; [[-au - 4, 12, 7, RED], [-au - 4, 9.5, 6, BLUE], [-au - 5, 7, 5, YELLOW]].forEach(function (q) { box(g, q[0], q[1], q[2], 3.5, 2.5, q[3]); top(g, q[0], q[1], q[2], 3.5, 2.5, PAPER); }); g.q = g.t = 0; } // volumes for steps
   box(g, 0, 0, au, av, h, PAPER); door(g, b, 0.5); if (T > 1) { wl(g, b, 0.18, h * 0.35, 4, 5.5, lit); wl(g, b, 0.82, h * 0.35, 4, 5.5, lit); wr(g, b, 0.5, h * 0.35, 4, 5.5, lit); }
   add(g, R, lq(g, c, -1.5, 2 * au + 1.5, h, h + 2.5) + rq(g, c, -1.5, 2 * av + 1.5, h, h + 2.5)); // the cover
   add(g, PAPER, rq(g, c, 0, 2 * av, h + 2.5, h + e)); kind(g, 'w'); add(g, 'sh', rq(g, c, 0, 2 * av, h + 2.5, h + e)); add(g, 'ln', pl(g, f(2 * au, h + 4.5).concat(f(2 * au, h + 4.5, 2 * av))) + pl(g, f(2 * au, h + 6.5).concat(f(2 * au, h + 6.5, 2 * av))));
@@ -80,7 +81,7 @@ def('littera', 'pillar box', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
   if (T > 2) shelter(g, 22, -6, 9, 7, 13, R, function (g) { box(g, 22, -5, 6, 4, 6, DIRT); top(g, 22, -5, 6, 4, 6, PAPER); letter(g, 21, -12, 0.8); }, 'g'); // the sorting porch
   cyl(g, 0, 0, r + 1, r + 1, 4, 'k'); cyl(g, 0, -4, r, r, h - 4, RED);
   add(g, 'ln', ring(g, 0, -h * 0.5, r));
-  add(g, 'k', pg(g, [-6.5, y + 1, 5, y + 2.6, 5, y - 0.6, -6.5, y - 2.2])); add(g, PAPER, pg(g, [-4, y + 8.5, 2.5, y + 9.4, 2.5, y + 4.4, -4, y + 3.5])); // the slot, and the plate under it
+  add(g, 'k', pg(g, [-6.5, y + 1, 5, y + 2.6, 5, y - 0.6, -6.5, y - 2.2])); g.dim = pg(g, [-4, y + 8.5, 2.5, y + 9.4, 2.5, y + 4.4, -4, y + 3.5]); add(g, PAPER, g.dim); // the slot, and the plate under it
   if (T > 3) { var w = pg(g, [-3, r * K - 4.5, 3, r * K - 4.5, 3, r * K - 13, -3, r * K - 13]); add(g, 'k', w); if (lit) g.lit += w; }
   cyl(g, 0, -h, r + 2, r + 2, 2.5, RED); add(g, RED, 'M' + X(g, -r - 2) + ' ' + Y(g, -h - 2.5) + 'Q' + X(g, 0) + ' ' + Y(g, -h - 13) + ' ' + X(g, r + 2) + ' ' + Y(g, -h - 2.5) + arcTo(g, r + 2, 1, -r - 2, -h - 2.5) + 'z'); kind(g, 'r');
   if (T > 3) crown(g, 0, -h - 7, 0.9); else disc(g, 'k', 0, -h - 8.5, 1.8);
@@ -99,7 +100,7 @@ env('estuary', { moves: true, kind: 'water', ground: '#E9DDB4', speck: '#D8C994'
   layers: [[INK, 28], ['#2B3F7A', 24], ['#4563A8', 9]], flow: [[PAPER, 2.5, '9 21', 4]], bead: { kind: 'paperboat', n: 4, dur: 30 },
   pair: 'estuaryquills' });
 
-epic(24, 'The Message in a Bottle', 'Written, read, cried aloud and prayed over: one letter the tide carries out', EK.AT_R, function (g, c, dark, id) {
+epic(24, 'The Message in a Bottle', 'Written, read, cried aloud and prayed over: one letter the tide carries out', function (g, c, dark, id) {
   var GL = '#BFE3D8', r = 27, h = 62, y0 = -6, nk = 9, sh = 16, nh = 16, ty = y0 - h - sh - nh;
   add(g, c('#FBF4DC'), P(g, ['M', -58, 2, 'Q', -58, -16, 0, -16, 'Q', 58, -16, 58, 2, 'Q', 58, 22, 0, 22, 'Q', -58, 22, -58, 2, 'z'])); add(g, 'ln', pl(g, [-40, 6, -22, 6]) + pl(g, [24, 10, 42, 10])); // the sandbank it ran aground on
   cyl(g, 0, y0, r, r, h, c(GL)); cyl(g, 0, y0 - h, r, nk, sh, c(GL));

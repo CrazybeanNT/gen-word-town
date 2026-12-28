@@ -32,11 +32,10 @@ def('lex', 'law tablets', grow([1, 1, 1, 1], function (g, T, R, lit) {
     for (k = 1; k <= 6; k++) { var t = Math.PI * k / 6; a.push(w / 2 + w / 2 * Math.cos(t), h + w / 2 * Math.sin(t)); }
     add(g, col, pg(g, a.map(function (v, k) { return k % 2 ? y0 + a[k - 1] * K - v : x0 + v; }))); kind(g, 'w');
     if (!cut) return;
-    for (k = 0; k < (T > 1 ? 5 : 4); k++) { var zz = 5 + k * (h - 4) / 4, th = T > 2 ? 0.9 : 0.35; s += pg(g, [x0 + 3, y0 + 3 * K - zz + th, x0 + w - 3, y0 + (w - 3) * K - zz + th, x0 + w - 3, y0 + (w - 3) * K - zz - th, x0 + 3, y0 + 3 * K - zz - th]); }
+    for (k = 0; k < (T > 1 ? 5 : 4); k++) { var zz = 5 + k * (h - 4) / 4, th = T > 2 ? 0.9 : 0.6; s += pg(g, [x0 + 3, y0 + 3 * K - zz + th, x0 + w - 3, y0 + (w - 3) * K - zz + th, x0 + w - 3, y0 + (w - 3) * K - zz - th, x0 + 3, y0 + 3 * K - zz - th]); }
     mv(g, 'blink', 0, 0, function () { add(g, T > 2 ? YELLOW : 'k', s); }); if (lit && T > 2) g.lit += s;
   }
   for (i = 0; i < steps; i++) { var e = (steps - i - 1) * 3; box(g, 1.5, 1 - i * 3.5, au + e, av + e, 3.5, STONE); top(g, 1.5, 1 - i * 3.5, au + e, av + e, 3.5, STONE); }
-  if (T > 3) post(c.Bx, c.By);
   [-w - 1, 1].forEach(function (d) { var x = d, y = d * K + 2 - z; tablet(x + 3.5, y - 3.5 * K, STONE, 0); tablet(x, y, PALE, 1); });
   if (T > 3) { post(c.Lx + 1, c.Ly); post(c.Rx - 1, c.Ry); post(c.Fx, c.Fy); hip(g, 1.5, 1 - z, au, av, H, 8, R, 2); } // the canopy
 }));
@@ -47,7 +46,7 @@ def('dom', 'great dome', grow([1, 1, 1, 1], function (g, T, R, lit) {
   if (T > 2) { cyl(g, 0, 0, r + 7, r + 7, 2.5, STONE); add(g, STONE, el(g, 0, -2.5, r + 7, (r + 7) * K)); y = -2.5; }
   cyl(g, 0, y, r, r, h, PAPER);
   var d = P(g, ['M', -3.5, y + r * K, 'L', -3.5, y + r * K - 6, 'Q', 0, y + r * K - 11, 3.5, y + r * K - 6, 'L', 3.5, y + r * K, 'z']); add(g, 'k', d); if (lit) g.lit += d;
-  if (T > 1 && T < 3) cwin(g, 0, y, r, h - 7, 4, 3, 4, lit);
+  if (T > 1 && T < 3) cwin(g, 0, y, r, h - 7, 2, 4, 4.5, lit);
   if (T > 2) { // the colonnade round it
     for (i = 0; i < 7; i++) { var t = Math.PI * (0.06 + 0.88 * i / 6), x = (r + 5) * Math.cos(t), yy = y + (r + 5) * K * Math.sin(t); if (i !== 3) add(g, PALE, pg(g, [x - 1.4, yy, x + 1.4, yy, x + 1.4, yy - h, x - 1.4, yy - h])); }
     cyl(g, 0, y - h, r + 6, r + 6, 3, PALE); add(g, PALE, el(g, 0, y - h - 3, r + 6, (r + 6) * K)); y -= 3;
@@ -99,7 +98,7 @@ env('ridge', { ground: '#A6D99B', speck: '#C3E8B6', shape: '+', arms: ['u-', 'u+
   foot: { col: '#CFCAC3' }, bead: { kind: 'person', n: 3, dur: 34 },
   pair: 'pennant' });
 
-epic(29, 'The Sword in the Stone', 'Whoever is able to draw it is lord of the house, the law and the city', EK.AT_R, function (g, c, dark, id) {
+epic(29, 'The Sword in the Stone', 'Whoever is able to draw it is lord of the house, the law and the city', function (g, c, dark, id) {
   var STEEL = '#DDE3EA', ROCK = '#9A948C', i, d = '';
   add(g, c(ROCK), pg(g, [-46, 6, -38, -14, -20, -27, 4, -31, 26, -23, 42, -9, 47, 7, 20, 17, -18, 17]));
   add(g, 'sh', pg(g, [4, -31, 26, -23, 42, -9, 47, 7, 20, 17, 9, -6])); ln(g, [-38, -14, -22, -8, -18, 17]); ln(g, [-22, -8, 9, -6]);

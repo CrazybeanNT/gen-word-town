@@ -35,7 +35,7 @@ def('tang', 'glove house', grow([1.15, 1.3, 1.45, 1.5], function (g, T, R, lit) 
 def('son', 'gong pavilion', grow([1.2, 1.3, 1.25, 1.25], function (g, T, R, lit) {
   var w = [14, 15, 17, 18][T - 1], h = [31, 33, 37, 39][T - 1], r = [10.5, 11, 13.5, 14.5][T - 1], gy = -h + r + 5, e = w + 9;
   function roof(g) { add(g, R, P(g, ['M', -e, -9, 'Q', -w / 2, -6, -4, -16, 'L', 4, -16, 'Q', w / 2, -6, e, -9, 'L', e - 3, -2, 'L', -e + 3, -2, 'z'])); kind(g, 'r'); add(g, 'sh', P(g, ['M', 1, -16, 'L', 4, -16, 'Q', w / 2, -6, e, -9, 'L', e - 3, -2, 'L', 1, -2, 'z'])); }
-  if (T > 3) { g.q = 1; add(g, 'ln', ring(g, 0, 6, 22) + ring(g, 0, 6, 17) + ring(g, 0, 6, 12)); g.q = 0; } // the sound spreading over the ground
+  if (T > 3) { g.q = 1; fine(add)(g, 'ln', ring(g, 0, 2, 20) + ring(g, 0, 2, 17.5)); g.q = 0; } // the sound spreading over the ground
   if (T > 2) { box(g, 0, 0, w / 2 + 3, w / 2 + 3, 3, STONE); top(g, 0, 0, w / 2 + 3, w / 2 + 3, 3, STONE); lift(g, -3); }
   box(g, -w, 0, 2, 2, h, RED); box(g, w, 0, 2, 2, h, RED);
   add(g, DIRT, pg(g, [-w - 5, -h + 1, w + 5, -h + 1, w + 5, -h - 3, -w - 5, -h - 3])); kind(g, 't');
@@ -95,7 +95,7 @@ env('cove', { ground: '#566170', speck: '#7A8696', shape: '-', moves: true, kind
   foot: { col: '#E7DCC6' },
   pair: 'covepool' });
 
-epic(31, 'The Steam Calliope', 'Hot steam plays its bright pipes: hear it, but do not touch', EK.AT_R, function (g, c, dark, id) {
+epic(31, 'The Steam Calliope', 'Hot steam plays its bright pipes: hear it, but do not touch', function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view
   var hs = [56, 74, 92, 108, 92, 74, 56], i, x, y0 = -24, f;
   lift(g, -20); EK.drum(g, c(STONE), 36, 35, 10, 9); EK.disc(g, c(HOT), 31, -0.5);

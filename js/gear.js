@@ -1,16 +1,16 @@
 // Equipment: what is worn, what it does to a round, to its XP and to what turns up, and the boxes a boss win brings.
 // The items are in gear-items.js, what they say in gear-words.js, the screens in screens/gear.js.
-import { C } from './constants.js?v=91';
-import { ITEMS, SETS, GROUPS } from './gear-items.js?v=91';
-import { HEADLINES, SERIAL, STOPS, LEFT } from './gear-words.js?v=91';
-import { KIT, KIT_DAY } from './store.js?v=91';
-import { status, isMastered, typeFor } from './scheduler.js?v=91';
-import { banned, shuffle, startRun, typed } from './session.js?v=91';
-import { isOpen, buildingInfo } from './village.js?v=91';
-import { weekStart } from './days.js?v=91';
-import { streak, earnFreezes } from './streak.js?v=91';
-import { rootParts } from './seals.js?v=91';
-import { things, draw, TIERS } from './sea.js?v=91';
+import { C } from './constants.js?v=92';
+import { ITEMS, SETS, GROUPS } from './gear-items.js?v=92';
+import { HEADLINES, SERIAL, STOPS, LEFT } from './gear-words.js?v=92';
+import { KIT, KIT_DAY } from './store.js?v=92';
+import { status, isMastered, typeFor } from './scheduler.js?v=92';
+import { banned, shuffle, startRun, typed } from './session.js?v=92';
+import { isOpen, buildingInfo } from './village.js?v=92';
+import { weekStart } from './days.js?v=92';
+import { streak, earnFreezes } from './streak.js?v=92';
+import { rootParts } from './seals.js?v=92';
+import { things, draw, TIERS } from './sea.js?v=92';
 
 const copy = x => JSON.parse(JSON.stringify(x)), uniq = a => [...new Set(a)], cap = s => s[0].toUpperCase() + s.slice(1);
 const BUDGET = 35; // XP a slot can pay in a day, with the XP of the questions its item adds

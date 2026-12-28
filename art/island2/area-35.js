@@ -127,7 +127,7 @@ env('landing', { ground: '#F2DFA0', speck: '#E0C87E', shape: '+', arms: ['v-', '
   bead: { kind: 'crate', n: 3, dur: 30 },
   pair: 'bollard' });
 
-epic(35, 'The Horn of Plenty', 'Give, trade, owe and pay: it never empties, it only changes hands', EK.AT_R, function (g, c, dark, id) {
+epic(35, 'The Horn of Plenty', 'Give, trade, owe and pay: it never empties, it only changes hands', function (g, c, dark, id) {
   var i, N = 13;
   for (i = 0; i <= N; i++) { // woven round by round, from the tip to the mouth
     var t = Math.pow(i / N, 1.5), u = 1 - t, r = 3 + 27 * t;

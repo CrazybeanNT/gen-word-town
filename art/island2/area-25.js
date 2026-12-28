@@ -39,8 +39,8 @@ def('cor', 'drum tower', grow([0.92, 0.96, 1, 1], function (g, T, R, lit) {
   if (T > 2) { drum(ty, r * 0.62, h * 0.8, 6); ty -= h * 0.8; }
   var q = T > 2 ? r * 0.62 : r;
   if (T > 3) { // a roof on posts, the beaters slung under it
-    var ph = 17; ln(g, [-q + 1, ty, -q + 1, ty - ph]); ln(g, [q - 1, ty, q - 1, ty - ph]); cone(g, 0, ty, q + 4, ph, 12, R);
-    g.q = 2; mv(g, 'drive', 0, 0, function () { ln(g, [-4, ty - ph, -6, ty - 6]); ln(g, [4, ty - ph, 7, ty - 9]); disc(g, PAPER, -6, ty - 4.5, 2.6); disc(g, PAPER, 7, ty - 7.5, 2.6); }, { far: [0, -6] }); g.q = 0;
+    var ph = 17; ln(g, [-q + 1, ty, -q + 1, ty - ph]); ln(g, [q - 1, ty, q - 1, ty - ph]);
+    g.q = 2; mv(g, 'drive', 0, 0, function () { ln(g, [-4, ty - ph, -6, ty - 6]); ln(g, [4, ty - ph, 7, ty - 9]); disc(g, PAPER, -6, ty - 4.5, 2.6); disc(g, PAPER, 7, ty - 7.5, 2.6); }, { far: [0, -6] }); g.q = 0; cone(g, 0, ty, q + 4, ph, 12, R);
   } else { g.q = 2; mv(g, 'drive', 0, 0, function () { ln(g, [-3.5, ty - 2.5, -q - 3, ty - 17]); ln(g, [4, ty - 4, q + 2, ty - 19]); disc(g, PAPER, -3.5, ty - 2.5, 2.6); disc(g, PAPER, 4, ty - 4, 2.6); }, { far: [0, -8] }); g.q = 0; } // two beaters at rest on the skin
   if (T > 2) { g.q = 2; add(g, 'ln', P(g, ['M', q + 6, ty - 8, 'Q', q + 10, ty - 3, q + 6, ty + 2]) + P(g, ['M', -q - 6, ty - 8, 'Q', -q - 10, ty - 3, -q - 6, ty + 2])); g.q = 0; }
 }));
@@ -52,14 +52,14 @@ def('carn', 'ham smokehouse', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
   add(g, 'ln', pl(g, [c.Lx + au * 0.66, c.Ly + au * 0.66 * K, c.Lx + au * 0.66, c.Ly + au * 0.66 * K - h]) + pl(g, [c.Lx + au * 1.33, c.Ly + au * 1.33 * K, c.Lx + au * 1.33, c.Ly + au * 1.33 * K - h]) + pl(g, [c.Fx + av, c.Fy - av * K, c.Fx + av, c.Fy - av * K - h]));
   wl(g, b, 0.5, 0, 5, 9, lit);
   gable(g, 0, 0, au, av, h, 11, R, W, 3); smoke(g, -3, -h - 15); smoke(g, 6, -h - 31);
-  if (T > 3) { awning(g, c, 1.5, 2 * au - 1.5, 13, R); g.q = 1; at(g, au + av + 5, 8, 0.8, function (g) { person(g, RED); }); g.q = 0; } // the shop front
+  if (T > 3) { g.q = 1; at(g, au + av + 5, 8, 0.8, function (g) { person(g, RED); }); g.q = 0; } // the shop front
   var by = h * 0.7, x0 = c.Lx - 9, y0 = c.Ly - 9 * K + 7, x1 = c.Fx + 1, y1 = c.Fy + K + 7, ax = c.Rx + 9, ay = c.Ry - 9 * K - h + 1; // the rack out front
-  g.q = 2; ln(g, [x0, y0, x0, y0 - by, x1, y1 - by, x1, y1]);
+  g.q = 2; g.t = 1; ln(g, [x0, y0, x0, y0 - by, x1, y1 - by, x1, y1]);
   for (i = 0; i < n; i++) { var t = (i + 0.5) / n; ham(g, x0 + (x1 - x0) * t, y0 + (y1 - y0) * t - by, 1.15, HAM); }
   ln(g, [c.Rx - 3, c.Ry + 3 * K - h + 1, ax, ay]); ham(g, ax - 2, ay + 0.5, 1.3, HAM); // and one swung out on a beam, to catch the smoke
   if (T > 1) { var sx = c.Fx + 4, sy = c.Fy - 4 * K - h + 3; ln(g, [sx, sy, sx, sy + 3]); add(g, '#9C3B2C', el(g, sx, sy + 5.5, 1.8, 2.8) + el(g, sx, sy + 11, 1.8, 2.8) + el(g, sx, sy + 16.5, 1.8, 2.8)); } // a string of sausages
   if (T > 2) { ham(g, c.Fx + 8, c.Fy - 8 * K - h + 3, 0.9, HAM); }
-  g.q = 0;
+  g.q = g.t = 0;
 }));
 
 def('sangu', 'vampire manor', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
@@ -103,7 +103,7 @@ env('vale', { moves: true, kind: 'water', ground: '#E9A79B', speck: '#D98D80',
   foot: { col: '#F6DCC6' },
   pair: 'valepoppy' });
 
-epic(25, 'The Ribcage Hall', 'Bones for the body, a red lamp for the heart, and an eye that never shuts', EK.AT_R, function (g, c, dark, id) {
+epic(25, 'The Ribcage Hall', 'Bones for the body, a red lamp for the heart, and an eye that never shuts', function (g, c, dark, id) {
   var B = '#FBF7EC', st = [], i, a = [], th = 6.5;
   for (i = 0; i < 5; i++) { var t = -36 + i * 18, m = 1 - Math.abs(i - 2) * 0.13; st.push([t, t * K - 6, 21 * m, 98 * m]); }
   function rib(s, d) { var x = s[0], y = s[1], w = s[2], H = s[3], fx = x + d * w, fy = y - d * w * K; add(g, c(B), P(g, ['M', fx, fy, 'Q', fx + d * w * 0.3, fy - H * 0.85, x, y - H, 'L', x, y - H + th + 1, 'Q', fx + d * w * 0.3 - d * th, fy - H * 0.85 + th, fx - d * th, fy, 'z'])); }

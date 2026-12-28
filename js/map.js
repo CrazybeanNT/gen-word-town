@@ -1,9 +1,9 @@
-import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged, KIT } from './art.js?v=91';
-import { villageState, bridged, curArea, ISLE } from './village.js?v=91';
-import { alive } from './streak.js?v=91';
-import { C } from './constants.js?v=91';
-import { SAD, dust } from './fx.js?v=91';
-import { beach } from './beach.js?v=91';
+import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged, shapes, KIT } from './art.js?v=92';
+import { villageState, bridged, curArea, ISLE } from './village.js?v=92';
+import { alive } from './streak.js?v=92';
+import { C } from './constants.js?v=92';
+import { SAD, dust } from './fx.js?v=92';
+import { beach } from './beach.js?v=92';
 // Renders each side of the bridge once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 // The two lie on one map, the far side over the near one, with nothing painted where there is only water: the page's own blue shows there.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
@@ -200,7 +200,7 @@ const plain = ops => { let n = 0; return ops.filter(o => o.st === 'clip' ? (n++,
 const bounds = ops => reach(ops.filter(o => typeof o.d === 'string').map(o => o.d).join(''));
 function inFront(v, id) { // what stands in front of a building hides its outline too; v.over: the far side, drawn over the near one
   const P = v.parts[id], [x0, y0, x1, y1] = bounds(P.ops), b = [x0 - 10, y0 - 10, x1 + 10, y1 + 10]; // with its outline
-  return v.depth.slice(P.at + 1).concat(v.over ? v.over.depth : []).filter(d => d.body && meets(b, boxOf(d, d.body))).map(d => d.body)
+  return v.depth.slice(P.at + 1).concat(v.over ? v.over.depth : []).filter(d => d.body && meets(b, boxOf(d, d.body))).flatMap(d => d.body.split(/(?=M)/)) // each shape its own path: in one, two that overlap can cancel out and let the outline through
     .concat(v.plots.filter(p => p.sign && p.id !== id && v.parts[p.id] && v.parts[p.id].at > P.at).map(p => p.sign.d)).map(d => `<path d="${d}"/>`).join('');
 }
 const cut = (id, hide) => `<mask id="${id}" maskUnits="userSpaceOnUse" x="-3000" y="-500" width="5000" height="3500"><rect x="-3000" y="-500" width="5000" height="3500" fill="#fff" stroke="none"/><g fill="#000" stroke="#000">${hide}</g></mask>`;
@@ -245,6 +245,25 @@ export function baa(v, { sheep, x, y }, n, px, clock) {
   const { EWE } = KIT.env, act = EWE[n], hole = [x - 46, y - 46, 92, 64].map(Math.round), one = `<g class="ewe">${still() ? EWE.still : act.art}</g>`;
   return { hole, act, art: corner(v, hole, px, clock, by => by(v.ops).split(sheep.body).join(one)) };
 }
+// the gaps between a building's parts too narrow for the ring's line, as squares to leave out of it: filled, they read as yellow bits inside the drawing
+export function pockets(ops) {
+  const all = ops.map(o => shapes(o.d)), at = i => all.flat().flatMap(s => s.p.map(p => p[i])), [x0, y0, x1, y1] = [Math.min(...at(0)), Math.min(...at(1)), Math.max(...at(0)), Math.max(...at(1))].map((n, i) => Math.round(n) + (i < 2 ? -12 : 12)), W = x1 - x0, H = y1 - y0, R = 3, full = new Uint8Array(W * H), wide = new Uint8Array(W * H), out = new Uint8Array(W * H);
+  const disc = []; for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) if (i * i + j * j <= R * R + 1) disc.push(j * W + i);
+  ops.forEach((o, n) => {
+    for (const s of all[n]) s.p.forEach((p, i) => { const q = s.p[i + 1] || (s.z ? s.p[0] : p), n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1])) || 1; for (let k = 0; k <= n; k++) full[Math.round(p[1] + (q[1] - p[1]) * k / n - y0) * W + Math.round(p[0] + (q[0] - p[0]) * k / n - x0)] = 1; });
+    if (o.st === 'ln' || o.st === 'lb') return;
+    for (let y = y0 + 12; y <= y1 - 12; y++) { // all of a part's shapes at once, so the hole in a hoop stays a hole
+      const xs = []; for (const s of all[n]) s.p.forEach((p, i) => { const q = s.p[(i + 1) % s.p.length]; if ((p[1] <= y) !== (q[1] <= y)) xs.push(p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1])); });
+      xs.sort((a, b) => a - b); for (let i = 0; i + 1 < xs.length; i += 2) full.fill(1, (y - y0) * W + Math.round(xs[i] - x0), (y - y0) * W + Math.round(xs[i + 1] - x0) + 1);
+    }
+  });
+  full.forEach((f, i) => { if (f) for (const d of disc) wide[i + d] = 1; });
+  const todo = [0]; wide[0] = 2; // from the corner, wherever a disc of the ring's size can go
+  while (todo.length) { const i = todo.pop(), x = i % W; for (const j of [x && i - 1, x < W - 1 && i + 1, i - W, i + W]) if (j > 0 && j < W * H && !wide[j]) { wide[j] = 2; todo.push(j); } }
+  wide.forEach((w, i) => { if (w === 2) for (const d of disc) out[i + d] = 1; });
+  let d = ''; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let n = 0; while (x + n < W && !full[y * W + x + n] && !out[y * W + x + n]) n++; if (n) d += `M${x + x0} ${y + y0}h${n}`; x += n; }
+  return d;
+}
 export function live(v, sel, fx, px = 1, clock = dayClock()) { // px: screen pixels to a map unit; clock: the image's
   const P = v.parts[sel];
   if (!P) return { art: '', ring: '', hole: null };
@@ -261,7 +280,7 @@ export function live(v, sel, fx, px = 1, clock = dayClock()) { // px: screen pix
       `<g style="--clock:-${clock.toFixed(2)}s"><g class="infront">${act ? act.back : ''}<g class="b-${sad ? fx : 'nudge'}" style="${foot}">${parts(body.slice(base), moves)}${act ? act.front : ''}</g>${shots}${fx === 'dust' ? dust(Math.round((b[0] + b[2]) / 2), Math.round(b[1] + 12)) : ''}</g></g>`;
   }
   const line = own.map(shape).join('');
-  return { art, hole, ring: `${cut('ringcut', line + inFront(v, sel) + (sel === 'bridge' ? `<path d="${v.bridge.hollow}"/>` : ''))}<g class="ring1${rest ? '' : ' away'}" fill="none"><g mask="url(#ringcut)"><g stroke="${INK}" stroke-width="10">${line}</g><g stroke="${YELLOW}" stroke-width="7">${line}</g></g></g>` };
+  return { art, hole, ring: `${cut('ringcut', line + `<path d="${pockets(own)}"/>` + inFront(v, sel) + (sel === 'bridge' ? `<path d="${v.bridge.hollow}"/>` : ''))}<g class="ring1${rest ? '' : ' away'}" fill="none"><g mask="url(#ringcut)"><g stroke="${INK}" stroke-width="10">${line}</g><g stroke="${YELLOW}" stroke-width="7">${line}</g></g></g>` };
 }
 // the puffs of every fog, area after area. a: an area, or 'bridge'
 const puffs = (v, a) => { if (a === 'bridge') return v.mist; const f = (v.pan || v.areas).filter(x => x.state === 'fog'), sky = v.sky || v.clouds, n = sky.length / f.length, i = f.findIndex(x => x.i === a); return sky.slice(i * n, i * n + n); };

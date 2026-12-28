@@ -106,7 +106,7 @@ def('tend', 'big top', grow([1.05, 1.1, 1.1, 1.05], function (g, T, R, lit) {
     }); g.q = 0;
   }
   pitch(0, -2, r, h, rh, RED, YELLOW);
-  if (T > 1) pitch(-r - 3, 12, 7, 6, 11, BLUE, RED);
+  g.t = 1; if (T > 1) pitch(-r - 3, 12, 7, 6, 11, BLUE, RED); g.t = 0;
   if (T > 3) { // the high wire, and one who walks it
     g.q = 2; var x0 = -r - 14, x1 = r + 14, y0 = 14, wy = y0 - 36;
     [x0, x1].forEach(function (x) { add(g, WOOD, pg(g, [x - 1.5, y0, x + 1.5, y0, x + 1.5, wy - 3, x - 1.5, wy - 3])); add(g, RED, pg(g, [x - 4, wy, x + 4, wy, x + 4, wy + 2.5, x - 4, wy + 2.5])); });
@@ -129,8 +129,8 @@ def('lig', 'cooperage', grow([1.2, 1.15, 1.15, 1.1], function (g, T, R, lit) {
   d = el(g, fx, fy - ry * 0.5, 2.4, 2.8); add(g, 'k', d); if (lit) g.lit += d;
   if (T > 1) { barrel(g, bx + rx + 8, 13, 0.85); barrel(g, bx + rx + 2, 20, 0.85); if (T > 2) barrel(g, bx + rx + 6, 6.5, 0.85); }
   if (T > 2) { // the rack of spare hoops
-    g.q = 2; var hx = fx - rx - 9, hy = fy + ry + 3; ln(g, [hx, hy, hx, hy - 24]); ln(g, [hx - 7, hy - 22, hx + 7, hy - 22]);
-    add(g, 'ln', el(g, hx - 4.5, hy - 16, 3.2, 5.5) + el(g, hx + 4.5, hy - 16, 3.2, 5.5) + el(g, hx, hy - 12, 3.2, 5.5)); g.q = 0;
+    g.q = 2; g.t = 1; var hx = fx - rx - 9, hy = fy + ry + 3; ln(g, [hx, hy, hx, hy - 24]); ln(g, [hx - 7, hy - 22, hx + 7, hy - 22]);
+    add(g, 'ln', el(g, hx - 6, hy - 16, 3, 5.5) + el(g, hx + 6, hy - 16, 3, 5.5) + el(g, hx, hy - 12, 3.2, 5.5)); g.q = g.t = 0;
   }
 }));
 
@@ -140,9 +140,9 @@ ENV.P.terracestea = function (g) { var i; for (i = 0; i < 3; i++) { add(g, TREE,
 env('terraces', { ground: '#B9CC7E', speck: '#A4B96A', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], hub: [0, 0, 30, 14],
   layers: [[INK, 36], ['#CFC8B8', 32], ['#A9A294', 32, ' stroke-dasharray="1.5 9" stroke-linecap="butt"'], ['#C99A63', 20], ['#B98A55', 20, ' stroke-dasharray="7 9" stroke-linecap="butt"']],
   bead: { kind: 'person', n: 3, dur: 32 },
-  pair: 'terracestea' });
+  pair: 'terracestea', pairAt: [-0.32, 0.48] });
 
-epic(34, 'The Gossamer Web', 'Woven, stretched and bound in one night of work, and shaped to fool a fly', EK.AT_R, function (g, c, dark, id) {
+epic(34, 'The Gossamer Web', 'Woven, stretched and bound in one night of work, and shaped to fool a fly', function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view
   var H = 134, PX = 46, cx = 0, cy = -76, n = 12, k, s = '', nodes = [];
   function at2(k, f) { var a = (k + 0.5) * 2 * Math.PI / n; return [cx + 40 * f * Math.cos(a), cy + 50 * f * Math.sin(a)]; }

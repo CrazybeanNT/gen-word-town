@@ -13,11 +13,11 @@ function cog(g, x, y, r, n, ph, col) { var a = [], i; for (i = 0; i < 4 * n; i++
 def('sent', 'sentry box', grow([1.15, 1.08, 1, 0.96], function (g, T, R, lit) {
   function sentry(x, y, h, col) {
     var a = 5.5, c = cor(x, y, a, a), s = rq(g, c, 1.2, 4, 0, h) + rq(g, c, 7, 9.8, 0, h);
-    box(g, x, y, a, a, h, PAPER); add(g, R, s); add(g, R, lq(g, c, 0, 1.7, 0, h) + lq(g, c, 9.3, 11, 0, h));
+    box(g, x, y, a, a, h, PAPER); fine(add)(g, R, s); fine(add)(g, R, lq(g, c, 0, 1.7, 0, h) + lq(g, c, 9.3, 11, 0, h));
     archL(g, c, 2.6, 8.4, h - 10);
     g.q = 1; at(g, c.Lx + 5.5, c.Ly + 5.5 * K + 0.5, 0.82, function (g) { person(g, col); }); g.q = 0;
     hip(g, x, y, a, a, h, 10, R, 1.8); g.q = 2; disc(g, YELLOW, x, y - h - 10.5, 1.7);
-    ln(g, [c.Lx + 1, c.Ly + 4, c.Lx - 4, c.Ly - h - 3]); add(g, MUTED, pg(g, [c.Lx - 6, c.Ly - h - 2, c.Lx - 2.4, c.Ly - h - 2.6, c.Lx - 4.8, c.Ly - h - 9])); g.q = 0;
+    ln(g, [c.Lx + 1, c.Ly + 4, c.Lx - 4, c.Ly - h - 3]); fine(add)(g, '#B9B4AE', pg(g, [c.Lx - 6, c.Ly - h - 2, c.Lx - 2.4, c.Ly - h - 2.6, c.Lx - 4.8, c.Ly - h - 9])); g.q = 0;
   }
   var x0 = T > 1 ? -14 : 0, y0 = T > 1 ? 3 : 3, bx = x0 + 9, by = y0 + 6, L = 26, i;
   if (T > 3) { // the watch platform stands behind, above both boxes
@@ -110,7 +110,7 @@ def('mon', 'storm-flag mast', grow([1, 1, 1, 1], function (g, T, R, lit) {
   if (T > 3) cab(g, 17, 6, 7, 6, 11, R, lit, 'g'); // the keeper's hut
   cyl(g, 0, 2, 8, 6.5, 6, '#B9B4AE'); add(g, '#B9B4AE', el(g, 0, -4, 6.5, 6.5 * K)); kind(g, 't');
   g.q = 2;
-  add(g, 'ln', pl(g, [-yd - 6, 7, 0, t + 8]) + pl(g, [yd + 6, 7, 0, t + 8]));
+  if (g.w < 4) add(g, 'ln', pl(g, [-yd - 6, 7, 0, t + 8]) + pl(g, [yd + 6, 7, 0, t + 8]));
   add(g, PAPER, pg(g, [-1.9, -4, 1.9, -4, 1.1, t, -1.1, t]));
   add(g, MUTED, pg(g, [-yd, yz - 1.3, yd, yz - 1.3, yd, yz + 1.3, -yd, yz + 1.3]));
   sq(1.4, t + 1.5);
@@ -135,7 +135,7 @@ env('spinney', { ground: '#7FB08F', speck: '#EDE6B0', hub: [0, 0, 26, 12], glow:
   foot: { col: '#EFE3B4' }, bead: { kind: 'firefly', n: 6, dur: 26 },
   pair: 'spinneylamp' });
 
-epic(23, 'The Thinking Cap', 'Set on the spinney, it feels, believes, reckons, remembers and warns', EK.AT_R, function (g, c, dark, id) {
+epic(23, 'The Thinking Cap', 'Set on the spinney, it feels, believes, reckons, remembers and warns', function (g, c, dark, id) {
   var R0 = 32, H = 112, i, s = '', beads = [RED, YELLOW, PAPER, TREE];
   function rad(z) { return R0 - (R0 - 3) * z / H; }
   function porthole(z, r, x, name, sec) {

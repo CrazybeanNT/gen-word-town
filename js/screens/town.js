@@ -1,21 +1,21 @@
-import { esc, ic, nav, edge } from '../ui.js?v=91';
-import { plan, moreNew } from '../session.js?v=91';
-import { bossWords, bossOpen } from '../boss.js?v=91';
-import { backupDue } from '../store.js?v=91';
-import { exportSave } from './stats.js?v=91';
-import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, viewOf, shore, reachable, zoomLimit, nearestArea, AREAS } from '../map.js?v=91';
-import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=91';
-import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=91';
-import { PEEK } from '../peek.js?v=91';
-import { status } from '../scheduler.js?v=91';
-import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=91';
-import { C } from '../constants.js?v=91';
-import { pick, deal, spray } from '../fx.js?v=91';
-import { play } from '../sfx.js?v=91';
-import { start as startSea, moved, aimed, under, afloat, spot, taken, clear, load, NAMES } from '../sea.js?v=91';
-import { look as gearLook } from '../gear.js?v=91';
-import { dock, minute, mapAct, onMap, door, tapped, arrived, sheepTalk, skimAt, flowers, festoon, plotButtons, names } from './gear.js?v=91';
-import { streakChip, quillSheet } from '../quill.js?v=91';
+import { esc, ic, nav, edge } from '../ui.js?v=92';
+import { plan, moreNew } from '../session.js?v=92';
+import { bossWords, bossOpen } from '../boss.js?v=92';
+import { backupDue } from '../store.js?v=92';
+import { exportSave } from './stats.js?v=92';
+import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, viewOf, shore, reachable, zoomLimit, nearestArea, AREAS } from '../map.js?v=92';
+import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=92';
+import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=92';
+import { PEEK } from '../peek.js?v=92';
+import { status } from '../scheduler.js?v=92';
+import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?v=92';
+import { C } from '../constants.js?v=92';
+import { pick, deal, spray } from '../fx.js?v=92';
+import { play } from '../sfx.js?v=92';
+import { start as startSea, moved, aimed, under, afloat, spot, taken, clear, load, NAMES } from '../sea.js?v=92';
+import { look as gearLook } from '../gear.js?v=92';
+import { dock, minute, mapAct, onMap, door, tapped, arrived, sheepTalk, skimAt, flowers, festoon, plotButtons, names } from './gear.js?v=92';
+import { streakChip, quillSheet } from '../quill.js?v=92';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
 const view = ctx => scene(ctx.state, ctx.data, ctx.today);
@@ -204,7 +204,7 @@ function update(ctx) {
       !p.n ? 'Empty plot' : bname(data, p.a, p.k, names(state)) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`) +
       (p.sign ? `<i class="tsign" style="position:absolute;pointer-events:none;left:${p.sign.face[0]}px;top:${p.sign.face[1]}px;width:${p.sign.face[2] - p.sign.face[0]}px;height:${p.sign.face[3] - p.sign.face[1]}px"></i>` : '');
   }).join('') + flowers(ctx, v.plots) + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('') +
-    v.epics.map(e => hit(e.x - 14, e.built ? e.y - 104 : e.y - 46, 28, e.built ? 82 : 50, e.built ? 'Epic' : '?', 12, 18, e.built ? epicName(state, e.a) : 'Mystery plot', e.dark ? MUTED : e.built ? BLUE : INK, e.built ? PAPER : YELLOW, `data-act="plot" data-id="e${e.a}"`)).join('') +
+    v.epics.map(e => hit(e.x - 14, e.built ? e.y - 104 : e.y - 18, 28, e.built ? 82 : 34, e.built ? 'Epic' : '?', 12, 18, e.built ? epicName(state, e.a) : 'Mystery plot', e.dark ? MUTED : e.built ? BLUE : INK, e.built ? PAPER : YELLOW, `data-act="plot" data-id="e${e.a}"`)).join('') +
     (v.bridge ? hit(v.bridge.x - 45, v.bridge.y - 48, 90, 68, 'Epic', 12, 18, BRIDGE.name, BLUE, PAPER, 'data-act="plot" data-id="bridge"') : '') +
     // over the tap boxes: each building's own drawing with its sign, back to front, so a tap on what shows picks what shows
     `<svg width="${W}" height="${H}" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" fill="#000" fill-opacity="0" stroke="none">${v.bridge ? `<path data-act="plot" data-id="bridge" pointer-events="fill" d="${bodyOf(s.halves[1].v)}"/>` : ''}` +

@@ -1,9 +1,8 @@
 // One epic building per area, won in its Epic Round and drawn only once built; until then its plot shows a "?".
 // EPICS[a] = { name, line, at: [u, v] in the area's cells, draw(g, c, dark, id) }. dark: a building in the area is damaged, so no lights and no motion.
-// Every epic stands at the back of its area, in the gap between the top, centre and a side plot (AT_R, or AT_L where props crowd the right):
-// nothing of its own area hides its base, and it is drawn after the fog of the areas behind it, so no cloud ever covers it.
+// Where each stands is in SPOTS (village.js), clear of its area's buildings.
 var EPICS = (function () {
-  var AT_R = [-0.255, -0.98], AT_L = [-1, -0.3], GREY = [0x77, 0x74, 0x8F];
+  var GREY = [0x77, 0x74, 0x8F];
   function dimHex(k) { var n = parseInt(k.slice(1), 16); return '#' + [n >> 16, n >> 8 & 255, n & 255].map(function (v, i) { return ('0' + Math.round(v * 0.35 + GREY[i] * 0.65).toString(16)).slice(-2); }).join(''); }
   function colour(dark) { return function (k) { return !dark ? k : k === 'p' ? dimHex(PAPER) : /^#[0-9a-fA-F]{6}$/.test(k) ? dimHex(k) : k; }; }
   function part(g, draw) { var out = [], h = pen(g.ox, g.oy, g.s / Z, out); draw(h); return out; }
@@ -230,10 +229,10 @@ var EPICS = (function () {
     var cols = [RED, BLUE, YELLOW, TREE, '#8A5AA8'], r, k, n = 0;
     drum(g, c('#C2CAD6'), 30, 30, 0, 6);
     for (r = 0; r < 5; r++) for (k = 0; k < 5 - r; k++) folk(g, c, cols[n++ % 5], (k - (4 - r) / 2) * 12.5, -6 - r * 23, 1.05);
-    var torch = flame(g, c(YELLOW), 8, -144, 0.8);
-    ln(g, [5, -128, 8, -140]); light(g, dark, torch);
-    frames(g, dark, id + 'h', 2, 1.2, function (h, p) { ln(h, p ? [-4, -128, -12, -138] : [-4, -128, -13, -132]); add(h, c(PAPER), el(h, p ? -12 : -13, p ? -139 : -133, 2, 2)); });
-    flicker(g, dark, id + 'f', 0.5, 1, function (h) { add(h, c(RED), el(h, 8, -147, 2, 3)); });
+    var torch = flame(g, c(YELLOW), 11, -130, 0.8);
+    ln(g, [5, -113, 11, -126]); light(g, dark, torch);
+    frames(g, dark, id + 'h', 2, 1.2, function (h, p) { ln(h, p ? [-5, -113, -12, -124] : [-5, -113, -13, -118]); add(h, c(PAPER), el(h, p ? -12 : -13, p ? -125 : -119, 2, 2)); });
+    flicker(g, dark, id + 'f', 0.5, 1, function (h) { add(h, c(RED), el(h, 11, -133, 2, 3)); });
   }
 
   // 12 · god, holy, faith, saints, all
@@ -389,27 +388,27 @@ var EPICS = (function () {
   }
 
   var E = [
-    ['The Whirligig', 'It turns, flings its hanging chairs wide and takes the whole flock for a ride', whirligig, AT_R],
-    ['The Great Steelyard', 'Whatever the wharf takes in, holds or sells is weighed on its beam', steelyard, AT_L],
-    ['The Stentorphone', 'One horn that speaks, calls and asks loud enough for the whole gorge', stentor, AT_L],
-    ['The Fountain of Four Falls', 'It fills, falls, washes and runs over, then flows round again', fountain, AT_R],
-    ['The Brazen Engine', 'It makes, twists and forms with gears and fire', engine, AT_R],
-    ['The Far Pharos', 'It shows the cape what the night would hide', pharos, AT_R],
-    ['The Wayfarer’s Spire', 'Every road walks past it, and its vane says whither', compass, AT_L],
-    ['The Tower of Tomes', 'Every word written, named and kept in time, one book on another', books, AT_L],
-    ['The Wanhope Lantern', 'It hangs over the mere and lights the way through harm and despair', lantern, AT_R],
-    ['The Laughing and Weeping Masks', 'Every feeling the stage can show, swinging over the curtain', masks, AT_L],
-    ['The Tower of the Many', 'The people of the city, standing on each other’s shoulders', tower, AT_R],
-    ['The Halo Spire', 'A spire for all the gods and saints, crowned with light', shrine, [-0.9, 0]],
-    ['The Berserk Beacon', 'Horned, flaming and flying the colours of the fight', beacon, AT_R],
-    ['The Apogee Glass', 'From the highest point, it looks for what is true', telescope, AT_R],
-    ['The Bon Vivant Cake', 'Born, loved and well fed: every pleasure in four tiers', cake, AT_L],
-    ['The Crowned Keep', 'Whoever holds the head of the hold wears its crown', keep, AT_R],
-    ['The Sky Carpet Minaret', 'Far lands circle it on a flying carpet', minaret, AT_L],
-    ['The Grand Affiche', 'The boulevard’s art, people and manners, turning on one column', column, AT_L],
-    ['The Moon Gate', 'An old stone door to somewhere otherworldly', moongate, AT_R],
-    ['The Elder Tree', 'Every beast, myth and story lives somewhere in its branches', worldtree, AT_R]
+    ['The Whirligig', 'It turns, flings its hanging chairs wide and takes the whole flock for a ride', whirligig],
+    ['The Great Steelyard', 'Whatever the wharf takes in, holds or sells is weighed on its beam', steelyard],
+    ['The Stentorphone', 'One horn that speaks, calls and asks loud enough for the whole gorge', stentor],
+    ['The Fountain of Four Falls', 'It fills, falls, washes and runs over, then flows round again', fountain],
+    ['The Brazen Engine', 'It makes, twists and forms with gears and fire', engine],
+    ['The Far Pharos', 'It shows the cape what the night would hide', pharos],
+    ['The Wayfarer’s Spire', 'Every road walks past it, and its vane says whither', compass],
+    ['The Tower of Tomes', 'Every word written, named and kept in time, one book on another', books],
+    ['The Wanhope Lantern', 'It hangs over the mere and lights the way through harm and despair', lantern],
+    ['The Laughing and Weeping Masks', 'Every feeling the stage can show, swinging over the curtain', masks],
+    ['The Tower of the Many', 'The people of the city, standing on each other’s shoulders', tower],
+    ['The Halo Spire', 'A spire for all the gods and saints, crowned with light', shrine],
+    ['The Berserk Beacon', 'Horned, flaming and flying the colours of the fight', beacon],
+    ['The Apogee Glass', 'From the highest point, it looks for what is true', telescope],
+    ['The Bon Vivant Cake', 'Born, loved and well fed: every pleasure in four tiers', cake],
+    ['The Crowned Keep', 'Whoever holds the head of the hold wears its crown', keep],
+    ['The Sky Carpet Minaret', 'Far lands circle it on a flying carpet', minaret],
+    ['The Grand Affiche', 'The boulevard’s art, people and manners, turning on one column', column],
+    ['The Moon Gate', 'An old stone door to somewhere otherworldly', moongate],
+    ['The Elder Tree', 'Every beast, myth and story lives somewhere in its branches', worldtree]
   ];
-  KIT.epic = { dimHex: dimHex, colour: colour, part: part, anim: anim, frames: frames, flicker: flicker, bob: bob, drift: drift, sway: sway, raw: raw, light: light, disc: disc, drum: drum, slab: slab, dome: dome, star: star, flame: flame, folk: folk, onLeft: onLeft, onRight: onRight, rot: rot, spin: spin, AT_R: AT_R, AT_L: AT_L };
-  return E.map(function (e, a) { return { name: e[0], line: e[1], at: e[3], draw: function (g, dark) { e[2](g, colour(dark), dark, 'ep' + a); } }; });
+  KIT.epic = { dimHex: dimHex, colour: colour, part: part, anim: anim, frames: frames, flicker: flicker, bob: bob, drift: drift, sway: sway, raw: raw, light: light, disc: disc, drum: drum, slab: slab, dome: dome, star: star, flame: flame, folk: folk, onLeft: onLeft, onRight: onRight, rot: rot, spin: spin };
+  return E.map(function (e, a) { return { name: e[0], line: e[1], at: SPOTS[a][5], draw: function (g, dark) { e[2](g, colour(dark), dark, 'ep' + a); } }; });
 })();
