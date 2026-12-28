@@ -45,7 +45,7 @@ export function render(ctx) {
     <button class="card pad row" data-act="sightings" style="flex-shrink:0;text-align:left">${ic('scope', 26)}<span class="grow" style="font-size:17px;line-height:22px;font-weight:800">Sightings</span><span class="chip">${Object.keys(state.sea).length} of ${C.SEA.count * 2}</span></button>
     <div class="card pad" style="display:flex;flex-direction:column;gap:10px;flex-shrink:0">
       ${weeks(state, data, today)}
-      <div style="font-size:15px;line-height:20px;font-weight:700">${due} review${due === 1 ? '' : 's'} due tomorrow</div>
+      <div style="font-size:15px;line-height:20px;font-weight:700">${due} review${due === 1 ? '' : 's'} due tomorrow · one round is enough</div>
     </div>
     <div class="card pad" style="display:flex;flex-direction:column;gap:10px;flex-shrink:0">
       <div style="font-size:17px;line-height:22px;font-weight:800">Backup</div>

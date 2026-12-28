@@ -1864,21 +1864,21 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       assert.deepStrictEqual([p.behind, p.counts.fresh, intros(p), p.counts.checks, p.items.filter(it => it.type !== 'realfake').length], [true, fresh, fresh, 0, 15]);
       st.lastAcc = 0.5; assert.strictEqual(S.plan(st, data, T, seeded(2)).counts.fresh, fresh); st.lastAcc = null; // a bad session does not add any
     }
-    assert.ok(Tn.goHtml({ state: st, data, today: T }, null).includes('60 to review · 1 new'));
+    assert.ok(Tn.goHtml({ state: st, data, today: T }, null).includes('Start · 15 words</b><span>14 to review · 1 new'));
     st.days[T] = { sessions: 5, fresh: C.NEW_PER_DAY - 1 }; assert.strictEqual(S.plan(st, data, T, seeded(2)).counts.fresh, 1);
     st.days[T].fresh++; p = S.plan(st, data, T, seeded(2)); assert.deepStrictEqual([p.counts.fresh, intros(p)], [0, 0]);
     const kn = store.blank(); a0.slice(0, 30).forEach(w => { kn.words[w.w] = { k: 1, due: T }; });
     p = S.plan(kn, data, T, seeded(2)); assert.ok(!p.behind && p.counts.fresh > 0);
   });
-  test('session: when behind, 4 slots go to broken words, then the longest overdue, whatever their area; the rest keep area order', () => {
+  test('session: reviews go broken words first, then the longest overdue, whatever their area', () => {
     const st = openAll(store.blank()), late = areaWords(12), rec = due => ({ seen: 1, s: 2, f: { D: 5, S: 2, I: 2 }, last: due - 2, due }), first = areaWords(0).slice(0, 40);
     first.forEach(w => { st.words[w.w] = rec(T - 1); });
     late.slice(0, 5).forEach((w, i) => { st.words[w.w] = rec(T - 60 + i); }); // the first is the longest overdue
     Object.assign(st.words[late[4].w] = rec(T), { rl: 1, md: T - 9 });
     const asked = () => S.plan(st, data, T, seeded(2)).items.filter(it => !['intro', 'realfake'].includes(it.type)).map(it => it.w);
     const got = asked(), far = got.filter(w => data.areaOf[data.byW[w].group] === 12);
-    assert.deepStrictEqual([got.length, new Set(got).size, far.sort()], [14, 14, [0, 1, 2, 4].map(i => late[i].w).sort()]);
-    first.slice(10).forEach(w => { delete st.words[w.w]; }); // 15 due: not behind, area order only
+    assert.deepStrictEqual([got.length, new Set(got).size, far.sort()], [14, 14, [0, 1, 2, 3, 4].map(i => late[i].w).sort()]);
+    first.slice(10).forEach(w => { delete st.words[w.w]; }); // 15 due: not behind
     assert.ok(!S.plan(st, data, T, seeded(2)).behind);
     let day = T; for (; day < T + 7 && late.slice(0, 5).some(w => st.words[w.w].due < T); day++) { const run = S.startRun(st, data, day, seeded(day)); while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; } S.finish(run, st, data, day); }
     assert.ok(day < T + 7);
@@ -2185,7 +2185,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     let went; Tn.act.choose({ state: st, data, go: (n, p) => { went = [n, p.n, p.sel]; } });
     assert.deepStrictEqual(went, ['unlock', 2, -1]);
     st.open.push(ready[0]); assert.notStrictEqual(Tn.next({ state: st, data, today: T }).act, 'choose');
-    const all = Object.assign(store.blank(), { open: Array.from({ length: 20 }, (x, i) => i), areasDone: 20 }), won = Object.assign(store.blank(), all, { epics: { bridge: { won: true, t: T } } }), n = (s, d) => Tn.next({ state: s, data: d, today: T });
+    const all = Object.assign(store.blank(), { open: Array.from({ length: 20 }, (x, i) => i), areasDone: 20, days: { [T]: { sessions: 1 } } }), won = Object.assign(store.blank(), all, { epics: { bridge: { won: true, t: T } } }), n = (s, d) => Tn.next({ state: s, data: d, today: T });
     assert.deepStrictEqual([n(all, data).act, n(all, data).a, n(won, data40).act], ['epic', 'bridge', 'choose']); assert.ok(!['choose', 'epic'].includes(n(won, data).act)); // over the bridge once its words are loaded
   });
   test('fog: a building that moves takes nothing from the clouds or anything else that reaches into its corner of the map', () => {
@@ -2218,7 +2218,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     } finally { globalThis.document = was; }
     const main = fs.readFileSync(path.join(__dirname, '../js/main.js'), 'utf8'); assert.ok(/app\.innerHTML = S\.render\(ctx, ctx\.p\);\s+if \(ctx\.screen !== 'town'\) edge\(\);/.test(main), 'in the same step as the screen');
   });
-  test('village: the main button is the next area, then the words due, the boss, a riddle to play, and then nothing more today', () => {
+  test('village: the main button is the next area, then the day\'s round, more of the words due, the boss, a riddle to play, and then nothing more today', () => {
     const st = store.blank(), ctx = { state: st, data, today: T }, go = (c = ctx) => Tn.goHtml(c, null), N = () => Tn.next(ctx), dot = h => h.includes('newdot');
     st.exported = T;
     assert.deepStrictEqual([N().act, N().n], ['start', C.NEW_MAX]); assert.ok(go().includes('0 to review · 10 new') && !dot(go())); // a brand-new player
@@ -2226,17 +2226,38 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.strictEqual(N().act, 'choose'); assert.ok(!/data-act="start"/.test(start(ctx)));
     st.open.push(1); st.days[T] = { sessions: 5, fresh: C.NEW_PER_DAY };
     const [w0, ...more] = areaWords(0); st.words[w0.w].due = T; [w0, ...more].slice(0, C.BOSS.min).forEach(w => { st.words[w.w].wr = 1; });
-    assert.deepStrictEqual([N().label, N().sub], ['Start · 1 word', '1 to review · new words done']); assert.ok(dot(go()) && go().includes(', something new"') && Tn.streakSheetRows(ctx).includes('data-act="boss"'));
+    assert.deepStrictEqual([N().label, N().sub], ['Keep going', 'Done today · optional']); assert.ok(dot(go()) && go().includes(', something new"') && Tn.streakSheetRows(ctx).includes('data-act="boss"'));
     st.words[w0.w].due = T + 1; assert.strictEqual(N().act, 'boss'); assert.ok(!dot(go()) && Tn.streakSheetRows(ctx).includes('Practise more') && Tn.streakSheetRows(ctx).includes('Learn 5 more'));
     st.boss = { wk: D.weekStart(T), won: true }; assert.ok(Ep.isRound(0)); assert.deepStrictEqual([N().act, N().a], ['epic', 0]); assert.ok(/data-act="epic" data-a="0"/.test(go()));
-    st.epics[0] = { won: true }; assert.deepStrictEqual([N().act, N().label, N().sub], ['more', 'Learn 5 more', 'Done today · 1 tomorrow']); assert.ok(/class="btn main" data-act="more"/.test(go()) && Tn.streakSheetRows(ctx).includes('Practise more') && !Tn.streakSheetRows(ctx).includes('Learn 5 more'));
-    st.days[T].fresh = C.NEW_PER_DAY + C.NEW_EXTRA.max; assert.ok(N().done && N().sub === 'Done today · 1 tomorrow'); assert.ok(/class="btn main" data-act="start"/.test(go()) && go().includes('Practise more') && !dot(go()) && !Tn.streakSheetRows(ctx).includes('Practise more'));
+    st.epics[0] = { won: true }; assert.deepStrictEqual([N().act, N().label, N().sub], ['more', 'Learn 5 more', 'Done today · optional']); assert.ok(/class="btn main" data-act="more"/.test(go()) && Tn.streakSheetRows(ctx).includes('Practise more') && !Tn.streakSheetRows(ctx).includes('Learn 5 more'));
+    st.days[T].fresh = C.NEW_PER_DAY + C.NEW_EXTRA.max; assert.strictEqual(N().sub, 'Done today · optional'); assert.ok(/class="btn main" data-act="start"/.test(go()) && go().includes('Practise more') && !dot(go()) && !Tn.streakSheetRows(ctx).includes('Practise more'));
     st.exported = T - 30; assert.ok(dot(go()) && /data-act="export"/.test(Tn.streakSheetRows(ctx)));
   });
   test('village: more reviews than a session holds still starts with them, and few new words', () => {
     const st = store.blank(), ctx = { state: st, data, today: T }; st.exported = T; masterAll(st, areaWords(0).slice(0, 20)); areaWords(0).slice(0, 20).forEach(w => { st.words[w.w].due = T; });
-    assert.ok(Tn.goHtml(ctx, null).includes('20 to review · 2 new'));
+    assert.ok(Tn.goHtml(ctx, null).includes('13 to review · 2 new'));
     st.areasDone = 1; assert.ok(Tn.goHtml(ctx).includes('Pick the next area'));
+  });
+  const playRound = (st, day, seed = 3) => { const run = S.startRun(st, data, day, seeded(seed)); while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; } return S.finish(run, st, data, day); };
+  const main = (st, day = T) => { const h = Tn.goHtml({ state: st, data, today: day }, null), m = h.match(/^<button class="btn main( \w+)?".*?<b>(.*?)<\/b><span>(.*?)<\/span>/); return [(m[1] || '').trim(), m[2], m[3]]; };
+  const dueRec = due => ({ seen: 1, s: 2, f: { D: 5, S: 2, I: 2 }, last: due - 2, due }), DONE = 'Done today · optional';
+  test('one round a day: blue with the real size of the round until one is finished, then done for the day; the streak counts as before', () => {
+    const fresh = store.blank(); fresh.exported = T; assert.deepStrictEqual(main(fresh), ['blue', 'Start · 10 words', '0 to review · 10 new']); // a brand-new player
+    fresh.days[T] = { sessions: 0, answers: 0, correct: 0, xp: 0, fresh: 3 }; assert.strictEqual(main(fresh)[0], 'blue'); // left halfway: not done
+    assert.strictEqual(playRound(fresh, T).streak, 1); assert.deepStrictEqual(main(fresh), ['', 'Keep going', DONE]);
+    assert.strictEqual(playRound(fresh, T).streak, 1); assert.strictEqual(playRound(fresh, T + 1).streak, 2); assert.strictEqual(main(fresh, T + 2)[0], 'blue');
+    const behind = openAll(store.blank()); data.words.slice(0, 100).forEach(w => { behind.words[w.w] = dueRec(T - 5); }); // far behind: still one round
+    assert.deepStrictEqual(main(behind), ['blue', 'Start · 15 words', '14 to review · 1 new']); playRound(behind, T); assert.deepStrictEqual(main(behind), ['', 'Keep going', DONE]);
+    const calm = store.blank(); masterAll(calm, areaWords(0)); assert.deepStrictEqual(main(calm), ['blue', 'Start · 15 words', '15 to review · 0 new']); // nothing due: a round of words to keep fresh
+    playRound(calm, T); calm.areasDone = 0; assert.notStrictEqual(main(calm)[0], 'blue');
+    calm.areasDone = 1; assert.deepStrictEqual(main(calm).slice(0, 2), ['blue', 'Pick the next area']); calm.days = {}; assert.strictEqual(main(calm)[1], 'Pick the next area'); // before and after the round
+  });
+  test('one round a day: words being learned come before placement checks across areas, and checks still get the places new words leave', () => {
+    const st = store.blank(), early = areaWords(0).slice(0, 30), late = areaWords(3), asked = () => S.plan(st, data, T, seeded(2)).items.filter(it => !['intro', 'realfake'].includes(it.type)).map(it => st.words[it.w].seen ? 'learning' : 'check'), n = k => asked().filter(x => x === k).length;
+    st.open = [0, 3]; early.forEach(w => { st.words[w.w] = { k: 1, due: T - 9 }; }); late.slice(0, 6).forEach(w => { st.words[w.w] = dueRec(T); });
+    assert.deepStrictEqual([n('learning'), n('check')], [6, 5]); // and 4 new
+    late.forEach(w => { st.words[w.w] = dueRec(T); }); assert.deepStrictEqual([n('learning'), n('check')], [14, 0]); // and 1 new
+    areaWords(0).slice(30).forEach(w => { st.words[w.w] = { k: 1, due: T }; }); assert.deepStrictEqual([n('learning'), n('check')], [14, 1]); // no new words left: the area waits for its checks alone
   });
   test('titles: every one fits the village chip in two short lines, whole', () => {
     for (let n = 1; n <= X.TITLES; n++) { const t = X.titleName(n), l = X.titleLines(t); assert.ok(l.length <= 2 && l.every(x => x.length <= 17), t); assert.strictEqual(l.length < 2 ? l[0] : l[0].endsWith('-') && !t.includes('- ') && t.replace(/-/g, '') === (l[0] + l[1]).replace(/-/g, '') ? t : l.join(' '), t); assert.strictEqual(X.titleSoft(t).replace('\u00AD', ''), t); }
@@ -2451,7 +2472,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const early = atBridge(); early.areasDone = 19; delete early.words[areaWords(8)[3].w]; V.updateAreas(early, data, T);
     assert.deepStrictEqual([Ep.epicState(early, data, 'bridge', T), Tn.bridgeFog(early, data, T).note, Tn.bridgeFog(early, data, T).act], ['locked', '1 new word until the bridge test', '']);
     const two = store.blank(); two.open = [0, 1]; two.areasDone = 1; assert.strictEqual(Tn.bridgeFog(two, data, T).note, '2 of 20 areas open · open them all for the bridge test');
-    const st = atBridge(), fog = Tn.bridgeFog(st, data, T), N = d => Tn.next({ state: st, data, today: d });
+    const st = atBridge(), fog = Tn.bridgeFog(st, data, T), N = d => Tn.next({ state: Object.assign({}, st, { days: { [d]: { sessions: 1 } } }), data, today: d });
     assert.ok(/data-act="epic" data-a="bridge"/.test(fog.act) && fog.note === 'Bridge test · 18 of 20 right lifts it'); assert.deepStrictEqual([N(T).act, N(T).a, N(T).label], ['epic', 'bridge', 'Bridge test']);
     for (const seed of [1, 2, 3]) { const run = Ep.startEpic(st, data, 'bridge', T, seeded(seed)); assert.strictEqual(run.items.length, 20); assert.strictEqual(new Set(run.items.map(it => data.areaOf[data.byW[it.w].group])).size, 20, 'one from each area'); }
     const lost = round(reload(st), 'bridge', T, missing(3));
@@ -2854,7 +2875,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   });
   test('bridge: a save with all 20 areas mastered still takes the test, then chooses to go over, with nothing given away', () => {
     const { save, meta } = fx.saves.all, day = meta.day, ctx = { data, today: day, p: { n: 20 }, save() {}, render() {} };
-    ctx.state = store.load(mem(save)); assert.ok(start(ctx).includes('Bridge test') && !V.choices(ctx.state, data40).length);
+    ctx.state = store.load(mem(save)); assert.ok(start(Object.assign({}, ctx, { state: Object.assign({}, ctx.state, { days: { [day]: { sessions: 1 } } }) })).includes('Bridge test') && !V.choices(ctx.state, data40).length);
     const st = ctx.state = round(ctx.state, 'bridge', day).st; assert.ok(V.bridged(st));
     ctx.data = data40; P.creditFar(st, data40, day);
     const credited = data40.words.filter(w => data40.areaOf[w.group] >= ISLE && w.lvl < st.placement.level);

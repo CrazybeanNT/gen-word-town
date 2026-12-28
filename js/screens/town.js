@@ -2,7 +2,7 @@ import { esc, ic, nav, edge } from '../ui.js?v=88';
 import { plan, moreNew } from '../session.js?v=88';
 import { bossWords, bossOpen } from '../boss.js?v=88';
 import { backupDue } from '../store.js?v=88';
-import { exportSave, dueTomorrow } from './stats.js?v=88';
+import { exportSave } from './stats.js?v=88';
 import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, viewOf, shore, reachable, zoomLimit, nearestArea, AREAS } from '../map.js?v=88';
 import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=88';
 import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=88';
@@ -228,20 +228,21 @@ function update(ctx) {
 const bodyOf = v => v.depth[v.parts.bridge.at].body;
 const CHOOSE = '<button class="btn mid blue" data-act="choose" style="padding:0 14px;align-self:flex-start">Choose</button>';
 export function next({ state, data, today }) {
-  if (choices(state, data).length) return { act: 'choose', icon: 'town', label: 'Pick the next area', sub: 'The next fog is yours to lift' };
+  if (choices(state, data).length) return { act: 'choose', icon: 'town', blue: true, label: 'Pick the next area', sub: 'The next fog is yours to lift' };
+  const { items, counts, capped } = plan(state, data, today, () => 0.5), n = items.filter(it => it.type !== 'realfake').length, done = 'Done today · optional';
+  if (n && !(state.days[today] || {}).sessions) return { act: 'start', icon: 'bolt', blue: true, n, label: `Start · ${n} word${n === 1 ? '' : 's'}`, sub: `${n - counts.fresh} to review · ${capped ? 'new words done' : counts.fresh + ' new'}` };
   if (epicState(state, data, 'bridge', today) === 'ready') return { act: 'epic', a: 'bridge', icon: 'bolt', label: 'Bridge test', sub: `${BRIDGE_TEST.words} words · ${BRIDGE_TEST.pass} right lifts the fog` };
-  const { counts, capped } = plan(state, data, today, () => 0.5), n = counts.due + counts.fresh;
-  if (n) return { act: 'start', icon: 'bolt', n, label: `Start · ${n} word${n === 1 ? '' : 's'}`, sub: `${counts.due} to review · ${capped ? 'new words done' : counts.fresh + ' new'}` };
+  if (counts.due + counts.fresh) return { act: 'start', icon: 'bolt', n, label: 'Keep going', sub: done };
   const boss = bossOpen(state, today) ? bossWords(state, data, today).length : 0;
   if (boss) return { act: 'boss', icon: 'rank', label: 'Weekly boss', sub: `${boss} tough words · +${C.BOSS.xp} XP` };
   const a = data.areas.findIndex((g, i) => isRound(i) && epicState(state, data, i, today) === 'ready');
   if (a >= 0) return { act: 'epic', a, icon: 'bolt', label: 'Mystery plot', sub: AREAS[a].name };
-  const t = dueTomorrow(state, data, today), more = moreNew(state, data, today);
-  if (more) return { act: 'more', icon: 'bolt', done: true, more, label: `Learn ${more} more`, sub: `Done today · ${t} tomorrow` };
-  return { act: 'start', icon: 'bolt', done: true, label: 'Practise more', sub: `Done today · ${t} tomorrow` };
+  const more = moreNew(state, data, today);
+  if (more) return { act: 'more', icon: 'bolt', more, label: `Learn ${more} more`, sub: done };
+  return { act: 'start', icon: 'bolt', label: 'Practise more', sub: done };
 }
 export function goHtml(ctx) {
-  const N = next(ctx), { state, data, today } = ctx, at = `data-act="${N.act}"${N.a == null ? '' : ` data-a="${N.a}"`}`, tone = N.act === 'boss' ? ' red' : N.done ? '' : ' blue';
+  const N = next(ctx), { state, data, today } = ctx, at = `data-act="${N.act}"${N.a == null ? '' : ` data-a="${N.a}"`}`, tone = N.act === 'boss' ? ' red' : N.blue ? ' blue' : '';
   const news = backupDue(state, today) || (N.n && bossOpen(state, today) && bossWords(state, data, today).length);
   return `<button class="btn main${tone}" ${at}>${ic(N.icon, 26)}<span><b>${esc(N.label)}</b><span>${esc(N.sub)}</span></span></button>` + streakChip(state, today, !!news);
 }
@@ -257,7 +258,7 @@ export function streakSheetRows(ctx) {
   const btn = (act, label, cls = ' blue') => `<button class="btn mid${cls}" data-act="${act}" style="flex-shrink:0;padding:0 14px">${label}</button>`;
   return `<div style="font-size:15px;line-height:20px;font-weight:700">${esc(where(state, data, today))}</div>
     ${more && !N.more ? row(`Learn ${more} more`, '', btn('more', ic('bolt', 18) + 'Start')) : ''}
-    ${!N.n && (!N.done || N.more) && N.act !== 'choose' ? row('Practise more', '', btn('start', ic('bolt', 18) + 'Start')) : ''}
+    ${!['start', 'choose'].includes(N.act) ? row('Practise more', '', btn('start', ic('bolt', 18) + 'Start')) : ''}
     ${!bossOpen(state, today) ? '' : n ? row('Weekly boss', `${n} tough words · win +${C.BOSS.xp} XP`, btn('boss', 'Fight', ' red')) : row('Weekly boss · resting', `Wakes at ${C.BOSS.min} missed or learning words`)}
     ${a < 0 ? '' : row('Mystery plot · ' + AREAS[a].name, '“' + riddle(state, a, today) + '”', isRound(a) ? btn('epic" data-a="' + a, 'Try') : '')}
     ${backupDue(state, today) ? row('Back up your progress', '', btn('export', ic('down') + 'Export', '')) : ''}`;
