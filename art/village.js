@@ -396,6 +396,10 @@ function uvPx(c, q) { return [c[0] + (q[0] - q[1]) * DX, c[1] + (q[0] + q[1]) * 
 // whatever its curve, width or dashes. e: how far inside the border, in plots (negative: beyond it)
 var ROADH = 0.1, SHORE = 0.335; // out from the border: how far in a verge goes, where the beach ends
 function halfT(w) { return w / 2 / 0.843 / 70.7; } // how far half a stroke reaches along the border it crosses
+function tongue(c, s, t) { // where lava lies on the sea
+  var xy = function (p) { return n1(p[0]) + ' ' + n1(p[1]); }, q = [[-0.13, 0.01], [-0.15, 0.08], [-0.2, 0.22], [-0.15, 0.36], [0, 0.42], [0.13, 0.34], [0.17, 0.2], [0.14, 0.08], [0.13, 0.01]].map(function (q) { return uvPx(c, edgeUV(s, t + q[0], 1.25 + SHORE + q[1])); });
+  return 'M' + xy(q[0]) + q.slice(1, -1).map(function (p, i) { var z = q[i + 2]; return 'Q' + xy(p) + ' ' + xy(i + 3 < q.length ? [(p[0] + z[0]) / 2, (p[1] + z[1]) / 2] : z); }).join('');
+}
 function crossing(c, id, s, e, st, d) {
   var L = e.layers, w = L[0][1], hw = halfT(w) + 0.08, all = L.concat(e.flow || []), out = '', n = 0;
   var IN = ROADH + 0.025; // a window reaches in only as far as a verge does, so nothing is drawn twice where it shows
@@ -414,10 +418,9 @@ function crossing(c, id, s, e, st, d) {
     [-1, 0, 1].forEach(function (k) { var p = uvPx(c, edgeUV(s, e.t + k * halfT(w - 2), 1.25 + PIER - 0.017)); out += '<path d="M' + n1(p[0]) + ' ' + n1(p[1]) + 'v7"/>'; });
   } else if (st === 'sea' && e.mouth) {
     if (e.water === 'lava') { // over the beach and on into the sea as a glowing tongue, cooled to rock along its sides, steaming at its tip
-      var sea = function (q) { return uvPx(c, edgeUV(s, e.t + q[0], 1.25 + SHORE + q[1])); }, xy = function (p) { return n1(p[0]) + ' ' + n1(p[1]); },
-        lick = function (q) { q = q.map(sea); return 'M' + xy(q[0]) + q.slice(1, -1).map(function (p, i) { var z = q[i + 2]; return 'Q' + xy(p) + ' ' + xy(i + 3 < q.length ? [(p[0] + z[0]) / 2, (p[1] + z[1]) / 2] : z); }).join(''); };
+      var sea = function (q) { return uvPx(c, edgeUV(s, e.t + q[0], 1.25 + SHORE + q[1])); };
       part(-SHORE - 0.03, IN, all);
-      out += '<path d="' + lick([[-0.13, 0.01], [-0.15, 0.08], [-0.2, 0.22], [-0.15, 0.36], [0, 0.42], [0.13, 0.34], [0.17, 0.2], [0.14, 0.08], [0.13, 0.01]]) + '" fill="' + L[2][0] + '" stroke-width="2.4"/>';
+      out += '<path d="' + tongue(c, s, e.t) + '" fill="' + L[2][0] + '" stroke-width="2.4"/>';
       part(-SHORE - 0.32, -SHORE, e.flow);
       [[-0.27, 0, 7, 4.5], [0.27, 0.02, 7, 4.5], [0.28, 0.17, 4.5, 3]].forEach(function (r) { var p = sea(r), x = p[0], y = p[1], a = r[2], b = r[3]; out += '<path d="M' + [[-a, b * 0.6], [-a * 0.7, -b * 0.7], [0, -b * 1.3], [a * 0.8, -b * 0.5], [a, b * 0.6], [0, b]].map(function (q) { return n1(x + q[0]) + ' ' + n1(y + q[1]); }).join('L') + 'z" fill="#8A8494" stroke-width="2"/>'; });
       [[0, 0.34, -10, 3.4], [0, 0.34, -16, 2.4]].forEach(function (r) { var p = sea(r), R = r[3]; out += '<path d="M' + n1(p[0] - R + (r[2] + 10) / 3) + ' ' + n1(p[1] + r[2]) + 'a' + R + ' ' + R + ' 0 1 0 ' + 2 * R + ' 0a' + R + ' ' + R + ' 0 1 0 ' + -2 * R + ' 0z" fill="' + PAPER + '" stroke-width="2"/>'; });
@@ -933,7 +936,7 @@ function hangOps(b, t) {
 function hamlet(st) {
   function gid(a, k) { var t = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : st.groups; return t ? t[a][k] : ''; }
   var isle = st.isle || 0, done = st.done || 0, open = st.open || AREAS.slice(0, 20 * (isle + 1)).map(function (A, i) { return i; }), cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], epics = [], rise = [], lift = [], clouds = [], bridge = null, mist = [];
-  var ways = [], env = '', soil = '', air = '', links = '', css = {}, lit = '', marks = '', shore = [], calm = [], lamps = '', tuft = '', flowerY = '', flowerP = '', ripple = '', i;
+  var ways = [], env = '', soil = '', air = '', links = '', css = {}, lit = '', marks = '', shore = [], calm = [], glows = [], tuft = '', flowerY = '', flowerP = '', ripple = '', i;
   VB = VIEW[isle];
   function thing(x, y, draw, fog) { things.push({ x: x, y: y, draw: draw, fog: fog }); }
   // each side's neighbour: 'sea' (no cell), 'fog' (not open yet) or its land
@@ -980,7 +983,7 @@ function hamlet(st) {
     var E = ENVS[A.land], nb = sides(a), met = {}, past = ROUND.map(function (s, k) { var p = SIDES[s], q = SIDES[ROUND[(k + 3) % 4]], b = cellAt[[cell[0] + p[0] + q[0], cell[1] + p[1] + q[1]]]; return b != null && rankOf(b) <= done; }); mid[a] = c;
     ROUND.forEach(function (s) { met[s] = joined(a, s); });
     var ship = !!(E && E.ship) && A.plots.some(function (P, k) { return gid(a, k) === E.ship && lvOf(a, k) > 0; }); // a ship calls only once the area's shipyard stands
-    if (E) { soil += '<path clip-path="url(#turf)" d="' + plot(c, nb, past) + '" fill="' + E.col + '" stroke="none"/>'; env += E.ground(c, a, nb, ship, met); air += E.air(c, a); E.things(c, thing, nb, ship); css[E.css] = 1; if (E.glow) lamps += E.glow(c, nb); endsOf(a); if (E.links) links += E.links(c, a, nb, ship); }
+    if (E) { soil += '<path clip-path="url(#turf)" d="' + plot(c, nb, past) + '" fill="' + E.col + '" stroke="none"/>'; env += E.ground(c, a, nb, ship, met); air += E.air(c, a); E.things(c, thing, nb, ship); css[E.css] = 1; if (E.glow) glows.push(E.glow(c, a, nb)); endsOf(a); if (E.links) links += E.links(c, a, nb, ship); }
     A.plots.forEach(function (P, k) {
       var o = SPOTS[a][k], q = gp(cu + o[0], cv + o[1]), id = a + '-' + k, lv = st.lv ? st.lv[a][k] : rank < done ? 20 : cur[k] || 0, fresh = !!(st.fresh && (st.fresh[id] || (rank === done && st.fresh[k])));
       var isLit = lv > 0 && (st.lit ? !!st.lit[id] : fresh || (rank < done && (a + k) % 3 === 0)), worn = (st.worn && st.worn[id]) || 0;
@@ -1050,7 +1053,6 @@ function hamlet(st) {
     });
   });
   var lp = lampPosts(areas, moved);
-  lp.forEach(function (q) { lamps += CI(q[0], n1(q[1] - 5), 2.5); });
   for (i = 0; i < 70; i++) { var rx = Math.round(VB[0] + hash(i, 21) * VB[2]), ry = Math.round(VB[1] + hash(i, 23) * VB[3]); if (!isle || rx < 20 || ry > 1110) ripple += 'M' + rx + ' ' + ry + 'l9 4'; } // the far side's drawing lies over the first side's land
   // walking sheep pass in front of some things and behind others, so between each two things near them there is a layer to fill once their way is known
   var folds = [];
@@ -1274,7 +1276,7 @@ function hamlet(st) {
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= 20 * (isle + 1);
   function nz(s) { return s || 'M0 0'; }
-  var town = { env: Object.keys(css).join('') + soil + env, air: air, beside: sides, ground: function () { return folkGround({ env: env + links, mid: mid, sides: sides, land: landOf, plots: [] }); }, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), coast: coastline(shore, calm), trails: worn, links: links, ways: ways, folk: [], people: gaps && settleIn(), posts: lp, ripple: ripple, clouds: clouds, flock: flock,
+  var town = { env: Object.keys(css).join('') + soil + env, air: air, beside: sides, ground: function () { return folkGround({ env: env + links, mid: mid, sides: sides, land: landOf, plots: [] }); }, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), glows: glows, marks: nz(marks), coast: coastline(shore, calm), trails: worn, links: links, ways: ways, folk: [], people: gaps && settleIn(), posts: lp, ripple: ripple, clouds: clouds, flock: flock,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all, isle: isle, vb: VB };
   if (gaps && st.housed) { house(st.housed); town.people = null; }
   return town;

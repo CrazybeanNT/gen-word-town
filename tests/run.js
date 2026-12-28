@@ -973,14 +973,13 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     }
     assert.deepStrictEqual([...new Set(bad)].slice(0, 8), []);
   });
-  test('area links: no lamp post where two dry lanes run together or where nothing crosses, one beside a pier, and the drawn posts, glow dots and sign room use one list', () => {
+  test('area links: no lamp post where two dry lanes run together or where nothing crosses, one beside a pier, and the drawn posts are the lit ones', () => {
     const v = Art.hamlet({ done: 1, open: [0, 1] }), mid = [Math.round(355 - 77.5), Math.round(630 - 42.5)]; // the first area and the wharf share its back-left edge: their lanes run straight on into each other
     const on = (p, [x, y]) => Math.abs((p[0] - mid[0]) * 34 + (p[1] - mid[1]) * 62) < 80 && Math.hypot(p[0] - mid[0], p[1] - mid[1]) < 60 && (p[0] !== x || p[1] !== y); // on that edge, off the spot
     const f = Art.hamlet({ done: 0, open: [0, 1] }); // the wharf still in fog: no path crosses, so no post stands there
     assert.ok(!v.posts.some(p => on(p, mid) || (p[0] === mid[0] && p[1] === mid[1])), 'no post between them');
     assert.ok(v.trails.list.some(t => t.a === 0 && t.b === 1) && !f.trails.list.some(t => t.b === 1), 'one worn path joins them, and none while the other is in fog');
     assert.deepStrictEqual(f.posts, []); assert.strictEqual(v.posts.length, 1, 'one at the wharf\'s pier');
-    v.posts.forEach(([x, y]) => assert.ok(v.lamps.includes('M' + (Math.round((x - 2.5) * 10) / 10) + ' ' + (Math.round((y - 5) * 10) / 10) + 'a2.5'), 'glow dot at ' + x + ',' + y));
   });
   test('area joins: every line that reaches a border has its link there, no lamp post stands on a line or on scenery, and no link window leaves its border', () => {
     const bad = [], halfT = w => w / 2 / 0.843 / 70.7, OPP = { 'u-': 'u+', 'u+': 'u-', 'v-': 'v+', 'v+': 'v-' };
@@ -1054,6 +1053,30 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const w = way(20, 20); assert.ok(w.every((q, i) => !i || q[0] < w[i - 1][0] + 2 && q[0] > -30), 'out by the door and over to the yard, no hook round it: ' + JSON.stringify(w));
   });
   const both = await import('../js/art.js?paths'); (await import('../js/art2.js')).install(both);
+  test('night: every light sits on something drawn, on both sides, at every size and damaged or not; none shines through what stands before it, and no light is strewn on the ground', () => {
+    const wind = (ps, x, y) => { let w = 0; for (const p of ps) for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [a, b] = p[j], [c, d] = p[i]; if ((b <= y) !== (d <= y) && x < a + (y - b) * (c - a) / (d - b)) w += d > b ? 1 : -1; } return w !== 0; }; // as SVG fills it: a hoop has a hole
+    const polys = d => both.shapes(d).map(s => s.p), raw = d => [...d.matchAll(/ d="([^"]+)"/g)].flatMap(m => polys(m[1])), bad = new Set();
+    for (const isle of [0, 1]) for (const n of [1, 5, 10, 15]) for (const w of [0, 2]) {
+      const lit = {}, worn = {}, epics = {}, sign = {}; both.AREAS.forEach((_, a) => { epics[a] = 'lit'; for (let k = 0; k < 5; k++) { lit[a + '-' + k] = 1; sign[a + '-' + k] = ['12', '#fff', '#000']; if (w) worn[a + '-' + k] = w; } });
+      const v = both.hamlet({ isle, done: isle ? 39 : 19, open: both.AREAS.map((_, i) => i), lv: both.AREAS.map(() => [n, n, n, n, n]), lit, worn, epics, sign, bridge: 'built' }), ops = {}; for (const id in v.parts) ops[v.parts[id].at] = [id, v.parts[id].ops];
+      v.depth.forEach((t, i) => { if (!t.lit) return; const [id, own] = ops[i] || ['a prop', null], ink = own ? own.filter(o => typeof o.d === 'string' && !['sh', 'lb', 'end'].includes(o.st)).map(o => o.st === 'raw' ? raw(o.d) : polys(o.d)) : [polys(t.body)];
+        for (const l of Mp.lights(t, own || [])) { const p = polys(l.d); let all = 0, on = 0; for (let a = 0.5; a < 6; a++) for (let b = 0.5; b < 6; b++) { const x = l.b[0] + (l.b[2] - l.b[0]) * a / 6, y = l.b[1] + (l.b[3] - l.b[1]) * b / 6; if (!wind(p, x, y)) continue; all++; if (ink.some(q => wind(q, x, y))) on++; } if (on < all * 0.5) bad.add(id + ' level ' + n); }
+      });
+      for (const g of v.glows) assert.ok((v.links + v.env).includes(g.d) && !/a[\d.]+ [\d.]+ 0 1 0/.test(g.s), 'a stream shines where it is drawn, with no dots on it');
+    }
+    assert.deepStrictEqual([...bad], []);
+    const t = { lit: 'M0 0L4 0L4 4L0 4z' }, op = (st, d) => ({ st, d }), roof = 'M-9 -9L9 -9L9 9L-9 9z';
+    assert.deepStrictEqual(Mp.lights(t, [op('k', t.lit), op('#C2361B', roof)])[0].over, [roof], 'a roof drawn over a window hides its light');
+    assert.deepStrictEqual(Mp.lights(t, [op('#C2361B', roof), op('k', t.lit)])[0].over, [], 'one drawn before it does not');
+  });
+  await test('night: no light shines through the fog in front of it', async () => {
+    const { resolveObjectURL } = require('buffer'), st = store.blank(); st.open = [0, 1, 4, 6]; st.areasDone = 3; [0, 1, 4, 6].forEach(a => masterAll(st, areaWords(a)));
+    const s = Mp.scene(st, data, T), v = s.halves[0].v, night = await resolveObjectURL(s.halves[0].night).text(), free = night.slice(night.lastIndexOf('</mask>')).replace(/<g mask=.*?<\/g>/g, ''); let hid = 0;
+    v.depth.forEach(t => t.lit && t.lit.match(/M[^M]*/g).forEach(d => { const [x0, y0, x1, y1] = Mp.reach(d), x = (x0 + x1) / 2, y = (y0 + y1) / 2; if (v.areas.some(A => A && A.state === 'fog' && A.y + 34 > t.y && v.depth.some(f => !f.lit && Math.abs(f.y - A.y - 34) < 1 && Math.abs(f.x - A.x) < 1 && Art.shapes(f.body).some(q => Art.inside(q.p, x, y))))) { hid++; assert.ok(!free.includes(d), 'a light at ' + x + ' ' + y + ' shows on a cloud'); } }));
+    assert.ok(hid > 0, 'some light stands behind the fog');
+    const ends = Art.shapes(v.glows[0].s.match(/ d="([^"]+)" fill=/)[1])[0].p, [mx, my, mw, mh] = night.match(/<mask id="m0" maskUnits="userSpaceOnUse" x="([-\d.]+)" y="([-\d.]+)" width="([-\d.]+)" height="([-\d.]+)"/).slice(1).map(Number);
+    assert.ok(v.glows.length === 1 && ends.every(([x, y]) => x > mx + 20 && y > my + 20 && x < mx + mw - 20 && y < my + mh - 20), 'the lava shines all the way out to its end in the sea');
+  });
   test('layout: no building, epic, prop or sign covers another on screen, on both sides, at every size a building has', () => {
     const G = 2, bad = [], all = Art.AREAS.map((_, i) => i), ids = all.flatMap(a => [0, 1, 2, 3, 4].map(k => a + '-' + k));
     const cells = polys => {

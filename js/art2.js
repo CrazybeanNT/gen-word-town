@@ -95,7 +95,7 @@ def('pell', 'paddle steamer', function (g, T, R, lit) {
     add(g, PAPER, lq(g, c, 0, 2 * L, 0, hh) + pg(g, [c.Fx, c.Fy, c.Fx, c.Fy - hh, c.Rx, c.Ry - hh, tx, ty - hh - 1, tx - 1.5, ty - 1])); kind(g, 'w'); add(g, RED, lq(g, c, 0, 2 * L, 0, 1.8)); add(g, 'sh', pg(g, [c.Rx, c.Ry - hh, tx, ty - hh - 1, tx - 1.5, ty - 1, (c.Fx + c.Rx) / 2, (c.Fy + c.Ry) / 2]));
     add(g, DIRT, pg(g, [c.Lx, c.Ly - hh, c.Fx, c.Fy - hh, tx, ty - hh - 1, c.Rx, c.Ry - hh, c.Bx, c.By - hh])); kind(g, 't');
     var p = on(-2), b = [p[0], p[1], L - 6, av - 1.5]; g.t = 1;
-    box(g, b[0], b[1], b[2], b[3], 5, PAPER); for (i = T > 1 ? 1 : 2; i < (T > 1 ? 4 : 3); i++) wl(g, b, i / 4, 1.5, 3, 2.5, lit); top(g, b[0], b[1], b[2], b[3], 5, T > 1 ? PAPER : R);
+    box(g, b[0], b[1], b[2], b[3], 5, PAPER); for (i = T > 1 ? 1 : 2; i < (T > 1 ? 4 : 3); i++) wl(g, b, i / 4, 1.5, 3, 2.5, lit); top(g, b[0], b[1], b[2], b[3], 5, T > 1 ? PAPER : R); if (lit && T === 1) g.lit = rq(g, cor(b[0], b[1], b[2], b[3]), 2, 5, 1.2, 4); // the wheel hides the first
     if (T > 1) { p = on(-3, 5); b = [p[0], p[1], L - 10, av - 2.2]; box(g, b[0], b[1], b[2], b[3], 5, PAPER); wl(g, b, 0.3, 1.5, 3, 2.5, lit); wl(g, b, 0.7, 1.5, 3, 2.5, lit); top(g, b[0], b[1], b[2], b[3], 5, R); } // a second deck
     funnel(T > 1 ? -5 : -3); if (T > 2) funnel(1);
     if (T > 2) { p = on(L - 9, 5); box(g, p[0], p[1], 2.6, 2.6, 5, PAPER); wl(g, [p[0], p[1], 2.6, 2.6], 0.5, 1.5, 3, 2.5, lit); top(g, p[0], p[1], 2.6, 2.6, 5, BLUE); } // the wheelhouse
@@ -432,7 +432,7 @@ def('mon', 'storm-flag mast', grow([1, 1, 1, 1], function (g, T, R, lit) {
 ENV.P.spinneybirch = function (g) { add(g, PAPER, pg(g, [-2, 1, 2, 1, 1.3, -20, -1.3, -20])); add(g, 'ln', pl(g, [-1.8, -5, 0.4, -5]) + pl(g, [-0.3, -12, 1.5, -12])); add(g, '#BFD96A', el(g, -5, -22, 6, 6) + el(g, 5, -23, 6, 6) + el(g, 0, -29, 8, 8)); };
 ENV.P.spinneylamp = function (g) { ENV.P.spinneybirch(g); ln(g, [7, -20, 7, -15]); var d = el(g, 7, -12.4, 2.5, 2.9); add(g, YELLOW, d); g.lit += d; };
 ENV.P.spinneystone = function (g) { add(g, '#D8D2C8', el(g, 0, -4.5, 6.5, 5)); add(g, '#D8D2C8', el(g, 8, -2.5, 3.6, 2.8)); };
-env('spinney', { ground: '#7FB08F', speck: '#EDE6B0', hub: [0, 0, 26, 12], glow: true,
+env('spinney', { ground: '#7FB08F', speck: '#EDE6B0', hub: [0, 0, 26, 12],
   lines: [[[0.04, -ENV.E], [-0.07, -0.72], [0.07, -0.36], [0, 0], [-0.07, 0.36], [0.07, 0.72], [-0.02, ENV.E]]].concat(ENV.LINES['-']), arms: ['v-', 'v+'], only: ['u-', 'u+'],
   layers: [[INK, 28], ['#EFE3B4', 24], ['#CDB96F', 24, ' stroke-dasharray="2 11" stroke-linecap="round"']], // a leaf-strewn path
   foot: { col: '#EFE3B4' }, bead: { kind: 'firefly', n: 6, dur: 26 },
@@ -648,7 +648,7 @@ def('carn', 'ham smokehouse', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
   if (T > 2) { cyl(g, 10, -9, 4.5, 4, h + 6, '#B9B4AE'); add(g, 'k', el(g, 10, -9 - h - 6, 4, 4 * K)); smoke(g, 12, -h - 22); } // a fat chimney
   box(g, 0, 0, au, av, h, W); add(g, '#4F3F36', lq(g, c, 0, 2 * au, h * 0.72, h) + rq(g, c, 0, 2 * av, h * 0.72, h)); // soot under the eaves
   add(g, 'ln', pl(g, [c.Lx + au * 0.66, c.Ly + au * 0.66 * K, c.Lx + au * 0.66, c.Ly + au * 0.66 * K - h]) + pl(g, [c.Lx + au * 1.33, c.Ly + au * 1.33 * K, c.Lx + au * 1.33, c.Ly + au * 1.33 * K - h]) + pl(g, [c.Fx + av, c.Fy - av * K, c.Fx + av, c.Fy - av * K - h]));
-  wl(g, b, 0.5, 0, 5, 9, lit);
+  wl(g, b, 0.5, 0, 5, 9, lit); if (lit && T < 4) g.lit += rq(g, c, 3.5, 7.5, 5, 11); // hams hang before the door
   gable(g, 0, 0, au, av, h, 11, R, W, 3); smoke(g, -3, -h - 15); smoke(g, 6, -h - 31);
   if (T > 3) { g.q = 1; at(g, au + av + 5, 8, 0.8, function (g) { person(g, RED); }); g.q = 0; } // the shop front
   var by = h * 0.7, x0 = c.Lx - 9, y0 = c.Ly - 9 * K + 7, x1 = c.Fx + 1, y1 = c.Fy + K + 7, ax = c.Rx + 9, ay = c.Ry - 9 * K - h + 1; // the rack out front
@@ -770,7 +770,7 @@ def('aqua', 'water tower', grow([1, 1, 1, 1], function (g, T, R, lit) {
 
 def('ignis', 'little volcano', grow([0.9, 1, 1, 1], function (g, T, R, lit) {
   var w = [22, 25, 28, 30][T - 1], h = [26, 34, 42, 50][T - 1], c = [6, 6.5, 7, 7.5][T - 1], y = 8, t = y - h, d;
-  function run(x, len, lean) { add(g, LAVA, pg(g, [x - 1.6, t + 1, x + 1.6, t + 1, x + lean + 2.6, t + len, x + lean, t + len + 3.5, x + lean - 2.6, t + len])); }
+  function run(x, len, lean) { d = pg(g, [x - 1.6, t + 1, x + 1.6, t + 1, x + lean + 2.6, t + len, x + lean, t + len + 3.5, x + lean - 2.6, t + len]); add(g, LAVA, d); g.lit += d; }
   add(g, ASH, P(g, ['M', -w, y, 'Q', -w * 0.45, y - h * 0.4, -c, t, 'L', c, t, 'Q', w * 0.45, y - h * 0.4, w, y, 'Q', 0, y + 10, -w, y, 'z'])); kind(g, 'w');
   add(g, 'sh', P(g, ['M', 1, y + 5, 'L', 1, t, c, t, 'Q', w * 0.45, y - h * 0.4, w, y, 'Q', w * 0.5, y + 5, 1, y + 5, 'z']));
   if (T > 1) { run(-3, h * 0.42, -5); run(3.5, h * 0.3, 4); }

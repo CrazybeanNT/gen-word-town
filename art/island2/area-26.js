@@ -45,7 +45,7 @@ def('aqua', 'water tower', grow([1, 1, 1, 1], function (g, T, R, lit) {
 
 def('ignis', 'little volcano', grow([0.9, 1, 1, 1], function (g, T, R, lit) {
   var w = [22, 25, 28, 30][T - 1], h = [26, 34, 42, 50][T - 1], c = [6, 6.5, 7, 7.5][T - 1], y = 8, t = y - h, d;
-  function run(x, len, lean) { add(g, LAVA, pg(g, [x - 1.6, t + 1, x + 1.6, t + 1, x + lean + 2.6, t + len, x + lean, t + len + 3.5, x + lean - 2.6, t + len])); }
+  function run(x, len, lean) { d = pg(g, [x - 1.6, t + 1, x + 1.6, t + 1, x + lean + 2.6, t + len, x + lean, t + len + 3.5, x + lean - 2.6, t + len]); add(g, LAVA, d); g.lit += d; }
   add(g, ASH, P(g, ['M', -w, y, 'Q', -w * 0.45, y - h * 0.4, -c, t, 'L', c, t, 'Q', w * 0.45, y - h * 0.4, w, y, 'Q', 0, y + 10, -w, y, 'z'])); kind(g, 'w');
   add(g, 'sh', P(g, ['M', 1, y + 5, 'L', 1, t, c, t, 'Q', w * 0.45, y - h * 0.4, w, y, 'Q', w * 0.5, y + 5, 1, y + 5, 'z']));
   if (T > 1) { run(-3, h * 0.42, -5); run(3.5, h * 0.3, 4); }

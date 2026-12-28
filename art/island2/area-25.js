@@ -50,7 +50,7 @@ def('carn', 'ham smokehouse', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
   if (T > 2) { cyl(g, 10, -9, 4.5, 4, h + 6, '#B9B4AE'); add(g, 'k', el(g, 10, -9 - h - 6, 4, 4 * K)); smoke(g, 12, -h - 22); } // a fat chimney
   box(g, 0, 0, au, av, h, W); add(g, '#4F3F36', lq(g, c, 0, 2 * au, h * 0.72, h) + rq(g, c, 0, 2 * av, h * 0.72, h)); // soot under the eaves
   add(g, 'ln', pl(g, [c.Lx + au * 0.66, c.Ly + au * 0.66 * K, c.Lx + au * 0.66, c.Ly + au * 0.66 * K - h]) + pl(g, [c.Lx + au * 1.33, c.Ly + au * 1.33 * K, c.Lx + au * 1.33, c.Ly + au * 1.33 * K - h]) + pl(g, [c.Fx + av, c.Fy - av * K, c.Fx + av, c.Fy - av * K - h]));
-  wl(g, b, 0.5, 0, 5, 9, lit);
+  wl(g, b, 0.5, 0, 5, 9, lit); if (lit && T < 4) g.lit += rq(g, c, 3.5, 7.5, 5, 11); // hams hang before the door
   gable(g, 0, 0, au, av, h, 11, R, W, 3); smoke(g, -3, -h - 15); smoke(g, 6, -h - 31);
   if (T > 3) { g.q = 1; at(g, au + av + 5, 8, 0.8, function (g) { person(g, RED); }); g.q = 0; } // the shop front
   var by = h * 0.7, x0 = c.Lx - 9, y0 = c.Ly - 9 * K + 7, x1 = c.Fx + 1, y1 = c.Fy + K + 7, ax = c.Rx + 9, ay = c.Ry - 9 * K - h + 1; // the rack out front

@@ -1189,7 +1189,7 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     g.q = 2; ln(g, [0, 12, 8, -12, 16, 12]); ln(g, [8, -12, 8, 0]); g.q = 0; // on a chain from an A-frame
     var pour = P(g, ['M', 12, 1, 'Q', 16, 2, 15, 12, 'L', 13, 12, 'Q', 14, 4, 11, 3, 'z']); mv(g, 'pour', 8, 0, function () { add(g, MUTED, pg(g, [4, 0, 12, 0, 11, 6, 5, 6])); }, { a: 14 }); mv(g, 'gush', 13, 1, function () { add(g, '#FF6A1A', pour); }); if (lit) g.lit += pour;
     var y = 16; add(g, DIRT, pg(g, [-6, y, 12, y + 18 * K * 0.5, 26, y, 8, y - 18 * K * 0.5]));
-    star(g, '#FF6A1A', 9, y - 1, 3.2, 1.4, 5); heart(g, 17, y + 2, 0.28, '#FF6A1A'); disc(g, '#FF6A1A', 1, y + 1, 2);
+    star(g, '#FF6A1A', 9, y - 1, 3.2, 1.4, 5); heart(g, 17, y + 2, 0.28, '#FF6A1A'); disc(g, '#FF6A1A', 1, y + 1, 2); if (lit) g.ops.slice(-3).forEach(function (o) { g.lit += o.d; });
     if (T > 3) cab(g, 18, -14, 8, 7, 12, R, lit, 'g');
   }));
   function scope(g, x, y, L, a, f) { f = f || 1; var dx = Math.cos(a) * L * f, dy = -Math.sin(a) * L; add(g, BLUE, pg(g, [x - 1.5 * f, y + 2.2, x + dx + 2 * f, y + dy + 4.5, x + dx - 2 * f, y + dy - 4.5, x - 2.5 * f, y - 2])); add(g, YELLOW, el(g, x + dx, y + dy, 3, 5)); }
@@ -1323,7 +1323,7 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     var au = T > 1 ? 13 : 10, av = 9, h = 8;
     box(g, 0, 0, au, av, h, PAPER); door(g, [0, 0, au, av], 0.7); wr(g, [0, 0, au, av], 0.5, 2, T > 1 ? 5 : 4, T > 1 ? 5 : 4, lit);
     gable(g, 0, 0, au, av, h, 14, TREE, PAPER, 3); mv(g, 'bob', 0, 0, function () { add(g, YELLOW, el(g, -4, -h - 6, 1.6, 1.6) + el(g, 4, -h - 9, 1.6, 1.6)); }, { far: [0, -3] });
-    if (T > 2) { box(g, 20, 16, 7, 6, 6, PAPER); gable(g, 20, 16, 7, 6, 6, 9, TREE, PAPER, 2); }
+    if (T > 2) { box(g, 20, 16, 7, 6, 6, PAPER); gable(g, 20, 16, 7, 6, 6, 9, TREE, PAPER, 2); if (lit) g.lit = rq(g, cor(20, 16, 7, 6), 4, 8, 1.5, 5); } // it hides the first window
     if (T > 3) { chimney(g, -6, -4, h + 10, 10); smoke(g, -6, -4 - h - 26); }
   }));
   def('norse', 'upturned longship', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {

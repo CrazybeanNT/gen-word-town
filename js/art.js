@@ -399,6 +399,10 @@ function uvPx(c, q) { return [c[0] + (q[0] - q[1]) * DX, c[1] + (q[0] + q[1]) * 
 // whatever its curve, width or dashes. e: how far inside the border, in plots (negative: beyond it)
 var ROADH = 0.1, SHORE = 0.335; // out from the border: how far in a verge goes, where the beach ends
 function halfT(w) { return w / 2 / 0.843 / 70.7; } // how far half a stroke reaches along the border it crosses
+function tongue(c, s, t) { // where lava lies on the sea
+  var xy = function (p) { return n1(p[0]) + ' ' + n1(p[1]); }, q = [[-0.13, 0.01], [-0.15, 0.08], [-0.2, 0.22], [-0.15, 0.36], [0, 0.42], [0.13, 0.34], [0.17, 0.2], [0.14, 0.08], [0.13, 0.01]].map(function (q) { return uvPx(c, edgeUV(s, t + q[0], 1.25 + SHORE + q[1])); });
+  return 'M' + xy(q[0]) + q.slice(1, -1).map(function (p, i) { var z = q[i + 2]; return 'Q' + xy(p) + ' ' + xy(i + 3 < q.length ? [(p[0] + z[0]) / 2, (p[1] + z[1]) / 2] : z); }).join('');
+}
 function crossing(c, id, s, e, st, d) {
   var L = e.layers, w = L[0][1], hw = halfT(w) + 0.08, all = L.concat(e.flow || []), out = '', n = 0;
   var IN = ROADH + 0.025; // a window reaches in only as far as a verge does, so nothing is drawn twice where it shows
@@ -417,10 +421,9 @@ function crossing(c, id, s, e, st, d) {
     [-1, 0, 1].forEach(function (k) { var p = uvPx(c, edgeUV(s, e.t + k * halfT(w - 2), 1.25 + PIER - 0.017)); out += '<path d="M' + n1(p[0]) + ' ' + n1(p[1]) + 'v7"/>'; });
   } else if (st === 'sea' && e.mouth) {
     if (e.water === 'lava') { // over the beach and on into the sea as a glowing tongue, cooled to rock along its sides, steaming at its tip
-      var sea = function (q) { return uvPx(c, edgeUV(s, e.t + q[0], 1.25 + SHORE + q[1])); }, xy = function (p) { return n1(p[0]) + ' ' + n1(p[1]); },
-        lick = function (q) { q = q.map(sea); return 'M' + xy(q[0]) + q.slice(1, -1).map(function (p, i) { var z = q[i + 2]; return 'Q' + xy(p) + ' ' + xy(i + 3 < q.length ? [(p[0] + z[0]) / 2, (p[1] + z[1]) / 2] : z); }).join(''); };
+      var sea = function (q) { return uvPx(c, edgeUV(s, e.t + q[0], 1.25 + SHORE + q[1])); };
       part(-SHORE - 0.03, IN, all);
-      out += '<path d="' + lick([[-0.13, 0.01], [-0.15, 0.08], [-0.2, 0.22], [-0.15, 0.36], [0, 0.42], [0.13, 0.34], [0.17, 0.2], [0.14, 0.08], [0.13, 0.01]]) + '" fill="' + L[2][0] + '" stroke-width="2.4"/>';
+      out += '<path d="' + tongue(c, s, e.t) + '" fill="' + L[2][0] + '" stroke-width="2.4"/>';
       part(-SHORE - 0.32, -SHORE, e.flow);
       [[-0.27, 0, 7, 4.5], [0.27, 0.02, 7, 4.5], [0.28, 0.17, 4.5, 3]].forEach(function (r) { var p = sea(r), x = p[0], y = p[1], a = r[2], b = r[3]; out += '<path d="M' + [[-a, b * 0.6], [-a * 0.7, -b * 0.7], [0, -b * 1.3], [a * 0.8, -b * 0.5], [a, b * 0.6], [0, b]].map(function (q) { return n1(x + q[0]) + ' ' + n1(y + q[1]); }).join('L') + 'z" fill="#8A8494" stroke-width="2"/>'; });
       [[0, 0.34, -10, 3.4], [0, 0.34, -16, 2.4]].forEach(function (r) { var p = sea(r), R = r[3]; out += '<path d="M' + n1(p[0] - R + (r[2] + 10) / 3) + ' ' + n1(p[1] + r[2]) + 'a' + R + ' ' + R + ' 0 1 0 ' + 2 * R + ' 0a' + R + ' ' + R + ' 0 1 0 ' + -2 * R + ' 0z" fill="' + PAPER + '" stroke-width="2"/>'; });
@@ -936,7 +939,7 @@ function hangOps(b, t) {
 function hamlet(st) {
   function gid(a, k) { var t = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : st.groups; return t ? t[a][k] : ''; }
   var isle = st.isle || 0, done = st.done || 0, open = st.open || AREAS.slice(0, 20 * (isle + 1)).map(function (A, i) { return i; }), cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], epics = [], rise = [], lift = [], clouds = [], bridge = null, mist = [];
-  var ways = [], env = '', soil = '', air = '', links = '', css = {}, lit = '', marks = '', shore = [], calm = [], lamps = '', tuft = '', flowerY = '', flowerP = '', ripple = '', i;
+  var ways = [], env = '', soil = '', air = '', links = '', css = {}, lit = '', marks = '', shore = [], calm = [], glows = [], tuft = '', flowerY = '', flowerP = '', ripple = '', i;
   VB = VIEW[isle];
   function thing(x, y, draw, fog) { things.push({ x: x, y: y, draw: draw, fog: fog }); }
   // each side's neighbour: 'sea' (no cell), 'fog' (not open yet) or its land
@@ -983,7 +986,7 @@ function hamlet(st) {
     var E = ENVS[A.land], nb = sides(a), met = {}, past = ROUND.map(function (s, k) { var p = SIDES[s], q = SIDES[ROUND[(k + 3) % 4]], b = cellAt[[cell[0] + p[0] + q[0], cell[1] + p[1] + q[1]]]; return b != null && rankOf(b) <= done; }); mid[a] = c;
     ROUND.forEach(function (s) { met[s] = joined(a, s); });
     var ship = !!(E && E.ship) && A.plots.some(function (P, k) { return gid(a, k) === E.ship && lvOf(a, k) > 0; }); // a ship calls only once the area's shipyard stands
-    if (E) { soil += '<path clip-path="url(#turf)" d="' + plot(c, nb, past) + '" fill="' + E.col + '" stroke="none"/>'; env += E.ground(c, a, nb, ship, met); air += E.air(c, a); E.things(c, thing, nb, ship); css[E.css] = 1; if (E.glow) lamps += E.glow(c, nb); endsOf(a); if (E.links) links += E.links(c, a, nb, ship); }
+    if (E) { soil += '<path clip-path="url(#turf)" d="' + plot(c, nb, past) + '" fill="' + E.col + '" stroke="none"/>'; env += E.ground(c, a, nb, ship, met); air += E.air(c, a); E.things(c, thing, nb, ship); css[E.css] = 1; if (E.glow) glows.push(E.glow(c, a, nb)); endsOf(a); if (E.links) links += E.links(c, a, nb, ship); }
     A.plots.forEach(function (P, k) {
       var o = SPOTS[a][k], q = gp(cu + o[0], cv + o[1]), id = a + '-' + k, lv = st.lv ? st.lv[a][k] : rank < done ? 20 : cur[k] || 0, fresh = !!(st.fresh && (st.fresh[id] || (rank === done && st.fresh[k])));
       var isLit = lv > 0 && (st.lit ? !!st.lit[id] : fresh || (rank < done && (a + k) % 3 === 0)), worn = (st.worn && st.worn[id]) || 0;
@@ -1053,7 +1056,6 @@ function hamlet(st) {
     });
   });
   var lp = lampPosts(areas, moved);
-  lp.forEach(function (q) { lamps += CI(q[0], n1(q[1] - 5), 2.5); });
   for (i = 0; i < 70; i++) { var rx = Math.round(VB[0] + hash(i, 21) * VB[2]), ry = Math.round(VB[1] + hash(i, 23) * VB[3]); if (!isle || rx < 20 || ry > 1110) ripple += 'M' + rx + ' ' + ry + 'l9 4'; } // the far side's drawing lies over the first side's land
   // walking sheep pass in front of some things and behind others, so between each two things near them there is a layer to fill once their way is known
   var folds = [];
@@ -1277,7 +1279,7 @@ function hamlet(st) {
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= 20 * (isle + 1);
   function nz(s) { return s || 'M0 0'; }
-  var town = { env: Object.keys(css).join('') + soil + env, air: air, beside: sides, ground: function () { return folkGround({ env: env + links, mid: mid, sides: sides, land: landOf, plots: [] }); }, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), coast: coastline(shore, calm), trails: worn, links: links, ways: ways, folk: [], people: gaps && settleIn(), posts: lp, ripple: ripple, clouds: clouds, flock: flock,
+  var town = { env: Object.keys(css).join('') + soil + env, air: air, beside: sides, ground: function () { return folkGround({ env: env + links, mid: mid, sides: sides, land: landOf, plots: [] }); }, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), glows: glows, marks: nz(marks), coast: coastline(shore, calm), trails: worn, links: links, ways: ways, folk: [], people: gaps && settleIn(), posts: lp, ripple: ripple, clouds: clouds, flock: flock,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all, isle: isle, vb: VB };
   if (gaps && st.housed) { house(st.housed); town.people = null; }
   return town;
@@ -2484,7 +2486,7 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     g.q = 2; ln(g, [0, 12, 8, -12, 16, 12]); ln(g, [8, -12, 8, 0]); g.q = 0; // on a chain from an A-frame
     var pour = P(g, ['M', 12, 1, 'Q', 16, 2, 15, 12, 'L', 13, 12, 'Q', 14, 4, 11, 3, 'z']); mv(g, 'pour', 8, 0, function () { add(g, MUTED, pg(g, [4, 0, 12, 0, 11, 6, 5, 6])); }, { a: 14 }); mv(g, 'gush', 13, 1, function () { add(g, '#FF6A1A', pour); }); if (lit) g.lit += pour;
     var y = 16; add(g, DIRT, pg(g, [-6, y, 12, y + 18 * K * 0.5, 26, y, 8, y - 18 * K * 0.5]));
-    star(g, '#FF6A1A', 9, y - 1, 3.2, 1.4, 5); heart(g, 17, y + 2, 0.28, '#FF6A1A'); disc(g, '#FF6A1A', 1, y + 1, 2);
+    star(g, '#FF6A1A', 9, y - 1, 3.2, 1.4, 5); heart(g, 17, y + 2, 0.28, '#FF6A1A'); disc(g, '#FF6A1A', 1, y + 1, 2); if (lit) g.ops.slice(-3).forEach(function (o) { g.lit += o.d; });
     if (T > 3) cab(g, 18, -14, 8, 7, 12, R, lit, 'g');
   }));
   function scope(g, x, y, L, a, f) { f = f || 1; var dx = Math.cos(a) * L * f, dy = -Math.sin(a) * L; add(g, BLUE, pg(g, [x - 1.5 * f, y + 2.2, x + dx + 2 * f, y + dy + 4.5, x + dx - 2 * f, y + dy - 4.5, x - 2.5 * f, y - 2])); add(g, YELLOW, el(g, x + dx, y + dy, 3, 5)); }
@@ -2618,7 +2620,7 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     var au = T > 1 ? 13 : 10, av = 9, h = 8;
     box(g, 0, 0, au, av, h, PAPER); door(g, [0, 0, au, av], 0.7); wr(g, [0, 0, au, av], 0.5, 2, T > 1 ? 5 : 4, T > 1 ? 5 : 4, lit);
     gable(g, 0, 0, au, av, h, 14, TREE, PAPER, 3); mv(g, 'bob', 0, 0, function () { add(g, YELLOW, el(g, -4, -h - 6, 1.6, 1.6) + el(g, 4, -h - 9, 1.6, 1.6)); }, { far: [0, -3] });
-    if (T > 2) { box(g, 20, 16, 7, 6, 6, PAPER); gable(g, 20, 16, 7, 6, 6, 9, TREE, PAPER, 2); }
+    if (T > 2) { box(g, 20, 16, 7, 6, 6, PAPER); gable(g, 20, 16, 7, 6, 6, 9, TREE, PAPER, 2); if (lit) g.lit = rq(g, cor(20, 16, 7, 6), 4, 8, 1.5, 5); } // it hides the first window
     if (T > 3) { chimney(g, -6, -4, h + 10, 10); smoke(g, -6, -4 - h - 26); }
   }));
   def('norse', 'upturned longship', grow([0.74, 0.8, 0.94, 1], function (g, T, R, lit) {
@@ -2846,7 +2848,7 @@ var RIVER = (function () {
 })();
 
 // ---- art/envs.js
-// ENVS[land] = { ground, air, things, glow, css } for every area; RIVER (river.js) is one of them.
+// ENVS[land] = { ground, air, things, glow, css } for every area; glow: what of its ground shines at night; RIVER (river.js) is one of them.
 // ground/air return raw SVG clipped to the area's diamond; the main feature runs along the open strips between the plots.
 var ENVS = (function () {
   function sp(c, u, v) { return [c[0] + (u - v) * DX, c[1] + (u + v) * DY]; }
@@ -3185,6 +3187,7 @@ var ENVS = (function () {
       return r;
     }
     function path(c, l, sharp) { var p = l.map(function (q) { return sp(c, q[0], q[1]); }); return sharp ? sharp_(p) : smooth(p); }
+    function bed(c, l) { return path(c, lava ? l.map(function (q, i) { return reach(q) ? q : (i = l[i ? i - 1 : 1], [i[0] * 0.5, i[1] * 0.5]); }) : l, o.sharp); }
     function stroke(d, col, w, extra) { return '<path d="' + d + '" stroke="' + col + '" stroke-width="' + w + '"' + (extra || '') + '/>'; }
     function oval(c, h) { var q = sp(c, h[0], h[1]); return 'M' + n1(q[0] - h[2]) + ' ' + n1(q[1]) + 'a' + h[2] + ' ' + h[3] + ' 0 1 0 ' + 2 * h[2] + ' 0a' + h[2] + ' ' + h[3] + ' 0 1 0 ' + -2 * h[2] + ' 0z'; }
     function pad(d, L) { return L[2] ? '' : '<path d="' + d + '" fill="' + L[0] + '" stroke="' + L[0] + '" stroke-width="' + L[1] + '"/>'; } // a dashed layer would scribble over a yard
@@ -3208,7 +3211,7 @@ var ENVS = (function () {
       },
       links: function (c, a, nb, ship) {
         var P = plan(nb), E = P.ends, s = '', D = dock(nb, ship);
-        if (lava) o.layers.concat(FLOW).forEach(function (L) { s += '<g clip-path="url(#ev' + a + ')">' + stroke(P.lines.map(function (l) { return path(c, l.map(function (q, i) { return reach(q) ? q : (i = l[i ? i - 1 : 1], [i[0] * 0.5, i[1] * 0.5]); }), o.sharp); }).join(''), L[0], L[1], L[2]) + '</g>'; }); // over the trodden yard, so it is seen to come out from under the building
+        if (lava) o.layers.concat(FLOW).forEach(function (L) { s += '<g clip-path="url(#ev' + a + ')">' + stroke(P.lines.map(function (l) { return bed(c, l); }).join(''), L[0], L[1], L[2]) + '</g>'; }); // over the trodden yard, so it is seen to come out from under the building
         Object.keys(E).forEach(function (k) { E[k].forEach(function (e, i) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm') + i, k, e, nb ? nb[k] : 'land', path(c, e.l, e.sharp)); }); });
         if (D) { // the crates run on along the pier, above it and the road: off its end into the sea, or onto the ship moored there
           var T = D.T, kept = keep(D.l, WALK), end = kept[kept.length - 1], S = SIDES[D.s], tt = S[2] ? end[0] : end[1], len = 0, i;
@@ -3286,12 +3289,11 @@ var ENVS = (function () {
           if (st === 'sea' && e && e.mouth && P[o.mouth[s]]) at(edgeUV(s, e.t, STEP / 2), function (g) { P[o.mouth[s]](g, s); });
         });
       },
-      glow: o.glow ? function (c, nb) {
-        var d = ''; plan(nb).lines.forEach(function (l) { for (var i = 0; i < l.length - 1; i++) for (var t = 0; t < 1; t += 0.5) {
-          var u = l[i][0] + (l[i + 1][0] - l[i][0]) * t, v = l[i][1] + (l[i + 1][1] - l[i][1]) * t, m = Math.max(Math.abs(u), Math.abs(v));
-          if (m > 0.5 && m < STEP / 2) { var q = sp(c, u, v); d += CI(n1(q[0]), n1(q[1]), 4); } // kept off the centre plot
-        } });
-        return d;
+      glow: o.glow ? function (c, a, nb) { // the lit stream as the night shows it, in its own colours: a soft light on the ground beside it, then the stream. It stands still, so the night image is drawn once
+        var P = plan(nb), id = 'gl' + a, L = o.layers[2], d = P.lines.map(function (l) { return bed(c, l); }).join(''), cut = diamond(c), spill = '';
+        Object.keys(P.ends).forEach(function (s) { var e = P.ends[s][0]; if (!e.mouth) return; cut = 'M' + [[-0.6, -1.25], [0.6, -1.25], [0.6, SHORE + 0.32], [-0.6, SHORE + 0.32]].map(function (q) { var p = uvPx(c, edgeUV(s, e.t + q[0], 1.25 + q[1])); return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z'; spill = '<path d="' + tongue(c, s, e.t) + '" fill="' + L[0] + '" stroke="none"/>'; });
+        function run(w) { return '<g clip-path="url(#' + id + ')">' + stroke(d, L[0], w) + '</g>' + spill; }
+        return { d: d, c: c, at: 'M' + P.lines.map(function (l) { return l.map(function (q) { return sp(c, q[0], q[1]).map(n1).join(' '); }).join('L'); }).join('L'), s: '<clipPath id="' + id + '"><path d="' + cut + '"/></clipPath><g filter="url(#spread)" opacity=".6">' + run(L[1] * 2.6) + '</g>' + run(L[1]) + '<g clip-path="url(#' + id + ')">' + (o.flow || []).map(function (F) { return stroke(d, F[0], F[1], ' stroke-dasharray="' + F[2] + '"'); }).join('') + '</g>' };
       } : null
     };
   }
@@ -3320,7 +3322,7 @@ var ENVS = (function () {
     forge: make({ foot: { col: '#8A8494' }, moves: true, kind: 'lava', ground: '#5E5866', speck: '#4E4856', lines: FORGE, mouth: { 'u-': 1 }, layers: [[INK, 28], ['#3A2F33', 24], ['#FF6A1A', 15]], flow: [['#FFD23F', 6, '14 10', 1.6]], glow: true,
       spur: { 'v-': { p: [[0, -E], [0.04, -0.85]], layers: FOOT }, 'u+': { p: [[E, 0], [0.85, 0.03]], layers: FOOT } },
       pair: 'brazier' }),
-    cape: make({ moves: true, ground: '#5F7F86', speck: '#53727A', shape: 'star', only: ['u-', 'u+', 'v-', 'v+'], hub: [0, 0, 28, 12], layers: [[INK, 34], ['#FFF1A6', 30]], flow: [[PAPER, 10, '20 20', 2.5]], glow: true,
+    cape: make({ moves: true, ground: '#5F7F86', speck: '#53727A', shape: 'star', only: ['u-', 'u+', 'v-', 'v+'], hub: [0, 0, 28, 12], layers: [[INK, 34], ['#FFF1A6', 30]], flow: [[PAPER, 10, '20 20', 2.5]],
       pair: 'lamp' }),
     pass: make({ ground: '#A9B79B', speck: '#97A688', worn: 1, layers: [[INK, 26], ['#FFE6A6', 22]],
       spur: { 'u-': { p: [[-E, 0], [-0.7, 0.03], [-0.42, 0]], layers: [[INK, 22], ['#FFE6A6', 18]] }, 'u+': { p: [[E, 0], [0.7, -0.02], [0.42, 0]], layers: [[INK, 22], ['#FFE6A6', 18]] },
@@ -3333,7 +3335,7 @@ var ENVS = (function () {
     mere: make({ foot: { col: DIRT }, moves: true, kind: 'water', ground: '#7E8A56', speck: '#6C7848', layers: [[INK, 44], ['#2E4F4A', 40], ['#3C6A60', 20]], flow: [['#9FD3B0', 2.5, '6 18', 5]],
       cut: { 'v-': 0.8 }, mouth: { 'v+': 1 },
       spur: { 'v-': { p: [[0, -E], [0, -1.0], [0, -0.78]], layers: BROOK, water: true }, 'u+': { p: [[E, 0], [0.62, 0], [0.3, 0]], layers: [[INK, 16], [DIRT, 12], [INK, 12, ' stroke-dasharray="1.5 6" stroke-linecap="butt"']] } },
-      bead: { kind: 'wisp', n: 5, dur: 24 }, glow: true,
+      bead: { kind: 'wisp', n: 5, dur: 24 },
       props: [[0, -1.25, 'plank', '+v-']], pair: 'lamp' }),
     theatre: make({ ground: '#E2D3B6', speck: '#CFBF9F', shape: '+', only: ['u-', 'u+', 'v-', 'v+'], hub: [0, 0, 30, 14], layers: [[INK, 34], [YELLOW, 30], ['#D9302A', 24]], flow: [['#FFF3B0', 4, '1 23', 2]],
       pair: 'column' }),
@@ -3359,9 +3361,9 @@ var ENVS = (function () {
       pair: 'palm' }),
     boulevard: make({ foot: { col: '#E4DDD0' }, ground: '#B5ADA0', speck: '#A29A8C', shape: '-', coast: { 'u+': BLUE }, layers: [[INK, 36], [BLUE, 32], [PAPER, 20], [RED, 10]], bead: { kind: 'person', n: 4, dur: 30 },
       pair: 'lamp' }),
-    heath: make({ ground: '#9A6EA2', speck: '#87598F', lines: WAVE_H, layers: [[INK, 28], ['#FFD23F', 24]], flow: [[PAPER, 3, '14 26', 2]], coast: { 'u-': RED }, glow: true,
+    heath: make({ ground: '#9A6EA2', speck: '#87598F', lines: WAVE_H, layers: [[INK, 28], ['#FFD23F', 24]], flow: [[PAPER, 3, '14 26', 2]], coast: { 'u-': RED },
       pair: 'gorse' }),
-    hollow: make({ ground: '#3E7A4E', speck: '#356B43', shape: '+', arms: ['v-'], only: ['v+', 'u+'], layers: [[INK, 30], ['#2B4F35', 26], ['#C6F04E', 14]], bead: { kind: 'firefly', n: 7, dur: 22 }, glow: true,
+    hollow: make({ ground: '#3E7A4E', speck: '#356B43', shape: '+', arms: ['v-'], only: ['v+', 'u+'], layers: [[INK, 30], ['#2B4F35', 26], ['#C6F04E', 14]], bead: { kind: 'firefly', n: 7, dur: 22 },
       pair: 'toad' })
   };
 })();

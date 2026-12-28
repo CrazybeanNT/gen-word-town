@@ -27,12 +27,7 @@ export const pics = (s, kind, cls = '', at) => s.halves.map(h => h[kind] ? `<img
 const blobUrl = s => URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' }));
 const POST = p => p.map(([x, y]) => `M${x} ${y + 4}v-14`).join('');
 const HEAD = (p, r) => p.map(([x, y]) => `M${x - r} ${y - 12}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`).join('');
-const box = d => { // rough bounds from the M/L points, padded for arcs and the halo
-  const b = [1e9, 1e9, -1e9, -1e9];
-  d.replace(/[ML](-?[\d.]+)[ ,](-?[\d.]+)/g, (m, x, y) => { x = +x; y = +y; if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; return m; });
-  return [b[0] - 10, b[1] - 10, b[2] + 10, b[3] + 10];
-};
-// the true bounds, arcs and curves included: the rough ones miss most of a cloud, as its rings each start at their left edge
+// the bounds, arcs and curves included: a cloud's rings each start at their left edge
 export function reach(d) {
   const b = [1e9, 1e9, -1e9, -1e9], p = (x, y) => { if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y; };
   let x = 0, y = 0;
@@ -47,23 +42,36 @@ export function reach(d) {
   }
   return b;
 }
+const boxes = new WeakMap(), boxOf = (o, d) => { let b = boxes.get(o); if (!b) boxes.set(o, b = reach(d)); return b; };
 const meets = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
-const shine = d => `<path d="${d}" fill="${YELLOW}" stroke="none" filter="url(#halo)"/><path d="${d}" fill="${YELLOW}" stroke="none"/>`;
+const shine = (d, col = YELLOW, halo = 'halo') => `<path d="${d}" fill="${col}" stroke="none" filter="url(#${halo})"/><path d="${d}" fill="${col}" stroke="none"/>`;
+const HOT = '#FF6A1A', solid = o => typeof o.d === 'string' && !['sh', 'ln', 'lb', 'raw', 'end'].includes(o.st);
+// the lit parts of a drawing, each with what is drawn over it later in the same drawing: a roof over a window, a sign over a lamp. A flame or a glow inside it is the light itself
+export function lights(t, ops = []) {
+  return t.lit.match(/M[^M]*/g).map(d => {
+    const b = reach(d), k = ops.findIndex(o => typeof o.d === 'string' && o.d.includes(d)), inside = c => c[0] >= b[0] - 1 && c[1] >= b[1] - 1 && c[2] <= b[2] + 1 && c[3] <= b[3] + 1;
+    const over = k < 0 ? [] : ops.slice(k + 1).filter(o => solid(o) && meets(b, boxOf(o, o.d)) && !([YELLOW, HOT, RED].includes(o.st) && inside(boxOf(o, o.d))));
+    return { d, b, col: k >= 0 && ops[k].st === HOT ? HOT : YELLOW, over: over.map(o => o.d) };
+  });
+}
 function glowLayer(v, p, over) {
-  const things = v.depth.concat(over), near = (a, b) => b.body && Math.abs(b.x - a.x) < 160 && b.y - a.y < 220; // only bodies close in front are measured
-  let free = v.lamps.replace(/M[-\d.]+ [-\d.]+a2\.5 2\.5 0 1 0 5 0a2\.5 2\.5 0 1 0 -5 0z/g, '') + HEAD(p, 3.5), masks = '', hidden = '';
+  const things = v.depth.concat(over), ops = {}, sign = {}; let masks = '', hidden = '', n = 0; const free = { [YELLOW]: HEAD(p, 3.5), [HOT]: '' };
+  for (const id in v.parts) ops[v.parts[id].at] = v.parts[id].ops;
+  v.plots.forEach(q => { if (q.sign && v.parts[q.id]) sign[v.parts[q.id].at] = q.sign.d; });
+  const cut = new Map(), pieces = f => { let q = cut.get(f); if (!q) cut.set(f, q = (f.body + (sign[things.indexOf(f)] || '')).split(/(?=M)/).map(d => ({ d, b: reach(d) }))); return q; }; // each measured once
+  const front = (b, i, x, y) => things.slice(i).flatMap(f => !f.body || Math.abs(f.x - x) > 260 || f.y - y > 260 ? [] : pieces(f).filter(q => meets(b, q.b)).map(q => q.d));
+  const mask = ([x0, y0, x1, y1], ds, inner) => { const at = `x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}"`; masks += `<mask id="m${n}" maskUnits="userSpaceOnUse" ${at}><rect ${at} fill="#fff" stroke="none"/><g fill="#000" stroke="none">${ds.map(d => `<path d="${d}"/>`).join('')}</g></mask>`; hidden += `<g mask="url(#m${n++})">${inner}</g>`; };
+  v.glows.forEach(g => { const [x, y] = g.c, r = reach(g.at), b = [r[0] - 45, r[1] - 45, r[2] + 45, r[3] + 45]; mask(b, front(b, 0, x, y), g.s); }); // under all that stands; its light runs 45 past its line
   v.depth.forEach((t, i) => {
     if (!t.lit) return;
-    const lb = box(t.lit); let front = '';
-    for (let j = i + 1; j < things.length && things[j].y - t.y < 220; j++) { const f = things[j]; if (near(t, f) && meets(lb, f.b || (f.b = box(f.body)))) front += f.body; }
-    if (!front) { free += t.lit; return; }
-    masks += `<mask id="m${i}" maskUnits="userSpaceOnUse" x="${lb[0]}" y="${lb[1]}" width="${lb[2] - lb[0]}" height="${lb[3] - lb[1]}"><rect x="${lb[0]}" y="${lb[1]}" width="${lb[2] - lb[0]}" height="${lb[3] - lb[1]}" fill="#fff" stroke="none"/><path d="${front}" fill="#000" stroke="none"/></mask>`;
-    hidden += `<g mask="url(#m${i})">${shine(t.lit)}</g>`;
+    const some = new Map();
+    for (const l of lights(t, ops[i])) { const b = [l.b[0] - 10, l.b[1] - 10, l.b[2] + 10, l.b[3] + 10], ds = l.over.concat(front(l.b, i + 1, t.x, t.y)); if (!ds.length) { free[l.col] += l.d; continue; } const k = l.col + ds.join(), o = some.get(k); if (!o) some.set(k, { b, ds, l, d: l.d }); else { o.d += l.d; o.b = [Math.min(o.b[0], b[0]), Math.min(o.b[1], b[1]), Math.max(o.b[2], b[2]), Math.max(o.b[3], b[3])]; } }
+    some.forEach(o => mask(o.b, o.ds, shine(o.d, o.l.col, 'small')));
   });
   return `<defs><radialGradient id="pool"><stop offset="0" stop-color="#FFD66B" stop-opacity=".8"/><stop offset="1" stop-color="#FFD66B" stop-opacity="0"/></radialGradient>` +
-    `<filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>${masks}</defs>` +
+    `<filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter><filter id="small" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="3"/></filter><filter id="spread" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="8"/></filter>${masks}</defs>` +
     p.map(([x, y]) => `<ellipse cx="${x}" cy="${y + 4}" rx="30" ry="15" fill="url(#pool)" stroke="none"/>`).join('') +
-    `<path d="${HEAD(p, 7)}" fill="${YELLOW}" stroke="none" filter="url(#halo)"/>` + shine(free) + hidden;
+    `<path d="${HEAD(p, 7)}" fill="${YELLOW}" stroke="none" filter="url(#halo)"/>` + hidden + shine(free[YELLOW]) + (free[HOT] && shine(free[HOT], HOT));
 }
 
 const cache = new Map();
@@ -204,7 +212,6 @@ function inFront(v, id) { // what stands in front of a building hides its outlin
     .concat(v.plots.filter(p => p.sign && p.id !== id && v.parts[p.id] && v.parts[p.id].at > P.at).map(p => p.sign.d)).map(d => `<path d="${d}"/>`).join('');
 }
 const cut = (id, hide) => `<mask id="${id}" maskUnits="userSpaceOnUse" x="-3000" y="-500" width="5000" height="3500"><rect x="-3000" y="-500" width="5000" height="3500" fill="#fff" stroke="none"/><g fill="#000" stroke="#000">${hide}</g></mask>`;
-const boxes = new WeakMap(), boxOf = (o, d) => { let b = boxes.get(o); if (!b) boxes.set(o, b = reach(d)); return b; };
 // how many acts a building has: three of its own, or the one its drawing's moving parts play together until those are made
 export const actCount = (v, id) => ACTS[idOf(v, id)] ? 3 : 1;
 const idOf = (v, id) => (v.plots.find(p => p.id === id) || { group: id }).group;

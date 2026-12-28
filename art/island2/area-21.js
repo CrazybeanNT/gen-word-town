@@ -87,7 +87,7 @@ def('pell', 'paddle steamer', function (g, T, R, lit) {
     add(g, PAPER, lq(g, c, 0, 2 * L, 0, hh) + pg(g, [c.Fx, c.Fy, c.Fx, c.Fy - hh, c.Rx, c.Ry - hh, tx, ty - hh - 1, tx - 1.5, ty - 1])); kind(g, 'w'); add(g, RED, lq(g, c, 0, 2 * L, 0, 1.8)); add(g, 'sh', pg(g, [c.Rx, c.Ry - hh, tx, ty - hh - 1, tx - 1.5, ty - 1, (c.Fx + c.Rx) / 2, (c.Fy + c.Ry) / 2]));
     add(g, DIRT, pg(g, [c.Lx, c.Ly - hh, c.Fx, c.Fy - hh, tx, ty - hh - 1, c.Rx, c.Ry - hh, c.Bx, c.By - hh])); kind(g, 't');
     var p = on(-2), b = [p[0], p[1], L - 6, av - 1.5]; g.t = 1;
-    box(g, b[0], b[1], b[2], b[3], 5, PAPER); for (i = T > 1 ? 1 : 2; i < (T > 1 ? 4 : 3); i++) wl(g, b, i / 4, 1.5, 3, 2.5, lit); top(g, b[0], b[1], b[2], b[3], 5, T > 1 ? PAPER : R);
+    box(g, b[0], b[1], b[2], b[3], 5, PAPER); for (i = T > 1 ? 1 : 2; i < (T > 1 ? 4 : 3); i++) wl(g, b, i / 4, 1.5, 3, 2.5, lit); top(g, b[0], b[1], b[2], b[3], 5, T > 1 ? PAPER : R); if (lit && T === 1) g.lit = rq(g, cor(b[0], b[1], b[2], b[3]), 2, 5, 1.2, 4); // the wheel hides the first
     if (T > 1) { p = on(-3, 5); b = [p[0], p[1], L - 10, av - 2.2]; box(g, b[0], b[1], b[2], b[3], 5, PAPER); wl(g, b, 0.3, 1.5, 3, 2.5, lit); wl(g, b, 0.7, 1.5, 3, 2.5, lit); top(g, b[0], b[1], b[2], b[3], 5, R); } // a second deck
     funnel(T > 1 ? -5 : -3); if (T > 2) funnel(1);
     if (T > 2) { p = on(L - 9, 5); box(g, p[0], p[1], 2.6, 2.6, 5, PAPER); wl(g, [p[0], p[1], 2.6, 2.6], 0.5, 1.5, 3, 2.5, lit); top(g, p[0], p[1], 2.6, 2.6, 5, BLUE); } // the wheelhouse

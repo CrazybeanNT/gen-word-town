@@ -129,7 +129,7 @@ def('mon', 'storm-flag mast', grow([1, 1, 1, 1], function (g, T, R, lit) {
 ENV.P.spinneybirch = function (g) { add(g, PAPER, pg(g, [-2, 1, 2, 1, 1.3, -20, -1.3, -20])); add(g, 'ln', pl(g, [-1.8, -5, 0.4, -5]) + pl(g, [-0.3, -12, 1.5, -12])); add(g, '#BFD96A', el(g, -5, -22, 6, 6) + el(g, 5, -23, 6, 6) + el(g, 0, -29, 8, 8)); };
 ENV.P.spinneylamp = function (g) { ENV.P.spinneybirch(g); ln(g, [7, -20, 7, -15]); var d = el(g, 7, -12.4, 2.5, 2.9); add(g, YELLOW, d); g.lit += d; };
 ENV.P.spinneystone = function (g) { add(g, '#D8D2C8', el(g, 0, -4.5, 6.5, 5)); add(g, '#D8D2C8', el(g, 8, -2.5, 3.6, 2.8)); };
-env('spinney', { ground: '#7FB08F', speck: '#EDE6B0', hub: [0, 0, 26, 12], glow: true,
+env('spinney', { ground: '#7FB08F', speck: '#EDE6B0', hub: [0, 0, 26, 12],
   lines: [[[0.04, -ENV.E], [-0.07, -0.72], [0.07, -0.36], [0, 0], [-0.07, 0.36], [0.07, 0.72], [-0.02, ENV.E]]].concat(ENV.LINES['-']), arms: ['v-', 'v+'], only: ['u-', 'u+'],
   layers: [[INK, 28], ['#EFE3B4', 24], ['#CDB96F', 24, ' stroke-dasharray="2 11" stroke-linecap="round"']], // a leaf-strewn path
   foot: { col: '#EFE3B4' }, bead: { kind: 'firefly', n: 6, dur: 26 },
