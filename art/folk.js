@@ -278,7 +278,7 @@ var HELD = {}, folkInk, folkPic, folkGround, folkOut = (function () {
         for (d = 0; d <= (j ? 60 : 0); d++) {
           for (; !q.in && u < t + g + d; u += DT) if (!clear(q.x, q.y, u)) return false;
           if (++n > 400) return false;
-          if ((to = leg(j, t + g + d))) { held[j] = d; if (step(j + 1, to)) return true; }
+          if ((!q.in || clear(q.x, q.y, t + g + d - DT) && clear(q.x, q.y, t + g + d - 2 * DT)) && (to = leg(j, t + g + d))) { held[j] = d; if (step(j + 1, to)) return true; }
         }
         return false;
       }

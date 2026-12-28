@@ -386,7 +386,7 @@ var ENVS = (function () {
       ground: function (c, a, nb, ship, met) {
         var P = plan(nb), cuts = {};
         Object.keys(P.ends).forEach(function (k) { P.ends[k].forEach(function (e) { if (!e.arm || e.worn || e.water || !nb || nb[k] === 'sea') return; var d = met && met[k] ? 0.3 : 0.05; cuts[k] = [alongEdge(k, armAt(e.arm, k, d)), halfT(o.layers[0][1] - 2) + 0.12, d, o.layers.some(function (l) { return /dash/.test(l[2]); })]; }); });
-        var dp = notched(c, cuts), s = '<clipPath id="ev' + a + '"><path d="' + dp.d + '"/></clipPath><path d="' + plot(c, nb) + '" fill="' + o.ground + '" stroke="none"/><g clip-path="url(#ev' + a + ')">', sk = '', i;
+        var dp = notched(c, cuts), s = '<clipPath id="ev' + a + '"><path d="' + dp.d + '"/></clipPath><path clip-path="url(#turf)" d="' + plot(c, nb) + '" fill="' + o.ground + '" stroke="none"/><g clip-path="url(#ev' + a + ')">', sk = '', i;
         for (i = 0; i < 46; i++) { var q = sp(c, (hash(i, a + 31) - 0.5) * 2.1, (hash(a + 37, i) - 0.5) * 2.1), r = 1.5 + hash(i, a + 41) * 2; sk += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }
         s += '<path d="' + sk + '" fill="' + o.speck + '" stroke="none"/>' + mix(c, a, nb, P.ends);
         var ms = (o.worn ? [] : P.lines).map(function (l) { return path(c, l, o.sharp); }), m = ms.join(''), hub = o.hub && !o.worn && (o.hub[4] ? o.hub[4](c) : oval(c, o.hub));

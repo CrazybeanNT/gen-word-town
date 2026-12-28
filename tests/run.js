@@ -1068,6 +1068,23 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const H = Art.ENVS.hold.geo({ 'u-': 'mount', 'u+': 'agora', 'v-': 'mount', 'v+': 'sea' }), moat = H.wet[0];
     assert.strictEqual(H.dry.length, 2); for (const L of H.dry) { const e = L.p[L.p.length - 1]; assert.ok(Math.hypot((e[0] - e[1]) * 62, (e[0] + e[1]) * 34) > moat.w / 2 + L.w / 2, 'a lane of the hold ends clear of the moat'); }
   });
+  test('coast: an open area\'s ground runs right to the sand on every side that faces the sea', () => {
+    let sides = 0;
+    for (const isle of [0, 1]) {
+      const v = both.hamlet({ isle, done: isle ? 39 : 19, open: both.AREAS.map((_, i) => i) }), turf = both.shapes(v.coast.turf).map(s => s.p), own = [...v.env.matchAll(/<path clip-path="url\(#turf\)" d="([^"]+)"/g)].flatMap(m => both.shapes(m[1]).map(s => s.p));
+      const on = (list, x, y) => list.some(p => both.inside(p, x, y));
+      v.areas.forEach(A => Object.entries(both.SIDES).forEach(([s, d]) => {
+        if (both.CELLS.some((c, i) => both.AREAS[i].isle === isle && c[0] === both.CELLS[A.i][0] + d[0] && c[1] === both.CELLS[A.i][1] + d[1])) return;
+        sides++;
+        for (let t = -0.8; t < 0.85; t += 0.1) { // the last bit at a corner is the grass between two areas
+          const at = o => { const [u, w] = d[2] ? [t, o * d[3]] : [o * d[3], t]; return [A.x + (u - w) * 62, A.y + (u + w) * 34]; };
+          let o = 1.1; while (on(turf, ...at(o + 0.02))) o += 0.02;
+          assert.ok(on(own, ...at(o)), `area ${A.i} ${s}: grass between its ground and the sand`);
+        }
+      }));
+    }
+    assert.ok(sides > 20, sides + ' coast sides');
+  });
   test('wharf: crates splash into the sea until its shipyard stands, and only then does a ship call for them', () => {
     const k = Art.AREA_GROUPS[1].indexOf(Art.ENVS.wharf.ship), wharf = lv => Art.hamlet({ done: 1, open: [0, 1], lv: [[5, 5, 5, 5, 5], lv] }).links;
     assert.ok(k >= 0, 'the wharf has its shipyard');

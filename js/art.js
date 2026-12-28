@@ -620,8 +620,8 @@ function wornD(p, w, k) { var e = wornEdges(p, w, k); return roundD(e[0].concat(
 function rough(x, y, k) { x = Math.round(x); y = Math.round(y); return 0.6 * hash(x + k, y) + 0.4 * (0.5 + 0.5 * Math.sin(x / 13 + y / 9 + k)); } // 0 to 1
 var ROUND = ['v-', 'u+', 'v+', 'u-']; // an area's sides, clockwise from its top corner
 function diaPts(c) { var h = STEP / 2; return [[-h, -h], [h, -h], [h, h], [-h, h]].map(function (q) { return uvPx(c, q); }); }
-// an area's own ground: out to the turf of the coast, short of its border elsewhere, so grass shows between two areas
-function plot(c, nb) { return ragged(diaPts(c), function (k, x, y) { return nb && nb[ROUND[k]] === 'sea' ? 5 - 6 * rough(x, y, 3) : -3 - 9 * rough(x, y, 5 + k); }); }
+// an area's own ground: past the turf of the coast, which clips it (map.js), short of its border elsewhere, so grass shows between two areas
+function plot(c, nb) { return ragged(diaPts(c), function (k, x, y) { return nb && nb[ROUND[k]] === 'sea' ? 20 : -3 - 9 * rough(x, y, 5 + k); }); }
 // calm: [x, y, r] where a river or a pier meets the sea
 function coastline(edges, calm) {
   var loops = [], sand = '', turf = '';
@@ -935,11 +935,10 @@ function hamlet(st) {
       if (things.length > tk) things[tk].own = plots[plots.length - 1]; else { var rp = plots[plots.length - 1]; rp.rops = rise.slice(r0); rp.girth = girthOf(rp.rops, q[0], q[1]); rp.paint = paintGrid(rise.slice(r0)); rp.risen = 1; rp.holes = rg.holes; rp.boxes = rg.boxes; rp.cyls = rg.cyls; rp.body = rise.slice(r0).filter(function (o) { return typeof o.d === 'string' && SOLID(o.st); }).map(function (o) { return o.d; }).join(''); }
     });
     var EP = EPICS[a], es = st.epics && st.epics[a];
-    if (EP) { // the area's epic stands at the back; until it is won its plot is only a post under the map's "?" tag
+    if (EP) { // the area's epic stands at the back; until it is won its plot has only the map's "?" tag
       var eq = gp(cu + EP.at[0], cv + EP.at[1]), ed = function (g) { EP.draw(g, es === 'dark'); };
-      if (!es) thing(eq[0], eq[1], function (g) { ln(g, [0, 2, 0, -13]); });
-      else if (st.epicRise === a) { var eg = pen(eq[0], eq[1], 1, rise); ed(eg); lit += eg.lit; }
-      else { thing(eq[0], eq[1], ed); things[things.length - 1].part = 'e' + a; }
+      if (es && st.epicRise === a) { var eg = pen(eq[0], eq[1], 1, rise); ed(eg); lit += eg.lit; }
+      else if (es) { thing(eq[0], eq[1], ed); things[things.length - 1].part = 'e' + a; }
       epics.push({ a: a, x: Math.round(eq[0]), y: Math.round(eq[1]), built: !!es, dark: es === 'dark' });
     }
     (LAND[A.land] || LAND.plain).forEach(function (deco, k) {
@@ -979,7 +978,7 @@ function hamlet(st) {
       function clear(t) {
         if (bridge && a === PORT && s === 'v-' && Math.abs(t - BRIDGE.t) < 0.4) return false; // the bridge lands here
         return all.every(function (e) { return Math.abs(t - e.t) > (e.stones ? 0.16 : Math.max(halfT(e.layers[0][1]) + 0.1, e.water ? 0.44 : 0)); }) && // a liquid has a bridge, a slab or a gate over it
-          things.every(function (h) { return h.fog || Math.abs(h.x - px - dx * t) > 22 || h.y - py - 34 * t < -11 || h.y - py - 34 * t > 24; }); // nor on or behind a rock, a gate or a tree
+          things.concat(epics).every(function (h) { return h.fog || Math.abs(h.x - px - dx * t) > 22 || h.y - py - 34 * t < -11 || h.y - py - 34 * t > 24; }); // nor on or behind a rock, a gate or a tree
       }
       for (i = 0; i < 44 && !clear(t); i++) t = (i % 2 ? -1 : 1) * 0.04 * (Math.floor(i / 2) + 1);
       if (t) moved[Math.round(Math.round(c[0]) + (S[2] ? -S[3] : S[3]) * 77.5) + ' ' + Math.round(Math.round(c[1]) + S[3] * 42.5)] = [(S[2] ? 62 : -62) * t, 34 * t];
@@ -1029,7 +1028,7 @@ function hamlet(st) {
       plots.forEach(function (p, i) { if (p.rops) drawn.push({ own: i, ops: p.rops }); });
       var room = roomGrid(drawn, clouds, lp, air, env);
       secrets.forEach(function (x) { if (!x.found) room.take([[[x.x - 16, x.y - 2], [x.x + 16, x.y - 2], [x.x + 16, x.y + 24], [x.x - 16, x.y + 24]]]); });
-      epics.forEach(function (e) { if (!e.built) for (var ty = e.y - 34; ty <= e.y - 12; ty++) for (var tx = e.x - 11; tx <= e.x + 11; tx++) { var tc = room.at(tx, ty); if (tc >= 0) room.hard[tc] = 1; } }); // the map's "?" tag sits there: signs keep off it where they can
+      epics.forEach(function (e) { if (!e.built) for (var ty = e.y - 18; ty <= e.y + 4; ty++) for (var tx = e.x - 11; tx <= e.x + 11; tx++) { var tc = room.at(tx, ty); if (tc >= 0) room.hard[tc] = 1; } }); // the map's "?" tag sits there: signs keep off it where they can
       placed = {};
       // the middle plot of each area first: it has the least open ground around it
       plots.map(function (p, id) { return id; }).sort(function (a, b) { return ((plots[a].k !== 2) - (plots[b].k !== 2)) || a - b; }).forEach(function (id) {
@@ -1106,23 +1105,12 @@ function hamlet(st) {
       });
     }
     function side(p, i, o) { var a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [p[i][0] - (b[1] - a[1]) / L * o, p[i][1] + (b[0] - a[0]) / L * o]; }
-    function run(p, i, n, o) { var d = [], z; for (z = i; z <= i + n && z < p.length - 1; z++) d.push(side(p, z, o)); return d.length > 1 ? curveD(d) : ''; }
-    function dressed(p, as, n) {
-      var i, h, N = p.length, z, q, g, rim = wornEdges(p, 15, 11);
+    function dressed(p) {
+      var i, h, N = p.length, z, rim = wornEdges(p, 15, 11);
       for (i = 2; i < N - 5; i += 5 + Math.floor(6 * h)) { h = hash(p[i][0], p[i][1]); z = p.slice(i, i + 4 + Math.floor(5 * h)); if (z.length > 3) high += wornD(z.map(function (q, j) { return side(z, j, (h - 0.5) * 5); }), 5, 23); } // trodden patches
       for (i = 3; i < N - 7; i += 4 + Math.floor(5 * h)) { h = hash(p[i][1], p[i][0]); bits += curveD(rim[h * 10 % 1 > 0.5 ? 0 : 1].slice(i, i + 3 + Math.floor(3 * h))); } // a broken outline
-      if (globalThis.LOOK !== 'P2') return; // mock-up switch: P2 has more on it
-      for (i = 2; i < N - 6; i += 9) if (!stony(p[i + 3], as)) { ruts += run(p, i, 6, 3.4) + run(p, i + 1, 5, -3.4); }
-      function free(x, y) { return [[-9, 0], [0, 0], [9, 0], [0, 4], [0, -8]].every(function (o) { return !blocked([x + o[0], y + o[1]], as); }) && !epics.concat(secrets).some(function (e) { return Math.abs(e.x - x) < 26 && Math.abs(e.y - 14 - y) < 34; }) && ![[-10, 3], [10, 5], [-10, -5], [10, -5], [-10, -13], [10, -13], [0, -9], [0, -19]].some(function (o) { return plots.some(function (b) { return b.n && b.paint && onG(b.paint, x + o[0], y + o[1]); }); }) && !p.some(function (o) { return Math.hypot(o[0] - x, o[1] - y) < 11; }); }
-      function near(o) { for (var m = Math.floor(N / 2), j = 0; j < N / 2 - 2; j++) for (var w = 0; w < 2; w++) { var q = side(p, w ? m - j : m + j, o); if (free(q[0], q[1])) return q; } }
-      g = pen(0, 0, 1, []);
-      if (n % 2 === 0 && (q = near(17) || near(-17))) { g = pen(q[0], q[1], 1, wood); ln(g, [0, 2, 0, -19]); add(g, '#B98A55', pg(g, [-8, -18, 5, -18, 10, -14.5, 5, -11, -8, -11])); ln(g, [-4, -14.5, 3, -14.5]); }
-      else if (q = near(-19) || near(19)) { g = pen(q[0], q[1], 1, wood); ln(g, [-9, -6, 9, 3]); ln(g, [-9, -10, 9, -1]); [[-9, -4], [0, 0.5], [9, 5]].forEach(function (o) { add(g, '#B98A55', pg(g, [o[0] - 1.6, o[1], o[0] - 1.6, o[1] - 9, o[0] + 1.6, o[1] - 9, o[0] + 1.6, o[1]])); }); }
-      for (i = 3; i < N - 3; i += 3) { h = hash(p[i][0] + 3, p[i][1]); q = side(p, i, h > 0.5 ? 9.5 : -9.5); if (h * 10 % 1 < 0.4 && !stony(q, as)) tufts += 'M' + n1(q[0] - 4) + ' ' + n1(q[1] - 3) + 'l2 4l2 -7l2 7l2 -4'; }
-      for (i = 2; i < N - 2; i += 4) { q = side(p, i, i % 8 ? 2 : -2); if (stony(q, as)) flags += 'M' + n1(q[0] - 5) + ' ' + n1(q[1]) + 'a5 3 0 1 0 10 0a5 3 0 1 0 -10 0z'; }
     }
-    function stony(q, as) { var a = as.slice().sort(function (a, b) { return Math.hypot((q[0] - mid[a][0]) / DX, (q[1] - mid[a][1]) / DY) - Math.hypot((q[0] - mid[b][0]) / DX, (q[1] - mid[b][1]) / DY); })[0]; return geos[a].foot.stones || geos[a].foot.joints; }
-    var geos = {}, wets = {}, own = {}, signs = {}, ruts = '', tufts = '', flags = '', wood = []; Object.keys(mid).forEach(function (a) { var E = ENVS[AREAS[a].land]; geos[a] = E && E.geo ? E.geo(sides(+a)) : { props: [] }; wets[a] = []; own[a] = plots.filter(function (q) { return q.a === +a; }); signs[a] = plots.filter(function (q) { return q.sign && Math.abs(q.x - mid[a][0]) < 190 && Math.abs(q.y - mid[a][1]) < 130; });
+    var geos = {}, wets = {}, own = {}, signs = {}; Object.keys(mid).forEach(function (a) { var E = ENVS[AREAS[a].land]; geos[a] = E && E.geo ? E.geo(sides(+a)) : { props: [] }; wets[a] = []; own[a] = plots.filter(function (q) { return q.a === +a; }); signs[a] = plots.filter(function (q) { return q.sign && Math.abs(q.x - mid[a][0]) < 190 && Math.abs(q.y - mid[a][1]) < 130; });
       (geos[a].wet || []).forEach(function (L) { var p = curvePts(L.p.map(function (q) { return uvPx(mid[a], q); }), L.sharp), i; for (i = 1; i < p.length; i++) wets[a].push([p[i - 1][0], p[i - 1][1], p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1], L.w / 2]); });
     });
     Object.keys(mid).forEach(function (a) {
@@ -1158,14 +1146,14 @@ function hamlet(st) {
           best.hits = best.p.filter(clash).length;
           if (best.p.length < 4) return;
           lay(wornD(best.p, 14, 11), as); shade += wornD(best.p, 17, 11);
-          dressed(best.p, as, (a * 7 + k) % 5);
+          dressed(best.p);
           out.push({ a: a, b: j ? j.b : -1, p: best.p, hits: best.hits });
         });
       });
     });
     if (!all) return { svg: '', list: out };
     return { list: out, svg: Object.keys(fills).map(function (a) { return '<clipPath id="tg' + a + '"><path d="' + plot(mid[a], sides(+a)) + '"/></clipPath>'; }).join('') +
-      '<g stroke="none"><path d="' + shade + '" fill="' + INK + '" fill-opacity=".45"/><path d="' + all + '" fill="#CFA36A"/>' + Object.keys(fills).map(function (a) { return '<path clip-path="url(#tg' + a + ')" d="' + fills[a] + '" fill="' + geos[a].foot.col + '"/>'; }).join('') + '<path d="' + high + '" fill="' + PAPER + '" fill-opacity=".25"/></g><path d="' + nz(bits) + '" stroke-width="1.7"/>' + (ruts ? '<path d="' + ruts + '" stroke-opacity=".35" stroke-width="1.4"/>' : '') + (flags ? '<path d="' + flags + '" fill="#CFCAC2" stroke-width="1.4"/>' : '') + (tufts ? '<path d="' + tufts + '" stroke="' + TREE + '"/>' : '') + opsSvg(wood) };
+      '<g stroke="none"><path d="' + shade + '" fill="' + INK + '" fill-opacity=".45"/><path d="' + all + '" fill="#CFA36A"/>' + Object.keys(fills).map(function (a) { return '<path clip-path="url(#tg' + a + ')" d="' + fills[a] + '" fill="' + geos[a].foot.col + '"/>'; }).join('') + '<path d="' + high + '" fill="' + PAPER + '" fill-opacity=".25"/></g><path d="' + nz(bits) + '" stroke-width="1.7"/>' };
   }
   var flock = [];
   folds.forEach(function (F) {
@@ -2599,7 +2587,7 @@ var RIVER = (function () {
   function diamond(c) { var h = STEP / 2; return 'M' + [sp(c, -h, -h), sp(c, h, -h), sp(c, h, h), sp(c, -h, h)].map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z'; }
   function ground(c, a, nb) {
     var dp = diamond(c), m = smooth(pts(c, MAIN)), s = '', ln = lanes(nb).map(function (k) { return smooth(pts(c, LANE[k])); }).join('');
-    s += '<clipPath id="rv' + a + '"><path d="' + dp + '"/></clipPath><path d="' + plot(c, nb) + '" fill="' + STONE + '" stroke="none"/><g clip-path="url(#rv' + a + ')">';
+    s += '<clipPath id="rv' + a + '"><path d="' + dp + '"/></clipPath><path clip-path="url(#turf)" d="' + plot(c, nb) + '" fill="' + STONE + '" stroke="none"/><g clip-path="url(#rv' + a + ')">';
     var pebbles = '', i; for (i = 0; i < 60; i++) { var q = sp(c, (hash(i, 31) - 0.5) * 2.1, (hash(i, 37) - 0.5) * 2.1), r = 1.6 + hash(i, 41) * 2; pebbles += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }
     s += '<path d="' + pebbles + '" fill="' + PEBBLE + '" stroke="none"/>' + mix(c, a, nb, edges(nb));
     s += stroke(m, INK, 64) + stroke(m, SAND, 60) + stroke(m, INK, 44) + stroke(m, TEAL, 40) + stroke(m, SHINE, 14, ' stroke-opacity="0.55"');
@@ -3164,7 +3152,7 @@ var ENVS = (function () {
       ground: function (c, a, nb, ship, met) {
         var P = plan(nb), cuts = {};
         Object.keys(P.ends).forEach(function (k) { P.ends[k].forEach(function (e) { if (!e.arm || e.worn || e.water || !nb || nb[k] === 'sea') return; var d = met && met[k] ? 0.3 : 0.05; cuts[k] = [alongEdge(k, armAt(e.arm, k, d)), halfT(o.layers[0][1] - 2) + 0.12, d, o.layers.some(function (l) { return /dash/.test(l[2]); })]; }); });
-        var dp = notched(c, cuts), s = '<clipPath id="ev' + a + '"><path d="' + dp.d + '"/></clipPath><path d="' + plot(c, nb) + '" fill="' + o.ground + '" stroke="none"/><g clip-path="url(#ev' + a + ')">', sk = '', i;
+        var dp = notched(c, cuts), s = '<clipPath id="ev' + a + '"><path d="' + dp.d + '"/></clipPath><path clip-path="url(#turf)" d="' + plot(c, nb) + '" fill="' + o.ground + '" stroke="none"/><g clip-path="url(#ev' + a + ')">', sk = '', i;
         for (i = 0; i < 46; i++) { var q = sp(c, (hash(i, a + 31) - 0.5) * 2.1, (hash(a + 37, i) - 0.5) * 2.1), r = 1.5 + hash(i, a + 41) * 2; sk += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }
         s += '<path d="' + sk + '" fill="' + o.speck + '" stroke="none"/>' + mix(c, a, nb, P.ends);
         var ms = (o.worn ? [] : P.lines).map(function (l) { return path(c, l, o.sharp); }), m = ms.join(''), hub = o.hub && !o.worn && (o.hub[4] ? o.hub[4](c) : oval(c, o.hub));
@@ -3580,7 +3568,7 @@ var HELD = {}, folkInk, folkPic, folkGround, folkOut = (function () {
         for (d = 0; d <= (j ? 60 : 0); d++) {
           for (; !q.in && u < t + g + d; u += DT) if (!clear(q.x, q.y, u)) return false;
           if (++n > 400) return false;
-          if ((to = leg(j, t + g + d))) { held[j] = d; if (step(j + 1, to)) return true; }
+          if ((!q.in || clear(q.x, q.y, t + g + d - DT) && clear(q.x, q.y, t + g + d - 2 * DT)) && (to = leg(j, t + g + d))) { held[j] = d; if (step(j + 1, to)) return true; }
         }
         return false;
       }
