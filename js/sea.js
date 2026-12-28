@@ -15,11 +15,11 @@ let loading;
 export const load = () => loading = Promise.all([loading, ...LATE.splice(0).map(f => f().then(m => m.default, () => { LATE.push(f); return []; }))]).then(([, ...got]) => { things.push(...got.flat()); });
 const SIZES = [1, 0.8, 0.6, 0.45]; // farther out, so smaller, where there is no room for it whole: a big thing must not keep the sea empty
 const SMALL = [...SIZES, 0.35, 0.28]; // a town with all its buildings up has little open ground
-let last = '', grid = null, soil = null, look = null, timer, asked = false, due = [], goal = null, out = null, cues = [], again = ''; // due: drawn and not yet played out, each { id, tries }, kept in the save; goal: placed out of view, with the arrow to it; again: one asked for from the book; out: what is there now
+let last = '', grid = null, soil = null, look = null, timer, asked = false, due = [], goal = null, out = null, cues = [], again = [], hurry = false, idle = false; // due: drawn and not yet played out, each { id, tries }, kept in the save; goal: placed out of view, with the arrow to it; again: those asked for from the book; hurry: the next wait is short; idle: waiting; out: what is there now
 
 // r: 0 to 1. The top tier whose turn it is, the rarest first, or '' for none
 export function top(r, all) { for (const t of TIERS.slice(4).reverse()) if ((r -= all.filter(k => k.tier === t).length / C.SEA.each[t]) < 0) return t; return ''; }
-export function roll(r) { let t = 0; r *= C.SEA.odds.reduce((a, b) => a + b); while (t < 3 && (r -= C.SEA.odds[t]) >= 0) t++; return t; }
+export function roll(r, odds = C.SEA.odds) { let t = 0; r *= odds.reduce((a, b) => a + b); while (t < 3 && (r -= odds[t]) >= 0) t++; return t; }
 
 // a map in cells of S pixels, 0 where it is free. fill: all cells the box a, b, c, d touches, to n or what is there if more; cover: a drawing, column by column from its top to its foot, with room for its outline and what flutters on it
 function board(vs, S) {
@@ -110,10 +110,11 @@ export function places(halves, k, f, [x0, y0, x1, y1], road) {
 }
 // largest first, off the roads first; only what finds no room so is drawn very small
 const fits = fs => [fs.slice(0, 4), fs.slice(4)].flatMap(some => [0, 1].flatMap(road => some.map(f => [f, road])));
-export function draw(rnd) {
-  const land = side(true), all = rnd() < 0.5 && land.length ? land : side(false); // land or sea first, one time in two each, and then within that
+// gear: what is worn, from look() in gear.js: the odds of the lower four, the share on land, and pick(things, 0 to 1) within one of those four
+export function draw(rnd, { odds, land: share = 0.5, pick } = {}) {
+  const land = side(true), all = rnd() < share && land.length ? land : side(false); // land or sea first, one time in two each, and then within that
   const e = top(rnd(), all), any = ks => ks[Math.floor(rnd() * ks.length)]; if (e) return any(all.filter(k => k.tier === e));
-  for (let t = roll(rnd()); t >= 0; t--) { const ks = all.filter(k => k.tier === TIERS[t] && k.id !== last && !due.some(q => q.id === k.id)); if (ks.length) return any(ks); }
+  for (let t = roll(rnd(), odds); t >= 0; t--) { const ks = all.filter(k => k.tier === TIERS[t] && k.id !== last && !due.some(q => q.id === k.id)); if (ks.length) return pick ? pick(ks, rnd()) : any(ks); }
   return any(all); // an art file has not come
 }
 // the secret tier always fits whole in the view: only its drawing can be tapped
@@ -154,14 +155,20 @@ export function near({ halves, box: whole, upper, go }, rnd, k) {
 const inView = ({ mid, size }, b) => [0, 1].every(i => { const h = Math.min(size[i], b[i + 2] - b[i]) / 2 - 1; return mid[i] - h >= b[i] && mid[i] + h <= b[i + 2]; });
 // every draw is played, once, or the odds would bend: what finds no room lets others play, and the third time goes on the nearest water
 export function turn(now, rnd = Math.random) {
+  const { gear } = now, g = gear && gear.guest && gear.guest(rnd); // one sent for: { k, key, group: turns up by that building, spotted }
+  if (g) {
+    const at = g.group && now.plot(g.group), [a, b, c, d] = now.box, w = (c - a) / 2, h = (d - b) / 2, box = at && [at[0] - w, at[1] - h, at[0] + w, at[1] + h];
+    const n = at ? near({ ...now, box, upper: box }, rnd, g.k) : choose(now, rnd, g.k) || near(now, rnd, g.k);
+    if (n) return Object.assign(n, { q: { id: g.k.id, guest: g.key }, spotted: g.spotted }); gear.gone(g.key);
+  }
   for (const q of due) {
     const k = !q.done && things.find(k => k.id === q.id), n = k && (choose(now, rnd, k) || (++q.tries > 2 && near(now, rnd, k)));
     if (n) return Object.assign(n, { q });
   }
-  const k = draw(rnd), q = { id: k.id, tries: 0 }, n = choose(now, rnd, k); due.push(q); if (!n) q.tries++;
+  const k = draw(rnd, gear), q = { id: k.id, tries: 0 }, n = choose(now, rnd, k); due.push(q); if (gear && gear.drew) gear.drew(); if (!n) q.tries++;
   now.keep(due.map(q => q.id)); return n && Object.assign(n, { q });
 }
-function played(q, now) { const i = due.indexOf(q); if (i >= 0) { due.splice(i, 1); now.keep(due.map(q => q.id)); } }
+function played(q, now) { if (q.guest) { if (!q.gone) { q.gone = true; now.gear.gone(q.guest); } return; } const i = due.indexOf(q); if (i >= 0) { due.splice(i, 1); now.keep(due.map(q => q.id)); } }
 // one on land may reach a little past its box, so it is cut off that much further out
 const reach = ({ on, box: [l, u, r, d] }) => on ? [l - 6, u - 6, r + 6, d + 6] : [l, u, r, d];
 const svg = ({ k, x, y, f }, flip, art, [l, u, r, d] = reach(k)) => `<svg class="sea" aria-hidden="true" width="${(r - l) * f}" height="${(d - u) * f}" viewBox="${l} ${u} ${r - l} ${d - u}" style="left:${x + l * f}px;top:${y + u * f}px${flip ? ';transform:scaleX(-1)' : ''}" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${art}</svg>`;
@@ -179,13 +186,16 @@ export function dim(art, shade, whole) {
   return `<g stroke="${at(INK)}">${art.replace(/<[^>]+>(?:<\/(?:path|circle|ellipse|rect|line|polygon|polyline)>)?/g, tag => / class="lit"/.test(tag) ? glow(tag) : /.<\/\w+>$/.test(tag) ? tag : tag.replace(/(\(?)(#[\da-f]{6})\b/gi, (m, id, h) => id ? m : at(h)))}</g>`;
 }
 function show(day, night) { const put = (id, s) => { const e = document.getElementById(id); if (e) e.innerHTML = s; }; put('sea', day); put('sealit', night); }
-function wait(s) { const [a, b] = C.SEA.pause; timer = setTimeout(play, 1000 * (s || a + Math.random() * (b - a))); }
+function wait(s) { const [a, b] = C.SEA.pause, { gear } = look(), half = gear && gear.half ? 0.5 : 1; idle = true; timer = setTimeout(play, 1000 * (s || (hurry ? 3 : Math.max(3, half * (a + Math.random() * (b - a)))))); if (!s) hurry = false; }
+// the next one comes 3 seconds after this one has gone, or from now
+export function soon() { hurry = true; if (idle && look) { clearTimeout(timer); wait(); } }
 function play() {
+  idle = false;
   if (LATE.length && !asked) { asked = true; const t = timer; load().then(() => { if (t === timer) play(); }); return; } // the map has long been drawn by now
   if (document.getElementById('map').classList.contains('pan')) return wait(1); // not while a finger moves the map
-  const now = look(), k = things.find(k => k.id === again);
+  const now = look(), k = things.find(k => k.id === again[0]);
   const n = k ? choose(now, Math.random, k) || near(now, Math.random, k) : turn(now); if (!n) return wait();
-  if (k) { again = ''; n.spotted = true; }
+  if (k) { again.shift(); n.spotted = true; }
   goal = n.at ? n : null;
   if (goal && n.k.tier !== 'secret') timer = setTimeout(begin, 60000, n); else begin(n);
   moved();
@@ -196,7 +206,7 @@ function begin(n) {
   out = n; n.in = k.on && now.deep ? 'sealit' : 'sea'; show(n.in === 'sea' ? svg(n, flip, art) : '', lit && svg(n, flip, lit));
   if (still()) document.querySelectorAll('.sea').forEach(e => { freeze(e, k); e.animate([{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.9 }, { opacity: 0 }], k.ms); });
   if (k.map) stage(n, flip, now);
-  timer = setTimeout(() => { if (q && (k.tier === 'secret' || C.SEA.each[k.tier] && goal === n)) q.done = true; else if (q) played(q, look()); clean(); wait(); }, k.ms);
+  timer = setTimeout(() => { if (q && !q.guest && (k.tier === 'secret' || C.SEA.each[k.tier] && goal === n)) q.done = true; else if (q) played(q, look()); clean(); wait(); }, k.ms);
 }
 export function moved() {
   const now = goal && look(), top = goal && goal.k.tier === 'secret', b = goal && (top ? now.upper : now.box);
@@ -241,10 +251,10 @@ export function spot(state, hit, today) {
   state.sea[hit.k.id] = { n: 1, d: today }; return true;
 }
 export const picture = (k, [l, u, r, d] = reach(k)) => `<svg aria-hidden="true" width="100%" height="100%" viewBox="${l} ${u} ${r - l} ${d - u}" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${k.draw()}</svg>`;
-function wake() { clearTimeout(timer); clean(); due = look().kept.map(id => ({ id, tries: 2 })); if (!document.hidden) wait(again && 0.8); }
-export function replay(id) { again = id; }
+function wake() { clearTimeout(timer); clean(); due = look().kept.map(id => ({ id, tries: 2 })); if (!document.hidden) wait(again.length && 0.8); }
+export function replay(id) { again.push(id); }
 export function start(now) {
   stop();
   look = now; asked = false; document.addEventListener('visibilitychange', wake); wake();
 }
-export function stop() { clearTimeout(timer); timer = 0; out = goal = null; hush(); document.removeEventListener('visibilitychange', wake); }
+export function stop() { clearTimeout(timer); timer = 0; idle = false; out = goal = null; hush(); document.removeEventListener('visibilitychange', wake); }

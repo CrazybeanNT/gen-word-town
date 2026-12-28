@@ -7,6 +7,7 @@ import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from '.
 import { latest, isNewer, applyUpdate, justUpdated, drawUpd } from './update.js?v=91';
 import { dayNum } from './days.js?v=91';
 import { applyFreezes } from './streak.js?v=91';
+import { daily, dress, dressRun, startGame } from './gear.js?v=91';
 import { startRun, startRepair, plan } from './session.js?v=91';
 import { startBoss } from './boss.js?v=91';
 import { startEpic, epicState, readyAreas } from './epic.js?v=91';
@@ -21,9 +22,10 @@ import * as play from './screens/play.js?v=91';
 import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=91';
 import * as collection from './screens/collection.js?v=91';
 import * as sightings from './screens/sightings.js?v=91';
+import * as gear from './screens/gear.js?v=91';
 import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=91';
 
-const SCREENS = { quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, sightings, placeIntro, place, placeDone };
+const SCREENS = { quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, sightings, gear, gearEnd: gear.gearEnd, gearBook: gear.gearBook, boxes: gear.boxes, placeIntro, place, placeDone };
 const app = document.getElementById('app');
 const getJson = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 let far; // the far side's words, families and art: asked for once, shortly before the bridge can be built
@@ -55,6 +57,7 @@ const ctx = {
   },
   render() {
     ctx.today = dayNum();
+    if (!ctx.run && ctx.state.placement && daily(ctx.state, ctx.data, ctx.today)) ctx.save(); // never during a round: one that runs past 4am ends on its own day
     const S = SCREENS[ctx.screen];
     app.innerHTML = S.render(ctx, ctx.p);
     if (ctx.screen !== 'town') edge(); // the village sets its own, by the hour
@@ -78,11 +81,12 @@ const ctx = {
   },
   startSession(boss, gid, epic, extra) { // gid: repair that building's broken words; epic: an area's challenge round; extra: new words past the day's limit
     if (epic != null && epicState(ctx.state, ctx.data, epic, dayNum()) !== 'ready') return ctx.render(); // a screen left open past the day's attempt
-    ctx.run = epic != null ? startEpic(ctx.state, ctx.data, epic, ctx.today) : gid ? startRepair(ctx.state, ctx.data, gid, ctx.today) : boss ? startBoss(ctx.state, ctx.data, ctx.today) : startRun(ctx.state, ctx.data, ctx.today, Math.random, plan(ctx.state, ctx.data, ctx.today, Math.random, extra).items);
+    ctx.run = epic != null ? startEpic(ctx.state, ctx.data, epic, ctx.today) : gid ? startRepair(ctx.state, ctx.data, gid, ctx.today) : boss ? startBoss(ctx.state, ctx.data, ctx.today) : dressRun(startRun(ctx.state, ctx.data, ctx.today, Math.random, dress(ctx.state, ctx.data, ctx.today, plan(ctx.state, ctx.data, ctx.today, Math.random, extra).items)), ctx.state);
     if (!ctx.run.items.length) { ctx.run = null; return ctx.toast('Nothing to practise right now'); }
     if (epic == null) ctx.run.ready = readyAreas(ctx.state, ctx.data, ctx.today); // a challenge done in normal play counts only once its plot is open
     ctx.go('play');
-  }
+  },
+  startGame(id) { ctx.run = startGame(ctx.state, ctx.data, id, ctx.today); if (!ctx.run.items.length) { ctx.run = null; return; } ctx.go('play'); }
 };
 app.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
@@ -110,7 +114,7 @@ document.addEventListener('visibilitychange', () => {
   if (ctx.screen === 'town') ctx.checkUpdate(); // iOS keeps the app open for days: the map asks each time it comes back
   if (dayNum() === ctx.today) return;
   if (applyFreezes(ctx.state, dayNum())) ctx.save();
-  if (['town', 'bank', 'stats'].includes(ctx.screen)) ctx.render();
+  if (['town', 'bank', 'gear', 'stats'].includes(ctx.screen)) ctx.render();
 });
 let resizeT;
 addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { const S = SCREENS[ctx.screen]; if (S.resize) S.resize(ctx); }, 150); });

@@ -188,7 +188,8 @@ export function viewOf({ areas, ax, ay, z, VW, VH, vb }, b, x, y) {
   return { at, box: [b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy] };
 }
 export const nearestArea = (areas, x, y) => areas.filter(a => a.state !== 'fog').reduce((b, a) => Math.hypot(a.x - x, a.y - y) < Math.hypot(b.x - x, b.y - y) ? a : b).i;
-export const bname = (data, a, k) => BNAME[data.areas[a][k]] || HOME[AREAS[a].sec];
+// names: those given by hand, by family
+export const bname = (data, a, k, names = {}) => names[data.areas[a][k]] || BNAME[data.areas[a][k]] || HOME[AREAS[a].sec];
 export function badge(b) {
   const [state, bg, color] = b.worn ? ['Damaged', RED, PAPER] : b.mastered >= b.size ? ['Complete', BLUE, PAPER] : b.level ? ['Growing', INK, YELLOW] : ['Not started', PAPER, INK];
   return { text: b.mastered + '/' + b.size, state, bg, color };

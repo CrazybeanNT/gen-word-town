@@ -451,6 +451,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; }
     const res = S.finish(run, st, data, mon + 2);
     assert.deepStrictEqual([res.boss.won, res.xp.boss], [true, C.BOSS.xp]);
+    assert.ok(!Bs.bossOpen(st, mon + 6) && !Bs.bossOpen(st, mon + 7), 'its boxes come first'); st.gear.box = null;
     assert.ok(!Bs.bossOpen(st, mon + 6) && Bs.bossOpen(st, mon + 7));
   });
   test('boss: playing it counts as one day of play, win or lose; the next session size is untouched', () => {
@@ -1302,7 +1303,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   });
   await test('tabs: the blue box slides from the last tab, and only when the tab changed', async () => {
     const { nav } = await R('ui.js'); nav('town');
-    assert.ok(!/Practice|home/.test(nav('town')) && nav('town').match(/<button/g).length === 3 && !/ go"/.test(nav('town'))); assert.ok(/class="slide go g[01]" style="--n:-1" aria-current/.test(nav('bank'))); assert.ok(!/ go"/.test(nav('bank')));
+    assert.ok(!/Practice|home/.test(nav('town')) && nav('town').match(/<button/g).length === 4 && !/ go"/.test(nav('town'))); assert.ok(/class="slide go g[01]" style="--n:-1" aria-current/.test(nav('bank'))); assert.ok(!/ go"/.test(nav('bank')));
   });
   const Sx = await R('sfx.js');
   test('sounds: each kind of press has its own, a right answer chimes and one that makes a building whole gets the flourish', () => {
@@ -2405,7 +2406,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
 
   test('old saves: a v39 save loads exactly as it was saved, and the player is where they were, with a session waiting', () => {
     for (const k of ['mid', 'all']) {
-      const { save, meta } = fx.saves[k], ls = mem(save), st = store.load(ls), was = Object.assign(JSON.parse(save), { sea: {}, seaDue: [] });
+      const { save, meta } = fx.saves[k], ls = mem(save), st = store.load(ls), was = Object.assign(JSON.parse(save), { sea: {}, seaDue: [], gear: store.blankGear() });
       assert.deepStrictEqual(st, was, k); // every word record, xp, open areas, areasDone, epics, seals, days, freezes
       for (const f of ['words', 'xp', 'open', 'areasDone', 'epics', 'seals', 'days', 'freezes', 'frozen', 'quillBest', 'boss', 'placement']) assert.ok(f in st && JSON.stringify(st[f]) === JSON.stringify(was[f]), k + ': ' + f);
       store.save(st, ls); assert.deepStrictEqual(JSON.parse(ls.d[store.KEY]), was, k + ': saved again as it was');
@@ -2455,7 +2456,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       '"xp":1234,"days":{"19998":{"sessions":2,"answers":30,"correct":27,"xp":210,"fresh":8},"19999":{"sessions":1,"answers":15,"correct":15,"xp":120}},"placement":{"level":2,"known":175,"day":19990},"areasDone":1,"open":[0,3],' +
       '"lastAcc":0.9,"freezes":1,"frozen":[19995],"exported":19997,"persist":true,"auto":false,"quillBest":2,"seals":{"vert":19998},"boss":{"wk":19992,"won":true},"epics":{"0":{"won":false,"o":19998,"t":19999,"p":{"d":19999,"n":1}}},"toured":1}';
     const ls = mem(raw), st = store.load(ls);
-    assert.deepStrictEqual(st, Object.assign(JSON.parse(raw), { sea: {}, seaDue: [] }));
+    assert.deepStrictEqual(st, Object.assign(JSON.parse(raw), { sea: {}, seaDue: [], gear: store.blankGear() }));
     assert.deepStrictEqual([V.curArea(st), st.open, st.areasDone, st.xp, K.streak(st, 20000) >= 2], [3, [0, 3], 1, 1234, true]);
     const before = JSON.parse(raw), r = playOn(st, data, 20000, seeded(3), 1);
     assert.ok(r.xp.total > 0 && st.xp > 1234 && st.days[19998].xp === 210 && st.seals.vert === 19998 && st.epics[0].p.n === 1);
@@ -3026,6 +3027,8 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     assert.strictEqual(new Set(X.TIERS.flatMap(t => t.titles)).size, 120);
     for (let n = 101; n <= 120; n++) assert.ok(X.need(n) > X.need(n - 1) && X.titleName(n).length <= 30);
   });
+
+  await require('./gear.js')({ test, R, assert, data, store, seeded, masterAll, openAll, areaWords });
 
   (await R('art2.js')).install(Art); // last, as it adds the second island's names for good
   test('effects: every building and epic of the far side has its three acts too, and the bridge: 241 in all', () => { threeActs(1); assert.strictEqual(Object.keys(Art.ACTS).length, 241); assert.deepStrictEqual([Art.ACTS.bridge.length, new Set(Art.ACTS.bridge.map(String)).size], [3, 3]); });

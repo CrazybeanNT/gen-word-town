@@ -29,9 +29,11 @@ export function titleLines(t) {
   return [t.slice(0, at), t.slice(at + 1)];
 }
 export function titleAt(xp) { let n = 1; while (n < TITLES && need(n + 1) <= xp) n++; return n; }
-export function sessionXp(answers, streakDays, firstToday) {
-  let combo = 0, correct = 0, comboXp = 0;
+// from: right answers in a row before this round
+export function sessionXp(answers, streakDays, firstToday, from = 0) {
+  let combo = from, correct = 0, comboXp = 0;
   for (const a of answers) {
+    if (a.saved) continue; // a miss that did not end the run
     if (a.ok) { combo++; correct++; if (combo >= C.XP.comboFrom) comboXp += C.XP.combo; } else combo = 0;
   }
   const parts = { correct: correct * C.XP.correct, combo: comboXp, streak: firstToday ? Math.min(streakDays, C.XP.streakMax) : 0, n: correct };

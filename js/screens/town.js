@@ -12,7 +12,9 @@ import { W, H, INK, PAPER, YELLOW, BLUE, MUTED, EPICS, BRIDGE } from '../art.js?
 import { C } from '../constants.js?v=91';
 import { pick, deal, spray } from '../fx.js?v=91';
 import { play } from '../sfx.js?v=91';
-import { start as startSea, moved, aimed, under, afloat, spot, NAMES } from '../sea.js?v=91';
+import { start as startSea, moved, aimed, under, afloat, spot, taken, clear, load, NAMES } from '../sea.js?v=91';
+import { look as gearLook } from '../gear.js?v=91';
+import { dock, minute, mapAct, onMap, door, tapped, arrived, sheepTalk, skimAt, flowers, festoon, plotButtons, names } from './gear.js?v=91';
 import { streakChip, quillSheet } from '../quill.js?v=91';
 const ui = { area: -1, sel: '', hop: '', words: '', phase: '', at: null, side: -1, visit: null }; // sel: the picked plot's id, 's', 'e' or 'f' + area for its secret lot, epic or fog, 'bridge' or 'fbridge' for the bridge or its fog, or '' for nothing; hop: just tapped; words: the building whose word list is open; side: which side of the bridge was being built on at the last visit
 const MOVE_MS = 1400; // a move and its fades, as in app.css
@@ -31,11 +33,11 @@ export function render(ctx) {
       <div id="waves"><i></i><i></i><i></i></div>
       <div class="world">${s.halves.map(h => pics({ halves: [h] }, 'floor') + pics({ halves: [h] }, 'base')).join('')}${layer('live')}<div id="sea"></div></div>
       <div class="wash"></div>
-      <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="sealit" class="nightimg"></div><div id="hits"></div><div id="spray"></div></div>
+      <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="sealit" class="nightimg"></div><div id="hits"></div><div id="spray"></div></div><div id="festoon"></div>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
     </div>
     <button class="btn sq" id="point" data-act="point" aria-label="Something to see: go there" hidden>${ic('arrow')}</button>
-    <div id="dock"><div id="upd" aria-live="polite"></div><div id="go"></div><div class="card" id="info" aria-live="polite" hidden></div></div>
+    <div id="dock"><div id="gear"></div><div id="upd" aria-live="polite"></div><div id="go"></div><div class="card" id="info" aria-live="polite" hidden></div></div>
   </div>${nav('town')}`;
 }
 export function mount(ctx) {
@@ -90,11 +92,12 @@ export function mount(ctx) {
     aim(map, panZoom(panBox(to, here.VW, here.VH, here.vb), [here.ax, here.ay], here.z, to, c, c));
     clearTimeout(rest); rest = setTimeout(settle, 250);
   }, { passive: false });
-  ui.at = null; ui.words = '';
-  update(ctx);
+  ui.at = null; ui.words = ''; onMap(update);
+  update(ctx); arrived(ctx);
+  if (Object.keys(ctx.state.gear.own).length) load().then(() => { if (ctx.screen === 'town') update(ctx); }); // some of what is owned looks through every sighting
   clearInterval(tick); // a minute timer, not animation frames: the light moves slowly and the battery lasts
   tick = setInterval(() => { const L = sky(); if (!L) clearInterval(tick); else if (L.phase !== ui.phase) update(ctx); }, 60000);
-  startSea(() => ({ halves: view(ctx).halves, box: open(map), upper: open(map, true), px: (x, y) => { const [tx, ty] = origin(here, [here.ax, here.ay, here.z]); return [tx + x * here.z, ty + y * here.z]; }, go: (x, y, up) => viewOf(here, open(map, up), x, y), dark: look().lamps > 0, deep: look().lamps === 1, shade: look().bottom, words: () => met(ctx), kept: ctx.state.seaDue, keep: ids => { if (ids.join() !== ctx.state.seaDue.join()) { ctx.state.seaDue = ids; ctx.save(); } } }));
+  startSea(() => ({ halves: view(ctx).halves, box: open(map), upper: open(map, true), px: (x, y) => { const [tx, ty] = origin(here, [here.ax, here.ay, here.z]); return [tx + x * here.z, ty + y * here.z]; }, go: (x, y, up) => viewOf(here, open(map, up), x, y), dark: look().lamps > 0, deep: look().lamps === 1, shade: look().bottom, words: () => met(ctx), gear: gearLook(ctx.state, ctx.data, ctx.today, () => ctx.save()), plot: g => { const p = view(ctx).v.plots.find(p => p.group === g); return p && [p.x, p.y]; }, kept: ctx.state.seaDue, keep: ids => { if (ids.join() !== ctx.state.seaDue.join()) { ctx.state.seaDue = ids; ctx.save(); } } }));
 }
 function aim(map, at) {
   ui.at = at = reachable(here.areas, at, here.VW, here.VH, here.vb); [here.ax, here.ay, here.z] = at;
@@ -112,7 +115,7 @@ function open(map, up) {
   return [-tx / here.z, (parseFloat(getComputedStyle(map).paddingTop) * 1.35 + 18 - ty) / here.z, (here.VW - tx) / here.z, (Math.min(at('#dock').top - 6, up ? innerHeight * 0.6 : 1e9) - y) / here.z];
 }
 const origin = ({ VW, VH }, [ax, ay, z]) => [Math.round(VW / 2 - ax * z), Math.round(VH * 0.52 - ay * z)];
-const look = () => light(clockMin(), sunTimes());
+const look = () => light(ui.min == null ? clockMin() : ui.min, sunTimes());
 function sky() {
   const map = document.getElementById('map'); if (!map) return null;
   const L = look();
@@ -126,7 +129,8 @@ const drawn = (x, y) => document.elementFromPoint(x, y)?.closest('path[data-act]
 const met = ({ state, data }) => ['mastered', 'learning'].flatMap(s => data.words.filter(w => status(state.words[w.w]) === s)).slice(0, 14).map(w => w.w);
 // on: the one right under it, which is drawn in front of any building or sheep; was: the one it was near as it came down, which may have moved off since
 function tapSea(ctx, on, was, x, y) {
-  const w = document.getElementById('world').getBoundingClientRect(), hit = on || !drawn(x, y) && (was || under(x, y) || afloat((x - w.left) / here.z, (y - w.top) / here.z)); if (!hit) return false;
+  const w = document.getElementById('world').getBoundingClientRect(), hit = on || !drawn(x, y) && (was || under(x, y) || afloat((x - w.left) / here.z, (y - w.top) / here.z)); if (!hit) return stone(ctx, x, y, (x - w.left) / here.z, (y - w.top) / here.z);
+  if (hit.k.boat) { play('plop'); return hit.spotted ? true : tapped(ctx, hit); }
   const fresh = !hit.spotted, first = spot(ctx.state, hit, ctx.today);
   if (fresh) ctx.save();
   play(first ? 'spot' : hit.k.on ? 'poof' : 'plop');
@@ -139,7 +143,12 @@ function tapSea(ctx, on, was, x, y) {
     c.innerHTML = `<div class="grow"><div class="lbl s">New sighting</div>${hit.k.tier === 'secret' ? `<div class="s">${esc(hit.k.fact)}</div>` : `<div style="font-size:20px;line-height:25px;font-weight:800">${esc(hit.k.name)}</div>`}</div><span class="chip">${NAMES[hit.k.tier]}</span>`;
     document.getElementById('app').appendChild(c); setTimeout(() => c.remove(), 3000);
   }
+  tapped(ctx, hit, fresh, first);
   return true;
+}
+function stone(ctx, x, y, X, Y) { // open water, with something to throw
+  if (drawn(x, y) || !clear(taken(view(ctx).halves), [X, Y, X, Y])) return false;
+  const art = skimAt(ctx, X, Y, 1 / here.z); if (!art) return false; document.getElementById('spray').innerHTML = art; update(ctx); return true;
 }
 // a sheep under the finger, or near enough to it, does something. What is drawn there of a building, sign, tag or fog has the tap instead
 function tapSheep(ctx, x, y) {
@@ -152,7 +161,7 @@ function tapSheep(ctx, x, y) {
   if (p && p.y > one.y) return false; // it is behind that
   if (ui.ewe === one.sheep.id || document.getElementById('hits').classList.contains('moving')) return true; // at it already, or a building is
   const { hole, art, act } = baa(s.v, one, deal('sheep', 4), z * devicePixelRatio, clock);
-  play(act.say);
+  play(act.say); sheepTalk(ctx);
   document.getElementById('live').innerHTML = art; punch(s, hole); ui.ewe = one.sheep.id;
   ui.done = setTimeout(rest, act.ms);
   return true;
@@ -172,7 +181,7 @@ function update(ctx) {
   if (!map) return;
   const urls = [...s.halves.flatMap(h => [h.floor, h.base]), ...s.halves.map(h => h.night)];
   map.querySelectorAll('.world img').forEach((img, i) => { if (img.getAttribute('src') !== urls[i]) img.src = urls[i]; });
-  ui.phase = look().phase;
+  ui.min = minute(state); ui.phase = look().phase;
   const A = v.areas[v.areas[ui.area] && v.areas[ui.area].state !== 'fog' ? ui.area : v.cur];
   const sel = v.plots.find(p => p.id === ui.sel), secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found), epic = v.epics.find(e => 'e' + e.a === ui.sel), bridge = v.bridge && ui.sel === 'bridge';
   const fogs = v.pan.filter(a => a.state === 'fog'), fog = v.bridge ? fogs.find(a => 'f' + a.i === ui.sel) : [...fogs, { i: 'bridge' }].find(a => 'f' + a.i === ui.sel);
@@ -192,9 +201,9 @@ function update(ctx) {
     fogs.map(a => `<path data-act="fog" data-id="f${a.i}" pointer-events="fill" d="${cloudPath(v, a.i)}"/>`).join('') + (v.bridge ? '' : `<path data-act="fog" data-id="fbridge" pointer-events="fill" d="${cloudPath(v, 'bridge')}"/>`) + '</svg>' + v.plots.map(p => {
     const b = vs.b[p.a][p.k], bd = badge(b);
     return hit(p.x - 28, p.y - 48, 56, 68, '', 12, 18, // the number is on the building's own sign board
-      !p.n ? 'Empty plot' : bname(data, p.a, p.k) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`) +
+      !p.n ? 'Empty plot' : bname(data, p.a, p.k, names(state)) + ', ' + (data.groupById[p.group] ? data.groupById[p.group].name : '') + ', ' + b.mastered + ' of ' + b.size + ' words mastered, ' + bd.state, bd.bg, bd.color, `data-act="plot" data-id="${p.id}"`) +
       (p.sign ? `<i class="tsign" style="position:absolute;pointer-events:none;left:${p.sign.face[0]}px;top:${p.sign.face[1]}px;width:${p.sign.face[2] - p.sign.face[0]}px;height:${p.sign.face[3] - p.sign.face[1]}px"></i>` : '');
-  }).join('') + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('') +
+  }).join('') + flowers(ctx, v.plots) + v.secrets.filter(x => !x.found).map(x => hit(x.x - 28, x.y - 46, 56, 68, '?', 12, 18, 'Secret lot', INK, YELLOW, `data-act="plot" data-id="s${x.a}"`)).join('') +
     v.epics.map(e => hit(e.x - 14, e.built ? e.y - 104 : e.y - 46, 28, e.built ? 82 : 50, e.built ? 'Epic' : '?', 12, 18, e.built ? epicName(state, e.a) : 'Mystery plot', e.dark ? MUTED : e.built ? BLUE : INK, e.built ? PAPER : YELLOW, `data-act="plot" data-id="e${e.a}"`)).join('') +
     (v.bridge ? hit(v.bridge.x - 45, v.bridge.y - 48, 90, 68, 'Epic', 12, 18, BRIDGE.name, BLUE, PAPER, 'data-act="plot" data-id="bridge"') : '') +
     // over the tap boxes: each building's own drawing with its sign, back to front, so a tap on what shows picks what shows
@@ -215,6 +224,7 @@ function update(ctx) {
   const box = document.getElementById('info');
   box.hidden = !info; box.innerHTML = info ? card(info) : '';
   const go = document.getElementById('go'); go.innerHTML = info ? '' : goHtml(ctx); // an open card has the space to itself
+  document.getElementById('gear').innerHTML = info ? '' : dock(ctx); document.getElementById('festoon').innerHTML = festoon(ctx, look().lamps > 0.5);
   // a built epic towers over its area: the view starts a little higher
   const VW = map.clientWidth, VH = map.clientHeight, [ax, ay, z = 0.75] = ui.at || [A.x, A.y - (v.epics.some(e => e.a === A.i && e.built) ? VH * 0.06 : 0)];
   here = { areas: v.pan, VW, VH, vb: v.vb };
@@ -271,9 +281,9 @@ export function fogInfo(state, data, vs, a) {
 }
 // a building's card; its word list stays closed until See words is tapped
 export function plotInfo(state, data, p, b, open) {
-  const g = data.groupById[p.group] || { name: p.name }, bn = bname(data, p.a, p.k), bd = badge(b);
+  const g = data.groupById[p.group] || { name: p.name }, bn = bname(data, p.a, p.k, names(state)), bd = badge(b), more = repairHtml(state, data, p.group) + plotButtons(state, data, p.group, b);
   return { id: p.id, title: bn[0].toUpperCase() + bn.slice(1), chip: bd.text, chipBg: bd.bg, chipColor: bd.color, state: b.worn ? bd.state : '',
-    roots: roots(g.name), learned: b.mastered, open, fix: fixHtml(state, data, p.group), act: repairHtml(state, data, p.group),
+    roots: roots(g.name), learned: b.mastered, open, fix: fixHtml(state, data, p.group), act: more && `<div class="row" style="gap:8px;flex-wrap:wrap">${more}</div>`,
     words: (data.byGroup[p.group] || []).map(w => `<span class="st-${status(state.words[w.w])[0]}">${esc(w.w)}</span>`).join(' · ') };
 }
 export const card = info => `<div class="between" style="align-items:center"><div style="min-width:0;display:flex;align-items:baseline;gap:8px"><div style="min-width:0;font-size:19px;line-height:24px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(info.title)}</div>${info.state ? `<div class="muted" style="flex-shrink:0;font-size:13px;line-height:17px;font-weight:700">${esc(info.state)}</div>` : ''}</div><div class="chip" style="background:${info.chipBg};color:${info.chipColor}">${esc(info.chip)}</div></div>
@@ -331,7 +341,8 @@ export const act = {
   export: async ctx => { await exportSave(ctx); act.qclose(); update(ctx); },
   repair: (ctx, d) => { ctx.startSession(false, d.g); },
   words: (ctx, d) => { ui.words = ui.words === d.id ? '' : d.id; update(ctx); document.querySelector('.see').focus(); },
-  plot: (ctx, d) => { if (ui.sel !== d.id) ui.words = ''; ui.sel = ui.hop = d.id; update(ctx); },
+  ...mapAct,
+  plot: (ctx, d) => { if (door(ctx, (view(ctx).v.plots.find(p => p.id === d.id) || {}).group, g => { const p = view(ctx).v.plots.find(p => p.group === g); if (p) { ui.sel = ui.hop = p.id; update(ctx); } })) return; if (ui.sel !== d.id) ui.words = ''; ui.sel = ui.hop = d.id; update(ctx); },
   epic: (ctx, d) => { ctx.startSession(false, null, d.a === 'bridge' ? d.a : +d.a); }
 };
 export const resize = update;

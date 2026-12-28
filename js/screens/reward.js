@@ -7,6 +7,7 @@ import { status } from '../scheduler.js?v=91';
 import { epicState, BRIDGE_TEST } from '../epic.js?v=91';
 import { isOpen, choices, chooseArea, areaLevel, fogText, total, ISLE, PORT } from '../village.js?v=91';
 import { INK, PAPER, YELLOW, BLUE } from '../art.js?v=91';
+import { boxRow, openBox, names } from './gear.js?v=91';
 import { sealHtml, sealText } from './collection.js?v=91';
 import { quillHtml, unlockHtml, isMilestone, quillName, nextText, pauseOffscreen } from '../quill.js?v=91';
 const tabsUi = { tab: 'next', open: -1 };
@@ -16,15 +17,20 @@ const pair = (l, r) => `<div class="between" style="font-size:15px;line-height:2
 
 export const bossEnd = {
   render(ctx) {
-    const b = ctx.reward.boss;
+    const b = ctx.reward.boss, box = b.boxes && ctx.state.gear.box;
+    if (box) return `<div class="scr g14 scroll">${head('Weekly boss · ' + b.correct + ' of ' + b.n + ' right', 'Boss beaten')}
+      <div class="card pad" style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+        <div class="row" style="gap:16px"><div class="stamp" style="font-size:44px;line-height:54px">${b.correct}/${b.n}</div><span class="chip" style="font-size:17px;line-height:28px;padding:0 14px">+${C.BOSS.xp} XP</span></div>
+        <div class="muted" style="font-size:15px;line-height:20px;font-weight:600;text-wrap:balance">Your trickiest words, tamed · a new boss on Monday</div></div>
+      ${boxRow(ctx.state)}</div>`;
     return `<div class="scr g14">${head('Weekly boss · ' + b.correct + ' of ' + b.n + ' right', b.won ? 'Boss beaten' : 'The boss held on', 34)}
       <div class="card pad" style="flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center">
         <div class="stamp${b.won ? '' : ' y'}" style="font-size:64px;line-height:76px">${b.correct}/${b.n}</div>
         ${b.won ? `<span class="chip" style="font-size:17px;line-height:28px;padding:0 14px">+${C.BOSS.xp} XP</span>` : `<div style="font-size:17px;line-height:22px;font-weight:800">${Math.ceil(b.n * C.BOSS.winAcc)} right wins it</div>`}
-        <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${b.won ? 'Your trickiest words, tamed · a' : 'A'} new boss on Monday</div></div>
+        <div class="muted" style="font-size:15px;line-height:20px;font-weight:600">${b.won ? 'Your trickiest words, tamed · a' : 'A'} new boss on Monday${b.won && !b.boxes ? '<br>You own every piece of equipment, so there are no boxes to open' : ''}</div></div>
       <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
   },
-  act: { cont: ctx => ctx.go(ctx.reward.quill ? 'quillUp' : 'titles') }
+  act: { open: openBox, cont: ctx => ctx.go(ctx.reward.quill ? 'quillUp' : 'titles') }
 };
 
 export const epicEnd = {
@@ -75,7 +81,7 @@ export const titles = {
     for (let t = n; t > r.titleBefore; t--) gained.push(titleName(t));
     const bar = h => `<div class="bar" role="img" aria-label="${fmt(r.xpAfter)} of ${fmt(hi)} XP, ${fmt(x.total)} gained this session" style="width:100%;height:${h}px;flex-shrink:0"><i style="width:${before}%"></i><i class="growx" style="width:${now - before}%${now ? ';border-right:2px solid var(--ink)' : ''}"></i></div>`;
     const token = r.freezes ? `<div style="flex-shrink:0;display:flex;align-items:center;gap:8px;font-size:14px;line-height:18px;font-weight:700;text-align:left">${icon('freeze')}<span>Streak freeze token${r.freezes > 1 ? ' × ' + r.freezes : ''} earned<br>Covers a missed day</span></div>` : '';
-    const why = [x.n + ' correct +' + x.correct, 'combo +' + x.combo, 'streak +' + x.streak, x.seal && 'seal +' + x.seal, x.boss && 'boss +' + x.boss].filter(Boolean).map(w => `<span style="white-space:nowrap">${w}</span>`).join(' · ');
+    const why = [x.n + ' correct +' + x.correct, 'combo +' + x.combo, 'streak +' + x.streak, x.seal && 'seal +' + x.seal, x.boss && 'boss +' + x.boss, x.gear && 'equipment +' + x.gear].filter(Boolean).map(w => `<span style="white-space:nowrap">${w}</span>`).join(' · ');
     // on a short phone the picture shrinks first, then the card scrolls, so Continue stays on screen
     const hero = (bg, color, pic, line, body) => `<div class="card scrollbar-none" style="flex:1 1 0;min-height:0;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;text-align:center;background:${bg};color:${color}">
         <div style="flex:0 1 88px;min-height:36px;aspect-ratio:1;border:2px solid ${INK};border-radius:50%;background:${pic === 'rank' ? YELLOW : PAPER};color:${INK};display:flex;align-items:center;justify-content:center">${icon(pic, '56%')}</div>
@@ -99,7 +105,7 @@ export const titles = {
     rtab: (ctx, d) => { tabsUi.tab = d.t; tabsUi.open = -1; ctx.render(); },
     tier: (ctx, d) => { tabsUi.open = tabsUi.open === +d.i ? -2 : +d.i; ctx.render(); },
     // a challenge round grades no words, so the town screen would show the area being built with nothing gained; its own end screen has said what happened
-    cont: ctx => { tabsUi.tab = 'next'; tabsUi.open = -1; if (ctx.reward.round) leave(ctx); else ctx.go('city'); }
+    cont: ctx => { tabsUi.tab = 'next'; tabsUi.open = -1; if (ctx.reward.round) leave(ctx); else ctx.go(ctx.reward.gear && ctx.reward.gear.length ? 'gearEnd' : 'city'); }
   }
 };
 function allTitles(ctx) {
@@ -141,7 +147,7 @@ export const city = {
     const way = ready ? 'Next area ready to open' : test ? 'Bridge test ready' : fog ? fogText(ar) : got < need ? need - got + ' word' + (need - got === 1 ? '' : 's') + ' to master' : 'Area complete';
     const row = (name, count, words) => `<div style="display:flex;align-items:baseline;gap:8px;font-size:15px;line-height:20px;min-width:0"><span style="flex-shrink:0;font-weight:800">${esc(name)}</span>
         ${count ? `<span style="flex-shrink:0;font-size:13px;font-weight:800" class="muted">${count}</span>` : ''}<span class="grow" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(words.join(' · '))}</span></div>`;
-    const plot = gid => { const [ai, k] = ids[gid].split('-').map(Number), b = s.vs.b[ai][k], bn = bname(data, ai, k); return [bn[0].toUpperCase() + bn.slice(1), b.mastered + '/' + b.size]; };
+    const plot = gid => { const [ai, k] = ids[gid].split('-').map(Number), b = s.vs.b[ai][k], bn = bname(data, ai, k, names(state)); return [bn[0].toUpperCase() + bn.slice(1), b.mastered + '/' + b.size]; };
     const rows = rp ? row(...plot(rp.gid), r.mended) + (rp.left.length ? row('Still broken', '', rp.left) : '') : built.slice(0, 4).map(x => row(...plot(x.gid), x.words)).join('') + (built.length > 4 ? `<div style="font-size:15px;line-height:20px;font-weight:800">+${built.length - 4} more</div>` : '')
       + (hidden.length ? row('In the fog', '', hidden) : '') + (mended.length ? row('Mended', '', mended) : '') + (cracked.length ? row('Cracked', '', cracked) : ''); // a session that only mended or cracked is not "no new buildings"
     const learning = data.words.filter(w => status(state.words[w.w]) === 'learning').length;

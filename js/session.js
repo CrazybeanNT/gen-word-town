@@ -6,6 +6,7 @@ import { quillLevel, shownLevel } from './quill.js?v=91';
 import { sessionXp, titleAt } from './xp.js?v=91';
 import { newSeals, rootParts } from './seals.js?v=91';
 import { weekStart } from './days.js?v=91';
+import { answered, paidAnswers, finishGear, drawBoxes } from './gear.js?v=91';
 
 export function shuffle(a, rnd = Math.random) {
   a = a.slice();
@@ -14,7 +15,7 @@ export function shuffle(a, rnd = Math.random) {
 }
 const pickOne = (a, rnd) => a[Math.floor(rnd() * a.length)];
 // one Root question per word family a round: every word in a family gets the same Root prompt
-const typed = (state, ws, rnd, fam = new Set()) => ws.map(w => { const type = typeFor(state.words[w.w], w, rnd, !fam.has(w.group)); if (type === 'root') fam.add(w.group); return { w: w.w, type }; });
+export const typed = (state, ws, rnd, fam = new Set()) => ws.map(w => { const type = typeFor(state.words[w.w], w, rnd, !fam.has(w.group)); if (type === 'root') fam.add(w.group); return { w: w.w, type }; });
 
 // New words come from the area being built, easiest first, so areas can be finished; never from the fog.
 // The first area lifts its fog at half its words: the rest take a few of the slots, or its epic could never open.
@@ -119,7 +120,7 @@ export function troubleWords(state, data, n = 5) {
   const rec = w => state.words[w.w];
   return data.words.filter(w => rec(w) && rec(w).seen && rec(w).wr > 0 && isOpen(state, data, w.group)).sort((a, b) => rec(b).wr - rec(a).wr || rec(a).f.S - rec(b).f.S).slice(0, n);
 }
-export const startTrouble = (state, data, today, rnd = Math.random) => startWords(state, data, today, troubleWords(state, data), rnd);
+export const startTrouble = (state, data, today, rnd = Math.random) => Object.assign(startWords(state, data, today, troubleWords(state, data), rnd), { trouble: true });
 // new words one more tap may add today: none until the day's are done, or with reviews still due
 export function moreNew(state, data, today) {
   const { counts, capped } = plan(state, data, today, () => 0.5);
@@ -132,7 +133,8 @@ export function startRun(state, data, today, rnd = Math.random, items = plan(sta
 }
 // Pick with misses but no wrong taps passes as Hard
 export function answerItem(run, state, ok, g) {
-  const it = run.items[run.i], w = it.w, epic = run.epic != null; // a challenge round leaves word records alone, so a miss there cracks nothing
+  const it = run.items[run.i], w = it.w, epic = run.epic != null || !!it.free; // a challenge round leaves word records alone, so a miss there cracks nothing; so does a question an item added for practice
+  const r0 = state.words[w]; if (!it.retry) it.was = { last: r0 ? r0.last : 0, m: !!r0 && isMastered(r0) }; it.had = run.combo; // before this answer
   if (!epic && it.type !== 'realfake' && !it.retry && !run.graded[w]) {
     const r = state.words[w] = state.words[w] || {}, rl = r.rl;
     grade(r, ok, it.type === 'intro' ? 'quickfire' : it.type, run.today, g);
@@ -144,7 +146,7 @@ export function answerItem(run, state, ok, g) {
   if (run.boss && ok && state.words[w].wr) state.words[w].bw = state.words[w].wr; // beaten: only new misses rank it for the boss again
   run.combo = ok ? run.combo + 1 : 0;
   run.pts += ok ? 10 * run.combo : 0;
-  run.answers.push({ w, type: it.type, ok, g });
+  run.answers.push({ w, type: it.type, ok, g }); answered(run, state, it);
   if (epic && !ok && run.again) run.items.push({ w, type: it.type });
   if (epic && ((!ok && run.lives != null && --run.lives < 0) || (run.row && run.combo >= run.row))) run.items.length = run.i + 1; // the round ends here
   if (!ok && it.type !== 'realfake' && !run.retried[w] && !run.boss && !epic) { // missed words come back later in the session, once
@@ -152,31 +154,37 @@ export function answerItem(run, state, ok, g) {
     run.items.splice(Math.min(run.i + 1 + C.RETRY_GAP, run.items.length), 0, { w, type: it.type === 'intro' ? 'quickfire' : it.type === 'root' ? 'gap' : it.type, retry: true });
   }
 }
-export function finish(run, state, data, today) {
+export function finish(run, state, data, today, rnd = Math.random) {
   const n = run.answers.length, correct = run.answers.filter(a => a.ok).length;
   const q0 = shownLevel(state, streak(state, today));
   const day = state.days[today] = state.days[today] || { sessions: 0, answers: 0, correct: 0, xp: 0 };
   const left = n < run.items.length, counts = !left && !run.repair; // the day and the streak need a round played to its end, and never a repair
   if (counts) day.sessions++;
   day.answers += n; day.correct += correct;
-  const st = streak(state, today), xp = sessionXp(run.unpaid ? run.answers.filter(a => !run.unpaid.includes(a.w)) : run.answers, st, run.firstToday && counts), xpBefore = state.xp;
+  const st = streak(state, today), xp = sessionXp(run.unpaid ? run.answers.filter(a => !run.unpaid.includes(a.w)) : paidAnswers(run, state), st, run.firstToday && counts, run.rope), xpBefore = state.xp;
   const boss = run.boss ? { won: correct >= Math.ceil(run.items.length * C.BOSS.winAcc), correct, n: run.items.length } : null;
-  if (boss) state.boss = { wk: weekStart(today), won: boss.won };
+  if (boss) {
+    const wk = weekStart(today), again = state.boss && state.boss.wk === wk && state.boss.won; state.boss = { wk, won: boss.won };
+    if (boss.won && !again && !state.gear.box) state.gear.box = drawBoxes(state, data, today, rnd); // drawn and saved before any is shown
+    boss.boxes = boss.won && !!state.gear.box;
+  }
   xp.boss = boss && boss.won ? C.BOSS.xp : 0; xp.total += xp.boss;
   state.quillBest = Math.max(+state.quillBest || 0, quillLevel(st));
   const q1 = shownLevel(state, st), seals = newSeals(state, data);
   seals.forEach(g => { state.seals[g] = today; });
   xp.seal = seals.length * C.SEAL_XP; xp.total += xp.seal;
+  const mastered = Object.keys(run.graded).filter(w => run.st0[w] !== 'mastered' && isMastered(state.words[w]) && state.words[w].md === today); // a mended word is not new
+  const gear = finishGear(run, state, data, today, { mastered, seals }, rnd); xp.gear = gear.xp; xp.total += gear.xp;
   state.xp += xp.total; day.xp += xp.total;
   const freezes = earnFreezes(state, xpBefore, state.xp);
-  if (!boss && run.epic == null) state.lastAcc = n ? correct / n : null;
+  const own = run.answers.filter((a, i) => !run.items[i].add); // what an item added is not held against the next round
+  if (!boss && run.epic == null) state.lastAcc = own.length ? own.filter(a => a.ok).length / own.length : null;
   const after = levelMap(state, data, today);
   const levelUps = Object.keys(after).filter(g => after[g] > run.before[g]).map(g => ({ gid: g, from: run.before[g], to: after[g] }));
-  const mastered = Object.keys(run.graded).filter(w => run.st0[w] !== 'mastered' && isMastered(state.words[w]) && state.words[w].md === today); // a mended word is not new
   const started = Object.keys(run.graded).filter(w => ['new', 'known'].includes(run.st0[w]));
   // a repair's end screen is about its building: what was mended, what is still broken, in the building's own area
   const did = k => run.items.filter(it => it.bld === k).map(it => it.w), mended = did('mend'), cracked = did('crack');
   const repair = run.repair ? { gid: run.repair, left: repairWords(state, data, run.repair).map(w => w.w) } : null;
   const area = repair ? data.areaOf[run.repair] : curArea(state), opened = updateAreas(state, data, today);
-  return { left, area, repair, mended, cracked, round: run.epic != null, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, started, opened, seals, boss, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
+  return { left, area, repair, mended, cracked, round: run.epic != null, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, started, opened, seals, boss, gear: gear.rows, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
 }

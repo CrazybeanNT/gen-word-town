@@ -13,7 +13,7 @@ export function bossWords(state, data, today) {
   if (out.length < C.BOSS.min) out.push(...seen.filter(w => !out.includes(w) && (shaky(w) || rec(w).wr > 0)).sort((a, b) => shaky(b) - shaky(a) || S(a) - S(b)).slice(0, C.BOSS.size - out.length));
   return out.length >= C.BOSS.min ? out : [];
 }
-export const bossOpen = (state, today) => !state.boss || state.boss.wk !== weekStart(today);
+export const bossOpen = (state, today) => !(state.gear && state.gear.box) && (!state.boss || state.boss.wk !== weekStart(today)); // last week's boxes first
 export function startBoss(state, data, today, rnd = Math.random) {
   const items = shuffle(bossWords(state, data, today), rnd).map(w => ({ w: w.w, type: 'gap' }));
   return Object.assign(startRun(state, data, today, rnd, items), { boss: true });
