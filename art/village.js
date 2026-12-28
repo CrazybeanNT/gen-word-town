@@ -386,19 +386,18 @@ function boat(g, sail) { add(g, DIRT, pg(g, [-12, -3, 12, -3, 8, 3, -8, 3])); ln
 var SIDES = { 'u-': [-1, -1, 0, -1], 'u+': [1, 1, 0, 1], 'v-': [1, -1, 1, -1], 'v+': [-1, 1, 1, 1] };
 function edgeUV(s, t, d) { var S = SIDES[s]; return S[2] ? [t, S[3] * d] : [S[3] * d, t]; } // d along the side's axis, t along its edge
 function uvPx(c, q) { return [c[0] + (q[0] - q[1]) * DX, c[1] + (q[0] + q[1]) * DY]; }
-// a link is an area's own line stroked again over the border road, inside a window cut square to the border: it meets what lies under it exactly,
+// a link is an area's own line stroked again over the border, inside a window cut square to the border: it meets what lies under it exactly,
 // whatever its curve, width or dashes. e: how far inside the border, in plots (negative: beyond it)
-var RIM = 0.067, ROADH = 0.1, SHORE = 0.335; // out from the border: where the road's dirt ends, where its ink ends, where the beach ends
+var ROADH = 0.1, SHORE = 0.335; // out from the border: how far in a verge goes, where the beach ends
 function halfT(w) { return w / 2 / 0.843 / 70.7; } // how far half a stroke reaches along the border it crosses
-function crossing(c, id, s, e, st, d, ml) { // ml: the neighbour's path that this one runs straight into, with no road between (its widths), if any
+function crossing(c, id, s, e, st, d) {
   var L = e.layers, w = L[0][1], hw = halfT(w) + 0.08, all = L.concat(e.flow || []), out = '', n = 0;
-  var IN = ROADH + 0.025; // a window reaches in only as far as the road does, so nothing is drawn twice where it shows
+  var IN = ROADH + 0.025; // a window reaches in only as far as a verge does, so nothing is drawn twice where it shows
   function pt(t, d) { var p = uvPx(c, edgeUV(s, t, 1.25 - d)); return n1(p[0]) + ' ' + n1(p[1]); }
-  function part(e0, e1, layers, both) { // both: the outer end is stepped as well, where it lies on another area's line and not under a road
+  function part(e0, e1, layers) {
     layers.forEach(function (l, j) { // each layer reaches in a little further than the one under it, so no soft edge of a lower one shows through an upper one
       var k = id + '_' + n++, e2 = e1 + j * 0.012;
-      var e3 = e0 - (both ? j * 0.012 : 0);
-      out += '<clipPath id="' + k + '"><path d="M' + [pt(e.t - hw, e3), pt(e.t + hw, e3), pt(e.t + hw, e2), pt(e.t - hw, e2)].join('L') + 'z"/></clipPath>' +
+      out += '<clipPath id="' + k + '"><path d="M' + [pt(e.t - hw, e0), pt(e.t + hw, e0), pt(e.t + hw, e2), pt(e.t - hw, e2)].join('L') + 'z"/></clipPath>' +
         '<path clip-path="url(#' + k + ')" d="' + d + '" stroke="' + l[0] + '" stroke-width="' + l[1] + '"' + (l[2] || '') + '/>';
     });
   }
@@ -408,23 +407,11 @@ function crossing(c, id, s, e, st, d, ml) { // ml: the neighbour's path that thi
     part(-PIER, IN, all); across(-PIER + 0.017);
     [-1, 0, 1].forEach(function (k) { var p = uvPx(c, edgeUV(s, e.t + k * halfT(w - 2), 1.25 + PIER - 0.017)); out += '<path d="M' + n1(p[0]) + ' ' + n1(p[1]) + 'v7"/>'; });
   } else if (st === 'sea' && e.mouth) {
-    var m = e.water === 'lava' ? -0.13 : 0; // a river meets the sea under its bridge; lava runs on over the road, then cools to a crust
+    var m = e.water === 'lava' ? -0.13 : 0; // a river meets the sea under its bridge; lava runs on over the turf, then cools to a crust
     part(m, IN, all); part(-SHORE + 0.025, m, [[INK, w]]); part(e.water === 'lava' ? -SHORE + 0.04 : -SHORE - 0.02, m, [[e.water === 'lava' ? L[1][0] : WATER, w - 4]]); // the crust stops at the shoreline; water opens it
     if (e.water === 'lava') { across(m); var q = uvPx(c, edgeUV(s, e.t, 1.25 + SHORE + 0.035)); out += '<path d="' + CI(n1(q[0] - 6), n1(q[1] - 8), 5) + CI(n1(q[0] + 4), n1(q[1] - 13), 6) + CI(n1(q[0] - 1), n1(q[1] - 21), 4) + '" fill="' + PAPER + '" stroke-width="1.5"/>'; } // and steams
   } else if (e.water) part(0, IN, all); // a liquid runs to the border, where its neighbour's takes over
-  else if (ml && w >= ml.W) part(-0.02, IN, all, 1); // no road here: the wider path is laid a little over the border, so the two leave no seam
-  else if (ml) { // the narrower one widens to meet it
-    var S = SIDES[s], len = Math.min(0.32, Math.max(0.16, (ml.W - w) / 2 / 59.6 * 1.3)), tc = e.t, k, P = e.l || [];
-    for (k = 0; k < P.length - 1; k++) { // where its own line is, that far in
-      var d0 = STEP / 2 - (S[2] ? P[k][1] : P[k][0]) * S[3], d1 = STEP / 2 - (S[2] ? P[k + 1][1] : P[k + 1][0]) * S[3], t0 = S[2] ? P[k][0] : P[k][1], t1 = S[2] ? P[k + 1][0] : P[k + 1][1];
-      if ((d0 - len) * (d1 - len) <= 0 && d0 !== d1) tc = t0 + (t1 - t0) * (len - d0) / (d1 - d0);
-    }
-    [[INK, ml.W, w], [L[1][0], ml.W1, L[1][1]]].forEach(function (q, j) {
-      out += '<path' + (j ? '' : ' id="' + id + '_f"') + ' d="M' + [pt(e.t - halfT(q[1]), 0), pt(e.t + halfT(q[1]), 0), pt(tc + halfT(q[2]), len), pt(tc - halfT(q[2]), len)].join('L') + 'z" fill="' + q[0] + '" stroke="none"/>';
-    });
-    part(0, len + 0.02, all.slice(2));
-  }
-  else part(RIM, IN, all.slice(1)); // dry ground opens onto the road: only the road's inner rim is covered
+  else if (st === 'sea' && e.coast) { part(-0.12, IN, all); across(-0.12); } // over the turf to its jetty
   return out;
 }
 var PIER = 0.6, OPP = { 'u-': 'u+', 'u+': 'u-', 'v-': 'v+', 'v+': 'v-' };
@@ -583,21 +570,62 @@ function digits(t, x, y, fs, k) { // centred on x with its baseline at y there, 
 }
 var FS = 9.5, CAP = 0.7; // the number on a sign: its size, and a digit's height in ems
 // none where a fog cloud in front would cover it; moved: {key: [dx, dy]}
-// neighbours with no road between them: their paths meet and their ground runs together (pairs of area numbers, lower first)
-// the ground of two melded areas along their shared side: a wavy edge with no ink, flat to nothing at the path and at the corners
-function meldEdge(c, s, own, other, gap) {
-  var out = '', sg, t, k, a, b, w, d0 = STEP / 2;
-  function px(t, d) { var p = uvPx(c, edgeUV(s, t, d)); return n1(p[0]) + ' ' + n1(p[1]); }
-  for (sg = -1; sg <= 1; sg += 2) {
-    a = ''; b = '';
-    for (k = 0; k <= 40; k++) {
-      t = gap + (1.1 - gap) * k / 40; w = (0.075 * Math.sin(t * 8.3 + sg) + 0.04 * Math.sin(t * 19 + 2 * sg)) * Math.min(1, (t - gap) / 0.15, (1.1 - t) / 0.15);
-      a += 'L' + px(sg * t, d0 + w); b = 'L' + px(sg * t, d0 + w) + b;
-    }
-    out += '<path d="M' + px(sg * gap, d0 - 0.13) + a + 'L' + px(sg * 1.1, d0 - 0.13) + 'z" fill="' + own + '" stroke="none"/>' +
-      '<path d="M' + px(sg * 1.1, d0 + 0.13) + b + 'L' + px(sg * gap, d0 + 0.13) + 'z" fill="' + other + '" stroke="none"/>';
+// a closed line round corners p (clockwise), off(edge, x, y) px out from each edge, its corners rounded
+function ragged(p, off) {
+  var q = [], n = p.length, m = function (a, b) { return n1((a[0] + b[0]) / 2) + ' ' + n1((a[1] + b[1]) / 2); };
+  function cut(k, d) { // how much of the edges at a corner to leave out: up to where the two lines cross, and a little more
+    var a = p[(k + n - 1) % n], b = p[k % n], c = p[(k + 1) % n], X = b[0] - a[0], Y = b[1] - a[1], Z = c[0] - b[0], W = c[1] - b[1], t = Math.atan2(X * W - Y * Z, X * Z + Y * W);
+    return 9 + 12 * hash(b[0], b[1]) + Math.max(0, -d * Math.tan(t / 2));
   }
-  return out;
+  p.forEach(function (a, k) {
+    var b = p[(k + 1) % n], L = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (b[0] - a[0]) / L, y = (b[1] - a[1]) / L, d = off(k, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2), s0 = cut(k, d), s1 = L - cut(k + 1, d), N = Math.round((s1 - s0) / 12), i;
+    var o = p[(k + n - 1) % n], M = Math.hypot(a[0] - o[0], a[1] - o[1]), X0 = y + (a[1] - o[1]) / M, Y0 = -x - (a[0] - o[0]) / M, R = Math.hypot(X0, Y0);
+    if (d > 0 && (a[0] - o[0]) * y - (a[1] - o[1]) * x > 0) q.push([a[0] + X0 / R * d * 0.8, a[1] + Y0 / R * d * 0.8]); // the tip of a cape
+    for (i = 0; i <= N; i++) { var s = s0 + (s1 - s0) * i / N, X = a[0] + x * s, Y = a[1] + y * s; d = off(k, X, Y); q.push([X + y * d, Y - x * d]); }
+  });
+  return 'M' + m(q[q.length - 1], q[0]) + q.map(function (a, k) { return 'Q' + n1(a[0]) + ' ' + n1(a[1]) + ' ' + m(a, q[(k + 1) % q.length]); }).join('') + 'z';
+}
+// cuts: { side: [t, half width, how far in, laid] }
+function notched(c, cuts) {
+  var out = [], caps = '';
+  ROUND.forEach(function (s, k) {
+    var h = STEP / 2, back = k > 1 ? -1 : 1, q = cuts[s]; out.push(uvPx(c, edgeUV(s, -back * h, h))); if (!q) return;
+    for (var z = -6; z <= 6; z++) out.push(uvPx(c, edgeUV(s, q[0] + back * q[1] * z / 6, h - (q[3] ? q[2] : q[2] + 0.07 * hash(z + 9, c[0])))));
+    out.splice(out.length - 13, 0, uvPx(c, edgeUV(s, q[0] - back * q[1], h))); out.push(uvPx(c, edgeUV(s, q[0] + back * q[1], h)));
+    if (q[3]) caps += 'M' + [-1, 1].map(function (g) { return uvPx(c, edgeUV(s, q[0] + g * (q[1] - 0.12), h - q[2])).map(n1).join(' '); }).join('L');
+  });
+  return { d: 'M' + out.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z', caps: caps ? '<path d="' + caps + '" stroke-linecap="butt"/>' : '' };
+}
+function armAt(l, s, d) { // where a line from the centre out is d from the border
+  for (var i = 1; i < l.length; i++) { var p = l[i - 1], q = l[i], a = edgeIn(p, s), b = edgeIn(q, s); if (b <= d) { var f = (a - d) / (a - b || 1); return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]; } }
+  return l[l.length - 1];
+}
+function edgeIn(p, s) { return STEP / 2 - (SIDES[s][2] ? p[1] : p[0]) * SIDES[s][3]; } // how far inside the border a spot is
+function wornEdges(p, width, k) {
+  var l = [], r = [], n = p.length - 1;
+  p.forEach(function (q, i) {
+    var a = p[Math.max(0, i - 1)], b = p[Math.min(n, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = (b[0] - a[0]) / L, y = (b[1] - a[1]) / L, e = Math.min(1, 0.45 + 0.14 * Math.min(i, n - i));
+    function off(j) { return width * (0.36 + 0.3 * rough(q[0], q[1], j)) * e; }
+    var o = off(k), u = off(k + 4); l.push([q[0] + y * o, q[1] - x * o]); r.push([q[0] - y * u, q[1] + x * u]);
+  });
+  return [l, r];
+}
+function roundD(p) { // a closed line through the middles of p's sides
+  return p.map(function (q, i) { var a = p[(i + p.length - 1) % p.length], e = p[(i + 1) % p.length]; return (i ? '' : 'M' + n1((a[0] + q[0]) / 2) + ' ' + n1((a[1] + q[1]) / 2)) + 'Q' + n1(q[0]) + ' ' + n1(q[1]) + ' ' + n1((q[0] + e[0]) / 2) + ' ' + n1((q[1] + e[1]) / 2); }).join('') + 'z';
+}
+function wornD(p, w, k) { var e = wornEdges(p, w, k); return roundD(e[0].concat(e[1].reverse())); }
+function rough(x, y, k) { x = Math.round(x); y = Math.round(y); return 0.6 * hash(x + k, y) + 0.4 * (0.5 + 0.5 * Math.sin(x / 13 + y / 9 + k)); } // 0 to 1
+var ROUND = ['v-', 'u+', 'v+', 'u-']; // an area's sides, clockwise from its top corner
+function diaPts(c) { var h = STEP / 2; return [[-h, -h], [h, -h], [h, h], [-h, h]].map(function (q) { return uvPx(c, q); }); }
+// an area's own ground: past the turf of the coast, which clips it (map.js), short of its border elsewhere, so grass shows between two areas
+function plot(c, nb) { return ragged(diaPts(c), function (k, x, y) { return nb && nb[ROUND[k]] === 'sea' ? 20 : -3 - 9 * rough(x, y, 5 + k); }); }
+// calm: [x, y, r] where a river or a pier meets the sea
+function coastline(edges, calm) {
+  var loops = [], sand = '', turf = '';
+  while (edges.length) { var l = [edges.pop()], e; while ((e = edges.findIndex(function (q) { return q[0] + '' === l[l.length - 1][1] + ''; })) >= 0) l.push(edges.splice(e, 1)[0]); loops.push(l.map(function (q) { return q[0]; })); }
+  function out(k, x, y) { return calm.some(function (q) { return Math.hypot(x - q[0], y - q[1]) < q[2]; }) ? 17 : 17 - 6 * rough(x, y, 1); }
+  loops.forEach(function (p) { sand += ragged(p, out); turf += ragged(p, function (k, x, y) { return Math.min(10, out(k, x, y) - 3 - 6 * rough(x, y, 2)); }); });
+  return { sand: sand, turf: turf };
 }
 // --- footpaths: from each standing building's door to the nearest of its area's lanes (or stepping stones, or the road round a wet area), in the area's own material.
 // The way is found over a grid of the ground, 20 cells to a plot, each cell looked at only when the search reaches it.
@@ -618,7 +646,7 @@ function curveD(p) {
 // G: the area's ground (ENVS[land].geo): dry lines and yards a path may join, wet ones it keeps off, stepping stones, props, and its path material `foot`
 // roads: which sides have a road; hard / soft: what stands on the ground; builds: [{ id, x, y, doors: [[x, y, dx, dy]] }]
 // -> { svg, ways: [{ id, p: [[x, y]...] }] }
-function footpaths(c, a, G, roads, hard, soft, builds) {
+function footpaths(c, a, G, roads, hard, soft, builds, misty) {
   var N = 25, M = 2 * N + 1, F = G.foot, dry = [], wet = [], W = 5, inks = '', fills = '', ways = [], cells = [null, null], dist = new Float32Array(M * M), from = new Int16Array(M * M), seen = new Int32Array(M * M), runs = 0;
   function sp(u, v) { return [c[0] + (u - v) * DX, c[1] + (u + v) * DY]; }
   function segs(list, into) { list.forEach(function (L) { var p = curvePts(L.p.map(function (q) { return sp(q[0], q[1]); }), L.sharp), k; for (k = 0; k < p.length - 1; k++) into.push([p[k][0], p[k][1], p[k + 1][0] - p[k][0], p[k + 1][1] - p[k][1], L.w / 2, L]); }); }
@@ -689,14 +717,14 @@ function footpaths(c, a, G, roads, hard, soft, builds) {
   builds.forEach(function (b) {
     var best = null, side = null, rim, i;
     if (goal(b.x, b.y, 0) < 3 || near(wet, b.x, b.y) < 3 || G.yards.some(function (h) { return h.wet && yard(h, b.x, b.y) < 3; })) { ways.push({ id: b.id, p: [[b.x, b.y]] }); return; } // it stands on the lane itself, or out on the water's own crossing
-    for (rim = G.rim ? 1 : 0; rim < 2 && !best; rim++) { // the road round the area is a last resort on dry ground, and as good as a lane beside water or lava
+    for (rim = G.rim ? 1 : 0; rim < 2 && !best; rim++) { // the edge of the area is a last resort on dry ground, and as good as a lane beside water or lava
       b.doors.forEach(function (d) { var r = route(d, rim); if (r && (!best || r.len < best.len)) best = r; });
       if (!best || best.len > 60) [[-DX, DY], [DX, DY], [-1, 0], [1, 0]].forEach(function (q) { var r = route([b.x, b.y, q[0], q[1]], rim, 1); if (r && (!side || r.len < side.len)) side = r; });
       if (side && (!best || best.len > 1.6 * side.len + 15)) best = side; // no way from a door, or only a long way round: out from its front or its side, whichever is nearest the lane
     }
     if (!best) return;
     ways.push({ id: b.id, p: best.p.concat([best.e]) });
-    if (best.len < 5) return; // it opens straight onto the lane
+    if (best.len < 5 || best.p.concat([best.e]).some(function (q, i, l) { var o = l[i - 1] || q; return [0, 0.25, 0.5, 0.75].some(function (t) { return misty(q[0] + (o[0] - q[0]) * t, q[1] + (o[1] - q[1]) * t); }); })) return; // it opens straight onto the lane, or would lead off under a cloud
     var open = best.L && best.L.col === F.col && !F.stones ? best.L.ext : 0, end = function (n) { return best.p.concat([[best.e[0] + best.u[0] * n, best.e[1] + best.u[1] * n]]); }, ink = end(1), k;
     if (F.stones) { // stepping stones, the last one short of what they lead to
       var run = 4, d = '';
@@ -837,7 +865,7 @@ function hangOps(b, t) {
 function hamlet(st) {
   function gid(a, k) { var t = typeof AREA_GROUPS !== 'undefined' ? AREA_GROUPS : st.groups; return t ? t[a][k] : ''; }
   var isle = st.isle || 0, done = st.done || 0, open = st.open || AREAS.slice(0, 20 * (isle + 1)).map(function (A, i) { return i; }), cur = st.cur || [0, 0, 0, 0, 0], things = [], plots = [], areas = [], secrets = [], epics = [], rise = [], lift = [], clouds = [], bridge = null, mist = [];
-  var ways = [], env = '', air = '', links = '', css = {}, lit = '', marks = '', road = '', lamps = '', land = '', tuft = '', flowerY = '', flowerP = '', ripple = '', i;
+  var ways = [], env = '', air = '', links = '', css = {}, lit = '', marks = '', shore = [], calm = [], lamps = '', tuft = '', flowerY = '', flowerP = '', ripple = '', i;
   VB = VIEW[isle];
   function thing(x, y, draw, fog) { things.push({ x: x, y: y, draw: draw, fog: fog }); }
   // each side's neighbour: 'sea' (no cell), 'fog' (not open yet) or its land
@@ -846,7 +874,6 @@ function hamlet(st) {
   function across(a, s) { var b = cellAt[[CELLS[a][0] + SIDES[s][0], CELLS[a][1] + SIDES[s][1]]]; return b == null ? -1 : b; }
   function sides(a) { var nb = {}; Object.keys(SIDES).forEach(function (s) { var b = across(a, s); nb[s] = b < 0 ? 'sea' : rankOf(b) > done ? 'fog' : AREAS[b].land; }); return nb; }
   function endsOf(a) { var E = ENVS[AREAS[a].land]; return ends[a] || (ends[a] = E && E.edges ? E.edges(sides(a)) : {}); }
-  // two open neighbours whose dry paths meet at the same place have no road between them: the paths run straight on and the grounds run together
   var meld = {};
   function melded(a, s) {
     var k = a + s, b = across(a, s), r = null; if (k in meld) return meld[k];
@@ -856,12 +883,23 @@ function hamlet(st) {
     }
     return meld[k] = r;
   }
+  function joined(a, s) {
+    var b = across(a, s), dry = function (e) { return !e.water && !e.pier && !e.mouth; }, x, y;
+    if (b < 0 || rankOf(a) > done || rankOf(b) > done) return null;
+    (endsOf(a)[s] || []).filter(dry).forEach(function (e) { (endsOf(b)[OPP[s]] || []).filter(dry).forEach(function (f) { if (Math.abs(e.t - f.t) < 0.02) { x = e; y = f; } }); });
+    return x && { b: b, e: x, f: y };
+  }
   function lvOf(a, k) { var rank = rankOf(a); return st.lv ? st.lv[a][k] : rank < done ? 20 : rank === done ? cur[k] || 0 : 0; }
   AREAS.forEach(function (A, a) {
     if (A.isle !== isle) return; // one island to a drawing
     var rank = open.indexOf(a) < 0 ? 99 : open.indexOf(a), cell = CELLS[a], cu = (cell[0] + cell[1]) / 2 * STEP, cv = (cell[1] - cell[0]) / 2 * STEP, c = gp(cu, cv), h = STEP / 2, sum = 0;
-    var dia = [gp(cu - h, cv - h), gp(cu + h, cv - h), gp(cu + h, cv + h), gp(cu - h, cv + h)], dpath = 'M' + dia.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
-    land += dpath;
+    var dia = diaPts(c);
+    ROUND.forEach(function (s, k) {
+      if (across(a, s) >= 0) return;
+      shore.push([dia[k], dia[(k + 1) % 4]].map(function (p) { return p.map(Math.round); }));
+      var E = ENVS[A.land]; ((E && E.edges && E.edges(sides(a))[s]) || []).forEach(function (e) { if (e.mouth || e.pier) calm.push(uvPx(c, edgeUV(s, e.t, h)).concat(e.layers[0][1] / 2 + 24)); });
+      if (a === BRIDGE.from && s === 'v+' || a === PORT && s === 'v-') calm.push(uvPx(c, edgeUV(s, BRIDGE.t, h)).concat(48)); // the bridge's ends
+    });
     if (rank > done || (rank === done && st.lift)) { // one cloud per area: ink rim first, then the paper, so the puffs merge
       var rim = '', body = '';
       puffs(cu, cv).forEach(function (p) { rim += CI(p[0], p[1], p[2] + 2.5); body += CI(p[0], p[1], p[2]); if (rank > done) clouds.push([p[0], p[1], p[2] + 2.5]); });
@@ -871,15 +909,10 @@ function hamlet(st) {
       areas[a] = { i: a, name: A.name, land: A.land, x: Math.round(c[0]), y: Math.round(c[1]), state: 'fog', words: 0 };
       return;
     }
-    ['v-', 'u+', 'v+', 'u-'].forEach(function (s, k) { // the road runs along each side but a melded one
-      var m = melded(a, s);
-      if (!m) road += 'M' + n1(dia[k][0]) + ' ' + n1(dia[k][1]) + 'L' + n1(dia[(k + 1) % 4][0]) + ' ' + n1(dia[(k + 1) % 4][1]);
-      else if (m.b > a) links += meldEdge(c, s, ENVS[A.land].col, ENVS[AREAS[m.b].land].col, halfT(Math.max(m.W, m.w)) + 0.06);
-    });
-    var E = ENVS[A.land], nb = sides(a), ml = {}; mid[a] = c;
-    Object.keys(SIDES).forEach(function (s) { if (melded(a, s)) ml[s] = melded(a, s); });
+    var E = ENVS[A.land], nb = sides(a), met = {}; mid[a] = c;
+    ROUND.forEach(function (s) { met[s] = joined(a, s); });
     var ship = !!(E && E.ship) && A.plots.some(function (P, k) { return gid(a, k) === E.ship && lvOf(a, k) > 0; }); // a ship calls only once the area's shipyard stands
-    if (E) { env += E.ground(c, a, nb, ship); air += E.air(c, a); E.things(c, thing, nb, ship); css[E.css] = 1; if (E.glow) lamps += E.glow(c, nb); endsOf(a); if (E.links) links += E.links(c, a, nb, ml, ship); }
+    if (E) { env += E.ground(c, a, nb, ship, met); air += E.air(c, a); E.things(c, thing, nb, ship); css[E.css] = 1; if (E.glow) lamps += E.glow(c, nb); endsOf(a); if (E.links) links += E.links(c, a, nb, ship); }
     A.plots.forEach(function (P, k) {
       var o = PLOT[(PLOT_AT[a] || [0, 1, 2, 3, 4])[k]], q = gp(cu + o[0], cv + o[1]), id = a + '-' + k, lv = st.lv ? st.lv[a][k] : rank < done ? 20 : cur[k] || 0, fresh = !!(st.fresh && (st.fresh[id] || (rank === done && st.fresh[k])));
       var isLit = lv > 0 && (st.lit ? !!st.lit[id] : fresh || (rank < done && (a + k) % 3 === 0)), worn = (st.worn && st.worn[id]) || 0;
@@ -899,11 +932,10 @@ function hamlet(st) {
       if (things.length > tk) things[tk].own = plots[plots.length - 1]; else { var rp = plots[plots.length - 1]; rp.rops = rise.slice(r0); rp.girth = girthOf(rp.rops, q[0], q[1]); rp.paint = paintGrid(rise.slice(r0)); rp.risen = 1; rp.holes = rg.holes; rp.boxes = rg.boxes; rp.cyls = rg.cyls; rp.body = rise.slice(r0).filter(function (o) { return typeof o.d === 'string' && SOLID(o.st); }).map(function (o) { return o.d; }).join(''); }
     });
     var EP = EPICS[a], es = st.epics && st.epics[a];
-    if (EP) { // the area's epic stands at the back; until it is won its plot is only a post under the map's "?" tag
+    if (EP) { // the area's epic stands at the back; until it is won its plot has only the map's "?" tag
       var eq = gp(cu + EP.at[0], cv + EP.at[1]), ed = function (g) { EP.draw(g, es === 'dark'); };
-      if (!es) thing(eq[0], eq[1], function (g) { ln(g, [0, 2, 0, -13]); });
-      else if (st.epicRise === a) { var eg = pen(eq[0], eq[1], 1, rise); ed(eg); lit += eg.lit; }
-      else { thing(eq[0], eq[1], ed); things[things.length - 1].part = 'e' + a; }
+      if (es && st.epicRise === a) { var eg = pen(eq[0], eq[1], 1, rise); ed(eg); lit += eg.lit; }
+      else if (es) { thing(eq[0], eq[1], ed); things[things.length - 1].part = 'e' + a; }
       epics.push({ a: a, x: Math.round(eq[0]), y: Math.round(eq[1]), built: !!es, dark: es === 'dark' });
     }
     (LAND[A.land] || LAND.plain).forEach(function (deco, k) {
@@ -939,11 +971,11 @@ function hamlet(st) {
     Object.keys(SIDES).forEach(function (s) {
       var b = across(a, s), S = SIDES[s], all = (ends[a][s] || []).concat(b >= 0 && ends[b] ? ends[b][OPP[s]] || [] : []), t = 0, i;
       var px = Math.round(c[0]) + (S[2] ? -S[3] : S[3]) * 77.5, py = Math.round(c[1]) + S[3] * 42.5, dx = S[2] ? 62 : -62;
-      if (melded(a, s)) { moved[Math.round(px) + ' ' + Math.round(py)] = null; return; } // no road, no lamp post
+      if (melded(a, s)) { moved[Math.round(px) + ' ' + Math.round(py)] = null; return; } // the lane needs no lamp post
       function clear(t) {
         if (bridge && a === PORT && s === 'v-' && Math.abs(t - BRIDGE.t) < 0.4) return false; // the bridge lands here
         return all.every(function (e) { return Math.abs(t - e.t) > (e.stones ? 0.16 : Math.max(halfT(e.layers[0][1]) + 0.1, e.water ? 0.44 : 0)); }) && // a liquid has a bridge, a slab or a gate over it
-          things.every(function (h) { return h.fog || Math.abs(h.x - px - dx * t) > 22 || h.y - py - 34 * t < -11 || h.y - py - 34 * t > 24; }); // nor on or behind a rock, a gate or a tree
+          things.concat(epics).every(function (h) { return h.fog || Math.abs(h.x - px - dx * t) > 22 || h.y - py - 34 * t < -11 || h.y - py - 34 * t > 24; }); // nor on or behind a rock, a gate or a tree
       }
       for (i = 0; i < 44 && !clear(t); i++) t = (i % 2 ? -1 : 1) * 0.04 * (Math.floor(i / 2) + 1);
       if (t) moved[Math.round(Math.round(c[0]) + (S[2] ? -S[3] : S[3]) * 77.5) + ' ' + Math.round(Math.round(c[1]) + S[3] * 42.5)] = [(S[2] ? 62 : -62) * t, 34 * t];
@@ -993,7 +1025,7 @@ function hamlet(st) {
       plots.forEach(function (p, i) { if (p.rops) drawn.push({ own: i, ops: p.rops }); });
       var room = roomGrid(drawn, clouds, lp, air, env);
       secrets.forEach(function (x) { if (!x.found) room.take([[[x.x - 16, x.y - 2], [x.x + 16, x.y - 2], [x.x + 16, x.y + 24], [x.x - 16, x.y + 24]]]); });
-      epics.forEach(function (e) { if (!e.built) for (var ty = e.y - 34; ty <= e.y - 12; ty++) for (var tx = e.x - 11; tx <= e.x + 11; tx++) { var tc = room.at(tx, ty); if (tc >= 0) room.hard[tc] = 1; } }); // the map's "?" tag sits there: signs keep off it where they can
+      epics.forEach(function (e) { if (!e.built) for (var ty = e.y - 18; ty <= e.y + 4; ty++) for (var tx = e.x - 11; tx <= e.x + 11; tx++) { var tc = room.at(tx, ty); if (tc >= 0) room.hard[tc] = 1; } }); // the map's "?" tag sits there: signs keep off it where they can
       placed = {};
       // the middle plot of each area first: it has the least open ground around it
       plots.map(function (p, id) { return id; }).sort(function (a, b) { return ((plots[a].k !== 2) - (plots[b].k !== 2)) || a - b; }).forEach(function (id) {
@@ -1020,26 +1052,106 @@ function hamlet(st) {
       plots.forEach(function (q) { if (q.end > p.end) q.end += o.length; });
     });
   }
+  var worn = trails();
+  function landOf(a, walk) { // an area's ground with its worn lanes where they were laid
+    var E = ENVS[AREAS[a].land]; if (!E || !E.geo) return null;
+    var G = E.geo(sides(a)), c = mid[a], mine = worn.list.filter(function (t) { return t.a === a || t.b === a; });
+    G.dry = G.dry.filter(function (L) { return walk || !L.worn; }).concat(mine.map(function (t) { return { p: t.p.filter(function (q, i) { return i % 3 === 0 || i === t.p.length - 1; }).map(function (q) { var x = (q[0] - c[0]) / DX, y = (q[1] - c[1]) / DY; return [(x + y) / 2, (y - x) / 2]; }), w: 13, verge: 30, col: G.foot.col, ext: 4 }; }));
+    if (G.steps && mine.length) G.rim = false;
+    if (G.steps) G.stones = G.stones.filter(function (p) { var q = uvPx(c, p); return !mine.some(function (t) { return t.p.some(function (z) { return Math.hypot(z[0] - q[0], z[1] - q[1]) < 22; }); }); });
+    return G;
+  }
   // a footpath from each standing building's door to its area's lane, laid on the ground once the buildings and signs are known
   areas.forEach(function (A) {
     var a = A.i, E = ENVS[A.land], c = mid[a]; if (!c || !E || !E.geo) return;
     var all = plots.filter(function (p) { return p.a === a; }), built = all.filter(function (p) { return p.n && p.girth; }), e = epics.filter(function (q) { return q.a === a; })[0], roads = {}; if (!built.length) return;
+    var fog = clouds.filter(function (f) { return Math.abs(f[0] - c[0]) < 170 + f[2] && Math.abs(f[1] - c[1]) < 100 + f[2]; });
     var posts = lp.filter(function (q) { return Math.abs(q[0] - c[0]) < 170 && Math.abs(q[1] - c[1]) < 100; });
     Object.keys(SIDES).forEach(function (s) { roads[s] = !melded(a, s); });
     function hard(x, y) { // nothing may be laid here: under a building, on an empty lot, at a lamp post or where the epic stands
       for (var i = 0; i < all.length; i++) { var p = all[i]; if (p.n ? Math.abs(y - p.y) < p.girth[Math.round((x - p.x) / 3) + 40] - 3 : Math.abs(x - p.x) / DX + Math.abs(y - p.y) / DY < 0.78) return true; }
       return posts.some(function (q) { return Math.abs(x - q[0]) < 5 && Math.abs(y - q[1]) < 4; }) || !!(e && Math.hypot(x - e.x, (y - e.y) / K) < (e.built ? 27 : 9));
     }
-    function soft(x, y) { // behind a building (2) or a hanging sign (1), where it would not be seen: only if there is no other way
-      return built.some(function (p) { return onG(p.paint, x, y); }) ? 2 : built.some(function (p) { var s = p.sign && p.sign.box; return s && x + 3 > s[0] && x - 3 < s[2] && y + 3 > s[1] && y - 3 < s[3]; }) ? 1 : 0;
+    function misty(x, y) { return fog.some(function (f) { return Math.hypot(x - f[0], y - f[1]) < f[2] + 5; }); }
+    function soft(x, y) { // behind a building or under a cloud (2) or a hanging sign (1), where it would not be seen: only if there is no other way
+      return built.some(function (p) { return onG(p.paint, x, y); }) || misty(x, y) ? 2 : built.some(function (p) { var s = p.sign && p.sign.box; return s && x + 3 > s[0] && x - 3 < s[2] && y + 3 > s[1] && y - 3 < s[3]; }) ? 1 : 0;
     }
-    var key = JSON.stringify([a, sides(a), roads, e && [e.x, e.y, e.built], posts, all.map(function (p) { return [p.n, p.n && p.girth.reduce(function (t, g, i) { return t + g * (i + 1); }, 0), p.sign && p.sign.box, p.holes && p.holes.map(function (h) { return h.door && [h.x, h.y]; })]; })]), got = PATHS.get(key);
-    if (got == null) { PATHS.set(key, got = footpaths(c, a, E.geo(sides(a)), roads, hard, soft, built.map(function (p) {
+    var G = landOf(a), key = JSON.stringify([a, G.dry, sides(a), roads, e && [e.x, e.y, e.built], posts, fog, all.map(function (p) { return [p.n, p.n && p.girth.reduce(function (t, g, i) { return t + g * (i + 1); }, 0), p.sign && p.sign.box, p.holes && p.holes.map(function (h) { return h.door && [h.x, h.y]; })]; })]), got = PATHS.get(key);
+    if (got == null) { PATHS.set(key, got = footpaths(c, a, G, roads, hard, soft, built.map(function (p) {
       var d = (p.holes || []).filter(function (h) { return h.door; }).map(function (h) { return [h.x, h.y, h.k ? h.k > 0 ? -DX : DX : 0, DY]; }); // a round tower's door has no slope: straight out
       return { id: p.id, x: p.x, y: p.y, doors: d.length ? d : [[p.x - 6, p.y + 4, -DX, DY], [p.x + 6, p.y + 4, DX, DY]] }; // no door drawn: from the front of its plot
-    }))); if (PATHS.size > 80) PATHS.delete(PATHS.keys().next().value); }
+    }), misty)); if (PATHS.size > 80) PATHS.delete(PATHS.keys().next().value); }
     env += got.svg; got.ways.forEach(function (w) { ways.push(w); });
   });
+  function trails() {
+    var out = [], fills = {}, all = '', shade = '', high = '', bits = '';
+    function yard(c, h, grow) { var q = uvPx(c, h), p = [], i; for (i = 0; i < 26; i++) { var t = i / 26 * 2 * Math.PI, r = 0.98 + 0.14 * hash(i, c[0]); p.push([q[0] + (h[2] + grow) * r * Math.cos(t), q[1] + (h[3] + grow) * r * Math.sin(t)]); } return roundD(p); }
+    function lay(d, as) { all += d; as.forEach(function (a) { fills[a] = (fills[a] || '') + d; }); }
+    // in plots; a worn lane or a footpath whole, any other from where it was cut off
+    function wayOut(e, s) {
+      var l = e.worn || !e.arm ? (e.arm ? [armAt(e.arm, s, 0.85)].concat(e.arm.filter(function (p) { return edgeIn(p, s) < 0.84; })) : e.l.slice().reverse()) : [armAt(e.arm, s, 0.36), armAt(e.arm, s, 0.3)];
+      return l.filter(function (p) { return edgeIn(p, s) > 0.1; });
+    }
+    function wet(p, a, by) { return wets[a].some(function (g) { var L = g[2] * g[2] + g[3] * g[3], t = L ? Math.max(0, Math.min(1, ((p[0] - g[0]) * g[2] + (p[1] - g[1]) * g[3]) / L)) : 0; return Math.hypot(p[0] - g[0] - g[2] * t, p[1] - g[1] - g[3] * t) < g[4] + by; }); }
+    function blocked(p, as) { // is a spot on the way under or against something that stands there
+      return lp.some(function (q) { return Math.abs(p[0] - q[0]) < 9 && Math.abs(p[1] - q[1] - 2) < 7; }) || epics.some(function (q) { return Math.hypot(p[0] - q.x, (p[1] - q.y) / K) < (q.built ? 33 : 13); }) || as.some(function (a) {
+        if (signs[a].some(function (q) { var b = q.sign.box; return p[0] + 5 > b[0] && p[0] - 5 < b[2] && p[1] + 4 > b[1] && p[1] - 4 < b[3]; })) return true;
+        var c = mid[a], G = geos[a], x = (p[0] - c[0]) / DX, y = (p[1] - c[1]) / DY, u = (x + y) / 2, v = (y - x) / 2;
+        return wet(p, a, 6) || G.props.some(function (q) { var du = Math.abs(u - q[0]), dv = Math.abs(v - q[1]); return /^fence/.test(q[2]) ? dv < 0.09 && du < 0.44 && !(q[2] === 'fenceo' && du < 0.05) : !/^(w?gate|slab|plank|bridge)/.test(q[2]) && du * DX + dv * DY < 12; }) ||
+          own[a].some(function (q) { return (q.n && q.girth ? Math.abs(p[1] - q.y) < q.girth[Math.round((p[0] - q.x) / 3) + 40] + 3 : Math.abs(p[0] - q.x) / DX + Math.abs(p[1] - q.y) / DY < 0.8); });
+      });
+    }
+    function side(p, i, o) { var a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [p[i][0] - (b[1] - a[1]) / L * o, p[i][1] + (b[0] - a[0]) / L * o]; }
+    function dressed(p) {
+      var i, h, N = p.length, z, rim = wornEdges(p, 15, 11);
+      for (i = 2; i < N - 5; i += 5 + Math.floor(6 * h)) { h = hash(p[i][0], p[i][1]); z = p.slice(i, i + 4 + Math.floor(5 * h)); if (z.length > 3) high += wornD(z.map(function (q, j) { return side(z, j, (h - 0.5) * 5); }), 5, 23); } // trodden patches
+      for (i = 3; i < N - 7; i += 4 + Math.floor(5 * h)) { h = hash(p[i][1], p[i][0]); bits += curveD(rim[h * 10 % 1 > 0.5 ? 0 : 1].slice(i, i + 3 + Math.floor(3 * h))); } // a broken outline
+    }
+    var geos = {}, wets = {}, own = {}, signs = {}; Object.keys(mid).forEach(function (a) { var E = ENVS[AREAS[a].land]; geos[a] = E && E.geo ? E.geo(sides(+a)) : { props: [] }; wets[a] = []; own[a] = plots.filter(function (q) { return q.a === +a; }); signs[a] = plots.filter(function (q) { return q.sign && Math.abs(q.x - mid[a][0]) < 190 && Math.abs(q.y - mid[a][1]) < 130; });
+      (geos[a].wet || []).forEach(function (L) { var p = curvePts(L.p.map(function (q) { return uvPx(mid[a], q); }), L.sharp), i; for (i = 1; i < p.length; i++) wets[a].push([p[i - 1][0], p[i - 1][1], p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1], L.w / 2]); });
+    });
+    Object.keys(mid).forEach(function (a) {
+      a = +a; if (!geos[a].foot) return;
+      geos[a].worn.forEach(function (h) { lay(yard(mid[a], h, 14), [a]); shade += yard(mid[a], h, 15.5); });
+      ROUND.forEach(function (s, k) {
+        var j = joined(a, s), px = function (o, s) { return function (p) { return uvPx(mid[o], p); }; };
+        if (j && j.b < a) return;
+        var es = j ? [j.e] : across(a, s) >= 0 ? [] : (endsOf(a)[s] || []).filter(function (e) { return e.worn && !e.water; });
+        es.forEach(function (e) {
+          var p = wayOut(e, s).map(px(a)), as = j ? [a, j.b] : [a], n = p.length;
+          p.push(uvPx(mid[a], edgeUV(s, e.t, STEP / 2)));
+          if (j) p = p.concat(wayOut(j.f, OPP[s]).map(px(j.b)).reverse());
+          var q = [], c = curvePts(p), i, L = 0, m, best = null; // evenly spaced, then set winding
+          for (i = 1; i < c.length; i++) { var dx = c[i][0] - c[i - 1][0], dy = c[i][1] - c[i - 1][1], D = Math.hypot(dx, dy); while (L < D) { q.push([c[i - 1][0] + dx * L / D, c[i - 1][1] + dy * L / D, -dy / D, dx / D]); L += 4; } L -= D; }
+          function ashore(z) { return !as.some(function (a) { return wet(z, a, 1); }); }
+          while (q.length && !ashore(q[0])) q.shift(); while (q.length && !ashore(q[q.length - 1])) q.pop(); // up to the bank, no further
+          if (!q.length) return;
+          var W = 10, T = 2 * W + 1, cost = [], from = [], z, o; // the cheapest winding way within 20 px of the line: round what stands there first, then as near as it can to a wave
+          q.forEach(function (z, i) {
+            var wave = 7 * Math.sin(i * 4 / 17 + hash(a, k) * 6) * Math.min(1, i / 5, (q.length - 1 - i) / 5), end = !i || i === q.length - 1;
+            cost.push([]); from.push([]);
+            for (o = 0; o < T; o++) {
+              var x = (o - W) * 2, v = Math.abs(x - wave) + (end ? 3 * Math.abs(x) : 0) + (blocked([z[0] + z[2] * x, z[1] + z[3] * x], as) ? 60 : 0), low = 1e9;
+              if (i) for (m = Math.max(0, o - 1); m <= Math.min(T - 1, o + 1); m++) { var w = cost[i - 1][m] + (m === o ? 0 : 1); if (w < low) { low = w; from[i][o] = m; } }
+              cost[i].push(v + (i ? low : 0));
+            }
+          });
+          o = cost[q.length - 1].indexOf(Math.min.apply(null, cost[q.length - 1])); best = { p: [], hits: 0 };
+          for (i = q.length - 1; i >= 0; i--) { z = q[i]; m = [z[0] + z[2] * (o - W) * 2, z[1] + z[3] * (o - W) * 2]; best.p.unshift(m); o = from[i][o]; }
+          function clash(z) { return blocked(z, as); }
+          while (best.p.length && clash(best.p[0])) best.p.shift(); while (best.p.length && clash(best.p[best.p.length - 1])) best.p.pop();
+          best.hits = best.p.filter(clash).length;
+          if (best.p.length < 4) return;
+          lay(wornD(best.p, 14, 11), as); shade += wornD(best.p, 17, 11);
+          dressed(best.p);
+          out.push({ a: a, b: j ? j.b : -1, p: best.p, hits: best.hits });
+        });
+      });
+    });
+    if (!all) return { svg: '', list: out };
+    return { list: out, svg: Object.keys(fills).map(function (a) { return '<clipPath id="tg' + a + '"><path d="' + plot(mid[a], sides(+a)) + '"/></clipPath>'; }).join('') +
+      '<g stroke="none"><path d="' + shade + '" fill="' + INK + '" fill-opacity=".45"/><path d="' + all + '" fill="#CFA36A"/>' + Object.keys(fills).map(function (a) { return '<path clip-path="url(#tg' + a + ')" d="' + fills[a] + '" fill="' + geos[a].foot.col + '"/>'; }).join('') + '<path d="' + high + '" fill="' + PAPER + '" fill-opacity=".25"/></g><path d="' + nz(bits) + '" stroke-width="1.7"/>' };
+  }
   var flock = [];
   folds.forEach(function (F) {
     var E = ENVS[AREAS[F.a].land], barn = plots.filter(function (p) { return p.a === F.a && p.group === E.fold; })[0];
@@ -1062,7 +1174,7 @@ function hamlet(st) {
   // the walks take a while to work out, so they are left to the caller: run people to its end and folk, env and the empty shapes among ops are filled in. It hands them back too: as st.housed they save working them out again
   function house(out) { town.env = out.css + town.env; town.folk = out.who; out.layers.forEach(function (d, i) { gaps.ops[i].d = d || ''; }); return out; }
   function* settleIn() {
-    var out = yield* folkOut({ turn: st.folk, born: st.born, cap: st.cap, plots: kept, epics: epics, secrets: secrets, clouds: clouds, lp: lp, ways: ways, env: env + links, mid: mid, sides: sides, depth: depth, ys: gaps.ys });
+    var out = yield* folkOut({ turn: st.folk, born: st.born, cap: st.cap, plots: kept, epics: epics, secrets: secrets, clouds: clouds, lp: lp, ways: ways, env: env + links, mid: mid, sides: sides, land: function (a) { return landOf(a, true); }, depth: depth, ys: gaps.ys });
     return out && house(out);
   }
   plots.forEach(function (p) {
@@ -1078,7 +1190,7 @@ function hamlet(st) {
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= 20 * (isle + 1);
   function nz(s) { return s || 'M0 0'; }
-  var town = { env: Object.keys(css).join('') + env, air: air, beside: sides, ground: function () { return folkGround({ env: env + links, mid: mid, sides: sides, plots: [] }); }, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), road: nz(road), links: links, ways: ways, folk: [], people: gaps && settleIn(), posts: lp, land: land, ripple: ripple, clouds: clouds, flock: flock,
+  var town = { env: Object.keys(css).join('') + env, air: air, beside: sides, ground: function () { return folkGround({ env: env + links, mid: mid, sides: sides, land: landOf, plots: [] }); }, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), lamps: nz(lamps), marks: nz(marks), coast: coastline(shore, calm), trails: worn, links: links, ways: ways, folk: [], people: gaps && settleIn(), posts: lp, ripple: ripple, clouds: clouds, flock: flock,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all, isle: isle, vb: VB };
   if (gaps && st.housed) { house(st.housed); town.people = null; }
   return town;

@@ -1,17 +1,17 @@
-import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged, KIT } from './art.js?v=88';
-import { villageState, bridged, curArea, ISLE } from './village.js?v=88';
-import { alive } from './streak.js?v=88';
-import { C } from './constants.js?v=88';
-import { SAD, dust } from './fx.js?v=88';
-import { beach } from './beach.js?v=88';
+import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged, KIT } from './art.js?v=89';
+import { villageState, bridged, curArea, ISLE } from './village.js?v=89';
+import { alive } from './streak.js?v=89';
+import { C } from './constants.js?v=89';
+import { SAD, dust } from './fx.js?v=89';
+import { beach } from './beach.js?v=89';
 // Renders each side of the bridge once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 // The two lie on one map, the far side over the near one, with nothing painted where there is only water: the page's own blue shows there.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';
 // reduced motion: the map's CSS animations (sheep, flowing water, an epic's moving parts, what crosses the bridge) are left out, as an image's own media queries may not see the setting
 export const still = () => !!(globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-const ground = (v, b = beach(v)) => `<path d="${v.land}" stroke-width="40"/>${b.edge}<path d="${v.land}" stroke="${DIRT}" stroke-width="34"/>${b.sand}` +
-  `<path d="${v.land}" fill="${GRASS}" stroke="${GRASS}" stroke-width="12"/>${v.env}<path d="${v.tuft}" stroke="${TREE}"/><path d="${v.flowerY}" fill="${YELLOW}" stroke="none"/>` +
-  `<path d="${v.flowerP}" fill="${PAPER}" stroke="none"/><path d="${v.road}" stroke-width="12"/><path d="${v.road}" stroke="${DIRT}" stroke-width="8"/>${b.small}${v.links}` +
+const ground = (v, b = beach(v)) => `<path d="${v.coast.sand}" stroke-width="6"/>${b.edge}<path d="${v.coast.sand}" fill="${DIRT}" stroke="none"/>${b.sand}` +
+  `<clipPath id="turf"><path d="${v.coast.turf}"/></clipPath><path d="${v.coast.turf}" fill="${GRASS}" stroke="none"/>${v.env}<path d="${v.tuft}" stroke="${TREE}"/><path d="${v.flowerY}" fill="${YELLOW}" stroke="none"/>` +
+  `<path d="${v.flowerP}" fill="${PAPER}" stroke="none"/>${b.small}${v.trails.svg}${v.links}` +
   `<path d="${v.marks}" stroke-dasharray="4 4"/>`;
 const paths = opsSvg;
 // --clock: the sheep's walk keeps to the time of day, so a redraw finds them where they were

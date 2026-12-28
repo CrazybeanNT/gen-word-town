@@ -304,7 +304,7 @@ var ENVS = (function () {
           var cut = (o.cut && o.cut[s]) || (st === 'fog' && o.fogCut && o.fogCut[s]);
           if (cut) arm = trim(arm, cut);
           else {
-            ends[s] = [{ layers: o.layers, flow: FLOW, sharp: o.sharp, t: alongEdge(s, end), water: liquid, mouth: st === 'sea' && o.mouth && !!o.mouth[s], coast: st === 'sea' && o.coast && s in o.coast, pier: st === 'sea' && !!(o.pier && o.pier[s]) }];
+            ends[s] = [{ arm: arm, worn: o.worn, layers: o.layers, flow: FLOW, sharp: o.sharp, t: alongEdge(s, end), water: liquid, mouth: st === 'sea' && o.mouth && !!o.mouth[s], coast: st === 'sea' && o.coast && s in o.coast, pier: st === 'sea' && !!(o.pier && o.pier[s]) }];
             if (ends[s][0].mouth || ends[s][0].pier) far[s] = edgeUV(s, alongEdge(s, end), STEP / 2 + 0.75); // it runs straight on past the beach
           }
         }
@@ -312,7 +312,7 @@ var ENVS = (function () {
       });
       Object.keys(o.spur || {}).forEach(function (s) {
         var q = o.spur[s]; if (closed(nb, s)) return;
-        spurs.push(q); (ends[s] = ends[s] || []).push({ layers: q.layers || o.layers, l: q.p, sharp: q.sharp, t: alongEdge(s, q.p[0]), stones: !!q.stones, water: !!q.water });
+        spurs.push(q); (ends[s] = ends[s] || []).push({ layers: q.layers || o.layers, l: q.p, worn: 1, sharp: q.sharp, t: alongEdge(s, q.p[0]), stones: !!q.stones, water: !!q.water });
       });
       [['u-', 'u+'], ['v-', 'v+']].forEach(function (k) { // opposite arms join into one line, so beads and flow run end to end
         var a = on[k[0]], b = on[k[1]];
@@ -340,22 +340,22 @@ var ENVS = (function () {
       edges: function (nb) { return plan(nb).ends; },
       ship: o.ship, // the building whose standing brings a ship to the pier
       geo: function (nb) { // the ground as a footpath sees it (footpaths, village.js)
-        var P = plan(nb), wetMain = !!liquid || !!o.footWet, G = { dry: [], wet: [], stones: [], yards: [], foot: o.foot || { col: o.layers[1][0] }, rim: wetMain };
+        var P = plan(nb), wetMain = !!liquid || !!o.footWet, G = { dry: [], wet: [], stones: [], yards: [], worn: o.worn ? [o.hub] : [], foot: o.foot || { col: o.layers[1][0] }, rim: wetMain };
         function ln(L) { var w2 = L[2] && !L[2][2] && L[2][1] < L[1][1] ? L[2][1] : L[1][1] - 8; return { w: L[0][1], col: L[1][0], ext: (L[0][1] - L[1][1]) / 2 + Math.max(1, Math.min(4, (L[1][1] - w2) / 2 - 0.5)) }; } // ext: how far in its plain edge reaches
-        function put(into, p, L, sharp) { var q = ln(L); q.p = p; q.sharp = sharp; into.push(q); }
-        P.lines.forEach(function (l) { put(wetMain ? G.wet : G.dry, l, o.walk ? o.layers.slice(o.walk) : o.layers, o.sharp); }); // walk: the first layer a footpath meets, past any trim outside it
+        function put(into, p, L, sharp, worn) { var q = ln(L); q.p = p; q.sharp = sharp; q.worn = worn; into.push(q); } // worn: laid by trails (village.js)
+        P.lines.forEach(function (l) { put(wetMain ? G.wet : G.dry, l, o.walk ? o.layers.slice(o.walk) : o.layers, o.sharp, o.worn); }); // walk: the first layer a footpath meets, past any trim outside it
         P.spurs.forEach(function (q) {
-          if (q.stones) { G.stones = G.stones.concat(q.p); return; }
-          put(q.water ? G.wet : G.dry, q.p, q.layers, q.sharp);
+          if (q.stones) { G.stones = G.stones.concat(q.p); G.steps = 1; return; }
+          put(q.water ? G.wet : G.dry, q.p, q.layers || o.layers, q.sharp, !q.water); if (!q.water) (q.pads || []).forEach(function (h) { G.worn.push(h); });
           (q.pads || []).forEach(function (h) { var y = ln(q.layers); y.h = h; y.wet = !!q.water; G.yards.push(y); });
         });
         if (o.hub && (!o.hub[4] || o.hub[4].r)) { var y = ln(o.layers); y.h = o.hub; y.sq = o.hub[4] && o.hub[4].r; y.wet = wetMain; G.yards.push(y); }
         G.props = (o.props || []).filter(function (p) { var tag = p[3], s = tag && tag.slice(-2); return !(tag && (tag.length === 3) === closed(nb, s)); });
         return G;
       },
-      links: function (c, a, nb, meld, ship) {
+      links: function (c, a, nb, ship) {
         var E = plan(nb).ends, s = '', D = dock(nb, ship);
-        Object.keys(E).forEach(function (k) { E[k].forEach(function (e, i) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm') + i, k, e, nb ? nb[k] : 'land', path(c, e.l, e.sharp), meld && meld[k]); }); });
+        Object.keys(E).forEach(function (k) { E[k].forEach(function (e, i) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm') + i, k, e, nb ? nb[k] : 'land', path(c, e.l, e.sharp)); }); });
         if (D) { // the crates run on along the pier, above it and the road: off its end into the sea, or onto the ship moored there
           var T = D.T, kept = keep(D.l, WALK), end = kept[kept.length - 1], S = SIDES[D.s], tt = S[2] ? end[0] : end[1], len = 0, i;
           var at = function (d) { var q = edgeUV(D.s, tt, STEP / 2 + d); return sp(c, q[0], q[1]); }, xy = function (p, dx, dy) { return n1(p[0] + (dx || 0)) + ' ' + n1(p[1] + (dy || 0)); };
@@ -383,13 +383,14 @@ var ENVS = (function () {
         }
         return s;
       },
-      ground: function (c, a, nb, ship) {
-        var P = plan(nb), dp = diamond(c), s = '<clipPath id="ev' + a + '"><path d="' + dp + '"/></clipPath><g clip-path="url(#ev' + a + ')">', sk = '', i;
-        s += '<path d="' + dp + '" fill="' + o.ground + '" stroke="none"/>';
-        for (i = 0; i < 46; i++) { var q = sp(c, (hash(i, a + 31) - 0.5) * STEP, (hash(a + 37, i) - 0.5) * STEP), r = 1.5 + hash(i, a + 41) * 2; sk += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }
+      ground: function (c, a, nb, ship, met) {
+        var P = plan(nb), cuts = {};
+        Object.keys(P.ends).forEach(function (k) { P.ends[k].forEach(function (e) { if (!e.arm || e.worn || e.water || !nb || nb[k] === 'sea') return; var d = met && met[k] ? 0.3 : 0.05; cuts[k] = [alongEdge(k, armAt(e.arm, k, d)), halfT(o.layers[0][1] - 2) + 0.12, d, o.layers.some(function (l) { return /dash/.test(l[2]); })]; }); });
+        var dp = notched(c, cuts), s = '<clipPath id="ev' + a + '"><path d="' + dp.d + '"/></clipPath><path clip-path="url(#turf)" d="' + plot(c, nb) + '" fill="' + o.ground + '" stroke="none"/><g clip-path="url(#ev' + a + ')">', sk = '', i;
+        for (i = 0; i < 46; i++) { var q = sp(c, (hash(i, a + 31) - 0.5) * 2.1, (hash(a + 37, i) - 0.5) * 2.1), r = 1.5 + hash(i, a + 41) * 2; sk += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }
         s += '<path d="' + sk + '" fill="' + o.speck + '" stroke="none"/>' + mix(c, a, nb, P.ends);
-        var ms = P.lines.map(function (l) { return path(c, l, o.sharp); }), m = ms.join(''), hub = o.hub && (o.hub[4] ? o.hub[4](c) : oval(c, o.hub));
-        var ss = P.spurs.filter(function (q) { return !q.stones; }), n = Math.max.apply(null, [o.layers.length].concat(ss.map(function (q) { return q.layers.length; })));
+        var ms = (o.worn ? [] : P.lines).map(function (l) { return path(c, l, o.sharp); }), m = ms.join(''), hub = o.hub && !o.worn && (o.hub[4] ? o.hub[4](c) : oval(c, o.hub));
+        var ss = P.spurs.filter(function (q) { return q.water; }), n = Math.max.apply(null, [o.layers.length].concat(ss.map(function (q) { return q.layers.length; })));
         ss.forEach(function (q) { if (q.under || (q.water && !liquid)) q.layers.forEach(function (L) { s += stroke(path(c, q.p, q.sharp), L[0], L[1], L[2]); (q.pads || []).forEach(function (h) { s += pad(oval(c, h), L); }); }); }); // water, or a lane of another make, lies under the band, which keeps its outline across it
         for (i = 0; i < n; i++) { // layer by layer, so arms, spurs and yards join with no seams
           ss.forEach(function (q) { var L = q.layers[i]; if (!L || q.under || (q.water && !liquid)) return; s += stroke(path(c, q.p, q.sharp), L[0], L[1], L[2]); (q.pads || []).forEach(function (h) { s += pad(oval(c, h), L); }); });
@@ -398,7 +399,7 @@ var ENVS = (function () {
           if (hub) s += pad(hub, L);
         }
         if (m) FLOW.forEach(function (F) { s += stroke(m, F[0], F[1], F[2]); });
-        P.spurs.forEach(function (q) { if (q.stones) s += '<path d="' + q.p.map(function (p, k) { return oval(c, [p[0], p[1], 6 - (k % 2), 3.4]); }).join('') + '" fill="' + q.stones + '" stroke-width="1.5"/>'; });
+        P.spurs.forEach(function (q) { if (q.stones && !Object.keys(met || {}).some(function (k) { return met[k] && o.spur[k] === q; })) s += '<path d="' + q.p.map(function (p, k) { return oval(c, [p[0], p[1], 6 - (k % 2), 3.4]); }).join('') + '" fill="' + q.stones + '" stroke-width="1.5"/>'; });
         if (o.isle && m) { // the centre building stands on solid ground, rimmed only where it meets the band
           s += '<mask id="ft' + a + '">' + stroke(m, '#fff', o.layers[0][1] + 2) + '</mask>'; // a little wider than the band, so no hairline of its edge is left
           s += '<path d="M' + n1(c[0] - 44) + ' ' + n1(c[1]) + 'a44 24 0 1 0 88 0a44 24 0 1 0 -88 0z" fill="' + o.ground + '" mask="url(#ft' + a + ')"/>';
@@ -413,7 +414,7 @@ var ENVS = (function () {
           }
           for (i = 0; i < k; i++) { t = '" begin="-' + n1((i + 0.5) * o.bead.dur / k) + 's" repeatCount="indefinite" '; s += '<g stroke-width="2">' + B[o.bead.kind](i) + '<animateMotion dur="' + o.bead.dur + t + 'path="' + d + '"/><animate attributeName="opacity" dur="' + o.bead.dur + t + 'values="0;1;1;0" keyTimes="0;0.07;0.93;1"/></g>'; }
         });
-        return s + '</g>';
+        return s + '</g>' + dp.caps;
       },
       air: function () { return ''; },
       flock: o.flock ? function (c, a, clear, shown, ys, more) { return flock(c, a, o.flock, more, o.props, clear, shown, ys); } : null, fold: o.fold,
@@ -459,19 +460,19 @@ var ENVS = (function () {
   return {
     river: RIVER,
     green: make({ ground: GRASS, speck: '#7DBB52', fringe: [TREE, 1], shape: '-', layers: [[INK, 30], ['#CFA36A', 26], ['#DDB884', 12]], hub: [0, 0, 34, 15],
-      spur: { 'v-': { p: [[0, -E], [-0.04, -1.08], [-0.18, -0.88]], layers: FOOT }, 'v+': { p: [[0, E], [0.04, 1.0], [-0.04, 0.72], [0, 0.42]], layers: FOOT } },
+      worn: 1, spur: { 'v-': { p: [[0, -E], [-0.04, -1.08], [-0.18, -0.88]], layers: FOOT }, 'v+': { p: [[0, E], [0.04, 1.0], [-0.04, 0.72], [0, 0.42]], layers: FOOT } },
       flock: 2, fold: 'grex',
       props: [[0.22, 0.62, 'hay'], [-0.26, 0.95, 'tree'], [1.12, -0.6, 'tree'], [0, 1.1, 'fence', 'v+'], [0, 1.1, 'fenceo', '+v+']] }),
     wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']], coast: { 'v+': PAPER }, pier: { 'v+': 1 },
-      spur: { 'u+': { p: [[E, 0], [0.6, 0], [0.15, 0]], under: true, layers: [[INK, 30, BUTT], ['#CFA36A', 26, BUTT], ['#DDB884', 12, BUTT]] } }, // the farm's own path, carried on under the boardwalk, whose edge ends it
+      spur: { 'u+': { p: [[E, 0], [0.85, 0.05], [0.39, 0]], layers: FOOT } }, // up to the boardwalk's edge
       foot: { col: '#D9DEE2', edge: 1, joints: 1 }, ship: 'capere', // pale flagstones on the quay; the shipyard brings the ship
       bead: { kind: 'crate', n: 5, dur: 20 }, props: [[0.8, 0.3, 'crate'], [-0.8, 0, 'barrel'], [-0.52, 0.04, 'bollard'], [-1.06, 0.02, 'crate']] }),
     gorge: make({ foot: { col: '#B9B4AE', edge: 1 }, isle: true, ground: '#D2693F', speck: '#B9552F', layers: [[INK, 44], ['#7A2E2A', 40], ['#A63F2E', 24], ['#D9A066', 6]], fogCut: { 'v-': 1.0 }, fogEnd: ['scree'],
       spur: { 'u-': { p: [[-E, 0], [-1.0, 0.13], [-0.7, 0.11], [-0.45, 0]], layers: STONE_PATH }, 'u+': { p: [[E, 0], [0.7, 0], [0.42, 0]], layers: STONE_PATH, pads: [[0.9, 0, 22, 12]] } },
       props: [[-0.55, -0.2, 'cactus'], [0.55, 0.2, 'redrock']] }),
     forge: make({ foot: { col: '#8A8494', stones: 1 }, moves: true, isle: true, kind: 'lava', ground: '#5E5866', speck: '#4E4856', lines: FORGE, mouth: { 'u-': 'slab' }, layers: [[INK, 40], ['#3A2F33', 36], ['#FF6A1A', 22]], flow: [['#FFD23F', 8, '14 10', 1.6]], glow: true,
-      spur: { 'v-': { p: [[0, -1.15], [-0.01, -1.0], [-0.02, -0.87]], stones: '#8A8494' }, 'u+': { p: [[1.17, 0.16], [1.06, 0.18]], stones: '#8A8494' } },
-      props: [[1.0, 0, 'tap'], [0, 0.76, 'anvil'], [0.22, -0.72, 'brazier'], [0, 1.04, 'crate'], [-0.03, -0.54, 'barrel'], [0.03, 0.5, 'stone']] }),
+      spur: { 'v-': { p: [[0, -1.15], [-0.01, -1.0], [0.02, -0.87], [0.11, -0.66], [0.08, -0.43]], stones: '#8A8494' }, 'u+': { p: [[1.17, 0.16], [1.06, 0.18]], stones: '#8A8494' } },
+      props: [[1.0, 0, 'tap'], [0, 0.76, 'anvil'], [0.29, -0.78, 'brazier'], [0, 1.04, 'crate'], [-0.03, -0.54, 'barrel'], [0.03, 0.5, 'stone']] }),
     cape: make({ moves: true, ground: '#5F7F86', speck: '#53727A', shape: 'star', only: ['u-', 'u+', 'v-', 'v+'], hub: [0, 0, 28, 12], layers: [[INK, 34], ['#FFF1A6', 30]], flow: [[PAPER, 10, '20 20', 2.5]], glow: true,
       props: [[1.13, 0.62, 'rock'], [-0.6, 1.13, 'bigrock'], [0.62, -1.13, 'pine'], [-1.13, -0.58, 'rock'], [-0.98, 1.0, 'rock'], [-0.98, 1.0, 'bird']] }),
     pass: make({ isle: true, ground: '#A9B79B', speck: '#97A688', lines: ZIG, sharp: true, layers: [[INK, 26], ['#FFE6A6', 22]], flow: [[INK, 3.5, '3 9', 4]], fogEnd: ['cairn', 1.02, 0.3], glow: true,

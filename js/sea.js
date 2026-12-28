@@ -1,13 +1,13 @@
-import { SEA, shapes, SIDES, INK, YELLOW } from './art.js?v=88';
-import { C } from './constants.js?v=88';
-import { still } from './map.js?v=88';
-import { SANDS, onSand, lies } from './beach.js?v=88';
-import { play as sound } from './sfx.js?v=88';
+import { SEA, shapes, SIDES, INK, YELLOW } from './art.js?v=89';
+import { C } from './constants.js?v=89';
+import { still } from './map.js?v=89';
+import { SANDS, onSand, lies } from './beach.js?v=89';
+import { play as sound } from './sfx.js?v=89';
 export const TIERS = ['common', 'uncommon', 'rare', 'legendary', 'epic1000', 'epic5000', 'epic10000', 'secret'];
 export const NAMES = { common: 'Common', uncommon: 'Uncommon', rare: 'Rare', legendary: 'Legendary', epic1000: 'Mythic', epic5000: 'Fabled', epic10000: 'Impossible', secret: '???' };
 // each file here must be in SHELL in sw.js too
-const LATE = [() => import('./sea/a.js?v=88'), () => import('./sea/b.js?v=88'), () => import('./sea/c.js?v=88'), () => import('./sea/d.js?v=88'), () => import('./sea/ultra.js?v=88'),
-  () => import('./land/a.js?v=88'), () => import('./land/b.js?v=88'), () => import('./land/c.js?v=88'), () => import('./land/d.js?v=88'), () => import('./land/ultra.js?v=88')];
+const LATE = [() => import('./sea/a.js?v=89'), () => import('./sea/b.js?v=89'), () => import('./sea/c.js?v=89'), () => import('./sea/d.js?v=89'), () => import('./sea/ultra.js?v=89'),
+  () => import('./land/a.js?v=89'), () => import('./land/b.js?v=89'), () => import('./land/c.js?v=89'), () => import('./land/d.js?v=89'), () => import('./land/ultra.js?v=89')];
 export const things = SEA.slice(); // those with on, 'ground' or 'air', are seen on land, the rest at sea
 export const side = land => things.filter(k => !k.on !== land);
 let loading;
@@ -55,7 +55,7 @@ export function taken(halves) {
   return grid = g;
 }
 const HARD = 9999;
-// the open areas for a thing on land. foot: where it can not stand, 2, and would stand in the way, 1: a road, a path, a lane; tall: how far down the map what is drawn there stands, so a thing covers only what is behind it, and HARD where nothing may be covered: signs, tags, fog; sky: where none may fly
+// foot: 2 where a thing on land can not stand, 1 where it would be in the way; tall: HARD where nothing may be covered
 export function ground(halves) {
   if (kept(soil, halves)) return soil;
   const vs = halves.map(h => h.v), foot = board(vs, 2), tall = board(vs, 2), sky = board(vs, 8);
@@ -89,7 +89,7 @@ export function ground(halves) {
     for (const g of Object.values(G.geo)) { g.wet.forEach(seg(2)); g.yards.forEach(q => foot.round(...q, 2)); g.dry.forEach(seg(1)); }
     G.crates.forEach(([x, y, X, Y]) => foot.line([[x, y], [x + X, y + Y]], 10, 2));
     for (const { at, late } of v.flock) for (let t = 0; t < 320; t += 2) { const [x, y] = at(t - late); foot.fill(x - 8, y - 2, x + 8, y + 2); }
-    v.ways.forEach(({ p }) => foot.line(p, 3, 1)); shapes(v.road).forEach(({ p }) => foot.line(p, 5, 1));
+    v.ways.forEach(({ p }) => foot.line(p, 3, 1));
   }
   for (const g of [foot, sky]) { g.free = []; g.on.forEach((n, c) => { if (n < (g === foot ? 2 : 1)) g.free.push(c); }); }
   return soil = { vs, foot, tall, sky };
