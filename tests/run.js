@@ -1662,11 +1662,11 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     one(st, bw[1], false, T + 30);
     assert.strictEqual(one(st, bw[1], true, T + 31).bld, 'mend');
   });
-  test('cracks: a repair counts as the day\'s play; a word practised earlier that day mends but pays no XP, so a miss-and-repair loop earns nothing', () => {
+  test('cracks: a repair does not count as the day\'s round; a word practised earlier that day mends but pays no XP, so a miss-and-repair loop earns nothing', () => {
     const st = store.blank(); masterAll(st, bw); one(st, bw[0], false, T + 30);
     const repair = day => { const run = S.startRepair(st, data, g0, day, seeded(day)); while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; } return S.finish(run, st, data, day); };
     const r0 = repair(T + 30);
-    assert.deepStrictEqual([st.words[bw[0].w].rl, r0.xp.correct, st.days[T + 30].sessions, r0.streak], [0, 0, 1, 1]);
+    assert.deepStrictEqual([st.words[bw[0].w].rl, r0.xp.correct, st.days[T + 30].sessions, r0.streak], [0, 0, 0, 0]);
     Object.assign(st.words[bw[1].w], { rl: 1, gp: 0, md: T }); // broken on an earlier day
     assert.ok(repair(T + 31).xp.correct > 0);
     one(st, bw[1], false, T + 31);
@@ -2251,6 +2251,16 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const calm = store.blank(); masterAll(calm, areaWords(0)); assert.deepStrictEqual(main(calm), ['blue', 'Start · 15 words', '15 to review · 0 new']); // nothing due: a round of words to keep fresh
     playRound(calm, T); calm.areasDone = 0; assert.notStrictEqual(main(calm)[0], 'blue');
     calm.areasDone = 1; assert.deepStrictEqual(main(calm).slice(0, 2), ['blue', 'Pick the next area']); calm.days = {}; assert.strictEqual(main(calm)[1], 'Pick the next area'); // before and after the round
+  });
+  test('one round a day: a repair leaves the day and the streak as they were, and the round after it counts once; days already in a save stay', () => {
+    const st = openAll(store.blank()), gid = data.areas[0][0], ws = data.byGroup[gid]; masterAll(st, areaWords(0), T - 5); st.exported = T; st.days[T - 1] = { sessions: 1 }; // could be a repair from before
+    const broken = () => ws.slice(0, 2).forEach(w => Object.assign(st.words[w.w], { rl: 1, gp: 0, md: T - 5 })), repair = day => { broken(); const run = S.startRepair(st, data, gid, day, seeded(3)); while (run.i < run.items.length) { S.answerItem(run, st, true); run.i++; } return S.finish(run, st, data, day); };
+    const today = day => Q.quillSheet(st, day).includes('Today, not done yet');
+    const r = repair(T); assert.deepStrictEqual([r.streak, r.quill, r.xp.streak, r.xp.correct > 0, r.mended.length, st.words[ws[0].w].rl], [1, null, 0, true, 2, 0]);
+    assert.ok(main(st)[0] === 'blue' && main(st)[1].startsWith('Start') && today(T));
+    const n = playRound(st, T); assert.deepStrictEqual([n.streak, n.xp.streak, st.days[T].sessions, main(st)[1], today(T)], [2, 2, 1, 'Keep going', false]);
+    assert.strictEqual(repair(T).streak, 2); assert.deepStrictEqual([st.days[T].sessions, main(st)[1]], [1, 'Keep going']);
+    repair(T + 1); assert.strictEqual(K.streak(st, T + 2), 0); st.freezes = 1; assert.strictEqual(K.applyFreezes(st, T + 2), 1); assert.strictEqual(K.streak(st, T + 2), 2); // a day of repairs alone is a missed day
   });
   test('one round a day: words being learned come before placement checks across areas, and checks still get the places new words leave', () => {
     const st = store.blank(), early = areaWords(0).slice(0, 30), late = areaWords(3), asked = () => S.plan(st, data, T, seeded(2)).items.filter(it => !['intro', 'realfake'].includes(it.type)).map(it => st.words[it.w].seen ? 'learning' : 'check'), n = k => asked().filter(x => x === k).length;

@@ -156,8 +156,9 @@ export function finish(run, state, data, today) {
   const n = run.answers.length, correct = run.answers.filter(a => a.ok).length;
   const q0 = shownLevel(state, streak(state, today));
   const day = state.days[today] = state.days[today] || { sessions: 0, answers: 0, correct: 0, xp: 0 };
-  day.sessions++; day.answers += n; day.correct += correct;
-  const st = streak(state, today), xp = sessionXp(run.unpaid ? run.answers.filter(a => !run.unpaid.includes(a.w)) : run.answers, st, run.firstToday), xpBefore = state.xp;
+  if (!run.repair) day.sessions++; // a repair is not the day's round
+  day.answers += n; day.correct += correct;
+  const st = streak(state, today), xp = sessionXp(run.unpaid ? run.answers.filter(a => !run.unpaid.includes(a.w)) : run.answers, st, run.firstToday && !run.repair), xpBefore = state.xp;
   const boss = run.boss ? { won: correct >= Math.ceil(run.items.length * C.BOSS.winAcc), correct, n: run.items.length } : null;
   if (boss) state.boss = { wk: weekStart(today), won: boss.won };
   xp.boss = boss && boss.won ? C.BOSS.xp : 0; xp.total += xp.boss;
