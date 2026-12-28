@@ -1,4 +1,4 @@
-import { INK, PAPER, RED, BLUE, YELLOW, shapes, inside } from './art.js?v=93';
+import { INK, PAPER, RED, BLUE, YELLOW, shapes, inside } from './art.js?v=94';
 // The first side's wider beaches. The land's own shore runs 17 px out from its border as a stroke, and these take the same stroke, so sand and outline run on into it with no seam.
 const DIRT = '#E3C084', WET = '#CFA36A', WOOD = '#B98A55', PINK = '#F28CB8', EX = 0.877, EY = 0.481; // EX, EY: one px along an area's edge
 const r1 = n => Math.round(n * 10) / 10;

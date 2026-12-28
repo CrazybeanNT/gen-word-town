@@ -1,8 +1,8 @@
-import { C } from './constants.js?v=93';
-import { status } from './scheduler.js?v=93';
-import { isOpen } from './village.js?v=93';
-import { weekStart } from './days.js?v=93';
-import { startRun, shuffle } from './session.js?v=93';
+import { C } from './constants.js?v=94';
+import { status } from './scheduler.js?v=94';
+import { isOpen } from './village.js?v=94';
+import { weekStart } from './days.js?v=94';
+import { startRun, shuffle } from './session.js?v=94';
 // [] = no boss this week
 export function bossWords(state, data, today) {
   const rec = w => state.words[w.w], S = w => rec(w).f.S, owed = w => (rec(w).wr || 0) - (rec(w).bw || 0); // misses since the boss was last beaten on it

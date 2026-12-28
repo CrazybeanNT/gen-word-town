@@ -1,9 +1,9 @@
-import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged, shapes, KIT } from './art.js?v=93';
-import { villageState, bridged, curArea, ISLE } from './village.js?v=93';
-import { alive } from './streak.js?v=93';
-import { C } from './constants.js?v=93';
-import { SAD, dust } from './fx.js?v=93';
-import { beach } from './beach.js?v=93';
+import { hamlet, opsSvg, INK, PAPER, YELLOW, BLUE, RED, WATER, AREAS, HOME, BNAME, EPICS, BRIDGE, ACTS, staged, shapes, KIT } from './art.js?v=94';
+import { villageState, bridged, curArea, ISLE } from './village.js?v=94';
+import { alive } from './streak.js?v=94';
+import { C } from './constants.js?v=94';
+import { SAD, dust } from './fx.js?v=94';
+import { beach } from './beach.js?v=94';
 // Renders each side of the bridge once per progress state into SVG blob images (cached), so panning and zooming stay smooth.
 // The two lie on one map, the far side over the near one, with nothing painted where there is only water: the page's own blue shows there.
 const GRASS = '#8BCB5E', TREE = '#3D9A50', DIRT = '#E3C084';

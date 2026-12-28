@@ -1,35 +1,35 @@
-import { edge } from './ui.js?v=93';
-import { index, grow } from './data.js?v=93';
-import * as Art from './art.js?v=93';
-import { ISLE, bridged, updateAreas } from './village.js?v=93';
-import { creditFar } from './placement.js?v=93';
-import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=93';
-import { latest, isNewer, applyUpdate, justUpdated, drawUpd } from './update.js?v=93';
-import { dayNum } from './days.js?v=93';
-import { applyFreezes } from './streak.js?v=93';
-import { daily, dress, dressRun, startGame } from './gear.js?v=93';
-import { startRun, startRepair, plan } from './session.js?v=93';
-import { startBoss } from './boss.js?v=93';
-import { startEpic, epicState, readyAreas } from './epic.js?v=93';
-import { play as playAudio, stop as stopAudio } from './audio.js?v=93';
-import { vary } from './fx.js?v=93';
-import { sound, outcome, play as playSound } from './sfx.js?v=93';
-import { stop as stopSea } from './sea.js?v=93';
-import * as town from './screens/town.js?v=93';
-import * as bank from './screens/bank.js?v=93';
-import * as stats from './screens/stats.js?v=93';
-import * as play from './screens/play.js?v=93';
-import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=93';
-import * as collection from './screens/collection.js?v=93';
-import * as sightings from './screens/sightings.js?v=93';
-import * as gear from './screens/gear.js?v=93';
-import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=93';
+import { edge } from './ui.js?v=94';
+import { index, grow } from './data.js?v=94';
+import * as Art from './art.js?v=94';
+import { ISLE, bridged, updateAreas } from './village.js?v=94';
+import { creditFar } from './placement.js?v=94';
+import { load, save, saveRun, loadRun, runFits, deleteSave, undoDelete } from './store.js?v=94';
+import { latest, isNewer, applyUpdate, justUpdated, drawUpd } from './update.js?v=94';
+import { dayNum } from './days.js?v=94';
+import { applyFreezes } from './streak.js?v=94';
+import { daily, dress, dressRun, startGame } from './gear.js?v=94';
+import { startRun, startRepair, plan } from './session.js?v=94';
+import { startBoss } from './boss.js?v=94';
+import { startEpic, epicState, readyAreas } from './epic.js?v=94';
+import { play as playAudio, stop as stopAudio } from './audio.js?v=94';
+import { vary } from './fx.js?v=94';
+import { sound, outcome, play as playSound } from './sfx.js?v=94';
+import { stop as stopSea } from './sea.js?v=94';
+import * as town from './screens/town.js?v=94';
+import * as bank from './screens/bank.js?v=94';
+import * as stats from './screens/stats.js?v=94';
+import * as play from './screens/play.js?v=94';
+import { quillUp, titles, city, unlock, seal, bossEnd, epicEnd } from './screens/reward.js?v=94';
+import * as collection from './screens/collection.js?v=94';
+import * as sightings from './screens/sightings.js?v=94';
+import * as gear from './screens/gear.js?v=94';
+import { intro as placeIntro, test as place, done as placeDone } from './screens/placement.js?v=94';
 
 const SCREENS = { quillUp, town, bank, stats, play, titles, city, unlock, seal, bossEnd, epicEnd, collection, sightings, gear, gearEnd: gear.gearEnd, gearBook: gear.gearBook, boxes: gear.boxes, placeIntro, place, placeDone };
 const app = document.getElementById('app');
 const getJson = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 let far; // the far side's words, families and art: asked for once, shortly before the bridge can be built
-const fetchFar = () => far = far || Promise.all([getJson('data/words-b.json'), getJson('data/groups-b.json'), import('./art2.js?v=93').catch(() => null)]).catch(() => { far = null; });
+const fetchFar = () => far = far || Promise.all([getJson('data/words-b.json'), getJson('data/groups-b.json'), import('./art2.js?v=94').catch(() => null)]).catch(() => { far = null; });
 const BACK = 'wordtown-stats'; // an update started in Stats comes back to Stats
 const idle = () => ctx.screen === 'town' || ctx.screen === 'stats'; // an update reloads the page only here, never during a session
 let freed = () => {}; // tells a downloaded update that one of those screens is open
