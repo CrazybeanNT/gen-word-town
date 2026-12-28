@@ -829,7 +829,7 @@ def('mare', 'dry dock', grow([0.88, 0.96, 1, 1], function (g, T, R, lit) {
 
 ENV.P.lagoonvent = function (g) { add(g, '#2B2730', pg(g, [-7, 1, -3, -7, 3, -7, 7, 1])); add(g, LAVA, el(g, 0, -7, 3, 1.4)); add(g, PAPER, el(g, -1, -13, 3, 3) + el(g, 3, -20, 4, 4)); };
 ENV.P.lagooncoral = function (g) { add(g, '#FF8FA0', pg(g, [-6, 1, -8, -6, -5, -4, -3, -11, 0, -5, 3, -12, 5, -5, 8, -8, 6, 1])); };
-env('lagoon', { moves: true, kind: 'water', ground: '#4A4550', speck: '#38343E', shape: '+',
+env('lagoon', { yard: [0, 0, 34, 23], moves: true, kind: 'water', ground: '#4A4550', speck: '#38343E', shape: '+',
   layers: [[INK, 50], ['#EAD9A6', 46], ['#22BFB4', 38], ['#86E8DA', 14]], flow: [[PAPER, 4, '2 30', 5]], // a pale shore, turquoise shallows, and glints that drift
   pair: 'palm' });
 

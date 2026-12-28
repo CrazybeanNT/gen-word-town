@@ -162,7 +162,7 @@ var HELD = {}, folkInk, folkPic, folkGround, folkOut = (function () {
         if (x < q.b.x0 - 4 || x > q.b.x1 + 4 || y < q.b.y0 - 2 || y > q.b.y1 + 4) return false;
         if (q.fill && (inside(q.p, x, y) || inside(q.p, x, y - 2) || inside(q.p, x - 3, y - 1) || inside(q.p, x + 3, y - 1))) return true;
         if (q.fill) return false;
-        for (i = 0; i < q.p.length - 1; i++) if (q.p[i][1] !== q.p[i + 1][1] || q.p[i][0] !== q.p[i + 1][0]) { d = off([[q.p[i][0], q.p[i][1], q.p[i + 1][0] - q.p[i][0], q.p[i + 1][1] - q.p[i][1], 0]], x, y); if (d < 2.5) return true; }
+        for (i = 0; i < q.p.length - 1; i++) if (q.p[i][1] !== q.p[i + 1][1] || q.p[i][0] !== q.p[i + 1][0]) { d = off([[q.p[i][0], q.p[i][1], q.p[i + 1][0] - q.p[i][0], q.p[i + 1][1] - q.p[i][1], 0]], x, y); if (d < 3.5) return true; } // a villager's width, and what a way drifts from its cells
         return false;
       });
     }

@@ -1029,8 +1029,8 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       for (const A of v.areas) {
         const a = A.i, [cx, cy] = centre(a), plots = v.plots.filter(p => p.a === a), built = plots.filter(p => p.n), ways = v.ways.filter(w => +w.id.split('-')[0] === a);
         const G = Art.ENVS[Art.AREAS[a].land].geo(Object.fromEntries(Object.entries(nbOf(a)).map(([s, b]) => [s, b < 0 ? 'sea' : Art.AREAS[b].land]))), px = q => [cx + (q[0] - q[1]) * 62, cy + (q[0] + q[1]) * 34];
-        const lost = built.filter(p => !ways.some(w => w.id === p.id)); // a full-grown building may fill its corner to the borders, its lane behind it: no more than one, and only then
-        if (lost.length > (name === 'level 20' ? 1 : 0)) bad.add(name + ': no way for ' + lost.map(p => p.id));
+        const lost = built.filter(p => !ways.some(w => w.id === p.id));
+        if (lost.length) bad.add(name + ': no way for ' + lost.map(p => p.id));
         for (const w of ways) {
           const own = plots.find(p => p.id === w.id);
           if (!own || !own.n) { bad.add(name + ': a path before its building at ' + w.id); continue; }
@@ -1054,9 +1054,14 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   });
   const both = await import('../js/art.js?paths'); (await import('../js/art2.js')).install(both);
   test('village centres: every area has a yard round its centre building, its neighbours\' paths lead into it, and nothing loose stands about', () => {
-    for (const isle of [0, 1]) for (const n of [1, 5, 12]) {
+    for (const isle of [0, 1]) for (const n of [1, 5, 12, 15, 20]) {
       const v = both.hamlet({ isle, done: isle ? 39 : 19, open: both.AREAS.map((_, i) => i), lv: both.AREAS.map(() => [n, n, n, n, n]) }), lost = v.plots.filter(p => p.n && !v.ways.some(w => w.id === p.id));
-      assert.ok(lost.length <= isle, 'every building has a way to its yard: ' + lost.map(p => p.id)); // one on the far side backs onto its yard with a channel either side
+      assert.deepStrictEqual(lost.map(p => p.id), [], 'level ' + n + ': every building has a way to its yard');
+      const ink = [...v.trails.svg.matchAll(/(-?[\d.]+)[ ,](-?[\d.]+)/g)].map(m => [+m[1], +m[2]]), len = p => p.reduce((s, q, i) => i ? s + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0, 0);
+      for (const w of v.ways.filter(w => w.p.length > 1 && len(w.p.slice(1)) >= 5)) { // each way the game lists is one it draws, all along
+        assert.ok(w.in, 'level ' + n + ': no path drawn for ' + w.id);
+        for (const [x, y] of w.p.slice(1)) assert.ok(ink.some(q => Math.hypot(q[0] - x, q[1] - y) < 12), 'level ' + n + ': the path of ' + w.id + ' is not where it is listed');
+      }
       for (const { i } of v.areas.filter(Boolean)) {
         const E = both.ENVS[both.AREAS[i].land], G = E.geo(v.beside(i)), hub = G.yards.filter(h => !h.wet && Math.hypot(...h.h.slice(0, 2)) < 0.1);
         assert.strictEqual(hub.length, 1, both.AREAS[i].land + ' has one yard');

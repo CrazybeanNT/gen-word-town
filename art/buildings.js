@@ -639,7 +639,7 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     top(g, -4, T > 2 ? 2 - h : -h, T > 2 ? o : a, T > 2 ? o : a, 0, DIRT); teeth(g, -4, T > 2 ? 2 - h : -h, T > 2 ? o : a, T > 2 ? o : a, 0, PAPER);
     at(g, -4, (T > 2 ? 2 : 0) - h, s, ballista); if (T > 2) lift(g, 4);
     g.q = 1; bolt(g, 16, 16, 12, 5); if (T < 3) bolt(g, 19, 21, 12, 5); g.q = 0; // spare bolts by the door
-    if (T > 1) { butt(g, 32, -3); if (T > 2) disc(g, PAPER, 30.5, -5, 1.6); } // the target downrange, and a hit
+    if (T > 1) { butt(g, 25, 0); if (T > 2) disc(g, PAPER, 23.5, -2, 1.6); } // the target downrange, and a hit
     if (T > 2) pflag(g, -4 - o * 2 + 1, -h - 2, 12, R);
     if (T > 3) { bolt(g, 30, -h - 38, 13, 5.5); ln(g, [22, -h - 36, 28, -h - 38]); ln(g, [20, -h - 32, 27, -h - 35]); }
   });
