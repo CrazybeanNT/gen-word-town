@@ -86,7 +86,7 @@ export const titles = {
       : last ? hero(BLUE, PAPER, 'rank', 'Your title', stamp + `<div style="flex-shrink:0;font-size:17px;line-height:22px;font-weight:800">${every}</div>`)
       : `<div class="card row" style="flex-shrink:0;padding:10px 14px;background:${BLUE};color:${PAPER}">${icon('rank', 30)}<div class="grow"><div class="lbl s" style="color:inherit">Your title</div>${fitTitle(titleName(n), 24, 280)}</div></div>`
         + hero(PAPER, INK, 'lock', 'Your next title', `<div style="flex-shrink:0;max-width:100%">${fitTitle(titleName(n + 1), 44, 300)}</div>${bar(28)}<div style="flex-shrink:0;font-size:26px;line-height:30px;font-weight:800">${togo}</div>`);
-    return `<div class="scr g14"><div class="head" style="flex-shrink:0;gap:4px"><div class="lbl">Session done</div><h1 style="font-size:38px;line-height:42px;font-weight:800">+${fmt(x.total)} XP</h1><div style="font-size:14px;line-height:18px;font-weight:700">${why}</div>${gained.length ? '' : token}</div>
+    return `<div class="scr g14"><div class="head" style="flex-shrink:0;gap:4px"><div class="lbl">${r.left ? 'Left early' : 'Session done'}</div><h1 style="font-size:38px;line-height:42px;font-weight:800">+${fmt(x.total)} XP</h1><div style="font-size:14px;line-height:18px;font-weight:700">${why}</div>${gained.length ? '' : token}</div>
       ${main}
       <div class="pb4"><button class="btn mid" data-act="rtab" data-t="all" style="width:100%">See all titles</button></div>
       <div class="pb4"><button class="btn big blue" data-act="cont">Continue</button></div></div>`;
@@ -145,7 +145,7 @@ export const city = {
     const rows = rp ? row(...plot(rp.gid), r.mended) + (rp.left.length ? row('Still broken', '', rp.left) : '') : built.slice(0, 4).map(x => row(...plot(x.gid), x.words)).join('') + (built.length > 4 ? `<div style="font-size:15px;line-height:20px;font-weight:800">+${built.length - 4} more</div>` : '')
       + (hidden.length ? row('In the fog', '', hidden) : '') + (mended.length ? row('Mended', '', mended) : '') + (cracked.length ? row('Cracked', '', cracked) : ''); // a session that only mended or cracked is not "no new buildings"
     const learning = data.words.filter(w => status(state.words[w.w]) === 'learning').length;
-    return `<div class="scr g14 scroll">${rp ? head('Repair done · Word Town', rp.left.length ? (r.mended.length ? r.mended.length + ' mended' : 'Not mended yet') : 'Mended') : head('Session done · Word Town', '+' + n + ' word' + (n === 1 ? '' : 's'))}
+    return `<div class="scr g14 scroll">${rp ? head('Repair done · Word Town', rp.left.length ? (r.mended.length ? r.mended.length + ' mended' : 'Not mended yet') : 'Mended') : head((r.left ? 'Left early' : 'Session done') + ' · Word Town', '+' + n + ' word' + (n === 1 ? '' : 's'))}
       <div class="card pad" style="display:flex;flex-direction:column;gap:8px">
         <div class="between" style="align-items:center"><div style="font-size:17px;line-height:22px;font-weight:800">${esc(AREAS[a].name)}</div><div class="chip">Area ${state.open.indexOf(a) + 1} of ${total(state, data)}</div></div>
         ${mapBox(s, a, 268, 150, jump, added)}

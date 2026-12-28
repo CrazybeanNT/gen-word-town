@@ -1486,7 +1486,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   });
 
   const Q = await R('quill.js');
-  const playDay = (st, d) => { const run = S.startRun(st, data, d, seeded(d)); S.answerItem(run, st, true); return S.finish(run, st, data, d); };
+  const playDay = (st, d) => { const run = S.startRun(st, data, d, seeded(d)); run.items.length = 1; S.answerItem(run, st, true); return S.finish(run, st, data, d); };
   test('quill: streak to level, from no streak to past day 1000', () => {
     assert.deepStrictEqual([0, 1, 7, 999, 1000, 5000].map(Q.quillLevel), [0, 1, 7, 99, 100, 100]);
     for (let L = 1; L <= 100; L++) { assert.ok(Q.DAY[L] > Q.DAY[L - 1]); assert.strictEqual(Q.quillLevel(Q.DAY[L]), L); assert.strictEqual(Q.quillLevel(Q.DAY[L] - 1), L - 1); }
@@ -2261,6 +2261,19 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const n = playRound(st, T); assert.deepStrictEqual([n.streak, n.xp.streak, st.days[T].sessions, main(st)[1], today(T)], [2, 2, 1, 'Keep going', false]);
     assert.strictEqual(repair(T).streak, 2); assert.deepStrictEqual([st.days[T].sessions, main(st)[1]], [1, 'Keep going']);
     repair(T + 1); assert.strictEqual(K.streak(st, T + 2), 0); st.freezes = 1; assert.strictEqual(K.applyFreezes(st, T + 2), 1); assert.strictEqual(K.streak(st, T + 2), 2); // a day of repairs alone is a missed day
+  });
+  test('one round a day: a round left early keeps its answers and XP but not the day or the streak; one played to its end counts, a lost boss too', () => {
+    const st = store.blank(); st.exported = T; st.days[T - 1] = { sessions: 1 };
+    const leave = n => { const run = S.startRun(st, data, T, seeded(3)); while (run.i < (n || run.items.length - 1)) { S.answerItem(run, st, true); run.i++; } const xp = st.xp; return [S.finish(run, st, data, T), run, st.xp - xp]; };
+    const [r, run, xp] = leave(1); assert.deepStrictEqual([r.left, r.streak, r.quill, r.xp.streak, xp, st.words[run.items[0].w].seen, st.days[T].answers], [true, 1, null, 0, C.XP.correct, 1, 1]);
+    assert.ok(main(st)[0] === 'blue' && main(st)[1].startsWith('Start') && Q.quillSheet(st, T).includes('Today, not done yet'));
+    for (const s of ['titles', 'city']) { const h = Rw[s].render({ state: st, data, today: T, reward: r }); assert.ok(h.includes('Left early') && !h.includes('Session done'), s); }
+    assert.strictEqual(leave(0)[0].left, true); assert.deepStrictEqual([st.days[T].sessions, main(st)[0]], [0, 'blue']); // the last question not answered
+    const full = playRound(st, T); assert.deepStrictEqual([full.left, full.streak, full.xp.streak, st.days[T].sessions, main(st)[0] === 'blue'], [false, 2, 2, 1, false]);
+    leave(1); assert.deepStrictEqual([st.days[T].sessions, K.streak(st, T)], [1, 2]);
+    const b = store.blank(); masterAll(b, areaWords(0), T - 5); areaWords(0).slice(0, C.BOSS.size).forEach(w => { Object.assign(b.words[w.w], { wr: 2, due: T }); });
+    const boss = n => { const run = Bs.startBoss(b, data, T, seeded(2)); while (run.i < (n || run.items.length)) { S.answerItem(run, b, false); run.i++; } return S.finish(run, b, data, T); };
+    boss(1); assert.strictEqual(b.days[T].sessions, 0); assert.deepStrictEqual([boss(0).boss.won, b.days[T].sessions, K.streak(b, T)], [false, 1, 1]);
   });
   test('one round a day: words being learned come before placement checks across areas, and checks still get the places new words leave', () => {
     const st = store.blank(), early = areaWords(0).slice(0, 30), late = areaWords(3), asked = () => S.plan(st, data, T, seeded(2)).items.filter(it => !['intro', 'realfake'].includes(it.type)).map(it => st.words[it.w].seen ? 'learning' : 'check'), n = k => asked().filter(x => x === k).length;

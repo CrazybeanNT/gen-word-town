@@ -156,9 +156,10 @@ export function finish(run, state, data, today) {
   const n = run.answers.length, correct = run.answers.filter(a => a.ok).length;
   const q0 = shownLevel(state, streak(state, today));
   const day = state.days[today] = state.days[today] || { sessions: 0, answers: 0, correct: 0, xp: 0 };
-  if (!run.repair) day.sessions++; // a repair is not the day's round
+  const left = n < run.items.length, counts = !left && !run.repair; // the day and the streak need a round played to its end, and never a repair
+  if (counts) day.sessions++;
   day.answers += n; day.correct += correct;
-  const st = streak(state, today), xp = sessionXp(run.unpaid ? run.answers.filter(a => !run.unpaid.includes(a.w)) : run.answers, st, run.firstToday && !run.repair), xpBefore = state.xp;
+  const st = streak(state, today), xp = sessionXp(run.unpaid ? run.answers.filter(a => !run.unpaid.includes(a.w)) : run.answers, st, run.firstToday && counts), xpBefore = state.xp;
   const boss = run.boss ? { won: correct >= Math.ceil(run.items.length * C.BOSS.winAcc), correct, n: run.items.length } : null;
   if (boss) state.boss = { wk: weekStart(today), won: boss.won };
   xp.boss = boss && boss.won ? C.BOSS.xp : 0; xp.total += xp.boss;
@@ -177,5 +178,5 @@ export function finish(run, state, data, today) {
   const did = k => run.items.filter(it => it.bld === k).map(it => it.w), mended = did('mend'), cracked = did('crack');
   const repair = run.repair ? { gid: run.repair, left: repairWords(state, data, run.repair).map(w => w.w) } : null;
   const area = repair ? data.areaOf[run.repair] : curArea(state), opened = updateAreas(state, data, today);
-  return { area, repair, mended, cracked, round: run.epic != null, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, started, opened, seals, boss, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
+  return { left, area, repair, mended, cracked, round: run.epic != null, xp, xpBefore, xpAfter: state.xp, titleBefore: titleAt(xpBefore), titleAfter: titleAt(state.xp), freezes, correct, n, levelUps, mastered, started, opened, seals, boss, streak: st, quill: q1 > q0 ? { from: q0, to: q1 } : null };
 }
