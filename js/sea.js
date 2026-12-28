@@ -1,13 +1,13 @@
-import { SEA, shapes, SIDES, INK, YELLOW } from './art.js?v=91';
-import { C } from './constants.js?v=91';
-import { still } from './map.js?v=91';
-import { SANDS, onSand, lies } from './beach.js?v=91';
-import { play as sound } from './sfx.js?v=91';
+import { SEA, shapes, SIDES, INK, YELLOW } from './art.js?v=92';
+import { C } from './constants.js?v=92';
+import { still } from './map.js?v=92';
+import { SANDS, onSand, lies } from './beach.js?v=92';
+import { play as sound } from './sfx.js?v=92';
 export const TIERS = ['common', 'uncommon', 'rare', 'legendary', 'epic1000', 'epic5000', 'epic10000', 'secret'];
 export const NAMES = { common: 'Common', uncommon: 'Uncommon', rare: 'Rare', legendary: 'Legendary', epic1000: 'Mythic', epic5000: 'Fabled', epic10000: 'Impossible', secret: '???' };
 // each file here must be in SHELL in sw.js too
-const LATE = [() => import('./sea/a.js?v=91'), () => import('./sea/b.js?v=91'), () => import('./sea/c.js?v=91'), () => import('./sea/d.js?v=91'), () => import('./sea/ultra.js?v=91'),
-  () => import('./land/a.js?v=91'), () => import('./land/b.js?v=91'), () => import('./land/c.js?v=91'), () => import('./land/d.js?v=91'), () => import('./land/ultra.js?v=91')];
+const LATE = [() => import('./sea/a.js?v=92'), () => import('./sea/b.js?v=92'), () => import('./sea/c.js?v=92'), () => import('./sea/d.js?v=92'), () => import('./sea/ultra.js?v=92'),
+  () => import('./land/a.js?v=92'), () => import('./land/b.js?v=92'), () => import('./land/c.js?v=92'), () => import('./land/d.js?v=92'), () => import('./land/ultra.js?v=92')];
 export const things = SEA.slice(); // those with on, 'ground' or 'air', are seen on land, the rest at sea
 export const side = land => things.filter(k => !k.on !== land);
 let loading;
