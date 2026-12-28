@@ -47,7 +47,39 @@ module.exports = async ({ test, R, assert, data, store, seeded, masterAll, openA
     const [c, u, r, l] = C.SEA.odds, top = 100 - c - u - r - l;
     for (let n = 0; n < 32; n++) { const m = 1 + (n & 1 && 0.6) + (n & 2 && 0.8) + (n & 4 && 0.8) + (n & 16 && 0.8), o = G.tilt(C.SEA.odds, m, !!(n & 8)); ok(o[2] + o[3] + top <= 2 * (r + l + top) + 1e-9 && o[2] + o[3] + top < 26); ok(o[3] <= 4.5 + 1e-9 && o[3] + top < 2 * (l + top)); eq(o[1], u); ok(Math.abs(o.reduce((a, b) => a + b) - (100 - top)) < 1e-9 && o[0] > 0); }
     const st = player(['h6', 't3', 'b1', 'p6']); Object.assign(st.gear.day, { done: 1, seal: 1, clean: 1 }); G.kit(st, 't3').left = 20; for (let d = 0; d < 7; d++) st.days[T - d] = { sessions: 1, answers: 10, correct: 9, xp: 1 };
-    ok(G.luck(st, T) > 3); const o = G.look(st, data, T, () => {}).odds; ok(o[2] + o[3] + top < 25.5);
+    eq(G.luck(st, T), 1.7); const o = G.look(st, data, T, () => {}).odds; ok(o[2] + o[3] + top < 25.5);
+  });
+  test('rarity by the hour: at most double too, whatever is worn, from how long each thing is out and the wait after it', () => {
+    const mean = a => a.reduce((x, y) => x + y, 0) / a.length, top = Sea.TIERS.slice(4).map(t => Sea.things.filter(k => k.tier === t).length / C.SEA.each[t]), all = top.reduce((a, b) => a + b), [a, b] = C.SEA.pause;
+    const out = [false, true].map(land => Sea.TIERS.map(t => mean(Sea.things.filter(k => k.tier === t && !!k.on === land).map(k => k.ms / 1000)))), secs = Sea.TIERS.map((t, i) => (out[0][i] + out[1][i]) / 2), flat = mean(Sea.things.map(k => k.ms / 1000));
+    // soon: this many of the waits in an hour cut to 3 seconds; even: every thing out equally long, the stricter sum
+    const hour = (odds, wait, soon, even) => { const s = odds.reduce((x, y) => x + y), p = [...odds.map(o => o / s * (1 - all)), ...top], long = even ? flat : p.reduce((n, x, i) => n + x * secs[i], 0); return p.slice(2).reduce((x, y) => x + y) * (3600 + soon * (wait - 3)) / (long + wait); };
+    for (let n = 0; n < 8; n++) {
+      const st = player([n & 1 && 'h6', n & 2 && 't3', n & 4 && 'p6'].filter(Boolean)); st.gear.day.done = 1; if (n & 4) st.gear.day.seal = 1; if (n & 2) G.kit(st, 't3').left = 20; for (let d = 0; d < 7; d++) st.days[T - d] = { sessions: 1, answers: 10, correct: 9, xp: 1 };
+      const g = G.look(st, data, T, () => {}), wait = (a + b) / 2 * (g.half ? 0.5 : 1); eq(g.half, !!(n & 5));
+      for (const even of [false, true]) ok(hour(g.odds, wait, 14, even) <= 2 * hour(C.SEA.odds, (a + b) / 2, 0, even), n + ' ' + even);
+    }
+  });
+  test('a sighting tapped while another card is open: what it does is done and saved at once, and its card comes when the open one closes', () => {
+    const had = globalThis.document, cards = []; globalThis.document = { querySelectorAll: () => [], getElementById: () => ({ insertAdjacentHTML: (at, s) => cards.push(s) }) };
+    try {
+      for (const id of ['p9', 'p7', 't9', 't1']) {
+        const st = player([id, id[0] === 't' ? 'h12' : 't12']); let saves = 0; const ctx = { state: st, data, today: T, save: () => saves++, toast: () => {} }, k = Sea.things.find(k => k.word && k.tier === 'rare'); play(st); Gs.arrived(ctx);
+        if (id === 'p9') Object.assign(G.kit(st, 'p9'), { id: k.id, n: 2 }); if (id === 'p7') Object.assign(st.gear.day, { letters: k.name[0].toLowerCase() + 'zz', got: '' }); if (id === 't9') st.gear.day.right.push(k.word);
+        Gs.mapAct.gear(ctx, { id: id[0] === 't' ? 'h12' : 't12' }); saves = 0; const open = cards.length; Gs.tapped(ctx, { k }, true, false);
+        ok(saves > 0, id); eq(cards.length, open, id + ': the open card stays'); if (id === 'p9') eq(G.kit(st, 'p9').id, ''); if (id === 'p7') eq(st.gear.day.got, k.name[0].toLowerCase());
+        Gs.mapAct.gclose(ctx); eq(cards.length, open + 1, id + ': then its own'); Gs.mapAct.gclose(ctx); eq(cards.length, open + 1); 
+      }
+    } finally { globalThis.document = had; }
+  });
+  test('a damaged save: whatever is wrong in the equipment, XP stays a number and a round ends', () => {
+    const base = player(['h1', 't10', 'b4', 'p10'], ['h1', 't10', 'b4', 'p10', 'h6']); play(base); const BAD = ['x', '', null, -3, 3.7, NaN, true, {}, [], ['x'], { a: 'x' }, [[1]], 1e300, 999];
+    const spots = (o, at = []) => Object.entries(o).flatMap(([k, v]) => [[...at, k], ...(v && typeof v === 'object' ? spots(v, [...at, k]) : [])]), all = spots(Object.assign(clone(base.gear), { day: { ...clone(base.gear.day), xp: { hat: 1, tool: 1 }, used: { miles: 3, h12: 1 } } })); ok(all.length > 60);
+    for (const [i, at] of all.entries()) for (let j = 0; j < 3; j++) {
+      const s = clone(base); Object.assign(s.gear.day, { xp: { hat: 1, tool: 1 }, used: { miles: 3, h12: 1 } }); const o = at.slice(0, -1).reduce((o, k) => o[k], s.gear), bad = BAD[(i + j * 5) % BAD.length]; o[at[at.length - 1]] = bad;
+      const m = store.migrate(store.parseSave(JSON.stringify(s))), was = m.xp, tag = at.join('.') + ' = ' + JSON.stringify(bad); G.daily(m, data, T); play(m, [], T, { s: 6 }); ok(Number.isSafeInteger(m.xp) && m.xp > was, tag); ok(Object.values(m.gear.day.xp).every(Number.isSafeInteger), tag); Gs.diary(m, data, T);
+    }
+    const s = clone(base); s.gear.day.xp = { tool: 'x' }; s.gear.st.h1.best = 3.7; s.gear.st.p10.ev = 'x'; s.gear.st.p10.ev = { [T]: 'x' }; const m = store.migrate(s); eq([m.gear.day.xp, m.gear.st.h1.best, m.gear.st.p10.ev, m.gear.day.page], [{}, 0, {}, -1]);
   });
   test('weights: inside a tier only, 30 at most', () => {
     const st = player(['h9', 't9', 'b1', 'p11']); Object.assign(st.gear.day, { done: 1, best: 40, page: 2, right: Sea.things.map(k => k.word) }); const w = G.weigher(st); ok(Sea.things.every(k => w(k) <= 30 && w(k) >= 1) && Sea.things.some(k => w(k) === 30));
@@ -121,6 +153,11 @@ module.exports = async ({ test, R, assert, data, store, seeded, masterAll, openA
   item('t10', () => { const st = player(['t10']), r = end(st, fake(st, data.words)); ok(rows(r, 't10').some(x => x.xp === 60)); eq(G.kit(st, 't10').got, ''); eq(rows(r, 't10')[0].xp, 5 * rows(r, 't10')[0].t.split(': ')[1].split(', ').length); });
   item('t11', () => { const a = done(['t11']).st; ok(G.cipher(a, data)); eq([G.spelt(a, T, true), G.spelt(a, T, true)], [15, 0]); const b = done(['t11']).st; G.cipher(b, data); eq([G.spelt(b, T, false), G.spelt(b, T, true)], [0, 5]); });
   item('t12', () => { const st = player(['t12']); ten.slice(0, 3).forEach(w => { st.words[w.w].wr = 5; }); eq(xp(end(st, fake(st, ten)), 't12'), 60); eq(xp(end(st, fake(st, ten)), 't12'), 0); });
+  test('equipment t12: a new week starts with its own list, from the first answer', () => {
+    const st = player(['t12']); Object.assign(G.kit(st, 't12'), { wk: weekStart(T) - 7, ids: ten.map(w => w.w), got: [], paid: 0 }); const run = start(st), s = G.kit(st, 't12'), now = s.ids.slice(); eq([s.wk, now.length, s.got], [weekStart(T), 3, []]);
+    let chips = 0; while (run.i < run.items.length) { const it = run.items[run.i]; S.answerItem(run, st, true); it.ok = true; if (/Caught/.test(Gs.answerNote({ run, state: st }, it))) { chips++; ok(now.includes(it.w)); } run.i++; }
+    eq(S.finish(run, st, data, T, seeded(9)).gear.filter(r => r.id === 't12' && r.s === 'Caught').length, chips);
+  });
   item('b1', () => { const st = done(['b1']).st, m = G.parcels(st, data, T, seeded(4)); const g = i => data.byW[m[i]].group, no = '-'; eq([G.deliver(st, data, T, g(0)).xp, G.deliver(st, data, T, no).xp, G.deliver(st, data, T, g(1)).xp, G.deliver(st, data, T, g(2)).xp], [8, 0, 5, 8]); ok(!G.unused(st, 'b1')); const s2 = done(['b1']).st, m2 = G.parcels(s2, data, T, seeded(4)); eq([0, 1, 2].reduce((n, i) => n + G.deliver(s2, data, T, data.byW[m2[i]].group).xp, 0), 30); });
   item('b2', () => { const st = player(['b2']); end(st, fake(st, ten), { mastered: ten.slice(0, 5).map(w => w.w), seals: [] }); const g = G.look(st, data, T, () => {}), a = g.guest(seeded(3)); eq([a.key, a.group, G.kit(st, 'b2').q.length], ['b2', ten[0].group, 3]); eq(g.guest(seeded(9)).k.id, a.k.id); g.gone('b2'); eq(G.kit(st, 'b2').q.length, 2); });
   item('b3', () => { const st = player(['b3'], ['b3', 'b5', 'b9', 'b7']); for (let d = 0; d < 10; d++) { G.daily(st, data, T + d, seeded(d + 1)); eq(G.worn(st).length, 1); st.gear.day.tries = 0; end2(st, T + d); } G.daily(st, data, T + 10, seeded(3)); const w = G.worn(st).map(x => x.id); eq(w.length, 3); G.daily(st, data, T + 10, seeded(8)); eq(G.worn(st).map(x => x.id), w); });
@@ -142,7 +179,7 @@ module.exports = async ({ test, R, assert, data, store, seeded, masterAll, openA
     const a = go(true), b = go(false); ok(a.run.combo > b.run.combo && a.res.xp.total > b.res.xp.total); eq(a.run.answers[6].ok, false);
     ok(!G.canSave(a.run, { ok: false, type: 'gap' }), 'once a round');
   });
-  item('p6', () => { const st = player(['p6']); end(st, fake(st, ten), { mastered: [], seals: ['x'] }); ok(Math.abs(G.luck(st, T) - 1.8) < 1e-9 && G.look(st, data, T, () => {}).half); G.daily(st, data, T + 1); eq(G.luck(st, T + 1), 1); });
+  item('p6', () => { const st = player(['p6']); end(st, fake(st, ten), { mastered: [], seals: ['x'] }); eq(G.luck(st, T), 1.7); ok(G.look(st, data, T, () => {}).half); G.daily(st, data, T + 1); eq(G.luck(st, T + 1), 1); });
   item('p7', () => { const st = done(['p7']).st, l = st.gear.day.letters; eq(l.length, 3); const k = c => Sea.things.find(k => k.name[0].toLowerCase() === c); eq(G.weigher(st)(k(l[0])), 8); eq([...l].map(c => G.tapped(st, k(c), T).knot || 0), [0, 0, 20]); ok(!G.tapped(st, k(l[0]), T).knot); });
   item('p8', () => { const st = done(['p8']).st; ok(st.gear.day.best > 9); eq([G.skim(st, T), G.skim(st, T)], [Math.min(40, st.gear.day.best), 0]); });
   item('p9', () => { const st = player(['p9']); ok(!G.wish(st, 'epic1000', false, T) && G.wish(st, 'rare', false, T, seeded(3)) && !G.wish(st, 'rare', false, T)); const s = G.kit(st, 'p9'), k = Sea.things.find(k => k.id === s.id); eq(G.weigher(st)(k), 3); end(st, fake(st, ten), { mastered: ten.slice(0, 2).map(w => w.w), seals: [] }); eq(G.weigher(st)(k), 9); s.n = 50; eq(G.weigher(st)(k), 30); ok(G.tapped(st, k, T).wish && !G.wish(st, 'rare', false, T)); });

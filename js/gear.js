@@ -86,6 +86,7 @@ export const begun = (state, data, gid) => isOpen(state, data, gid) && buildingI
 export function dress(state, data, today, items, rnd = Math.random) {
   const on = worn(state), is = id => on.some(w => w.id === id), day = state.gear.day; items = items.map(it => ({ ...it }));
   if (!items.length) return items;
+  if (is('t12')) wantedNow(state, data, today); // a new week's list is up before the first answer
   const inside = (list, add) => add.forEach(it => list.splice(Math.floor(rnd() * list.length), 0, it)); // before the last one
   if (is('b5') && !day.used.b5) {
     const asked = new Set(items.map(it => it.w)), rec = w => state.words[w.w], ok = w => rec(w) && rec(w).seen && rec(w).last !== today && !asked.has(w.w);
@@ -204,7 +205,7 @@ export function finishGear(run, state, data, today, { mastered, seals }, rnd = M
   day.right = uniq([...day.right, ...rightW]); day.miss = uniq([...day.miss, ...F.filter(a => !a.ok && a.it.type !== 'realfake').map(a => a.w)]);
   let c = run.rope || 0; run.answers.forEach(a => { if (a.saved) return; c = a.ok ? c + 1 : 0; day.best = Math.max(day.best, c); });
   if (is('h1')) {
-    const cards = W.slice(-7), up = run.bet != null && setIn(on, 'card') ? 1 : 0, r = Math.min(7, hand(cards) + up), s = kit(state, 'h1'); s.best = Math.max(s.best, r);
+    const cards = W.slice(-7), up = run.bet != null && setIn(on, 'card') ? 1 : 0, r = Math.min(7, hand(cards) + up), s = kit(state, 'h1'); s.best = Math.min(7, Math.max(s.best, r));
     row('h1', HANDS[r][0], 'Best ever: ' + HANDS[s.best][0].toLowerCase(), HANDS[r][1], r > 5, { show: 'hand', x: cards.map(w => [w.w, rootParts(data.groupById[w.group].name).root, w.lvl]) });
   }
   let verse = null;
@@ -297,7 +298,9 @@ export function tilt([c, u, r, l], m = 1, lean = false) {
   const all = (r + l) * Math.min(2, m), L = Math.min(4.5, l * Math.min(2, m) * (lean ? 1.5 : 1));
   return [c - (all - r - l), u, all - L, L];
 }
-export const luck = (state, today) => 1 + (holiday(state, today) ? 0.6 : 0) + (lucky(state) ? 0.8 : 0) + (has(state, 't3') && kit(state, 't3').left > 0 ? 0.8 : 0);
+const half = (state, today) => !!(holiday(state, today) || lucky(state)); // the waits are halved
+// with the waits halved more turn up in an hour, so 1.7 there keeps a Rare or better under twice as often by the hour too
+export const luck = (state, today) => Math.min(half(state, today) ? 1.7 : 2, 1 + (holiday(state, today) ? 0.6 : 0) + (lucky(state) ? 0.8 : 0) + (has(state, 't3') && kit(state, 't3').left > 0 ? 0.8 : 0));
 // what sort of visitor the day brings: its name, then which things, or which side of the shore
 const low = k => k.name.toLowerCase();
 export const PAGES = [['A sea day'], ['A land day'], ['Look up: a day for things that fly', k => k.on === 'air'], ['A day for things with their feet on the ground', k => k.on === 'ground'], ['A day for long names', k => k.name.length >= 18], ['A day for short names', k => k.name.length <= 9],
@@ -314,7 +317,7 @@ const BOAT = { id: 'boat', boat: true, name: '', tier: 'common', ms: 26000, box:
 let passed = {}; // boats that went by untapped, and when
 // what the map asks for as something is due out there; keep: saves
 export function look(state, data, today, keep) {
-  const day = state.gear.day, w = weigher(state), g = { odds: tilt(C.SEA.odds, luck(state, today), !!(day.clean && has(state, 'h3'))), land: land(state), pick: w && heavy(w), half: !!(holiday(state, today) || lucky(state)) };
+  const day = state.gear.day, w = weigher(state), g = { odds: tilt(C.SEA.odds, luck(state, today), !!(day.clean && has(state, 'h3'))), land: land(state), pick: w && heavy(w), half: half(state, today) };
   const one = id => things.find(k => k.id === id);
   g.drew = () => { const s = state.gear.st.t3; if (s && s.left > 0 && has(state, 't3')) { s.left--; keep(); } };
   g.guest = rnd => {

@@ -1,5 +1,5 @@
 // Equipment on screen: the tab, a win's boxes, the end of a round, the books some items keep, and the cards on the map
-import { esc, ic, nav, fit } from '../ui.js?v=91';
+import { esc, ic, nav } from '../ui.js?v=91';
 import { ITEMS, SETS, GROUPS } from '../gear-items.js?v=91';
 import { SERIAL, DIARY, STOPS } from '../gear-words.js?v=91';
 import * as G from '../gear.js?v=91';
@@ -13,7 +13,7 @@ import { soon, things, load, picture } from '../sea.js?v=91';
 import { still, bname, sunTimes } from '../map.js?v=91';
 import { dm } from './stats.js?v=91';
 const INK = '#17153B', p = (d, f, x = '') => `<path d="${d}" fill="${f}" ${x}/>`, sh = d => p(d, INK, 'fill-opacity=".2" stroke="none"');
-const svg = (inner, vb = '0 0 64 64') => `<svg viewBox="${vb}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" style="display:block;width:100%;height:100%">${inner}</svg>`;
+const svg = (inner, vb = '0 0 64 64') => `<svg viewBox="${vb}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" style="display:block;width:100%;height:100%;overflow:visible">${inner}</svg>`;
 // a box on the map's own slant
 const WALLS = p('M6 32l26 14v26L6 58z', '#2A3FDB') + p('M58 32L32 46v26l26-14z', '#2A3FDB') + sh('M58 32L32 46v26l26-14z') + p('M15 37l8 4.3v26L15 63z', '#FFC72C') + p('M49 37l-8 4.3v26L49 63z', '#FFC72C') + sh('M49 37l-8 4.3v26L49 63z');
 const CLOSED = svg(WALLS + p('M3 25l29 15.5v9L3 34z', '#2A3FDB') + p('M61 25L32 40.5v9L61 34z', '#2A3FDB') + sh('M61 25L32 40.5v9L61 34z') + p('M32 9.5L61 25 32 40.5 3 25z', '#4A5DEB')
@@ -65,7 +65,7 @@ export function render(ctx) {
   const { state } = ctx, g = state.gear, own = G.owned(state), on = G.worn(state), sewn = G.stitched(state), locked = g.day.done && Object.keys(g.on).length, sets = Object.keys(SETS).filter(k => g.sets[k]);
   if (ui.p !== ctx.p) Object.assign(ui, { p: ctx.p, group: ctx.p.group || Object.keys(GROUPS).find(s => own.some(id => ITEMS[id].g === s)) || 'hat' });
   const mine = own.filter(id => ITEMS[id].g === ui.group).sort((a, b) => (g.on[ui.group] === b) - (g.on[ui.group] === a) || g.own[b] - g.own[a]), count = s => Object.values(ITEMS).filter(x => x.g === s).length;
-  const slot = s => { const id = g.on[s]; return id ? `<button class="card gslot" data-act="group" data-s="${s}"><div class="row" style="gap:10px;width:100%">${pic(id, 62)}<div class="grow">${T(13, 17, 700, GROUPS[s].toUpperCase(), 'muted')}${T(16, 19, 800, esc(ITEMS[id].name))}</div></div>${sewn.includes(id) ? '<i class="stitch"></i>' : ''}${T(13, 17, 600, esc(ITEMS[id].joke))}</button>`
+  const slot = s => { const id = g.on[s]; return id ? `<button class="card gslot" data-act="group" data-s="${s}"><div class="row" style="gap:10px;width:100%">${pic(id, 46)}<div class="grow">${T(13, 17, 700, GROUPS[s].toUpperCase(), 'muted')}${T(14, 17, 800, esc(ITEMS[id].name))}</div></div>${sewn.includes(id) ? '<i class="stitch"></i>' : ''}${T(13, 17, 600, esc(ITEMS[id].joke))}</button>`
     : `<button class="card gslot none" data-act="group" data-s="${s}">${T(13, 17, 700, GROUPS[s].toUpperCase(), 'muted')}${T(15, 20, 700, own.some(id => ITEMS[id].g === s) ? 'Nothing on' : 'Empty')}</button>`; };
   const item = id => { const w = g.on[ui.group] === id, as = on.filter(x => x.slot === ui.group && x.id !== id && (id === 'b3' || id === 'p2')).map(x => ITEMS[x.id].name); return `<div class="card" style="padding:10px;display:flex;flex-direction:column;gap:8px"><div class="row" style="align-items:flex-start">${pic(id, 64)}<div class="grow" style="display:flex;flex-direction:column;gap:2px">${T(17, 21, 800, esc(ITEMS[id].name))}${lines(id)}${w && as.length ? T(14, 18, 700, 'Today: ' + esc(as.join(' and '))) : ''}</div></div>
       <div class="row" style="justify-content:flex-end;gap:8px">${BOOKS[id] ? btn('book', BOOKS[id], '', ` data-id="${id}"`) : ''}${w ? (g.day.done ? chip('Wearing') : btn('off', 'Take off', '', ` data-s="${ui.group}"`)) : G.canWear(state, id, ctx.today) ? btn('wear', 'Wear', ' blue', ` data-id="${id}"`) : ''}</div></div>`; };
@@ -91,7 +91,7 @@ function again(ctx) { const at = document.querySelector('.scr').scrollTop; ctx.r
 export const storyLine = (state, i, hide) => esc(SERIAL[Math.floor(i / 20)][i % 20 + 1]).replace(/\[([^\]]+)\]/, (s, w) => w === hide || !isMastered(state.words[w]) ? '<span class="smudge" role="img" aria-label="smudged word">▇▇▇▇▇</span>' : `<b style="font-weight:800">${w}</b>`);
 const verse = x => x.l.map(l => T(17, 24, 700, esc(l))).join('');
 const SHOW = {
-  hand: x => `<div class="gcards">${x.map(([w, root, lvl]) => `<div>${T(11, 13, 700, esc(root.split(' · ')[0]))}${T(Math.min(13, fit(w, 13, 74)) > 12 ? 12 : 9.5, 14, 800, esc(w))}${T(11, 13, 700, '●'.repeat(lvl))}</div>`).join('')}</div>`,
+  hand: x => `<div class="gcards">${x.map(([w, root, lvl]) => `<div>${T(11, 13, 700, esc(root.split(' · ')[0]))}${T(10, 14, 800, esc(w))}${T(11, 13, 700, '●'.repeat(lvl))}</div>`).join('')}</div>`,
   poem: x => `<div class="gpoem${x.g ? ' gold' : ''}">${verse(x)}</div>`,
   tray: x => `<div class="gtray">${[...'abcdefghijklmnopqrstuvwxyz'].map(c => `<i class="${x.includes(c) ? 'in' : ''}${G.HARD_LETTERS.includes(c) ? ' gem' : ''}">${c.toUpperCase()}</i>`).join('')}</div>`,
   news: x => x ? `<div class="gpoem">${verse(x)}</div>` : ''
@@ -139,7 +139,8 @@ export const gearBook = {
 export const names = state => (state.gear.st.t8 || {}).names || {};
 
 // ---- cards on the map: one at a time, no timer; the village drawn again closes it, and nothing is spent until it is answered
-let P = null;
+let P = null, held = null; // held: a sighting's card, waiting for the open one to close
+const close = ctx => { shut(); refresh(ctx); const show = held; held = null; if (show) show(); };
 const shut = () => { if (P && P.id === 'p14') stop(); P = null; document.querySelectorAll('.gcard').forEach(e => e.remove()); };
 function pop(id, title, body, low) {
   document.querySelectorAll('.gcard').forEach(e => e.remove());
@@ -195,7 +196,7 @@ const OPEN = {
   p3: ctx => { P.q = G.smudge(ctx.state, ctx.data, ctx.today); pop('p3', 'A word has smudged', T(16, 22, 600, esc(P.q.line).replace(/\[[^\]]+\]/, '<span class="smudge">▇▇▇▇▇</span>')) + `<div class="grid2" style="gap:10px">${P.q.opts.map((o, i) => opt(o.w, i)).join('')}</div>`); }
 };
 function listen(ctx) {
-  const w = P.ws[P.i], q = P; if (!w) { const was = ctx.state.xp, xp = G.shellDone(ctx.state, ctx.today); ctx.save(); soon(); shut(); paid(ctx, was, xp); return refresh(ctx); }
+  const w = P.ws[P.i], q = P; if (!w) { const was = ctx.state.xp, xp = G.shellDone(ctx.state, ctx.today); ctx.save(); soon(); paid(ctx, was, xp); return close(ctx); }
   pop('p14', `${P.i + 1} of ${P.ws.length}`, T(24, 30, 800, esc(w)) + T(15, 21, 600, '“' + esc(ctx.data.byW[w].ex) + '”'));
   play(w, false, w, () => { if (P === q) play(w, true, ctx.data.byW[w].ex, () => { if (P === q && document.querySelector('.gcard')) { P.i++; listen(ctx); } }); });
 }
@@ -209,17 +210,17 @@ const PICK = {
   h8: (ctx, v) => { const x = P.f, ok = x[v].fib, was = ctx.state.xp, bad = x.find(q => q.fib); end(ctx, 'h8', ok, 'Which one is wrong?', G.fibDone(ctx.state, ctx.today, ok), was, means(ctx, bad.w)); },
   t11: (ctx, v) => { if (v === 'undo') { P.at.pop(); return spell(ctx); } if (v !== 'check') { if (!P.full) P.at.push(+v); return spell(ctx); }
     const ok = P.made === P.w, was = ctx.state.xp, w = P.w, xp = G.spelt(ctx.state, ctx.today, ok); if (ok) return end(ctx, 't11', true, 'Spelt it', xp, was, means(ctx, w)); ctx.save(); sound('wrong'); P.at = []; spell(ctx); ctx.toast('Not quite · try again'); },
-  p1: (ctx, v) => { G.launch(ctx.state, ctx.data, ctx.today, v); ctx.save(); sound('plop'); shut(); ctx.toast('Off it goes'); refresh(ctx); },
+  p1: (ctx, v) => { G.launch(ctx.state, ctx.data, ctx.today, v); ctx.save(); sound('plop'); ctx.toast('Off it goes'); close(ctx); },
   p3: (ctx, v) => { const ok = P.q.opts[v].ok, w = P.q.w, was = ctx.state.xp; end(ctx, 'p3', ok, 'A word had smudged', G.smudgeDone(ctx.state, ctx.today, ok), was, means(ctx, w)); },
   t1: (ctx, v) => { const q = P.q, ok = (v === '1') === q.same, was = ctx.state.xp; ctx.state.gear.day.asks++; if (ok) soon(); end(ctx, 't1', ok, 'Ticket, please', ok ? G.payNow(ctx.state, ctx.today, 't1', 1) : 0, was, ok ? '' : means(ctx, q.w)); },
   boat: (ctx, v) => { const ok = P.o[v].ok, w = P.w, was = ctx.state.xp; end(ctx, 'p1', ok, 'Home again', G.boatHome(ctx.state, ctx.today, w, ok), was, means(ctx, w) + (ok ? '' : T(14, 18, 600, 'It sails again for three days', 'muted'))); },
-  t8: (ctx, v) => { const el = document.querySelector('.gcard input'), s = (el ? el.value : '').trim().slice(0, 24), n = G.kit(ctx.state, 't8').names; if (s) n[P.gid] = s; else delete n[P.gid]; ctx.save(); shut(); refresh(ctx); }
+  t8: (ctx, v) => { const el = document.querySelector('.gcard input'), s = (el ? el.value : '').trim().slice(0, 24), n = G.kit(ctx.state, 't8').names; if (s) n[P.gid] = s; else delete n[P.gid]; ctx.save(); close(ctx); }
 };
 // what town.js answers for the cards; the building card's two buttons as well
 export const mapAct = {
   gear: (ctx, d) => { shut(); P = { id: d.id }; OPEN[d.id](ctx); },
   gpick: (ctx, d) => { if (P && PICK[P.id]) PICK[P.id](ctx, d.v); },
-  gclose: ctx => { shut(); refresh(ctx); },
+  gclose: close,
   gboxes: ctx => ctx.go('boxes', { then: 'town' }),
   gpet: (ctx, d, el) => { el.classList.remove('hop'); el.getBoundingClientRect(); el.classList.add('hop'); sound('poof'); },
   gcall: (ctx, d) => { ctx.state.gear.day.call = ctx.state.gear.day.call === d.g ? '' : d.g; ctx.save(); refresh(ctx); },
@@ -238,7 +239,7 @@ export function door(ctx, gid, show) {
 export function tapped(ctx, hit, fresh, first) {
   const { state, data, today } = ctx, k = hit.k;
   if (k.boat) { shut(); P = { id: 'boat', w: k.word, o: G.four(data.byW[k.word], data) }; hit.spotted = true; pop('p1', `What does “${k.word}” mean?`, P.o.map((o, i) => opt(o.m, i)).join('')); return true; }
-  if (!fresh || P && P.id !== 'end' && P.id !== 't1' && P.id !== 't5') return false;
+  if (!fresh) return false;
   const was = state.xp, r = G.tapped(state, k, today), q = G.ticket(state, data, today), ok = G.safe(state, data, today), talk = G.has(state, 't4') && data.words.filter(w => ok(w.w)); let body = '';
   if (r.heard) body += T(15, 20, 700, `Heard you say “${esc(r.heard)}”`);
   if (r.letter) body += T(15, 20, 700, `That is your ${r.letter.toUpperCase()}`); if (r.knot != null) body += T(15, 20, 800, 'All three letters: a knot');
@@ -246,13 +247,15 @@ export function tapped(ctx, hit, fresh, first) {
   if (talk && talk.length) body += T(16, 22, 600, '“' + esc(talk[Math.floor(Math.random() * talk.length)].ex) + '”');
   if (q) body += T(16, 22, 700, `Does “${esc(q.w)}” mean “${esc(q.m)}”?`) + `<div class="grid2">${btn('gpick', 'No', '', ' data-v="0"')}${btn('gpick', 'Yes', ' blue', ' data-v="1"')}</div>`;
   ctx.save(); paid(ctx, was, r.knot || 0); if (!body) return false;
-  shut(); P = { id: q ? 't1' : 'end', q }; pop(q ? 't1' : r.wish ? 'p9' : r.letter || r.knot != null ? 'p7' : talk && talk.length ? 't4' : 't9', q ? 'Ticket, please' : k.tier === 'secret' ? 'Someone' : k.name, body, first); return false;
+  const show = () => { shut(); P = { id: q ? 't1' : 'end', q }; pop(q ? 't1' : r.wish ? 'p9' : r.letter || r.knot != null ? 'p7' : talk && talk.length ? 't4' : 't9', q ? 'Ticket, please' : k.tier === 'secret' ? 'Someone' : k.name, body, first); };
+  if (P && !['end', 't1', 't5'].includes(P.id)) held = show; else show(); // what it does is done by now: only its card waits
+  return false;
 }
 export function sheepTalk(ctx) { if (!G.has(ctx.state, 't4')) return; const d = ctx.state.gear.day, ws = [...d.miss, ...d.right].filter(w => ctx.data.byW[w]); if (!ws.length) return; const w = ws[Math.floor(Math.random() * ws.length)]; prefetch(w); setTimeout(() => { if (ctx.screen === 'town') play(w, false, w); }, 650); }
 // called back from the book: it crosses, and its fact goes with it
 let called = null;
 export function callBack(ctx, id) { const r = G.whistle(ctx.state, id, ctx.today); if (!r) return false; ctx.save(); called = { id, r }; return true; }
-export function arrived(ctx) { P = null; if (!called) return; const k = things.find(k => k.id === called.id), r = called.r; called = null; if (!k) return; P = { id: 't5' }; pop('t5', k.tier === 'secret' ? 'Someone' : k.name, T(15, 20, 600, esc(k.fact)) + (r.letter ? T(15, 20, 700, `That is your ${r.letter.toUpperCase()}`) : r.knot != null ? T(15, 20, 800, 'All three letters: a knot') : '')); if (r.knot) paid(ctx, ctx.state.xp - r.knot, r.knot); }
+export function arrived(ctx) { P = held = null; if (!called) return; const k = things.find(k => k.id === called.id), r = called.r; called = null; if (!k) return; P = { id: 't5' }; pop('t5', k.tier === 'secret' ? 'Someone' : k.name, T(15, 20, 600, esc(k.fact)) + (r.letter ? T(15, 20, 700, `That is your ${r.letter.toUpperCase()}`) : r.knot != null ? T(15, 20, 800, 'All three letters: a knot') : '')); if (r.knot) paid(ctx, ctx.state.xp - r.knot, r.knot); }
 // a stone over the water: rings along a line, one a bounce
 export function skimAt(ctx, x, y, k) {
   const n = G.skim(ctx.state, ctx.today); if (!n) return ''; ctx.save(); if (n >= 10) soon(); sound('skim'); ctx.toast(`${n} bounce${n === 1 ? '' : 's'} · record ${G.kit(ctx.state, 'p8').best}`);

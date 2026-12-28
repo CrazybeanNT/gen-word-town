@@ -23,12 +23,13 @@ const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
 const isNum = Number.isFinite, isStr = (x, n = 60) => typeof x === 'string' && x.length <= n, isStrs = x => Array.isArray(x) && x.every(y => isStr(y, 120));
 // lists of more than plain words, and how long a list may be
 const ROW = { poems: x => isObj(x) && isNum(x.d) && isStrs(x.l) && x.l.length === 3, q: x => isObj(x) && isStr(x.g) && isStr(x.id), at: x => isObj(x) && isStr(x.w) && isNum(x.d) }, MOST = { poems: 50, at: 8, pets: 400, got: 700, ids: 400 };
-// a part that is not what it should be starts again; the rest is kept
+// a part that is not what it should be starts again; the rest is kept. Counts are whole numbers: text or a fraction in one would reach the XP, or stop a round from ending
+const isCount = x => Number.isSafeInteger(x) && x >= 0, VALUE = { names: x => isStr(x, 1e4), w: x => isStr(x), ev: isStrs };
 function repaired(got, like, key) {
-  if (typeof like === 'number') return isNum(got) ? got : like;
+  if (typeof like === 'number') return isCount(got) || key === 'page' && got === -1 ? got : like;
   if (typeof like === 'string') return isStr(got) ? got : like;
   if (Array.isArray(like)) return Array.isArray(got) ? got.filter(ROW[key] || (x => isStr(x))).slice(-(MOST[key] || 100)) : [];
-  const out = {}; if (isObj(got)) for (const [k, v] of Object.entries(got)) if (isNum(v) || isStr(v) || (key === 'used' || key === 'ev') && isStrs(v)) out[k] = key === 'names' ? String(v).slice(0, 24) : v;
+  const out = {}; if (isObj(got)) for (const [k, v] of Object.entries(got)) if ((VALUE[key] || isCount)(v)) out[k] = key === 'names' ? v.slice(0, 24) : v;
   return out;
 }
 const fields = (got, like) => { const out = isObj(got) ? { ...got } : {}; for (const k in like) out[k] = repaired(out[k], like[k], k); return out; };
