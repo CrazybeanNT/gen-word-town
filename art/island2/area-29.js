@@ -99,7 +99,7 @@ env('ridge', { ground: '#A6D99B', speck: '#C3E8B6', shape: '+', arms: ['u-', 'u+
   foot: { col: '#CFCAC3' }, bead: { kind: 'person', n: 3, dur: 34 },
   pair: 'pennant' });
 
-epic(29, 'The Sword in the Stone', 'Whoever is able to draw it is lord of the house, the law and the city', EK.AT_R, function (g, c, dark, id) {
+epic(29, 'The Sword in the Stone', 'Whoever is able to draw it is lord of the house, the law and the city', function (g, c, dark, id) {
   var STEEL = '#DDE3EA', ROCK = '#9A948C', i, d = '';
   add(g, c(ROCK), pg(g, [-46, 6, -38, -14, -20, -27, 4, -31, 26, -23, 42, -9, 47, 7, 20, 17, -18, 17]));
   add(g, 'sh', pg(g, [4, -31, 26, -23, 42, -9, 47, 7, 20, 17, 9, -6])); ln(g, [-38, -14, -22, -8, -18, 17]); ln(g, [-22, -8, 9, -6]);

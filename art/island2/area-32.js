@@ -139,7 +139,7 @@ env('moor', { ground: '#C2A25C', speck: '#9A62A8', lines: [[[0.06, -ENV.E], [-0.
   layers: [[INK, 22], ['#7A5C44', 18], ['#DDD2BC', 9, ' stroke-dasharray="7 7" stroke-linecap="round"']],
   pair: 'moorheather' });
 
-epic(32, 'The Heart\'s Barometer', 'Its needle swings from fear to laughter, from grief to love, and rests at fair', EK.AT_R, function (g, c, dark, id) {
+epic(32, 'The Heart\'s Barometer', 'Its needle swings from fear to laughter, from grief to love, and rests at fair', function (g, c, dark, id) {
   var cy = -84, r = 37, S = '#B9B4AE', m = r - 13;
   function spot(k) { var a = (-160 + 35 * k) * Math.PI / 180; return [m * Math.cos(a), cy + m * Math.sin(a)]; }
   EK.slab(g, c(S), 22, 15, 0, 6);

@@ -124,7 +124,7 @@ env('caverns', { ground: '#5A4A86', speck: '#4B3D74', shape: '+', arms: ['u-', '
   layers: [[INK, 34], ['#372C5E', 30], ['#5CE1E6', 10]], flow: [['#E6FFFF', 4, '2 16', 3]], bead: { kind: 'wisp', n: 5, dur: 26 }, // a dark walk with a lit stream down its middle
   pair: 'cavernscrystal' });
 
-epic(37, 'The Dreamcatcher', 'It catches the mind wandering, mad, afraid or asleep, and lets the stars through', EK.AT_R, function (g, c, dark, id) {
+epic(37, 'The Dreamcatcher', 'It catches the mind wandering, mad, afraid or asleep, and lets the stars through', function (g, c, dark, id) {
   var cy = -78, r = 40, ROCK = '#8E7CC0', web = '', k, j;
   [-1, 1].forEach(function (d) { // two posts that cannot stand straight, on rocks
     add(g, c(ROCK), pg(g, [d * 44, 5, d * 38, -9, d * 27, -12, d * 19, 4])); add(g, 'sh', pg(g, [d * 27, -12, d * 19, 4, d * 30, 5]));

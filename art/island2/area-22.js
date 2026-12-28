@@ -120,7 +120,7 @@ env('bluff', { ground: '#93A593', speck: '#7F927F', shape: '+', arms: ['v-', 'v+
   foot: { col: '#F7F4EA' },
   pair: 'bluffblock' });
 
-epic(22, 'The Keystone Arch', 'Stones set, joined and shut fast: it has stood here since before the bluff', EK.AT_R, function (g, c, dark, id) {
+epic(22, 'The Keystone Arch', 'Stones set, joined and shut fast: it has stood here since before the bluff', function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view
   var HW = 36, IW = 18, SP = 58, RISE = 24, TZ = 104, D = 8, i, s = '', p, q, keystone;
   function pt(d, z, v) { v = v || 0; return [d + v, (d - v) * K - z]; }

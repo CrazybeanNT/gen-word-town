@@ -113,7 +113,7 @@ env('causeway', { ground: '#8E8672', speck: '#7B735F', shape: '+', arms: ['v-', 
   foot: { col: '#EFE8D6' }, bead: { kind: 'handcart', n: 4, dur: 34 },
   pair: 'causewaylavender' });
 
-epic(21, 'The Rolling Tower', 'Led, pulled and pushed along the causeway, it carries whatever is sent', EK.AT_R, function (g, c, dark, id) {
+epic(21, 'The Rolling Tower', 'Led, pulled and pushed along the causeway, it carries whatever is sent', function (g, c, dark, id) {
   var cc = cor(0, -13, 21, 13), y = -19, i, tops = [];
   function wheel(h, x, y0, p) { add(h, c(DIRT), el(h, x, y0, 10.5, 13)); add(h, c(PAPER), el(h, x, y0, 7.4, 9.4)); spokes(h, x, y0, 10.5, 13, 4, p); add(h, 'k', el(h, x, y0, 1.8, 2.2)); }
   ln(g, [cc.Lx + 2, cc.Ly - 2, -58, -24]); EK.folk(g, c, BLUE, -60, -14, 0.6); EK.folk(g, c, RED, -52, -8, 0.6); // the beam and the two who push

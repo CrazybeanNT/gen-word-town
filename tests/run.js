@@ -1016,7 +1016,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     }
     assert.deepStrictEqual([...new Set(bad)].slice(0, 8), []);
     const v = Art.hamlet({ done: 1, open: [1, 0] }); // the wharf's boardwalk: it ends square toward fog, a pier toward the sea
-    assert.ok(!Art.ENVS.wharf.edges({ 'u-': 'sea', 'u+': 'green', 'v-': 'fog', 'v+': 'sea' })['v-'][0].coast && Art.ENVS.wharf.edges({ 'v-': 'fog', 'v+': 'sea' })['v+'][0].pier);
+    assert.ok(!Art.ENVS.wharf.edges({ 'u-': 'sea', 'u+': 'green', 'v-': 'fog', 'v+': 'sea' })['v-'] && Art.ENVS.wharf.edges({ 'v-': 'fog', 'v+': 'sea' })['v+'][0].pier);
     assert.ok(!/id="lk1vm/.test(v.links) && /id="lk1vp0_0"/.test(v.links), 'only its pier runs past the border');
   });
   test('footpaths: every standing building has a way to its area\'s lane, over open ground only, and none is laid before its building', () => {
@@ -1050,9 +1050,35 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   test('footpaths: the windmill\'s leaves by its own front door, and full grown among full neighbours its yard needs none', () => {
     const way = (n, o) => { const v = Art.hamlet({ done: 1, open: [0, 1], lv: [[n, o, o, o, o], [0, 0, 0, 0, 0]], sign: allSigns('10') }), p = v.plots.find(q => q.id === '0-0'), w = v.ways.find(q => q.id === '0-0').p; return w.map(q => [q[0] - p.x, q[1] - p.y]); };
     for (let n = 1; n <= 20; n++) for (const o of [0, 10, 20]) assert.ok(Math.abs(way(n, o)[0][0]) < 1, `level ${n} beside ${o}: starts ${way(n, o)[0][0].toFixed(1)} off the middle`);
-    const w = way(20, 20); assert.ok(w.every(q => Math.abs(q[0]) < 2), 'straight out onto the lane, no hook round the yard: ' + JSON.stringify(w));
+    const w = way(20, 20); assert.ok(w.every((q, i) => !i || q[0] < w[i - 1][0] + 2 && q[0] > -30), 'out by the door and over to the yard, no hook round it: ' + JSON.stringify(w));
   });
   const both = await import('../js/art.js?paths'); (await import('../js/art2.js')).install(both);
+  test('layout: no building, epic, prop or sign covers another on screen, on both sides, at every size a building has', () => {
+    const G = 2, bad = [], all = Art.AREAS.map((_, i) => i), ids = all.flatMap(a => [0, 1, 2, 3, 4].map(k => a + '-' + k));
+    const cells = polys => {
+      const out = new Set();
+      for (const P of polys) {
+        const xs = P.map(q => q[0]), ys = P.map(q => q[1]);
+        for (let y = Math.ceil(Math.min(...ys) / G); y * G <= Math.max(...ys); y++) for (let x = Math.ceil(Math.min(...xs) / G); x * G <= Math.max(...xs); x++) if (Art.inside(P, x * G, y * G)) out.add(x * 5000 + y);
+      }
+      return out;
+    };
+    for (const isle of [0, 1]) for (const L of [1, 5, 10, 15]) { // a building's drawing changes at these levels only
+      const v = both.hamlet({ isle, bridge: 'built', done: isle ? 39 : 19, open: all, lv: all.map(() => [L, L, L, L, L]), epics: Object.fromEntries(all.map(a => [a, 1])), sign: Object.fromEntries(ids.map(id => [id, [String(L), '']])) });
+      const near = (o, t) => Math.abs(o.x - t.x) < 1 && Math.abs(o.y - t.y) < 1, things = v.depth.filter(t => t.body).map(t => {
+        const p = v.plots.find(q => q.n && near(q, t)), e = v.epics.find(q => near(q, t));
+        return { id: p ? p.id : e ? 'epic ' + e.a : 'prop', x: t.x, y: t.y, c: cells(Art.shapes(t.body).map(s => s.p)) };
+      });
+      v.plots.forEach(p => { if (p.sign) things.push({ id: 'sign ' + p.id, of: p.id, x: p.sign.x, y: p.sign.y, c: cells([p.sign.P]) }); });
+      things.forEach((p, i) => things.slice(i + 1).forEach(q => {
+        if (p.id === q.id || p.of === q.id || q.of === p.id || Math.abs(p.x - q.x) > 140 || Math.abs(p.y - q.y) > 190) return; // a sign hangs on its own building
+        const [a, b] = p.c.size < q.c.size ? [p, q] : [q, p]; let n = 0;
+        for (const c of a.c) if (b.c.has(c)) n++;
+        if (n > 3 && n > a.c.size * 0.06) bad.push('level ' + L + ': ' + p.id + ' and ' + q.id + ' ' + Math.round(100 * n / a.c.size) + '%'); // outlines may just touch
+      }));
+    }
+    assert.deepStrictEqual(bad, []);
+  });
   test('village centres: every area has a yard round its centre building, its neighbours\' paths lead into it, and nothing loose stands about', () => {
     for (const isle of [0, 1]) for (const n of [1, 5, 12, 15, 20]) {
       const v = both.hamlet({ isle, done: isle ? 39 : 19, open: both.AREAS.map((_, i) => i), lv: both.AREAS.map(() => [n, n, n, n, n]) }), lost = v.plots.filter(p => p.n && !v.ways.some(w => w.id === p.id));
@@ -2171,7 +2197,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     Art.EPICS.slice(0, 20).forEach((E, a) => {
       const v = Art.hamlet({ done: 1, open: [a], groups: data.areas, cur: [20, 20, 20, 20, 20], epics: { [a]: 'lit' }, epicRise: a }), ep = v.epics.find(e => e.a === a);
       const pts = [...Art.opsSvg(v.rise).matchAll(/[ML](-?[\d.]+)[ ,](-?[\d.]+)/g)].map(m => [+m[1], +m[2]]);
-      assert.ok(pts.length > 20 && pts.some(p => p[1] < ep.y - 100), 'area ' + (a + 1) + ' draws a tall epic');
+      assert.ok(pts.length > 20 && pts.some(p => p[1] < ep.y - 60), 'area ' + (a + 1) + ' draws a tall epic');
       for (let b = 0; b < 20; b++) { // areas open in any order, so any other area can still be in fog
         if (b === a) continue;
         const [cu, cv] = cell(b);

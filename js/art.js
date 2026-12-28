@@ -410,9 +410,10 @@ function crossing(c, id, s, e, st, d) {
     part(-PIER, IN, all); across(-PIER + 0.017);
     [-1, 0, 1].forEach(function (k) { var p = uvPx(c, edgeUV(s, e.t + k * halfT(w - 2), 1.25 + PIER - 0.017)); out += '<path d="M' + n1(p[0]) + ' ' + n1(p[1]) + 'v7"/>'; });
   } else if (st === 'sea' && e.mouth) {
-    var m = e.water === 'lava' ? -0.13 : 0; // a river meets the sea under its bridge; lava runs on over the turf, then cools to a crust
-    part(m, IN, all); part(-SHORE + 0.025, m, [[INK, w]]); part(e.water === 'lava' ? -SHORE + 0.04 : -SHORE - 0.02, m, [[e.water === 'lava' ? L[1][0] : WATER, w - 4]]); // the crust stops at the shoreline; water opens it
-    if (e.water === 'lava') across(m);
+    if (e.water === 'lava') { // over the beach and out into the sea, where it cools to rock
+      part(-SHORE - 0.06, IN, all);
+      [[-0.5, 7, 4.5], [0.52, 6, 4], [0.05, 8, 5]].forEach(function (r) { var p = uvPx(c, edgeUV(s, e.t + r[0] * hw * 1.5, 1.25 + SHORE + 0.05 + (r[1] === 8 ? 0.06 : 0))); var x = p[0], y = p[1], a = r[1], b = r[2]; out += '<path d="M' + [[-a, b * 0.6], [-a * 0.7, -b * 0.7], [0, -b * 1.3], [a * 0.8, -b * 0.5], [a, b * 0.6], [0, b]].map(function (q) { return n1(x + q[0]) + ' ' + n1(y + q[1]); }).join('L') + 'z" fill="#8A8494" stroke-width="2"/>'; });
+    } else { part(0, IN, all); part(-SHORE + 0.025, 0, [[INK, w]]); part(-SHORE - 0.02, 0, [[WATER, w - 4]]); } // a river meets the sea under its bridge
   } else if (e.water) part(0, IN, all); // a liquid runs to the border, where its neighbour's takes over
   else if (st === 'sea' && e.coast) { part(-0.12, IN, all); across(-0.12); } // over the turf to its jetty
   return out;
@@ -442,9 +443,50 @@ var HOME = ['villa', 'townhouse', 'cottage', 'longhouse', 'temple'];
 // a building has 20 levels, one per word mastered in its roots; its look changes every 5
 function stageOf(lv) { return lv >= 15 ? 4 : lv >= 10 ? 3 : lv >= 5 ? 2 : lv >= 1 ? 1 : 0; }
 // each area is a diamond block of 5 plots; blocks tile the island, STEP plots across
-var STEP = 2.5, PLOT = [[-0.7, -0.7], [0.7, -0.7], [0, 0], [-0.7, 0.7], [0.7, 0.7]], DECO = [[0, -0.9], [-0.9, 0], [0.9, 0], [0, 0.9]];
-// which plot each building stands on, where the plot order would hide an area's landmark behind a tall neighbour: the theatre's stage comes to the front (its tall garret to the side, where it hides nothing in the area behind), the stockade's tower out from behind the split house
-var PLOT_AT = { 9: [4, 1, 2, 0, 3], 12: [0, 1, 2, 4, 3] };
+var STEP = 2.5, DECO = [[0, -0.9], [-0.9, 0], [0.9, 0], [0, 0.9]];
+// where an area's five buildings stand and, last, its epic, as [u, v] from its middle: worked out so that at any size none covers another, a prop or a sign (the test 'layout: …')
+var SPOTS = [
+  [[0.51, -0.6], [-0.76, 0.53], [0, 0], [-0.85, -0.86], [0.69, 0.78], [-1, -0.41]],
+  [[-0.86, -0.26], [-0.43, -0.86], [0, 0], [0.77, -0.52], [-0.86, 0.43], [0.45, 1]],
+  [[0.78, 0.52], [-0.69, -0.87], [0.09, 0.09], [-0.77, 0.6], [0.69, -0.69], [-0.9, -0.3]],
+  [[-0.85, -0.85], [0.85, -0.26], [-0.09, 0], [-0.87, 0.6], [0.87, 0.69], [-0.99, -0.3]],
+  [[-0.26, -0.86], [0.08, 0.86], [0, 0], [-0.6, 0.9], [0.86, 0.7], [0.55, -0.7]],
+  [[-0.76, 0.53], [0.53, -0.76], [0.18, 0.18], [-0.85, -0.85], [0.86, 0.61], [-0.85, -0.25]],
+  [[-0.86, -0.43], [0.78, -0.51], [0, 0], [-0.6, 0.69], [0.69, 0.87], [-0.4, -0.81]],
+  [[-0.86, 0.69], [0.86, -0.86], [0, 0.09], [0.76, 0.86], [-0.17, -0.86], [-0.9, -0.9]],
+  [[0.52, -0.87], [-0.85, -0.85], [0, -0.09], [-0.69, 0.69], [0.69, 0.87], [-0.99, -0.3]],
+  [[0.87, 0.69], [-0.69, 0.6], [0.09, 0.09], [-0.86, -0.52], [0.6, -0.77], [-0.35, -0.84]],
+  [[-0.77, 0.77], [0.76, 0.86], [0, 0], [-0.52, -0.86], [0.53, -0.76], [-0.91, -0.5]],
+  [[-0.71, -0.71], [0.69, -0.69], [0, 0], [-0.77, 0.77], [0.6, 0.86], [-0.91, 0]],
+  [[-0.87, 0.42], [0.6, -0.87], [0.09, 0], [0.33, 0.77], [-0.76, -0.76], [-0.2, -1.01]],
+  [[0.86, -0.86], [-0.86, -0.26], [0, -0.09], [-0.69, 0.69], [0.76, 0.86], [0.9, -0.2]],
+  [[-0.86, -0.52], [0.6, -0.87], [0, 0], [-0.87, 0.52], [0.86, 0.61], [-0.41, -1]],
+  [[-0.86, 0.33], [0.75, 0.85], [0.09, 0], [0.86, -0.69], [-0.86, -0.43], [-1, 1]],
+  [[-0.87, -0.69], [0.6, -0.87], [0.18, 0.18], [0.61, 0.86], [-0.87, 0.6], [-0.3, -0.99]],
+  [[0.86, 0.61], [0.86, -0.86], [-0.09, 0], [-0.26, -0.86], [-0.33, 0.86], [-1, 1]],
+  [[-0.87, -0.69], [0.69, -0.78], [0, 0], [-0.7, 0.7], [0.7, 0.6], [-0.25, -0.98]],
+  [[0.69, 0.51], [0.69, -0.78], [0, 0], [-0.85, 0.18], [-0.17, -0.86], [-1, -0.5]],
+  [[-0.86, -0.6], [0.6, -0.86], [0.09, 0], [-0.69, 0.6], [0.69, 0.86], [-0.2, -1]],
+  [[-0.86, -0.52], [0.52, -0.86], [-0.09, -0.09], [-0.77, 0.6], [0.69, 0.86], [-0.5, -0.99]],
+  [[0.6, -0.86], [-0.86, 0.6], [0.09, 0.09], [0.6, 0.86], [-0.85, -0.85], [-0.99, -0.3]],
+  [[0.69, -0.78], [0.86, 0.34], [0, 0], [-0.86, 0.6], [-0.86, -0.17], [-0.2, -1]],
+  [[-0.77, 0.43], [-0.77, -0.86], [0.26, 0.09], [-0.86, -0.26], [0.69, 0.86], [0.45, -0.85]],
+  [[-0.34, -0.86], [-0.86, 0.57], [0, 0], [0.6, -0.69], [0.86, 0.77], [-0.85, -0.6]],
+  [[-0.86, 0.43], [0.86, -0.86], [-0.17, -0.09], [0.86, 0.86], [0, -0.86], [-1, -1]],
+  [[-0.86, 0.52], [0.69, -0.86], [-0.1, -0.36], [-0.86, -0.34], [0.69, 0.69], [0, -1]],
+  [[-0.69, 0.69], [-0.86, -0.52], [0, -0.09], [0.6, -0.86], [0.86, 0.76], [-0.5, -1]],
+  [[-0.86, 0.52], [0.69, 0.86], [-0.01, -0.19], [0.69, -0.69], [-0.86, -0.52], [-0.5, -1]],
+  [[0.86, 0.6], [-0.78, 0.69], [-0.26, -0.09], [0.86, -0.86], [0.18, -0.85], [-0.4, -0.9]],
+  [[-0.86, -0.26], [0.86, 0.77], [0, 0], [-0.86, 0.6], [0.43, -0.86], [-1, -1]],
+  [[-0.86, 0.43], [0.85, 0.75], [0, 0], [0.88, -0.86], [-0.86, -0.6], [0.8, -0.2]],
+  [[-0.86, 0.6], [-0.86, -0.69], [0.09, 0.09], [0.77, 0.86], [0.8, -0.67], [0.6, -1]],
+  [[-0.69, -0.86], [0.85, -0.18], [0, 0.09], [-0.86, 0.6], [0.76, 0.76], [0.8, -1]],
+  [[-0.86, 0.86], [0.52, -0.86], [0.09, 0], [-0.86, -0.6], [0.77, 0.86], [-0.1, 0.9]],
+  [[0.52, -0.86], [-0.34, 0.86], [0.18, 0.18], [-0.86, -0.17], [-0.6, -0.86], [-1, 1]],
+  [[0.6, -0.77], [-0.86, 0.77], [0.26, 0], [0.77, 0.86], [-0.86, -0.6], [0, 0.91]],
+  [[0.86, 0.86], [0.6, -0.77], [0, 0.09], [-0.6, -0.86], [-0.26, 0.85], [-0.9, 0.7]],
+  [[-0.86, -0.69], [0.69, -0.69], [0, 0], [-0.34, 0.86], [0.86, 0.76], [-0.9, 0.9]]
+];
 // the far side of the strait, areas 21 to 40 by number: 5 by 4, its first row the shore that faces the first side. No cell is beside one of the first side's: only the bridge joins them
 var FAR_SIDE = [[24, 21, 26, 28, 27], [23, 22, 25, 33, 31], [32, 29, 30, 34, 35], [37, 38, 36, 39, 40]];
 // block positions as [column, row], Hall Green first, then outward (edge neighbours before corner ones): the order the fog lifts
@@ -809,7 +851,7 @@ function hangSpot(p, id, t, room, sees) {
         // with no wall that tall, a short pole stands on top of the building and carries the bracket
         var base = by + k * (ax - bx), ay = base - z, foot = f[7] && z > H - 3 ? base - H + 2 : ay, cl = room.at(ax, foot);
         if (cl < 0 || (loose > 1 ? [[0, 0]] : [[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]]).some(function (d) { var v = onG(g, ax + d[0], foot + d[1]), c = room.at(ax + d[0], foot + d[1]); return !v || v > 1 && !loose && foot === ay || loose < 2 && room.own[c] !== id; }) || !loose && (room.hard[cl] || here.some(function (o) { return on(o, ax, ay, 1.5); }))) continue;
-        for (var a = 2 + w / 2; a < 8 + w / 2; a += 5) { // a longer bracket when a short one is in the way
+        for (var a = 2 + w / 2; a < 13 + w / 2; a += 5) { // a longer bracket when a short one is in the way or over its building
         var L = 2 * a + 1, x = ax + sd * a, y = ay + K * a + 2.1 + (h + 2) / 2, bad = 0, lim = best ? best.sc : Infinity;
         var cost = f[7] + (doors.length ? Math.min.apply(null, doors.map(function (o) { return Math.abs(ax - o.x) - o.w / 2; })) : 15 + Math.abs(ax - (sd < 0 ? ex : bx)) * 0.3) // by a door, else by the front corner
           + Math.max(0, 4.5 - (z - 1.5 - h - 2)) * 10 + Math.abs(z - z0) * 0.5 + (a - 2 - w / 2) * 1.5 + (foot > ay ? 10 + foot - ay : 0); // clear of the ground, but no higher than it needs
@@ -822,15 +864,16 @@ function hangSpot(p, id, t, room, sees) {
           var o = room.own[cc], fy = R ? y0 + K * R[2] * s : base + k * (px - ax);
           bad += room.fog[cc] * 1e3 + room.tk[cc] * 10 + room.hard[cc] + (o !== -1 && o !== id ? 10 : 0); // the fog, another building or sign, then a lamp, tree or mist
           if (room.walk[cc]) cost += 2;
-          if (holes.some(function (o) { return on(o, px, py, 0); })) cost += 3; // over its own door or a window
+          if (holes.some(function (o) { return on(o, px, py, 0); })) cost += 9; // over its own door or a window
           else if (o === id && onG(g, px, py) && !(px > f0 - 1 && px < f1 + 1 && py < fy + 1 && py > fy - H - 1)) cost += 2; // over a part of its own that may stand in front
+          if (o === id && onG(g, px, py)) cost += 6; // it hides less of its building the further out it hangs
         }
         if ((!best || bad * 1e4 + cost < best.sc) && (loose > 2 || sees(ax, foot))) best = { sc: bad * 1e4 + cost, x: x, y: y, w: w, h: h, k: kb, ax: ax, ay: ay, foot: foot, sd: sd, wk: k, L: L, gy: base + K * a }; // gy: the ground under the board
         }
       }
     });
   }); }
-  pass(); if (!best || best.sc >= 1e6) pass(0, 1); if (!best || best.sc >= 1e7) { var b0 = best; best = null; pass(1); pass(1, 1); if (!best) { pass(2); pass(2, 1); } if (!best) { pass(3); pass(3, 1); } if (best) best.sc += 1e5; if (b0 && (!best || b0.sc < best.sc)) best = b0; } // a wall with a lamp or a neighbour in the way beats none, but not one in the fog or crowded out
+  pass(); if (!best || best.sc >= 40) pass(0, 1); if (!best || best.sc >= 1e7) { var b0 = best; best = null; pass(1); pass(1, 1); if (!best) { pass(2); pass(2, 1); } if (!best) { pass(3); pass(3, 1); } if (best) best.sc += 1e5; if (b0 && (!best || b0.sc < best.sc)) best = b0; } // a wall with a lamp or a neighbour in the way beats none, but not one in the fog or crowded out
   if (!best) return null;
   var b = best; if (b.sc >= 1e4) b.tight = 1; delete b.sc; // nowhere clear of everything else, or off its walls
   var arm = [[b.ax, b.ay - 0.6], [b.ax + b.sd * b.L, b.ay + K * b.L - 0.6], [b.ax + b.sd * b.L, b.ay + K * b.L + 0.6], [b.ax, b.ay + 0.6]];
@@ -902,15 +945,15 @@ function hamlet(st) {
     var ship = !!(E && E.ship) && A.plots.some(function (P, k) { return gid(a, k) === E.ship && lvOf(a, k) > 0; }); // a ship calls only once the area's shipyard stands
     if (E) { soil += '<path clip-path="url(#turf)" d="' + plot(c, nb, past) + '" fill="' + E.col + '" stroke="none"/>'; env += E.ground(c, a, nb, ship, met); air += E.air(c, a); E.things(c, thing, nb, ship); css[E.css] = 1; if (E.glow) lamps += E.glow(c, nb); endsOf(a); if (E.links) links += E.links(c, a, nb, ship); }
     A.plots.forEach(function (P, k) {
-      var o = PLOT[(PLOT_AT[a] || [0, 1, 2, 3, 4])[k]], q = gp(cu + o[0], cv + o[1]), id = a + '-' + k, lv = st.lv ? st.lv[a][k] : rank < done ? 20 : cur[k] || 0, fresh = !!(st.fresh && (st.fresh[id] || (rank === done && st.fresh[k])));
+      var o = SPOTS[a][k], q = gp(cu + o[0], cv + o[1]), id = a + '-' + k, lv = st.lv ? st.lv[a][k] : rank < done ? 20 : cur[k] || 0, fresh = !!(st.fresh && (st.fresh[id] || (rank === done && st.fresh[k])));
       var isLit = lv > 0 && (st.lit ? !!st.lit[id] : fresh || (rank < done && (a + k) % 3 === 0)), worn = (st.worn && st.worn[id]) || 0;
-      function draw(g) { drawPlot(g, P.type, A.sec, lv, isLit, worn, gid(a, k)); }
+      function draw(g) { g.s *= lv >= 15 ? 0.8 : lv >= 10 ? 0.88 : 1; drawPlot(g, P.type, A.sec, lv, isLit, worn, gid(a, k)); }
       sum += lv;
       var tk = things.length, r0 = rise.length;
       if (lv > 0) {
         if (st.jump === id || (rank === done && st.jump === k)) { var rg = pen(q[0], q[1], 1, rise); draw(rg); lit += rg.lit; } else thing(q[0], q[1], draw);
       } else {
-        var m = [gp(cu + o[0] - 0.36, cv + o[1] - 0.36), gp(cu + o[0] + 0.36, cv + o[1] - 0.36), gp(cu + o[0] + 0.36, cv + o[1] + 0.36), gp(cu + o[0] - 0.36, cv + o[1] + 0.36)];
+        var m = [gp(cu + o[0] - 0.27, cv + o[1] - 0.27), gp(cu + o[0] + 0.27, cv + o[1] - 0.27), gp(cu + o[0] + 0.27, cv + o[1] + 0.27), gp(cu + o[0] - 0.27, cv + o[1] + 0.27)];
         marks += 'M' + m.map(function (p) { return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z';
         thing(q[0], q[1] - 6, function () {}); // an empty lot is only its marked ground: what goes there is a surprise
       }
@@ -921,7 +964,7 @@ function hamlet(st) {
     });
     var EP = EPICS[a], es = st.epics && st.epics[a];
     if (EP) { // the area's epic stands at the back; until it is won its plot has only the map's "?" tag
-      var eq = gp(cu + EP.at[0], cv + EP.at[1]), ed = function (g) { EP.draw(g, es === 'dark'); };
+      var eq = gp(cu + EP.at[0], cv + EP.at[1]), ed = function (g) { g.s *= 0.65; EP.draw(g, es === 'dark'); };
       if (es && st.epicRise === a) { var eg = pen(eq[0], eq[1], 1, rise); ed(eg); lit += eg.lit; }
       else if (es) { thing(eq[0], eq[1], ed); things[things.length - 1].part = 'e' + a; }
       epics.push({ a: a, x: Math.round(eq[0]), y: Math.round(eq[1]), built: !!es, dark: es === 'dark' });
@@ -1098,7 +1141,7 @@ function hamlet(st) {
     });
     Object.keys(mid).forEach(function (a) {
       a = +a; if (!geos[a].foot) return;
-      geos[a].yards.forEach(function (h) { if (h.sq) { var r = h.sq + h.w / 2 / 59.6; paved += 'M' + [[-r, -r], [r, -r], [r, r], [-r, r]].map(function (q) { var p = uvPx(mid[a], q); return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z'; } });
+      geos[a].yards.forEach(function (h) { if (h.sq) { var r = h.sq + (h.run ? -0.015 : h.w / 2 / 59.6); paved += 'M' + [[-r, -r], [r, -r], [r, h.run ? 2 : r], [-r, h.run ? 2 : r]].map(function (q) { var p = uvPx(mid[a], q); return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z'; } });
       geos[a].worn.forEach(function (h) { lay(yard(mid[a], h, 14), a); shade += yard(mid[a], h, 15.5); if (geos[a].bank) rims += '<mask id="bk' + a + '">' + geos[a].wet.map(function (L) { return '<path d="' + curveD(curvePts(L.p.map(function (q) { return uvPx(mid[a], q); }), L.sharp)) + '" fill="none" stroke="#fff" stroke-width="' + (L.w - 1) + '"/>'; }).join('') + '</mask><path mask="url(#bk' + a + ')" d="' + yard(mid[a], h, 17) + '" fill="' + INK + '"/>'; }); // an ink bank where the yard stands in a liquid
       ROUND.forEach(function (s, k) {
         var j = joined(a, s), px = function (o, s) { return function (p) { return uvPx(mid[o], p); }; };
@@ -1126,7 +1169,10 @@ function hamlet(st) {
           o = cost[q.length - 1].indexOf(Math.min.apply(null, cost[q.length - 1])); best = { p: [], hits: 0 };
           for (i = q.length - 1; i >= 0; i--) { z = q[i]; m = [z[0] + z[2] * (o - W) * 2, z[1] + z[3] * (o - W) * 2]; best.p.unshift(m); o = from[i][o]; }
           function clash(z) { return blocked(z, as); }
+          function wharf(a) { return geos[a].yards.some(function (h) { return h.run; }); } 
           while (best.p.length && clash(best.p[0])) best.p.shift(); while (best.p.length && clash(best.p[best.p.length - 1])) best.p.pop();
+          function under(o, f) { var z = best.p[f ? 0 : best.p.length - 1], c = mid[o], t; if (z && wharf(o)) for (t = 0.1; t < 0.6; t += 0.1) best.p[f ? 'unshift' : 'push']([z[0] + (c[0] - z[0]) * t, z[1] + (c[1] - z[1]) * t]); } // on in under the deck, which covers its end
+          under(a, 1); if (j) under(j.b);
           best.hits = best.p.filter(clash).length;
           if (best.p.length < 4) return;
           var d = wornD(best.p, 14, 11), A = geos[a].foot.col, B = j && geos[j.b].foot.col, tint = A; shade += wornD(best.p, 17, 11);
@@ -1363,7 +1409,6 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     at(g, -2, 6, s, catapult);
     if (T > 3) { g.q = 1; ln(g, [36, 6, 36, -3]); g.q = 0; add(g, YELLOW, el(g, 36, -8, 5, 5.8)); add(g, RED, el(g, 36, -8, 2.8, 3.3)); disc(g, 'k', 36, -8, 1.1); disc(g, PAPER, 34, -10, 2.3); } // the target stands downrange, a shot stuck in it
     stones(g, 18, 14);
-    if (T > 2) { disc(g, PAPER, 26, -58 - 6 * T, 3.5); ln(g, [12, -50 - 6 * T, 20, -55 - 6 * T]); ln(g, [10, -44 - 6 * T, 19, -51 - 6 * T]); }
   });
   // scenery, so damage leaves it be. Local units: x across, y down the screen
   function ravine(g) {
@@ -3055,8 +3100,8 @@ var ENVS = (function () {
   // o.props: only what a line needs to cross or end; anything else would stand about loose. o.pair: one thing that suits the area, either side of its centre
   var YARD = [0, 0, 34, 15]; // the trodden ground every centre building stands in
   function make(o) {
-    var HUB = o.hub || o.yard || YARD, laid = !o.hub || o.worn, PROPS = (o.props || []).concat(o.pair ? [[-0.26, 0.42, o.pair], [0.42, -0.26, o.pair]] : []);
-    var base = split(o.lines || LINES[o.shape || 'I']), NAT = base.arms, FIX = base.fixed, liquid = (o.kind || 'path') !== 'path' && o.kind;
+    var HUB = o.hub || o.yard || YARD, laid = !o.hub || o.worn, AT = o.pairAt || [-0.26, 0.42], PROPS = (o.props || []).concat(o.pair ? [[AT[0], AT[1], o.pair], [AT[1], AT[0], o.pair]] : []);
+    var base = split(o.lines || LINES[o.shape || 'I']), NAT = base.arms, FIX = base.fixed, liquid = (o.kind || 'path') !== 'path' && o.kind, lava = liquid === 'lava';
     var FLOW = (o.flow || []).map(function (F) { return [F[0], F[1], ' stroke-dasharray="' + F[2] + '" stroke-linecap="' + (F[4] || 'round') + '"' + (o.moves ? ' style="animation:envflow ' + F[3] + 's linear infinite"' : '')]; });
     function plan(nb) {
       var on = {}, ends = {}, spurs = [], lines = [], far = {};
@@ -3106,7 +3151,7 @@ var ENVS = (function () {
       edges: function (nb) { return plan(nb).ends; },
       ship: o.ship, // the building whose standing brings a ship to the pier
       geo: function (nb) { // the ground as a footpath sees it (footpaths, village.js)
-        var P = plan(nb), wetMain = !!liquid || !!o.footWet, G = { dry: [], wet: [], stones: [], yards: [], worn: laid && !o.deck ? [HUB] : [], bank: wetMain, foot: o.foot || { col: o.layers[1][0] } };
+        var P = plan(nb), wetMain = !!liquid || !!o.footWet, G = { dry: [], wet: [], stones: [], yards: [], worn: laid && !o.deck ? [HUB] : [], bank: wetMain && !lava, foot: o.foot || { col: o.layers[1][0] } };
         function ln(L) { var w2 = L[2] && !L[2][2] && L[2][1] < L[1][1] ? L[2][1] : L[1][1] - 8; return { w: L[0][1], col: L[1][0], ext: (L[0][1] - L[1][1]) / 2 + Math.max(1, Math.min(4, (L[1][1] - w2) / 2 - 0.5)) }; } // ext: how far in its plain edge reaches
         function put(into, p, L, sharp, worn) { var q = ln(L); q.p = p; q.sharp = sharp; q.worn = worn; into.push(q); } // worn: laid by trails (village.js)
         P.lines.forEach(function (l) { put(wetMain ? G.wet : G.dry, l, o.walk ? o.layers.slice(o.walk) : o.layers, o.sharp, o.worn); }); // walk: the first layer a footpath meets, past any trim outside it
@@ -3115,12 +3160,13 @@ var ENVS = (function () {
           (q.pads || []).forEach(function (h) { var y = ln(q.layers); y.h = h; y.wet = !!q.water; G.yards.push(y); });
         });
         if (o.pool) { var w = ln(o.layers); w.h = o.pool; w.wet = 1; G.yards.push(w); }
-        var y = ln(o.layers); if (laid) y.w = 28; y.h = HUB; y.sq = o.deck || HUB[4] && HUB[4].r; if (o.deck) y.w = 4; G.yards.push(y);
+        var y = ln(o.layers); if (laid) y.w = 28; y.h = HUB; y.sq = o.deck || HUB[4] && HUB[4].r; y.run = !!o.deck; if (o.deck) y.w = 4; G.yards.push(y);
         G.props = PROPS.filter(function (p) { var tag = p[3], s = tag && tag.slice(-2); return !(tag && (tag.length === 3) === closed(nb, s)); });
         return G;
       },
       links: function (c, a, nb, ship) {
-        var E = plan(nb).ends, s = '', D = dock(nb, ship);
+        var P = plan(nb), E = P.ends, s = '', D = dock(nb, ship);
+        if (lava) o.layers.concat(FLOW).forEach(function (L) { s += '<g clip-path="url(#ev' + a + ')">' + stroke(P.lines.map(function (l) { return path(c, l.map(function (q, i) { return reach(q) ? q : (i = l[i ? i - 1 : 1], [i[0] * 0.5, i[1] * 0.5]); }), o.sharp); }).join(''), L[0], L[1], L[2]) + '</g>'; }); // over the trodden yard, so it is seen to come out from under the building
         Object.keys(E).forEach(function (k) { E[k].forEach(function (e, i) { s += crossing(c, 'lk' + a + k.replace('+', 'p').replace('-', 'm') + i, k, e, nb ? nb[k] : 'land', path(c, e.l, e.sharp)); }); });
         if (D) { // the crates run on along the pier, above it and the road: off its end into the sea, or onto the ship moored there
           var T = D.T, kept = keep(D.l, WALK), end = kept[kept.length - 1], S = SIDES[D.s], tt = S[2] ? end[0] : end[1], len = 0, i;
@@ -3161,12 +3207,12 @@ var ENVS = (function () {
         for (i = 0; i < n; i++) { // layer by layer, so arms, spurs and yards join with no seams
           ss.forEach(function (q) { var L = q.layers[i]; if (!L || q.under || (q.water && !liquid)) return; s += stroke(path(c, q.p, q.sharp), L[0], L[1], L[2]); (q.pads || []).forEach(function (h) { s += pad(oval(c, h), L); }); });
           var L = o.layers[i]; if (!L) continue;
-          if (m) s += stroke(m, L[0], L[1], L[2]);
+          if (m && !lava) s += stroke(m, L[0], L[1], L[2]);
           if (hub) s += pad(hub, L);
-          if (deck && L[2]) s += '<clipPath id="dk' + a + '"><path d="' + deck + '"/></clipPath><g clip-path="url(#dk' + a + ')"><path d="' + deck + '" fill="' + o.layers[i - 1][0] + '" stroke="none"/>' + stroke(path(c, [[-E, 0], [E, 0]]), L[0], 200, L[2]) + '</g><path d="' + deck + '" stroke-width="4"/>'; // planks laid across the boardwalk's, so the deck reads as a square of its own
-          else if (deck) s += '<path d="' + deck + '" fill="' + L[0] + '" stroke="' + (i ? 'none' : INK) + '" stroke-width="4"/>';
+          if (deck && L[2]) s += '<clipPath id="dk' + a + '"><path d="' + square(o.deck - 0.034)(c) + '"/></clipPath><g clip-path="url(#dk' + a + ')">' + stroke(path(c, [[0, 0], [0, -E]]), L[0], 60, L[2]) + '</g>'; // the pier's own planks run on back under the building
+          else if (deck) s += '<path d="' + square(o.deck - (i ? 0.034 : 0))(c) + '" fill="' + L[0] + '" stroke="none"/>';
         }
-        if (m) FLOW.forEach(function (F) { s += stroke(m, F[0], F[1], F[2]); });
+        if (m && !lava) FLOW.forEach(function (F) { s += stroke(m, F[0], F[1], F[2]); });
         var D = dock(nb, ship);
         if (o.bead) P.lines.forEach(function (l, j) { // split along the lines, so a junction adds no walkers; each comes into view and fades inside the area, never under the road
           var k = Math.ceil(o.bead.n / ms.length), d = path(c, keep(l, WALK), o.sharp), t;
@@ -3210,7 +3256,7 @@ var ENVS = (function () {
   var JAG_E = [[[0, 0], [0.38, 0.12], [0.66, -0.1], [0.95, 0.12], [E, 0]]]; // the lava runs out to the sea only
   var HEIGHTS = [[[0.06, -1.0], [-0.1, -0.75], [0.08, -0.35], [0, 0], [-0.12, 0.35], [-0.12, 0.7]]]; // a stream from its spring to the tarn, wholly inside
   var WAVE_H = [[[-E, 0.08], [-0.75, -0.1], [-0.35, 0.08], [0, 0], [0.35, -0.08], [0.75, 0.1], [E, -0.06]]];
-  var FORGE = [[[0, 0], [-0.6, 0], [-E, 0]]]; // from the furnace at the centre out to the sea
+  var FORGE = [[[0, 0], [-0.4, 0.03], [-0.85, -0.08], [-E, 0]]]; // from the furnace at the centre out to the sea
   function square(r) { var f = function (c) { return 'M' + [[-r, -r], [r, -r], [r, r], [-r, r]].map(function (q) { var p = sp(c, q[0], q[1]); return n1(p[0]) + ' ' + n1(p[1]); }).join('L') + 'z'; }; f.r = r; return f; }
   var LANE_GREEN = [[INK, 22], ['#CFA36A', 18], ['#DDB884', 8]], FOOT = [[INK, 14], ['#DDB884', 10]], STONE_PATH = [[INK, 16], ['#B9B4AE', 12]], WAR = [[INK, 18], ['#9A8A7A', 14]];
   var BROOK = [[INK, 16], ['#2E4F4A', 12], ['#3C6A60', 6]];
@@ -3222,14 +3268,14 @@ var ENVS = (function () {
     green: make({ ground: GRASS, speck: '#7DBB52', shape: '-', layers: [[INK, 30], ['#CFA36A', 26], ['#DDB884', 12]], hub: [0, 0, 34, 15],
       worn: 1, spur: { 'v-': { p: [[0, -E], [-0.04, -1.08], [-0.1, -0.88]], layers: FOOT }, 'v+': { p: [[0, E], [0.04, 1.0], [-0.04, 0.72], [0, 0.42]], layers: FOOT } },
       flock: 2, fold: 'grex' }),
-    wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']], deck: 0.66, coast: { 'v+': PAPER }, pier: { 'v+': 1 },
-      spur: { 'u+': { p: [[E, 0], [0.85, 0.05], [0.39, 0]], layers: FOOT } }, // up to the boardwalk's edge
+    wharf: make({ ground: '#A3B8C8', speck: '#8FA6B8', layers: [[INK, 46], ['#F2B544', 42], [INK, 42, ' stroke-dasharray="1.5 10" stroke-linecap="butt"']], deck: 0.386, arms: ['v+'], coast: { 'v+': PAPER }, pier: { 'v+': 1 },
+      spur: { 'u+': { p: [[E, 0], [0.85, 0.05], [0.39, 0]], layers: FOOT }, 'v-': { p: [[0, -E], [0.04, -0.85], [0, -0.39]], layers: FOOT } }, // up to the boardwalk's edge
       foot: { col: '#C6D1D9' }, ship: 'capere', // pale flagstones on the quay; the shipyard brings the ship
       bead: { kind: 'crate', n: 5, dur: 20 } }),
     gorge: make({ foot: { col: '#B9B4AE' }, ground: '#D2693F', speck: '#B9552F', layers: [[INK, 44], ['#7A2E2A', 40], ['#A63F2E', 24], ['#D9A066', 6]], 
       spur: { 'u-': { p: [[-E, 0], [-1.0, 0.13], [-0.7, 0.11], [-0.45, 0]], layers: STONE_PATH }, 'u+': { p: [[E, 0], [0.7, 0], [0.42, 0]], layers: STONE_PATH, pads: [[0.9, 0, 22, 12]] } },
       pair: 'cactus' }),
-    forge: make({ foot: { col: '#8A8494' }, moves: true, kind: 'lava', ground: '#5E5866', speck: '#4E4856', lines: FORGE, mouth: { 'u-': 1 }, layers: [[INK, 40], ['#3A2F33', 36], ['#FF6A1A', 22]], flow: [['#FFD23F', 8, '14 10', 1.6]], glow: true,
+    forge: make({ foot: { col: '#8A8494' }, moves: true, kind: 'lava', ground: '#5E5866', speck: '#4E4856', lines: FORGE, mouth: { 'u-': 1 }, layers: [[INK, 28], ['#3A2F33', 24], ['#FF6A1A', 15]], flow: [['#FFD23F', 6, '14 10', 1.6]], glow: true,
       spur: { 'v-': { p: [[0, -E], [0.04, -0.85]], layers: FOOT }, 'u+': { p: [[E, 0], [0.85, 0.03]], layers: FOOT } },
       pair: 'brazier' }),
     cape: make({ moves: true, ground: '#5F7F86', speck: '#53727A', shape: 'star', only: ['u-', 'u+', 'v-', 'v+'], hub: [0, 0, 28, 12], layers: [[INK, 34], ['#FFF1A6', 30]], flow: [[PAPER, 10, '20 20', 2.5]], glow: true,
@@ -3656,10 +3702,9 @@ var HELD = {}, folkInk, folkPic, folkGround, folkOut = (function () {
 // ---- art/epics.js
 // One epic building per area, won in its Epic Round and drawn only once built; until then its plot shows a "?".
 // EPICS[a] = { name, line, at: [u, v] in the area's cells, draw(g, c, dark, id) }. dark: a building in the area is damaged, so no lights and no motion.
-// Every epic stands at the back of its area, in the gap between the top, centre and a side plot (AT_R, or AT_L where props crowd the right):
-// nothing of its own area hides its base, and it is drawn after the fog of the areas behind it, so no cloud ever covers it.
+// Where each stands is in SPOTS (village.js), clear of its area's buildings.
 var EPICS = (function () {
-  var AT_R = [-0.255, -0.98], AT_L = [-1, -0.3], GREY = [0x77, 0x74, 0x8F];
+  var GREY = [0x77, 0x74, 0x8F];
   function dimHex(k) { var n = parseInt(k.slice(1), 16); return '#' + [n >> 16, n >> 8 & 255, n & 255].map(function (v, i) { return ('0' + Math.round(v * 0.35 + GREY[i] * 0.65).toString(16)).slice(-2); }).join(''); }
   function colour(dark) { return function (k) { return !dark ? k : k === 'p' ? dimHex(PAPER) : /^#[0-9a-fA-F]{6}$/.test(k) ? dimHex(k) : k; }; }
   function part(g, draw) { var out = [], h = pen(g.ox, g.oy, g.s / Z, out); draw(h); return out; }
@@ -4045,29 +4090,29 @@ var EPICS = (function () {
   }
 
   var E = [
-    ['The Whirligig', 'It turns, flings its hanging chairs wide and takes the whole flock for a ride', whirligig, AT_R],
-    ['The Great Steelyard', 'Whatever the wharf takes in, holds or sells is weighed on its beam', steelyard, AT_L],
-    ['The Stentorphone', 'One horn that speaks, calls and asks loud enough for the whole gorge', stentor, AT_L],
-    ['The Fountain of Four Falls', 'It fills, falls, washes and runs over, then flows round again', fountain, AT_R],
-    ['The Brazen Engine', 'It makes, twists and forms with gears and fire', engine, AT_R],
-    ['The Far Pharos', 'It shows the cape what the night would hide', pharos, AT_R],
-    ['The Wayfarer’s Spire', 'Every road walks past it, and its vane says whither', compass, AT_L],
-    ['The Tower of Tomes', 'Every word written, named and kept in time, one book on another', books, AT_L],
-    ['The Wanhope Lantern', 'It hangs over the mere and lights the way through harm and despair', lantern, AT_R],
-    ['The Laughing and Weeping Masks', 'Every feeling the stage can show, swinging over the curtain', masks, AT_L],
-    ['The Tower of the Many', 'The people of the city, standing on each other’s shoulders', tower, AT_R],
-    ['The Halo Spire', 'A spire for all the gods and saints, crowned with light', shrine, [-0.9, 0]],
-    ['The Berserk Beacon', 'Horned, flaming and flying the colours of the fight', beacon, AT_R],
-    ['The Apogee Glass', 'From the highest point, it looks for what is true', telescope, AT_R],
-    ['The Bon Vivant Cake', 'Born, loved and well fed: every pleasure in four tiers', cake, AT_L],
-    ['The Crowned Keep', 'Whoever holds the head of the hold wears its crown', keep, AT_R],
-    ['The Sky Carpet Minaret', 'Far lands circle it on a flying carpet', minaret, AT_L],
-    ['The Grand Affiche', 'The boulevard’s art, people and manners, turning on one column', column, AT_L],
-    ['The Moon Gate', 'An old stone door to somewhere otherworldly', moongate, AT_R],
-    ['The Elder Tree', 'Every beast, myth and story lives somewhere in its branches', worldtree, AT_R]
+    ['The Whirligig', 'It turns, flings its hanging chairs wide and takes the whole flock for a ride', whirligig],
+    ['The Great Steelyard', 'Whatever the wharf takes in, holds or sells is weighed on its beam', steelyard],
+    ['The Stentorphone', 'One horn that speaks, calls and asks loud enough for the whole gorge', stentor],
+    ['The Fountain of Four Falls', 'It fills, falls, washes and runs over, then flows round again', fountain],
+    ['The Brazen Engine', 'It makes, twists and forms with gears and fire', engine],
+    ['The Far Pharos', 'It shows the cape what the night would hide', pharos],
+    ['The Wayfarer’s Spire', 'Every road walks past it, and its vane says whither', compass],
+    ['The Tower of Tomes', 'Every word written, named and kept in time, one book on another', books],
+    ['The Wanhope Lantern', 'It hangs over the mere and lights the way through harm and despair', lantern],
+    ['The Laughing and Weeping Masks', 'Every feeling the stage can show, swinging over the curtain', masks],
+    ['The Tower of the Many', 'The people of the city, standing on each other’s shoulders', tower],
+    ['The Halo Spire', 'A spire for all the gods and saints, crowned with light', shrine],
+    ['The Berserk Beacon', 'Horned, flaming and flying the colours of the fight', beacon],
+    ['The Apogee Glass', 'From the highest point, it looks for what is true', telescope],
+    ['The Bon Vivant Cake', 'Born, loved and well fed: every pleasure in four tiers', cake],
+    ['The Crowned Keep', 'Whoever holds the head of the hold wears its crown', keep],
+    ['The Sky Carpet Minaret', 'Far lands circle it on a flying carpet', minaret],
+    ['The Grand Affiche', 'The boulevard’s art, people and manners, turning on one column', column],
+    ['The Moon Gate', 'An old stone door to somewhere otherworldly', moongate],
+    ['The Elder Tree', 'Every beast, myth and story lives somewhere in its branches', worldtree]
   ];
-  KIT.epic = { dimHex: dimHex, colour: colour, part: part, anim: anim, frames: frames, flicker: flicker, bob: bob, drift: drift, sway: sway, raw: raw, light: light, disc: disc, drum: drum, slab: slab, dome: dome, star: star, flame: flame, folk: folk, onLeft: onLeft, onRight: onRight, rot: rot, spin: spin, AT_R: AT_R, AT_L: AT_L };
-  return E.map(function (e, a) { return { name: e[0], line: e[1], at: e[3], draw: function (g, dark) { e[2](g, colour(dark), dark, 'ep' + a); } }; });
+  KIT.epic = { dimHex: dimHex, colour: colour, part: part, anim: anim, frames: frames, flicker: flicker, bob: bob, drift: drift, sway: sway, raw: raw, light: light, disc: disc, drum: drum, slab: slab, dome: dome, star: star, flame: flame, folk: folk, onLeft: onLeft, onRight: onRight, rot: rot, spin: spin };
+  return E.map(function (e, a) { return { name: e[0], line: e[1], at: SPOTS[a][5], draw: function (g, dark) { e[2](g, colour(dark), dark, 'ep' + a); } }; });
 })();
 
 // ---- art/towndata.js
@@ -5607,5 +5652,5 @@ var SEA = (function () {
   return KINDS;
 })();
 
-KIT = Object.assign({ n1, gp, hash, CI, pen, add, tagged, kind, X, Y, pl, pg, el, ln, cor, box, top, hip, gable, mansard, arcTo, cyl, cone, wl, wr, hole, spare, rows, flag, chimney, tree, rock, person, boat, sign, opsSvg, opsBox, drawPlot, edgeUV, halfT, K, Z, DX, DY, STEP, SIDES, INK, PAPER, YELLOW, BLUE, RED, MUTED, GRASS, TREE, DIRT, WATER, SAND, TEAL, SHINE, FOAM, SLATE, ROOF, SPECIAL, WEAR, FLAGS, LAMP, LAND, BUILD, BNAME, ENVS, EPICS, PROP, FOLK, HELD, folkInk, acts }, KIT);
+KIT = Object.assign({ n1, gp, hash, CI, pen, add, tagged, kind, X, Y, pl, pg, el, ln, cor, box, top, hip, gable, mansard, arcTo, cyl, cone, wl, wr, hole, spare, rows, flag, chimney, tree, rock, person, boat, sign, SPOTS, opsSvg, opsBox, drawPlot, edgeUV, halfT, K, Z, DX, DY, STEP, SIDES, INK, PAPER, YELLOW, BLUE, RED, MUTED, GRASS, TREE, DIRT, WATER, SAND, TEAL, SHINE, FOAM, SLATE, ROOF, SPECIAL, WEAR, FLAGS, LAMP, LAND, BUILD, BNAME, ENVS, EPICS, PROP, FOLK, HELD, folkInk, acts }, KIT);
 export { shapes, inside, hamlet, AREAS, AREA_GROUPS, W, H, INK, PAPER, YELLOW, BLUE, RED, MUTED, WATER, HOME, BNAME, CELLS, familyLandmarkPicture, opsSvg, EPICS, BRIDGE, puffs, STEP, ENVS, SIDES, KIT, ACTS, staged, SEA, folkPic };

@@ -135,7 +135,7 @@ env('spinney', { ground: '#7FB08F', speck: '#EDE6B0', hub: [0, 0, 26, 12], glow:
   foot: { col: '#EFE3B4' }, bead: { kind: 'firefly', n: 6, dur: 26 },
   pair: 'spinneylamp' });
 
-epic(23, 'The Thinking Cap', 'Set on the spinney, it feels, believes, reckons, remembers and warns', EK.AT_R, function (g, c, dark, id) {
+epic(23, 'The Thinking Cap', 'Set on the spinney, it feels, believes, reckons, remembers and warns', function (g, c, dark, id) {
   var R0 = 32, H = 112, i, s = '', beads = [RED, YELLOW, PAPER, TREE];
   function rad(z) { return R0 - (R0 - 3) * z / H; }
   function porthole(z, r, x, name, sec) {

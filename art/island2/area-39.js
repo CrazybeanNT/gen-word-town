@@ -113,7 +113,7 @@ env('quay', { ground: '#6F7E8C', speck: '#5C6A77', shape: '+', arms: ['u-', 'u+'
   foot: { col: '#DAD4C6' }, bead: { kind: 'quayporter', n: 4, dur: 26 },
   pair: 'bollard' });
 
-epic(39, 'The Guild Mast', 'Every trade hangs its sign and speaks its own tongue from one mast', EK.AT_R, function (g, c, dark, id) {
+epic(39, 'The Guild Mast', 'Every trade hangs its sign and speaks its own tongue from one mast', function (g, c, dark, id) {
   var H = 128, WOOD = '#B98A55', i, s = '';
   function yard(y, w) { add(g, c(DIRT), pg(g, [-w, y - 1.6, w, y - 1.6, w, y + 1.6, -w, y + 1.6])); }
   var signs = [

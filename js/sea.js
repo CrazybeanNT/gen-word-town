@@ -77,7 +77,7 @@ export function ground(halves) {
     for (const [x, y, r] of v.clouds.concat(v.mist)) { foot.round(x, y, r + 4, r + 4, 2); tall.round(x, y, r + 4, r + 4, HARD); sky.round(x, y, r + 8, r + 8); }
     v.depth.forEach(t => t.body && foot.cover(t.body, 1, (...b) => { foot.fill(...b, 2); tall.fill(...b, Math.round(t.y)); }));
     for (const p of v.plots) {
-      if (!p.n) foot.cover(`M${p.x - 45} ${p.y}L${p.x} ${p.y - 24}L${p.x + 45} ${p.y}L${p.x} ${p.y + 24}z`, 0, never);
+      if (!p.n) foot.cover(`M${p.x - 34} ${p.y}L${p.x} ${p.y - 19}L${p.x + 34} ${p.y}L${p.x} ${p.y + 19}z`, 0, never);
       if (p.sign) { const [a, b, c, d] = p.sign.box; foot.fill(a, b, c, d, 2); tall.fill(a - 2, b - 2, c + 2, d + 2, HARD); }
     }
     for (const [a, b, c, d] of lies(v)) { foot.fill(a, b, c, d, 2); tall.fill(a, b, c, d, Math.round(d)); }

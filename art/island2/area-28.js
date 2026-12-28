@@ -134,7 +134,7 @@ env('isles', { ground: '#7FD3BE', speck: '#A8E6D4', shape: '+', arms: ['v-', 'v+
   foot: { col: '#C89A5E' }, bead: { kind: 'person', n: 3, dur: 32 },
   pair: 'islesfish' });
 
-epic(28, 'The Domino Stair', 'One pip, two pips, doubles for equals, from the least tile to the greatest', EK.AT_R, function (g, c, dark, id) {
+epic(28, 'The Domino Stair', 'One pip, two pips, doubles for equals, from the least tile to the greatest', function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view
   var RS = [39, 27, 19, 11], YS = [0, -12, -25, -39], HS = [12, 13, 14, 13], N = [6, 5, 4], W = [5.5, 7.5, 9.5], cols = ['#B9B4AE', '#CFCAC3', '#B9B4AE', '#CFCAC3'], k;
   var PIPS = [[[0, 0]], [[-1, -1], [1, 1]], [[-1, -1], [0, 0], [1, 1]]];

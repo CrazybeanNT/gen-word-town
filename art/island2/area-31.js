@@ -95,7 +95,7 @@ env('cove', { ground: '#566170', speck: '#7A8696', shape: '-', moves: true, kind
   foot: { col: '#E7DCC6' },
   pair: 'covepool' });
 
-epic(31, 'The Steam Calliope', 'Hot steam plays its bright pipes: hear it, but do not touch', EK.AT_R, function (g, c, dark, id) {
+epic(31, 'The Steam Calliope', 'Hot steam plays its bright pipes: hear it, but do not touch', function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view
   var hs = [56, 74, 92, 108, 92, 74, 56], i, x, y0 = -24, f;
   lift(g, -20); EK.drum(g, c(STONE), 36, 35, 10, 9); EK.disc(g, c(HOT), 31, -0.5);

@@ -124,7 +124,7 @@ env('isthmus', { ground: '#E4E7D3', speck: '#CDD2B8', shape: '+', arms: ['v-', '
   flow: [[PAPER, 2, '5 21', 5]], bead: { kind: 'pinwheelchild', n: 4, dur: 32 },
   pair: 'isthmuspinwheel' });
 
-epic(36, 'The Great Gyroscope', 'Set it down and it leads itself round, carried by its own turning, and stands', EK.AT_R, function (g, c, dark, id) {
+epic(36, 'The Great Gyroscope', 'Set it down and it leads itself round, carried by its own turning, and stands', function (g, c, dark, id) {
   var BR = '#C9962B', cy = -93;
   EK.slab(g, c('#B9B4AE'), 26, 22, 0, 5); EK.slab(g, c(PAPER), 19, 16, -5, 5);
   [[-18, -3, RED], [15, 1, BLUE]].forEach(function (q) { add(g, c(q[2]), pg(g, [q[0] - 3, q[1], q[0] + 3, q[1], q[0] + 4, q[1] - 6, q[0] + 1.5, q[1] - 8, q[0] + 1.5, q[1] - 10, q[0] - 1.5, q[1] - 10, q[0] - 1.5, q[1] - 8, q[0] - 4, q[1] - 6])); }); // jars put down on the step

@@ -103,7 +103,7 @@ env('vale', { moves: true, kind: 'water', ground: '#E9A79B', speck: '#D98D80',
   foot: { col: '#F6DCC6' },
   pair: 'valepoppy' });
 
-epic(25, 'The Ribcage Hall', 'Bones for the body, a red lamp for the heart, and an eye that never shuts', EK.AT_R, function (g, c, dark, id) {
+epic(25, 'The Ribcage Hall', 'Bones for the body, a red lamp for the heart, and an eye that never shuts', function (g, c, dark, id) {
   var B = '#FBF7EC', st = [], i, a = [], th = 6.5;
   for (i = 0; i < 5; i++) { var t = -36 + i * 18, m = 1 - Math.abs(i - 2) * 0.13; st.push([t, t * K - 6, 21 * m, 98 * m]); }
   function rib(s, d) { var x = s[0], y = s[1], w = s[2], H = s[3], fx = x + d * w, fy = y - d * w * K; add(g, c(B), P(g, ['M', fx, fy, 'Q', fx + d * w * 0.3, fy - H * 0.85, x, y - H, 'L', x, y - H + th + 1, 'Q', fx + d * w * 0.3 - d * th, fy - H * 0.85 + th, fx - d * th, fy, 'z'])); }

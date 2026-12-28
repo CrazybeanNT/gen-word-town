@@ -110,7 +110,7 @@ env('lagoon', { yard: [0, 0, 34, 23], moves: true, kind: 'water', ground: '#4A45
   layers: [[INK, 50], ['#EAD9A6', 46], ['#22BFB4', 38], ['#86E8DA', 14]], flow: [[PAPER, 4, '2 30', 5]], // a pale shore, turquoise shallows, and glints that drift
   pair: 'palm' });
 
-epic(26, 'The Quintessence Crystal', 'Earth, water, fire and stars, and the fifth thing that holds them together', EK.AT_R, function (g, c, dark, id) {
+epic(26, 'The Quintessence Crystal', 'Earth, water, fire and stars, and the fifth thing that holds them together', function (g, c, dark, id) {
   var xs = [-23, -14, -5, 5, 14, 23], ya = [-116, -111, -108, -108, -111, -116], yb = [-74, -69, -66, -66, -69, -74], cols = ['#B9703F', '#2E7BFF', PAPER, RED, '#2B2F6B'];
   function fang(h, s) { add(h, c('#4A4550'), P(h, ['M', s * 29, -6, 'Q', s * 54, -60, s * 30, -118, 'Q', s * 41, -60, s * 20, -6, 'z'])); }
   EK.drum(g, c('#38343E'), 30, 28, 0, 8); EK.disc(g, c('#22BFB4'), 23, -8); add(g, 'p', pl(g, [-15, -6, -8, -6]) + pl(g, [-4, -13, 4, -13]));

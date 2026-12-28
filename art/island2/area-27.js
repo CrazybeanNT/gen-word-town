@@ -118,7 +118,7 @@ env('dunes', { moves: true, ground: '#F3B98D', speck: '#E2A275', lines: [[[-ENV.
   layers: [[INK, 30], ['#FBDDB8', 26], ['#EFA869', 26, ' stroke-dasharray="2 9" stroke-linecap="butt"']], flow: [[PAPER, 3, '9 24', 7]], // a pale wind-rippled crest, sand trickling along it
   pair: 'dunespost' });
 
-epic(27, 'The Phoenix Roost', 'Old at dusk, new at dawn: it burns down and rises first thing every day', EK.AT_R, function (g, c, dark, id) {
+epic(27, 'The Phoenix Roost', 'Old at dusk, new at dawn: it burns down and rises first thing every day', function (g, c, dark, id) {
   var i, y = -10, FIRE = '#FF6A1A', d;
   EK.drum(g, c(BARK), 26, 24, 0, 10); EK.disc(g, c(WOOD), 24, -10); add(g, 'ln', el(g, 0, -10, 17, 17 * K) + el(g, 0, -10, 10, 10 * K)); // an old stump, its years showing
   EK.star(g, c(YELLOW), 0, -112, 30, 23, 12); // the day's sun behind the nest

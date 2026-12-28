@@ -99,7 +99,7 @@ env('estuary', { moves: true, kind: 'water', ground: '#E9DDB4', speck: '#D8C994'
   layers: [[INK, 28], ['#2B3F7A', 24], ['#4563A8', 9]], flow: [[PAPER, 2.5, '9 21', 4]], bead: { kind: 'paperboat', n: 4, dur: 30 },
   pair: 'estuaryquills' });
 
-epic(24, 'The Message in a Bottle', 'Written, read, cried aloud and prayed over: one letter the tide carries out', EK.AT_R, function (g, c, dark, id) {
+epic(24, 'The Message in a Bottle', 'Written, read, cried aloud and prayed over: one letter the tide carries out', function (g, c, dark, id) {
   var GL = '#BFE3D8', r = 27, h = 62, y0 = -6, nk = 9, sh = 16, nh = 16, ty = y0 - h - sh - nh;
   add(g, c('#FBF4DC'), P(g, ['M', -58, 2, 'Q', -58, -16, 0, -16, 'Q', 58, -16, 58, 2, 'Q', 58, 22, 0, 22, 'Q', -58, 22, -58, 2, 'z'])); add(g, 'ln', pl(g, [-40, 6, -22, 6]) + pl(g, [24, 10, 42, 10])); // the sandbank it ran aground on
   cyl(g, 0, y0, r, r, h, c(GL)); cyl(g, 0, y0 - h, r, nk, sh, c(GL));

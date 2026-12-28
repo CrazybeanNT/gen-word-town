@@ -130,7 +130,7 @@ env('plateau', { ground: '#CDAE4C', speck: '#B39538', shape: '+', arms: ['u-', '
   pair: 'plateaucypress' });
 
 function oval(g, r, y, n) { var a = [], i; for (i = 0; i < n; i++) a.push(r * Math.cos(i * 2 * Math.PI / n), y + r * K * Math.sin(i * 2 * Math.PI / n)); return pg(g, a); }
-epic(38, 'The Plateau Labyrinth', 'Every way looks the same as the other; the rule is, you work it out yourself', EK.AT_R, function (g, c, dark, id) {
+epic(38, 'The Plateau Labyrinth', 'Every way looks the same as the other; the rule is, you work it out yourself', function (g, c, dark, id) {
   var rs = [39, 28, 17], y = 0, top0 = -15, H = 86, ty = top0 - H;
   rs.forEach(function (r, k) { // ring inside ring, each a step higher, every gate like every other
     var a = [], i, n = k ? 12 : 16, d = '';

@@ -116,7 +116,7 @@ env('reef', { ground: '#F08C7A', speck: '#2FA58E', shape: '+', only: ['u-', 'u+'
   foot: { col: '#FBEBC2' }, bead: { kind: 'reefcrab', n: 5, dur: 30 },
   pair: 'reefcoral' });
 
-epic(40, 'The Flotsam Tower', 'Built from whatever every far tide washed up: no two pieces from the same shore', EK.AT_R, function (g, c, dark, id) {
+epic(40, 'The Flotsam Tower', 'Built from whatever every far tide washed up: no two pieces from the same shore', function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view
   var i, s = '';
   at(g, 0, 0, 1.1, function (g) {

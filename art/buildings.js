@@ -154,7 +154,6 @@ var BUILD = {}, BNAME = {}, KIT = {}; // KIT: the helpers below, for the island-
     at(g, -2, 6, s, catapult);
     if (T > 3) { g.q = 1; ln(g, [36, 6, 36, -3]); g.q = 0; add(g, YELLOW, el(g, 36, -8, 5, 5.8)); add(g, RED, el(g, 36, -8, 2.8, 3.3)); disc(g, 'k', 36, -8, 1.1); disc(g, PAPER, 34, -10, 2.3); } // the target stands downrange, a shot stuck in it
     stones(g, 18, 14);
-    if (T > 2) { disc(g, PAPER, 26, -58 - 6 * T, 3.5); ln(g, [12, -50 - 6 * T, 20, -55 - 6 * T]); ln(g, [10, -44 - 6 * T, 19, -51 - 6 * T]); }
   });
   // scenery, so damage leaves it be. Local units: x across, y down the screen
   function ravine(g) {
