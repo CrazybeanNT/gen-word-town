@@ -12,7 +12,7 @@ var THIN = { sh: 1, ln: 1, lb: 1, k: 1, p: 1 };
 // pen: local building units -> map pixels
 // a part's q says what damage does to it: 0 the building itself, 1 scenery that stays as it is, 2 trimmings that fall with the building but never crack
 function pen(ox, oy, s, out) { return { ox: ox, oy: oy, s: s * Z, ops: out || [], n0: out ? out.length : 0, lit: '', q: 0, w: 0 }; }
-function add(g, st, d) { var l = g.ops[g.ops.length - 1]; if (l && l.st === st && l.q === g.q && l.m === g.m && g.ops.length > g.n0 && THIN[st]) l.d += d; else { l = { st: st, d: d, q: g.q }; if (g.m) l.m = g.m; g.ops.push(l); } }
+function add(g, st, d) { var l = g.ops[g.ops.length - 1]; if (l && l.st === st && l.q === g.q && l.m === g.m && l.t === g.t && g.ops.length > g.n0 && THIN[st]) l.d += d; else { l = { st: st, d: d, q: g.q }; if (g.m) l.m = g.m; if (g.t) l.t = g.t; g.ops.push(l); } }
 // what moves when its building is tapped: the shapes fn draws, and how (k: a .m-* rule in app.css; x, y: its pivot; a, b: degrees, or a distance in local units with far). A damaged building's parts stay put
 function mv(g, k, x, y, fn, o) {
   if (g.m || g.w) return fn(g);
@@ -24,6 +24,7 @@ function mv(g, k, x, y, fn, o) {
 }
 function moving(k, fn, a, far, dy) { return function (g, x, y) { var r = arguments; mv(g, k, +x || 0, (+y || 0) + (dy || 0), function () { fn.apply(null, r); }, { a: a, far: far }); }; }
 function tagged(q, fn) { return function (g) { var o = g.q; g.q = o || q; fn.apply(null, arguments); g.q = o; }; }
+function fine(fn) { return function (g) { var o = g.t; g.t = 1; fn.apply(null, arguments); g.t = o; }; } // small things take a thin line: at full weight their outlines close up into a black lump
 function kind(g, k) { g.ops[g.ops.length - 1].k = k; } // 'w' a wall, 'r' a pitched roof, 't' a flat top: where cracks and holes go
 function X(g, x) { return n1(g.ox + x * g.s); }
 function Y(g, y) { return n1(g.oy + y * g.s); }
@@ -47,6 +48,7 @@ function gable(g, cx, cy, au, av, h, rh, col, wall, o) {
   var c = cor(cx, cy - h, au, av), t = pg(g, [c.Fx, c.Fy, c.Rx, c.Ry, cx + au, cy + K * au - h - rh]);
   add(g, wall, t); kind(g, 'w'); add(g, 'sh', t);
   var e = cor(cx, cy - h, au + o, av + o), a2 = au + o;
+  if (rh < 2 * K * (av + o) - 3) { var f = pg(g, [cx + a2, cy + K * a2 - h - rh, e.Rx, e.Ry, e.Bx, e.By, cx - a2, cy - K * a2 - h - rh]); add(g, col, f); kind(g, 'r'); add(g, 'sh', f); } // a low roof shows its far slope too
   add(g, col, pg(g, [e.Lx, e.Ly, e.Fx, e.Fy, cx + a2, cy + K * a2 - h - rh, cx - a2, cy - K * a2 - h - rh])); kind(g, 'r');
 }
 function mansard(g, cx, cy, au, av, h, rh, col, o) {
@@ -95,7 +97,7 @@ function wallWin(g) {
 }
 function post(g, p) { var o = g.q, x = p[0], y = p[1], d = pg(g, [x - 2.2, y - 17, x + 2.2, y - 17, x + 1.8, y - 22, x - 1.8, y - 22]); g.q = 1; ln(g, [x, y, x, y - 17]); add(g, YELLOW, d); ln(g, [x - 2.6, y - 22, x + 2.6, y - 22]); g.q = o; return d; }
 function rows(g, b, z0, n, lit) { for (var i = 0; i < n; i++) { wl(g, b, 0.25, z0 + i * 13, 6, 8, lit); wl(g, b, 0.6, z0 + i * 13, 6, 8, lit); wr(g, b, 0.5, z0 + i * 13, 6, 8, lit); } }
-var flag = tagged(1, function (g, x, y) { ln(g, [x, y, x, y - 22]); add(g, BLUE, pg(g, [x, y - 22, x + 12, y - 18.5, x, y - 15])); });
+var flag = tagged(1, function (g, x, y, d) { ln(g, [x, y, x, y - 22]); add(g, BLUE, pg(g, [x, y - 22, x + 12 * (d || 1), y - 18.5, x, y - 15])); });
 function chimney(g, x, y, z, h) { box(g, x, y - z, 3, 3, h, PAPER); top(g, x, y - z, 3, 3, h, INK); }
 
 var ROOF = [RED, BLUE, YELLOW, TREE, YELLOW];
@@ -113,7 +115,7 @@ var SPECIAL = {
     var hh = 34 + 12 * T, b = [0, -9, 13, 13];
     box(g, 0, 0, 20, 20, 9, DIRT); top(g, 0, 0, 20, 20, 9, DIRT);
     box(g, 0, -9, 13, 13, hh, PAPER); wl(g, b, 0.5, 0, 8, 12); wr(g, b, 0.5, hh * 0.4, 5, 8, lit);
-    add(g, PAPER, el(g, -6.5, -hh + 17, 5.8, 6.4)); mv(g, 'spin', -6.5, -hh + 17, function () { ln(g, [-6.5, -hh + 13, -6.5, -hh + 17, -4, -hh + 19]); }, { a: 720 });
+    add(g, PAPER, el(g, -13, -hh + 12, 5.8, 6.4)); mv(g, 'spin', -13, -hh + 12, function () { ln(g, [-13, -hh + 8, -13, -hh + 12, -10.5, -hh + 14]); }, { a: 720 });
     hip(g, 0, -9, 13, 13, hh, 18, R, 3);
   },
   windmill: function (g, T, R, lit) { // vert, to turn
@@ -182,8 +184,8 @@ function hall(g, lit) {
   add(g, 'k', 'M' + X(g, c.Lx + 29) + ' ' + Y(g, c.Ly + 29 * K) + 'L' + X(g, c.Lx + 29) + ' ' + Y(g, c.Ly + 29 * K - 14) + 'Q' + X(g, c.Lx + 34) + ' ' + Y(g, c.Ly + 34 * K - 24) + ' ' + X(g, c.Lx + 39) + ' ' + Y(g, c.Ly + 39 * K - 14) + 'L' + X(g, c.Lx + 39) + ' ' + Y(g, c.Ly + 39 * K) + 'z');
   wr(g, b, 0.25, 10, 7, 10, lit); wr(g, b, 0.5, 10, 7, 10, lit); wr(g, b, 0.75, 10, 7, 10, lit);
   hip(g, 0, -6, 34, 34, 30, 20, YELLOW, 4);
-  box(g, 0, -46, 11, 11, 30, PAPER); add(g, PAPER, el(g, -5.5, -55, 5, 5.6)); ln(g, [-5.5, -58.5, -5.5, -55, -3, -53.5]);
-  hip(g, 0, -46, 11, 11, 30, 20, BLUE, 3); ln(g, [0, -96, 0, -116]); add(g, RED, pg(g, [0, -116, 14, -112, 0, -108]));
+  box(g, 0, -46, 11, 11, 44, PAPER); add(g, PAPER, el(g, -11, -67, 6.5, 7.2)); ln(g, [-11, -71.5, -11, -67, -7.8, -65]);
+  hip(g, 0, -46, 11, 11, 44, 20, BLUE, 3); ln(g, [0, -110, 0, -130]); add(g, RED, pg(g, [0, -130, 14, -126, 0, -122]));
 }
 // a path as polygons: [{ p: [[x, y]...], line: [segment i is straight], z: closed }]
 function shapes(d) {
@@ -300,8 +302,12 @@ function damage(g, body, worn, how) {
     var edge = [], m = wear ? 4 * s : 9;
     for (i = 0; i <= 6; i++) { var ex = b.x0 - m + (b.w + 2 * m) * i / 6; edge.push(ex, yc(ex) + (i % 2 ? -1 : 1) * b.h * 0.06 + (hash(7, i) - 0.5) * b.h * 0.08); }
     cut = { st: 'clip', d: [P2(edge.concat([b.x1 + 40, b.y1 + 40, b.x0 - 40, b.y1 + 40])) + 'z'] };
+    var round = body.map(function (o, k) { return o.q === 1 && v.main.indexOf(k) < 0 && typeof o.d === 'string' ? spread(shapes(o.d)) : null; }), held = round.map(function (e) { return e && e.y1 >= yc((e.x0 + e.x1) / 2); });
+    for (i = 0; i < 3; i++) round.forEach(function (e, k) { held[k] = held[k] || e && round.some(function (f, j) { return held[j] && f.y0 < yc((f.x0 + f.x1) / 2) && e.x0 <= f.x1 && f.x0 <= e.x1 && e.y0 <= f.y1 && f.y0 <= e.y1; }); }); // a leaf by its trunk, a flag by its pole
     body.forEach(function (o, k) { // nothing is left hanging: a part that stood mostly above the break goes with it
-      if (o.q === 1 && v.main.indexOf(k) < 0 || wear) return;
+      if (wear) return;
+      if (round[k]) { gone[k] = !held[k]; return; }
+      if (o.q === 1 && v.main.indexOf(k) < 0) return;
       var e = spread(shapes(o.d)), y = yc(Math.max(b.x0, Math.min(b.x1, (e.x0 + e.x1) / 2)));
       gone[k] = o.q === 2 && v.main.indexOf(k) < 0 ? (e.y0 + e.y1 * 0.6) / 1.6 < y : e.y1 < y + b.h * 0.1;
     });
@@ -371,7 +377,7 @@ function opsSvg(ops) {
     if (o.st === 'end') return '</g>';
     if (o.st === 'raw') return o.d;
     if (o.st === 'clip') { var n = seen.indexOf(o), id = n < 0 ? 'wtc' + (++CLIPS) : ids[n]; if (n >= 0) return '<g clip-path="url(#' + id + ')">'; seen.push(o); ids.push(id); return '<clipPath id="' + id + '">' + o.d.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</clipPath><g clip-path="url(#' + id + ')">'; }
-    var t = sty(o.st); return '<path d="' + o.d + '" fill="' + t[0] + '"' + (t[1] !== 1 ? ' fill-opacity="' + t[1] + '"' : '') + ' stroke="' + t[2] + '"/>';
+    var t = sty(o.st); return '<path d="' + o.d + '" fill="' + t[0] + '"' + (t[1] !== 1 ? ' fill-opacity="' + t[1] + '"' : '') + ' stroke="' + t[2] + (o.t && t[2] !== 'none' ? '" stroke-width="1.1' : '') + '"/>';
   }).join('');
 }
 function tree(g, pine) {
@@ -462,17 +468,45 @@ function puffs(cu, cv) {
   }); });
   return out;
 }
-// a landmark's flag stands on the plot's left corner, clear of the door, unless something already stands there
-var FLAGS = { grex: [-27, 6], pend: [-16, 15], frmanner: [40, 2], bible: [38, 0] };
+// a landmark's flag stands on the plot's left corner, or where its drawing leaves a clear spot: x, y, and -1 to fly left (null: it flies one of its own)
+var FLAGS = {
+  ballein: [34, -2], grex: [-42, 4, -1], jac: [-30, 0], pend: [-38, -4, -1], ten: [-34, -2, -1], emere: [26, 2], levgrav: [-34, -2, -1], loqui: [-38, -4], voc: [-44, 2],
+  rog: [44, 2, -1], phone: [-38, -4], flu: [-38, -4, -1], cad: [-32, -10, -1], lav: [28, 2], curr: [34, -2], fac: [-38, -4, -1], torq: [-38, -4, -1], pung: [-34, -2, -1],
+  acer: [26, 2], sequi: [-38, -4, -1], oeadverb: [-40, 6], logos: [-38, 6, -1], graph: [-22, 14], onym: [-34, -2, -1], schools: [-32, 10], noc: [-38, -4, -1],
+  benemale: [-38, -4, -1], dutch: [-34, -2, -1], theatre: [-38, -4, -1], frwit: [-42, 4], polis: [-36, 8, -1], demos: [-38, -4, -1], jus: [-38, -4, -1],
+  anthrop: [-34, -2, -1], poly: [-34, -2, -1], theos: [-38, -4, -1], sacer: [-34, -2, -1], frwar: [-38, -4], frang: [-30, 0, -1], caed: [-38, -4, -1], tome: [-38, -4, -1],
+  sci: [-34, -2, -1], gnosis: [28, 0], anim: [30, 0], verus: [-34, -2, -1], demind: [-38, -4, -1], nasc: [26, 2], plac: [-16, 0], cracy: [-38, -4, -1],
+  archy: [-34, -2, -1], caput: [-38, -4, -1], people: [38, -4], frpolitics: [36, -4], southasia: [-38, -4, -1], farflung: [-38, -4], italspan: [-34, -2, -1],
+  places: [-38, -4, -1], frpeople: [32, -2], frart: [-38, -4, -1], frplace: [-4, 14], yiddish: [-38, -4, -1], oeland: [-38, -4], oehall: [-38, 4, -1], oeverb: [-20, 6],
+  oecharacter: [-38, -4, -1], bestiary: [-34, -2, -1], mythb: [-38, -4], fiction: [-38, -4, -1], ferre: [-34, -2, -1], pell: [-38, -4], stare: [-28, -8], pon: [-24, -12],
+  jung: [-38, -4], sent: [-30, 0, -1], put: [-38, -4, -1], memor: [-34, -2, -1], orare: [-38, -4], corp: [-38, -4], ocul: [-30, 0, -1], aster: [-38, -4, -1],
+  mare: [36, 6], novsen: [-34, -2, -1], dies: [-30, 0, -1], prim: [-38, -4, -1], duo: [-30, 0, -1], par: [-28, 2], lex: [-34, -2, -1], dom: [-38, 6, -1],
+  civ: [-38, 6, -1], val: [-18, 18, -1], dur: [-34, -2, -1], vinc: [-38, -4, -1], son: [-34, -2, -1], ard: [-44, 2], am: [-38, 6, -1], tim: [32, -6], dol: [40, -1],
+  rid: [-34, -2, -1], bio: [-34, -2, -1], spir: [-32, 10, -1], genus: [-34, -2, -1], tex: [26, 2], fing: [-38, -4, -1], tend: null, lig: [30, -8], don: [-38, -4, -1],
+  deb: [32, -10], solv: [-24, -10, -1], mut: [-6, 24], agog: [-30, 0, -1], psyche: [30, 0], hypnos: [-34, -2, -1], nomos: [-38, -4], ergon: [24, -4], homos: [-38, -4, -1],
+  building: [-38, -4, -1], bookmaking: [-38, -4, -1], games: [-38, -4, -1], hebrew: [-38, 6, -1], lawfrench: [-34, -2, -1]
+};
 // where a building with no window of its own gets a lamp post rather than a new window: one spot, or one per size (null: no post at that size)
 var LAMP = {
-  demos: [[-28, 4], [-36, 0], [-38, -1], [38, -1]],
-  mythb: [[-28, 4], [-28, 4], [-28, 4], [-16, 15]], plac: [[-28, 4], [-28, 4], [-28, 4], [8, 19]],
-  emere: [[-28, 4], [-28, 4], [-36, 4], [6, 19]], oeverb: [[-28, 4], [-28, 4], [-42, 0], [1, 22]],
-  oecharacter: [[-34, 2], [-38, 0], [-28, 4], [-22, 11]], archy: [[-30, 4], [-36, 2], [-28, 4], [-22, 11]],
-  lav: [[-34, 2], null, null, null], logos: [[-36, 2], [-38, 2], [-44, 0], [4, 21]], manus: [[-28, 4], null, null, null]
+  ballein: [[-32, 6], null, null, null], jac: [[-26, 2], [-30, 0], [-36, 6], [-38, -4]], ten: [[-26, 6], null, null, null], manus: [[-34, 2], null, null, null],
+  emere: [[-26, 2], null, null, null], levgrav: [[-22, 2], null, null, null], dic: [[-20, 14], null, null, null], torq: [[-28, 4], null, null, null],
+  pung: [[-6, 14], null, null, null], acer: [[-14, 2], [-30, 6], [-38, 2], [-36, -4]], vid: [[-24, 2], null, null, null], krypt: [[-24, 0], null, null, null],
+  sequi: [[-32, 6], null, null, null], oeadverb: [[-26, 4], [-44, 0], [-44, 0], [38, -4]], logos: [[-28, 2], [-32, 6], [-40, 4], null],
+  benemale: [null, [-28, 6], [-30, 2], [-30, 0]], eudys: [[-22, 2], null, null, null], rhetoric: [[-20, 4], null, null, null], path: [[-26, 0], null, null, null],
+  demos: [[-26, 2], [-30, 2], [-36, 0], null], verus: [[-26, 2], null, null, null], plac: [[-34, 0], null, null, null], frlove: [[-30, 0], null, null, null],
+  frfood: [[-22, 2], null, null, null], people: [[-22, 2], null, null, null], southasia: [[-20, 14], null, null, null], places: [[-22, 2], null, null, null],
+  frart: [[-14, 14], null, null, null], yiddish: [[-26, 2], null, null, null], oecharacter: [[-26, 2], [-38, 0], null, null], trah: [[-34, 0], null, null, null],
+  stare: [[-22, 2], [-30, 2], [-36, 0], [-34, -2]], pon: [[-26, 2], [-30, 2], [-44, 0], [-38, -4]], put: [[-26, 2], [-32, 2], [-34, 2], [-32, -2]],
+  mon: [[-26, 6], [-28, 6], null, null], scrib: [[-26, 4], null, null, null], clam: [[-22, 2], null, null, null], corp: [[-22, 2], [-20, 2], null, null],
+  mare: [[-40, 4], [-42, 2], [-44, 0], [1, 19]], temp: [[-26, 2], [-38, 0], [-40, 0], null], dies: [[-26, 6], [-34, 6], [-34, 0], null],
+  par: [[-34, 0], [-36, 0], [-40, 0], [-38, -4]], lex: [[-20, 14], [-32, 6], null, null], am: [[-20, 14], [-28, 2], [-36, 6], [-34, -2]],
+  dol: [[-20, 14], [-30, 6], [-30, 2], null], pax: [[-28, 0], null, null, null], viv: [[-28, 6], null, null, null], bio: [[-30, 2], [-34, 6], null, null],
+  genus: [[-26, 0], [-28, 2], [-30, 2], null], tex: [[-24, 4], [-32, 6], [-44, 0], [-38, -4]], pher: [[-26, 0], [-28, 2], null, null],
+  psyche: [[-30, 0], null, null, null], nomos: [[-32, 2], [-34, 6], null, null], ergon: [[-36, 2], [-38, 4], [-38, 0], null],
+  bookmaking: [[-26, 2], [-32, 2], [-32, 2], [-32, -2]], games: [[-26, 0], [-30, 0], [-32, 6], [-30, 0]], japanese: [[-36, 6], null, null, null],
+  hebrew: [[-28, 2], [-28, 0], [-30, 0], [-34, -2]], latinphrase: [[-22, 2], null, null, null]
 };
-function lampAt(gid, T) { var p = LAMP[gid]; return p ? (p[0] && p[0].length ? p[T - 1] : p) : T > 3 ? [-22, 11] : [-28, 4]; }
+function lampAt(gid, T) { var p = LAMP[gid]; return p ? (p.length > 2 ? p[T - 1] : p) : T > 3 ? [-22, 11] : [-28, 4]; }
 function plain(g, T, R, lit) { var a = 11 + 2 * T, h = 12 + 4 * T, b = [0, 0, a, a]; box(g, 0, 0, a, a, h, PAPER); wl(g, b, 0.5, 0, 6, 10); wr(g, b, 0.5, 5, 6, 7, lit); gable(g, 0, 0, a, a, h, 9, R, PAPER, 3); }
 // groupId picks the family's own building (buildings.js), which sizes its own landmark; without one, type picks a kit shape
 function drawPlot(g, type, sec, lv, lit, worn, groupId) {
@@ -483,7 +517,7 @@ function drawPlot(g, type, sec, lv, lit, worn, groupId) {
   var lp = LAMP[groupId] && lampAt(groupId, lv >= 15 ? 4 : T);
   if (!g.lit && g.w < 4) g.lit = g.dim || (!lp && wallWin(g)) || (g.lamp && !lp ? (add(g, 'ln', g.lamp[0]), add(g, YELLOW, g.lamp[1]), g.lamp[1]) : post(g, lp || lampAt('', lv >= 15 ? 4 : T)));
   if (!lit) g.lit = g.w < 4 && g.on || ''; // g.on: what shines every night, unless the building has fallen
-  g.s = s1; if (lv >= 15) { var fl = FLAGS[groupId] || [-40, 2]; flag(g, fl[0], fl[1]); }
+  g.s = s1; if (lv >= 15 && FLAGS[groupId] !== null) { var fl = FLAGS[groupId] || [-40, 2]; flag(g, fl[0], fl[1], fl[2]); }
   if (g.ops !== out) { var body = g.ops; g.ops = out; damage(g, body, worn, (T > 1 || groupId !== 'grex') && WEAR[groupId]); g.w = 0; }
   g.s = s0;
 }
@@ -525,13 +559,13 @@ var LAND = {
 };
 // a building's paint as a 3px grid of covered points: 2 where a roof is the topmost part, else 1
 function paintGrid(ops) {
-  var sh = [], b = opsBox(ops), S = 3, r, i, j;
-  ops.forEach(function (o) { if (typeof o.d === 'string' && SOLID(o.st)) shapes(o.d).forEach(function (s) { sh.unshift({ p: s.p, b: spread([s]), v: o.k === 'r' || o.k === 't' ? 2 : 1 }); }); });
+  var sh = [], b = opsBox(ops), S = 3, r, i, j, cut = []; // cut: what a fallen building's parts are clipped to, so nothing hangs from what has come down
+  ops.forEach(function (o) { if (o.st === 'clip') cut = cut.concat([shapes(o.d.join(''))]); else if (o.st === 'end') cut = cut.slice(0, -1); else if (typeof o.d === 'string' && SOLID(o.st)) shapes(o.d).forEach(function (s) { sh.unshift({ p: s.p, b: spread([s]), v: o.k === 'r' || o.k === 't' ? 2 : 1, cut: cut }); }); });
   r = { x0: b.x0, y0: b.y0, w: Math.max(0, Math.ceil((b.x1 - b.x0) / S) + 1), h: Math.max(0, Math.ceil((b.y1 - b.y0) / S) + 1), S: S, top: b.y0 };
   r.bits = new Uint8Array(r.w * r.h);
   for (j = 0; j < r.h; j++) for (i = 0; i < r.w; i++) {
     var x = b.x0 + i * S, y = b.y0 + j * S;
-    var top = sh.find(function (s) { return x >= s.b.x0 && x <= s.b.x1 && y >= s.b.y0 && y <= s.b.y1 && inside(s.p, x, y); });
+    var top = sh.find(function (s) { return x >= s.b.x0 && x <= s.b.x1 && y >= s.b.y0 && y <= s.b.y1 && inside(s.p, x, y) && s.cut.every(function (c) { return c.some(function (q) { return inside(q.p, x, y); }); }); });
     r.bits[j * r.w + i] = top ? top.v : 0;
   }
   return r;
@@ -820,7 +854,7 @@ function hangSpot(p, id, t, room, sees) {
           bad += room.fog[cc] * 1e3 + room.tk[cc] * 10 + room.hard[cc] + (o !== -1 && o !== id ? 10 : 0); // the fog, another building or sign, then a lamp, tree or mist
           if (room.walk[cc]) cost += 2;
           if (holes.some(function (o) { return on(o, px, py, 0); })) cost += 3; // over its own door or a window
-          else if (o === id && onG(g, px, py) && !(px > f0 - 1 && px < f1 + 1 && py < fy + 1 && py > fy - H - 1)) cost += 2; // over a part of its own that may stand in front
+          else if (o === id && onG(g, px, py) && !(!f[7] && px > f0 - 1 && px < f1 + 1 && py < fy + 1 && py > fy - H - 1)) cost += 2; // over a part of its own that may stand in front
         }
         if ((!best || bad * 1e4 + cost < best.sc) && (loose > 2 || sees(ax, foot))) best = { sc: bad * 1e4 + cost, x: x, y: y, w: w, h: h, k: kb, ax: ax, ay: ay, foot: foot, sd: sd, wk: k, L: L, gy: base + K * a }; // gy: the ground under the board
         }
@@ -835,7 +869,7 @@ function hangSpot(p, id, t, room, sees) {
   var all = b.P.concat(arm), xs = all.map(function (q) { return q[0]; }), ys = all.map(function (q) { return q[1]; });
   b.face = [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)]; b.box = b.face.slice(); b.post = [[b.ax, b.ay - 1.6], [arm[1][0], arm[1][1] - 1], [arm[2][0], arm[2][1] + 1], [b.ax, b.ay + 1.6]];
   b.d = para(b.x, b.y, b.w + 2, b.h + 2, b.k) + 'M' + arm.map(function (q) { return n1(q[0]) + ' ' + n1(q[1]); }).join('L') + 'z' + (b.foot > b.ay ? para(b.ax, (b.ay + b.foot) / 2, 1.4, b.foot - b.ay, 0) : '');
-  room.take([corners(b.x, b.y, b.w + 8, b.h + 8, b.k), arm]);
+  room.take([corners(b.x, b.y, b.w + 8, b.h + 8, b.k), arm.map(function (q, i) { return [q[0], q[1] + (i < 2 ? -2 : 2)]; })]); // the bracket taken wide enough for the grid to see it
   return b;
 }
 function hangOps(b, t) {

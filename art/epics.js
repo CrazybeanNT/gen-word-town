@@ -230,10 +230,10 @@ var EPICS = (function () {
     var cols = [RED, BLUE, YELLOW, TREE, '#8A5AA8'], r, k, n = 0;
     drum(g, c('#C2CAD6'), 30, 30, 0, 6);
     for (r = 0; r < 5; r++) for (k = 0; k < 5 - r; k++) folk(g, c, cols[n++ % 5], (k - (4 - r) / 2) * 12.5, -6 - r * 23, 1.05);
-    var torch = flame(g, c(YELLOW), 8, -144, 0.8);
-    ln(g, [5, -128, 8, -140]); light(g, dark, torch);
-    frames(g, dark, id + 'h', 2, 1.2, function (h, p) { ln(h, p ? [-4, -128, -12, -138] : [-4, -128, -13, -132]); add(h, c(PAPER), el(h, p ? -12 : -13, p ? -139 : -133, 2, 2)); });
-    flicker(g, dark, id + 'f', 0.5, 1, function (h) { add(h, c(RED), el(h, 8, -147, 2, 3)); });
+    var torch = flame(g, c(YELLOW), 11, -130, 0.8);
+    ln(g, [5, -113, 11, -126]); light(g, dark, torch);
+    frames(g, dark, id + 'h', 2, 1.2, function (h, p) { ln(h, p ? [-5, -113, -12, -124] : [-5, -113, -13, -118]); add(h, c(PAPER), el(h, p ? -12 : -13, p ? -125 : -119, 2, 2)); });
+    flicker(g, dark, id + 'f', 0.5, 1, function (h) { add(h, c(RED), el(h, 11, -133, 2, 3)); });
   }
 
   // 12 · god, holy, faith, saints, all

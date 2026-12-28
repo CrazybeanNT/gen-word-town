@@ -79,7 +79,7 @@ def('aster', 'rocket pad', grow([0.9, 1, 1, 1], function (g, T, R, lit) {
   if (T > 1) band(g, x, y - h * 0.32, r, r, 3, RED);
   for (i = 0; i < (T > 2 ? 2 : 1); i++) { d = el(g, x, y - h * 0.8 + i * 9, 2.7, 2.7); add(g, BLUE, d); if (lit) g.lit += d; } }, { far: [0, -16] }); // portholes
   if (T > 1) { g.q = 2; mv(g, 'beat', x - r - 11, y + 4, function () { add(g, PAPER, el(g, x - r - 9, y + 3, 4, 3.5) + el(g, x - r - 14, y + 1, 3, 2.8)); }); g.q = 0; }
-  if (T > 3) { g.q = 2; pflag(g, 30, 4, 18, BLUE); star(g, YELLOW, 33.5, -10.5, 2.6, 1.1, 4); pflag(g, -30, -2, 18, BLUE); star(g, YELLOW, -26.5, -16.5, 2.6, 1.1, 4); g.q = 0; }
+  if (T > 3) { g.q = 2; pflag(g, 30, 4, 18, YELLOW); pflag(g, -30, -2, 18, YELLOW); g.q = 0; }
   lift(g, 3);
 }));
 
@@ -101,7 +101,7 @@ def('mare', 'dry dock', grow([0.88, 0.96, 1, 1], function (g, T, R, lit) {
   if (T < 2) { for (i = -3; i < 4; i++) s += pl(g, [i * 6, y - hh - 2 - (i + 3) * 0.67, i * 6, y - hh - 8 - (i + 3) * 0.67]); add(g, 'ln', s); } // bare ribs: still being built
   if (T > 2) { g.q = 2; add(g, YELLOW, P(g, ['M', L + 6, y - hh - 5, 'Q', L + 13, y - hh - 9, L + 11, y - hh - 1, 'Q', L + 8, y - hh - 2, L + 5, y - hh + 1, 'z'])); disc(g, YELLOW, L + 12, y - hh - 9, 2.2); g.q = 0; } }, { a: 4 }); // the figurehead
   prop(-9, -7); prop(8, 6); if (T > 1) { prop(-L + 11, -L + 12); prop(L - 5, L - 7); }
-  if (T > 1) { g.q = 1; logs(g, -L - 8, y + 12, T > 2 ? 6 : 3); g.q = 0; }
+  if (T > 1) { g.q = 1; logs(g, T > 3 ? -L - 11 : -L - 8, y + (T > 3 ? 2 : 12), T > 2 ? 6 : 3); g.q = 0; }
 }));
 
 ENV.P.lagoonvent = function (g) { add(g, '#2B2730', pg(g, [-7, 1, -3, -7, 3, -7, 7, 1])); add(g, LAVA, el(g, 0, -7, 3, 1.4)); add(g, PAPER, el(g, -1, -13, 3, 3) + el(g, 3, -20, 4, 4)); };

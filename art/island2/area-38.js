@@ -74,19 +74,19 @@ def('autos', 'robot house', grow([1, 1.04, 1.08, 1.05], function (g, T, R, lit) 
   function arm(sg, up) {
     var x = sg * (au + 2.8), y = -hz + sg * (au + 2.8) * K, z = up ? h - 5 : h - 13, len = up ? 13 : 9;
     box(g, x, y - z, 2.8, 3, len, BLUE); if (up) top(g, x, y - z, 2.8, 3, len, BLUE);
-    if (up) { g.q = 2; add(g, RED, pg(g, [x - 5, y - z - len - 8, x - 2.5, y - z - len - 8, x - 2.5, y - z - len - 3.5, x + 2.5, y - z - len - 3.5, x + 2.5, y - z - len - 8, x + 5, y - z - len - 8, x + 5, y - z - len - 1, x - 5, y - z - len - 1])); g.q = 0; }
+    if (up) { g.q = 2; fine(add)(g, RED, pg(g, [x - 5, y - z - len - 8, x - 2.5, y - z - len - 8, x - 2.5, y - z - len - 3.5, x + 2.5, y - z - len - 3.5, x + 2.5, y - z - len - 8, x + 5, y - z - len - 8, x + 5, y - z - len - 1, x - 5, y - z - len - 1])); g.q = 0; }
     else add(g, RED, el(g, x - 0.5, y - z + 1.5, 3, 2.4));
   }
   arm(-1, false);
   if (hz) [-6, 6].forEach(function (u) { box(g, u, u * K, 3.4, av - 2, hz + 1, MUTED); }); // it stands on two feet
   box(g, 0, -hz, au, av, h, GREY); wl(g, b, 0.5, 0, 6.5, 10); // the door in its chest
-  if (T > 2) { add(g, PAPER, rq(g, c, 4, 14, h * 0.42, h * 0.42 + 6.5)); [RED, YELLOW, BLUE].forEach(function (col, i) { add(g, col, el(g, c.Fx + 6.2 + i * 2.8, c.Fy - (6.2 + i * 2.8) * K - h * 0.42 - 3.2, 1.2, 1.3)); }); }
+  if (T > 2) { add(g, PAPER, rq(g, c, 4, 14, h * 0.42, h * 0.42 + 6.5)); [RED, YELLOW, BLUE].forEach(function (col, i) { fine(add)(g, col, el(g, c.Fx + 6.2 + i * 2.8, c.Fy - (6.2 + i * 2.8) * K - h * 0.42 - 3.2, 1.2, 1.3)); }); }
   top(g, 0, -hz, au, av, h, GREY);
   box(g, hb[0], hb[1], hb[2], hb[3], hh, GREY); // its head is the attic: two round eyes and a grille
   var e = el(g, hc.Lx + 4.6, hc.Ly + 4.6 * K - 7.6, 2.7, 3) + el(g, hc.Lx + 11.4, hc.Ly + 11.4 * K - 7.6, 2.7, 3);
   add(g, T > 3 ? YELLOW : PAPER, e); if (lit || T > 3) g.lit += e; if (T > 3) g.on = (g.on || '') + e;
   add(g, 'k', el(g, hc.Lx + 5, hc.Ly + 5 * K - 7.4, 1, 1.1) + el(g, hc.Lx + 11.8, hc.Ly + 11.8 * K - 7.4, 1, 1.1));
-  add(g, PAPER, lq(g, hc, 4, 12, 1.2, 3.6)); add(g, 'ln', pl(g, [hc.Lx + 6.7, hc.Ly + 6.7 * K - 1.2, hc.Lx + 6.7, hc.Ly + 6.7 * K - 3.6]) + pl(g, [hc.Lx + 9.3, hc.Ly + 9.3 * K - 1.2, hc.Lx + 9.3, hc.Ly + 9.3 * K - 3.6]));
+  g.t = 1; add(g, PAPER, lq(g, hc, 4, 12, 0.8, 4.2)); add(g, 'ln', pl(g, [hc.Lx + 6.7, hc.Ly + 6.7 * K - 1.2, hc.Lx + 6.7, hc.Ly + 6.7 * K - 3.6]) + pl(g, [hc.Lx + 9.3, hc.Ly + 9.3 * K - 1.2, hc.Lx + 9.3, hc.Ly + 9.3 * K - 3.6])); g.t = 0;
   top(g, hb[0], hb[1], hb[2], hb[3], hh, R);
   if (T > 2) { box(g, hc.Lx - 0.5, hc.Ly - 5, 1.5, 1.5, 3.4, RED); box(g, hc.Rx - 1, hc.Ry - 5, 1.5, 1.5, 3.4, RED); } // ear bolts
   g.q = 2; ln(g, [0, ty, 0, ty - 8]); add(g, RED, el(g, 0, ty - 9.5, 2.2, 2.2));
@@ -115,8 +115,8 @@ def('homos', 'odd-one-out row', grow([1.05, 1.05, 1.05, 1.05], function (g, T, R
       drs += pg(g, p(-1.6, av, 0).concat(p(1.6, av, 0), p(1.6, av, 6.5), p(-1.6, av, 6.5)));
       if (T > 2) { var q = pg(g, p(-1.6, av, 10).concat(p(1.6, av, 10), p(1.6, av, 14), p(-1.6, av, 14))); drs += q; if (lit) g.lit += q; } // a second floor, on all of them
     }
+    add(g, 'k', drs); drs = ''; // every door alike
   }
-  add(g, 'k', drs); // every door alike
   if (T > 3) { g.q = 1; add(g, 'ln', pl(g, [-L - 9, -L * K + 5, L - 9, L * K + 5]) + pl(g, [-L - 9, -L * K + 8, L - 9, L * K + 8]) + pl(g, [-L - 9, -L * K + 10, -L - 9, -L * K + 4]) + pl(g, [-9, 10, -9, 4]) + pl(g, [L - 9, L * K + 10, L - 9, L * K + 4])); g.q = 0; } // one fence for all of them
 }));
 

@@ -108,7 +108,7 @@ var RIVER = (function () {
   function mill(g, T, R, lit) {
     var au = [10, 13, 15, 16][T - 1], av = [9, 11, 12, 13][T - 1], h = [12, 16, 20, 24][T - 1], b = [-6, -2, au, av], c = cor(-6, -2, au, av), r = [9, 12, 14, 16][T - 1];
     if (T > 3) { g.q = 1; box(g, -6, -2, au + 4, av + 4, 4, SLATE); top(g, -6, -2, au + 4, av + 4, 4, SLATE); g.q = 0; g.oy -= 4 * g.s; }
-    box(g, -6, -2, au, av, h, PAPER); wl(g, b, 0.7, 0, 7, 11); wl(g, b, 0.3, h * 0.5, 5, 7, lit); if (T > 2) wl(g, b, 0.3, h * 0.5 - 13, 5, 7, lit);
+    box(g, -6, -2, au, av, h, PAPER); wl(g, b, 0.7, 0, 7, 11); wl(g, b, 0.3, h * 0.5, 5, 7, lit);
     gable(g, -6, -2, au, av, h, 9 + au * 0.3, R, PAPER, 2); if (T > 1) chimney(g, -12, -6, h + 8, 12);
     var wx = (c.Fx + c.Rx) / 2 + 6, wy = (c.Fy + c.Ry) / 2 - r * 0.55;
     var fy = wy + r - 2; g.q = 1; add(g, TEAL, pg(g, [wx - 12, fy - 1, wx + 8, fy + 20 * K - 1, wx + 1, fy + 20 * K + 7 * K + 3, wx - 19, fy + 7 * K + 3])); g.q = 0; // the race under the wheel, out to the river

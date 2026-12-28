@@ -3,6 +3,7 @@ function hoop(g, x, y, rx, ry, w, col) { var a = n1((rx - w) * g.s), b = n1((ry 
 function beam(g, x0, y0, x1, y1, w, col) { add(g, col, pg(g, [x0 - w, y0, x0 + w, y0, x1 + w, y1, x1 - w, y1])); }
 function ladder(g, x0, y0, x1, y1, n) { var s = pl(g, [x0 - 1.8, y0, x1 - 1.8, y1]) + pl(g, [x0 + 1.8, y0, x1 + 1.8, y1]), i; for (i = 1; i < n; i++) { var x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; s += pl(g, [x - 1.8, y, x + 1.8, y]); } add(g, 'ln', s); }
 function flutter(g, x, y, s, col) { add(g, col, pg(g, [x, y, x - 5 * s, y - 5 * s, x - 6 * s, y + 2 * s]) + pg(g, [x, y, x + 5 * s, y - 5 * s, x + 6 * s, y + 2 * s])); add(g, 'k', el(g, x, y - s, 0.9 * s, 2.6 * s)); }
+flutter = fine(flutter);
 
 flutter = moving('flap', flutter);
 
@@ -23,7 +24,7 @@ def('psyche', 'butterfly pavilion', grow([0.8, 0.9, 1, 1.05], function (g, T, R,
   g.q = 2; add(g, 'ln', P(g, ['M', -1, y - 10, 'Q', -3, y - 20, -9, y - 23, 'M', 1, y - 10, 'Q', 3, y - 20, 9, y - 23]));
   if (T > 2) add(g, YELLOW, el(g, -9, y - 23, 2, 2) + el(g, 9, y - 23, 2, 2) + el(g, -29, y - 17, 1.6, 1.6) + el(g, 29, y - 17, 1.6, 1.6) + el(g, -25, y - 7, 1.6, 1.6) + el(g, 25, y - 7, 1.6, 1.6)); });
   g.q = 0;
-  if (T > 3) { g.q = 2; flutter(g, -30, y + 12, 0.8, RED); flutter(g, 31, y - 30, 0.8, YELLOW); flutter(g, -24, y - 34, 0.7, PAPER); g.q = 0; }
+  if (T > 3) { g.q = 2; flutter(g, -33, y + 14, 1.1, RED); flutter(g, 31, y - 30, 1.1, YELLOW); flutter(g, -24, y - 34, 1, PAPER); g.q = 0; }
 }));
 
 def('mania', 'crooked house', grow([1, 1, 1, 1], function (g, T, R, lit) {
@@ -97,7 +98,7 @@ def('physis', 'treehouse', grow([0.85, 0.92, 1, 1], function (g, T, R, lit) {
   mv(g, 'swing', p.Lx + 6, p.Ly + 6 * K - 1.5, function () { ladder(g, -12, 6, p.Lx + 6, p.Ly + 6 * K - 1.5, 6); }, { a: 7 });
   g.q = 0;
   add(g, TREE, el(g, -17, -27, 6, 5) + el(g, 19, T > 2 ? -22 : -27, 6, 5));
-  if (T > 1) nest(2, -62); if (T > 3) nest(-27, -31);
+  if (T > 1) nest(2, -62); if (T > 3) nest(-20, -31);
 }));
 
 def('kosmos', 'armillary sphere', grow([1, 1, 1, 1], function (g, T, R, lit) {
@@ -111,10 +112,10 @@ def('kosmos', 'armillary sphere', grow([1, 1, 1, 1], function (g, T, R, lit) {
     for (k = 0; k < 14; k++) { var t = k * Math.PI / 7, cs = Math.cos(t), sn = Math.sin(t); a.push(r * 0.87 * cs + r * 0.17 * sn, y - r * 0.4 * cs + r * 0.36 * sn); b.unshift(r * 0.63 * cs + r * 0.07 * sn, y - r * 0.29 * cs + r * 0.15 * sn); }
     add(g, YELLOW, pg(g, a) + pg(g, b));
   }
-  var ball = el(g, 0, y, r * 0.2, r * 0.2); mv(g, 'beat', 0, y, function () { add(g, T > 2 ? BLUE : YELLOW, ball); }); if (lit && T > 2) g.lit += ball;
+  var ball = el(g, 0, y, r * 0.2, r * 0.2); mv(g, 'beat', 0, y, function () { add(g, T > 2 ? BLUE : YELLOW, ball); }); if (lit) g.lit += ball;
   hoop(g, 0, y, r + 1.5, r + 1.5, 3.4, BR);
   add(g, BR, el(g, r * 0.34, y - r - 4, 2, 2));
-  if (T > 3) { g.q = 2; add(g, RED, el(g, r * 0.8, y - r * 0.33, 2.6, 2.6)); add(g, PAPER, el(g, -r * 0.75, y + r * 0.2, 2, 2)); star(g, YELLOW, r * 0.34, y - r - 9, 4.5, 1.9, 5); g.q = 0; } // small worlds going round
+  if (T > 3) { g.q = 2; add(g, RED, el(g, r * 0.8, y - r * 0.33, 2.6, 2.6)); add(g, PAPER, el(g, -r * 0.75, y + r * 0.2, 2, 2)); fine(star)(g, YELLOW, r * 0.34, y - r - 10, 5.5, 2.4, 5); g.q = 0; } // small worlds going round
 }));
 
 ENV.P.cavernsshroom = function (g) { add(g, PAPER, pg(g, [-1.6, 1, 1.6, 1, 1.2, -6, -1.2, -6])); add(g, '#EDE3FA', P(g, ['M', -7, -5, 'Q', -6, -13, 0, -13, 'Q', 6, -13, 7, -5, 'z'])); add(g, '#C9A6FF', el(g, -2.5, -8.5, 1.3, 1.3) + el(g, 2.5, -9.5, 1.3, 1.3)); };

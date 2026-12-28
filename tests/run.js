@@ -1053,6 +1053,22 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const w = way(20, 20); assert.ok(w.every(q => Math.abs(q[0]) < 2), 'straight out onto the lane, no hook round the yard: ' + JSON.stringify(w));
   });
   const both = await import('../js/art.js?paths'); (await import('../js/art2.js')).install(both);
+  test('art: every building at every stage and damage state is a whole drawing that stays by its plot, and never shrinks to a stub as it levels', () => {
+    const lv = n => both.AREA_GROUPS.map(() => [n, n, n, n, n]), all = both.AREA_GROUPS.map((g, i) => i), size = {}, bad = [];
+    for (const isle of [0, 1]) for (const [n, w] of [[1, 0], [1, 1], [5, 0], [5, 2], [5, 4], [10, 0], [10, 2], [10, 4], [15, 0], [15, 2], [15, 4]]) {
+      const v = both.hamlet({ isle, done: isle ? 39 : 19, open: all, lv: lv(n), groups: both.AREA_GROUPS, worn: w ? Object.fromEntries(all.flatMap(a => [0, 1, 2, 3, 4].map(k => [a + '-' + k, w]))) : {}, epics: { bridge: { won: true } } });
+      for (const p of v.plots) {
+        const ops = v.parts[p.id].ops.filter(o => typeof o.d === 'string'), name = p.group + ' level ' + n + ' damage ' + w;
+        if (ops.some(o => /NaN|undefined|Infinity/.test(o.d))) { bad.push(name + ': broken path'); continue; }
+        const pts = ops.filter(o => !['clip', 'end', 'raw', 'sh'].includes(o.st)).flatMap(o => both.shapes(o.d)).flatMap(s => s.p), xs = pts.map(q => q[0] - p.x), ys = pts.map(q => q[1] - p.y);
+        const [l, r, u, d] = [-Math.min(...xs), Math.max(...xs), -Math.min(...ys), Math.max(...ys)];
+        if (l > 66 || r > 66 || u > 112 || d > 36) bad.push(name + ': outgrows its plot ' + [l, r, u, d].map(Math.round));
+        if (l + r < 8 || u + d < 8) bad.push(name + ': draws too little');
+        if (!w) { const was = size[p.id]; if (was && (l + r) * (u + d) < was * 0.5) bad.push(name + ': smaller than the stage before'); size[p.id] = (l + r) * (u + d); }
+      }
+    }
+    assert.deepStrictEqual(bad, []);
+  });
   test('village centres: every area has a yard round its centre building, its neighbours\' paths lead into it, and nothing loose stands about', () => {
     for (const isle of [0, 1]) for (const n of [1, 5, 12, 15, 20]) {
       const v = both.hamlet({ isle, done: isle ? 39 : 19, open: both.AREAS.map((_, i) => i), lv: both.AREAS.map(() => [n, n, n, n, n]) }), lost = v.plots.filter(p => p.n && !v.ways.some(w => w.id === p.id));

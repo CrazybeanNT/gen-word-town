@@ -21,7 +21,7 @@ def('japanese', 'torii gate', grow([1, 1, 1, 1], function (g, T, R, lit) {
   if (T > 1) { slamp(g, x - w - 10, y + 4, lit); slamp(g, x + w - 12, y + w * K + 9, lit); }
   if (T > 3) { // the straw rope and its paper streamers
     g.q = 2; add(g, 'ln', P(g, ['M', x - w, y - w * K - h + 12, 'Q', x, y - h + 19, x + w, y + w * K - h + 12]));
-    [-0.5, 0, 0.5].forEach(function (f) { var px = x + f * w, py = y + f * w * K - h + 15.5 - Math.abs(f) * 3; mv(g, 'swing', px, py, function () { add(g, PAPER, pg(g, [px - 1.6, py, px + 1.6, py, px + 2.6, py + 5, px - 0.6, py + 5])); }, { a: 18 }); }); g.q = 0;
+    [-0.5, 0, 0.5].forEach(function (f) { var px = x + f * w, py = y + f * w * K - h + 15.5 - Math.abs(f) * 3; mv(g, 'swing', px, py, function () { fine(add)(g, PAPER, pg(g, [px - 2, py, px + 2, py, px + 3, py + 6.5, px - 1, py + 6.5])); }, { a: 18 }); }); g.q = 0;
   }
 }));
 
@@ -30,7 +30,7 @@ def('hebrew', 'scroll house', grow([1, 1, 1, 1], function (g, T, R, lit) {
   function roller(x, y) {
     add(g, DIRT, el(g, x, y, 4.6, 4.6 * K)); cyl(g, x, y - 1.5, 3.3, 3.3, h - 3, PAPER); add(g, DIRT, el(g, x, y - h + 1.5, 4.6, 4.6 * K));
     add(g, DIRT, pg(g, [x - 1.3, y - h + 1, x + 1.3, y - h + 1, x + 1.3, y - h - 4.5, x - 1.3, y - h - 4.5]) + el(g, x, y - h - 5.5, 2.3, 2.3));
-    if (T > 2) crown(g, x, y - h - 7, 0.36);
+    if (T > 2) fine(crown)(g, x, y - h - 7, 0.45);
   }
   if (T > 1) { box(g, 0, 2, au + 4, 4, 2, STONE); top(g, 0, 2, au + 4, 4, 2, STONE); lift(g, -2); }
   if (T > 3) { ln(g, [cc.Bx, cc.By, cc.Bx, cc.By - H]); ln(g, [cc.Lx, cc.Ly, cc.Lx, cc.Ly - H]); ln(g, [cc.Rx, cc.Ry, cc.Rx, cc.Ry - H]); }
@@ -75,12 +75,12 @@ def('latinphrase', 'laurel rotunda', grow([1, 1, 1, 1], function (g, T, R, lit) 
   cyl(g, 0, -e, r + 1, r + 1, 5, PAPER);
   if (T > 1) band(g, 0, -e - 1.2, r + 1, r + 1, 2.6, R);
   for (i = -2; i < 3; i++) { var mx = i * (r - 2) / 2.6, my = -e - 2.5 + (r + 1) * K * Math.sqrt(1 - mx * mx / (r + 1) / (r + 1)); s += pl(g, [mx - 1.1, my, mx + 1.1, my]); }
-  add(g, 'ln', s);
+  fine(add)(g, 'ln', s);
   add(g, PAPER, el(g, 0, -e - 5, r + 1, (r + 1) * K)); kind(g, 't');
   var ty = -e - 5; if (T > 2) { dome(g, 0, 0, r - 1, e + 5, R); ty -= r - 2; }
   g.q = 2; s = '';
   [-1, 1].forEach(function (sd) { for (i = 0; i < 5; i++) { var a = (-70 + i * 40) * Math.PI / 180, px = sd * 8 * Math.cos(a), py = ty - 9.5 - 8 * Math.sin(a), tx = -sd * Math.sin(a), tyy = -Math.cos(a), nx = sd * Math.cos(a), ny = -Math.sin(a); s += pg(g, [px - tx * 2.6, py - tyy * 2.6, px + nx * 2.4, py + ny * 2.4, px + tx * 3.8, py + tyy * 3.8, px - nx * 2.4, py - ny * 2.4]); } });
-  add(g, T > 3 ? YELLOW : TREE, s); add(g, RED, pg(g, [-2.2, ty - 2.5, 2.2, ty - 2.5, 3, ty + 1, -3, ty + 1])); g.q = 0;
+  fine(add)(g, T > 3 ? YELLOW : TREE, s); add(g, RED, pg(g, [-2.2, ty - 2.5, 2.2, ty - 2.5, 3, ty + 1, -3, ty + 1])); g.q = 0;
 }));
 
 def('lawfrench', 'gavel hall', grow([1.12, 1.1, 1.08, 1], function (g, T, R, lit) {
@@ -101,7 +101,7 @@ def('lawfrench', 'gavel hall', grow([1.12, 1.1, 1.08, 1], function (g, T, R, lit
   if (T > 2) {
     box(g, cx + Lh - 2.5, cy + (Lh - 2.5) * K, 2.5, av + 0.6, z1, PAPER); add(g, 'k', rq(g, c, av - 1.2, av + 2.4, 0, 6.5)); var s = '';
     [[-5.4, 0], [-5.6, -3.6], [-4.6, -7.4], [-1.6, -9.6], [2, -9.8], [5, -7.8], [6.2, -4.2], [6.2, -0.6]].forEach(function (p) { s += el(g, ex + p[0], ey - p[0] * K + p[1] - 1.5, 2.4, 2.4); });
-    add(g, PAPER, s);
+    fine(add)(g, PAPER, s);
   }
   if (T > 3) scales(g, hx, cy0 - ty + 2, 0.85);
 }));
