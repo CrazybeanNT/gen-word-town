@@ -95,9 +95,9 @@ ENV.B.paperboat = function (i) { return '<path d="M-8 -3h16l-4 5h-8z" fill="' + 
 env('estuary', { moves: true, kind: 'water', ground: '#E9DDB4', speck: '#D8C994',
   lines: [[[0.04, -ENV.E], [0.2, -1.0], [-0.2, -0.7], [0.2, -0.36], [0, 0], [-0.2, 0.36], [0.2, 0.7], [-0.2, 1.0], [-0.04, ENV.E]]], // a channel that curls like a line of handwriting
   spur: { 'u+': { p: [[ENV.E, 0], [0.8, 0.02], [0.2, 0]], layers: [[INK, 26], ['#C9A46E', 22]] } }, // a footpath from the dry side
-  foot: { col: '#C9A46E', edge: 1 },
+  foot: { col: '#C9A46E' },
   layers: [[INK, 28], ['#2B3F7A', 24], ['#4563A8', 9]], flow: [[PAPER, 2.5, '9 21', 4]], bead: { kind: 'paperboat', n: 4, dur: 30 },
-  props: [[1.16, -0.34, 'estuaryquills'], [-0.44, 0.06, 'estuaryquills'], [-1.1, 0.3, 'estuaryquills'], [1.14, 0.36, 'estuarybank'], [-0.42, -0.2, 'estuarybank'], [-1.0, -0.14, 'estuarybottle'], [0.36, 1.12, 'reeds']] });
+  pair: 'estuaryquills' });
 
 epic(24, 'The Message in a Bottle', 'Written, read, cried aloud and prayed over: one letter the tide carries out', EK.AT_R, function (g, c, dark, id) {
   var GL = '#BFE3D8', r = 27, h = 62, y0 = -6, nk = 9, sh = 16, nh = 16, ty = y0 - h - sh - nh;

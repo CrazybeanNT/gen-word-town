@@ -140,7 +140,7 @@ ENV.P.terracestea = function (g) { var i; for (i = 0; i < 3; i++) { add(g, TREE,
 env('terraces', { ground: '#B9CC7E', speck: '#A4B96A', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], hub: [0, 0, 30, 14],
   layers: [[INK, 36], ['#CFC8B8', 32], ['#A9A294', 32, ' stroke-dasharray="1.5 9" stroke-linecap="butt"'], ['#C99A63', 20], ['#B98A55', 20, ' stroke-dasharray="7 9" stroke-linecap="butt"']],
   bead: { kind: 'person', n: 3, dur: 32 },
-  props: [[-0.66, -1.13, 'terraceswall'], [0.66, 1.13, 'terraceswall'], [0.7, -1.13, 'terraceswall'], [0.3, -0.42, 'terracesrack'], [-0.32, 0.4, 'terracesrack'], [1.15, 0.42, 'terracestea'], [-1.15, -0.42, 'terracestea'], [0.34, 0.36, 'terracestea'], [-0.36, -0.34, 'bush']] });
+  pair: 'terracestea' });
 
 epic(34, 'The Gossamer Web', 'Woven, stretched and bound in one night of work, and shaped to fool a fly', EK.AT_R, function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view

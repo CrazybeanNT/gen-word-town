@@ -113,8 +113,8 @@ ENV.P.reefchest = function (g) { box(g, 0, 0, 5, 3.5, 5, WOOD); top(g, 0, 0, 5, 
 ENV.B.reefcrab = function (i) { return '<path d="M-6 -2l-3 -4 3 -1zM6 -2l3 -4 -3 -1z" fill="' + RED + '"/><ellipse cy="-2" rx="6" ry="3.6" fill="' + RED + '"/><path d="M-4 1l-3 3M4 1l3 3"/>' + ['<circle cy="-8.5" r="3.2" fill="' + YELLOW + '"/>', '<path d="M-3 -5.5l1 -8h4l1 8z" fill="' + WATER + '"/>', '<path d="M-4 -5.5q0 -7 4 -7q4 0 4 7z" fill="' + PAPER + '"/>'][i % 3]; };
 env('reef', { ground: '#F08C7A', speck: '#2FA58E', shape: '+', only: ['u-', 'u+', 'v-', 'v+'], hub: [0, 0, 30, 14],
   layers: [[INK, 36], ['#2FA58E', 32], ['#FBEBC2', 22], ['#8FDCCF', 5, ' stroke-dasharray="3 9" stroke-linecap="round"']],
-  foot: { col: '#FBEBC2', edge: 1 }, bead: { kind: 'reefcrab', n: 5, dur: 30 },
-  props: [[-1.12, -0.3, 'reefcoral'], [1.1, 0.4, 'reefpool'], [0.34, -1.08, 'reefwood'], [-0.36, 1.08, 'reefchest'], [-0.36, 1.1, 'anchor']] });
+  foot: { col: '#FBEBC2' }, bead: { kind: 'reefcrab', n: 5, dur: 30 },
+  pair: 'reefcoral' });
 
 epic(40, 'The Flotsam Tower', 'Built from whatever every far tide washed up: no two pieces from the same shore', EK.AT_R, function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view

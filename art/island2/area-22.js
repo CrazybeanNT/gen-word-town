@@ -117,8 +117,8 @@ ENV.P.bluffslab = function (g) { box(g, 0, 0, 4, 7, 4, PAPER); top(g, 0, 0, 4, 7
 ENV.P.bluffwall = function (g) { box(g, 0, 0, 13, 2, 5, STONE); top(g, 0, 0, 13, 2, 5, '#D8D2C8'); add(g, 'ln', pl(g, [-9, -2.5 - 4 * K, -9, 0.5 - 4 * K]) + pl(g, [-3, -5 + 2 * K, -3, -2.5 + 2 * K]) + pl(g, [3, -2.5 + 8 * K, 3, 0.5 + 8 * K])); };
 env('bluff', { ground: '#93A593', speck: '#7F927F', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'], hub: [0, 0, 28, 13],
   layers: [[INK, 34], [STONE, 30], ['#8E8B86', 30, ' stroke-dasharray="1.5 8" stroke-linecap="butt"'], ['#F7F4EA', 18]],
-  foot: { col: '#F7F4EA', edge: 1 },
-  props: [[-0.3, 1.04, 'bluffslab'], [0.32, 0.42, 'bluffblock'], [-1.1, -0.32, 'bluffwall'], [1.1, 0.36, 'bluffwall'], [1.14, -0.3, 'bluffblock']] });
+  foot: { col: '#F7F4EA' },
+  pair: 'bluffblock' });
 
 epic(22, 'The Keystone Arch', 'Stones set, joined and shut fast: it has stood here since before the bluff', EK.AT_R, function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view

@@ -132,8 +132,8 @@ ENV.P.spinneystone = function (g) { add(g, '#D8D2C8', el(g, 0, -4.5, 6.5, 5)); a
 env('spinney', { ground: '#7FB08F', speck: '#EDE6B0', hub: [0, 0, 26, 12], glow: true,
   lines: [[[0.04, -ENV.E], [-0.07, -0.72], [0.07, -0.36], [0, 0], [-0.07, 0.36], [0.07, 0.72], [-0.02, ENV.E]]].concat(ENV.LINES['-']), arms: ['v-', 'v+'], only: ['u-', 'u+'],
   layers: [[INK, 28], ['#EFE3B4', 24], ['#CDB96F', 24, ' stroke-dasharray="2 11" stroke-linecap="round"']], // a leaf-strewn path
-  foot: { col: '#EFE3B4', edge: 1 }, bead: { kind: 'firefly', n: 6, dur: 26 },
-  props: [[0.3, -1.04, 'spinneybirch'], [0.32, 0.42, 'spinneystone'], [-1.1, -0.32, 'spinneylamp'], [1.1, 0.36, 'spinneybirch'], [-0.36, 0.38, 'spinneystone']] });
+  foot: { col: '#EFE3B4' }, bead: { kind: 'firefly', n: 6, dur: 26 },
+  pair: 'spinneylamp' });
 
 epic(23, 'The Thinking Cap', 'Set on the spinney, it feels, believes, reckons, remembers and warns', EK.AT_R, function (g, c, dark, id) {
   var R0 = 32, H = 112, i, s = '', beads = [RED, YELLOW, PAPER, TREE];

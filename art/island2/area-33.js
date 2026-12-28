@@ -122,7 +122,7 @@ ENV.P.marshmound = function (g) { add(g, TREE, half(g, 0, 1, 10, 7, 1)); add(g, 
 ENV.B.marshfly = function (i) { return '<path d="M-6 -15h10"/><ellipse cx="-1" cy="-18" rx="4.5" ry="1.8" fill="' + PAPER + '"/><ellipse cx="-1" cy="-12.5" rx="4" ry="1.6" fill="' + PAPER + '"/><circle cx="5" cy="-15" r="2" fill="' + [BLUE, RED, CURE][i % 3] + '"/>'; };
 env('marsh', { ground: '#5DB98C', speck: '#3F9A70', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], bead: { kind: 'marshfly', n: 4, dur: 24 },
   layers: [[INK, 24], ['#C89B62', 20], ['#8A6238', 20, ' stroke-dasharray="1.5 6" stroke-linecap="butt"']],
-  props: [[1.1, 0.34, 'marshpool'], [-1.1, -0.34, 'marshpool'], [0.32, 0.4, 'marshpool'], [1.14, -0.3, 'marshrush'], [-1.14, 0.3, 'marshmound'], [0.3, -0.36, 'marshmound'], [-0.34, 0.36, 'toad'], [0.28, -1.05, 'marshrush'], [-0.28, 1.05, 'reeds']] });
+  pair: 'marshrush' });
 
 epic(33, 'The Breathing Lotus', 'It opens and breathes each morning, and everything alive in the marsh was born in it', EK.AT_R, function (g, c, dark, id) {
   var PINK = '#F4A9C8', DEEP = '#DB6FA0', by = -56;

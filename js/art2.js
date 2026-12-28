@@ -118,8 +118,8 @@ ENV.P.causewaywader = function (g) { ln(g, [-1.5, 0, -1.5, -8]); ln(g, [1.5, 0, 
 ENV.B.handcart = function (i) { return '<path d="M-8 -7h11l-1.5 5h-8z" fill="' + [DIRT, RED, BLUE][i % 3] + '"/><circle cx="-2.5" cy="0" r="2.8" fill="' + PAPER + '"/><path d="M3 -6l5 -2"/><ellipse cx="10.5" cy="-5" rx="3" ry="4.4" fill="' + [YELLOW, PAPER, RED][i % 3] + '"/><circle cx="10.5" cy="-12" r="2.8" fill="' + PAPER + '"/>'; };
 env('causeway', { ground: '#8E8672', speck: '#7B735F', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'], hub: [0, 0, 30, 14],
   layers: [[INK, 38], ['#EFE8D6', 34], ['#CFC6AE', 34, ' stroke-dasharray="1.5 13" stroke-linecap="butt"'], ['#C2B89E', 15], ['#EFE8D6', 11]], // pale flags, their joints, and two wheel ruts
-  foot: { col: '#EFE8D6', edge: 1, joints: '#CFC6AE' }, bead: { kind: 'handcart', n: 4, dur: 34 },
-  props: [[-0.26, 1.0, 'bollard'], [-1.12, -0.3, 'causewaylavender'], [1.1, 0.34, 'causewaypool'], [1.14, 0.3, 'causewaywader']] });
+  foot: { col: '#EFE8D6' }, bead: { kind: 'handcart', n: 4, dur: 34 },
+  pair: 'causewaylavender' });
 
 epic(21, 'The Rolling Tower', 'Led, pulled and pushed along the causeway, it carries whatever is sent', EK.AT_R, function (g, c, dark, id) {
   var cc = cor(0, -13, 21, 13), y = -19, i, tops = [];
@@ -264,8 +264,8 @@ ENV.P.bluffslab = function (g) { box(g, 0, 0, 4, 7, 4, PAPER); top(g, 0, 0, 4, 7
 ENV.P.bluffwall = function (g) { box(g, 0, 0, 13, 2, 5, STONE); top(g, 0, 0, 13, 2, 5, '#D8D2C8'); add(g, 'ln', pl(g, [-9, -2.5 - 4 * K, -9, 0.5 - 4 * K]) + pl(g, [-3, -5 + 2 * K, -3, -2.5 + 2 * K]) + pl(g, [3, -2.5 + 8 * K, 3, 0.5 + 8 * K])); };
 env('bluff', { ground: '#93A593', speck: '#7F927F', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'], hub: [0, 0, 28, 13],
   layers: [[INK, 34], [STONE, 30], ['#8E8B86', 30, ' stroke-dasharray="1.5 8" stroke-linecap="butt"'], ['#F7F4EA', 18]],
-  foot: { col: '#F7F4EA', edge: 1 },
-  props: [[-0.3, 1.04, 'bluffslab'], [0.32, 0.42, 'bluffblock'], [-1.1, -0.32, 'bluffwall'], [1.1, 0.36, 'bluffwall'], [1.14, -0.3, 'bluffblock']] });
+  foot: { col: '#F7F4EA' },
+  pair: 'bluffblock' });
 
 epic(22, 'The Keystone Arch', 'Stones set, joined and shut fast: it has stood here since before the bluff', EK.AT_R, function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view
@@ -434,8 +434,8 @@ ENV.P.spinneystone = function (g) { add(g, '#D8D2C8', el(g, 0, -4.5, 6.5, 5)); a
 env('spinney', { ground: '#7FB08F', speck: '#EDE6B0', hub: [0, 0, 26, 12], glow: true,
   lines: [[[0.04, -ENV.E], [-0.07, -0.72], [0.07, -0.36], [0, 0], [-0.07, 0.36], [0.07, 0.72], [-0.02, ENV.E]]].concat(ENV.LINES['-']), arms: ['v-', 'v+'], only: ['u-', 'u+'],
   layers: [[INK, 28], ['#EFE3B4', 24], ['#CDB96F', 24, ' stroke-dasharray="2 11" stroke-linecap="round"']], // a leaf-strewn path
-  foot: { col: '#EFE3B4', edge: 1 }, bead: { kind: 'firefly', n: 6, dur: 26 },
-  props: [[0.3, -1.04, 'spinneybirch'], [0.32, 0.42, 'spinneystone'], [-1.1, -0.32, 'spinneylamp'], [1.1, 0.36, 'spinneybirch'], [-0.36, 0.38, 'spinneystone']] });
+  foot: { col: '#EFE3B4' }, bead: { kind: 'firefly', n: 6, dur: 26 },
+  pair: 'spinneylamp' });
 
 epic(23, 'The Thinking Cap', 'Set on the spinney, it feels, believes, reckons, remembers and warns', EK.AT_R, function (g, c, dark, id) {
   var R0 = 32, H = 112, i, s = '', beads = [RED, YELLOW, PAPER, TREE];
@@ -563,9 +563,9 @@ ENV.B.paperboat = function (i) { return '<path d="M-8 -3h16l-4 5h-8z" fill="' + 
 env('estuary', { moves: true, kind: 'water', ground: '#E9DDB4', speck: '#D8C994',
   lines: [[[0.04, -ENV.E], [0.2, -1.0], [-0.2, -0.7], [0.2, -0.36], [0, 0], [-0.2, 0.36], [0.2, 0.7], [-0.2, 1.0], [-0.04, ENV.E]]], // a channel that curls like a line of handwriting
   spur: { 'u+': { p: [[ENV.E, 0], [0.8, 0.02], [0.2, 0]], layers: [[INK, 26], ['#C9A46E', 22]] } }, // a footpath from the dry side
-  foot: { col: '#C9A46E', edge: 1 },
+  foot: { col: '#C9A46E' },
   layers: [[INK, 28], ['#2B3F7A', 24], ['#4563A8', 9]], flow: [[PAPER, 2.5, '9 21', 4]], bead: { kind: 'paperboat', n: 4, dur: 30 },
-  props: [[1.16, -0.34, 'estuaryquills'], [-0.44, 0.06, 'estuaryquills'], [-1.1, 0.3, 'estuaryquills'], [1.14, 0.36, 'estuarybank'], [-0.42, -0.2, 'estuarybank'], [-1.0, -0.14, 'estuarybottle'], [0.36, 1.12, 'reeds']] });
+  pair: 'estuaryquills' });
 
 epic(24, 'The Message in a Bottle', 'Written, read, cried aloud and prayed over: one letter the tide carries out', EK.AT_R, function (g, c, dark, id) {
   var GL = '#BFE3D8', r = 27, h = 62, y0 = -6, nk = 9, sh = 16, nh = 16, ty = y0 - h - sh - nh;
@@ -693,11 +693,11 @@ def('ocul', 'spectacles shop', grow([0.9, 0.95, 1, 1], function (g, T, R, lit) {
 
 ENV.P.valepoppy = function (g) { ln(g, [-4, 1, -5, -9]); ln(g, [3, 1, 4, -12]); add(g, RED, el(g, -5, -10, 3.4, 3) + el(g, 4, -13, 3.8, 3.4)); add(g, 'k', el(g, -5, -10, 1.1, 1.1) + el(g, 4, -13, 1.2, 1.2)); };
 ENV.P.valebone = function (g) { add(g, '#FBF7EC', P(g, ['M', -10, 1, 'Q', -11, -8, -2, -9, 'Q', 4, -13, 8, -7, 'Q', 13, -1, 9, 2, 'z'])); add(g, 'sh', P(g, ['M', 3, -11, 'Q', 13, -6, 9, 2, 'L', 3, 2, 'z'])); };
-env('vale', { moves: true, isle: true, kind: 'water', ground: '#E9A79B', speck: '#D98D80',
+env('vale', { moves: true, kind: 'water', ground: '#E9A79B', speck: '#D98D80',
   spur: { 'u-': { p: [[-ENV.E, 0], [-0.86, 0.02], [-0.5, 0]], layers: [[INK, 26], ['#F6DCC6', 22]] }, 'u+': { p: [[ENV.E, 0], [0.86, -0.02], [0.5, 0]], layers: [[INK, 26], ['#F6DCC6', 22]] } }, // footpaths to the dry neighbours
   layers: [[INK, 30], ['#B03A2B', 26], ['#7FC4DD', 10]], flow: [[PAPER, 4.5, '4 26', 1.1]], // the stream beats
-  foot: { col: '#F6DCC6', edge: 1 },
-  props: [[0.86, -0.32, 'valepoppy'], [-0.34, -0.34, 'valepoppy'], [1.12, 0.34, 'valepoppy'], [-1.14, -0.3, 'valepoppy'], [-1.1, 0.3, 'valebone'], [0.32, 0.44, 'valebone'], [0.3, 1.1, 'valebone']] });
+  foot: { col: '#F6DCC6' },
+  pair: 'valepoppy' });
 
 epic(25, 'The Ribcage Hall', 'Bones for the body, a red lamp for the heart, and an eye that never shuts', EK.AT_R, function (g, c, dark, id) {
   var B = '#FBF7EC', st = [], i, a = [], th = 6.5;
@@ -829,9 +829,9 @@ def('mare', 'dry dock', grow([0.88, 0.96, 1, 1], function (g, T, R, lit) {
 
 ENV.P.lagoonvent = function (g) { add(g, '#2B2730', pg(g, [-7, 1, -3, -7, 3, -7, 7, 1])); add(g, LAVA, el(g, 0, -7, 3, 1.4)); add(g, PAPER, el(g, -1, -13, 3, 3) + el(g, 3, -20, 4, 4)); };
 ENV.P.lagooncoral = function (g) { add(g, '#FF8FA0', pg(g, [-6, 1, -8, -6, -5, -4, -3, -11, 0, -5, 3, -12, 5, -5, 8, -8, 6, 1])); };
-env('lagoon', { moves: true, isle: true, kind: 'water', ground: '#4A4550', speck: '#38343E', shape: '+',
+env('lagoon', { moves: true, kind: 'water', ground: '#4A4550', speck: '#38343E', shape: '+',
   layers: [[INK, 50], ['#EAD9A6', 46], ['#22BFB4', 38], ['#86E8DA', 14]], flow: [[PAPER, 4, '2 30', 5]], // a pale shore, turquoise shallows, and glints that drift
-  props: [[0.3, 1.08, 'palm'], [-1.1, -0.32, 'palm'], [0.34, -0.36, 'palm'], [-0.34, 0.36, 'lagoonvent'], [1.1, 0.36, 'lagoonvent'], [0.36, 0.3, 'lagooncoral'], [-0.36, -0.3, 'bigrock'], [1.12, -0.34, 'lagooncoral']] });
+  pair: 'palm' });
 
 epic(26, 'The Quintessence Crystal', 'Earth, water, fire and stars, and the fifth thing that holds them together', EK.AT_R, function (g, c, dark, id) {
   var xs = [-23, -14, -5, 5, 14, 23], ya = [-116, -111, -108, -108, -111, -116], yb = [-74, -69, -66, -66, -69, -74], cols = ['#B9703F', '#2E7BFF', PAPER, RED, '#2B2F6B'];
@@ -969,9 +969,9 @@ def('prim', 'winner\'s podium', grow([1.2, 1.1, 1.05, 1.05], function (g, T, R, 
 ENV.P.dunespost = function (g) { add(g, '#7A5A46', pg(g, [-2, 1, 2, 1, 1, -12, -3, -11]) + pg(g, [6, 2, 10, 2, 11, -6, 7, -7])); add(g, '#F8D4AC', P(g, ['M', -9, 2, 'Q', 2, -5, 14, 2, 'z'])); };
 ENV.P.dunesshoot = function (g) { add(g, '#5CC46A', P(g, ['M', -1, 1, 'Q', -6, -6, -7, -11, 'Q', -2, -8, 0, -2, 'Q', 2, -9, 7, -12, 'Q', 6, -5, 1, 1, 'z'])); };
 ENV.P.dunescrest = function (g) { add(g, '#F8D4AC', P(g, ['M', -16, 3, 'Q', -6, -12, 4, -6, 'Q', 10, -3, 16, 3, 'z'])); add(g, 'ln', P(g, ['M', -8, 0, 'Q', -2, -5, 4, -6])); };
-env('dunes', { moves: true, isle: true, ground: '#F3B98D', speck: '#E2A275', lines: [[[-ENV.E, 0.02], [-0.75, -0.12], [-0.35, 0.1], [0, 0], [0.35, -0.1], [0.75, 0.12], [ENV.E, -0.05]]].concat(ENV.LINES.I), arms: ['u-', 'u+'], only: ['v-', 'v+'],
+env('dunes', { moves: true, ground: '#F3B98D', speck: '#E2A275', lines: [[[-ENV.E, 0.02], [-0.75, -0.12], [-0.35, 0.1], [0, 0], [0.35, -0.1], [0.75, 0.12], [ENV.E, -0.05]]].concat(ENV.LINES.I), arms: ['u-', 'u+'], only: ['v-', 'v+'],
   layers: [[INK, 30], ['#FBDDB8', 26], ['#EFA869', 26, ' stroke-dasharray="2 9" stroke-linecap="butt"']], flow: [[PAPER, 3, '9 24', 7]], // a pale wind-rippled crest, sand trickling along it
-  props: [[0.3, 1.08, 'dunescrest'], [1.12, -0.36, 'dunescrest'], [-0.34, 0.4, 'reeds'], [0.36, -0.38, 'reeds'], [-1.1, 0.4, 'reeds'], [0.34, 0.4, 'dunespost'], [-1.12, -0.36, 'dunespost'], [-0.36, -0.4, 'dunesshoot'], [1.1, 0.4, 'dunesshoot'], [-0.34, 1.1, 'dunesshoot']] });
+  pair: 'dunespost' });
 
 epic(27, 'The Phoenix Roost', 'Old at dusk, new at dawn: it burns down and rises first thing every day', EK.AT_R, function (g, c, dark, id) {
   var i, y = -10, FIRE = '#FF6A1A', d;
@@ -1136,8 +1136,8 @@ ENV.P.islesstep = function (g) { add(g, SAND, el(g, -7, 2, 5, 2.6) + el(g, 2, -1
 ENV.P.islesfish = function (g) { fish(g, -6, -2, 0.7, '#F28C3A'); fish(g, 3, 1, 0.7, '#F28C3A'); fish(g, -2, 4.5, 0.55, PAPER); add(g, 'p', pl(g, [8, -3, 13, -3])); };
 env('isles', { ground: '#7FD3BE', speck: '#A8E6D4', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'],
   layers: [[INK, 26], ['#C89A5E', 22], [INK, 22, ' stroke-dasharray="1.5 7" stroke-linecap="butt"']],
-  foot: { col: '#C89A5E', edge: 1, joints: 1 }, bead: { kind: 'person', n: 3, dur: 32 },
-  props: [[0.3, -1.02, 'islesbig'], [-1.12, -0.32, 'islesmid'], [-0.3, 1.05, 'islesstep'], [0.32, 0.4, 'islesstep'], [-0.32, -0.36, 'islesfish']] });
+  foot: { col: '#C89A5E' }, bead: { kind: 'person', n: 3, dur: 32 },
+  pair: 'islesfish' });
 
 epic(28, 'The Domino Stair', 'One pip, two pips, doubles for equals, from the least tile to the greatest', EK.AT_R, function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view
@@ -1268,8 +1268,8 @@ ENV.P.ridgeyew = function (g) { ln(g, [0, 1, 0, -4]); add(g, '#2F7A4A', pg(g, [-
 ENV.P.ridgeterrace = function (g) { add(g, STONE, pg(g, [-14, 0, 0, -7, 14, 0, 14, 3, 0, 10, -14, 3])); add(g, PALE, pg(g, [-14, 0, 0, -7, 14, 0, 0, 7])); };
 env('ridge', { ground: '#A6D99B', speck: '#C3E8B6', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'],
   layers: [[INK, 36], ['#CFCAC3', 32], [YELLOW, 15], [PURPLE, 11]], // grey flags with a royal runner down the middle
-  foot: { col: '#CFCAC3', edge: 1, joints: '#9A958E' }, bead: { kind: 'person', n: 3, dur: 34 },
-  props: [[-1.0, 0.3, 'pennant'], [1.0, -0.3, 'pennant'], [0.3, -1.05, 'flagb'], [-0.3, 1.05, 'flagb'], [-0.36, -0.34, 'ridgeyew'], [-1.14, -0.34, 'ridgeyew'], [-0.34, 0.36, 'ridgeterrace'], [0.34, -0.36, 'ridgeterrace'], [0.32, 1.12, 'urn']] });
+  foot: { col: '#CFCAC3' }, bead: { kind: 'person', n: 3, dur: 34 },
+  pair: 'pennant' });
 
 epic(29, 'The Sword in the Stone', 'Whoever is able to draw it is lord of the house, the law and the city', EK.AT_R, function (g, c, dark, id) {
   var STEEL = '#DDE3EA', ROCK = '#9A948C', i, d = '';
@@ -1419,8 +1419,8 @@ ENV.P.cragblocks = function (g) { box(g, 0, 0, 7, 4.5, 4, STONE); top(g, 0, 0, 7
 ENV.P.cragring = function (g) { add(g, ROCK, pg(g, [-9, 2, -6, -8, 4, -10, 10, -3, 8, 2])); add(g, 'sh', pg(g, [4, -10, 10, -3, 8, 2, 2, 2])); add(g, 'ln', el(g, -1, -1, 2.8, 3.4)); };
 env('crag', { ground: '#6F6B7C', speck: '#5D596A', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'],
   layers: [[INK, 32], [STONE, 28], ['#8E8A98', 28, ' stroke-dasharray="1.5 12" stroke-linecap="butt"'], ['#CFCAC2', 10]],
-  foot: { col: STONE, edge: 1, joints: '#8E8A98' },
-  props: [[0.3, 0.42, 'cragheather'], [-1.12, -0.3, 'bigrock'], [-0.8, 0.36, 'cragheather'], [0.3, -1.0, 'bird'], [-0.3, 1.0, 'cragring'], [1.14, -0.3, 'cragblocks'], [-0.34, 0.4, 'bird']] });
+  foot: { col: STONE },
+  pair: 'cragheather' });
 
 epic(30, 'The Great Buttress', 'Strong, hard and worth its weight, it holds up the crag it conquered', EK.AT_R, function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view
@@ -1539,11 +1539,11 @@ def('ard', 'kettle house', grow([1.1, 1.2, 1.3, 1.3], function (g, T, R, lit) {
 ENV.P.covepool = function (g) { add(g, '#3A4350', el(g, 0, 0, 13, 6)); add(g, HOT, el(g, 0, 0, 10.5, 4.4)); add(g, 'p', pl(g, [-5, 0, 2, 0])); add(g, PAPER, el(g, 4, -8, 2.6, 2.6) + el(g, 7, -14, 3.4, 3.4)); };
 ENV.P.coveglass = function (g) { add(g, '#6FCF97', el(g, -5, 0, 3.4, 2.2)); add(g, '#7FC4EE', el(g, 2, -2, 3, 2)); add(g, PAPER, el(g, 5, 2, 2.6, 1.8)); add(g, '#C9A66B', el(g, -1, 3, 2.4, 1.6)); };
 ENV.P.covepebbles = function (g) { add(g, '#8C97A6', el(g, -5, 0, 4.5, 2.8) + el(g, 4, 2, 3.4, 2.2)); add(g, '#3A4350', el(g, 2, -3, 3.8, 2.4)); };
-env('cove', { ground: '#566170', speck: '#7A8696', shape: '-', moves: true, isle: true, kind: 'water',
+env('cove', { ground: '#566170', speck: '#7A8696', shape: '-', moves: true, kind: 'water',
   layers: [[INK, 40], ['#E7DCC6', 36], [HOT, 26]], flow: [[PAPER, 3, '5 17', 3.5]], // a warm run from the springs, between pale shingle banks
   spur: { 'v-': { p: [[0, -ENV.E], [0.02, -0.86], [0, -0.5]], layers: [[INK, 26], ['#B9B4AE', 22]] }, 'v+': { p: [[0, ENV.E], [-0.02, 0.86], [0, 0.5]], layers: [[INK, 26], ['#B9B4AE', 22]] } }, // shingle footpaths to the dry neighbours
-  foot: { col: '#E7DCC6', edge: 1 },
-  props: [[0.42, 0.32, 'covepool'], [-0.36, -0.32, 'covepebbles'], [0.34, 1.1, 'coveglass'], [-1.0, 0.3, 'coveglass'], [1.12, -0.3, 'covepebbles'], [-0.34, 0.8, 'covepebbles'], [0.34, -0.78, 'coveglass'], [-1.1, -0.3, 'rock']] });
+  foot: { col: '#E7DCC6' },
+  pair: 'covepool' });
 
 epic(31, 'The Steam Calliope', 'Hot steam plays its bright pipes: hear it, but do not touch', EK.AT_R, function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view
@@ -1705,7 +1705,7 @@ ENV.P.moorsun = function (g) { add(g, '#EBD77C', el(g, 0, 0, 15, 6.5)); add(g, '
 ENV.P.moorbow = function (g) { add(g, RED, half(g, 0, 0, 17, 17, 1)); add(g, YELLOW, half(g, 0, 0, 13, 13, 1)); add(g, BLUE, half(g, 0, 0, 9, 9, 1)); add(g, '#C2A25C', half(g, 0, 0, 5, 5, 1)); };
 env('moor', { ground: '#C2A25C', speck: '#9A62A8', lines: [[[0.06, -ENV.E], [-0.1, -0.7], [0.1, -0.35], [0, 0], [-0.1, 0.35], [0.1, 0.7], [-0.06, ENV.E]]].concat(ENV.LINES['-']), arms: ['v-', 'v+'], only: ['u-', 'u+'],
   layers: [[INK, 22], ['#7A5C44', 18], ['#DDD2BC', 9, ' stroke-dasharray="7 7" stroke-linecap="round"']],
-  props: [[1.12, -0.32, 'moorsun'], [-1.1, 0.3, 'moorrain'], [-1.12, -0.3, 'moormist'], [1.1, 0.36, 'moorbow'], [0.34, 0.36, 'moorheather'], [-0.34, -0.38, 'moorheather'], [0.3, -1.05, 'moorheather'], [-0.3, 1.05, 'moorheather'], [-0.36, 0.3, 'sheep'], [0.38, -0.3, 'gorse']] });
+  pair: 'moorheather' });
 
 epic(32, 'The Heart\'s Barometer', 'Its needle swings from fear to laughter, from grief to love, and rests at fair', EK.AT_R, function (g, c, dark, id) {
   var cy = -84, r = 37, S = '#B9B4AE', m = r - 13;
@@ -1857,7 +1857,7 @@ ENV.P.marshmound = function (g) { add(g, TREE, half(g, 0, 1, 10, 7, 1)); add(g, 
 ENV.B.marshfly = function (i) { return '<path d="M-6 -15h10"/><ellipse cx="-1" cy="-18" rx="4.5" ry="1.8" fill="' + PAPER + '"/><ellipse cx="-1" cy="-12.5" rx="4" ry="1.6" fill="' + PAPER + '"/><circle cx="5" cy="-15" r="2" fill="' + [BLUE, RED, CURE][i % 3] + '"/>'; };
 env('marsh', { ground: '#5DB98C', speck: '#3F9A70', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], bead: { kind: 'marshfly', n: 4, dur: 24 },
   layers: [[INK, 24], ['#C89B62', 20], ['#8A6238', 20, ' stroke-dasharray="1.5 6" stroke-linecap="butt"']],
-  props: [[1.1, 0.34, 'marshpool'], [-1.1, -0.34, 'marshpool'], [0.32, 0.4, 'marshpool'], [1.14, -0.3, 'marshrush'], [-1.14, 0.3, 'marshmound'], [0.3, -0.36, 'marshmound'], [-0.34, 0.36, 'toad'], [0.28, -1.05, 'marshrush'], [-0.28, 1.05, 'reeds']] });
+  pair: 'marshrush' });
 
 epic(33, 'The Breathing Lotus', 'It opens and breathes each morning, and everything alive in the marsh was born in it', EK.AT_R, function (g, c, dark, id) {
   var PINK = '#F4A9C8', DEEP = '#DB6FA0', by = -56;
@@ -2026,7 +2026,7 @@ ENV.P.terracestea = function (g) { var i; for (i = 0; i < 3; i++) { add(g, TREE,
 env('terraces', { ground: '#B9CC7E', speck: '#A4B96A', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], hub: [0, 0, 30, 14],
   layers: [[INK, 36], ['#CFC8B8', 32], ['#A9A294', 32, ' stroke-dasharray="1.5 9" stroke-linecap="butt"'], ['#C99A63', 20], ['#B98A55', 20, ' stroke-dasharray="7 9" stroke-linecap="butt"']],
   bead: { kind: 'person', n: 3, dur: 32 },
-  props: [[-0.66, -1.13, 'terraceswall'], [0.66, 1.13, 'terraceswall'], [0.7, -1.13, 'terraceswall'], [0.3, -0.42, 'terracesrack'], [-0.32, 0.4, 'terracesrack'], [1.15, 0.42, 'terracestea'], [-1.15, -0.42, 'terracestea'], [0.34, 0.36, 'terracestea'], [-0.36, -0.34, 'bush']] });
+  pair: 'terracestea' });
 
 epic(34, 'The Gossamer Web', 'Woven, stretched and bound in one night of work, and shaped to fool a fly', EK.AT_R, function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view
@@ -2192,7 +2192,7 @@ ENV.P.landingshallows = function (g) { add(g, '#8FD3E8', el(g, 0, 0, 14, 6)); ad
 env('landing', { ground: '#F2DFA0', speck: '#E0C87E', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'], hub: [0, 0, 34, 16],
   layers: [[INK, 40], ['#C89A5E', 36], ['#8E6638', 36, ' stroke-dasharray="1.5 8" stroke-linecap="butt"']],
   bead: { kind: 'crate', n: 3, dur: 30 },
-  props: [[0.28, -1.0, 'bollard'], [-0.28, 1.0, 'bollard'], [-1.1, -0.46, 'landingparcel'], [1.12, 0.36, 'landingsack'], [1.15, -0.34, 'landingshallows'], [-1.15, 0.34, 'barrel'], [0.34, -0.36, 'crate']] });
+  pair: 'bollard' });
 
 epic(35, 'The Horn of Plenty', 'Give, trade, owe and pay: it never empties, it only changes hands', EK.AT_R, function (g, c, dark, id) {
   var i, N = 13;
@@ -2346,10 +2346,10 @@ ENV.P.isthmuspinwheel = function (g) { ln(g, [0, 1, 0, -15]); [[RED, 1, 0], [BLU
 ENV.P.isthmusolive = function (g) { add(g, DIRT, pg(g, [-2.5, 1, 2.5, 1, 5, -8, 9, -13, 6, -14, 1, -9])); add(g, '#9DB08A', el(g, 9, -17, 8, 5.5) + el(g, 15, -13, 6, 4.5) + el(g, 3, -18, 5, 4)); }; // bent by the sea wind
 ENV.P.isthmusthyme = function (g) { add(g, '#7FA36B', P(g, ['M', -7, 1, 'Q', -6, -6, 0, -6, 'Q', 6, -6, 7, 1, 'z'])); add(g, '#E79AC3', el(g, -3, -4, 1.4, 1.4) + el(g, 2, -5, 1.4, 1.4) + el(g, 4, -1.5, 1.4, 1.4)); };
 ENV.B.pinwheelchild = function (i) { var col = [RED, BLUE, YELLOW][i % 3]; return '<ellipse cy="-4" rx="3.4" ry="4.6" fill="' + col + '"/><circle cy="-11.5" r="3" fill="' + PAPER + '"/><path d="M3 -6L7 -18"/><path d="M7 -18h5l-2.5 -2.5zM7 -18v5l-2.5 -2.5zM7 -18h-5l2.5 2.5zM7 -18v-5l2.5 2.5z" fill="' + [YELLOW, RED, PAPER][i % 3] + '"/>'; };
-env('isthmus', { ground: '#E4E7D3', speck: '#CDD2B8', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'], walk: 2, foot: { col: '#FBF8EC', edge: 1, joints: '#CFC9B4' }, moves: true,
+env('isthmus', { ground: '#E4E7D3', speck: '#CDD2B8', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'], walk: 2, foot: { col: '#FBF8EC' }, moves: true,
   layers: [[INK, 40], ['#3FA7D6', 36], [INK, 26], ['#FBF8EC', 22], ['#CFC9B4', 22, ' stroke-dasharray="1.5 11" stroke-linecap="butt"']], // a white road with the sea lapping at both kerbs
   flow: [[PAPER, 2, '5 21', 5]], bead: { kind: 'pinwheelchild', n: 4, dur: 32 },
-  props: [[-1.1, 0.36, 'isthmuspinwheel'], [1.1, 0.46, 'isthmuspinwheel'], [-0.36, 0.4, 'isthmusolive'], [0.4, -0.38, 'isthmusolive'], [-0.28, 1.02, 'isthmusthyme'], [0.3, -1.0, 'isthmusthyme'], [1.14, -0.46, 'isthmusthyme'], [-1.16, -0.46, 'column']] });
+  pair: 'isthmuspinwheel' });
 
 epic(36, 'The Great Gyroscope', 'Set it down and it leads itself round, carried by its own turning, and stands', EK.AT_R, function (g, c, dark, id) {
   var BR = '#C9962B', cy = -93;
@@ -2496,9 +2496,9 @@ def('kosmos', 'armillary sphere', grow([1, 1, 1, 1], function (g, T, R, lit) {
 ENV.P.cavernsshroom = function (g) { add(g, PAPER, pg(g, [-1.6, 1, 1.6, 1, 1.2, -6, -1.2, -6])); add(g, '#EDE3FA', P(g, ['M', -7, -5, 'Q', -6, -13, 0, -13, 'Q', 6, -13, 7, -5, 'z'])); add(g, '#C9A6FF', el(g, -2.5, -8.5, 1.3, 1.3) + el(g, 2.5, -9.5, 1.3, 1.3)); };
 ENV.P.cavernscrystal = function (g) { add(g, '#7FE7F2', pg(g, [-6, 1, -7, -9, -3.5, -14, -1, -8, -1, 1])); add(g, '#C9A6FF', pg(g, [-1, 1, -1, -12, 2.5, -19, 5, -11, 5, 1])); add(g, '#7FE7F2', pg(g, [4, 1, 6, -6, 9, -8, 10, 1])); };
 ENV.P.cavernspool = function (g) { add(g, '#5CE1E6', el(g, 0, 0, 12, 5)); add(g, 'p', pl(g, [-5, -0.5, 2, -0.5])); };
-env('caverns', { ground: '#5A4A86', speck: '#4B3D74', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], foot: { col: '#B7A6D9', stones: 1 }, moves: true, glow: true,
+env('caverns', { ground: '#5A4A86', speck: '#4B3D74', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], foot: { col: '#B7A6D9' }, moves: true, glow: true,
   layers: [[INK, 34], ['#372C5E', 30], ['#5CE1E6', 10]], flow: [['#E6FFFF', 4, '2 16', 3]], bead: { kind: 'wisp', n: 5, dur: 26 }, // a dark walk with a lit stream down its middle
-  props: [[-0.36, -0.36, 'cavernsshroom'], [0.36, 0.38, 'cavernscrystal'], [-0.02, 0.95, 'cavernspool'], [-0.36, -1.1, 'cavernscrystal'], [0.36, 1.12, 'cavernsshroom'], [1.2, 0.34, 'cavernsshroom'], [-1.2, -0.32, 'cavernscrystal']] });
+  pair: 'cavernscrystal' });
 
 epic(37, 'The Dreamcatcher', 'It catches the mind wandering, mad, afraid or asleep, and lets the stars through', EK.AT_R, function (g, c, dark, id) {
   var cy = -78, r = 40, ROCK = '#8E7CC0', web = '', k, j;
@@ -2655,8 +2655,8 @@ ENV.P.plateaugrass = function (g) { add(g, '#F0D77A', pg(g, [-6, 1, -5, -6, -2.5
 ENV.B.plateaudust = function () { return '<path d="M-6 -15h12M-4 -10h9M-3 -5h5M-1 0h2" fill="none" stroke="#F6E9BE" stroke-width="2.6" stroke-linecap="round"/>'; };
 env('plateau', { ground: '#CDAE4C', speck: '#B39538', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], hub: [0, 0, 30, 14],
   layers: [[INK, 36], ['#EBD49C', 32], ['#C29F5C', 32, ' stroke-dasharray="1.5 11" stroke-linecap="butt"']], // ochre flags and their joints
-  foot: { col: '#EBD49C', edge: 1, joints: '#C29F5C' }, bead: { kind: 'plateaudust', n: 3, dur: 30 },
-  props: [[0.3, -1.05, 'plateaucypress'], [0.2, 1.12, 'plateaucypress'], [-1.14, -0.36, 'plateaucypress'], [1.12, 0.4, 'plateauwall'], [0.34, 0.44, 'plateaugrass'], [-1.1, 0.36, 'plateaugrass']] });
+  foot: { col: '#EBD49C' }, bead: { kind: 'plateaudust', n: 3, dur: 30 },
+  pair: 'plateaucypress' });
 
 function oval(g, r, y, n) { var a = [], i; for (i = 0; i < n; i++) a.push(r * Math.cos(i * 2 * Math.PI / n), y + r * K * Math.sin(i * 2 * Math.PI / n)); return pg(g, a); }
 epic(38, 'The Plateau Labyrinth', 'Every way looks the same as the other; the rule is, you work it out yourself', EK.AT_R, function (g, c, dark, id) {
@@ -2796,8 +2796,8 @@ ENV.P.quaygull = function (g) { ln(g, [-1, 0, -1, -4]); ln(g, [1.5, 0, 1.5, -4])
 ENV.B.quayporter = function (i) { var col = [BLUE, RED, TREE][i % 3]; return '<ellipse cy="-4" rx="3.4" ry="4.6" fill="' + col + '"/><circle cy="-11.5" r="3" fill="' + PAPER + '"/><path d="M-5 -21h10v6h-10z" fill="' + [PAPER, DIRT, YELLOW][i % 3] + '"/>'; };
 env('quay', { ground: '#6F7E8C', speck: '#5C6A77', shape: '+', arms: ['u-', 'u+'], only: ['v-', 'v+'], hub: [0, 0, 32, 15],
   layers: [[INK, 40], ['#DAD4C6', 36], ['#B5AD9C', 36, ' stroke-dasharray="1.5 12" stroke-linecap="butt"'], [PAPER, 2.5, ' stroke-dasharray="3 4 9 24" stroke-linecap="butt"']], // pale flags, their joints, and the chalk tally down the middle
-  foot: { col: '#DAD4C6', edge: 1, joints: '#B5AD9C' }, bead: { kind: 'quayporter', n: 4, dur: 26 },
-  props: [[0.3, -1.05, 'bollard'], [0.1, 1.0, 'bollard'], [1.12, 0.4, 'quaytimber'], [-1.14, -0.36, 'quayrope'], [1.14, -0.34, 'pennant'], [-1.1, 0.38, 'quaygull'], [0.36, -0.4, 'quaygull']] });
+  foot: { col: '#DAD4C6' }, bead: { kind: 'quayporter', n: 4, dur: 26 },
+  pair: 'bollard' });
 
 epic(39, 'The Guild Mast', 'Every trade hangs its sign and speaks its own tongue from one mast', EK.AT_R, function (g, c, dark, id) {
   var H = 128, WOOD = '#B98A55', i, s = '';
@@ -2939,8 +2939,8 @@ ENV.P.reefchest = function (g) { box(g, 0, 0, 5, 3.5, 5, WOOD); top(g, 0, 0, 5, 
 ENV.B.reefcrab = function (i) { return '<path d="M-6 -2l-3 -4 3 -1zM6 -2l3 -4 -3 -1z" fill="' + RED + '"/><ellipse cy="-2" rx="6" ry="3.6" fill="' + RED + '"/><path d="M-4 1l-3 3M4 1l3 3"/>' + ['<circle cy="-8.5" r="3.2" fill="' + YELLOW + '"/>', '<path d="M-3 -5.5l1 -8h4l1 8z" fill="' + WATER + '"/>', '<path d="M-4 -5.5q0 -7 4 -7q4 0 4 7z" fill="' + PAPER + '"/>'][i % 3]; };
 env('reef', { ground: '#F08C7A', speck: '#2FA58E', shape: '+', only: ['u-', 'u+', 'v-', 'v+'], hub: [0, 0, 30, 14],
   layers: [[INK, 36], ['#2FA58E', 32], ['#FBEBC2', 22], ['#8FDCCF', 5, ' stroke-dasharray="3 9" stroke-linecap="round"']],
-  foot: { col: '#FBEBC2', edge: 1 }, bead: { kind: 'reefcrab', n: 5, dur: 30 },
-  props: [[-1.12, -0.3, 'reefcoral'], [1.1, 0.4, 'reefpool'], [0.34, -1.08, 'reefwood'], [-0.36, 1.08, 'reefchest'], [-0.36, 1.1, 'anchor']] });
+  foot: { col: '#FBEBC2' }, bead: { kind: 'reefcrab', n: 5, dur: 30 },
+  pair: 'reefcoral' });
 
 epic(40, 'The Flotsam Tower', 'Built from whatever every far tide washed up: no two pieces from the same shore', EK.AT_R, function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view

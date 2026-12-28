@@ -19,6 +19,7 @@ var RIVER = (function () {
   var LANE = { 'u-': [[-1.5, 0], [-0.95, 0.03], [-0.62, 0.2], [-0.47, 0.42]], 'u+': [[1.5, 0], [0.95, 0.03], [0.6, 0.2], [0.33, 0.41]] };
   var LANE_INK = [[INK, 20], ['#CFA36A', 17], ['#DDB884', 7]], STONES = [[-0.44, 0.45], [-0.3, 0.44], [-0.16, 0.43], [-0.02, 0.43], [0.12, 0.42], [0.26, 0.41]];
   var WET_LAYERS = [[INK, 64], [SAND, 60], [INK, 44], [TEAL, 40], [SHINE, 14, ' stroke-opacity="0.55"']];
+  var SHOREY = [0, 0, 56, 32]; // the beach round the falls
   function lanes(nb) { return Object.keys(LANE).filter(function (k) { return nb && nb[k] !== 'sea' && nb[k] !== 'fog'; }); }
   function pts(c, a) { return a.map(function (q) { return sp(c, q[0], q[1]); }); }
   function stroke(d, col, w, extra) { return '<path d="' + d + '" stroke="' + col + '" stroke-width="' + w + '"' + (extra || '') + '/>'; }
@@ -28,7 +29,8 @@ var RIVER = (function () {
     s += '<clipPath id="rv' + a + '"><path d="' + dp + '"/></clipPath><path clip-path="url(#turf)" d="' + plot(c, nb) + '" fill="' + STONE + '" stroke="none"/><g clip-path="url(#rv' + a + ')">';
     var pebbles = '', i; for (i = 0; i < 60; i++) { var q = sp(c, (hash(i, 31) - 0.5) * 2.1, (hash(i, 37) - 0.5) * 2.1), r = 1.6 + hash(i, 41) * 2; pebbles += 'M' + n1(q[0] - r) + ' ' + n1(q[1]) + 'a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(2 * r) + ' 0a' + n1(r) + ' ' + n1(r * 0.6) + ' 0 1 0 ' + n1(-2 * r) + ' 0z'; }
     s += '<path d="' + pebbles + '" fill="' + PEBBLE + '" stroke="none"/>' + mix(c, a, nb, edges(nb));
-    s += stroke(m, INK, 64) + stroke(m, SAND, 60) + stroke(m, INK, 44) + stroke(m, TEAL, 40) + stroke(m, SHINE, 14, ' stroke-opacity="0.55"');
+    var q0 = sp(c, 0, 0), shore = 'M' + n1(q0[0] - SHOREY[2]) + ' ' + n1(q0[1]) + 'a' + SHOREY[2] + ' ' + SHOREY[3] + ' 0 1 0 ' + 2 * SHOREY[2] + ' 0a' + SHOREY[2] + ' ' + SHOREY[3] + ' 0 1 0 ' + -2 * SHOREY[2] + ' 0z';
+    s += '<path d="' + shore + '" stroke-width="4"/>' + stroke(m, INK, 64) + '<path d="' + shore + '" fill="' + SAND + '" stroke="none"/>' + stroke(m, SAND, 60) + stroke(m, INK, 44) + stroke(m, TEAL, 40) + stroke(m, SHINE, 14, ' stroke-opacity="0.55"');
     s += '<g class="rv-cur" stroke="' + PAPER + '" stroke-width="3" fill="none">' + stroke(m, PAPER, 3, ' stroke-dasharray="10 16"') +
       '<path d="' + m + '" transform="translate(-10 5)" stroke-dasharray="6 22"/><path d="' + m + '" transform="translate(10 -4)" stroke-dasharray="7 24"/></g>';
     var lilyPads = '', fl = '';
@@ -92,11 +94,6 @@ var RIVER = (function () {
     var e = STEP / 2;
     at(0.02, -e, function (g) { bridge(g, 26); });                      // the road bridge where the river comes in
     at(-0.13, e, function (g) { bridge(g, 26); });                          // and where it leaves
-    at(0.45, 0.12, function (g) { willow(g, 1.0); });
-    at(0.38, -0.66, function (g) { reeds(g, 4); });
-    at(0.24, 0.98, function (g) { jetty(g); });
-    at(0.3, 0.9, function (g) { fisher(g); });
-    at(-0.14, 1.0, function (g) { rowboat(g); });
   }
 
   // local units, as in buildings.js
@@ -190,8 +187,8 @@ var RIVER = (function () {
   }
   function geo(nb) { // the ground as a footpath sees it (footpaths, village.js)
     var on = lanes(nb);
-    return { dry: on.map(function (k) { return { p: LANE[k], w: 14, col: LANE_INK[1][0], ext: 4, worn: 1 }; }), wet: [{ p: MAIN, w: WET_LAYERS[0][1] }], stones: on.length ? STONES : [], yards: [], worn: [],
-      props: [[0.45, 0.12, 'willow'], [0.38, -0.66, 'reeds'], [0.24, 0.98, 'jetty'], [0.3, 0.9, 'fisher']], foot: { col: '#CFCAC2', stones: 1 }, rim: true };
+    return { dry: on.map(function (k) { return { p: LANE[k], w: 14, col: LANE_INK[1][0], ext: 4, worn: 1 }; }), wet: [{ p: MAIN, w: WET_LAYERS[0][1] }], stones: on.length ? STONES : [], yards: [{ h: SHOREY, w: 0 }], worn: [], props: [],
+      foot: { col: SAND } };
   }
   function links(c, a, nb) {
     var E = edges(nb), s = '';

@@ -89,11 +89,11 @@ def('ard', 'kettle house', grow([1.1, 1.2, 1.3, 1.3], function (g, T, R, lit) {
 ENV.P.covepool = function (g) { add(g, '#3A4350', el(g, 0, 0, 13, 6)); add(g, HOT, el(g, 0, 0, 10.5, 4.4)); add(g, 'p', pl(g, [-5, 0, 2, 0])); add(g, PAPER, el(g, 4, -8, 2.6, 2.6) + el(g, 7, -14, 3.4, 3.4)); };
 ENV.P.coveglass = function (g) { add(g, '#6FCF97', el(g, -5, 0, 3.4, 2.2)); add(g, '#7FC4EE', el(g, 2, -2, 3, 2)); add(g, PAPER, el(g, 5, 2, 2.6, 1.8)); add(g, '#C9A66B', el(g, -1, 3, 2.4, 1.6)); };
 ENV.P.covepebbles = function (g) { add(g, '#8C97A6', el(g, -5, 0, 4.5, 2.8) + el(g, 4, 2, 3.4, 2.2)); add(g, '#3A4350', el(g, 2, -3, 3.8, 2.4)); };
-env('cove', { ground: '#566170', speck: '#7A8696', shape: '-', moves: true, isle: true, kind: 'water',
+env('cove', { ground: '#566170', speck: '#7A8696', shape: '-', moves: true, kind: 'water',
   layers: [[INK, 40], ['#E7DCC6', 36], [HOT, 26]], flow: [[PAPER, 3, '5 17', 3.5]], // a warm run from the springs, between pale shingle banks
   spur: { 'v-': { p: [[0, -ENV.E], [0.02, -0.86], [0, -0.5]], layers: [[INK, 26], ['#B9B4AE', 22]] }, 'v+': { p: [[0, ENV.E], [-0.02, 0.86], [0, 0.5]], layers: [[INK, 26], ['#B9B4AE', 22]] } }, // shingle footpaths to the dry neighbours
-  foot: { col: '#E7DCC6', edge: 1 },
-  props: [[0.42, 0.32, 'covepool'], [-0.36, -0.32, 'covepebbles'], [0.34, 1.1, 'coveglass'], [-1.0, 0.3, 'coveglass'], [1.12, -0.3, 'covepebbles'], [-0.34, 0.8, 'covepebbles'], [0.34, -0.78, 'coveglass'], [-1.1, -0.3, 'rock']] });
+  foot: { col: '#E7DCC6' },
+  pair: 'covepool' });
 
 epic(31, 'The Steam Calliope', 'Hot steam plays its bright pipes: hear it, but do not touch', EK.AT_R, function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view

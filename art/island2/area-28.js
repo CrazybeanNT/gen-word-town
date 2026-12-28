@@ -131,8 +131,8 @@ ENV.P.islesstep = function (g) { add(g, SAND, el(g, -7, 2, 5, 2.6) + el(g, 2, -1
 ENV.P.islesfish = function (g) { fish(g, -6, -2, 0.7, '#F28C3A'); fish(g, 3, 1, 0.7, '#F28C3A'); fish(g, -2, 4.5, 0.55, PAPER); add(g, 'p', pl(g, [8, -3, 13, -3])); };
 env('isles', { ground: '#7FD3BE', speck: '#A8E6D4', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'],
   layers: [[INK, 26], ['#C89A5E', 22], [INK, 22, ' stroke-dasharray="1.5 7" stroke-linecap="butt"']],
-  foot: { col: '#C89A5E', edge: 1, joints: 1 }, bead: { kind: 'person', n: 3, dur: 32 },
-  props: [[0.3, -1.02, 'islesbig'], [-1.12, -0.32, 'islesmid'], [-0.3, 1.05, 'islesstep'], [0.32, 0.4, 'islesstep'], [-0.32, -0.36, 'islesfish']] });
+  foot: { col: '#C89A5E' }, bead: { kind: 'person', n: 3, dur: 32 },
+  pair: 'islesfish' });
 
 epic(28, 'The Domino Stair', 'One pip, two pips, doubles for equals, from the least tile to the greatest', EK.AT_R, function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view

@@ -119,8 +119,8 @@ ENV.P.cragblocks = function (g) { box(g, 0, 0, 7, 4.5, 4, STONE); top(g, 0, 0, 7
 ENV.P.cragring = function (g) { add(g, ROCK, pg(g, [-9, 2, -6, -8, 4, -10, 10, -3, 8, 2])); add(g, 'sh', pg(g, [4, -10, 10, -3, 8, 2, 2, 2])); add(g, 'ln', el(g, -1, -1, 2.8, 3.4)); };
 env('crag', { ground: '#6F6B7C', speck: '#5D596A', shape: '+', arms: ['v-', 'v+'], only: ['u-', 'u+'],
   layers: [[INK, 32], [STONE, 28], ['#8E8A98', 28, ' stroke-dasharray="1.5 12" stroke-linecap="butt"'], ['#CFCAC2', 10]],
-  foot: { col: STONE, edge: 1, joints: '#8E8A98' },
-  props: [[0.3, 0.42, 'cragheather'], [-1.12, -0.3, 'bigrock'], [-0.8, 0.36, 'cragheather'], [0.3, -1.0, 'bird'], [-0.3, 1.0, 'cragring'], [1.14, -0.3, 'cragblocks'], [-0.34, 0.4, 'bird']] });
+  foot: { col: STONE },
+  pair: 'cragheather' });
 
 epic(30, 'The Great Buttress', 'Strong, hard and worth its weight, it holds up the crag it conquered', EK.AT_R, function (g, c, dark, id) {
   g.s *= 0.76; // small enough to leave the neighbour behind it in view

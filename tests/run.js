@@ -972,15 +972,13 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     }
     assert.deepStrictEqual([...new Set(bad)].slice(0, 8), []);
   });
-  test('area links: no lamp post where two dry lanes run together, a post beside the lane where it ends in the grass, and the drawn posts, glow dots and sign room use one list', () => {
+  test('area links: no lamp post where two dry lanes run together or where nothing crosses, one beside a pier, and the drawn posts, glow dots and sign room use one list', () => {
     const v = Art.hamlet({ done: 1, open: [0, 1] }), mid = [Math.round(355 - 77.5), Math.round(630 - 42.5)]; // the first area and the wharf share its back-left edge: their lanes run straight on into each other
     const on = (p, [x, y]) => Math.abs((p[0] - mid[0]) * 34 + (p[1] - mid[1]) * 62) < 80 && Math.hypot(p[0] - mid[0], p[1] - mid[1]) < 60 && (p[0] !== x || p[1] !== y); // on that edge, off the spot
-    const f = Art.hamlet({ done: 0, open: [0, 1] }); // the wharf still in fog: the lane still ends there, so the post stands aside
+    const f = Art.hamlet({ done: 0, open: [0, 1] }); // the wharf still in fog: no path crosses, so no post stands there
     assert.ok(!v.posts.some(p => on(p, mid) || (p[0] === mid[0] && p[1] === mid[1])), 'no post between them');
     assert.ok(v.trails.list.some(t => t.a === 0 && t.b === 1) && !f.trails.list.some(t => t.b === 1), 'one worn path joins them, and none while the other is in fog');
-    assert.ok(f.posts.some(p => on(p, mid)) && !f.posts.some(([x, y]) => x === mid[0] && y === mid[1]));
-    const lone = Art.hamlet({ done: 0, open: [5] }).posts, m5 = centre(5); // nothing crosses a side: the post keeps its middle
-    assert.ok(lone.some(([x, y]) => x === Math.round(m5[0] - 77.5) && y === Math.round(m5[1] - 42.5)));
+    assert.deepStrictEqual(f.posts, []); assert.strictEqual(v.posts.length, 1, 'one at the wharf\'s pier');
     v.posts.forEach(([x, y]) => assert.ok(v.lamps.includes('M' + (Math.round((x - 2.5) * 10) / 10) + ' ' + (Math.round((y - 5) * 10) / 10) + 'a2.5'), 'glow dot at ' + x + ',' + y));
   });
   test('area joins: every line that reaches a border has its link there, no lamp post stands on a line or on scenery, and no link window leaves its border', () => {
@@ -1024,14 +1022,13 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   test('footpaths: every standing building has a way to its area\'s lane, over open ground only, and none is laid before its building', () => {
     const bad = new Set(), behind = new Set(), all = n => Art.AREAS.map((_, a) => [0, 1, 2, 3, 4].map(k => typeof n === 'function' ? n(a, k) : n)), everyone = Art.AREAS.map((_, a) => a);
     const near = (p, a, b) => { const L = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2, t = L ? Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L)) : 0; return Math.hypot(p[0] - a[0] - (b[0] - a[0]) * t, p[1] - a[1] - (b[1] - a[1]) * t); };
-    assert.ok(!Art.hamlet({ done: 19, open: everyone, lv: all(0) }).env.includes('id="fp') && !Art.hamlet({ done: 19, open: everyone, lv: all(0) }).ways.length, 'bare ground has no paths');
+    assert.ok(!Art.hamlet({ done: 19, open: everyone, lv: all(0) }).ways.length, 'bare ground has no paths');
     for (const [name, lv] of [['level 1', all(1)], ['level 5', all(5)], ['level 12', all(12)], ['level 20', all(20)], ['some', all((a, k) => (a + k) % 3 ? 3 + (a * 5 + k * 7) % 17 : 0)]]) {
       const st = { done: 19, open: everyone, lv, sign: allSigns('12') }, v = Art.hamlet(st);
       assert.deepStrictEqual(Art.hamlet(st).ways, v.ways, 'a redraw keeps the paths');
       for (const A of v.areas) {
         const a = A.i, [cx, cy] = centre(a), plots = v.plots.filter(p => p.a === a), built = plots.filter(p => p.n), ways = v.ways.filter(w => +w.id.split('-')[0] === a);
         const G = Art.ENVS[Art.AREAS[a].land].geo(Object.fromEntries(Object.entries(nbOf(a)).map(([s, b]) => [s, b < 0 ? 'sea' : Art.AREAS[b].land]))), px = q => [cx + (q[0] - q[1]) * 62, cy + (q[0] + q[1]) * 34];
-        if (v.env.includes('id="fp' + a + '"') !== ways.some(w => w.p.length > 1) && built.length) bad.add(name + ': area ' + (a + 1) + ' draws paths it does not list');
         const lost = built.filter(p => !ways.some(w => w.id === p.id)); // a full-grown building may fill its corner to the borders, its lane behind it: no more than one, and only then
         if (lost.length > (name === 'level 20' ? 1 : 0)) bad.add(name + ': no way for ' + lost.map(p => p.id));
         for (const w of ways) {
@@ -1056,6 +1053,17 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const w = way(20, 20); assert.ok(w.every(q => Math.abs(q[0]) < 2), 'straight out onto the lane, no hook round the yard: ' + JSON.stringify(w));
   });
   const both = await import('../js/art.js?paths'); (await import('../js/art2.js')).install(both);
+  test('village centres: every area has a yard round its centre building, its neighbours\' paths lead into it, and nothing loose stands about', () => {
+    for (const isle of [0, 1]) for (const n of [1, 5, 12]) {
+      const v = both.hamlet({ isle, done: isle ? 39 : 19, open: both.AREAS.map((_, i) => i), lv: both.AREAS.map(() => [n, n, n, n, n]) }), lost = v.plots.filter(p => p.n && !v.ways.some(w => w.id === p.id));
+      assert.ok(lost.length <= isle, 'every building has a way to its yard: ' + lost.map(p => p.id)); // one on the far side backs onto its yard with a channel either side
+      for (const { i } of v.areas.filter(Boolean)) {
+        const E = both.ENVS[both.AREAS[i].land], G = E.geo(v.beside(i)), hub = G.yards.filter(h => !h.wet && Math.hypot(...h.h.slice(0, 2)) < 0.1);
+        assert.strictEqual(hub.length, 1, both.AREAS[i].land + ' has one yard');
+        for (const p of G.props) assert.ok(/plank|bridge|slab|gate/.test(p[2]) || [[-0.26, 0.42], [0.42, -0.26]].some(q => q[0] === p[0] && q[1] === p[1]), both.AREAS[i].land + ': a loose ' + p[2]);
+      }
+    }
+  });
   test('worn paths: open neighbours are joined, and no path runs under a building or into water, whatever stands there; the hold\'s lanes stop clear of the moat\'s round end', () => {
     for (const isle of [0, 1]) for (const n of [1, 8, 20]) {
       const v = both.hamlet({ isle, done: isle ? 39 : 19, open: both.AREAS.map((_, i) => i), lv: both.AREAS.map(() => [n, n, n, n, n]) }), G = v.ground().geo;
@@ -1121,7 +1129,6 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
           if (go.length && moving !== (step(go, t) === 'none') && Math.min(t - a[0], b[0] - t) > 0.05 && (b[0] - a[0]) * T > 40) fail('legs step only while it walks');
           if (moving && Math.abs(b[1] - a[1]) > 3.2 && (b[1] < a[1]) !== (a[3] < 0)) fail('walks backwards');
           if (Math.max(Math.abs(u), Math.abs(w)) > 1.255) fail('off the area');
-          if (w > 0.95 && Math.abs(u) < 0.36) fail('in the fence');
           if (on.length !== 1) { fail(on.length + ' copies show at once'); continue; }
           if (v.clouds.some(c => Math.hypot(x - c[0], y - c[1]) < c[2] || Math.hypot(x - c[0], y - 7 - c[1]) < c[2])) fail('in the fog');
           if (things.some(d => d.y < y && d.P.some(P => inside(P, x - 4, y) || inside(P, x + 4, y)))) fail('stands on something');
