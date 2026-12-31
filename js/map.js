@@ -54,6 +54,7 @@ export function lights(t, ops = []) {
     return { d, b, col: k >= 0 && ops[k].st === HOT ? HOT : YELLOW, over: over.map(o => o.d) };
   });
 }
+const POOL = '<radialGradient id="pool"><stop offset="0" stop-color="#FFD66B" stop-opacity=".8"/><stop offset="1" stop-color="#FFD66B" stop-opacity="0"/></radialGradient>';
 function glowLayer(v, p, over) {
   const things = v.depth.concat(over), ops = {}, sign = {}; let masks = '', hidden = '', n = 0; const free = { [YELLOW]: HEAD(p, 3.5), [HOT]: '' };
   for (const id in v.parts) ops[v.parts[id].at] = v.parts[id].ops;
@@ -68,12 +69,22 @@ function glowLayer(v, p, over) {
     for (const l of lights(t, ops[i])) { const b = [l.b[0] - 10, l.b[1] - 10, l.b[2] + 10, l.b[3] + 10], ds = l.over.concat(front(l.b, i + 1, t.x, t.y)); if (!ds.length) { free[l.col] += l.d; continue; } const k = l.col + ds.join(), o = some.get(k); if (!o) some.set(k, { b, ds, l, d: l.d }); else { o.d += l.d; o.b = [Math.min(o.b[0], b[0]), Math.min(o.b[1], b[1]), Math.max(o.b[2], b[2]), Math.max(o.b[3], b[3])]; } }
     some.forEach(o => mask(o.b, o.ds, shine(o.d, o.l.col, 'small')));
   });
-  return `<defs><radialGradient id="pool"><stop offset="0" stop-color="#FFD66B" stop-opacity=".8"/><stop offset="1" stop-color="#FFD66B" stop-opacity="0"/></radialGradient>` +
+  return `<defs>${POOL}` +
     `<filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter><filter id="small" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="3"/></filter><filter id="spread" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="8"/></filter>${masks}</defs>` +
     p.map(([x, y]) => `<ellipse cx="${x}" cy="${y + 4}" rx="30" ry="15" fill="url(#pool)" stroke="none"/>`).join('') +
     `<path d="${HEAD(p, 7)}" fill="${YELLOW}" stroke="none" filter="url(#halo)"/>` + hidden + shine(free[YELLOW]) + (free[HOT] && shine(free[HOT], HOT));
 }
 
+// its own small image, as it moves and the rest of the night stands still
+function torchImg(v, t, over) {
+  const [x, y] = t.c, box = [x - 90, y - 70, 180, 140], things = v.depth.concat(over).filter(f => f.body && Math.abs(f.x - x) < 260 && Math.abs(f.y - y) < 260), at = `x="${box[0]}" y="${box[1]}" width="180" height="140"`; let masks = '', s = '';
+  t.flames.forEach((f, i) => {
+    const front = things.filter(q => q.y >= f.y - 0.005).map(q => q.body).concat(v.plots.filter(p => p.sign && p.y >= f.y - 0.005).map(p => p.sign.d));
+    masks += `<mask id="t${i}" maskUnits="userSpaceOnUse" ${at}><rect ${at} fill="#fff" stroke="none"/><g fill="#000" stroke="none">${front.map(d => `<path d="${d}"/>`).join('')}</g></mask>`; s += `<g mask="url(#t${i})">${f.d}</g>`;
+  });
+  return { vb: box, src: blobUrl(svg(`<defs>${POOL}${masks}</defs>${t.css}${s}`, box)) };
+}
+export const torches = s => s.halves.flatMap(h => h.torches.map(t => `<img src="${t.src}" alt="" style="${place(t)}">`)).join('');
 const cache = new Map();
 // the villagers: who has moved in, by side of the bridge, since the app was opened. The last new one, and when it is first due out of its door
 const moved = [{}, {}];
@@ -152,11 +163,12 @@ function half(st, data, over) {
     v, key: WALKED + key, draw, ...draw(),
     floor: blobUrl(svg(ground(v), B)), // the ground alone, under the town map: what a tapped building's patch stands on
     night: blobUrl(svg(glowLayer(v, lp, over), B)),
+    torches: v.torches.map(t => torchImg(v, t, over)),
     rise: v.rise.length ? blobUrl(svg(paths(v.rise), B)) : '',
     lift: v.lift.length ? blobUrl(svg(`<path d="${v.lift[0].d}" fill="${INK}" stroke="none"/><path d="${v.lift[1].d}" fill="${PAPER}" stroke="none"/>`, B)) : ''
   };
   cache.set(key, s); moveIn(s);
-  if (cache.size > 8) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'floor', 'night', 'rise', 'lift'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); }
+  if (cache.size > 8) { const [k, old] = cache.entries().next().value; cache.delete(k); ['base', 'floor', 'night', 'rise', 'lift'].forEach(n => old[n] && URL.revokeObjectURL(old[n])); old.torches.forEach(t => URL.revokeObjectURL(t.src)); }
   return s;
 }
 export const epicBuilt = (state, a) => !!(EPICS[a] && state.epics[a] && state.epics[a].won);

@@ -989,6 +989,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
       const tag = open.join(',') + ' done ' + done + ': ';
       for (const a of on) for (const [s, es] of Object.entries(ends(a))) es.forEach((e, i) => {
         if (e.stones || !e.water && land(nbOf(a)[s]) !== 'sea') return; // worn paths join dry ground, with no window
+        if (e.worn && e.coast) { const S = Art.SIDES[s]; if (!v.trails.list.some(t => t.a === a && t.p.some(q => { const [u, w] = uvOf(a, q[0], q[1]); return (S[2] ? w : u) * S[3] > 1.25; }))) bad.push(tag + 'a worn road stops short of its jetty'); return; }
         const id = 'lk' + a + s.replace('+', 'p').replace('-', 'm') + (v.links.includes('"lk' + a + s.replace('+', 'p').replace('-', 'm') + '_0"') ? '' : i) + '_0', m = v.links.match(new RegExp('<clipPath id="' + id + '"><path d="M([^"]+)z"'));
         if (!m) return ['', 0, i].some(n => v.links.includes('"lk' + a + s.replace('+', 'p').replace('-', 'm') + n + '_f"')) ? 0 : bad.push(tag + 'no link for area ' + (a + 1) + ' ' + s); // where it widens into a wider neighbour, or ends in the grass, that is its link
         const sea = land(nbOf(a)[s]) === 'sea';
@@ -1018,6 +1019,30 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
     const v = Art.hamlet({ done: 1, open: [1, 0] }); // the wharf's boardwalk: it ends square toward fog, a pier toward the sea
     assert.ok(!Art.ENVS.wharf.edges({ 'u-': 'sea', 'u+': 'green', 'v-': 'fog', 'v+': 'sea' })['v-'] && Art.ENVS.wharf.edges({ 'v-': 'fog', 'v+': 'sea' })['v+'][0].pier);
     assert.ok(!/id="lk1vm/.test(v.links) && /id="lk1vp0_0"/.test(v.links), 'only its pier runs past the border');
+  });
+  test('procession: on every shape of its road each candle is dark up to the middle and lit from there to the end, by day and by night, with nobody under a building or the middle ground', () => {
+    const a = Art.AREAS.findIndex(A => A.land === 'mount'), [cx, cy] = centre(a), shapes = new Set();
+    const frames = (css, id) => { const at = css.indexOf('@keyframes ' + id + '{'); return [...css.slice(at + id.length + 12, css.indexOf('}}', at) + 1).matchAll(/([\d.]+)%\{([^}]*)\}/g)].map(m => [+m[1], m[2]]); };
+    const near = Object.keys(Art.SIDES).map(s => Art.CELLS.findIndex(c => c[0] === Art.CELLS[a][0] + Art.SIDES[s][0] && c[1] === Art.CELLS[a][1] + Art.SIDES[s][1])).filter(b => b >= 0);
+    for (let set = 0; set < 1 << near.length; set++) for (const lv of [0, 1, 10, 20]) {
+      const open = [a, ...near.filter((b, i) => set >> i & 1)], v = Art.hamlet({ done: open.length - 1, open, lv: Art.AREAS.map(() => [lv, lv, lv, lv, lv]) }), tag = open + ' at ' + lv, t = v.torches[0];
+      const ins = Object.keys(Art.ENVS.mount.edges(v.beside(a))).filter(s => s !== 'v+'); shapes.add(ins.join());
+      assert.strictEqual(v.marches.length, ins.length, tag + ': one way in from each lane'); assert.strictEqual(v.torches.length, 1);
+      assert.ok(v.env.includes(t.css), 'the night keeps the day\'s time'); const ops = v.ops.filter(o => o.st === 'raw' && o.d.includes('mch' + a)).map(o => o.d).join('');
+      assert.ok(ops && !v.env.includes('class="mch"') && !v.links.includes('class="mch"'), tag + ': walkers stand over the ground, among the buildings');
+      const count = d => (d.match(/<g style="animation:mch\d+_\dl /g) || []).length; assert.strictEqual(count(ops), count(t.flames.map(f => f.d).join('')), tag + ': a flame at night for each by day');
+      v.marches.forEach((p, r) => {
+        for (const [x, y] of p) {
+          assert.ok(Math.max(...uvOf(a, x, y).map(Math.abs)) <= (x > cx ? 0.84 : 1.2), tag + ': comes in clear of the border road, and goes no further than the shore');
+          assert.ok(Math.abs(x - cx) / 33 + Math.abs(y - cy) / 18 > 1.05, tag + ': round the centre building, not through it');
+        }
+        const e = p[p.length - 1]; assert.ok(uvOf(a, e[0], e[1])[1] > 1.1, tag + ': walks on to the end of the road');
+        const id = 'mch' + a + '_' + r, way = frames(t.css, id + 'p').map(([k, f]) => [k, +/\((-?[\d.]+)px/.exec(f)[1]]), lit = frames(t.css, id + 'l'), mid = way.find(q => q[1] <= cx + 0.05)[0];
+        assert.ok(way.every(([k, x]) => k < mid ? x > cx : x < cx + 0.1), tag + ': passes the middle once');
+        assert.ok(lit.every(([k, f]) => (k <= mid + 0.02) === f.includes('scale(0)')), tag + ': lit once past the middle, and never out again');
+      });
+    }
+    assert.deepStrictEqual([...shapes].sort(), ['v-', 'v-,u+']);
   });
   test('footpaths: every standing building has a way to its area\'s lane, over open ground only, and none is laid before its building', () => {
     const bad = new Set(), behind = new Set(), all = n => Art.AREAS.map((_, a) => [0, 1, 2, 3, 4].map(k => typeof n === 'function' ? n(a, k) : n)), everyone = Art.AREAS.map((_, a) => a);
@@ -2254,7 +2279,7 @@ function test(name, fn) { try { const r = fn(); if (r instanceof Promise) return
   const mem = raw => ({ d: { [store.KEY]: raw }, getItem(k) { return this.d[k] ?? null; }, setItem(k, v) { this.d[k] = v; }, removeItem(k) { delete this.d[k]; } });
   // the marks on moving parts split a run of thin lines into several paths: joined up again, they must be the lines v39 drew
   const asDrawn = ops => ops.reduce((l, { m, ...o }) => { const p = l[l.length - 1]; if (p && p.st === o.st && p.q === o.q && ['sh', 'ln', 'lb', 'k', 'p'].includes(o.st)) p.d += o.d; else l.push(o); return l; }, []);
-  const drawn = v => { const o = Object.assign({}, v); for (const k of ['isle', 'vb', 'bridge', 'mist', 'over', 'flock', 'people']) delete o[k]; delete o.parts; delete o.folk; o.env = o.env.replace(/<style>@keyframes fkleg.*?<\/style>/, ''); o.ops = o.ops.filter(q => !q.folk); o.ops = asDrawn(o.ops); return sha(o); }; // v39 drew one island and said nothing of which or of a bridge, nor listed each building's own drawing
+  const drawn = v => { const o = Object.assign({}, v); for (const k of ['isle', 'vb', 'bridge', 'mist', 'over', 'flock', 'people', 'torches', 'marches']) delete o[k]; delete o.parts; delete o.folk; o.env = o.env.replace(/<style>@keyframes fkleg.*?<\/style>/, ''); o.ops = o.ops.filter(q => !q.folk); o.ops = asDrawn(o.ops); return sha(o); }; // v39 drew one island and said nothing of which or of a bridge, nor listed each building's own drawing
   const beside = (a, b) => Math.abs(Art.CELLS[a][0] - Art.CELLS[b][0]) === 1 && Math.abs(Art.CELLS[a][1] - Art.CELLS[b][1]) === 1;
   const playOn = (st, D, day, rnd, acc = 0.95) => { // one session as the app runs it, then the next area picked if one waits
     const run = S.startRun(st, D, day, rnd); run.ready = Ep.readyAreas(st, D, day);

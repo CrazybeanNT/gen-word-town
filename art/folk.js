@@ -24,7 +24,7 @@ var FOLK = {
   bestiary: [3, 0, 'straw', TREE, YELLOW, 'pail', 'lift'], mytha: [2, 3, 'point', BLUE, MUTED, 'globe', 'lift'], mythb: [1, 1, 'laurel', YELLOW, '#E8743B', 'torch', 'wave'], fiction: [0, 3, 'point', TREE, RED, 'book', 'lift'], deculture: [0, 2, 'crown', YELLOW, TEAL, 'flower', 'wave'],
   duc: [3, 0, 'cap', YELLOW, BLUE, 'pail', 'lift'], mitt: [2, 0, 'cap', BLUE, RED, 'flag', 'wave'], ferre: [1, 1, 'wool', YELLOW, MUTED, 'key', 'lift'], trah: [0, 3, 'helm', '#B9C4CC', DIRT, 'rope', 'haul'], pell: [0, 1, 'sailor', PAPER, PAPER, 'coal', 'haul', 3]
 };
-var HELD = {}, folkInk, folkPic, folkGround, folkOut = (function () {
+var HELD = {}, folkFigure, folkInk, folkPic, folkGround, folkOut = (function () {
   var CAP = 20, V = 13; // how many are out at once on one side of the bridge; px a second
   var SKIN = ['#FFD9B8', '#E8B088', '#B87848', '#7E4E30'], HAIR = ['#3A2F33', '#8A4A24', '#D9702B', '#CFCAC2'];
   function f(col, d, w) { return '<path d="' + d + '" fill="' + col + '" stroke-width="' + (w || 1.3) + '"/>'; }
@@ -65,6 +65,7 @@ var HELD = {}, folkInk, folkPic, folkGround, folkOut = (function () {
     flask: function () { return f(TREE, 'M-.8 -5.4v3l-2.4 5.2h6.8l-2.4 -5.2v-3z', 1.2) + '<path d="M-1.6 -5.6h3.6" stroke-width="1.3"/>'; }, balloon: function () { return '<path d="M0 0V-9" stroke-width=".8"/>' + f(RED, 'M-3.4 -13a3.4 4 0 1 0 6.8 0a3.4 4 0 1 0 -6.8 0z', 1.2); },
     mirror: function () { return rod('M0 3V-2', DIRT, 1) + f('#BFE3F2', 'M-2.8 -5.4a2.8 3.4 0 1 0 5.6 0a2.8 3.4 0 1 0 -5.6 0z', 1.2); }, mug: function () { return f(YELLOW, 'M-2.4 2.4v-5.6h4.8v5.6z', 1.2) + f(PAPER, 'M-2.8 -2.8q0 -2 2.8 -1.8q2.8 -.2 2.8 1.8z', 1) + '<path d="M2.6 -1.8h1.6v3h-1.6" stroke-width="1"/>'; },
     bird: function () { return f(PAPER, 'M-3.4 -1.4q2.8 .8 3.4 -2.4q1.6 -2 3 0l1.4 .8l-1.4 .4q0 3.8 -3.2 3.8q-2.4 0 -3.2 -2.6z', 1.1); }, cake: function () { return f(PAPER, 'M-3 -.6v-3h6.4v3z', 1.1) + f(RED, 'M-.8 -4.6a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z', .8) + '<path d="M-4 -.2h8.4" stroke-width="1.6"/>'; },
+    taper: function () { return f(PAPER, 'M-1.5 1.6v-7.4h3v7.4z', 1.1) + '<path d="M0 -6v-1.4" stroke-width="1"/><path d="M-3 1.8h6" stroke-width="1.6"/>'; }, // a candle not lit yet
     brush: function () { return rod('M0 4V-4', DIRT, .9) + f(BLUE, 'M-1.4 -4.4h3q.2 -2.6 -1.4 -5q-1.8 2.4 -1.6 5z', 1); }, globe: function () { return f('#5DB8EA', 'M-3.2 -1a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z', 1.2) + f(TREE, 'M-1.4 -2.8q1.8 -.8 2.6 .4q-.4 2.4 -2 2.2z', .5); },
     bread: function () { return f('#D9A066', 'M-3.6 1.6q-.6 -4.6 4 -4.6t4 4.6z', 1.2) + '<path d="M-1 -2l.6 1.6M1.4 -2l.4 1.6" stroke-width=".8"/>'; }, spade: function () { return rod('M0 -8V3', DIRT, 1.1) + f('#B9C4CC', 'M-2 3h4v3q-2 2.6 -4 0z', 1.1) + '<path d="M-1.6 -8h3.2" stroke-width="1.6"/>'; },
     pitchfork: function () { return rod('M0 7V-6', DIRT, 1) + '<path d="M-2.4 -11v3.4q0 1.6 2.4 1.6t2.4 -1.6v-3.4M0 -11v5" stroke-width="1.2"/>'; }, coal: function () { return rod('M-4 -4L2 3', DIRT, 1) + f('#B9C4CC', 'M.6 3.6l2.8 -2.4l3 3.2l-3.6 1.6z', 1.1) + f(INK, 'M2 1.6l2 -1.8l1.8 2.2z', .8); }
@@ -81,13 +82,14 @@ var HELD = {}, folkInk, folkPic, folkGround, folkOut = (function () {
     return legs + '<g' + (walks ? ' class="fkbob"' : '') + '>' + f(L[4], 'M-4.1 -4.2Q-4.8 -11 .2 -11.4Q5 -11 4.3 -4.2z') +
       (L[7] === 1 ? f(PAPER, 'M.4 -9.4h3.4l.5 5.2h-4.6z', 1) : L[7] === 2 ? f('#8A4A24', 'M.2 -9.6h3.6l.5 5.4h-4.8z', 1) : L[7] === 3 ? '<path d="M-3 -8.7h6M-3.2 -6.2h6.6" stroke="' + BLUE + '" stroke-width="1.2"/>' : '') +
       f(skin, 'M-3.4 -14.4a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0z') + (L[2] === 'beard' ? '' : f(hair, 'M-3 -12.2Q-5 -18.6 .6 -18.3Q3.6 -18.3 4 -15.8Q.6 -16.6 -.8 -14.6Q-1.2 -12.6 -3 -12.2z', 1)) + HATS[L[2]](L[3], hair) +
-      '<path d="M1.4 -14v.5M3 -14v.5" stroke-width="1.2"/><g transform="translate(.6 -9.2)"><g class="' + (walks ? 'fkarm' : 'fk' + L[6]) + '"><path d="' + arm + '" stroke-width="4"/><path d="' + arm + '" stroke="' + sleeve + '" stroke-width="1.9"/>' +
+      '<path d="M1.4 -14v.5M3 -14v.5" stroke-width="1.2"/><g transform="translate(.6 -9.2)"><g class="' + (walks && L[6] !== 'bear' ? 'fkarm' : 'fk' + L[6]) + '"><path d="' + arm + '" stroke-width="4"/><path d="' + arm + '" stroke="' + sleeve + '" stroke-width="1.9"/>' +
       '<g transform="translate(5.4 2.5)">' + ITEMS[L[5]]() + f(skin, 'M-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z', 1) + '</g></g></g></g>';
   }
   var CSS = '@keyframes fkleg{0%{transform:skewX(-26deg)}100%{transform:skewX(26deg)}}.fkleg{animation:fkleg .32s ease-in-out infinite alternate}@keyframes fkbob{0%,100%{transform:none}50%{transform:translateY(-.9px)}}.fkbob{animation:fkbob .32s ease-in-out infinite}' +
     '@keyframes fkarm{0%{transform:rotate(-7deg)}100%{transform:rotate(9deg)}}.fkarm{animation:fkarm .64s ease-in-out infinite alternate}@keyframes fkwave{0%{transform:rotate(12deg)}100%{transform:rotate(-38deg)}}.fkwave{animation:fkwave .7s ease-in-out infinite alternate}' +
     '@keyframes fkhit{0%,20%{transform:rotate(-70deg)}45%,60%{transform:rotate(42deg)}100%{transform:rotate(-70deg)}}.fkhit{animation:fkhit .9s ease-in infinite}@keyframes fklift{0%,15%{transform:none}50%,70%{transform:translateY(-5px)}100%{transform:none}}.fklift{animation:fklift 1.8s ease-in-out infinite}' +
     '@keyframes fkhaul{0%,100%{transform:translateX(1.6px)}50%{transform:translate(-3.4px,1px)}}.fkhaul{animation:fkhaul 1.2s ease-in-out infinite}';
+  folkFigure = figure;
   folkPic = function (gid, walks) { return figure(lookOf(gid), walks); };
 
   function off(segs, x, y) { // how far outside the nearest of these lines' edges
@@ -115,6 +117,7 @@ var HELD = {}, folkInk, folkPic, folkGround, folkOut = (function () {
       put(G.dry, q.dry); put(G.wet, q.wet); q.props = G.props; q.yards = G.yards.filter(function (h) { return h.wet; }).map(function (h) { var o = uvPx(c, h.h); return [o[0], o[1], (h.sq ? h.sq * DX * 2 : h.h[2]) + h.w / 2, (h.sq ? h.sq * DY * 2 : h.h[3]) + h.w / 2]; });
     });
     (w.env.match(/<animateMotion[^>]* path="[^"]+"/g) || []).filter(function (m, i, all) { var d = / path="[^"]+"/.exec(m)[0]; return !i || all[i - 1].indexOf(d) < 0; }).forEach(function (m) { shapes(/ path="([^"]+)"/.exec(m)[1]).forEach(function (s) { segsOf(s.p, 0, crates); }); });
+    (w.marches || []).forEach(function (p) { segsOf(p, 0, crates); });
     return { geo: geo, crates: crates };
   };
 

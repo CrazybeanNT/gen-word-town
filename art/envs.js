@@ -216,10 +216,74 @@ var ENVS = (function () {
     crate: function (i) { return '<path d="M-7 -4L0 0V7L-7 3z" fill="' + DIRT + '"/><path d="M0 0L7 -4V3L0 7z" fill="#C9A468"/><path d="M0 -8L7 -4L0 0L-7 -4z" fill="' + [DIRT, DIRT, YELLOW][i % 3] + '"/>'; }, // cargo for the ship
     wisp: function () { return '<circle r="6" fill="#F4FF9E" fill-opacity="0.35" stroke="none"/><circle r="3" fill="#F4FF9E" stroke="none"/>'; },
     person: function (i) { var col = [RED, BLUE, YELLOW, PAPER, TREE][i % 5]; return '<ellipse cy="-4" rx="3.4" ry="4.6" fill="' + col + '"/><circle cy="-11.5" r="3" fill="' + PAPER + '"/>'; },
-    candle: function () { return '<rect x="-2" y="-6" width="4" height="7" fill="' + PAPER + '" stroke-width="1.5"/><path d="M0 -12q3 3 0 5q-3-2 0-5z" fill="' + YELLOW + '" stroke-width="1.2"/>'; },
     camel: function () { return '<path d="M-9 0v-6q2-6 6-4q3-6 7 0q4-2 4 2l4-5 3 1-4 8v4" fill="' + DIRT + '"/>'; },
     firefly: function () { return '<circle r="5" fill="#FFF27A" fill-opacity="0.35" stroke="none"/><circle r="2.2" fill="#FFF27A" stroke="none"/>'; }
   };
+
+  // kept to --clock, so the night's flames (map.js) stay on the candles
+  var PACE = 6, ROUND_S = 36, COMES = [0, 0.1, 0.19, 0.42, 0.52, 0.72, 0.82], // px a second; seconds between two visits of the same walker; when each reaches the middle, as a share of that: uneven, so they walk in small groups
+    CLOAKS = ['#8A4A24', '#4E4856', '#B9B4AE', '#8A4A24', '#5E7A8A', '#4E4856', '#B9B4AE'], CUP = [-6, -13.4]; // where the flame is, from the walker's feet
+  function marchWay(c, lane, back) { // its line in map pixels, from a lane given from the centre out, through the ground before the centre building
+    var l = lane.filter(function (p) { var x = (p[0] - c[0]) / DX, y = (p[1] - c[1]) / DY, r = Math.max(Math.abs(x + y), Math.abs(y - x)) / 2; return r > 0.5 && r < (back ? 1.2 : 0.82); }); // in from just inside the border road, out to the jetty
+    l = l.filter(function (p, i) { return i % 4 === 0 || i === l.length - 1; });
+    return back ? l : l.reverse();
+  }
+  function marchRoutes(c, o, lanes) { // lanes: { side: its points }; a side with none laid takes the straight line
+    function lane(s) { return marchWay(c, lanes[s] && lanes[s].length > 3 ? lanes[s] : (s === o.out ? [0.55, 0.85, 1.15] : [0.55, 0.68, 0.81]).map(function (d) { return sp(c, SIDES[s][2] ? 0 : SIDES[s][3] * d, SIDES[s][2] ? SIDES[s][3] * d : 0); }), s === o.out); }
+    return Object.keys(lanes).filter(function (s) { return s !== o.out; }).map(function (s) {
+      return curvePts(lane(s).concat(o.round[s].concat([[4, 24], [-14, 23]]).map(function (q) { return [c[0] + q[0], c[1] + q[1]]; }), lane(o.out)));
+    });
+  }
+  // ys: the depths there, a layer before each and one after the last; boxes: [x0, y0, x1, y1, its place in ys] of what stands there
+  function march(c, a, routes, ys, boxes) {
+    var css = '', layers = [], flames = [], stones = '', id = 'mch' + a;
+    function pct(t) { return +(t / ROUND_S * 100).toFixed(2) + '%'; }
+    function keys(name, list) { css += '@keyframes ' + name + '{' + list.map(function (q) { return pct(q[0]) + '{' + q[1] + '}'; }).join('') + '}'; }
+    routes.forEach(function (p, r) {
+      var at = [0], i, mid = 0, on = [], lo = 0, hi = ys.length, from = 0, n = id + '_' + r;
+      for (i = 1; i < p.length; i++) at.push(at[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]) / PACE);
+      for (i = 1; i < p.length && !mid; i++) if (p[i][0] <= c[0]) mid = at[i];
+      var end = at[at.length - 1], go = p.map(function (q, i) { return [at[i], 'transform:translate(' + n1(q[0]) + 'px,' + n1(q[1]) + 'px)']; });
+      keys(n + 'p', go.concat([[ROUND_S, go[go.length - 1][1]]]));
+      keys(n + 'f', [[0, 'opacity:0'], [1.2, 'opacity:1'], [end - 1.2, 'opacity:1'], [end, 'opacity:0'], [ROUND_S, 'opacity:0']]);
+      keys(n + 'l', [[0, 'transform:scale(0)'], [mid, 'transform:scale(0)'], [mid + 0.4, 'transform:scale(1.8)'], [mid + 1, 'transform:none'], [ROUND_S, 'transform:none']]);
+      p.forEach(function (q, i) { // as few layers as will do, each held for as long as it is right
+        var x = 0, y = ys.length; boxes.forEach(function (b) { if (q[0] < b[0] - 9 || q[0] > b[2] + 9 || q[1] < b[1] - 2 || q[1] > b[3] + 24) return; if (q[1] > ys[b[4]]) x = Math.max(x, b[4] + 1); else y = Math.min(y, b[4]); });
+        if (Math.max(x, lo) <= Math.min(y, hi)) { lo = Math.max(x, lo); hi = Math.min(y, hi); } else { on.push([from, hi]); lo = Math.min(x, y); hi = Math.max(x, y); from = at[i]; }
+      });
+      on.push([from, hi]);
+      var used = on.map(function (o) { return o[1]; }).filter(function (l, i, all) { return all.indexOf(l) === i; });
+      if (used.length > 1) used.forEach(function (l) { keys(n + 'z' + l, on.concat([[ROUND_S, on[on.length - 1][1]]]).map(function (o) { return [o[0], 'transform:' + (o[1] === l ? 'none' : 'scale(0)') + ';animation-timing-function:step-end']; })); });
+      COMES.forEach(function (share, k) {
+        if (k % routes.length !== r) return;
+        var late = n1((mid - share * ROUND_S + 2 * ROUND_S) % ROUND_S), i = 0, tall = [1, 0.92, 1.05, 0.96][k % 4]; while (i < at.length - 1 && at[i] < late) i++; // stood still, for whoever asked for less motion
+        function run(kind) { return 'style="animation:' + n + kind + ' ' + ROUND_S + 's linear calc(var(--clock,0s) - ' + late + 's) infinite"'; }
+        var out = late > end, still = on.filter(function (o) { return o[0] <= late; }).pop()[1];
+        function wrap(l, inner) { var g = '<g ' + run('f') + (out ? ' opacity="0"' : '') + '><g ' + run('p') + ' transform="translate(' + n1(p[i][0]) + ' ' + n1(p[i][1]) + ')"><g transform="scale(' + tall + ')">' + inner + '</g></g></g>'; return used.length > 1 ? '<g ' + run('z' + l) + (l === still ? '' : ' transform="scale(0)"') + '>' + g + '</g>' : g; }
+        function fire(d) { return '<g transform="translate(' + CUP.join(' ') + ')"><g ' + run('l') + (late < mid ? ' transform="scale(0)"' : '') + '>' + d + '</g></g>'; }
+        used.forEach(function (l) {
+          layers[l] = (layers[l] || '') + wrap(l, '<ellipse rx="5" ry="1.7" fill="' + INK + '" fill-opacity="0.16" stroke="none"/><g class="mch" transform="scale(-1 1)">' + folkFigure([k % 4, k % 3, 'hood', CLOAKS[k], CLOAKS[k], 'taper', 'bear'], 1) + '</g>' +
+            fire('<circle cy="-2" r="7" fill="' + YELLOW + '" fill-opacity=".4" stroke="none"/><path d="M0 -6.4q3.4 3.8 0 6.4q-3.4 -2.6 0 -6.4z" fill="' + YELLOW + '" stroke-width="1.1"/>'));
+          flames[l] = (flames[l] || '') + wrap(l, fire('<circle cy="-2" r="13" fill="url(#pool)" stroke="none"/><path d="M0 -6.4q3.4 3.8 0 6.4q-3.4 -2.6 0 -6.4z" fill="' + YELLOW + '" stroke="none"/>'));
+        });
+      });
+    });
+    var flagstones = [];
+    routes.forEach(function (p) {
+      p.forEach(function (q, i) {
+        var e = p[i + 1] || q, b = p[i ? i - 1 : 0], L = Math.hypot(e[0] - b[0], e[1] - b[1]) || 1;
+        [-1, 1].forEach(function (s) {
+          var h = hash(Math.round(q[0]) + s * 7, Math.round(q[1])), w = s * (3 + 3 * h), x = q[0] - (e[1] - b[1]) / L * w, y = q[1] + (e[0] - b[0]) / L * w, R = 3.4 + 2.6 * hash(Math.round(q[1]), Math.round(q[0]) + s), d = [], k;
+          if (h < 0.2 || flagstones.some(function (o) { return Math.hypot(o[0] - x, (o[1] - y) * 1.6) < (o[2] + R) * 0.98; })) return;
+          flagstones.push([x, y, R]);
+          for (k = 0; k < 6; k++) { var t = (k + 0.5 * hash(k + flagstones.length, 3)) / 6 * 2 * Math.PI, z = R * (0.8 + 0.25 * hash(k, flagstones.length)); d.push(n1(x + z * Math.cos(t)) + ' ' + n1(y + z * 0.62 * Math.sin(t))); }
+          stones += 'M' + d.join('L') + 'z';
+        });
+      });
+    });
+    css += '@keyframes fkleg{0%{transform:skewX(-26deg)}100%{transform:skewX(26deg)}}@keyframes fkbob{0%,100%{transform:none}50%{transform:translateY(-.9px)}}.mch .fkleg{animation:fkleg .6s ease-in-out infinite alternate}.mch .fkbob{animation:fkbob .6s ease-in-out infinite}';
+    return { css: '<style>' + css + '</style>', layers: layers, flames: flames, stones: '<path d="' + stones + '" fill="#DDD6CB" stroke-opacity=".45" stroke-width="1.3"/>' };
+  }
 
   // a gate across a lane at side s: posts either side; shut, two rails and a brace between them; open, the leaf swung back along the lane
   function gate(g, s, open) {
@@ -421,6 +485,7 @@ var ENVS = (function () {
         return s + '</g>' + dp.caps;
       },
       air: function () { return ''; },
+      march: o.march ? { routes: function (c, lanes) { return marchRoutes(c, o.march, lanes); }, walk: march } : null,
       flock: o.flock ? function (c, a, clear, shown, ys, more) { return flock(c, a, o.flock, more, o.props, clear, shown, ys); } : null, fold: o.fold,
       things: function (c, thing, nb, ship) {
         function at(q, fn) { var p = sp(c, q[0], q[1]); thing(p[0], p[1], fn); }
@@ -492,9 +557,9 @@ var ENVS = (function () {
     agora: make({ foot: { col: '#F4EEDF' }, ground: '#C2CAD6', speck: '#AEB7C5', shape: '+', hub: [0, 0, 0, 0, square(0.42)], layers: [[INK, 34], ['#F4EEDF', 30], ['#D8CDB6', 30, ' stroke-dasharray="2 12" stroke-linecap="butt"']], // marble paving, its slab joints in a darker stone
       gates: { 'u-': 1.0, 'u+': 1.0, 'v+': 1.0 },
       bead: { kind: 'person', n: 5, dur: 32 }, pair: 'column' }),
-    mount: make({ ground: '#9D88C6', speck: '#8B76B6', layers: [[INK, 32], ['#D9AE34', 28], ['#FFD54A', 28, ' stroke-dasharray="9 2.5" stroke-linecap="butt"']], shape: '+', arms: ['v-', 'v+'], only: ['u+'],
+    mount: make({ ground: '#9D88C6', speck: '#8B76B6', worn: 1, layers: [[INK, 32], ['#D9AE34', 28]], shape: '+', arms: ['v-', 'v+'], only: ['u+'],
       coast: { 'v+': '#FFD54A' },
-      bead: { kind: 'candle', n: 5, dur: 26 }, pair: 'brazier' }),
+      march: { out: 'v+', round: { 'v-': [[36, -3], [27, 14]], 'u+': [[24, 21]] } }, pair: 'brazier' }), // round: from each lane in, past the braziers to the front of the centre building
     fells: make({ foot: { col: '#9A8A7A' }, moves: true, kind: 'lava', ground: '#8A6248', speck: '#76523A', lines: JAG_E, sharp: true, mouth: { 'u+': 1 }, layers: [[INK, 26], ['#3A2420', 22], ['#FF4D3D', 10]], flow: [[YELLOW, 4, '6 14', 1.2]], glow: true,
       spur: { 'u-': { p: [[-E, 0], [-0.8, 0.02], [-0.42, 0]], layers: WAR }, 'v+': { p: [[0, E], [0.02, 0.8], [0, 0.42]], layers: WAR } },
       pair: 'pennant' }),

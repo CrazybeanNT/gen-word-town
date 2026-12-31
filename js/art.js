@@ -429,7 +429,7 @@ function crossing(c, id, s, e, st, d) {
       [[0, 0.34, -10, 3.4], [0, 0.34, -16, 2.4]].forEach(function (r) { var p = sea(r), R = r[3]; out += '<path d="M' + n1(p[0] - R + (r[2] + 10) / 3) + ' ' + n1(p[1] + r[2]) + 'a' + R + ' ' + R + ' 0 1 0 ' + 2 * R + ' 0a' + R + ' ' + R + ' 0 1 0 ' + -2 * R + ' 0z" fill="' + PAPER + '" stroke-width="2"/>'; });
     } else { part(0, IN, all); part(-SHORE + 0.025, 0, [[INK, w]]); part(-SHORE - 0.02, 0, [[WATER, w - 4]]); } // a river meets the sea under its bridge
   } else if (e.water) part(0, IN, all); // a liquid runs to the border, where its neighbour's takes over
-  else if (st === 'sea' && e.coast) { part(-0.12, IN, all); across(-0.12); } // over the turf to its jetty
+  else if (st === 'sea' && e.coast && !e.worn) { part(-0.12, IN, all); across(-0.12); } // over the turf to its jetty
   return out;
 }
 var PIER = 0.6, OPP = { 'u-': 'u+', 'u+': 'u-', 'v-': 'v+', 'v+': 'v-' };
@@ -822,7 +822,7 @@ function lampPosts(areas, moved) {
     .map(function (k) { var m = (moved && moved[k]) || [0, 0]; return k.split(' ').map(function (n, i) { return n1(+n + m[i]); }); });
 }
 // 3px cells, each marked a cell wider all round; tk also holds the "?" spans
-function roomGrid(drawn, clouds, lamps, air, env) {
+function roomGrid(drawn, clouds, lamps, air, env, marches) {
   var S = 3, x0 = VB[0], y0 = VB[1], cw = Math.ceil(VB[2] / S) + 1, ch = Math.ceil(VB[3] / S) + 1, N = cw * ch;
   var R = { S: S, own: new Int16Array(N).fill(-1), hard: new Uint8Array(N), fog: new Uint8Array(N), tk: new Uint8Array(N), walk: new Uint8Array(N) };
   R.at = function (x, y) { var cx = Math.round((x - x0) / S), cy = Math.round((y - y0) / S); return cx < 0 || cy < 0 || cx >= cw || cy >= ch ? -1 : cy * cw + cx; };
@@ -856,6 +856,7 @@ function roomGrid(drawn, clouds, lamps, air, env) {
   (env.match(/<animateMotion[^>]* path="[^"]+"/g) || []).forEach(function (am) {
     shapes(/ path="([^"]+)"/.exec(am)[1]).forEach(function (sh) { for (var i = 0; i < sh.p.length - 1; i++) { var a = sh.p[i], b = sh.p[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (var t = 0; t <= L; t += 3) band(a[0] + (b[0] - a[0]) * t / (L || 1), a[1] + (b[1] - a[1]) * t / (L || 1)); } });
   });
+  marches.forEach(function (p) { p.forEach(function (q) { band(q[0], q[1]); }); });
   R.take = function (shape) { shape.forEach(function (P) { var b = spread([{ p: P }]), x, y; for (y = b.y0; y <= b.y1; y += S) for (x = b.x0; x <= b.x1; x += S) if (inside(P, x, y)) { var c = R.at(x, y); if (c >= 0) R.tk[c] = 1; } }); };
   return R;
 }
@@ -1057,10 +1058,10 @@ function hamlet(st) {
   });
   var lp = lampPosts(areas, moved);
   for (i = 0; i < 70; i++) { var rx = Math.round(VB[0] + hash(i, 21) * VB[2]), ry = Math.round(VB[1] + hash(i, 23) * VB[3]); if (!isle || rx < 20 || ry > 1110) ripple += 'M' + rx + ' ' + ry + 'l9 4'; } // the far side's drawing lies over the first side's land
-  // walking sheep pass in front of some things and behind others, so between each two things near them there is a layer to fill once their way is known
+  // walking sheep, and a procession, pass in front of some things and behind others, so between each two things near them there is a layer to fill once their way is known
   var folds = [];
   AREAS.forEach(function (A, a) {
-    if (!mid[a] || !ENVS[A.land] || !ENVS[A.land].flock) return;
+    if (!mid[a] || !ENVS[A.land] || !ENVS[A.land].flock && !ENVS[A.land].march) return;
     var c = mid[a], F = { a: a, c: c, ys: [], layers: [] };
     things.forEach(function (t) { if (Math.abs(t.x - c[0]) < 240 && Math.abs(t.y - c[1]) < 90 && !F.ys.some(function (y) { return Math.abs(y - t.y) < 0.005; })) F.ys.push(t.y); });
     F.ys.sort(function (p, q) { return p - q; });
@@ -1096,7 +1097,7 @@ function hamlet(st) {
     var placed = PLACED.get(pkey);
     if (!placed) {
       plots.forEach(function (p, i) { if (p.rops) drawn.push({ own: i, ops: p.rops }); });
-      var room = roomGrid(drawn, clouds, lp, air, env);
+      var room = roomGrid(drawn, clouds, lp, air, env, [].concat.apply([], folds.map(function (F) { return marchOf(F.a, []); })));
       secrets.forEach(function (x) { if (!x.found) room.take([[[x.x - 16, x.y - 2], [x.x + 16, x.y - 2], [x.x + 16, x.y + 24], [x.x - 16, x.y + 24]]]); });
       epics.forEach(function (e) { if (!e.built) for (var ty = e.y - 18; ty <= e.y + 4; ty++) for (var tx = e.x - 11; tx <= e.x + 11; tx++) { var tc = room.at(tx, ty); if (tc >= 0) room.hard[tc] = 1; } }); // the map's "?" tag sits there: signs keep off it where they can
       placed = {};
@@ -1125,7 +1126,17 @@ function hamlet(st) {
       plots.forEach(function (q) { if (q.end > p.end) q.end += o.length; });
     });
   }
-  var worn = trails();
+  function marchOf(a, list) { // the ways a procession walks there, along the lanes as they were laid
+    var M = ENVS[AREAS[a].land].march, lanes = {}; if (!M) return [];
+    Object.keys(endsOf(a)).forEach(function (s) {
+      lanes[s] = []; list.forEach(function (t) {
+        var end = uvPx(mid[a], edgeUV(s, 0, STEP / 2)); if (t.a !== a && t.b !== a || !t.p.some(function (q) { return Math.hypot(q[0] - end[0], q[1] - end[1]) < 24; })) return;
+        lanes[s] = t.a === a ? t.p : t.p.slice().reverse();
+      });
+    });
+    return M.routes(mid[a], lanes);
+  }
+  var worn = trails(), marches = [], torches = [];
   function landOf(a, walk) { // an area's ground with its worn lanes where they were laid
     var E = ENVS[AREAS[a].land]; if (!E || !E.geo) return null;
     var G = E.geo(sides(a)), c = mid[a], mine = worn.list.filter(function (t) { return t.a === a || t.b === a; });
@@ -1188,10 +1199,10 @@ function hamlet(st) {
       ROUND.forEach(function (s, k) {
         var j = joined(a, s), px = function (o, s) { return function (p) { return uvPx(mid[o], p); }; };
         if (j && j.b < a) return;
-        var es = j ? [j.e] : across(a, s) >= 0 ? [] : (endsOf(a)[s] || []).filter(function (e) { return e.worn && !e.water; });
+        var es = j ? [j.e] : across(a, s) >= 0 && !ENVS[AREAS[a].land].march ? [] : (endsOf(a)[s] || []).filter(function (e) { return e.worn && !e.water; });
         es.forEach(function (e) {
           var p = wayOut(e, s).map(px(a)), as = j ? [a, j.b] : [a], n = p.length;
-          p.push(uvPx(mid[a], edgeUV(s, e.t, STEP / 2)));
+          p.push(uvPx(mid[a], edgeUV(s, e.t, STEP / 2 + (e.coast ? 0.14 : 0)))); // on over the turf to its jetty
           if (j) p = p.concat(wayOut(j.f, OPP[s]).map(px(j.b)).reverse());
           var q = [], c = curvePts(p), i, L = 0, m, best = null; // evenly spaced, then set winding
           for (i = 1; i < c.length; i++) { var dx = c[i][0] - c[i - 1][0], dy = c[i][1] - c[i - 1][1], D = Math.hypot(dx, dy); while (L < D) { q.push([c[i - 1][0] + dx * L / D, c[i - 1][1] + dy * L / D, -dy / D, dx / D]); L += 4; } L -= D; }
@@ -1243,6 +1254,15 @@ function hamlet(st) {
   }
   var flock = [];
   folds.forEach(function (F) {
+    var M = ENVS[AREAS[F.a].land].march; if (!M) return;
+    var routes = marchOf(F.a, worn.list), boxes = [];
+    depth.forEach(function (d) { var at = F.ys.findIndex(function (y) { return Math.abs(y - d.y) < 0.005; }), b; if (!d.body || at < 0 || Math.abs(d.x - F.c[0]) > 240) return; b = spread(shapes(d.body)); boxes.push([b.x0, b.y0, b.x1, b.y1, at]); });
+    var W = M.walk(F.c, F.a, routes, F.ys, boxes);
+    marches = marches.concat(routes); links += W.stones; env += W.css; W.layers.forEach(function (d, i) { F.layers[i].d = d || ''; });
+    torches.push({ c: F.c, css: W.css, flames: W.flames.map(function (d, i) { return { d: d, y: i < F.ys.length ? F.ys[i] : 1e9 }; }).filter(Boolean) }); // y: whatever stands from there on hides them
+  });
+  folds.forEach(function (F) {
+    if (!ENVS[AREAS[F.a].land].flock) return;
     var E = ENVS[AREAS[F.a].land], barn = plots.filter(function (p) { return p.a === F.a && p.group === E.fold; })[0];
     var c = F.c, near = plots.filter(function (p) { return p.n && Math.abs(p.x - c[0]) < 240 && Math.abs(p.y - c[1]) < 240; }), e = epics.filter(function (q) { return q.a === F.a; })[0];
     function clear(x, y) { // may a sheep stand here: off the standing buildings, the fog and the lamp posts, and not over a sign
@@ -1263,7 +1283,7 @@ function hamlet(st) {
   // the walks take a while to work out, so they are left to the caller: run people to its end and folk, env and the empty shapes among ops are filled in. It hands them back too: as st.housed they save working them out again
   function house(out) { town.env = out.css + town.env; town.folk = out.who; out.layers.forEach(function (d, i) { gaps.ops[i].d = d || ''; }); return out; }
   function* settleIn() {
-    var out = yield* folkOut({ turn: st.folk, born: st.born, cap: st.cap, plots: kept, epics: epics, secrets: secrets, clouds: clouds, lp: lp, ways: ways, env: env + links, mid: mid, sides: sides, land: function (a) { return landOf(a, true); }, depth: depth, ys: gaps.ys });
+    var out = yield* folkOut({ turn: st.folk, born: st.born, cap: st.cap, plots: kept, epics: epics, secrets: secrets, clouds: clouds, lp: lp, ways: ways, env: env + links, marches: marches, mid: mid, sides: sides, land: function (a) { return landOf(a, true); }, depth: depth, ys: gaps.ys });
     return out && house(out);
   }
   plots.forEach(function (p) {
@@ -1279,7 +1299,7 @@ function hamlet(st) {
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= 20 * (isle + 1);
   function nz(s) { return s || 'M0 0'; }
-  var town = { env: Object.keys(css).join('') + soil + env, air: air, beside: sides, ground: function () { return folkGround({ env: env + links, mid: mid, sides: sides, land: landOf, plots: [] }); }, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), glows: glows, marks: nz(marks), coast: coastline(shore, calm), trails: worn, links: links, ways: ways, folk: [], people: gaps && settleIn(), posts: lp, ripple: ripple, clouds: clouds, flock: flock,
+  var town = { env: Object.keys(css).join('') + soil + env, air: air, beside: sides, ground: function () { return folkGround({ env: env + links, marches: marches, mid: mid, sides: sides, land: landOf, plots: [] }); }, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), glows: glows, torches: torches, marches: marches, marks: nz(marks), coast: coastline(shore, calm), trails: worn, links: links, ways: ways, folk: [], people: gaps && settleIn(), posts: lp, ripple: ripple, clouds: clouds, flock: flock,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all, isle: isle, vb: VB };
   if (gaps && st.housed) { house(st.housed); town.people = null; }
   return town;
@@ -3066,10 +3086,74 @@ var ENVS = (function () {
     crate: function (i) { return '<path d="M-7 -4L0 0V7L-7 3z" fill="' + DIRT + '"/><path d="M0 0L7 -4V3L0 7z" fill="#C9A468"/><path d="M0 -8L7 -4L0 0L-7 -4z" fill="' + [DIRT, DIRT, YELLOW][i % 3] + '"/>'; }, // cargo for the ship
     wisp: function () { return '<circle r="6" fill="#F4FF9E" fill-opacity="0.35" stroke="none"/><circle r="3" fill="#F4FF9E" stroke="none"/>'; },
     person: function (i) { var col = [RED, BLUE, YELLOW, PAPER, TREE][i % 5]; return '<ellipse cy="-4" rx="3.4" ry="4.6" fill="' + col + '"/><circle cy="-11.5" r="3" fill="' + PAPER + '"/>'; },
-    candle: function () { return '<rect x="-2" y="-6" width="4" height="7" fill="' + PAPER + '" stroke-width="1.5"/><path d="M0 -12q3 3 0 5q-3-2 0-5z" fill="' + YELLOW + '" stroke-width="1.2"/>'; },
     camel: function () { return '<path d="M-9 0v-6q2-6 6-4q3-6 7 0q4-2 4 2l4-5 3 1-4 8v4" fill="' + DIRT + '"/>'; },
     firefly: function () { return '<circle r="5" fill="#FFF27A" fill-opacity="0.35" stroke="none"/><circle r="2.2" fill="#FFF27A" stroke="none"/>'; }
   };
+
+  // kept to --clock, so the night's flames (map.js) stay on the candles
+  var PACE = 6, ROUND_S = 36, COMES = [0, 0.1, 0.19, 0.42, 0.52, 0.72, 0.82], // px a second; seconds between two visits of the same walker; when each reaches the middle, as a share of that: uneven, so they walk in small groups
+    CLOAKS = ['#8A4A24', '#4E4856', '#B9B4AE', '#8A4A24', '#5E7A8A', '#4E4856', '#B9B4AE'], CUP = [-6, -13.4]; // where the flame is, from the walker's feet
+  function marchWay(c, lane, back) { // its line in map pixels, from a lane given from the centre out, through the ground before the centre building
+    var l = lane.filter(function (p) { var x = (p[0] - c[0]) / DX, y = (p[1] - c[1]) / DY, r = Math.max(Math.abs(x + y), Math.abs(y - x)) / 2; return r > 0.5 && r < (back ? 1.2 : 0.82); }); // in from just inside the border road, out to the jetty
+    l = l.filter(function (p, i) { return i % 4 === 0 || i === l.length - 1; });
+    return back ? l : l.reverse();
+  }
+  function marchRoutes(c, o, lanes) { // lanes: { side: its points }; a side with none laid takes the straight line
+    function lane(s) { return marchWay(c, lanes[s] && lanes[s].length > 3 ? lanes[s] : (s === o.out ? [0.55, 0.85, 1.15] : [0.55, 0.68, 0.81]).map(function (d) { return sp(c, SIDES[s][2] ? 0 : SIDES[s][3] * d, SIDES[s][2] ? SIDES[s][3] * d : 0); }), s === o.out); }
+    return Object.keys(lanes).filter(function (s) { return s !== o.out; }).map(function (s) {
+      return curvePts(lane(s).concat(o.round[s].concat([[4, 24], [-14, 23]]).map(function (q) { return [c[0] + q[0], c[1] + q[1]]; }), lane(o.out)));
+    });
+  }
+  // ys: the depths there, a layer before each and one after the last; boxes: [x0, y0, x1, y1, its place in ys] of what stands there
+  function march(c, a, routes, ys, boxes) {
+    var css = '', layers = [], flames = [], stones = '', id = 'mch' + a;
+    function pct(t) { return +(t / ROUND_S * 100).toFixed(2) + '%'; }
+    function keys(name, list) { css += '@keyframes ' + name + '{' + list.map(function (q) { return pct(q[0]) + '{' + q[1] + '}'; }).join('') + '}'; }
+    routes.forEach(function (p, r) {
+      var at = [0], i, mid = 0, on = [], lo = 0, hi = ys.length, from = 0, n = id + '_' + r;
+      for (i = 1; i < p.length; i++) at.push(at[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]) / PACE);
+      for (i = 1; i < p.length && !mid; i++) if (p[i][0] <= c[0]) mid = at[i];
+      var end = at[at.length - 1], go = p.map(function (q, i) { return [at[i], 'transform:translate(' + n1(q[0]) + 'px,' + n1(q[1]) + 'px)']; });
+      keys(n + 'p', go.concat([[ROUND_S, go[go.length - 1][1]]]));
+      keys(n + 'f', [[0, 'opacity:0'], [1.2, 'opacity:1'], [end - 1.2, 'opacity:1'], [end, 'opacity:0'], [ROUND_S, 'opacity:0']]);
+      keys(n + 'l', [[0, 'transform:scale(0)'], [mid, 'transform:scale(0)'], [mid + 0.4, 'transform:scale(1.8)'], [mid + 1, 'transform:none'], [ROUND_S, 'transform:none']]);
+      p.forEach(function (q, i) { // as few layers as will do, each held for as long as it is right
+        var x = 0, y = ys.length; boxes.forEach(function (b) { if (q[0] < b[0] - 9 || q[0] > b[2] + 9 || q[1] < b[1] - 2 || q[1] > b[3] + 24) return; if (q[1] > ys[b[4]]) x = Math.max(x, b[4] + 1); else y = Math.min(y, b[4]); });
+        if (Math.max(x, lo) <= Math.min(y, hi)) { lo = Math.max(x, lo); hi = Math.min(y, hi); } else { on.push([from, hi]); lo = Math.min(x, y); hi = Math.max(x, y); from = at[i]; }
+      });
+      on.push([from, hi]);
+      var used = on.map(function (o) { return o[1]; }).filter(function (l, i, all) { return all.indexOf(l) === i; });
+      if (used.length > 1) used.forEach(function (l) { keys(n + 'z' + l, on.concat([[ROUND_S, on[on.length - 1][1]]]).map(function (o) { return [o[0], 'transform:' + (o[1] === l ? 'none' : 'scale(0)') + ';animation-timing-function:step-end']; })); });
+      COMES.forEach(function (share, k) {
+        if (k % routes.length !== r) return;
+        var late = n1((mid - share * ROUND_S + 2 * ROUND_S) % ROUND_S), i = 0, tall = [1, 0.92, 1.05, 0.96][k % 4]; while (i < at.length - 1 && at[i] < late) i++; // stood still, for whoever asked for less motion
+        function run(kind) { return 'style="animation:' + n + kind + ' ' + ROUND_S + 's linear calc(var(--clock,0s) - ' + late + 's) infinite"'; }
+        var out = late > end, still = on.filter(function (o) { return o[0] <= late; }).pop()[1];
+        function wrap(l, inner) { var g = '<g ' + run('f') + (out ? ' opacity="0"' : '') + '><g ' + run('p') + ' transform="translate(' + n1(p[i][0]) + ' ' + n1(p[i][1]) + ')"><g transform="scale(' + tall + ')">' + inner + '</g></g></g>'; return used.length > 1 ? '<g ' + run('z' + l) + (l === still ? '' : ' transform="scale(0)"') + '>' + g + '</g>' : g; }
+        function fire(d) { return '<g transform="translate(' + CUP.join(' ') + ')"><g ' + run('l') + (late < mid ? ' transform="scale(0)"' : '') + '>' + d + '</g></g>'; }
+        used.forEach(function (l) {
+          layers[l] = (layers[l] || '') + wrap(l, '<ellipse rx="5" ry="1.7" fill="' + INK + '" fill-opacity="0.16" stroke="none"/><g class="mch" transform="scale(-1 1)">' + folkFigure([k % 4, k % 3, 'hood', CLOAKS[k], CLOAKS[k], 'taper', 'bear'], 1) + '</g>' +
+            fire('<circle cy="-2" r="7" fill="' + YELLOW + '" fill-opacity=".4" stroke="none"/><path d="M0 -6.4q3.4 3.8 0 6.4q-3.4 -2.6 0 -6.4z" fill="' + YELLOW + '" stroke-width="1.1"/>'));
+          flames[l] = (flames[l] || '') + wrap(l, fire('<circle cy="-2" r="13" fill="url(#pool)" stroke="none"/><path d="M0 -6.4q3.4 3.8 0 6.4q-3.4 -2.6 0 -6.4z" fill="' + YELLOW + '" stroke="none"/>'));
+        });
+      });
+    });
+    var flagstones = [];
+    routes.forEach(function (p) {
+      p.forEach(function (q, i) {
+        var e = p[i + 1] || q, b = p[i ? i - 1 : 0], L = Math.hypot(e[0] - b[0], e[1] - b[1]) || 1;
+        [-1, 1].forEach(function (s) {
+          var h = hash(Math.round(q[0]) + s * 7, Math.round(q[1])), w = s * (3 + 3 * h), x = q[0] - (e[1] - b[1]) / L * w, y = q[1] + (e[0] - b[0]) / L * w, R = 3.4 + 2.6 * hash(Math.round(q[1]), Math.round(q[0]) + s), d = [], k;
+          if (h < 0.2 || flagstones.some(function (o) { return Math.hypot(o[0] - x, (o[1] - y) * 1.6) < (o[2] + R) * 0.98; })) return;
+          flagstones.push([x, y, R]);
+          for (k = 0; k < 6; k++) { var t = (k + 0.5 * hash(k + flagstones.length, 3)) / 6 * 2 * Math.PI, z = R * (0.8 + 0.25 * hash(k, flagstones.length)); d.push(n1(x + z * Math.cos(t)) + ' ' + n1(y + z * 0.62 * Math.sin(t))); }
+          stones += 'M' + d.join('L') + 'z';
+        });
+      });
+    });
+    css += '@keyframes fkleg{0%{transform:skewX(-26deg)}100%{transform:skewX(26deg)}}@keyframes fkbob{0%,100%{transform:none}50%{transform:translateY(-.9px)}}.mch .fkleg{animation:fkleg .6s ease-in-out infinite alternate}.mch .fkbob{animation:fkbob .6s ease-in-out infinite}';
+    return { css: '<style>' + css + '</style>', layers: layers, flames: flames, stones: '<path d="' + stones + '" fill="#DDD6CB" stroke-opacity=".45" stroke-width="1.3"/>' };
+  }
 
   // a gate across a lane at side s: posts either side; shut, two rails and a brace between them; open, the leaf swung back along the lane
   function gate(g, s, open) {
@@ -3271,6 +3355,7 @@ var ENVS = (function () {
         return s + '</g>' + dp.caps;
       },
       air: function () { return ''; },
+      march: o.march ? { routes: function (c, lanes) { return marchRoutes(c, o.march, lanes); }, walk: march } : null,
       flock: o.flock ? function (c, a, clear, shown, ys, more) { return flock(c, a, o.flock, more, o.props, clear, shown, ys); } : null, fold: o.fold,
       things: function (c, thing, nb, ship) {
         function at(q, fn) { var p = sp(c, q[0], q[1]); thing(p[0], p[1], fn); }
@@ -3342,9 +3427,9 @@ var ENVS = (function () {
     agora: make({ foot: { col: '#F4EEDF' }, ground: '#C2CAD6', speck: '#AEB7C5', shape: '+', hub: [0, 0, 0, 0, square(0.42)], layers: [[INK, 34], ['#F4EEDF', 30], ['#D8CDB6', 30, ' stroke-dasharray="2 12" stroke-linecap="butt"']], // marble paving, its slab joints in a darker stone
       gates: { 'u-': 1.0, 'u+': 1.0, 'v+': 1.0 },
       bead: { kind: 'person', n: 5, dur: 32 }, pair: 'column' }),
-    mount: make({ ground: '#9D88C6', speck: '#8B76B6', layers: [[INK, 32], ['#D9AE34', 28], ['#FFD54A', 28, ' stroke-dasharray="9 2.5" stroke-linecap="butt"']], shape: '+', arms: ['v-', 'v+'], only: ['u+'],
+    mount: make({ ground: '#9D88C6', speck: '#8B76B6', worn: 1, layers: [[INK, 32], ['#D9AE34', 28]], shape: '+', arms: ['v-', 'v+'], only: ['u+'],
       coast: { 'v+': '#FFD54A' },
-      bead: { kind: 'candle', n: 5, dur: 26 }, pair: 'brazier' }),
+      march: { out: 'v+', round: { 'v-': [[36, -3], [27, 14]], 'u+': [[24, 21]] } }, pair: 'brazier' }), // round: from each lane in, past the braziers to the front of the centre building
     fells: make({ foot: { col: '#9A8A7A' }, moves: true, kind: 'lava', ground: '#8A6248', speck: '#76523A', lines: JAG_E, sharp: true, mouth: { 'u+': 1 }, layers: [[INK, 26], ['#3A2420', 22], ['#FF4D3D', 10]], flow: [[YELLOW, 4, '6 14', 1.2]], glow: true,
       spur: { 'u-': { p: [[-E, 0], [-0.8, 0.02], [-0.42, 0]], layers: WAR }, 'v+': { p: [[0, E], [0.02, 0.8], [0, 0.42]], layers: WAR } },
       pair: 'pennant' }),
@@ -3395,7 +3480,7 @@ var FOLK = {
   bestiary: [3, 0, 'straw', TREE, YELLOW, 'pail', 'lift'], mytha: [2, 3, 'point', BLUE, MUTED, 'globe', 'lift'], mythb: [1, 1, 'laurel', YELLOW, '#E8743B', 'torch', 'wave'], fiction: [0, 3, 'point', TREE, RED, 'book', 'lift'], deculture: [0, 2, 'crown', YELLOW, TEAL, 'flower', 'wave'],
   duc: [3, 0, 'cap', YELLOW, BLUE, 'pail', 'lift'], mitt: [2, 0, 'cap', BLUE, RED, 'flag', 'wave'], ferre: [1, 1, 'wool', YELLOW, MUTED, 'key', 'lift'], trah: [0, 3, 'helm', '#B9C4CC', DIRT, 'rope', 'haul'], pell: [0, 1, 'sailor', PAPER, PAPER, 'coal', 'haul', 3]
 };
-var HELD = {}, folkInk, folkPic, folkGround, folkOut = (function () {
+var HELD = {}, folkFigure, folkInk, folkPic, folkGround, folkOut = (function () {
   var CAP = 20, V = 13; // how many are out at once on one side of the bridge; px a second
   var SKIN = ['#FFD9B8', '#E8B088', '#B87848', '#7E4E30'], HAIR = ['#3A2F33', '#8A4A24', '#D9702B', '#CFCAC2'];
   function f(col, d, w) { return '<path d="' + d + '" fill="' + col + '" stroke-width="' + (w || 1.3) + '"/>'; }
@@ -3436,6 +3521,7 @@ var HELD = {}, folkInk, folkPic, folkGround, folkOut = (function () {
     flask: function () { return f(TREE, 'M-.8 -5.4v3l-2.4 5.2h6.8l-2.4 -5.2v-3z', 1.2) + '<path d="M-1.6 -5.6h3.6" stroke-width="1.3"/>'; }, balloon: function () { return '<path d="M0 0V-9" stroke-width=".8"/>' + f(RED, 'M-3.4 -13a3.4 4 0 1 0 6.8 0a3.4 4 0 1 0 -6.8 0z', 1.2); },
     mirror: function () { return rod('M0 3V-2', DIRT, 1) + f('#BFE3F2', 'M-2.8 -5.4a2.8 3.4 0 1 0 5.6 0a2.8 3.4 0 1 0 -5.6 0z', 1.2); }, mug: function () { return f(YELLOW, 'M-2.4 2.4v-5.6h4.8v5.6z', 1.2) + f(PAPER, 'M-2.8 -2.8q0 -2 2.8 -1.8q2.8 -.2 2.8 1.8z', 1) + '<path d="M2.6 -1.8h1.6v3h-1.6" stroke-width="1"/>'; },
     bird: function () { return f(PAPER, 'M-3.4 -1.4q2.8 .8 3.4 -2.4q1.6 -2 3 0l1.4 .8l-1.4 .4q0 3.8 -3.2 3.8q-2.4 0 -3.2 -2.6z', 1.1); }, cake: function () { return f(PAPER, 'M-3 -.6v-3h6.4v3z', 1.1) + f(RED, 'M-.8 -4.6a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z', .8) + '<path d="M-4 -.2h8.4" stroke-width="1.6"/>'; },
+    taper: function () { return f(PAPER, 'M-1.5 1.6v-7.4h3v7.4z', 1.1) + '<path d="M0 -6v-1.4" stroke-width="1"/><path d="M-3 1.8h6" stroke-width="1.6"/>'; }, // a candle not lit yet
     brush: function () { return rod('M0 4V-4', DIRT, .9) + f(BLUE, 'M-1.4 -4.4h3q.2 -2.6 -1.4 -5q-1.8 2.4 -1.6 5z', 1); }, globe: function () { return f('#5DB8EA', 'M-3.2 -1a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z', 1.2) + f(TREE, 'M-1.4 -2.8q1.8 -.8 2.6 .4q-.4 2.4 -2 2.2z', .5); },
     bread: function () { return f('#D9A066', 'M-3.6 1.6q-.6 -4.6 4 -4.6t4 4.6z', 1.2) + '<path d="M-1 -2l.6 1.6M1.4 -2l.4 1.6" stroke-width=".8"/>'; }, spade: function () { return rod('M0 -8V3', DIRT, 1.1) + f('#B9C4CC', 'M-2 3h4v3q-2 2.6 -4 0z', 1.1) + '<path d="M-1.6 -8h3.2" stroke-width="1.6"/>'; },
     pitchfork: function () { return rod('M0 7V-6', DIRT, 1) + '<path d="M-2.4 -11v3.4q0 1.6 2.4 1.6t2.4 -1.6v-3.4M0 -11v5" stroke-width="1.2"/>'; }, coal: function () { return rod('M-4 -4L2 3', DIRT, 1) + f('#B9C4CC', 'M.6 3.6l2.8 -2.4l3 3.2l-3.6 1.6z', 1.1) + f(INK, 'M2 1.6l2 -1.8l1.8 2.2z', .8); }
@@ -3452,13 +3538,14 @@ var HELD = {}, folkInk, folkPic, folkGround, folkOut = (function () {
     return legs + '<g' + (walks ? ' class="fkbob"' : '') + '>' + f(L[4], 'M-4.1 -4.2Q-4.8 -11 .2 -11.4Q5 -11 4.3 -4.2z') +
       (L[7] === 1 ? f(PAPER, 'M.4 -9.4h3.4l.5 5.2h-4.6z', 1) : L[7] === 2 ? f('#8A4A24', 'M.2 -9.6h3.6l.5 5.4h-4.8z', 1) : L[7] === 3 ? '<path d="M-3 -8.7h6M-3.2 -6.2h6.6" stroke="' + BLUE + '" stroke-width="1.2"/>' : '') +
       f(skin, 'M-3.4 -14.4a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0z') + (L[2] === 'beard' ? '' : f(hair, 'M-3 -12.2Q-5 -18.6 .6 -18.3Q3.6 -18.3 4 -15.8Q.6 -16.6 -.8 -14.6Q-1.2 -12.6 -3 -12.2z', 1)) + HATS[L[2]](L[3], hair) +
-      '<path d="M1.4 -14v.5M3 -14v.5" stroke-width="1.2"/><g transform="translate(.6 -9.2)"><g class="' + (walks ? 'fkarm' : 'fk' + L[6]) + '"><path d="' + arm + '" stroke-width="4"/><path d="' + arm + '" stroke="' + sleeve + '" stroke-width="1.9"/>' +
+      '<path d="M1.4 -14v.5M3 -14v.5" stroke-width="1.2"/><g transform="translate(.6 -9.2)"><g class="' + (walks && L[6] !== 'bear' ? 'fkarm' : 'fk' + L[6]) + '"><path d="' + arm + '" stroke-width="4"/><path d="' + arm + '" stroke="' + sleeve + '" stroke-width="1.9"/>' +
       '<g transform="translate(5.4 2.5)">' + ITEMS[L[5]]() + f(skin, 'M-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z', 1) + '</g></g></g></g>';
   }
   var CSS = '@keyframes fkleg{0%{transform:skewX(-26deg)}100%{transform:skewX(26deg)}}.fkleg{animation:fkleg .32s ease-in-out infinite alternate}@keyframes fkbob{0%,100%{transform:none}50%{transform:translateY(-.9px)}}.fkbob{animation:fkbob .32s ease-in-out infinite}' +
     '@keyframes fkarm{0%{transform:rotate(-7deg)}100%{transform:rotate(9deg)}}.fkarm{animation:fkarm .64s ease-in-out infinite alternate}@keyframes fkwave{0%{transform:rotate(12deg)}100%{transform:rotate(-38deg)}}.fkwave{animation:fkwave .7s ease-in-out infinite alternate}' +
     '@keyframes fkhit{0%,20%{transform:rotate(-70deg)}45%,60%{transform:rotate(42deg)}100%{transform:rotate(-70deg)}}.fkhit{animation:fkhit .9s ease-in infinite}@keyframes fklift{0%,15%{transform:none}50%,70%{transform:translateY(-5px)}100%{transform:none}}.fklift{animation:fklift 1.8s ease-in-out infinite}' +
     '@keyframes fkhaul{0%,100%{transform:translateX(1.6px)}50%{transform:translate(-3.4px,1px)}}.fkhaul{animation:fkhaul 1.2s ease-in-out infinite}';
+  folkFigure = figure;
   folkPic = function (gid, walks) { return figure(lookOf(gid), walks); };
 
   function off(segs, x, y) { // how far outside the nearest of these lines' edges
@@ -3486,6 +3573,7 @@ var HELD = {}, folkInk, folkPic, folkGround, folkOut = (function () {
       put(G.dry, q.dry); put(G.wet, q.wet); q.props = G.props; q.yards = G.yards.filter(function (h) { return h.wet; }).map(function (h) { var o = uvPx(c, h.h); return [o[0], o[1], (h.sq ? h.sq * DX * 2 : h.h[2]) + h.w / 2, (h.sq ? h.sq * DY * 2 : h.h[3]) + h.w / 2]; });
     });
     (w.env.match(/<animateMotion[^>]* path="[^"]+"/g) || []).filter(function (m, i, all) { var d = / path="[^"]+"/.exec(m)[0]; return !i || all[i - 1].indexOf(d) < 0; }).forEach(function (m) { shapes(/ path="([^"]+)"/.exec(m)[1]).forEach(function (s) { segsOf(s.p, 0, crates); }); });
+    (w.marches || []).forEach(function (p) { segsOf(p, 0, crates); });
     return { geo: geo, crates: crates };
   };
 

@@ -426,7 +426,7 @@ function crossing(c, id, s, e, st, d) {
       [[0, 0.34, -10, 3.4], [0, 0.34, -16, 2.4]].forEach(function (r) { var p = sea(r), R = r[3]; out += '<path d="M' + n1(p[0] - R + (r[2] + 10) / 3) + ' ' + n1(p[1] + r[2]) + 'a' + R + ' ' + R + ' 0 1 0 ' + 2 * R + ' 0a' + R + ' ' + R + ' 0 1 0 ' + -2 * R + ' 0z" fill="' + PAPER + '" stroke-width="2"/>'; });
     } else { part(0, IN, all); part(-SHORE + 0.025, 0, [[INK, w]]); part(-SHORE - 0.02, 0, [[WATER, w - 4]]); } // a river meets the sea under its bridge
   } else if (e.water) part(0, IN, all); // a liquid runs to the border, where its neighbour's takes over
-  else if (st === 'sea' && e.coast) { part(-0.12, IN, all); across(-0.12); } // over the turf to its jetty
+  else if (st === 'sea' && e.coast && !e.worn) { part(-0.12, IN, all); across(-0.12); } // over the turf to its jetty
   return out;
 }
 var PIER = 0.6, OPP = { 'u-': 'u+', 'u+': 'u-', 'v-': 'v+', 'v+': 'v-' };
@@ -819,7 +819,7 @@ function lampPosts(areas, moved) {
     .map(function (k) { var m = (moved && moved[k]) || [0, 0]; return k.split(' ').map(function (n, i) { return n1(+n + m[i]); }); });
 }
 // 3px cells, each marked a cell wider all round; tk also holds the "?" spans
-function roomGrid(drawn, clouds, lamps, air, env) {
+function roomGrid(drawn, clouds, lamps, air, env, marches) {
   var S = 3, x0 = VB[0], y0 = VB[1], cw = Math.ceil(VB[2] / S) + 1, ch = Math.ceil(VB[3] / S) + 1, N = cw * ch;
   var R = { S: S, own: new Int16Array(N).fill(-1), hard: new Uint8Array(N), fog: new Uint8Array(N), tk: new Uint8Array(N), walk: new Uint8Array(N) };
   R.at = function (x, y) { var cx = Math.round((x - x0) / S), cy = Math.round((y - y0) / S); return cx < 0 || cy < 0 || cx >= cw || cy >= ch ? -1 : cy * cw + cx; };
@@ -853,6 +853,7 @@ function roomGrid(drawn, clouds, lamps, air, env) {
   (env.match(/<animateMotion[^>]* path="[^"]+"/g) || []).forEach(function (am) {
     shapes(/ path="([^"]+)"/.exec(am)[1]).forEach(function (sh) { for (var i = 0; i < sh.p.length - 1; i++) { var a = sh.p[i], b = sh.p[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (var t = 0; t <= L; t += 3) band(a[0] + (b[0] - a[0]) * t / (L || 1), a[1] + (b[1] - a[1]) * t / (L || 1)); } });
   });
+  marches.forEach(function (p) { p.forEach(function (q) { band(q[0], q[1]); }); });
   R.take = function (shape) { shape.forEach(function (P) { var b = spread([{ p: P }]), x, y; for (y = b.y0; y <= b.y1; y += S) for (x = b.x0; x <= b.x1; x += S) if (inside(P, x, y)) { var c = R.at(x, y); if (c >= 0) R.tk[c] = 1; } }); };
   return R;
 }
@@ -1054,10 +1055,10 @@ function hamlet(st) {
   });
   var lp = lampPosts(areas, moved);
   for (i = 0; i < 70; i++) { var rx = Math.round(VB[0] + hash(i, 21) * VB[2]), ry = Math.round(VB[1] + hash(i, 23) * VB[3]); if (!isle || rx < 20 || ry > 1110) ripple += 'M' + rx + ' ' + ry + 'l9 4'; } // the far side's drawing lies over the first side's land
-  // walking sheep pass in front of some things and behind others, so between each two things near them there is a layer to fill once their way is known
+  // walking sheep, and a procession, pass in front of some things and behind others, so between each two things near them there is a layer to fill once their way is known
   var folds = [];
   AREAS.forEach(function (A, a) {
-    if (!mid[a] || !ENVS[A.land] || !ENVS[A.land].flock) return;
+    if (!mid[a] || !ENVS[A.land] || !ENVS[A.land].flock && !ENVS[A.land].march) return;
     var c = mid[a], F = { a: a, c: c, ys: [], layers: [] };
     things.forEach(function (t) { if (Math.abs(t.x - c[0]) < 240 && Math.abs(t.y - c[1]) < 90 && !F.ys.some(function (y) { return Math.abs(y - t.y) < 0.005; })) F.ys.push(t.y); });
     F.ys.sort(function (p, q) { return p - q; });
@@ -1093,7 +1094,7 @@ function hamlet(st) {
     var placed = PLACED.get(pkey);
     if (!placed) {
       plots.forEach(function (p, i) { if (p.rops) drawn.push({ own: i, ops: p.rops }); });
-      var room = roomGrid(drawn, clouds, lp, air, env);
+      var room = roomGrid(drawn, clouds, lp, air, env, [].concat.apply([], folds.map(function (F) { return marchOf(F.a, []); })));
       secrets.forEach(function (x) { if (!x.found) room.take([[[x.x - 16, x.y - 2], [x.x + 16, x.y - 2], [x.x + 16, x.y + 24], [x.x - 16, x.y + 24]]]); });
       epics.forEach(function (e) { if (!e.built) for (var ty = e.y - 18; ty <= e.y + 4; ty++) for (var tx = e.x - 11; tx <= e.x + 11; tx++) { var tc = room.at(tx, ty); if (tc >= 0) room.hard[tc] = 1; } }); // the map's "?" tag sits there: signs keep off it where they can
       placed = {};
@@ -1122,7 +1123,17 @@ function hamlet(st) {
       plots.forEach(function (q) { if (q.end > p.end) q.end += o.length; });
     });
   }
-  var worn = trails();
+  function marchOf(a, list) { // the ways a procession walks there, along the lanes as they were laid
+    var M = ENVS[AREAS[a].land].march, lanes = {}; if (!M) return [];
+    Object.keys(endsOf(a)).forEach(function (s) {
+      lanes[s] = []; list.forEach(function (t) {
+        var end = uvPx(mid[a], edgeUV(s, 0, STEP / 2)); if (t.a !== a && t.b !== a || !t.p.some(function (q) { return Math.hypot(q[0] - end[0], q[1] - end[1]) < 24; })) return;
+        lanes[s] = t.a === a ? t.p : t.p.slice().reverse();
+      });
+    });
+    return M.routes(mid[a], lanes);
+  }
+  var worn = trails(), marches = [], torches = [];
   function landOf(a, walk) { // an area's ground with its worn lanes where they were laid
     var E = ENVS[AREAS[a].land]; if (!E || !E.geo) return null;
     var G = E.geo(sides(a)), c = mid[a], mine = worn.list.filter(function (t) { return t.a === a || t.b === a; });
@@ -1185,10 +1196,10 @@ function hamlet(st) {
       ROUND.forEach(function (s, k) {
         var j = joined(a, s), px = function (o, s) { return function (p) { return uvPx(mid[o], p); }; };
         if (j && j.b < a) return;
-        var es = j ? [j.e] : across(a, s) >= 0 ? [] : (endsOf(a)[s] || []).filter(function (e) { return e.worn && !e.water; });
+        var es = j ? [j.e] : across(a, s) >= 0 && !ENVS[AREAS[a].land].march ? [] : (endsOf(a)[s] || []).filter(function (e) { return e.worn && !e.water; });
         es.forEach(function (e) {
           var p = wayOut(e, s).map(px(a)), as = j ? [a, j.b] : [a], n = p.length;
-          p.push(uvPx(mid[a], edgeUV(s, e.t, STEP / 2)));
+          p.push(uvPx(mid[a], edgeUV(s, e.t, STEP / 2 + (e.coast ? 0.14 : 0)))); // on over the turf to its jetty
           if (j) p = p.concat(wayOut(j.f, OPP[s]).map(px(j.b)).reverse());
           var q = [], c = curvePts(p), i, L = 0, m, best = null; // evenly spaced, then set winding
           for (i = 1; i < c.length; i++) { var dx = c[i][0] - c[i - 1][0], dy = c[i][1] - c[i - 1][1], D = Math.hypot(dx, dy); while (L < D) { q.push([c[i - 1][0] + dx * L / D, c[i - 1][1] + dy * L / D, -dy / D, dx / D]); L += 4; } L -= D; }
@@ -1240,6 +1251,15 @@ function hamlet(st) {
   }
   var flock = [];
   folds.forEach(function (F) {
+    var M = ENVS[AREAS[F.a].land].march; if (!M) return;
+    var routes = marchOf(F.a, worn.list), boxes = [];
+    depth.forEach(function (d) { var at = F.ys.findIndex(function (y) { return Math.abs(y - d.y) < 0.005; }), b; if (!d.body || at < 0 || Math.abs(d.x - F.c[0]) > 240) return; b = spread(shapes(d.body)); boxes.push([b.x0, b.y0, b.x1, b.y1, at]); });
+    var W = M.walk(F.c, F.a, routes, F.ys, boxes);
+    marches = marches.concat(routes); links += W.stones; env += W.css; W.layers.forEach(function (d, i) { F.layers[i].d = d || ''; });
+    torches.push({ c: F.c, css: W.css, flames: W.flames.map(function (d, i) { return { d: d, y: i < F.ys.length ? F.ys[i] : 1e9 }; }).filter(Boolean) }); // y: whatever stands from there on hides them
+  });
+  folds.forEach(function (F) {
+    if (!ENVS[AREAS[F.a].land].flock) return;
     var E = ENVS[AREAS[F.a].land], barn = plots.filter(function (p) { return p.a === F.a && p.group === E.fold; })[0];
     var c = F.c, near = plots.filter(function (p) { return p.n && Math.abs(p.x - c[0]) < 240 && Math.abs(p.y - c[1]) < 240; }), e = epics.filter(function (q) { return q.a === F.a; })[0];
     function clear(x, y) { // may a sheep stand here: off the standing buildings, the fog and the lamp posts, and not over a sign
@@ -1260,7 +1280,7 @@ function hamlet(st) {
   // the walks take a while to work out, so they are left to the caller: run people to its end and folk, env and the empty shapes among ops are filled in. It hands them back too: as st.housed they save working them out again
   function house(out) { town.env = out.css + town.env; town.folk = out.who; out.layers.forEach(function (d, i) { gaps.ops[i].d = d || ''; }); return out; }
   function* settleIn() {
-    var out = yield* folkOut({ turn: st.folk, born: st.born, cap: st.cap, plots: kept, epics: epics, secrets: secrets, clouds: clouds, lp: lp, ways: ways, env: env + links, mid: mid, sides: sides, land: function (a) { return landOf(a, true); }, depth: depth, ys: gaps.ys });
+    var out = yield* folkOut({ turn: st.folk, born: st.born, cap: st.cap, plots: kept, epics: epics, secrets: secrets, clouds: clouds, lp: lp, ways: ways, env: env + links, marches: marches, mid: mid, sides: sides, land: function (a) { return landOf(a, true); }, depth: depth, ys: gaps.ys });
     return out && house(out);
   }
   plots.forEach(function (p) {
@@ -1276,7 +1296,7 @@ function hamlet(st) {
   });
   var c5 = cur.reduce(function (x, y) { return x + y; }, 0), all = done >= 20 * (isle + 1);
   function nz(s) { return s || 'M0 0'; }
-  var town = { env: Object.keys(css).join('') + soil + env, air: air, beside: sides, ground: function () { return folkGround({ env: env + links, mid: mid, sides: sides, land: landOf, plots: [] }); }, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), glows: glows, marks: nz(marks), coast: coastline(shore, calm), trails: worn, links: links, ways: ways, folk: [], people: gaps && settleIn(), posts: lp, ripple: ripple, clouds: clouds, flock: flock,
+  var town = { env: Object.keys(css).join('') + soil + env, air: air, beside: sides, ground: function () { return folkGround({ env: env + links, marches: marches, mid: mid, sides: sides, land: landOf, plots: [] }); }, ops: ops, parts: parts, depth: depth, rise: rise, lift: lift, plots: plots, areas: areas, secrets: secrets, epics: epics, bridge: bridge, mist: mist, lit: nz(lit), glows: glows, torches: torches, marches: marches, marks: nz(marks), coast: coastline(shore, calm), trails: worn, links: links, ways: ways, folk: [], people: gaps && settleIn(), posts: lp, ripple: ripple, clouds: clouds, flock: flock,
     tuft: nz(tuft), flowerY: nz(flowerY), flowerP: nz(flowerP), done: done, cur: open[Math.min(done, open.length - 1)], words: done * 100 + (all ? 0 : c5), left: all ? 0 : 100 - c5, allDone: all, isle: isle, vb: VB };
   if (gaps && st.housed) { house(st.housed); town.people = null; }
   return town;

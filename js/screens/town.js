@@ -3,7 +3,7 @@ import { plan, moreNew } from '../session.js?v=94';
 import { bossWords, bossOpen } from '../boss.js?v=94';
 import { backupDue } from '../store.js?v=94';
 import { exportSave } from './stats.js?v=94';
-import { scene, pics, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, viewOf, shore, reachable, zoomLimit, nearestArea, AREAS } from '../map.js?v=94';
+import { scene, pics, torches, bname, light, strip, clockMin, sunTimes, badge, epicName, live, actCount, cloudPath, flockAt, baa, fogRing, panZoom, panBox, viewOf, shore, reachable, zoomLimit, nearestArea, AREAS } from '../map.js?v=94';
 import { ISLE, bridged, choices, fogRule, fogText, total, villageState, curArea } from '../village.js?v=94';
 import { epicState, epicProgress, riddle, isRound, steps, BRIDGE_TEST } from '../epic.js?v=94';
 import { PEEK } from '../peek.js?v=94';
@@ -33,7 +33,7 @@ export function render(ctx) {
       <div id="waves"><i></i><i></i><i></i></div>
       <div class="world">${s.halves.map(h => pics({ halves: [h] }, 'floor') + pics({ halves: [h] }, 'base')).join('')}${layer('live')}<div id="sea"></div></div>
       <div class="wash"></div>
-      <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="sealit" class="nightimg"></div><div id="hits"></div><div id="spray"></div></div><div id="festoon"></div>
+      <div class="world" id="world">${pics(s, 'night', 'nightimg')}<div id="torches" class="nightimg">${torches(s)}</div><div id="sealit" class="nightimg"></div><div id="hits"></div><div id="spray"></div></div><div id="festoon"></div>
       ${s.alive ? '' : `<svg width="100%" height="100%" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><path d="${RAIN}"/></svg>`}
     </div>
     <button class="btn sq" id="point" data-act="point" aria-label="Something to see: go there" hidden>${ic('arrow')}</button>
@@ -180,7 +180,8 @@ function update(ctx) {
   const { state, data, today } = ctx, s = view(ctx), v = s.v, vs = s.vs, map = document.getElementById('map');
   if (!map) return;
   const urls = [...s.halves.flatMap(h => [h.floor, h.base]), ...s.halves.map(h => h.night)];
-  map.querySelectorAll('.world img').forEach((img, i) => { if (img.getAttribute('src') !== urls[i]) img.src = urls[i]; });
+  map.querySelectorAll('.world > img').forEach((img, i) => { if (img.getAttribute('src') !== urls[i]) img.src = urls[i]; });
+  const carried = document.getElementById('torches'), now = torches(s); if (carried.shows !== now) carried.innerHTML = carried.shows = now; // kept as written: the page writes it back differently
   ui.min = minute(state); ui.phase = look().phase;
   const A = v.areas[v.areas[ui.area] && v.areas[ui.area].state !== 'fog' ? ui.area : v.cur];
   const sel = v.plots.find(p => p.id === ui.sel), secret = v.secrets.find(x => 's' + x.a === ui.sel && !x.found), epic = v.epics.find(e => 'e' + e.a === ui.sel), bridge = v.bridge && ui.sel === 'bridge';
