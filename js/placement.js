@@ -1,5 +1,5 @@
-import { C } from './constants.js?v=94';
-import { ISLE } from './village.js?v=94';
+import { C } from './constants.js?v=95';
+import { ISLE } from './village.js?v=95';
 const P = C.PLACEMENT, TOP = 4; // the word list has no level-5 words
 const pickOne = (a, rnd) => a[Math.floor(rnd() * a.length)];
 // Real-or-fake items every few questions catch yes-guessing.

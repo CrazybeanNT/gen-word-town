@@ -1,17 +1,17 @@
 // Equipment on screen: the tab, a win's boxes, the end of a round, the books some items keep, and the cards on the map
-import { esc, ic, nav } from '../ui.js?v=94';
-import { ITEMS, SETS, GROUPS } from '../gear-items.js?v=94';
-import { SERIAL, DIARY, STOPS } from '../gear-words.js?v=94';
-import * as G from '../gear.js?v=94';
-import { titleAt, titleName } from '../xp.js?v=94';
-import { isMastered } from '../scheduler.js?v=94';
-import { rootParts } from '../seals.js?v=94';
-import { streak } from '../streak.js?v=94';
-import { play, stop, prefetch } from '../audio.js?v=94';
-import { play as sound } from '../sfx.js?v=94';
-import { soon, things, load, picture } from '../sea.js?v=94';
-import { still, bname, sunTimes } from '../map.js?v=94';
-import { dm } from './stats.js?v=94';
+import { esc, ic, nav } from '../ui.js?v=95';
+import { ITEMS, SETS, GROUPS } from '../gear-items.js?v=95';
+import { SERIAL, DIARY, STOPS } from '../gear-words.js?v=95';
+import * as G from '../gear.js?v=95';
+import { titleAt, titleName } from '../xp.js?v=95';
+import { isMastered } from '../scheduler.js?v=95';
+import { rootParts } from '../seals.js?v=95';
+import { streak } from '../streak.js?v=95';
+import { play, stop, prefetch } from '../audio.js?v=95';
+import { play as sound } from '../sfx.js?v=95';
+import { soon, things, load, picture } from '../sea.js?v=95';
+import { still, bname, sunTimes } from '../map.js?v=95';
+import { dm } from './stats.js?v=95';
 const INK = '#17153B', p = (d, f, x = '') => `<path d="${d}" fill="${f}" ${x}/>`, sh = d => p(d, INK, 'fill-opacity=".2" stroke="none"');
 const svg = (inner, vb = '0 0 64 64') => `<svg viewBox="${vb}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" style="display:block;width:100%;height:100%;overflow:visible">${inner}</svg>`;
 // a box on the map's own slant
