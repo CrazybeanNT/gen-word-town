@@ -1,10 +1,10 @@
-import { esc, ic } from '../ui.js?v=95';
-import { dm } from './stats.js?v=95';
-import { still } from '../map.js?v=95';
-import { TIERS, NAMES, things, side, load, picture, pose, freeze, replay } from '../sea.js?v=95';
-import { C } from '../constants.js?v=95';
-import { has, kit, wish } from '../gear.js?v=95';
-import { callBack } from './gear.js?v=95';
+import { esc, ic } from '../ui.js?v=96';
+import { dm } from './stats.js?v=96';
+import { still } from '../map.js?v=96';
+import { TIERS, NAMES, things, side, load, picture, pose, freeze, replay } from '../sea.js?v=96';
+import { C } from '../constants.js?v=96';
+import { has, kit, wish } from '../gear.js?v=96';
+import { callBack } from './gear.js?v=96';
 const ui = { tier: 'common', land: false, p: null };
 let io;
 const seen = (state, t) => side(ui.land).filter(k => k.tier === t && state.sea[k.id]).sort((a, b) => state.sea[a.id].d - state.sea[b.id].d);
