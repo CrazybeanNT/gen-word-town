@@ -25,12 +25,12 @@ export function villageState(state, data, today) {
   const sum = (a, f) => b[a].reduce((n, x) => n + f(x), 0), words = a => sum(a, x => x.size);
   // a broken word still counts: a slip cracks its building but never holds back the fog
   const mastered = a => sum(a, x => x.mastered + x.worn);
-  // what lifts the next fog. The first area: half its words mastered. After it: every word started.
   // The last area before the bridge: every word so far started, which readies the bridge test. The very last: every word mastered
   const area = a => {
     const i = state.open.indexOf(a), gate = i === ISLE - 1, last = i === 2 * ISLE - 1, all = gate || last, by = last || (a === 0 && !gate) ? 'mastered' : 'started', of = all ? state.open.slice(0, i + 1) : [a];
     const goal = x => all ? words(x) : needOf(x, words(x)), need = of.reduce((n, x) => n + goal(x), 0), got = of.reduce((n, x) => n + Math.min(goal(x), by === 'started' ? sum(x, y => y.started) : mastered(x)), 0);
-    return { words: words(a), mastered: mastered(a), by, gate, last, next: i + 2, of, need, got, left: need - got, lifts: got >= need };
+    const half = halfOf(words(a)), toMaster = by === 'started' && !gate ? Math.max(0, half - mastered(a)) : 0, at = { words: words(a), mastered: mastered(a), gate, last, next: i + 2, of, lifts: got >= need && !toMaster };
+    return by === 'started' && !gate && got >= need ? { ...at, by: 'mastered', need: half, got: half - toMaster, left: toMaster, toMaster: 0 } : { ...at, by, need, got, left: need - got, toMaster };
   };
   return { b, area, done: state.areasDone, cur: curArea(state) };
 }
@@ -38,8 +38,9 @@ export function villageState(state, data, today) {
 export const curArea = state => state.open[Math.min(state.areasDone, state.open.length - 1)];
 export const rankOf = (state, a) => { const i = state.open.indexOf(a); return i < 0 ? state.open.length + a : i; };
 export const isOpen = (state, data, gid) => state.open.includes(data.areaOf[gid]);
+const halfOf = words => Math.ceil(words / 2);
 // how many of an area's words count towards the next fog: half in the first, so the first reward comes in about a week
-export const needOf = (a, words) => a === 0 ? Math.ceil(words / 2) : words;
+export const needOf = (a, words) => a === 0 ? halfOf(words) : words;
 // state.open: the areas whose fog has lifted, in order; the first areasDone of them have earned the next one. Fog never comes back.
 export function updateAreas(state, data, today) {
   const vs = villageState(state, data, today), opened = [];
@@ -59,7 +60,7 @@ export function choices(state, data) {
   if (state.open.length === ISLE) return bridged(state) ? [PORT] : [];
   return CELLS.map((c, a) => a).filter(a => a < n && !state.open.includes(a) && state.open.some(b => beside(a, b)));
 }
-export const fogText = ({ left, by, gate, last, next }) => { const n = left + (by === 'started' ? ' new' : '') + ' word' + (left === 1 ? '' : 's'); return last ? n + ' to finish the village' : gate ? n + ' until the bridge test' : by === 'started' ? `${n} until area ${next}` : `Master ${n} to open area ${next}`; };
+export const fogText = ({ left, by, gate, last, next, toMaster }) => { if (toMaster) return `${left} to start · ${toMaster} to master`; const n = left + (by === 'started' ? ' new' : '') + ' word' + (left === 1 ? '' : 's'); return last ? n + ' to finish the village' : gate ? n + ' until the bridge test' : by === 'started' ? `${n} until area ${next}` : `Master ${n} to open area ${next}`; };
 // how hard an area's words are, for the choice of the next one: hard = words of level 3 and up
 export function areaLevel(data, a) {
   const l = data.areas[a].flatMap(g => data.byGroup[g] || []).map(w => w.lvl), avg = l.reduce((n, x) => n + x, 0) / l.length;

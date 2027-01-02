@@ -186,7 +186,7 @@ export const seal = {
   act: { cont: nextUnlock }
 };
 // the map's place on the choice screen: all the choices in view, or closer in on the one picked. Pins keep their size, so they sit outside the scaled map
-const PICK_NOTE = 'You’ll start every word here before choosing another';
+const pickNote = n => n === ISLE - 1 ? 'Start every word here to ready the bridge test' : 'Start every word here and master half to move on';
 export function choiceView(areas, pick, home, sel) {
   const xs = [home, ...pick].map(i => areas[i].x), ys = [home, ...pick].map(i => areas[i].y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const on = pick.includes(sel), z = on ? 0.72 : Math.min(0.56, 270 / Math.max(1, x1 - x0), 180 / Math.max(1, y1 - y0));
@@ -208,7 +208,7 @@ function choiceScreen(ctx, p, pick) {
         return `<button class="btn choice${i === sel ? ' on blue' : ''}" data-act="look" data-a="${i}" aria-pressed="${i === sel}"><span class="cnum">${k + 1}</span><span class="grow"><span style="display:block;font-size:16px;line-height:21px">${esc(AREAS[i].hint)}</span>
           <span class="clv"><span class="dots" aria-hidden="true">${[1, 2, 3].map(d => `<i${d <= l.dots ? ' class="f"' : ''}></i>`).join('')}</span>${l.name} · ${l.hard} of ${l.of} words are harder</span>
           <span class="cmix" aria-hidden="true"><i style="width:${100 * l.hard / l.of}%"></i></span></span></button>`; }).join('')}</div>
-      <div class="pin" style="margin-top:auto"><div data-note role="status" style="font-size:14px;line-height:19px;font-weight:700;text-align:center;margin-bottom:8px">${sel < 0 ? 'Tap an area to look at it first' : PICK_NOTE}</div>
+      <div class="pin" style="margin-top:auto"><div data-note role="status" style="font-size:14px;line-height:19px;font-weight:700;text-align:center;margin-bottom:8px">${sel < 0 ? 'Tap an area to look at it first' : pickNote(p.n)}</div>
         <div class="grid2"><button class="btn big" data-act="see">See village</button><button class="btn big${sel < 0 ? '' : ' blue'}" data-act="pick"${sel < 0 ? ' disabled' : ''}>Lift this fog</button></div></div></div>`;
 }
 export const unlock = {
@@ -239,7 +239,7 @@ export const unlock = {
       scr.querySelectorAll('.cpin').forEach((e, k) => { e.style.transform = view.pins[k]; });
       scr.querySelectorAll('[data-a]').forEach(e => { const on = +e.dataset.a === ctx.p.sel; e.classList.toggle('on', on); if (e.matches('.choice')) { e.classList.toggle('blue', on); e.setAttribute('aria-pressed', on); } });
       const go = scr.querySelector('[data-act=pick]'); go.disabled = false; go.classList.add('blue');
-      scr.querySelector('[data-note]').textContent = PICK_NOTE;
+      scr.querySelector('[data-note]').textContent = pickNote(ctx.p.n);
     },
     pick: ctx => { if (!choices(ctx.state, ctx.data).includes(ctx.p.sel)) return; chooseArea(ctx.state, ctx.p.sel, ctx.data); ctx.save(); ctx.render(); } }
 };
